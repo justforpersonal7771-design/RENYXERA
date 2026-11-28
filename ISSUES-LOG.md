@@ -8,6 +8,13 @@ Every bug, issue, request and fix is logged here, newest first, with date and ti
 
 ## 2026-11-29
 
+### L-056 · 29 Nov · Operating Systems book rewritten (S0 to S8), lint error in the Study page fixed · Fixed
+- **Done:** nine textbook chapters on the seven existing routes (processes with foundations, synchronisation, deadlock, CPU scheduling, memory management, virtual memory, file systems and disk with the practice chapter); all 78 bank questions re-solved with programs, brute force or simulators (scheduler, page replacement, SSTF, Banker's, fork counts, interleaving enumerators); 78 PYQs tagged; shelf rows reordered to the teaching order, so the free sample is now the processes row (foundations and processes are the two free topics).
+- **Lint:** my edit of `app/(dashboard)/study/page.tsx` moved the `eslint-disable` comment off its line (`react-hooks/set-state-in-effect`); fixed before the push. `tsc` and eslint clean on all changed files.
+- **Answers worth the owner's eye:** 2021 AN Q13 (my reasoning A, B, C); 2023 FN Q27 (C, D, with a second accepted key that adds A); 2022 FN Q63 (153: 101 contiguous + 52 linked); 2025 FN Q51 (65468 bytes); 2020 FN Q37 (155.0 under the paper's reading).
+- **Not done:** browser sweep and contrast audit of the memory, virtual-memory and files routes, and the contrast audit of all OS routes; run them next session with the `ZZTEMP` patch (revert after).
+- **Files:** `content/study/CS/os-v2*.ts`, `lib/study/chapters-server.ts`, `lib/study/catalog.ts`, `lib/study/pyq-chapter-map.json`, `scripts/study-validate.ts`, `app/(dashboard)/study/page.tsx` · **Commit:** see git log
+
 ### L-055 · 29 Nov · Computer Organisation book rewritten (O0 to O7) and Study tile shows subject progress · Fixed
 - **Done:** eight textbook chapters on the six existing routes (O0 words and performance, O1 instructions and addressing, O2 ALU and data path, O3 pipelining, O4 cache, O5 main memory, O6 I/O, O7 practice); all 72 bank questions re-solved (14 programs compiled and run with gcc, a pipeline simulator, a cache simulator); 72 PYQs tagged to shelf rows; first Study tile now reads "Subject progress" (subjects started out of subjects with books).
 - **Checks:** chapter-check 8/8, browser sweep (desktop light, phone dark) and contrast audit clean on all six routes; the temporary `ZZTEMP` patch of `canReadTopic` was reverted.

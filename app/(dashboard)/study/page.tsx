@@ -32,8 +32,8 @@ export default function StudyPage() {
   const [stats, setStats] = useState<{ read: number; chapters: number; subjects: number; hl: number } | null>(null);
   useEffect(() => {
     const seen = readSeen();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- device-only progress, read once after mount
     const chs = new Set(Object.values(seen).map((v) => v.ch));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- device-only progress, read once after mount
     setStats({ read: Object.keys(seen).length, chapters: chs.size, subjects: subjectsWithBooks.filter((b) => b.chapters.some((c) => c.href && chs.has(c.href))).length, hl: highlightCount() });
     if (new URLSearchParams(window.location.search).has("shop") || window.location.hash === "#packs") openStudyShop("Study packs and bundles");
   }, []);

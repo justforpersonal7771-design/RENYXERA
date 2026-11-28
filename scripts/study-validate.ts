@@ -1,14 +1,13 @@
 // Blueprint check: every topic must meet the minimums in docs/study-materials/BLUEPRINT-FINAL.md. Run: npx tsx scripts/study-validate.ts
 import { validateTopic } from "../lib/study/schema";
-import { OS_DEADLOCK } from "../content/study/CS/os-deadlock";
 import { TOC_REGULAR } from "../content/study/CS/toc-a";
 import { TOC_REG_PROPS } from "../content/study/CS/toc-b";
 import { TOC_CFL } from "../content/study/CS/toc-c";
 import { TOC_CFL_PROPS } from "../content/study/CS/toc-d";
 import { TOC_TM } from "../content/study/CS/toc-e";
 import { TOC_DECIDE } from "../content/study/CS/toc-f";
+import { V2_OS_PROC as OS_PROCESSES, V2_OS_SYNC as OS_SYNC, V2_OS_DEADLOCK as OS_DEADLOCK, V2_OS_SCHED as OS_SCHEDULING, V2_OS_MEMORY as OS_MEMORY, V2_OS_VM as OS_VM, V2_OS_FS as OS_FS } from "../content/study/CS/os-v2";
 import { V2_COA_CACHE as COA_CACHE, V2_COA_ISA as COA_ISA, V2_COA_DP as COA_DATAPATH, V2_COA_PIPE as COA_PIPE, V2_COA_MEM as COA_MEM, V2_COA_IO as COA_IO } from "../content/study/CS/coa-v2";
-import { OS_PROCESSES } from "../content/study/CS/os-processes";
 import { DB_ER, DB_REL, DB_RA, DB_SQL } from "../content/study/CS/db-a";
 import { DB_NORM, DB_INDEX, DB_TXN, DB_CC } from "../content/study/CS/db-b";
 import { PDS_C } from "../content/study/CS/pds-a";
@@ -17,11 +16,6 @@ import { PDS_SQ, PDS_LL } from "../content/study/CS/pds-c";
 import { PDS_TREE, PDS_HEAP } from "../content/study/CS/pds-d";
 import { PDS_GRAPH } from "../content/study/CS/pds-e";
 import { V2_ASYM as ALGO_ASYM, V2_SORT as ALGO_SORT, V2_HASH as ALGO_HASH, V2_DC as ALGO_DC, V2_GREEDY as ALGO_GREEDY, V2_DP as ALGO_DP, V2_GRAPH as ALGO_GRAPH, V2_MST as ALGO_MST, V2_SP as ALGO_SP } from "../content/study/CS/algo-v2";
-import { OS_SCHEDULING } from "../content/study/CS/os-scheduling";
-import { OS_SYNC } from "../content/study/CS/os-sync";
-import { OS_MEMORY } from "../content/study/CS/os-memory";
-import { OS_VM } from "../content/study/CS/os-vm";
-import { OS_FS } from "../content/study/CS/os-fs";
 import { DM_LOGIC, DM_FOL } from "../content/study/CS/dm-logic";
 import { DM_SETS, DM_POSET, DM_GROUPS } from "../content/study/CS/dm-sets";
 import { DM_GRAPH } from "../content/study/CS/dm-graph";
