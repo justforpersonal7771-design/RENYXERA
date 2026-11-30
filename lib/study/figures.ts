@@ -1,6 +1,6 @@
 /**
  * Master figure kinds (diagram engine v2). Every figure is data; components/study/figures/* draw it as theme-aware SVG or HTML.
- * Kinds: memory, array, linked, tree, calltree, heap, stackframe, trace, bits, ring, hashtable, frames.
+ * Kinds: memory, array, linked, tree, calltree, heap, stackframe, trace, bits, ring, hashtable, frames, gantt, diagram.
  * Rule: a figure shows ONE idea; time is shown as `frames`, never as a crowded picture (docs/study-materials/v2/01-MASTER-PROMPT.md).
  */
 
@@ -68,5 +68,22 @@ export type HashTableFig = {
 /** Frames with Back / Next / Play: one operation changing a structure, one picture per step. `fig` is any figure of this engine. */
 export type FramesFig = { kind: "frames"; title?: string; frames: { caption: string; fig: unknown }[]; autoplayMs?: number };
 
-export type FigX = MemoryFig | ArrayFig | LinkedFig | TreeFig | CallTreeFig | HeapFig | StackFrameFig | TraceFig | BitsFig | RingFig | HashTableFig | FramesFig;
-export const FIGX_KINDS = ["memory", "array", "linked", "tree", "calltree", "heap", "stackframe", "trace", "bits", "ring", "hashtable", "frames"] as const;
+/** Time on a horizontal axis, one lane per row: CPU schedules, pipeline stages, transactions. `marks` are vertical lines (arrivals, preemptions). */
+export type GanttFig = {
+  kind: "gantt"; title?: string; note?: string; unit?: string; ticks?: number[];
+  lanes: { name: string; spans: { from: number; to: number; label?: string; sub?: string; tone?: Tone }[] }[];
+  marks?: { at: number; label: string; tone?: Tone }[];
+};
+
+/** Shapes of a free-form diagram: boxes, rounded boxes, ellipses, diamonds, ER symbols (double box, double diamond, double oval), a disk, a stack, logic gates, a multiplexer and an ALU. */
+export type DShape = "box" | "round" | "oval" | "circle" | "diamond" | "double" | "ddiamond" | "oval2" | "disk" | "stack" | "and" | "or" | "not" | "nand" | "nor" | "xor" | "xnor" | "mux" | "alu" | "none";
+export type DNode = { id: string; x: number; y: number; w?: number; h?: number; shape?: DShape; label?: string; sub?: string; tone?: Tone; dashed?: boolean; key?: boolean; small?: boolean };
+export type DEdge = { from: string; to: string; label?: string; dashed?: boolean; bend?: number; arrow?: "end" | "both" | "none"; tone?: Tone; via?: [number, number][]; double?: boolean };
+/** A free-form node-and-arrow diagram placed by coordinates: state machines, ER diagrams, data paths, memory hierarchies, OS layers, logic circuits. */
+export type DiagramFig = {
+  kind: "diagram"; title?: string; note?: string; w: number; h: number; nodes: DNode[]; edges: DEdge[];
+  texts?: { x: number; y: number; text: string; size?: number; tone?: Tone; anchor?: "start" | "middle" | "end" }[];
+};
+
+export type FigX = MemoryFig | ArrayFig | LinkedFig | TreeFig | CallTreeFig | HeapFig | StackFrameFig | TraceFig | BitsFig | RingFig | HashTableFig | FramesFig | GanttFig | DiagramFig;
+export const FIGX_KINDS = ["memory", "array", "linked", "tree", "calltree", "heap", "stackframe", "trace", "bits", "ring", "hashtable", "frames", "gantt", "diagram"] as const;

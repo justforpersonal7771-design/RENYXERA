@@ -9,6 +9,7 @@ import type { Fig, GraphNode } from "@/lib/study/schema";
 import { ArrayView, Bits, HashTable, Linked, Memory, Ring, StackFrames, Trace } from "@/components/study/figures/linear";
 import { CallTree, Heap, Tree } from "@/components/study/figures/trees";
 import { Frames } from "@/components/study/figures/frames";
+import { Gantt, FreeDiagram } from "@/components/study/figures/canvas";
 
 const R = 26, RW = 74, RH = 44;
 
@@ -108,6 +109,8 @@ export function Diagram({ fig }: { fig: Fig }) {
   if (fig.kind === "tree") return <Tree fig={fig} />;
   if (fig.kind === "calltree") return <CallTree fig={fig} />;
   if (fig.kind === "heap") return <Heap fig={fig} />;
+  if (fig.kind === "gantt") return <Gantt fig={fig} />;
+  if (fig.kind === "diagram") return <FreeDiagram fig={fig} />;
   if (fig.kind === "frames") return <Frames fig={fig} render={(f) => <Diagram fig={f as Fig} />} />;
   if (fig.kind === "graph") return <Graph fig={fig} />;
   if (fig.kind === "net") return <Net fig={fig} />;
