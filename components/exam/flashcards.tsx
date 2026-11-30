@@ -39,7 +39,8 @@ type SR = Record<string, { box: number; due: number }>;
 const readSR = (): SR => { try { return JSON.parse(localStorage.getItem(SR_KEY) ?? "{}"); } catch { return {}; } };
 const writeSR = (s: SR) => { try { localStorage.setItem(SR_KEY, JSON.stringify(s)); } catch { /* private mode */ } };
 
-const diffOf = (d?: string): "E" | "M" | "H" => (/easy/i.test(d ?? "") ? "E" : /hard/i.test(d ?? "") ? "H" : "M");
+// Bank questions say "Easy"/"Moderate"/"Hard"; Forge items use the codes E, M, H and X (X = harder than GATE, shown with Hard).
+const diffOf = (d?: string): "E" | "M" | "H" => (/^(e|easy)$/i.test((d ?? "").trim()) ? "E" : /^(h|x|hard)$/i.test((d ?? "").trim()) ? "H" : "M");
 const shuffle = <T,>(a: T[], seed: number) => { const r = [...a]; let s = seed; for (let i = r.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 
 const Cnt = ({ n }: { n: number }) => <span className="fc-n">{n}</span>;

@@ -255,9 +255,29 @@ class QuestionRepositorySingleton {
     return this.diagnostics;
   }
 
+  /**
+   * Forge questions used by a Blend test: findable by id (the exam screens look questions up by id) but kept out of every list,
+   * so they never appear in the PYQ pools, the browser or the analytics. Kept in sessionStorage so a refresh mid-test still finds them.
+   */
+  public registerForgeQuestion(q: RenderableQuestion) {
+    this.checkReady();
+    this.indexes!.questionsById.set(q.question_id, q);
+    try {
+      const all = JSON.parse(sessionStorage.getItem("renyxera_forge_questions") ?? "{}");
+      all[q.question_id] = q;
+      sessionStorage.setItem("renyxera_forge_questions", JSON.stringify(all));
+    } catch { /* storage full or blocked: the test still works until a refresh */ }
+  }
+
   public getQuestion(id: string): RenderableQuestion | undefined {
     this.checkReady();
-    return this.indexes!.questionsById.get(id);
+    const hit = this.indexes!.questionsById.get(id);
+    if (hit || !id.startsWith("FORGE_")) return hit;
+    try {
+      const q = JSON.parse(sessionStorage.getItem("renyxera_forge_questions") ?? "{}")[id] as RenderableQuestion | undefined;
+      if (q) this.indexes!.questionsById.set(id, q);
+      return q;
+    } catch { return undefined; }
   }
 
   public getQuestionById(id: string): RenderableQuestion | undefined {

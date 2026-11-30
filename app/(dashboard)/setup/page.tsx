@@ -2,7 +2,10 @@
 import Link from "next/link";
 import { paperLabel } from "@/lib/branch/current";
 
-import { SourceMixer, useSourceMix } from "@/components/exam/source-mixer";
+import { SourceMixer, useForgeOk, useSourceMix } from "@/components/exam/source-mixer";
+import { assembleBlend, planBlend } from "@/lib/exam/blend-plan";
+import { loadForgeQuestions } from "@/lib/forge/forge-question";
+import type { RenderableQuestion } from "@/types/question.types";
 import { SparkGenerator } from "@/components/exam/spark-generator";
 import { ForgeHub } from "@/components/forge/forge-hub";
 import { Flashcards } from "@/components/exam/flashcards";
@@ -142,7 +145,30 @@ export default function ExamSetupPage() {
     if (!isInitialized) return [];
     return QuestionRepository.getAllQuestions().filter(q => !(q as any).isAiGenerated);
   }, [isInitialized, totalQuestions]);
+  // The official questions of this branch's own papers (the shared maths and aptitude pool from other branches' papers is practice, not "your PYQs").
+  const ownPyqList = useMemo(() => pyqList.filter((q) => !(q as unknown as { origin_branch?: string }).origin_branch), [pyqList]);
+  // Forge questions released to this account, for Blend (loaded when Blend is chosen).
+  const forgeAllowed = useForgeOk();
+  const [forgePool, setForgePool] = useState<RenderableQuestion[] | null>(null);
+  useEffect(() => {
+    if (sourceMix.mode !== "mix" || sourceType !== "standard" || !forgeAllowed || forgePool) return;
+    let live = true;
+    void loadForgeQuestions().then((qs) => { if (live) setForgePool(qs); });
+    return () => { live = false; };
+  }, [sourceMix.mode, sourceType, forgeAllowed, forgePool]);
   const canBrowse = sourceType === "ai_generated" || sourceMix.mode === "forge";
+  // Blend has no flashcards: a Blend test is built, not flipped through, so a stored "flash" view falls back to Build a test.
+  const isBlend = sourceType === "standard" && sourceMix.mode === "mix";
+  const view: "build" | "questions" | "flash" = isBlend && setupView === "flash" ? "build" : setupView;
+  // Blend: the Forge and Spark questions that exist for the chosen subject, topic or section (so "available" is never the whole bank).
+  const blendScoped = useMemo(() => {
+    const inScope = (q: { subject?: string; topic?: string }) =>
+      examType === "SUBJECT_TEST" ? q.subject === selectedSubject
+        : examType === "TOPIC_TEST" ? q.topic === selectedTopic && (!selectedSubject || q.subject === selectedSubject)
+        : examType === "SECTION_TEST" ? (sectionSubjects[selectedSection] ?? []).includes(q.subject ?? "")
+        : true;
+    return { forge: forgeAllowed ? (forgePool ?? []).filter(inScope) : [], ai: aiQuestionsList.filter(inScope) };
+  }, [examType, selectedSubject, selectedTopic, selectedSection, sectionSubjects, forgePool, forgeAllowed, aiQuestionsList]);
   // An official year paper is the real paper, so it exists only for the GATE PYQs source; Spark, Forge and Blend build by subject, topic, section or custom.
   const pyqOnly = sourceType === "standard" && sourceMix.mode === "pyq";
   // eslint-disable-next-line react-hooks/set-state-in-effect -- leaving the PYQ source moves off the year-paper deployment
@@ -535,21 +561,20 @@ export default function ExamSetupPage() {
       createDraft(config);
     }
 
-    // Blend: swap the Spark share of the PYQ draft for saved AI questions (same subject/topic first).
-    // The Forge share stays PYQs until Forge items are live and graded server-side.
-    if (sourceType === "standard" && sourceMix.mode === "mix" && examType !== "YEAR_PAPER" && sourceMix.aiPct > 0) {
+    // Blend: lay the draft out as PYQs, Forge and Spark by the shares, limited to what exists for this subject, topic or section.
+    // Shortfalls are filled with PYQs (see lib/exam/blend-plan.ts, tested by scripts/test-blend.ts).
+    if (isBlend && examType !== "YEAR_PAPER") {
       const d = useExamStore.getState().currentDraft;
       if (d && d.questions.length) {
-        const want = Math.round((d.questions.length * sourceMix.aiPct) / 100);
-        const scope = (q: { subject?: string; topic?: string }) =>
-          (examType === "TOPIC_TEST" ? q.topic === selectedTopic : examType === "SUBJECT_TEST" ? q.subject === selectedSubject : true) ? 0 : 1;
-        const ai = [...aiQuestionsList].sort((a, b) => scope(a) - scope(b)).slice(0, want);
-        if (ai.length) {
-          const kept = d.questions.slice(0, d.questions.length - ai.length).map((q) => q.questionId);
-          const ids = [...kept, ...ai.map((q) => q.question_id)];
-          const blended: ExamSessionDraft = { ...d, questions: ids.map((questionId, i) => ({ questionId, sequence: i + 1 })) };
-          useExamStore.getState().loadDraft(blended.id, blended);
-        }
+        const plan = planBlend({ total: d.questions.length, forgePct: sourceMix.forgePct, aiPct: sourceMix.aiPct, avail: { pyq: d.questions.length, forge: blendScoped.forge.length, ai: blendScoped.ai.length }, forgeOk: forgeAllowed });
+        let seed = 0; for (const ch of d.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+        const mix = <T,>(a: T[]) => { const r = [...a]; for (let k = r.length - 1; k > 0; k--) { seed = (seed * 1664525 + 1013904223) >>> 0; const m = seed % (k + 1); [r[k], r[m]] = [r[m], r[k]]; } return r; };
+        const forgeQs = mix(blendScoped.forge).slice(0, plan.forge);
+        const aiQs = mix(blendScoped.ai).slice(0, plan.ai);
+        forgeQs.forEach((q) => QuestionRepository.registerForgeQuestion(q));
+        const ids = assembleBlend(d.questions.map((q) => q.questionId), forgeQs.map((q) => q.question_id), aiQs.map((q) => q.question_id), plan);
+        const blended: ExamSessionDraft = { ...d, config: { ...d.config, questionCount: ids.length }, questions: ids.map((questionId, k) => ({ questionId, sequence: k + 1 })) };
+        useExamStore.getState().loadDraft(blended.id, blended);
       }
     }
 
@@ -626,12 +651,12 @@ export default function ExamSetupPage() {
             </div>
             {/* View: Build a test (all sources) / Forge or Spark questions / Flashcards (all sources). */}
             <div className="mt-3 w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-0 sm:ml-2 sm:w-auto sm:shrink-0 sm:overflow-visible">
-              <Segmented label="View" value={canBrowse ? setupView : setupView === "questions" ? "build" : setupView}
+              <Segmented label="View" value={canBrowse ? view : view === "questions" ? "build" : view}
             onChange={setSetupView}
             options={[
               { id: "build", label: "Build a test" },
               ...(canBrowse ? [{ id: "questions" as const, label: sourceType === "ai_generated" ? "Spark questions" : "Forge questions" }] : []),
-              { id: "flash", label: "Flashcards" },
+              ...(isBlend ? [] : [{ id: "flash" as const, label: "Flashcards" }]),
             ]} />
             </div>
           </div>
@@ -695,11 +720,11 @@ export default function ExamSetupPage() {
         </motion.div>
 
 
-        {setupView === "flash" ? (
+        {view === "flash" ? (
           <div className="flash-area flex-1 min-h-0 overflow-y-auto custom-scrollbar pb-12">
-            <Flashcards source={sourceType === "ai_generated" ? "ai" : sourceMix.mode} pyq={pyqList} ai={aiQuestionsList} />
+            <Flashcards source={sourceType === "ai_generated" ? "ai" : sourceMix.mode} pyq={ownPyqList} ai={aiQuestionsList} />
           </div>
-        ) : sourceType === "ai_generated" && setupView === "questions" ? (
+        ) : sourceType === "ai_generated" && view === "questions" ? (
           <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar space-y-6 -mx-4 px-4 pt-1 pb-12">
             <SparkGenerator onMade={(n) => setSparkMade((x) => x + n)} />
             <div className="card-glass rounded-2xl p-5 shadow-sm space-y-4">
@@ -1069,7 +1094,7 @@ export default function ExamSetupPage() {
               document.body
             )}
           </div>
-        ) : sourceType === "standard" && sourceMix.mode === "forge" && setupView === "questions" ? (
+        ) : sourceType === "standard" && sourceMix.mode === "forge" && view === "questions" ? (
           // Forge source: the Forge hub (Daily Forge, Practice, Forge Mocks, Bookmarks) lives here.
           <div className="forge-fill flex-1 min-h-0"><ForgeHub /></div>
         ) : (
@@ -1151,8 +1176,8 @@ export default function ExamSetupPage() {
                 </div>
               )}
               {!(sourceType === "standard" && sourceMix.mode === "forge") && (<>
-              {sourceType === "standard" && sourceMix.mode === "mix" && <div className="px-5 md:px-6 pt-4"><SourceMixer mix={sourceMix} onChange={setSourceMix} yearPaper={examType === "YEAR_PAPER"}
-                available={{ pyq: totalQuestions, forge: 0, ai: aiQuestionsList.length }} /></div>}
+              {sourceType === "standard" && sourceMix.mode === "mix" && <div className="px-5 md:px-6 pt-4"><SourceMixer mix={sourceMix} onChange={setSourceMix} yearPaper={examType === "YEAR_PAPER"} total={questionCount}
+                available={{ pyq: maxAvailable, forge: blendScoped.forge.length, ai: blendScoped.ai.length }} loading={forgeAllowed && forgePool === null} /></div>}
               {examType === "CUSTOM_TEST" ? (
                 <div className="px-5 md:px-6 pb-5 md:pb-6 pt-4">
                    <CustomTestBuilder
