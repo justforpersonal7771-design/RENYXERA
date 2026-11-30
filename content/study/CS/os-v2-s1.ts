@@ -20,6 +20,7 @@ export const chapterS1: Topic = {
     { t: "h2", text: "The states of a process" },
     { t: "p", text: "A process spends its life in a handful of **states**. **New**: being created. **Ready**: able to run, waiting for the processor. **Running**: executing on the processor. **Waiting** (blocked): waiting for an event such as the end of an I/O operation. **Terminated**: finished. A single processor has one running process at most; the others are ready or waiting." },
     { t: "p", text: "The moves between the states are fixed by what causes them. **Ready → Running**: the scheduler dispatches the process. **Running → Waiting**: the process asks for I/O or waits for an event. **Waiting → Ready**: the event happens (the I/O completes). **Running → Ready**: the scheduler **preempts** the process, because its time slice has ended or a more important process is ready (only in a preemptive system). **Running → Terminated**: the process ends. **New → Ready** admits a new process." },
+    { t: "fig", id: "s1-d1" },
     { t: "fig", id: "s1-f1" },
     { t: "p", text: "The moves that **cannot** happen are as important. A waiting process cannot go straight to running: when its event occurs it becomes **ready** and must wait for the scheduler. A ready process cannot go to waiting: only a running process can ask for I/O. That settles GATE 2024: the moves that are not possible are **Waiting to Running (B)** and **Ready to Waiting (C)**; Running to Ready and Running to Terminated are possible." },
     { t: "ex", id: "s1-e1" },
@@ -30,6 +31,7 @@ export const chapterS1: Topic = {
     { t: "p", text: "The OS keeps, for every process, a record called the **process control block** (PCB). It holds the process identifier, the state, the saved **program counter** and **registers**, the memory-management information (the **page table** or its base register), the open files, accounting data and scheduling information. The PCB is everything the OS needs to stop the process and start it again later." },
     { t: "p", text: "A **context switch** is the change of the processor from one process to another. The kernel saves the state of the running process in its PCB, chooses another process, loads that process's saved state and resumes it. The time spent is **pure overhead**: no user work is done. It depends on the hardware and on how much state there is to save." },
     { t: "p", text: "When does a context switch happen? When the running process **leaves the running state**: it makes a blocking system call (a read from the disk), it triggers a page fault that needs the disk, its time slice ends (timer interrupt and preemptive scheduling), or a higher-priority process becomes ready. GATE 2024 asks which events **always** trigger a switch that takes P out of the running state. A blocking read from the disk **always** does, and a page fault on a page in swap space **always** does, because P must wait for the page. A disk interrupt for **another** process does not have to (P may simply continue after the handler), and a timer interrupt does not always (the scheduler may keep P running). The answer is **A and B**." },
+    { t: "fig", id: "s1-d2" },
     { t: "ex", id: "s1-e3" },
     { t: "p", text: "What is saved depends on what is being switched. Between two **processes** the whole context changes, including the **page table base register**, so the address space changes, and the cache and the TLB lose their usefulness. Between two **threads of the same process** the address space does not change: the kernel saves and restores only the **program counter, the stack pointer and the general-purpose registers**, and the page table base register stays as it is. That is GATE 2023: for a thread switch inside one process, B, C and D are saved and A is not." },
     { t: "ex", id: "s1-e4" },
@@ -53,6 +55,7 @@ int main(void) {
     printf("%d %d %d\\n", loop_break(0), loop_wait(3), (1 << 5) - 1);   /* GATE 2026, 2024, and the children of 2019 */
     return 0;
 }`, out: "4 14 31", file: "fork_counts.c" },
+    { t: "fig", id: "s1-d3" },
     { t: "ex", id: "s1-e5" },
     { t: "ex", id: "s1-e6" },
     { t: "trap", i: 0 },
@@ -64,6 +67,7 @@ int main(void) {
       ["Memory", "code, globals, heap, address space", "stack"], ["Processor state", "none", "program counter, registers, stack pointer"], ["Files", "open files, file descriptor table", "none"],
       ["Protection", "none between threads of one process", "n/a"],
     ], caption: "What threads share and what each owns." },
+    { t: "fig", id: "s1-d4" },
     { t: "ex", id: "s1-e7" },
     { t: "p", text: "Threads can be provided in two places. **User-level threads** are managed by a library in user space: creating and switching them needs no system call and is fast, but the kernel sees one process, so a blocking system call by one thread blocks them all, and they cannot run on several processors. **Kernel-level threads** are managed by the OS: each is scheduled separately, can run in parallel on several processors and can block alone, at the price of a system call for every operation. Real systems map user threads to kernel threads (**many-to-one**, **one-to-one**, **many-to-many**)." },
 
@@ -80,6 +84,29 @@ int main(void) {
     { t: "gate" },
   ],
   blocks: [
+    { type: "figure", id: "s1-d1", caption: "The process state diagram. Solid arrows are the possible moves with their causes; the two dashed red arrows are the moves that cannot happen, which GATE 2024 and 2020 test.", alt: "A state diagram with the states new, ready, running, waiting and terminated, the allowed transitions and two forbidden ones drawn dashed.", fig: { kind: "diagram", title: "States of a process", w: 700, h: 300, nodes: [
+      { id: "new", x: 70, y: 70, shape: "round", label: "New", w: 90 }, { id: "ready", x: 260, y: 70, shape: "round", label: "Ready", w: 100 }, { id: "run", x: 520, y: 70, shape: "round", label: "Running", w: 110, tone: "hl" },
+      { id: "wait", x: 260, y: 235, shape: "round", label: "Waiting", w: 110 }, { id: "term", x: 620, y: 235, shape: "round", label: "Terminated", w: 110, tone: "dim" },
+    ], edges: [
+      { from: "new", to: "ready", label: "admitted" }, { from: "ready", to: "run", label: "dispatch", bend: -24, tone: "ok" }, { from: "run", to: "ready", label: "preempt (timer)", bend: -24 },
+      { from: "run", to: "wait", label: "waits for I/O or an event" }, { from: "wait", to: "ready", label: "I/O done" }, { from: "run", to: "term", label: "exit" },
+      { from: "ready", to: "wait", label: "never", dashed: true, tone: "bad", bend: 46 }, { from: "wait", to: "run", label: "never", dashed: true, tone: "bad", via: [[440, 275]] },
+    ], texts: [{ x: 120, y: 290, text: "A waiting process becomes ready first; only a running process can wait.", size: 11, anchor: "start" }] } },
+    { type: "figure", id: "s1-d2", caption: "A context switch on a timeline. While the kernel saves one PCB and loads the other, no user work is done: the switch is pure overhead (the red lane spans).", alt: "A timeline with lanes for process P1, process P2 and the kernel showing two processes alternating with kernel switch spans between them.", fig: { kind: "gantt", title: "P1 is preempted, P2 runs, P1 resumes", unit: "ms", lanes: [
+      { name: "P1", spans: [{ from: 0, to: 6, label: "running", tone: "ok" }, { from: 6, to: 14, label: "ready", tone: "dim" }, { from: 14, to: 20, label: "running", tone: "ok" }] },
+      { name: "P2", spans: [{ from: 0, to: 7, label: "ready", tone: "dim" }, { from: 7, to: 13, label: "running", tone: "ok" }, { from: 13, to: 20, label: "ready", tone: "dim" }] },
+      { name: "Kernel", spans: [{ from: 6, to: 7, label: "S", tone: "bad", sub: "save P1, load P2" }, { from: 13, to: 14, label: "S", tone: "bad", sub: "save P2, load P1" }] },
+    ], marks: [{ at: 6, label: "timer interrupt", tone: "bad" }, { at: 13, label: "P2 blocks", tone: "bad" }] } },
+    { type: "figure", id: "s1-d3", caption: "The processes created by the loop of GATE 2026 FN Q63: each parent breaks out and prints; the child goes round again. Four processes, four prints.", alt: "A chain of four processes where each one forks the next and prints once.", fig: { kind: "tree", title: "for (i = 0; i < 3; i++) { if (fork() == 0) continue; break; }  printf(...)", root: { label: "P0", sub: "i=0: forks P1, breaks, prints", kids: [
+      { label: "P1", sub: "i=1: forks P2, breaks, prints", edge: "child", kids: [
+        { label: "P2", sub: "i=2: forks P3, breaks, prints", edge: "child", kids: [{ label: "P3", sub: "loop ends, prints", edge: "child", tone: "ok" }] },
+      ] },
+    ] } } },
+    { type: "figure", id: "s1-d4", caption: "What the threads of one process share and what each owns. The shared boxes are in the common address space; each thread has its own stack, program counter and registers.", alt: "A process box containing four shared regions (code, globals, heap, open files) and three threads each with its own stack, program counter and registers.", fig: { kind: "diagram", title: "One process, three threads", w: 660, h: 270, nodes: [
+      { id: "box", x: 330, y: 135, w: 640, h: 250, shape: "box", tone: "dim" },
+      { id: "code", x: 130, y: 70, w: 110, h: 40, label: "Code", tone: "ok" }, { id: "glob", x: 260, y: 70, w: 110, h: 40, label: "Globals", tone: "ok" }, { id: "heap", x: 390, y: 70, w: 110, h: 40, label: "Heap", tone: "ok" }, { id: "files", x: 520, y: 70, w: 110, h: 40, label: "Open files", tone: "ok" },
+      { id: "t1", x: 120, y: 185, w: 170, h: 70, label: "Thread 1", sub: "own stack, PC, registers", tone: "hl" }, { id: "t2", x: 330, y: 185, w: 170, h: 70, label: "Thread 2", sub: "own stack, PC, registers", tone: "hl" }, { id: "t3", x: 540, y: 185, w: 170, h: 70, label: "Thread 3", sub: "own stack, PC, registers", tone: "hl" },
+    ], edges: [], texts: [{ x: 330, y: 28, text: "one address space, shared by all the threads", size: 12 }, { x: 330, y: 255, text: "private to each thread: stack, program counter, registers", size: 11, tone: "hl" }] } },
     { type: "figure", id: "s1-f1", caption: "The process state diagram as a table of moves. Waiting never goes straight to running, and a ready process never goes to waiting.", alt: "A table of the possible and impossible moves between process states with the cause of each.", fig: { kind: "trace", title: "Moves between the states", cols: ["from", "to", "possible?", "cause"], rows: [
       { cells: ["ready", "running", "yes", "the scheduler dispatches it"], tone: "ok" }, { cells: ["running", "ready", "yes (preemptive)", "time slice ends, or a more urgent process is ready"], tone: "ok" }, { cells: ["running", "waiting", "yes", "it asks for I/O or waits for an event"], tone: "ok" }, { cells: ["waiting", "ready", "yes", "the event happens"], tone: "ok" }, { cells: ["running", "terminated", "yes", "it ends"], tone: "ok" }, { cells: ["waiting", "running", "no", "it must become ready first"], tone: "bad" }, { cells: ["ready", "waiting", "no", "only a running process can wait"], tone: "bad" },
     ] } },
