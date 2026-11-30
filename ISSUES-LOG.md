@@ -311,3 +311,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 \`\`\`
 - **Open / Owner / Watch:** anything left.
 ```
+
+
+## L-058 · 30 Nov 2026 · Answer keys re-checked against data/Aggregated_Output.json
+- **Cause:** I had flagged 11 keys for the owner. The repo's own key file settles them.
+- **Result:** 10 match my working (OS 2021 AN Q13 A,B,C; 2022 FN Q63 153; 2025 FN Q51 65468; 2020 FN Q37 154.5-155.5; DB 2026 FN Q31 A,B,C; 2026 AN Q46 A; 2025 AN Q54 A,C,D; 2025 AN Q57 33; 2017 FN Q39 D; 2020 FN Q12 A).
+- **Fixed:** OS 2023 FN Q27 key is A, C, D (FIFO included: a process that never finishes starves the queue behind it); the book said C, D. Edited os-v2-s4.ts.

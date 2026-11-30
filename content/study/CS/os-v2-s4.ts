@@ -3,7 +3,7 @@ import type { Topic } from "@/lib/study/schema";
 /**
  * Operating Systems chapter S4 "CPU scheduling" (29 Nov 2026). The CPU-I/O burst cycle and the criteria (turnaround, waiting, response, throughput), FCFS, SJF and SRTF, round robin,
  * priority scheduling with aging, starvation, ready-queue entries around I/O, a two-processor priority question, and the statements of the paper. Real GATE questions (texts from public/data/questions.json,
- * pictures read from public/images), each re-solved here, 14 in all: 2026 FN Q64 (9.5), 2026 AN Q23 (B), 2025 FN Q29 (21), Q38 (A: 9.00), 2025 AN Q26 (D: 19), 2024 AN Q54 (B), 2023 FN Q27 (C, D; A also accepted),
+ * pictures read from public/images), each re-solved here, 14 in all: 2026 FN Q64 (9.5), 2026 AN Q23 (B), 2025 FN Q29 (21), Q38 (A: 9.00), 2025 AN Q26 (D: 19), 2024 AN Q54 (B), 2023 FN Q27 (A, C, D),
  * 2022 FN Q42 (D), 2021 FN Q14 (12), 2021 AN Q29 (A, C, D), 2020 FN Q61 (5.25), 2019 FN Q51 (2), 2017 FN Q34 (3.0), 2017 AN Q57 (29).
  * Programs compiled and run with gcc: one scheduler simulator (FCFS, SJF, SRTF, preemptive priority, round robin) that reproduces every number.
  */
@@ -221,9 +221,9 @@ A) 4,10,6,2   B) 2,9,5,1   C) 4,12,5,4   D) 3,7,7,3`, find: "The impossible set.
     ], answer: "21", check: "Each completed I/O puts the process back in the ready queue." },
     { type: "example", id: "s4-e8", level: "gate", title: "GATE CS 2025 (forenoon), Q38 · 2023 (forenoon), Q27 · 2021 (afternoon), Q29 · two processors and the statements", file: "gate2025_fn_q38.txt", given: `2025: processors M1 and M2; bursts P1 20, P2 16, P3 25, P4 10 ms; non-preemptive; M1 priority P1 > P3 > P2 > P4; M2 priority P2 > P3 > P4 > P1. The average waiting time? A) 9.00 B) 8.75 C) 6.50 D) 7.50. 2023: which can cause starvation: A) FIFO B) Round Robin C) Priority D) SJF? 2021: which are correct: A) turnaround includes waiting B) only maximise utilisation and minimise throughput C) RR works without knowing the bursts D) preemption needs hardware support?`, find: "The three answers.", steps: [
       { say: "2025: P1 on M1 and P2 on M2 at 0; M2 frees at 16 and takes P3; M1 frees at 20 and takes P4. Waits 0, 0, 16, 20.", result: "9.00 (A)" },
-      { say: "2023: priority and SJF can starve (the bank also accepts a key with FIFO).", result: "C, D" },
+      { say: "2023: priority and SJF can starve. The official key also includes FIFO: if the process at the head never finishes (an endless loop), every process behind it waits for ever. Round robin gives every process a turn, so it cannot starve anyone.", result: "A, C, D" },
       { say: "2021: A true; B false; C true; D true (timer).", result: "A, C, D" },
-    ], answer: "A; C, D; A, C, D", check: "Turnaround = waiting + burst, so A is always true." },
+    ], answer: "A; A, C, D; A, C, D", check: "Turnaround = waiting + burst, so A is always true." },
 
     { type: "trap", wrong: "SJF always gives the smallest average waiting time.", tempting: "SJF is called optimal.", whyWrong: "SJF is optimal among non-preemptive rules for jobs that are all present. With arrivals over time, the preemptive SRTF can do better, because it can switch to a newly arrived short job. In GATE 2024 SRTF gives 6 and non-preemptive SJF 7.5 on the same processes.", rule: "SRTF is optimal overall; SJF only among non-preemptive rules.", ex: { text: "A(0,10), B(2,6), C(4,3), D(6,7): SRTF 6 against NP-SJF 7.5." } },
 
