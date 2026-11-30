@@ -156,6 +156,28 @@ int main(void) {
     { t: "ex", id: "d8-e7" },
   { t: "ex", id: "d8-e9" },
 
+    { t: "h2", text: "Counting binary search trees" },
+    { t: "p", text: "A different kind of question asks **how many**. How many different binary search trees can be built on n distinct keys? Fix the keys 1 to n. The root can be any key k; then the keys below k must all go to the left subtree and the keys above k to the right, and each side is itself any BST on its keys. So the count B(n) satisfies B(n) = B(0)B(n − 1) + B(1)B(n − 2) + … + B(n − 1)B(0), with B(0) = 1: these are the **Catalan numbers** 1, 1, 2, 5, 14, 42, 132, … , B(n) = C(2n, n) ÷ (n + 1)." },
+    { t: "fig", id: "d8c-f1" },
+    { t: "p", text: "The same number counts the **shapes of binary trees with n nodes** (unlabelled), the stack-permutations of chapter 4 and the ways to put n pairs of brackets in a legal order. If the nodes are **labelled** and any labelling is allowed, multiply by the n! ways to label each shape: n! × B(n)." },
+    { t: "p", text: "A second question asks **how many insertion orders produce one given BST**. The root must be inserted first; after that, the insertions into the left subtree and the right subtree can be interleaved in any way, as long as each subtree keeps its own order. That gives the **same product formula as counting heaps** (chapter 10): n! divided by the product, over all nodes, of the size of the subtree at that node. For the balanced tree on 1, 2, 3 it is 3! ÷ (3 × 1 × 1) = 2, matching the figure. For the perfect tree on 1 to 7 it is 7! ÷ (7 × 3 × 3 × 1 × 1 × 1 × 1) = **80**, the same 80 as the number of min-heaps on seven keys." },
+    { t: "code", text: `#include <stdio.h>
+
+static long long fact(int n) { long long r = 1; for (int i = 2; i <= n; i++) r *= i; return r; }
+static long long catalan(int n) { long long c = 1; for (int i = 0; i < n; i++) c = c * 2 * (2 * i + 1) / (i + 2); return c; }   /* C(n+1) from C(n) */
+
+static int size[8];                                          /* subtree sizes of the perfect tree of 7 nodes, in order 1..7 */
+
+int main(void) {
+    long long orders = fact(7);
+    int sizes[7] = {7, 3, 1, 1, 3, 1, 1};                    /* the root, its two children, and the four leaves */
+    for (int i = 0; i < 7; i++) orders /= sizes[i];          /* the orders that give one given shape: n! / product of subtree sizes */
+    (void)size;
+    printf("%lld %lld %lld %lld %lld\\n", catalan(3), catalan(4), catalan(5), fact(3), orders);
+    return 0;
+}`, out: "5 14 42 6 80", file: "bst_counting.c" },
+    { t: "ex", id: "d8c-e1" },
+    { t: "callout", kind: "key", text: "Number of BSTs (or binary tree shapes) on n keys: the Catalan number C(2n, n) ÷ (n + 1): 1, 2, 5, 14, 42. Insertion orders giving one BST: n! ÷ (product of all subtree sizes). The first counts trees, the second counts ways to build one tree." },
     { t: "h2", text: "How GATE asks it" },
     { t: "gate" },
     { t: "p", text: "BST questions are of five kinds: **build and measure** (insert a sequence; the depth of a key, the height, the number of leaves: example 1), **traversals** (the postorder or the position in it: examples 5 and 6), **true or false statements** about BSTs (example 4), **special shapes** (a complete BST: examples 7 and the array question) and **insertion or deletion effects** (example 8)." },
@@ -181,6 +203,18 @@ int main(void) {
     { t: "ul", items: ["BST: for every node, left subtree keys < node < right subtree keys.", "Search and insert follow one path: Θ(height). Insert adds a new leaf.", "Inorder traversal of a BST is sorted.", "Delete: leaf, one child (splice), two children (copy the inorder successor, delete it).", "Height ranges from ⌊log₂ n⌋ (balanced) to n − 1 (sorted insertion).", "A BST is fixed by its preorder; shape depends on insertion order."] },
   ],
   blocks: [
+    { type: "figure", id: "d8c-f1", caption: "All five binary search trees on the keys 1, 2, 3. Each insertion order gives exactly one tree, but a tree can come from several orders: the balanced tree comes from two of the six orders, every other shape from one.", alt: "Five frames, each a binary search tree on three keys, with the insertion orders that build it.", fig: { kind: "frames", title: "The Catalan number C(3) = 5", frames: [
+      { caption: "Shape 1: a chain going right (insertion order 1, 2, 3).", fig: { kind: "tree", root: { label: 1, kids: [null, { label: 2, kids: [null, { label: 3 }] }] } } },
+      { caption: "Shape 2: 1, then 3, with 2 on the left of 3 (order 1, 3, 2).", fig: { kind: "tree", root: { label: 1, kids: [null, { label: 3, kids: [{ label: 2 }, null] }] } } },
+      { caption: "Shape 3: a balanced tree, root 2 (orders 2, 1, 3 and 2, 3, 1: two orders).", fig: { kind: "tree", root: { label: 2, kids: [{ label: 1 }, { label: 3 }] } } },
+      { caption: "Shape 4: 3, then 1, with 2 on the right of 1 (order 3, 1, 2).", fig: { kind: "tree", root: { label: 3, kids: [{ label: 1, kids: [null, { label: 2 }] }, null] } } },
+      { caption: "Shape 5: a chain going left (insertion order 3, 2, 1).", fig: { kind: "tree", root: { label: 3, kids: [{ label: 2, kids: [{ label: 1 }, null] }, null] } } }
+    ] } },
+    { type: "example", id: "d8c-e1", level: "edge", title: "Counting trees and insertion orders (twisted: three ideas in one question)", file: "bst_counting_edge.txt", given: `Keys 1 to 7 are inserted into an empty BST in some order. (a) How many different BSTs are possible? (b) How many insertion orders give the perfect tree with root 4? (c) How many of the 7! orders give a chain (every node has one child)?`, find: "The three counts.", steps: [
+      { say: "(a) The Catalan number: C(14, 7) ÷ 8.", result: "429" },
+      { say: "(b) 7! ÷ (7 × 3 × 3 × 1 × 1 × 1 × 1) = 5040 ÷ 63.", result: "80" },
+      { say: "(c) A chain has 2 choices (left or right) at each of the 6 links, and each chain shape has exactly one insertion order: the root is the first key, the next node is the second, and so on.", result: "2⁶ = 64" },
+    ], answer: "429; 80; 64", check: "On 3 keys the four shapes with one child per node are shapes 1, 2, 4 and 5 of the figure: 2² = 4, one insertion order each." },
     { type: "example", id: "d8y-e1", level: "gate", title: "GATE CS 2020 (forenoon), Q20 · 1 mark · MCQ: post-order from a pre-order", file: "gate2020_fn_q20.txt", given: `The pre-order traversal of a BST is 15, 10, 12, 11, 20, 18, 16, 19. The post-order traversal?
 A) 10, 11, 12, 15, 16, 18, 19, 20   B) 11, 12, 10, 16, 19, 18, 20, 15   C) 20, 19, 18, 16, 15, 12, 11, 10   D) 19, 16, 18, 20, 11, 12, 10, 15`, find: "The post-order sequence.", steps: [
       { say: "Root 15; left subtree 10, 12, 11; right subtree 20, 18, 16, 19.", result: "split" },
