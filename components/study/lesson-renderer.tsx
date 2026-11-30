@@ -258,6 +258,7 @@ import { Diagram } from "@/components/study/diagram";
 import { LessonTools } from "@/components/study/lesson-tools";
 import { useLessonHighlights } from "@/components/study/lesson-highlights";
 import Link from "next/link";
+import { taggedQuestionIds } from "@/lib/study/pyq-tags";
 
 type B<T extends Block["type"]> = Extract<Block, { type: T }>;
 const card = (tint: string, extra = "") => ({ className: `card-pastel p-5 sm:p-6 ${extra}`, "data-tint": tint });
@@ -796,7 +797,7 @@ function SplitPane({ href, onClose }: { href: string; onClose: () => void }) {
 }
 
 /* ------------------------------------------------------------------ chapter */
-export function LessonRenderer({ chapter, backHref = "/study" }: { chapter: Chapter; backHref?: string }) {
+export function LessonRenderer({ chapter, backHref = "/study", chapterHref }: { chapter: Chapter; backHref?: string; chapterHref?: string }) {
   const { attach, toolbar, list, listBar, count, items } = useLessonHighlights(chapter.id);
   // the rail lists every written topic (not the chapter's summary map, which can lag behind new topics); map subtitles are kept where they line up
   const mapItems = chapter.map.kind === "strip" ? chapter.map.items : [];
@@ -1011,7 +1012,7 @@ export function LessonRenderer({ chapter, backHref = "/study" }: { chapter: Chap
         <SplitPane href={splitHref} onClose={() => setSplit(null)} />
       </>}
       </div>
-      <LessonTools lesson={`${chapter.subject}: ${chapter.title}`} section={chapter.topics.find((t) => current.startsWith(`${t.id}--`))?.title ?? chapter.topics[0]?.title ?? chapter.title} pyqTopic={chapter.pyqTopic} notes={list} notesBar={listBar} noteCount={count} noteItems={items} />
+      <LessonTools lesson={`${chapter.subject}: ${chapter.title}`} section={chapter.topics.find((t) => current.startsWith(`${t.id}--`))?.title ?? chapter.topics[0]?.title ?? chapter.title} pyqTopic={chapter.pyqTopic} pyqIds={taggedQuestionIds(chapterHref)} notes={list} notesBar={listBar} noteCount={count} noteItems={items} />
       {toolbar}
     </div>
   );

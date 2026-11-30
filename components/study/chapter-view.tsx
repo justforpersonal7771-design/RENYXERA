@@ -21,5 +21,5 @@ export function ChapterView({ chapter, href }: { chapter: WireChapter; href: str
   }, [waiting, href]);
   const ch = full ?? first;
   useEffect(() => { try { localStorage.setItem("renyxera.study.last", JSON.stringify({ href, title: `${ch.subject}: ${ch.title}` })); } catch { /* storage off */ } }, [href, ch.subject, ch.title]);
-  return <ContentGuard><FocusNote href={href} /><LessonRenderer chapter={ch} /></ContentGuard>;
+  return <ContentGuard><FocusNote href={href} /><LessonRenderer chapter={ch} chapterHref={href} /></ContentGuard>;
 }

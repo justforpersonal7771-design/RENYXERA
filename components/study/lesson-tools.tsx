@@ -52,7 +52,7 @@ function Portal({ children }: { children: ReactNode }) {
 const paperName = (ys: string) => ys.replace(/-/g, " ").replace(/\b(fn|an)\b/gi, (m) => m.toUpperCase());
 
 /** Official questions on this topic from the loaded bank (answers stay on the server until checked). */
-function useTopicPyqs(topic: RegExp) {
+function useTopicPyqs(topic: RegExp, ids: string[] | null) {
   const [list, setList] = useState<RenderableQuestion[] | null>(null);
   useEffect(() => {
     let live = true;
@@ -62,7 +62,7 @@ function useTopicPyqs(topic: RegExp) {
       const out: RenderableQuestion[] = [];
       for (const p of papers) {
         const [year, shift] = p.exam_metadata["year-shift"].split("-");
-        for (const q of p.questions) if (q.question_id.startsWith("GATE_") && topic.test(q.topic ?? "")) {
+        for (const q of p.questions) if (q.question_id.startsWith("GATE_") && (ids ? ids.includes(q.question_id) : topic.test(q.topic ?? ""))) {
           // the bank already loaded for this account may hold it (keys get merged there); otherwise build it from the CS file
           try { out.push((QuestionRepository.isReady() ? QuestionRepository.getQuestion(q.question_id) : undefined) ?? normalizeQuestion(q, { year, shift: shift ?? "" })); } catch (e) { console.warn("pyq", q.question_id, e); }
         }
@@ -70,7 +70,7 @@ function useTopicPyqs(topic: RegExp) {
       setList(out.sort((a, b) => b.year_shift.localeCompare(a.year_shift) || a.question_no - b.question_no));
     }).catch((e) => { console.warn("pyqs", e); if (live) setList([]); });
     return () => { live = false; };
-  }, [topic]);
+  }, [topic, ids]);
   return list;
 }
 
@@ -266,8 +266,8 @@ function FloatPanel({ title, icon, anchor, z, onRaise, onClose, children, tools 
 
 /* ---------------------------------------------------------------- the floating dock */
 type Win = "notes" | "pyqs" | "mentor";
-export function LessonTools({ lesson, section, pyqTopic, notes, notesBar, noteCount, noteItems = [] }: { lesson: string; section: string; pyqTopic: RegExp; notes: ReactNode; notesBar?: ReactNode; noteCount: number; noteItems?: NoteItem[] }) {
-  const pyqs = useTopicPyqs(pyqTopic);
+export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, notes, notesBar, noteCount, noteItems = [] }: { lesson: string; section: string; pyqTopic: RegExp; pyqIds?: string[] | null; notes: ReactNode; notesBar?: ReactNode; noteCount: number; noteItems?: NoteItem[] }) {
+  const pyqs = useTopicPyqs(pyqTopic, pyqIds);
   const [open, setOpen] = useState<Record<Win, boolean>>({ notes: false, pyqs: false, mentor: false });
   const [stack, setStack] = useState<Win[]>(["notes", "pyqs", "mentor"]);
   const [at, setAt] = useState<Record<Win, Anchor>>({ notes: null, pyqs: null, mentor: null });
