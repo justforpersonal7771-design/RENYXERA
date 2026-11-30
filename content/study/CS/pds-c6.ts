@@ -96,6 +96,20 @@ int main(void) {
     { t: "trap", i: 1 },
     { t: "callout", kind: "warning", text: "If a question does not say in which order arguments are evaluated and the answer depends on it, no single answer is correct. When it does say, follow it exactly." },
 
+    { t: "h2", text: "Prototypes: what the compiler knows about a call" },
+    { t: "p", text: "A **prototype** (`double half(int n);`) tells the compiler the types of the parameters and of the result **before** the call. With it, the call `half(5)` converts the argument to the parameter type and uses the right return type. Without one, an old compiler **assumes** the function returns `int`, and the arguments are passed with only the default promotions; a function that really returns `double` then gives garbage, and `f(2)` for a `double` parameter passes an `int`, not 2.0. Modern compilers reject a call to an undeclared function, so GATE questions that mention a missing prototype are really about this mismatch." },
+    { t: "p", text: "Put the prototype (or the whole definition) **above** `main`. With `void` in the list, `int f(void)` says the function takes **no** arguments; an empty list `int f()` in older C means 'unspecified', and the compiler does not check the calls." },
+    { t: "code", text: `#include <stdio.h>
+
+double half(int n);                    /* the prototype: int in, double out */
+
+int main(void) {
+    printf("%.1f\\n", half(5));        /* 5 is converted to the parameter type, the result is a double */
+    return 0;
+}
+
+double half(int n) { return n / 2.0; }`, out: "2.5", file: "prototype.c" },
+    { t: "callout", kind: "key", text: "Declare before use: a prototype fixes the parameter types (arguments are converted) and the return type. Missing, an old compiler assumes int, and a double result is read wrongly." },
     { t: "h2", text: "How GATE asks it" },
     { t: "gate" },
     { t: "h3", text: "GATE 2025 (afternoon), Q63: nested calls in a loop" },

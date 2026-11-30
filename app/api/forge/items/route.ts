@@ -28,6 +28,26 @@ export async function GET(req: NextRequest) {
   const db = createServiceRoleClient();
   const branch = await getUserBranch(db, userId);
 
+  // A lesson's Forge practice: the released items tied to one chapter (study_book + study_chapter, migration 0069).
+  if (req.nextUrl.searchParams.get("set") === "chapter") {
+    const book = req.nextUrl.searchParams.get("book") ?? "";
+    const chapter = req.nextUrl.searchParams.get("chapter") ?? "";
+    if (!/^[a-z0-9-]{1,32}$/.test(book) || !/^[a-z0-9-]{1,32}$/.test(chapter)) return NextResponse.json({ error: "Bad chapter." }, { status: 400 });
+    let cq = db.from("forge_items")
+      .select("id, subject, topic, kind, difficulty, question_type, marks, question_text, options, images, release_at")
+      .eq("branch", branch).eq("status", "approved").eq("mock_only", false).eq("study_book", book).eq("study_chapter", chapter)
+      .lte("release_at", new Date().toISOString());
+    if (!rules.hardX) cq = cq.neq("difficulty", "X");
+    if (rules.questions && !rules.archive) cq = cq.gte("release_at", new Date(Date.now() - 7 * 86_400_000).toISOString());
+    const { data: rows, error: cerr } = await cq.order("difficulty").order("id").limit(60);
+    if (cerr) return NextResponse.json({ items: [], locked: 0, tier: ent.tier }, { headers: { "Cache-Control": "private, no-store" } });
+    const all = rows ?? [];
+    if (rules.questions) return NextResponse.json({ items: all, locked: 0, tier: ent.tier }, { headers: { "Cache-Control": "private, no-store" } });
+    // Free: only the taster questions in full; the rest are counted, never sent.
+    const taster = new Set(await teaserIds(db, branch, rules.teaser));
+    const open = all.filter((r: { id: string }) => taster.has(r.id));
+    return NextResponse.json({ items: open, locked: all.length - open.length, tier: ent.tier }, { headers: { "Cache-Control": "private, no-store" } });
+  }
   if (!rules.questions) {
     // Free is not blocked: the 10 taster questions in full, plus the other released questions as locked cards (no text, no options).
     const ids = await teaserIds(db, branch, rules.teaser);

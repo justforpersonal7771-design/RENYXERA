@@ -258,7 +258,7 @@ import { Diagram } from "@/components/study/diagram";
 import { LessonTools } from "@/components/study/lesson-tools";
 import { useLessonHighlights } from "@/components/study/lesson-highlights";
 import Link from "next/link";
-import { taggedQuestionIds } from "@/lib/study/pyq-tags";
+import { chapterTagKey, taggedQuestionIds } from "@/lib/study/pyq-tags";
 
 type B<T extends Block["type"]> = Extract<Block, { type: T }>;
 const card = (tint: string, extra = "") => ({ className: `card-pastel p-5 sm:p-6 ${extra}`, "data-tint": tint });
@@ -1012,7 +1012,7 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref }: { 
         <SplitPane href={splitHref} onClose={() => setSplit(null)} />
       </>}
       </div>
-      <LessonTools lesson={`${chapter.subject}: ${chapter.title}`} section={chapter.topics.find((t) => current.startsWith(`${t.id}--`))?.title ?? chapter.topics[0]?.title ?? chapter.title} pyqTopic={chapter.pyqTopic} pyqIds={taggedQuestionIds(chapterHref)} notes={list} notesBar={listBar} noteCount={count} noteItems={items} />
+      <LessonTools lesson={`${chapter.subject}: ${chapter.title}`} section={chapter.topics.find((t) => current.startsWith(`${t.id}--`))?.title ?? chapter.topics[0]?.title ?? chapter.title} pyqTopic={chapter.pyqTopic} pyqIds={taggedQuestionIds(chapterHref)} forgeKey={chapterTagKey(chapterHref)} notes={list} notesBar={listBar} noteCount={count} noteItems={items} />
       {toolbar}
     </div>
   );

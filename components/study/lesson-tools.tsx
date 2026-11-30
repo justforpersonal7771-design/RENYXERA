@@ -28,6 +28,7 @@ import { MentorLogo } from "@/components/brand/mentor-logo";
 import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
 import { NatInput } from "@/components/exam/nat-input";
 import { useDataStore } from "@/store/use-data-store";
+import { ForgeModal, ForgeSection, useForgeChapter, type ForgeItem } from "@/components/study/forge-lesson";
 import { QuestionRepository } from "@/lib/repository/question-repository";
 import { ensureAnswers } from "@/lib/repository/answer-keys";
 import { isResponseCorrect } from "@/lib/grading";
@@ -266,12 +267,13 @@ function FloatPanel({ title, icon, anchor, z, onRaise, onClose, children, tools 
 
 /* ---------------------------------------------------------------- the floating dock */
 type Win = "notes" | "pyqs" | "mentor";
-export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, notes, notesBar, noteCount, noteItems = [] }: { lesson: string; section: string; pyqTopic: RegExp; pyqIds?: string[] | null; notes: ReactNode; notesBar?: ReactNode; noteCount: number; noteItems?: NoteItem[] }) {
+export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey = null, notes, notesBar, noteCount, noteItems = [] }: { lesson: string; section: string; pyqTopic: RegExp; pyqIds?: string[] | null; forgeKey?: { book: string; chapter: string } | null; notes: ReactNode; notesBar?: ReactNode; noteCount: number; noteItems?: NoteItem[] }) {
   const pyqs = useTopicPyqs(pyqTopic, pyqIds);
   const [open, setOpen] = useState<Record<Win, boolean>>({ notes: false, pyqs: false, mentor: false });
   const [stack, setStack] = useState<Win[]>(["notes", "pyqs", "mentor"]);
   const [at, setAt] = useState<Record<Win, Anchor>>({ notes: null, pyqs: null, mentor: null });
   const [q, setQ] = useState<RenderableQuestion | null>(null);
+  const [fq, setFq] = useState<ForgeItem | null>(null);
   const raise = (w: Win) => setStack((s) => (s[s.length - 1] === w ? s : [...s.filter((x) => x !== w), w]));
   const z = (w: Win) => 290 + stack.indexOf(w);
   const toggle = (w: Win, el: HTMLElement) => {
@@ -293,6 +295,7 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, notes, n
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [stack, open]);
+  const forge = useForgeChapter(forgeKey, open.pyqs);
   const twoMark = pyqs?.filter((x) => x.marks === 2).length ?? 0;
   const focusOn = useFocusStore((s) => s.on);
   const btn = "flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] shadow-[0_10px_30px_-12px_rgba(0,0,0,.35)] transition-transform hover:-translate-y-0.5 active:translate-y-0";
@@ -315,6 +318,7 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, notes, n
                 ))}
               </ul>
             )}
+            <ForgeSection data={forge} onOpen={setFq} />
           </FloatPanel>
         )}
       </AnimatePresence>
@@ -328,6 +332,7 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, notes, n
       <VirtualCalculator open={calc} onClose={() => setCalc(false)} anchor="bottom" />
       <MentorWindow open={open.mentor} onClose={() => close("mentor")} lesson={lesson} section={section} notes={noteItems} anchor={at.mentor} z={z("mentor")} onRaise={() => raise("mentor")} />
       <PyqModal q={q} onClose={() => setQ(null)} />
+      <ForgeModal key={fq?.id ?? "none"} q={fq} onClose={() => setFq(null)} />
     </Portal>
   );
 }

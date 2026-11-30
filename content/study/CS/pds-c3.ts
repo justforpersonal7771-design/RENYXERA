@@ -110,6 +110,21 @@ int main(void) {
     { t: "p", text: "C does not say in which order the operands of most operators are evaluated, and it forbids changing a variable twice, or changing it and reading it, between two sequence points. An expression such as `i = i++ + ++i` or `n = m++ + ++m` has **undefined behaviour**: the compiler may produce any value, and a question that depends on it has no single answer. The only operators that fix an order are `&&`, `||`, `?:` and the comma." },
     { t: "callout", kind: "warning", text: "If a question changes the same variable twice in one expression (`a[i] = i++`, `x = x++ + 1`, `f(i++, i++)`), the answer is undefined: do not give one number." },
 
+    { t: "h2", text: "Lvalues and rvalues: what can stand on the left of =" },
+    { t: "p", text: "An **lvalue** is an expression that names a place in memory: a variable, `*p`, `a[i]`, `s.field`. An assignment, `++`, `--` and `&` all need an lvalue, because they act on the place and not only on the value. An **rvalue** is just a value: `5`, `x + 1`, `f(3)`, `x++`. That is why `5 = x;`, `(x + 1)++` and `&(x + 1)` are compile errors (\"lvalue required\"), while `*p = 7;` and `a[2] = 9;` are fine." },
+    { t: "p", text: "Two useful consequences. The result of the **postfix** `x++` is a value (the old x), so `x++ ++` is an error, and `x++ = 3` is too. And `*p` is an lvalue whatever the pointer points to, so `(*p)++` changes the variable that `p` points at, which is a favourite GATE line." },
+    { t: "code", text: `#include <stdio.h>
+
+int main(void) {
+    int x = 5, a[3] = {1, 2, 3};
+    int *p = &x;
+    *p = 7;                 /* *p names x: an lvalue */
+    (*p)++;                 /* changes x itself */
+    a[2] = a[0] + a[1];     /* a[2] is an lvalue; the sum is an rvalue */
+    printf("%d %d %d\\n", x, *p, a[2]);
+    return 0;
+}`, out: "8 8 3", file: "lvalue.c" },
+    { t: "callout", kind: "key", text: "Left of =, and the operand of ++, -- and &: an lvalue only (variable, *p, a[i], s.f). A value such as 5, x + 1, f() or x++ is not." },
     { t: "h2", text: "How GATE asks it" },
     { t: "gate" },
     { t: "h3", text: "GATE 2017 (afternoon), Q58: prefix and postfix" },

@@ -113,6 +113,36 @@ int main(void) {
     { t: "fig", id: "c8-f3" },
     { t: "callout", kind: "shortcut", text: "Calls in the order made = pre-order of the activation tree. Returns in the order they happen = post-order. These two facts answer any question about the order of calls and returns." },
 
+    { t: "h2", text: "Recursion on a tree: the print line decides the order" },
+    { t: "p", text: "A function that calls itself on `p->left` and `p->right` visits a binary tree. Where the **print** sits relative to the two calls fixes the order. Before the calls: **pre-order** (node, left, right). Between them: **in-order**. After both: **post-order** (left, right, node), the order in which a node can use the answers of its children. When the function also **returns a value** (a sum, a height, a count) and prints it after the calls, the printed values are the sums of whole subtrees, and the last number printed is the answer for the root." },
+    { t: "fig", id: "c8-f8" },
+    { t: "code", text: `#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node { int val; struct node *left, *right; } node;
+
+static node *make(int v, node *l, node *r) {
+    node *p = malloc(sizeof *p);
+    p->val = v; p->left = l; p->right = r;
+    return p;
+}
+
+int foo(node *p) {
+    int retval;
+    if (p == NULL) return 0;
+    retval = p->val + foo(p->left) + foo(p->right);   /* the children are finished before this line */
+    printf("%d ", retval);                            /* so the print comes after both calls: post-order */
+    return retval;
+}
+
+int main(void) {
+    node *t = make(10, make(5, make(3, NULL, NULL), make(8, NULL, NULL)), make(11, NULL, make(13, NULL, NULL)));
+    foo(t);
+    printf("\\n");
+    return 0;
+}`, out: "3 8 16 13 24 50", file: "tree_recursion.c" },
+    { t: "p", text: "Three things to check in such a question. **The picture**: read each node and its children from the figure, and note a missing child (11 has no left child: that call returns 0 at once and prints nothing). **The base case**: `p == NULL` returns before the print, so empty subtrees print nothing and add 0. **The type of the value**: `retval` is the node value plus the two returned sums, so a printed number is the **sum of the whole subtree** (16 = 5 + 3 + 8, not 5 + 8)." },
+    { t: "ex", id: "c8-e13" },
     { t: "h2", text: "How GATE asks it" },
     { t: "gate" },
     { t: "p", text: "Twelve questions have been asked, in five groups. Each is explained below, with how marks are lost. Several are fragments of code without a `main`, and they were checked by running them inside a test program." },
@@ -199,6 +229,17 @@ int main(void) {
     { t: "ul", items: ["A recursive function needs a base case and a recursive case that gets closer to it. Without either, it never stops (stack overflow).", "Each call has its own frame; frames pile up on the way down and are removed on the way back.", "Statements before the call run in call order, statements after it in reverse order.", "A double recursion makes a call tree; count its nodes to count the calls. A division by a constant makes a chain.", "A static or global variable is one box shared by all calls, and it is not reset.", "The sequence of calls is the pre-order and the sequence of returns the post-order of the activation tree.", "Work backwards for \"smallest n such that …\" questions, and look for reachable base cases first."] },
   ],
   blocks: [
+    { type: "figure", id: "c8-f8", caption: "GATE 2023 FN Q47: the tree and the order in which foo prints. A value is printed only after the calls on both children have returned, so the leaves print first and the root last.", alt: "Five frames of a binary tree with root 10, showing which node prints at each step.", fig: { kind: "frames", title: "Recursion over a tree: print after the calls", frames: [
+      { caption: "foo(10) starts. It calls foo(5), which calls foo(3). The children of 3 are NULL, so both return 0: the line retval = 3 + 0 + 0 runs and prints 3.", fig: { kind: "tree", root: { label: 10, kids: [{ label: 5, kids: [{ label: "3: prints 3" }, { label: 8 }] }, { label: 11, kids: [null, { label: 13 }] }] } } },
+      { caption: "Back in foo(5): the left call returned 3. Now foo(8) runs the same way and prints 8.", fig: { kind: "tree", root: { label: 10, kids: [{ label: 5, kids: [{ label: 3 }, { label: "8: prints 8" }] }, { label: 11, kids: [null, { label: 13 }] }] } } },
+      { caption: "Both children of 5 are done: retval = 5 + 3 + 8 = 16, printed. Only now does 5 print.", fig: { kind: "tree", root: { label: 10, kids: [{ label: "5: prints 16", kids: [{ label: 3 }, { label: 8 }] }, { label: 11, kids: [null, { label: 13 }] }] } } },
+      { caption: "foo(11): its left child is NULL (returns 0); the right child 13 prints 13; then 11 prints 11 + 0 + 13 = 24.", fig: { kind: "tree", root: { label: 10, kids: [{ label: 5, kids: [{ label: 3 }, { label: 8 }] }, { label: "11: prints 24", kids: [null, { label: "13: prints 13" }] }] } } },
+      { caption: "Last, the root: 10 + 16 + 24 = 50 is printed. The output is 3 8 16 13 24 50.", fig: { kind: "tree", root: { label: "10: prints 50", kids: [{ label: 5, kids: [{ label: 3 }, { label: 8 }] }, { label: 11, kids: [null, { label: 13 }] }] } } }
+    ] } },
+    { type: "example", id: "c8-e13", level: "gate", title: "GATE CS 2023 (forenoon), Q47 · 2 marks · MCQ: the output of a tree recursion", file: "gate2023_fn_q47.txt", given: `foo returns p->val + foo(p->left) + foo(p->right) and prints that value after the calls. The tree: root 10; left child 5 with children 3 and 8; right child 11 with only a right child 13. The output? A) 3 8 5 13 11 10   B) 3 5 8 10 11 13   C) 3 8 16 13 24 50   D) 3 16 8 50 24 13`, find: "The printed sequence.", steps: [
+      { say: "The print comes after both calls, so the order is post-order: 3, 8, 5, 13, 11, 10.", result: "post-order" },
+      { say: "Each node prints its own value plus the sums of its subtrees: 3; 8; 5 + 3 + 8; 13; 11 + 0 + 13; 10 + 16 + 24.", result: "3, 8, 16, 13, 24, 50" },
+    ], answer: "C", check: "Option A is the plain post-order of the values, which forgets that retval accumulates; option B is the sorted values; option D is a pre-order guess. The program prints 3 8 16 13 24 50." },
     { type: "figure", id: "c8-f1", caption: "fact(3): frames pile up on the way down and the values are multiplied on the way back.", alt: "Frames of fact(3): fact(3), fact(2), fact(1) on the way down, then returns 1, 2 and 6.", fig: { kind: "frames", title: "fact(3)", frames: [
       { caption: "main calls fact(3). A frame with n = 3.", fig: { kind: "stackframe", frames: [{ title: "fact", tone: "hl", rows: [{ name: "n", value: 3 }] }, { title: "main", rows: [{ name: "result", value: "?" }] }] } },
       { caption: "fact(3) calls fact(2); fact(2) calls fact(1). Three frames are waiting.", fig: { kind: "stackframe", frames: [{ title: "fact", tone: "hl", rows: [{ name: "n", value: 1 }] }, { title: "fact", rows: [{ name: "n", value: 2 }] }, { title: "fact", rows: [{ name: "n", value: 3 }] }, { title: "main", rows: [{ name: "result", value: "?" }] }] } },

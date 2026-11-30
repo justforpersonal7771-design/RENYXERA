@@ -17,3 +17,11 @@ export function taggedQuestionIds(href: string | undefined): string[] | null {
   const row = ch?.tag ?? ch?.id;
   return Object.entries(TAGS.map).filter(([, r]) => r === row).map(([q]) => q);
 }
+
+/** The book id and tag key of a chapter page, used to ask for its Forge practice questions. */
+export function chapterTagKey(href: string | undefined): { book: string; chapter: string } | null {
+  if (!href) return null;
+  const book = CS_SHELF.find((b) => b.chapters.some((c) => c.href === href));
+  const ch = book?.chapters.find((c) => c.href === href);
+  return book && ch ? { book: book.id, chapter: ch.tag ?? ch.id } : null;
+}

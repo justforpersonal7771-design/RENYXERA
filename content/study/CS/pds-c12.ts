@@ -105,6 +105,21 @@ int main(void) {
     { t: "callout", kind: "note", text: "The library function `memmove` copies correctly when the two regions overlap, and copies the null if you ask for one more byte; `strcpy` on overlapping strings is undefined." },
     { t: "trap", i: 3 },
 
+    { t: "h2", text: "memcpy, memmove and memset: copying raw bytes" },
+    { t: "p", text: "`memcpy(dst, src, n)` copies `n` **bytes** and is only defined when the two blocks do **not overlap**. `memmove(dst, src, n)` copies as if through a temporary buffer, so it is correct for overlapping blocks. `memset(p, c, n)` sets `n` bytes to the value `c`. None of them looks for a zero byte: `n` alone decides how much is copied, so a string copied this way needs its terminator included in `n` (or written afterwards)." },
+    { t: "p", text: "Overlap is the trap. To shift the first four characters of \"abcdef\" two places to the right, `memmove(s + 2, s, 4)` gives \"ababcd\". A forward copy loop would overwrite `s[2]` before reading it and would give \"ababab\"; this is what `memcpy` may do on an overlap, and its result is **undefined**." },
+    { t: "code", text: `#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char s[] = "abcdef";
+    char t[] = "hello";
+    memmove(s + 2, s, 4);          /* overlapping blocks: memmove is the safe one */
+    memset(t, 'x', 3);             /* three bytes set to 'x' */
+    printf("%s %s\\n", s, t);
+    return 0;
+}`, out: "ababcd xxxlo", file: "memmove.c" },
+    { t: "callout", kind: "key", text: "memcpy: no overlap allowed. memmove: overlap allowed. memset: n bytes to one value. The count n is in bytes and no zero byte stops it." },
     { t: "h2", text: "How GATE asks it" },
     { t: "gate" },
     { t: "h3", text: "GATE 2025 (afternoon), Q19: copying a string onto itself" },

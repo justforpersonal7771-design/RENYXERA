@@ -317,3 +317,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** I had flagged 11 keys for the owner. The repo's own key file settles them.
 - **Result:** 10 match my working (OS 2021 AN Q13 A,B,C; 2022 FN Q63 153; 2025 FN Q51 65468; 2020 FN Q37 154.5-155.5; DB 2026 FN Q31 A,B,C; 2026 AN Q46 A; 2025 AN Q54 A,C,D; 2025 AN Q57 33; 2017 FN Q39 D; 2020 FN Q12 A).
 - **Fixed:** OS 2023 FN Q27 key is A, C, D (FIFO included: a process that never finishes starves the queue behind it); the book said C, D. Edited os-v2-s4.ts.
+
+## L-059 · 30 Nov 2026 · All 975 PYQs tagged; Forge in the lesson panel; C gaps
+- **Tagging:** 975 of 975 tagged (script tag-pyqs-theory.py and tag-pyqs-rest.py, keyword rules on the question text, topic label as the base). One question (2023 FN Q47) had subject C but a DS tag, so DS Contents and panel disagreed; retagged to the C row c2 and worked in C8 (tree recursion, prints 3 8 16 13 24 50).
+- **Shared row ids:** `hash` (Algo and DS) and `logic` (DM and Analytical) shared one tag key, so a chapter panel could list another book's questions. Rows now take an optional `tag` (catalog.ts); map keys algo-hash and numrel.
+- **Forge lesson panel:** migration 0069 adds forge_items.study_book and study_chapter (226 of 330 items mapped by topic label); API `/api/forge/items?set=chapter&book=&chapter=`; list and answer dialog in the PYQs window (components/study/forge-lesson.tsx). Free sees the taster only plus a count; nothing redirects to the Test Centre.
+- **Flashcards (Forge):** maths was shown as raw TeX; fixed with a shared ForgeText. The screen asked for 60 items; now up to 400. Count chips on the subject, difficulty and card-set choices.
+- **C book:** lvalues (C3), prototypes (C6), memcpy/memmove/memset (C12), self-referential structures (C14): four programs checked by chapter-check.

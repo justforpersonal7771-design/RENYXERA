@@ -111,6 +111,19 @@ int main(void) {
     { t: "fig", id: "c14-f2" },
     { t: "p", text: "This is the trick in the GATE question: a structure of three `char` members, with no padding, so that the bytes are `x`, `y` and `z` in order, and `(char *)q + 1` is the address of the member `y`." },
 
+    { t: "h2", text: "Self-referential structures: a structure that points to its own kind" },
+    { t: "p", text: "A structure cannot contain **itself** (its size would be infinite), but it can contain a **pointer to its own type**. `struct node { int d; struct node *next; };` is the shape of every linked list, tree and graph in the Data Structures book: each node holds data and the address of another node. The name `struct node` is already known inside its own braces, which is why the pointer member is allowed; a `typedef` name is not yet defined there, so the member must still be written `struct node *next`." },
+    { t: "p", text: "For the size, count the **padding** as in the rest of this chapter: on a machine with a 4-byte `int` and an 8-byte pointer aligned to 8, `d` takes 4 bytes, 4 bytes of padding follow, and the pointer takes 8. `sizeof(struct node)` is **16**, not 12." },
+    { t: "code", text: `#include <stdio.h>
+
+struct node { int d; struct node *next; };
+
+int main(void) {
+    struct node b = {2, NULL}, a = {1, &b};
+    printf("%zu %d\\n", sizeof(struct node), a.next->d);   /* a.next points to b */
+    return 0;
+}`, out: "16 2", file: "self_ref.c" },
+    { t: "callout", kind: "key", text: "A structure may hold a pointer to its own type, never itself. That pointer is what links nodes. Size = members plus padding (4 + 4 + 8 = 16 here)." },
     { t: "h2", text: "How GATE asks it" },
     { t: "gate" },
     { t: "h3", text: "GATE 2018 (forenoon), Q12: a struct read as bytes" },
