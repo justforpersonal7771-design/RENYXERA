@@ -19,6 +19,7 @@ import { ensureAnswers } from "@/lib/repository/answer-keys";
 import { FORGE_ITEMS } from "@/lib/preview/sample-data";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
 import { Segmented } from "@/components/ui/folder-tabs";
+import { ForgeText } from "@/components/forge/forge-text";
 import { UPCOMING } from "@/lib/preview/features";
 import { getCurrentBranch } from "@/lib/branch/current";
 import { BranchSoon } from "@/components/branch/branch-soon";
@@ -41,6 +42,8 @@ const writeSR = (s: SR) => { try { localStorage.setItem(SR_KEY, JSON.stringify(s
 const diffOf = (d?: string): "E" | "M" | "H" => (/easy/i.test(d ?? "") ? "E" : /hard/i.test(d ?? "") ? "H" : "M");
 const shuffle = <T,>(a: T[], seed: number) => { const r = [...a]; let s = seed; for (let i = r.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 
+const Cnt = ({ n }: { n: number }) => <span className="fc-n">{n}</span>;
+
 export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: RenderableQuestion[]; ai: RenderableQuestion[] }) {
   const reduce = useReducedMotion();
   const [subject, setSubject] = useState("all");
@@ -55,7 +58,7 @@ export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: Rend
   const [keys, setKeys] = useState<Record<string, { answer: string; solution?: ForgeCard["solution"] }>>({});
   useEffect(() => {
     if (!FORGE_LIVE || (source !== "forge" && source !== "mix")) return; let off = false;
-    fetch("/api/forge/items?set=practice").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j: { items: { id: string; subject: string; topic: string; difficulty: string; question_type: "MCQ" | "MSQ" | "NAT"; question_text: string; options: { option_id: string; text: string }[] }[] }) => {
+    fetch("/api/forge/items?set=practice&limit=400").then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j: { items: { id: string; subject: string; topic: string; difficulty: string; question_type: "MCQ" | "MSQ" | "NAT"; question_text: string; options: { option_id: string; text: string }[] }[] }) => {
       if (!off) setLive({ state: "ready", cards: (j.items ?? []).map((r) => ({ id: r.id, subject: r.subject, topic: r.topic, difficulty: diffOf(r.difficulty), type: r.question_type, text: r.question_text, options: r.options?.length ? r.options.map((o) => o.text) : undefined })) });
     }).catch(() => { if (!off) setLive({ cards: [], state: "error" }); });
     return () => { off = true; };
@@ -77,6 +80,19 @@ export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: Rend
     // sr deliberately read only when the deck is (re)built, so cards don't jump while you answer
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [all, subject, diff, mode, seed, onlyIds]);
+  // How many cards each choice would give, with the other filters applied, so a choice is never a blind guess.
+  const counts = useMemo(() => {
+    const inSub = all.filter((c) => subject === "all" || c.subject === subject);
+    const inDiff = inSub.filter((c) => diff === "all" || c.diff === diff);
+    const byDiff = all.filter((x) => diff === "all" || x.diff === diff);
+    const bySubject: Record<string, number> = {};
+    for (const c of byDiff) bySubject[c.subject] = (bySubject[c.subject] ?? 0) + 1;
+    return {
+      bySubject, allSubjects: byDiff.length,
+      diff: { all: inSub.length, E: inSub.filter((c) => c.diff === "E").length, M: inSub.filter((c) => c.diff === "M").length, H: inSub.filter((c) => c.diff === "H").length },
+      due: inDiff.filter((c) => sr[c.id] && sr[c.id].due <= now).length, fresh: inDiff.filter((c) => !sr[c.id]).length, every: inDiff.length,
+    };
+  }, [all, subject, diff, sr, now]);
   const dueCount = useMemo(() => all.filter((c) => sr[c.id] && sr[c.id].due <= now).length, [all, sr, now]);
 
   const [i, setI] = useState(0);
@@ -93,7 +109,7 @@ export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: Rend
   // Options and type for the current card (bank questions render their own AST; Forge has plain text).
   const qType = card?.kind === "forge" ? card.forge!.type : (card?.q?.question_type ?? "MCQ");
   const opts: { id: string; correct: boolean; node: React.ReactNode }[] = !card ? [] : card.kind === "forge"
-    ? (card.forge!.options ?? []).map((o, k) => ({ id: "ABCD"[k], correct: (card.forge!.answer ?? "").split(",").map((x) => x.trim()).includes("ABCD"[k]), node: o }))
+    ? (card.forge!.options ?? []).map((o, k) => ({ id: "ABCD"[k], correct: (card.forge!.answer ?? "").split(",").map((x) => x.trim()).includes("ABCD"[k]), node: <ForgeText text={o} inline /> }))
     : ((card.q!.options ?? []) as Opt[]).map((o) => ({ id: o.option_id, correct: !!o.is_correct, node: o.contentAst ? <AstNodeRenderer nodes={o.contentAst} /> : null }));
   const natOk = (() => {
     const v = Number(nat); if (!nat.trim() || Number.isNaN(v)) return false;
@@ -148,9 +164,9 @@ export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: Rend
 
   const filters = (
     <div className="flex flex-wrap items-center gap-3">
-      <CustomDropdown value={subject} onChange={(v) => { setSubject(v); restart(); }} options={[{ label: "All subjects", value: "all" }, ...subjects.map((s) => ({ label: s, value: s }))]} className="w-60 text-sm" />
-      <Segmented label="Difficulty" value={diff} onChange={(v) => { setDiff(v); restart(); }} options={[{ id: "all", label: "All" }, { id: "E", label: "Easy" }, { id: "M", label: "Medium" }, { id: "H", label: "Hard" }]} />
-      <Segmented label="Which cards" value={mode} onChange={(v) => { setMode(v); restart(); }} options={[{ id: "due", label: `Due first${dueCount ? ` (${dueCount})` : ""}` }, { id: "new", label: "New only" }, { id: "all", label: "All" }]} />
+      <CustomDropdown value={subject} onChange={(v) => { setSubject(v); restart(); }} options={[{ label: "All subjects", value: "all", count: counts.allSubjects }, ...subjects.map((s) => ({ label: s, value: s, count: counts.bySubject[s] ?? 0 }))]} className="w-72 text-sm" listWidth={360} />
+      <Segmented label="Difficulty" value={diff} onChange={(v) => { setDiff(v); restart(); }} options={[{ id: "all", label: <>All<Cnt n={counts.diff.all} /></> }, { id: "E", label: <>Easy<Cnt n={counts.diff.E} /></> }, { id: "M", label: <>Medium<Cnt n={counts.diff.M} /></> }, { id: "H", label: <>Hard<Cnt n={counts.diff.H} /></> }]} />
+      <Segmented label="Which cards" value={mode} onChange={(v) => { setMode(v); restart(); }} options={[{ id: "due", label: <>Due first<Cnt n={counts.due} /></> }, { id: "new", label: <>New only<Cnt n={counts.fresh} /></> }, { id: "all", label: <>All<Cnt n={counts.every} /></> }]} />
       <button type="button" onClick={() => restart()} className="pill-soft"><Shuffle className="h-4 w-4" /> Shuffle</button>
     </div>
   );
@@ -207,7 +223,7 @@ export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: Rend
         className="card-pastel w-full p-5 sm:p-7" data-tint={checked ? (isRight ? "mint" : "rose") : "sky"}>
         <p className="text-xs font-semibold text-[var(--text-secondary)]">{card.subject} · {card.topic} · {{ E: "Easy", M: "Medium", H: "Hard" }[card.diff]} · {qType}</p>
         <div className="mt-3 text-[var(--text-primary)] leading-relaxed">
-          {card.kind === "forge" ? <p>{card.forge!.text}</p> : <AstNodeRenderer nodes={card.q!.contentAst} />}
+          {card.kind === "forge" ? <div><ForgeText text={card.forge!.text} /></div> : <AstNodeRenderer nodes={card.q!.contentAst} />}
         </div>
         {opts.length > 0 && (
           <div className="mt-4 grid gap-2.5 md:grid-cols-2" role={qType === "MSQ" ? "group" : "radiogroup"} aria-label="Options">

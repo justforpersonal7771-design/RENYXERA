@@ -2656,3 +2656,15 @@ select:not([multiple]):not([size]):disabled { opacity: .6; }
 
 /* Long chapters: topics far from the screen skip style, layout and paint (content-visibility), so scrolling near the end of a book stays smooth. */
 .study-lesson [data-topic] { content-visibility: auto; contain-intrinsic-size: auto 1400px; }
+
+/* Counts: a small chip that borrows the text colour, so it reads in light, dark, active and idle states alike. */
+.fc-n, .dd-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.5em; height: 1.45em; padding: 0 .45em; margin-left: .5em;
+  border-radius: 999px; font-size: .78em; font-weight: 700; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, currentColor 13%, transparent);
+  color: inherit; opacity: .92;
+}
+.dd-count { margin-left: 0; font-size: 11px; }
+.dd-count.is-zero { opacity: .45; }

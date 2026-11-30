@@ -9,6 +9,8 @@ interface Option {
   label: string;
   value: string;
   subLabel?: string;
+  /** A count shown as a chip at the right of the row (and on the closed button). */
+  count?: number;
   /** Shown but not selectable (e.g. "Coming soon" branches). */
   disabled?: boolean;
 }
@@ -99,6 +101,7 @@ export function CustomDropdown({ options, value, onChange, placeholder = "Select
         <span className={`block truncate ${!selectedOption ? "text-[var(--text-muted)]" : "text-[var(--text-primary)] font-medium"}`}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
+        {selectedOption?.count !== undefined && <span className="dd-count ml-2 shrink-0">{selectedOption.count}</span>}
         <ChevronDown className={`w-4 h-4 transition-all duration-200 ${isOpen ? "rotate-180 text-violet-500" : "text-[var(--text-secondary)]"}`} />
       </button>
 
@@ -155,7 +158,8 @@ export function CustomDropdown({ options, value, onChange, placeholder = "Select
                         </span>
                       )}
                     </div>
-                    {isSelected && <Check className="w-4 h-4 text-violet-500 shrink-0" />}
+                    {option.count !== undefined && <span className={`dd-count ml-3 shrink-0 ${option.count === 0 ? "is-zero" : ""}`}>{option.count}</span>}
+                    {isSelected && <Check className="w-4 h-4 text-violet-500 shrink-0 ml-2" />}
                   </li>
                 );
               })}

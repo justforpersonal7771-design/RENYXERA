@@ -55,7 +55,7 @@ export async function GET(req: NextRequest) {
       // Plus: the last 7 days of released items only (archive is Pro).
       q = q.gte("release_at", new Date(Date.now() - 7 * 86_400_000).toISOString());
     }
-    q = q.order("release_at", { ascending: false }).limit(60);
+    q = q.order("release_at", { ascending: false }).limit(Math.min(Math.max(Number(req.nextUrl.searchParams.get("limit")) || 60, 1), 400));
   }
   const { data, error } = await q;
   if (error) return NextResponse.json({ error: "Forge is not available yet." }, { status: 503 });
