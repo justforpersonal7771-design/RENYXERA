@@ -135,10 +135,50 @@ int main(void) {
     { t: "h4", text: "Where students lose marks" },
     { t: "ul", items: ["Checking only parent against the first child, or only adjacent items.", "Treating a heap as a BST, or expecting the array to be sorted.", "Sifting down towards the larger child in a min-heap.", "Using 0-based formulas for a 1-based array, or the reverse.", "Saying build-heap is Θ(n log n); it is Θ(n)."] },
 
+    { t: "h2", text: "More real GATE questions, each explained" },
+    { t: "h4", text: "GATE 2024 (forenoon), Q42: the first three elements of a heapified array" },
+    { t: "p", text: "An array of ten numbers is **heapified** and the question asks for the first three elements of the result. Heapify here means the bottom-up build of a **max-heap** (the options start with the largest value, 131). Start at the last internal node, index 5 (1-based), and sift each node down, moving to index 1." },
+    { t: "fig", id: "d10x-f1" },
+    { t: "ex", id: "d10x-e1" },
+    { t: "p", text: "**What it tests.** Doing the build in the right order: indices n/2 down to 1, each one sifted down fully before moving to the one before it. Marks are lost by building top-down (inserting one at a time), which gives a different array." },
+    { t: "h4", text: "Three questions about where the extreme elements sit" },
+    { t: "p", text: "Three short questions use the same fact: in a heap of n elements the **leaves are the last ⌈n/2⌉ positions** and hold no ordering relative to each other. The **maximum of a min-heap** is therefore at a leaf, and finding it means looking at all ⌈n/2⌉ leaves: Θ(n). In a heap of 1023 elements there are 512 leaves, so the fewest comparisons to find the maximum are 512 − 1 = **511** (GATE 2020). GATE 2021 asks the worst-case time of an optimal algorithm for the maximum of a min-heap: **Θ(n)**." },
+    { t: "ex", id: "d10x-e2" },
+    { t: "p", text: "GATE 2019 gives four statements about heaps. **I.** The smallest element of a max-heap is always at a leaf: true (an internal node is at least as big as its children, so it cannot be the smallest unless equal to them). **II.** The second largest is always a child of the root: true (it must be below the largest, and every element other than the root descends from a child of the root, the bigger of which is the second largest). **III.** A max-heap can be built from a BST in Θ(n): true (copy the n keys to an array and build bottom-up in Θ(n)). **IV.** A BST can be built from a max-heap in Θ(n): false, since that would sort the elements in linear time and sorting needs Ω(n log n) comparisons. The true ones are **I, II and III (A)**." },
+    { t: "ex", id: "d10x-e3" },
+    { t: "h4", text: "GATE 2024 (forenoon), Q54: where the maximum of a min-heap can be" },
+    { t: "p", text: "The maximum of a min-heap is never an internal node, because an internal node is smaller than its children. So it is at a **leaf**. In a heap of n = 105 elements stored in an array from index 1, the nodes with a child are the indices 1 to ⌊105 ÷ 2⌋ = 52, and the leaves are the indices 53 to 105: that is 105 − 52 = **53** possible values of k (**option A**)." },
+    { t: "ex", id: "d10y-e1" },
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["Heap: complete binary tree, parent ≤ children (min) or ≥ (max); stored in an array; not a BST.", "Index rules (1-based): children 2i and 2i + 1, parent ⌊i/2⌋; leaves ⌊n/2⌋ + 1 to n; height ⌊log₂ n⌋.", "Insert: add at the end, sift up. Extract: move the last key to the root, sift down (towards the smaller child in a min-heap). Both O(log n).", "Find-min is O(1). Searching for an arbitrary key is Θ(n).", "Build-heap is Θ(n) (sift down from ⌊n/2⌋ to 1); heapsort is Θ(n log n).", "Number of min-heaps on n distinct keys: C(n − 1, ℓ) × heaps(ℓ) × heaps(r); 80 for n = 7."] },
   ],
   blocks: [
+    { type: "example", id: "d10y-e1", level: "gate", title: "GATE CS 2024 (forenoon), Q54 · 2 marks · MCQ: the index of the maximum of a min-heap", file: "gate2024_fn_q54.txt", given: `A binary min-heap has 105 distinct elements. k is the array index of the maximum element. The number of possible values of k?
+A) 53   B) 52   C) 27   D) 1`, find: "The number of possible indices.", steps: [
+      { say: "The maximum is not smaller than any child, so it has no children: it is a leaf.", result: "a leaf" },
+      { say: "The last internal node has index ⌊105 ÷ 2⌋.", result: "52" },
+      { say: "Leaves are indices 53 to 105.", result: "53 values" },
+    ], answer: "A", check: "The leaves of a heap of n elements are the last ⌈n ÷ 2⌉ positions." },
+    { type: "figure", id: "d10x-f1", caption: "The heapified array of GATE 2024 FN Q42 drawn as a tree and as an array. The first three elements, 131, 111 and 90, are the root and its two children.", alt: "A heap of ten values drawn as a tree and as an array with the first three highlighted.", fig: { kind: "heap", title: "After the bottom-up build", values: [131, 111, 90, 101, 93, 75, 33, 11, 44, 82], tones: { 1: "hl", 2: "hl", 3: "hl" } } },
+    { type: "example", id: "d10x-e1", level: "gate", title: "GATE CS 2024 (forenoon), Q42 · 2 marks · MCQ: heapify and read the top three", file: "gate2024_fn_q42.txt", given: `Array [82, 101, 90, 11, 111, 75, 33, 131, 44, 93] is heapified. The first three elements of the heapified array are?
+A) 82, 90, 101   B) 82, 11, 93   C) 131, 11, 93   D) 131, 111, 90`, find: "The first three elements.", steps: [
+      { say: "Build bottom-up from index 5 (1-based). Index 5 (111) has the child 93: no change.", result: "[82,101,90,11,111,75,33,131,44,93]" },
+      { say: "Index 4 (11) has children 131 and 44: swap with 131.", result: "[82,101,90,131,111,75,33,11,44,93]" },
+      { say: "Index 3 (90) has children 75 and 33: no change. Index 2 (101) has children 131 and 111: swap with 131; 101 stays at index 4 (children 11 and 44).", result: "[82,131,90,101,111,75,33,11,44,93]" },
+      { say: "Index 1 (82): swap with 131; 82 at index 2 swaps with 111 (children 101, 111); 82 at index 5 swaps with 93.", result: "[131,111,90,101,93,75,33,11,44,82]" },
+    ], answer: "D (131, 111, 90)", check: "Every parent is at least its children in [131,111,90,101,93,75,33,11,44,82]; a program that runs the build confirms it." },
+    { type: "example", id: "d10x-e2", level: "gate", title: "GATE CS 2020 (forenoon), Q36 and 2021 (afternoon), Q21 · where the maximum of a min-heap is", file: "gate2020_fn_q36.txt", given: `2020: the array form of a binary min-heap with 1023 elements: the minimum number of comparisons to find the maximum? 2021: the worst-case time of an optimal algorithm for the maximum of a min-heap of n elements?
+A) Θ(1)   B) Θ(log n)   C) Θ(n)   D) Θ(n log n)`, find: "The comparisons and the time.", steps: [
+      { say: "The maximum of a min-heap is at a leaf; a heap of 1023 elements has the last 512 indices as leaves.", result: "512 candidates" },
+      { say: "Finding the largest of 512 unordered values needs 511 comparisons.", result: "511" },
+      { say: "In general ⌈n/2⌉ candidates: Θ(n).", result: "Θ(n)" },
+    ], answer: "511; C", check: "No leaf can be skipped: any one of them could be the maximum." },
+    { type: "example", id: "d10x-e3", level: "gate", title: "GATE CS 2019 (forenoon), Q38 · 2 marks · MCQ: four statements about heaps and BSTs", file: "gate2019_fn_q38.txt", given: `I. The smallest element in a max-heap is always at a leaf. II. The second largest element in a max-heap is always a child of the root. III. A max-heap can be constructed from a BST in Θ(n). IV. A BST can be constructed from a max-heap in Θ(n).
+A) I, II and III   B) I, II and IV   C) I, III and IV   D) II, III and IV`, find: "The true statements.", steps: [
+      { say: "I and II follow from the heap property.", result: "true" },
+      { say: "III: copy the keys, run the bottom-up build in Θ(n).", result: "true" },
+      { say: "IV would sort in linear time, which cannot be done by comparisons.", result: "false" },
+    ], answer: "A", check: "Anything that would sort n keys in Θ(n) is false." },
     { type: "figure", id: "d10-f1", caption: "A min-heap of seven keys and its array. Every parent is smaller than both its children: 3 < 9, 5; 9 < 12, 10; 5 < 8, 7. The array is 3 9 5 12 10 8 7.", alt: "A binary tree with root 3, children 9 and 5, and leaves 12, 10, 8, 7, shown with its array form.", fig: { kind: "heap", values: [3, 9, 5, 12, 10, 8, 7], tones: { 1: "hl" } } },
     { type: "figure", id: "d10-f2", caption: "Insert 2 into the min-heap 3 9 5 12 10 8 7. It goes to the first free place (index 8, under 12). It swaps with 12, then with 9, then with 3, and arrives at the root.", alt: "Four frames of the heap array as the key 2 moves up from index 8 to index 1.", fig: { kind: "frames", title: "Insert 2: sift up", frames: [
       { caption: "2 goes into the first free place, index 8. Its parent is 12 (index 4): 12 > 2, so swap.", fig: { kind: "array", data: [[3, 9, 5, 12, 10, 8, 7, 2]], base: 1, size: 1, index: false, tones: { "0,7": "hl", "0,3": "bad" } } },

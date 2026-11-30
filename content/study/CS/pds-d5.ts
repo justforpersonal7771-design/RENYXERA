@@ -109,10 +109,19 @@ int main(void) {
     { t: "h4", text: "Where students lose marks" },
     { t: "ul", items: ["Treating the front of the queue as the top of a stack.", "Reading 'repeat three times' as three in total instead of three more.", "Forgetting that a ring with one box kept empty holds only N − 1 items.", "Putting dequeue at the tail of a singly linked list and calling it Θ(1).", "Forgetting the modulo when an index passes the end."] },
 
+    { t: "h2", text: "More real GATE questions, each explained" },
+    { t: "h4", text: "GATE 2017 (afternoon), Q20: a circular queue on a singly linked list" },
+    { t: "p", text: "With two external pointers FRONT and REAR on a circular singly linked list, enqueue adds a node after REAR and dequeue removes the node at FRONT, both in O(1), provided the **next pointer of the rear node points to the front node** (statement II): then REAR keeps the list circular and the insertion of a new rear node is a constant-time pointer update. Statement I (the front's next points to the rear) would make the list run the wrong way: after a dequeue there would be no way to find the new front in constant time. The answer is **II only (B)**." },
+    { t: "ex", id: "d5x-e1" },
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["A queue is FIFO: enqueue at the rear, dequeue from the front, both Θ(1).", "A circular array reuses freed boxes: next index (i + 1) % N.", "Full and empty both look like front == rear; use a count or leave one box empty (then capacity is N − 1).", "On a singly linked list: enqueue at the tail, dequeue at the head. The opposite makes dequeue Θ(n).", "A queue from two stacks is amortised Θ(1) per operation.", "Trace mixed operations by redrawing both structures after each step."] },
   ],
   blocks: [
+    { type: "example", id: "d5x-e1", level: "gate", title: "GATE CS 2017 (afternoon), Q20 · 1 mark · MCQ: which pointer closes the circle", file: "gate2017_an_q20.txt", given: `A circular queue is a singly linked list with two external pointers FRONT and REAR. For insertion and deletion in O(1): I. next of the front node points to the rear node. II. next of the rear node points to the front node.
+A) I only   B) II only   C) both   D) neither`, find: "The needed pointer.", steps: [
+      { say: "Enqueue: new node after REAR; its next must be FRONT, REAR moves to it.", result: "needs rear → front" },
+      { say: "Dequeue: FRONT moves to front.next, and rear.next must now name the new front.", result: "II keeps it O(1)" },
+    ], answer: "B", check: "The circle goes front, ..., rear, then back to front." },
     { type: "figure", id: "d5-f1", caption: "A circular queue with N = 6 boxes. A, B were enqueued at the far end and D at the start: the queue wraps round. front is at A; rear is the next free box.", alt: "A ring of six boxes holding D, empty, empty, empty, A, B with front pointing at A and rear at the box after D.", fig: { kind: "ring", n: 6, items: ["D", null, null, null, "A", "B"], front: 4, rear: 0 } },
     { type: "figure", id: "d5-f2", caption: "A queue on a singly linked list. head is the front, tail the rear. Enqueue links after tail; dequeue moves head along. Both touch one end only.", alt: "Four nodes 10, 20, 30, 40 with head at 10 and tail at 40.", fig: { kind: "linked", title: "dequeue here (head) … enqueue here (tail)", nodes: [{ id: "a", data: 10, next: "b" }, { id: "b", data: 20, next: "c" }, { id: "c", data: 30, next: "d" }, { id: "d", data: 40, next: null }], heads: [{ name: "head", to: "a" }, { name: "tail", to: "d" }] } },
 

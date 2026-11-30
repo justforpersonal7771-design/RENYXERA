@@ -106,10 +106,21 @@ int main(void) {
     { t: "h4", text: "Where students lose marks" },
     { t: "ul", items: ["Checking the balance factor only at the root.", "Using a single rotation for an inner (LR or RL) case.", "Confusing the height of a leaf: edges (leaf = 0) or nodes (leaf = 1). The balance factor is the same either way.", "Using n instead of n + n² as the size when inserting many keys: log(n² + n) is still Θ(log n).", "Thinking an AVL tree must be complete or have all leaves on one level."] },
 
+    { t: "h2", text: "More real GATE questions, each explained" },
+    { t: "h4", text: "GATE 2020 (forenoon), Q23: inserting n² elements into an AVL tree of n elements" },
+    { t: "p", text: "Each insertion into an AVL tree costs Θ(log m) where m is the current size (the height is Θ(log m), and the rebalancing after an insert needs at most one or two rotations). The size grows from n to n + n², so every insertion costs Θ(log n²) = Θ(log n). For n² insertions the total is **Θ(n² log n) (C)**." },
+    { t: "ex", id: "d9x-e1" },
+    { t: "p", text: "**What it tests.** Using log(n + n²) = Θ(log n), and not multiplying n² by n. The common slip is to say Θ(n²) by forgetting the log factor, or Θ(n³) by thinking an insertion costs n." },
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["AVL tree: a BST in which every node's two subtrees differ in height by at most 1.", "Fewest nodes of height h: N(h) = N(h − 1) + N(h − 2) + 1, N(0) = 1, N(1) = 2: 1, 2, 4, 7, 12, 20, …", "Height is Θ(log n): at most about 1.44 log₂ n.", "Rotations (Θ(1)) preserve the inorder. LL: rotate right. RR: rotate left. LR and RL: double rotation.", "At most one rotation (single or double) after an insert; deletes may need more.", "Search, insert and delete are Θ(log n) in the worst case; building from n keys is Θ(n log n)."] },
   ],
   blocks: [
+    { type: "example", id: "d9x-e1", level: "gate", title: "GATE CS 2020 (forenoon), Q23 · 1 mark · MCQ: the cost of n² AVL insertions", file: "gate2020_fn_q23.txt", given: `The worst-case time of inserting n² elements into an AVL tree with n elements initially?
+A) Θ(n⁴)   B) Θ(n²)   C) Θ(n² log n)   D) Θ(n³)`, find: "The total time.", steps: [
+      { say: "One insertion into an AVL tree of size m costs Θ(log m).", result: "Θ(log m)" },
+      { say: "The size is between n and n + n², so log m is Θ(log n).", result: "Θ(log n) each" },
+      { say: "n² insertions.", result: "Θ(n² log n)" },
+    ], answer: "C", check: "The height of a balanced tree of n² elements is only twice that of n elements." },
     { type: "figure", id: "d9-f1", caption: "An AVL tree. Balance factors (left height − right height) are 0 at 30, +1 at 20, 0 at 10 and 25, and −1 at 40; none is outside −1 to +1.", alt: "A binary search tree with root 30, left child 20 with leaves 10 and 25, and right child 40 with right child 50.", fig: { kind: "tree", title: "AVL tree on 10, 20, 25, 30, 40, 50", root: { label: 30, kids: [{ label: 20, kids: [{ label: 10 }, { label: 25 }] }, { label: 40, kids: [null, { label: 50 }] }] } } },
     { type: "figure", id: "d9-f2", caption: "The four imbalance cases and their fixes. The path from the unbalanced node z towards the new key decides the case.", alt: "A table of the four cases LL, RR, LR and RL with the rotation used for each.", fig: { kind: "matrix", title: "Choosing the rotation", cols: ["balance of z", "child's balance", "fix"], rows: [{ label: "LL", cells: ["+2", "+1 or 0", "rotate right at z"] }, { label: "RR", cells: ["−2", "−1 or 0", "rotate left at z"] }, { label: "LR", cells: ["+2", "−1", "rotate left at the child, then right at z"], hl: true }, { label: "RL", cells: ["−2", "+1", "rotate right at the child, then left at z"], hl: true }] } },
     { type: "figure", id: "d9-f3", caption: "Insert 10, 20, 30. The chain is unbalanced at 10 (balance −2). One left rotation at 10 lifts 20 to the top.", alt: "Two frames: the chain 10, 20, 30 leaning right, then the balanced tree with 20 at the root and 10 and 30 as children.", fig: { kind: "frames", title: "Rotate left at 10", frames: [
