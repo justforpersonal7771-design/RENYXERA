@@ -17,7 +17,7 @@ async function main() {
       if (!c.href || !routes[c.href]) continue;
       const [mod, exp] = routes[c.href];
       const chapter = (await import("../content/study/CS/" + mod))[exp];
-      text[c.id] = JSON.stringify(chapter.topics);
+      text[(c as { tag?: string }).tag ?? c.id] = JSON.stringify(chapter.topics);
     }
     const rows = Object.keys(text);
     const tagged = Object.entries(mapFile.map).filter(([, r]) => rows.includes(r));

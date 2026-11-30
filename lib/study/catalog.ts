@@ -3,7 +3,7 @@
  * Status is honest: only chapters whose content exists in content/study are "ready"; everything else is "writing".
  * No reading times, progress or counts are shown that the app cannot measure.
  */
-export type ShelfChapter = { id: string; title: string; href?: string; ready?: string; /** Regex (source) matching question-bank topic names, when the title words do not. */ match?: string; /** Section heading shown above this chapter in the contents (when it starts a new section). */ part?: string };
+export type ShelfChapter = { id: string; title: string; href?: string; ready?: string; /** Regex (source) matching question-bank topic names, when the title words do not. */ match?: string; /** Key in pyq-chapter-map.json when the row id is also used in another book. */ tag?: string; /** Section heading shown above this chapter in the contents (when it starts a new section). */ part?: string };
 export type ShelfBook = { id: string; title: string; short: string; cloth: string; ink: string; band: "core" | "maths" | "aptitude"; chapters: ShelfChapter[]; paper?: string; dark?: string; tint?: string };
 
 export const CS_SHELF: ShelfBook[] = [
@@ -22,7 +22,7 @@ export const CS_SHELF: ShelfBook[] = [
     { id: "tcp", title: "TCP, UDP and flow control", href: "/study/transport", ready: "5 topics ready" }, { id: "app", title: "Application layer", href: "/study/application", ready: "5 topics ready" },
   ] },
   { id: "algo", title: "Algorithms", short: "Algo", tint: "peri", cloth: "#D9D2C2", ink: "#1B1917", paper: "#22324F", dark: "#22324F", band: "core", chapters: [
-    { id: "asym", title: "Asymptotics and recurrences", href: "/study/asymptotics", ready: "2 chapters ready" }, { id: "sort", title: "Searching and sorting", href: "/study/sorting", ready: "1 chapter ready" }, { id: "hash", title: "Hashing", href: "/study/hashing", ready: "1 chapter ready" },
+    { id: "asym", title: "Asymptotics and recurrences", href: "/study/asymptotics", ready: "2 chapters ready" }, { id: "sort", title: "Searching and sorting", href: "/study/sorting", ready: "1 chapter ready" }, { id: "hash", title: "Hashing", href: "/study/hashing", ready: "1 chapter ready", tag: "algo-hash" },
     { id: "dc", title: "Divide and conquer", href: "/study/divide-conquer", ready: "1 chapter ready" }, { id: "greedy", title: "Greedy", href: "/study/greedy", ready: "1 chapter ready" }, { id: "dp", title: "Dynamic programming", href: "/study/dynamic-programming", ready: "1 chapter ready" },
     { id: "graphs", title: "Graph traversals", href: "/study/graph-traversals", ready: "1 chapter ready" }, { id: "mst", title: "Minimum spanning trees", href: "/study/mst", ready: "1 chapter ready" }, { id: "sp", title: "Shortest paths", href: "/study/shortest-paths", ready: "2 chapters ready" },
   ] },
@@ -91,7 +91,7 @@ export const CS_SHELF: ShelfBook[] = [
   ] },
   { id: "analytical", title: "Analytical Aptitude", short: "Analytical", tint: "butter", cloth: "#EBD8B0", ink: "#1B1917", band: "aptitude", chapters: [
     { id: "deduction", title: "Deduction: syllogisms and statements" }, { id: "induction", title: "Induction" }, { id: "analogy", title: "Analogy" },
-    { id: "logic", title: "Numerical relations and reasoning" }, { id: "blood", title: "Blood relations and directions" }, { id: "arrange", title: "Seating arrangements" },
+    { id: "logic", title: "Numerical relations and reasoning", tag: "numrel" }, { id: "blood", title: "Blood relations and directions" }, { id: "arrange", title: "Seating arrangements" },
     { id: "puzzles", title: "Puzzles and grouping" }, { id: "critical", title: "Critical reasoning" },
   ] },
   { id: "spatial", title: "Spatial Aptitude", short: "Spatial", tint: "rose", cloth: "#E4C9D2", ink: "#1B1917", band: "aptitude", chapters: [

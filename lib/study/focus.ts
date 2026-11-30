@@ -8,7 +8,7 @@
 import tagFile from "./pyq-chapter-map.json";
 
 export type FocusQ = { question_id: string; subject: string; topic?: string; marks: number };
-export type FocusChapter = { id: string; title: string; match?: string };
+export type FocusChapter = { id: string; title: string; match?: string; tag?: string };
 export type ChapterFocus = { qs: number; marks: number; share: number; inMarks: number; inTarget: boolean; foundation: boolean };
 
 const TAGS = tagFile as unknown as { book: string; books?: string[]; map: Record<string, string> };
@@ -17,7 +17,7 @@ const TAGGED_BOOKS = TAGS.books ?? [TAGS.book];
 export const stems = (t: string) => t.toLowerCase().replace(/is(e|ing|ation)/g, "iz$1").split(/[^a-z]+/).filter((w) => w.length > 3 && !["and", "with", "from"].includes(w)).map((w) => w.slice(0, 6));
 
 export function chapterQuestions(bookId: string, chapter: FocusChapter, bookQs: FocusQ[]): FocusQ[] {
-  if (TAGGED_BOOKS.includes(bookId)) return bookQs.filter((q) => TAGS.map[q.question_id] === chapter.id);
+  if (TAGGED_BOOKS.includes(bookId)) return bookQs.filter((q) => TAGS.map[q.question_id] === (chapter.tag ?? chapter.id));
   const st = stems(chapter.title);
   return bookQs.filter((q) => (chapter.match ? new RegExp(chapter.match, "i").test(q.topic ?? "") : stems(q.topic ?? "").some((w) => st.includes(w))));
 }

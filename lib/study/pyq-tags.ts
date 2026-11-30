@@ -13,6 +13,7 @@ export function taggedQuestionIds(href: string | undefined): string[] | null {
   if (!href) return null;
   const book = CS_SHELF.find((b) => b.chapters.some((c) => c.href === href));
   if (!book || !TAGGED_BOOKS.includes(book.id)) return null;
-  const row = book.chapters.find((c) => c.href === href)?.id;
+  const ch = book.chapters.find((c) => c.href === href);
+  const row = ch?.tag ?? ch?.id;
   return Object.entries(TAGS.map).filter(([, r]) => r === row).map(([q]) => q);
 }
