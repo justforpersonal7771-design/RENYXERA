@@ -8,6 +8,12 @@ Every bug, issue, request and fix is logged here, newest first, with date and ti
 
 ## 2026-11-29
 
+### L-057 · 30 Nov · Databases book rewritten (D0 to D10); Operating Systems sweeps finished · Fixed
+- **Done:** eleven textbook chapters on the eight existing routes (ER with foundations, relational model, algebra and calculus, SQL, functional dependencies with normal forms, indexing, transactions, concurrency control with the practice chapter); all 72 bank questions re-solved; programs reproduce the numbers (closure and keys, normal-form tester, chase, precedence-graph tester that also counts the 54 serializable interleavings, SQL and algebra evaluations, index sizing, scheduler of the OS book earlier); 72 PYQs tagged to shelf rows.
+- **Checks:** chapter-check 11/11; `study-validate` clean; browser sweep (desktop and phone) clean on the 8 Databases routes and on the OS memory, virtual-memory and files routes; contrast audit clean on transactions, normal forms, SQL and memory (the scheduling audit was cut off; run it next session). The temporary `ZZTEMP` patch of `canReadTopic` was reverted.
+- **Answers worth the owner's eye:** 2026 FN Q31 (A, B, C by reasoning), 2026 AN Q46 (A: both true under textbook definitions), 2017 FN Q39 (D rests on the active-domain convention), 2025 AN Q54 (D needs a unique (rollno, courseno)), 2025 AN Q57 (33, copy-up convention), 2020 FN Q12 (the picture lists S1 twice and has no S2: 3 as drawn, 4 by the key; the book states 4), 2025 AN Q27 (B, C).
+- **Files:** `content/study/CS/db-v2*.ts`, `lib/study/chapters-server.ts`, `lib/study/catalog.ts`, `lib/study/pyq-chapter-map.json`, `scripts/study-validate.ts` · **Commit:** see git log
+
 ### L-056 · 29 Nov · Operating Systems book rewritten (S0 to S8), lint error in the Study page fixed · Fixed
 - **Done:** nine textbook chapters on the seven existing routes (processes with foundations, synchronisation, deadlock, CPU scheduling, memory management, virtual memory, file systems and disk with the practice chapter); all 78 bank questions re-solved with programs, brute force or simulators (scheduler, page replacement, SSTF, Banker's, fork counts, interleaving enumerators); 78 PYQs tagged; shelf rows reordered to the teaching order, so the free sample is now the processes row (foundations and processes are the two free topics).
 - **Lint:** my edit of `app/(dashboard)/study/page.tsx` moved the `eslint-disable` comment off its line (`react-hooks/set-state-in-effect`); fixed before the push. `tsc` and eslint clean on all changed files.
