@@ -1,4 +1,5 @@
 import type { Chapter, Topic } from "@/lib/study/schema";
+import { TOC_PYQ_A as PQ } from "./toc-pyq-a";
 
 /**
  * Theory of Computation → Regular expressions and finite automata (Sipser ch. 1; Hopcroft-Motwani-Ullman ch. 2-4).
@@ -53,6 +54,7 @@ const dfaT: Topic = {
     { type: "shortcut", text: "'Value mod m' machines are built with m states (minimal when m is odd; for m = 2ᵏ·j the minimal DFA has j + k); 'length mod m' needs exactly m; 'ends with w' has |w| + 1; 'contains w' has |w| + 1; a product of two conditions has the product of their state counts (before minimising).", validWhen: "The conditions are about a single modulus, a single pattern, or independent combinations of these." },
     { type: "gate", text: "GATE asks for the language of a drawn DFA, the number of states of a minimal DFA for a described language, whether a described language is regular, and closure under complement or intersection. The 'divisible by m' DFA (and its state count) is a standing favourite." },
     { type: "recall", cards: [{ q: "DFA 5-tuple", a: "(Q, Σ, δ, q₀, F) with δ : Q × Σ → Q total" }, { q: "δ̂(q, wa)", a: "δ(δ̂(q, w), a)" }, { q: "States for 'ends with w'", a: "|w| + 1" }, { q: "Complement a DFA", a: "Complete it, then swap F and Q − F" }, { q: "Intersection of two DFAs", a: "Product construction, |Q₁|·|Q₂| states" }] },
+    ...(PQ["cs.toc.dfa"] ?? []),
     { type: "check", questions: [
       { id: "td1", kind: "MCQ", marks: 1, q: "The minimum number of states of a complete DFA that accepts binary strings ending with 01 is", options: ["2", "3", "4", "5"], answer: "B", solution: "|01| + 1 = 3 states, as drawn above." },
       { id: "td2", kind: "NAT", marks: 1, q: "How many transitions (entries of δ) does a complete DFA with 6 states over a 3-symbol alphabet have?", answer: "18", solution: "6 × 3." },
@@ -101,6 +103,7 @@ const nfaT: Topic = {
     { type: "shortcut", text: "'The k-th symbol from the end is a' has an (k + 1)-state NFA and a minimal DFA with exactly 2ᵏ states. Use it for any question asking the DFA size of such a language.", validWhen: "Binary alphabet and a fixed symbol at a fixed distance from the end." },
     { type: "gate", text: "GATE asks the number of states of the DFA obtained from an NFA by the subset construction, whether an NFA accepts a given string, equivalence of NFA and DFA, and the NFA/DFA size gap for 'k-th from the end'." },
     { type: "recall", cards: [{ q: "NFA transition type", a: "δ : Q × (Σ ∪ {ε}) → 2^Q" }, { q: "ε-closure(S)", a: "States reachable from S by ε-moves only" }, { q: "Subset construction size", a: "At most 2ⁿ states" }, { q: "NFA and DFA power", a: "Equal: both accept exactly the regular languages" }, { q: "Complementing an NFA", a: "Determinise first" }] },
+    ...(PQ["cs.toc.nfa"] ?? []),
     { type: "check", questions: [
       { id: "tn1", kind: "NAT", marks: 1, q: "An NFA with 6 states and no ε-moves is converted to a DFA by the subset construction. The maximum number of DFA states is", answer: "64", solution: "2⁶." },
       { id: "tn2", kind: "NAT", marks: 2, q: "For the 4-state NFA for 'the third symbol from the end is 1', the number of reachable states in the subset construction is", answer: "8", solution: "Every subset that contains p." },
@@ -149,6 +152,7 @@ const rxT: Topic = {
     { type: "shortcut", text: "Thompson state count with fresh states per operator: 2 per leaf + 2 per union + 2 per star + 2 per concatenation. For an expression with ℓ symbols, u unions, s stars and c concatenations the count is 2(ℓ + u + s + c).", validWhen: "The question uses that variant (every operator creates fresh start and accept states); other variants merge states." },
     { type: "gate", text: "GATE asks whether two expressions denote the same language, the language described by an expression, the expression for a described language, the number of states of an NFA built from an expression, and state elimination on a small automaton." },
     { type: "recall", cards: [{ q: "Precedence", a: "Star > concatenation > union" }, { q: "Kleene's theorem", a: "Regular expressions = finite automata" }, { q: "Arden's rule", a: "X = RX | S with ε ∉ R gives X = R*S" }, { q: "∅*", a: "ε" }, { q: "(r|s)*", a: "(r*s*)* = (r*|s*)*" }] },
+    ...(PQ["cs.toc.regex"] ?? []),
     { type: "check", questions: [
       { id: "tr1", kind: "NAT", marks: 1, q: "How many strings of length exactly 2 are in (0|1)*01?", answer: "1", solution: "Only 01." },
       { id: "tr2", kind: "NAT", marks: 2, q: "With a fresh start and accept state for every operator, the Thompson ε-NFA for (ab)* has how many states?", answer: "8", solution: "Leaves a, b: 4; concatenation +2; star +2." },
@@ -196,6 +200,7 @@ const minT: Topic = {
     { type: "shortcut", text: "Number of states of the minimal DFA = number of Myhill–Nerode classes. Binary 'divisible by m': write m = 2ᵏ·j with j odd; the minimal DFA has j + k states (3 → 3, 4 → 3, 5 → 5, 6 → 4, 8 → 4, 12 → 5). 'Ends with w' over {0, 1} needs |w| + 1.", validWhen: "You can list the classes and a distinguishing suffix for every pair." },
     { type: "gate", text: "GATE asks the number of states of the minimal DFA for a described language or a drawn DFA, whether two DFAs are equivalent, and (with the next chapter) uses Myhill–Nerode reasoning to prove a language is not regular." },
     { type: "recall", cards: [{ q: "Distinguishable states", a: "Some string leads exactly one of them to acceptance" }, { q: "Myhill–Nerode", a: "Regular iff finitely many classes; classes = states of the minimal DFA" }, { q: "First split", a: "Accepting versus non-accepting, after removing unreachable states" }, { q: "Hopcroft", a: "O(|Σ| n log n) minimisation" }, { q: "Uniqueness", a: "The minimal DFA is unique up to renaming of states" }] },
+    ...(PQ["cs.toc.min"] ?? []),
     { type: "check", questions: [
       { id: "tm1", kind: "NAT", marks: 1, q: "The 7-state DFA in this lesson has how many states after minimisation?", answer: "3", solution: "{C, D}, {A, B}, {E, F}; G is removed." },
       { id: "tm2", kind: "NAT", marks: 2, q: "A DFA for 'binary value divisible by 5' is minimal. How many states does it have?", answer: "5", solution: "The 5 remainders are pairwise distinguishable." },

@@ -1,4 +1,5 @@
 import type { Chapter, Topic } from "@/lib/study/schema";
+import { TOC_PYQ_D as PQ } from "./toc-pyq-d";
 
 /**
  * Theory of Computation → Decidability and undecidability (Sipser ch. 4–5, HMU ch. 9). GATE CS syllabus line: "Turing machines and undecidability".
@@ -41,6 +42,7 @@ const haltT: Topic = {
     { type: "shortcut", text: "For 'prove X undecidable': either diagonalise directly, or reduce from A_TM (next topic). For 'not recognisable': show the complement is recognisable but undecidable.", validWhen: "Standard questions on A_TM, HALT and their complements." },
     { type: "gate", text: "GATE asks whether a given problem is decidable, recognisable or neither, the status of A_TM, HALT and their complements, and the structure of the diagonal proof (what machine D does)." },
     { type: "recall", cards: [{ q: "A_TM", a: "Recognisable, not decidable" }, { q: "Complement of A_TM", a: "Not recognisable" }, { q: "Diagonal machine D", a: "Does the opposite of what H says M does on ⟨M⟩" }, { q: "Why most languages are unrecognisable", a: "Countably many machines, uncountably many languages" }, { q: "Universal machine", a: "Recognises A_TM" }] },
+    ...(PQ["cs.toc.halting"] ?? []),
     { type: "check", questions: [
       { id: "h1", kind: "MCQ", marks: 1, q: "A_TM is", options: ["Decidable", "Recognisable but not decidable", "Not recognisable", "Regular"], answer: "B", solution: "A universal machine recognises it; the diagonal argument shows it is not decidable." },
       { id: "h2", kind: "MSQ", marks: 2, q: "Which languages are undecidable?", options: ["A_TM", "HALT_TM", "A_DFA", "E_DFA"], answer: "A, B", solution: "A_DFA and E_DFA are decidable." },
@@ -87,6 +89,7 @@ const redT: Topic = {
     { type: "shortcut", text: "Ask: is the question about L(M) and non-trivial? Then undecidable (Rice). Is it about the encoding of M? Decidable. About M's run? Reduce from A_TM.", validWhen: "'Which of these problems about Turing machines is decidable?' questions." },
     { type: "gate", text: "GATE asks which of several problems about machines or grammars are decidable, the direction of a reduction, applications of Rice's theorem, and the status of PCP and of the grammar problems." },
     { type: "recall", cards: [{ q: "A ≤ₘ B and B decidable", a: "Then A is decidable" }, { q: "Prove B undecidable", a: "Reduce a known undecidable A to B" }, { q: "Rice's theorem", a: "Non-trivial properties of L(M) are undecidable" }, { q: "Rice does not cover", a: "Properties of the description or of the run (halting)" }, { q: "PCP", a: "Undecidable" }] },
+    ...(PQ["cs.toc.reductions"] ?? []),
     { type: "check", questions: [
       { id: "rd1", kind: "MCQ", marks: 1, q: "A ≤ₘ B and B is decidable. Then", options: ["A is decidable", "A is undecidable", "B is regular", "Nothing"], answer: "A", solution: "Decide A by computing f and deciding B." },
       { id: "rd2", kind: "MSQ", marks: 2, q: "Which are undecidable by Rice's theorem?", options: ["L(M) is empty", "L(M) is regular", "M has at least 5 states", "L(M) contains the string 01"], answer: "A, B, D", solution: "The state count is about the description." },
@@ -133,6 +136,7 @@ const toolT: Topic = {
     { type: "shortcut", text: "Decidable: anything about one string up to LBAs; emptiness up to CFGs; equivalence and universality only for regular languages. Everything else about CFGs, LBAs and TMs is undecidable.", validWhen: "Multiple-choice 'which is decidable' questions." },
     { type: "gate", text: "GATE asks 'which of the following is decidable' over membership, emptiness, equivalence and universality for DFAs, CFGs, LBAs and Turing machines, often with PCP and ambiguity, nearly every year." },
     { type: "recall", cards: [{ q: "DFA", a: "Every question decidable" }, { q: "CFG decidable", a: "Membership (CYK), emptiness" }, { q: "CFG undecidable", a: "Equivalence, universality, ambiguity" }, { q: "LBA", a: "Membership decidable, emptiness undecidable" }, { q: "TM", a: "All undecidable" }] },
+    ...(PQ["cs.toc.decsummary"] ?? []),
     { type: "check", questions: [
       { id: "d1", kind: "MCQ", marks: 1, q: "Which is decidable?", options: ["Equivalence of two DFAs", "Equivalence of two CFGs", "Emptiness of an LBA", "Halting of a TM"], answer: "A", solution: "The symmetric difference of two DFAs is regular." },
       { id: "d2", kind: "MSQ", marks: 2, q: "Which are undecidable for context-free grammars?", options: ["Equivalence of two grammars", "Ambiguity", "Emptiness", "Membership"], answer: "A, B", solution: "Emptiness and membership are decidable." },

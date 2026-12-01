@@ -1,4 +1,5 @@
 import type { Chapter, Topic } from "@/lib/study/schema";
+import { TOC_PYQ_D as PQ } from "./toc-pyq-d";
 
 /**
  * Theory of Computation → Context-free languages: closure properties, the pumping lemma, and deciding the class (Sipser 2.3, HMU ch. 7).
@@ -44,6 +45,7 @@ const closureT: Topic = {
     { type: "shortcut", text: "Closed: ∪, ·, *, reversal, homomorphism, ∩ regular. Not closed: ∩, complement, −. If a question asks about 'CFL ∩ something', check whether the something is regular.", validWhen: "Closure true/false questions; for deterministic CFLs only complement (and ∩ regular) is added." },
     { type: "gate", text: "GATE asks which operations preserve context-freeness (intersection and complement are the usual 'no' answers), whether L₁ ∩ L₂ is context-free for given languages, deterministic versus non-deterministic closure, and which problems (emptiness, equivalence, ambiguity) are decidable for CFGs." },
     { type: "recall", cards: [{ q: "CFL closed under", a: "∪, concatenation, *, reversal, homomorphism, inverse homomorphism, ∩ regular" }, { q: "CFL not closed under", a: "Intersection, complement, difference" }, { q: "aⁿbⁿcᵐ ∩ aᵐbⁿcⁿ", a: "aⁿbⁿcⁿ, not context-free" }, { q: "DCFL closed under", a: "Complement (not union or intersection)" }, { q: "Undecidable for CFGs", a: "Equivalence, universality, ambiguity, regularity, L₁ ∩ L₂ = ∅" }] },
+    ...(PQ["cs.toc.cflclosure"] ?? []),
     { type: "check", questions: [
       { id: "cc1", kind: "NAT", marks: 1, q: "A PDA with 3 states is intersected with a DFA with 4 states. How many states does the product PDA have?", answer: "12", solution: "3 × 4." },
       { id: "cc2", kind: "MCQ", marks: 1, q: "Context-free languages are NOT closed under", options: ["Union", "Concatenation", "Intersection", "Kleene star"], answer: "C", solution: "aⁿbⁿcᵐ ∩ aᵐbⁿcⁿ = aⁿbⁿcⁿ." },
@@ -90,6 +92,7 @@ const pumpT: Topic = {
     { type: "shortcut", text: "For aⁿbⁿcⁿ-style languages: take aᵖbᵖcᵖ, say the window touches at most two blocks, pump i = 2. For ww take aᵖbᵖaᵖbᵖ.", validWhen: "The language ties three counts together, or demands an exact copy." },
     { type: "gate", text: "GATE asks which of several languages are context-free (aⁿbⁿcⁿ, ww, aⁿbᵐcⁿ⁺ᵐ, primes, squares), what the pumping lemma for CFLs states, and the correct choice of string for a proof." },
     { type: "recall", cards: [{ q: "CFL pumping lemma split", a: "s = u v w x y, |vwx| ≤ p, |vx| ≥ 1, uvⁱwxⁱy ∈ L for all i ≥ 0" }, { q: "p for a CNF grammar with k variables", a: "2ᵏ" }, { q: "Is the lemma sufficient?", a: "No, necessary only" }, { q: "String for aⁿbⁿcⁿ", a: "aᵖbᵖcᵖ" }, { q: "String for ww", a: "aᵖbᵖaᵖbᵖ" }] },
+    ...(PQ["cs.toc.cfpump"] ?? []),
     { type: "check", questions: [
       { id: "cp1", kind: "MCQ", marks: 1, q: "In the pumping lemma for context-free languages, the pumped pieces are", options: ["One piece y", "Two pieces v and x, pumped together", "Three pieces", "The whole string"], answer: "B", solution: "u vⁱ w xⁱ y." },
       { id: "cp2", kind: "NAT", marks: 2, q: "In the lab, how many legal cuts (|vwx| ≤ 3, |vx| ≥ 1) does a³b³c³ have?", answer: "121", solution: "Counted by the lab: 121, none of which survives every pump." },
@@ -136,6 +139,7 @@ const classT: Topic = {
     { type: "shortcut", text: "Ask: how many things must the stack remember at once, and in what order are they read back? One thing, last-in first-out → yes. Two at once, or in the same order → no. Unary and not periodic → no.", validWhen: "Multiple-choice 'which are context-free' questions." },
     { type: "gate", text: "GATE gives four languages and asks which are context-free, which are regular, or how many of them are; it mixes aⁿbⁿ, aⁿbⁿcⁿ, wwᴿ, ww, unary languages with squares or primes, and unions such as i = j or j = k. Expect it in nearly every paper." },
     { type: "recall", cards: [{ q: "Hierarchy", a: "Regular ⊂ context-free ⊂ context-sensitive ⊂ recursively enumerable" }, { q: "Unary CFL", a: "Always regular" }, { q: "aⁿbᵐcⁿ⁺ᵐ", a: "Context-free" }, { q: "ww versus wwᴿ", a: "ww not context-free; wwᴿ context-free" }, { q: "Complement of ww", a: "Context-free" }] },
+    ...(PQ["cs.toc.cfclass"] ?? []),
     { type: "check", questions: [
       { id: "cl1", kind: "MCQ", marks: 1, q: "The language { aⁿbⁿ : n ≥ 0 } is", options: ["Regular", "Context-free but not regular", "Not context-free", "Finite"], answer: "B", solution: "S → aSb | ε, and pumping shows it is not regular." },
       { id: "cl2", kind: "MSQ", marks: 2, q: "Which are context-free?", options: ["aⁿbᵐcⁿ⁺ᵐ", "aⁿbⁿcᵐdᵐ", "ww", "aⁿbⁿcⁿ"], answer: "A, B", solution: "ww and aⁿbⁿcⁿ are not." },

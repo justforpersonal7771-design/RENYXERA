@@ -1,4 +1,5 @@
 import type { Chapter, Topic } from "@/lib/study/schema";
+import { TOC_PYQ_B as PQ } from "./toc-pyq-b";
 
 /**
  * Theory of Computation → Regular languages: closure properties, the pumping lemma, deciding regularity (Sipser 1.4, HMU ch. 4).
@@ -47,6 +48,7 @@ const closureT: Topic = {
     { type: "shortcut", text: "To show L is not regular, intersect it with a regular 'shape' such as a*b* (or take a complement first) until you reach aⁿbⁿ, palindromes or equal counts.", validWhen: "Only closed operations are used and the target language is a known non-regular one." },
     { type: "gate", text: "GATE asks which operations preserve regularity, whether L₁ ∩ L₂ or L₁ − L₂ is regular for given languages, the number of states of a product DFA, and which problems (emptiness, finiteness, equivalence) are decidable for regular languages." },
     { type: "recall", cards: [{ q: "Product DFA size", a: "|Q_A|·|Q_B|" }, { q: "Closed under", a: "∪, ∩, complement, −, concatenation, star, reversal, homomorphism, inverse homomorphism, quotient" }, { q: "Not closed under", a: "Infinite union; taking subsets" }, { q: "Emptiness of a DFA", a: "Is an accepting state reachable?" }, { q: "Finiteness of a DFA", a: "Is there a cycle on a path from start to an accepting state?" }] },
+    ...(PQ["cs.toc.closure"] ?? []),
     { type: "check", questions: [
       { id: "tc1", kind: "NAT", marks: 1, q: "DFAs with 4 and 5 states are combined by the product construction. How many states does the product have before minimisation?", answer: "20", solution: "4 × 5." },
       { id: "tc2", kind: "NAT", marks: 2, q: "In a 2 × 3 product where each component accepts in exactly one state, how many product states accept the union?", answer: "4", solution: "3 + 2 − 1." },
@@ -95,6 +97,7 @@ const pumpT: Topic = {
     { type: "shortcut", text: "Pick w so that its first p symbols are identical (aᵖ…). Then y is a block of that symbol and one pump (usually i = 0 or 2) breaks the counting condition.", validWhen: "The language compares the count of the first symbol with something later." },
     { type: "gate", text: "GATE asks whether a described language is regular (aⁿbⁿ, aⁿbᵐ with n ≠ m, ww, wwᴿ, primes, squares, unary variants), and occasionally the statement of the pumping lemma itself (which quantifier, which inequality)." },
     { type: "recall", cards: [{ q: "Pumping conditions", a: "|xy| ≤ p, |y| ≥ 1, xyⁱz ∈ L for all i ≥ 0" }, { q: "Who chooses the split?", a: "The adversary" }, { q: "String for aⁿbⁿ", a: "aᵖbᵖ, pump i = 0" }, { q: "Is the lemma sufficient?", a: "No: some non-regular languages pump" }, { q: "{ww : w ∈ a*}", a: "(aa)*: regular" }] },
+    ...(PQ["cs.toc.pump"] ?? []),
     { type: "check", questions: [
       { id: "tp1", kind: "MCQ", marks: 1, q: "In the pumping lemma for regular languages, which condition is NOT required?", options: ["|xy| ≤ p", "|y| ≥ 1", "|z| ≥ 1", "xyⁱz ∈ L for all i ≥ 0"], answer: "C", solution: "z may be empty." },
       { id: "tp2", kind: "MCQ", marks: 2, q: "Which language is regular?", options: ["{ aⁿbⁿ : n ≥ 0 }", "{ ww : w ∈ {a}* }", "{ aⁿ : n is prime }", "{ ww : w ∈ {a,b}* }"], answer: "B", solution: "It is (aa)*." },
@@ -141,6 +144,7 @@ const classT: Topic = {
     { type: "shortcut", text: "Ask 'what must the machine remember?'. Bounded (parity, remainder, last k symbols, seen or not) → regular. Unbounded comparison (equal, less than, copy, reverse) → not regular, unless the language is finite or unary-periodic.", validWhen: "Any classification question; confirm the 'not regular' answers with closure or pumping." },
     { type: "gate", text: "GATE's most frequent TOC question: 'Which of the following languages is (are) regular?' with four options mixing a*b*, aⁿbⁿ, bounded versions, unary versions and mod-k conditions. Expect it in almost every paper." },
     { type: "recall", cards: [{ q: "Finite language", a: "Always regular" }, { q: "{ aⁿbᵐ : n ≠ m }", a: "Not regular (complement ∩ a*b* = aⁿbⁿ)" }, { q: "Unary language regular iff", a: "The set of lengths is ultimately periodic" }, { q: "#ab = #ba", a: "Regular: same first and last symbol" }, { q: "{ a^(2ⁿ) }", a: "Not regular" }] },
+    ...(PQ["cs.toc.classify"] ?? []),
     { type: "check", questions: [
       { id: "tk1", kind: "MSQ", marks: 2, q: "Which are regular?", options: ["{ aⁿbᵐ : n + m is even }", "{ aⁿbᵐ : n = 2m }", "{ aⁿ : n ≡ 2 (mod 5) }", "{ aⁿbⁿ : n ≤ 50 }"], answer: "A, C, D", solution: "n = 2m is an unbounded relation." },
       { id: "tk2", kind: "MCQ", marks: 1, q: "{ a^(2ⁿ) : n ≥ 0 } is", options: ["Regular", "Not regular", "Finite", "Empty"], answer: "B", solution: "Lengths are not ultimately periodic." },

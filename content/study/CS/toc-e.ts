@@ -1,4 +1,5 @@
 import type { Chapter, Topic } from "@/lib/study/schema";
+import { TOC_PYQ_D as PQ } from "./toc-pyq-d";
 
 /**
  * Theory of Computation → Turing machines (Sipser ch. 3, HMU ch. 8). GATE CS syllabus line: "Turing machines and undecidability" (the machine half).
@@ -44,6 +45,7 @@ const tmT: Topic = {
     { type: "shortcut", text: "To design a machine: mark one symbol per round, sweep back to the left end, repeat, and when no unmarked symbol is left check that nothing is left over.", validWhen: "Languages that ask for equal or related counts, or for copying." },
     { type: "gate", text: "GATE asks which language a given machine accepts, what the machine does on a given input, whether a language is decidable by a TM but not by a PDA (aⁿbⁿcⁿ, ww), the three outcomes of a run, and the difference between recognising and deciding." },
     { type: "recall", cards: [{ q: "TM transition", a: "δ: Q × Γ → Q × Γ × {L, R}" }, { q: "Outcomes of a run", a: "accept, reject, loop" }, { q: "Decide versus recognise", a: "A decider always halts; a recogniser may loop on non-members" }, { q: "aⁿbⁿ machine on aabb", a: "13 steps" }, { q: "Configuration", a: "u q v" }] },
+    ...(PQ["cs.toc.tm"] ?? []),
     { type: "check", questions: [
       { id: "tm1", kind: "MCQ", marks: 1, q: "On an input, a Turing machine can", options: ["Only accept or reject", "Accept, reject or loop forever", "Only accept", "Only loop"], answer: "B", solution: "Halting is not guaranteed." },
       { id: "tm2", kind: "NAT", marks: 1, q: "In the lab, in how many steps does the aⁿbⁿ machine accept aabb?", answer: "13", solution: "Counted by the simulator." },
@@ -90,6 +92,7 @@ const varT: Topic = {
     { type: "shortcut", text: "Variants of the basic machine (more tapes, non-determinism, enumerators, two stacks) all keep the same languages. Slowdowns: tapes quadratic, guessing exponential.", validWhen: "True/false questions on equivalence of models." },
     { type: "gate", text: "GATE asks which models are equivalent to a Turing machine, whether non-determinism adds power for Turing machines (no), the Church–Turing thesis, and the role of the universal machine." },
     { type: "recall", cards: [{ q: "Multi-tape on one tape", a: "Same languages, O(t²) steps" }, { q: "NTM on DTM", a: "Same languages, 2^O(t) steps" }, { q: "Church–Turing thesis", a: "Effective procedure = Turing-computable (a thesis)" }, { q: "Universal TM", a: "Reads ⟨M, w⟩ and simulates M on w" }, { q: "Enumerator", a: "Prints the strings of an r.e. language" }] },
+    ...(PQ["cs.toc.tmvariants"] ?? []),
     { type: "check", questions: [
       { id: "v1", kind: "MCQ", marks: 1, q: "A multi-tape Turing machine, compared with a single-tape one, recognises", options: ["More languages", "The same languages", "Only regular languages", "Fewer languages"], answer: "B", solution: "Equivalent in power." },
       { id: "v2", kind: "MSQ", marks: 2, q: "Which models recognise exactly the recursively enumerable languages?", options: ["Multi-tape Turing machine", "Non-deterministic Turing machine", "Enumerator", "Deterministic finite automaton"], answer: "A, B, C", solution: "A DFA recognises only regular languages." },
@@ -137,6 +140,7 @@ const classT: Topic = {
     { type: "shortcut", text: "To place a language: always halts → decidable. Accepts members only → recognisable. If the complement is recognisable and the language is not decidable, the language itself is not recognisable.", validWhen: "Classification questions on the standard languages (A_TM, HALT, E_TM, EQ_TM)." },
     { type: "gate", text: "GATE asks which of several languages are decidable or recognisable, closure of the two classes, that L and its complement both recognisable implies L decidable, and the position of each class in the hierarchy." },
     { type: "recall", cards: [{ q: "L decidable iff", a: "L and complement both recognisable" }, { q: "r.e. closed under", a: "∪, ∩, concatenation, star (not complement)" }, { q: "Decidable closed under", a: "∪, ∩, complement, concatenation, star" }, { q: "Chain", a: "regular ⊂ CFL ⊂ CSL ⊂ decidable ⊂ r.e." }, { q: "A_TM", a: "Recognisable, not decidable; complement not recognisable" }] },
+    ...(PQ["cs.toc.recre"] ?? []),
     { type: "check", questions: [
       { id: "r1", kind: "MCQ", marks: 1, q: "L is decidable exactly when", options: ["L is recognisable", "L and its complement are both recognisable", "The complement is recognisable", "L is regular"], answer: "B", solution: "Run both recognisers in turn." },
       { id: "r2", kind: "MSQ", marks: 2, q: "The recognisable (r.e.) languages are closed under", options: ["Union", "Intersection", "Complement", "Concatenation"], answer: "A, B, D", solution: "Not under complement." },
