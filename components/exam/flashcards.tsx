@@ -20,8 +20,11 @@ import { FORGE_ITEMS } from "@/lib/preview/sample-data";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
 import { Segmented } from "@/components/ui/folder-tabs";
 import { ForgeText } from "@/components/forge/forge-text";
-import { UPCOMING } from "@/lib/preview/features";
+import { OtherBranchToggle } from "@/components/branch/other-branch-toggle";
+import { PaperChip } from "@/components/branch/paper-chip";
+import { foreignBranch } from "@/lib/branch/other-branch";
 import { getCurrentBranch } from "@/lib/branch/current";
+import { UPCOMING } from "@/lib/preview/features";
 import { BranchSoon } from "@/components/branch/branch-soon";
 import { PyqSolution } from "@/components/exam/pyq-solution";
 
@@ -94,6 +97,20 @@ export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: Rend
       due: inDiff.filter((c) => sr[c.id] && sr[c.id].due <= now).length, fresh: inDiff.filter((c) => !sr[c.id]).length, every: inDiff.length,
     };
   }, [all, subject, diff, sr, now]);
+  // Which cards came from other branches' papers: counted in the filters and tagged on the card.
+  const sourceNote = useMemo(() => {
+    const cur = getCurrentBranch();
+    const bySubject: Record<string, string | undefined> = {}, n: Record<string, Record<string, number>> = {};
+    let own = 0, other = 0;
+    for (const c of all) {
+      if (c.kind !== "bank" || !c.q) { own++; continue; }
+      const f = foreignBranch(c.q, cur);
+      if (!f) { own++; continue; }
+      other++; (n[c.subject] ??= {})[f.code] = (n[c.subject][f.code] ?? 0) + 1;
+    }
+    for (const [s, m] of Object.entries(n)) bySubject[s] = `${Object.values(m).reduce((a, b) => a + b, 0)} from other branches' papers (${Object.keys(m).join(", ")})`;
+    return { bySubject, own, other };
+  }, [all]);
   const dueCount = useMemo(() => all.filter((c) => sr[c.id] && sr[c.id].due <= now).length, [all, sr, now]);
 
   const [i, setI] = useState(0);
@@ -165,10 +182,12 @@ export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: Rend
 
   const filters = (
     <div className="flex flex-wrap items-center gap-3">
-      <CustomDropdown value={subject} onChange={(v) => { setSubject(v); restart(); }} options={[{ label: "All subjects", value: "all", count: counts.allSubjects }, ...subjects.map((s) => ({ label: s, value: s, count: counts.bySubject[s] ?? 0 }))]} className="w-72 text-sm" listWidth={360} />
+      <CustomDropdown value={subject} onChange={(v) => { setSubject(v); restart(); }} options={[{ label: "All subjects", value: "all", count: counts.allSubjects }, ...subjects.map((s) => ({ label: s, value: s, count: counts.bySubject[s] ?? 0, subLabel: sourceNote.bySubject[s] }))]} className="w-72 text-sm" listWidth={360} />
       <Segmented label="Difficulty" value={diff} onChange={(v) => { setDiff(v); restart(); }} options={[{ id: "all", label: <>All<Cnt n={counts.diff.all} /></> }, { id: "E", label: <>Easy<Cnt n={counts.diff.E} /></> }, { id: "M", label: <>Medium<Cnt n={counts.diff.M} /></> }, { id: "H", label: <>Hard<Cnt n={counts.diff.H} /></> }]} />
       <Segmented label="Which cards" value={mode} onChange={(v) => { setMode(v); restart(); }} options={[{ id: "due", label: <>Due first<Cnt n={counts.due} /></> }, { id: "new", label: <>New only<Cnt n={counts.fresh} /></> }, { id: "all", label: <>All<Cnt n={counts.every} /></> }]} />
       <button type="button" onClick={() => restart()} className="pill-soft"><Shuffle className="h-4 w-4" /> Shuffle</button>
+      <OtherBranchToggle compact />
+      {source !== "forge" && source !== "ai" && sourceNote.other > 0 ? <p className="w-full text-xs font-semibold text-[var(--text-secondary)]">{sourceNote.own} from your own papers + {sourceNote.other} from other branches&apos; papers (same topics, tagged on each card).</p> : null}
     </div>
   );
 
@@ -222,7 +241,7 @@ export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: Rend
       {/* Full-width card: answer it like a question (pick options / type the value), check, then see the answer. */}
       <motion.article key={card.id} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
         className="card-pastel w-full p-5 sm:p-7" data-tint={checked ? (isRight ? "mint" : "rose") : "sky"}>
-        <p className="text-xs font-semibold text-[var(--text-secondary)]">{card.subject} · {card.topic} · {{ E: "Easy", M: "Medium", H: "Hard" }[card.diff]} · {qType}</p>
+        <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">{card.kind === "bank" && card.q ? <PaperChip q={card.q} /> : null}{card.subject} · {card.topic} · {{ E: "Easy", M: "Medium", H: "Hard" }[card.diff]} · {qType}</p>
         <div className="mt-3 text-[var(--text-primary)] leading-relaxed">
           {card.kind === "forge" ? <div><ForgeText text={card.forge!.text} /></div> : <AstNodeRenderer nodes={card.q!.contentAst} />}
         </div>

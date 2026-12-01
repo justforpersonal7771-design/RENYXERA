@@ -152,3 +152,21 @@
 - Limits, Continuity, and Differentiability: 9 questions, 12 marks, tagged 0
 - Mean Value Theorems & Definite Integration: 7 questions, 7 marks, tagged 0
 - Maxima and Minima Optimization Bounds: 2 questions, 2 marks, tagged 0
+
+
+## Questions from other branches' papers (shown to a Computer Science account, tagged with the paper that asked them)
+
+These are General Aptitude and shared maths (linear algebra, calculus, probability) questions from the ECE, EE, DA, ME and CE papers (586 in all). 533 are on topics the CS books cover and are tagged to the same chapter rows; 53 are outside the CS syllabus (vector calculus, Fourier series, Green's theorem, vector spaces, SVD, regression, central limit theorem) and are never offered. A switch ("Other branches' questions") turns them off everywhere.
+
+| Subject | From other branches | Tagged to a chapter (familiar) |
+|---|---|---|
+| Quantitative Aptitude | 140 | 140 |
+| Calculus | 92 | 50 |
+| Linear Algebra | 85 | 78 |
+| Verbal Aptitude | 80 | 80 |
+| Probability & Statistics | 79 | 75 |
+| Analytical Aptitude | 62 | 62 |
+| Spatial Aptitude | 48 | 48 |
+| **Total** | **586** | **533** |
+
+The CS paper itself: 975 questions, all tagged. Together the tag map holds 1508 questions.

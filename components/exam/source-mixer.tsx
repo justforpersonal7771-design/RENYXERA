@@ -35,18 +35,21 @@ export function useForgeOk() {
   return FORGE[tier].questions && UPCOMING.forge === "live";
 }
 
-const COLORS = { pyq: "var(--tint-sky-ink)", forge: "var(--tint-peach-ink)", ai: "var(--tint-butter-ink)" };
+// Fixed, clearly different hues: the theme tints can map to near-identical colours, which hid the split in the bar.
+const COLORS = { pyq: "#3b82f6", forge: "#f59e0b", ai: "#a855f7" };
 
-export function SourceMixer({ mix, onChange, total, yearPaper, available, loading = false }: {
+export function SourceMixer({ mix, onChange, total, yearPaper, available, loading = false, capped }: {
   mix: SourceMix; onChange: (m: SourceMix) => void; total: number; yearPaper?: boolean;
   /** Questions that exist for the chosen subject, topic or section (not the whole bank). */
   available: { pyq: number; forge: number; ai: number };
   loading?: boolean;
+  /** A guest practises with at most this many questions per test; the plan is built for that size. */
+  capped?: number;
 }) {
   const { tier } = useEntitlements();
   const forgeOk = useForgeOk();
   const f = mix.forgePct, a = mix.aiPct;
-  const plan = planBlend({ total, forgePct: f, aiPct: a, avail: available, forgeOk });
+  const plan = planBlend({ total: capped ? Math.min(total, capped) : total, forgePct: f, aiPct: a, avail: available, forgeOk });
   const bar = barShares(plan);
   const set = (k: "forgePct" | "aiPct", v: number) => {
     const other = k === "forgePct" ? a : f;
@@ -64,7 +67,7 @@ export function SourceMixer({ mix, onChange, total, yearPaper, available, loadin
         {yearPaper && <p className="mt-1 text-sm text-[var(--text-secondary)]">An official year paper is always the real paper. Pick Subject, Topic, Section or Custom to blend sources.</p>}
       </div>
       {/* The bar shows the test that will really be built: each part is its real share of the questions, an empty source takes no room. */}
-      <div className="flex h-3 overflow-hidden rounded-full bg-[var(--surface)]" role="img"
+      <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-[var(--surface)]" role="img"
         aria-label={`Test of ${plan.size}: ${plan.pyq} PYQs, ${plan.forge} Forge, ${plan.ai} Spark`}>
         <span style={{ width: `${bar.pyq}%`, background: COLORS.pyq }} /><span style={{ width: `${bar.forge}%`, background: COLORS.forge }} /><span style={{ width: `${bar.ai}%`, background: COLORS.ai }} />
       </div>
@@ -93,6 +96,7 @@ export function SourceMixer({ mix, onChange, total, yearPaper, available, loadin
       <p className="text-sm text-[var(--text-secondary)]" aria-live="polite">
         {!FORGE[tier].questions ? <>Forge comes with Plus and Pro. <Link href="/pro" className="font-semibold underline underline-offset-2">See plans</Link>{" "}</> : null}
         {UPCOMING.forge !== "live" ? "Forge is in preview, so its share is filled with PYQs for now. " : ""}
+        {capped && total > capped ? `Guests get up to ${capped} questions per test; sign in for the full volume. ` : ""}
         {plan.notes.filter((x) => !(!FORGE[tier].questions && /Forge is not open/.test(x))).join(" ")}
       </p>
     </div>

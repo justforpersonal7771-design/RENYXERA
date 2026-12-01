@@ -6,6 +6,7 @@
  * (lib/game/citadel.ts, analytics subjectPerformance). Tap a building to see its level, what the next level needs,
  * and to train or attack that subject. Inbox, daily reward and friends open as popups over the citadel.
  */
+import { OtherBranchToggle } from "@/components/branch/other-branch-toggle";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Gift, Inbox, Swords, UserPlus, X } from "lucide-react";
@@ -126,6 +127,8 @@ function Citadel() {
           </button>
         </div>
       </section>
+
+      <div className="mx-auto mt-2 max-w-5xl"><OtherBranchToggle compact /></div>
 
       <div className="mx-auto mt-2 max-w-5xl lg:hidden">
         <div className="rounded-2xl bg-[linear-gradient(180deg,var(--g-wood),var(--g-wood-dark))] p-4 shadow-[inset_0_1px_0_rgba(255,220,170,0.3)]">

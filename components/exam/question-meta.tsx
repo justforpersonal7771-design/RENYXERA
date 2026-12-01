@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import { PaperChip } from "@/components/branch/paper-chip";
+import { foreignBranch } from "@/lib/branch/other-branch";
+import { getCurrentBranch } from "@/lib/branch/current";
 
 interface Meta {
+  question_id?: string;
   question_type: string;
   marks: number;
   difficulty?: string | number;
@@ -18,7 +22,8 @@ interface Meta {
 
 /** "GATE 2024 · FN" for the branch's own papers, "GATE 2024 · EC" for a shared question from another paper. */
 function pyqTag(q: Meta): string | null {
-  if (q.origin_branch) return `GATE ${q.year ?? ""} · ${q.origin_branch}`.replace("  ", " ");
+  // A question from another branch's paper gets the "ECE paper" chip instead of a year tag; the account's own papers keep "GATE 2024 · FN".
+  if (foreignBranch(q, getCurrentBranch())) return null;
   return q.year_shift && /^\d{4}/.test(q.year_shift) ? `GATE ${q.year_shift.replace("-", " · ")}` : null;
 }
 
@@ -36,6 +41,7 @@ export function QuestionMetaChips({ q, compact = false, showSection = true, show
           <span className="bg-amber-500/10 text-amber-700 dark:text-amber-300 px-2 py-1">{q.difficulty}</span>
         )}
       </div>
+      {showYear && <PaperChip q={q} />}
       {showYear && pyqTag(q) && <span className={`${chip} shrink-0 text-violet-700 dark:text-violet-300`} title={q.asked_in && q.asked_in.length > 1 ? `Asked in GATE ${q.asked_in.join(", ")}` : "Official GATE past-year question"}>{pyqTag(q)}</span>}
       {showSection && q.section && <span className={`${chip} shrink-0 max-w-[140px] hidden 2xl:inline-block`} title={q.section}>{q.section}</span>}
       {showTaxonomy && q.subject && <span className={`${chip} shrink-0 max-w-[160px]`} title={q.subject}>{q.subject}</span>}

@@ -29,6 +29,10 @@ import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
 import { NatInput } from "@/components/exam/nat-input";
 import { useDataStore } from "@/store/use-data-store";
 import { ForgeModal, ForgeSection, useForgeChapter, type ForgeItem } from "@/components/study/forge-lesson";
+import { PaperChip } from "@/components/branch/paper-chip";
+import { OtherBranchToggle } from "@/components/branch/other-branch-toggle";
+import { useOtherBranchStore } from "@/store/use-other-branch-store";
+import { foreignBranch } from "@/lib/branch/other-branch";
 import { QuestionRepository } from "@/lib/repository/question-repository";
 import { ensureAnswers } from "@/lib/repository/answer-keys";
 import { isResponseCorrect } from "@/lib/grading";
@@ -55,6 +59,7 @@ const paperName = (ys: string) => ys.replace(/-/g, " ").replace(/\b(fn|an)\b/gi,
 /** Official questions on this topic from the loaded bank (answers stay on the server until checked). */
 function useTopicPyqs(topic: RegExp, ids: string[] | null) {
   const [list, setList] = useState<RenderableQuestion[] | null>(null);
+  const includeOther = useOtherBranchStore((st) => st.include);
   useEffect(() => {
     let live = true;
     if (getCurrentBranch() !== "CSE") { Promise.resolve().then(() => { if (live) setList([]); }); return () => { live = false; }; } // study books are Computer Science: only that branch's own PYQs belong here
@@ -63,7 +68,7 @@ function useTopicPyqs(topic: RegExp, ids: string[] | null) {
       const out: RenderableQuestion[] = [];
       for (const p of papers) {
         const [year, shift] = p.exam_metadata["year-shift"].split("-");
-        for (const q of p.questions) if (q.question_id.startsWith("GATE_") && (ids ? ids.includes(q.question_id) : topic.test(q.topic ?? ""))) {
+        for (const q of p.questions) if (q.question_id.startsWith("GATE_") && (includeOther || !foreignBranch(q, "CSE")) && (ids ? ids.includes(q.question_id) : topic.test(q.topic ?? ""))) {
           // the bank already loaded for this account may hold it (keys get merged there); otherwise build it from the CS file
           try { out.push((QuestionRepository.isReady() ? QuestionRepository.getQuestion(q.question_id) : undefined) ?? normalizeQuestion(q, { year, shift: shift ?? "" })); } catch (e) { console.warn("pyq", q.question_id, e); }
         }
@@ -71,7 +76,7 @@ function useTopicPyqs(topic: RegExp, ids: string[] | null) {
       setList(out.sort((a, b) => b.year_shift.localeCompare(a.year_shift) || a.question_no - b.question_no));
     }).catch((e) => { console.warn("pyqs", e); if (live) setList([]); });
     return () => { live = false; };
-  }, [topic, ids]);
+  }, [topic, ids, includeOther]);
   return list;
 }
 
@@ -307,13 +312,14 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey
         )}
         {open.pyqs && (
           <FloatPanel key="pyqs" title="Real GATE questions" icon={<ScrollText className="h-4 w-4" aria-hidden />} anchor={at.pyqs} z={z("pyqs")} onRaise={() => raise("pyqs")} onClose={() => close("pyqs")}
-            tools={pyqs && pyqs.length > 0 ? <p className="shrink-0 border-b border-[var(--border)] px-4 py-2 text-sm text-[var(--text-secondary)]"><b className="text-[var(--text-primary)]">{pyqs.length}</b> official GATE CS questions, {twoMark} of them 2-mark. Tap one to try it here.</p> : null}>
+            tools={pyqs && pyqs.length > 0 ? <p className="shrink-0 border-b border-[var(--border)] px-4 py-2 text-sm text-[var(--text-secondary)]"><b className="text-[var(--text-primary)]">{pyqs.length}</b> official GATE questions ({pyqs.filter((x) => !foreignBranch(x, "CSE")).length} from CS papers{pyqs.some((x) => foreignBranch(x, "CSE")) ? `, ${pyqs.filter((x) => foreignBranch(x, "CSE")).length} from other branches' papers on the same topics` : ""}), {twoMark} of them 2-mark. Tap one to try it here.</p> : null}>
+            <div className="px-1 pb-2"><OtherBranchToggle compact /></div>
             {pyqs === null ? <p className="p-2 text-sm text-[var(--text-secondary)]">Loading…</p> : pyqs.length === 0 ? <p className="p-2 text-sm text-[var(--text-secondary)]">No past questions tagged to this topic yet.</p> : (
               <ul className="space-y-1">
                 {pyqs.map((x) => (
                   <li key={x.question_id}><button type="button" onClick={() => setQ(x)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-[var(--surface-secondary)]">
                     <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-xs font-extrabold ${x.marks === 2 ? "bg-[var(--tint-rose)] text-[var(--tint-rose-ink)]" : "bg-[var(--tint-sky)] text-[var(--tint-sky-ink)]"}`}>{x.marks}M</span>
-                    <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-[var(--text-primary)]">GATE CS {paperName(x.year_shift)}</span><span className="block text-xs text-[var(--text-secondary)]">Question {x.question_no} · {x.question_type}</span></span>
+                    <span className="min-w-0 flex-1"><span className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">{foreignBranch(x, "CSE") ? `GATE ${x.year ?? ""}` : `GATE CS ${paperName(x.year_shift)}`}<PaperChip q={x} /></span><span className="block text-xs text-[var(--text-secondary)]">Question {x.question_no} · {x.question_type}</span></span>
                   </button></li>
                 ))}
               </ul>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PaperChip } from "@/components/branch/paper-chip";
 import { LoadMore } from "@/components/system/load-more";
 
 import { useEffect, useState, useMemo, useCallback } from "react";
@@ -436,7 +437,7 @@ export default function BookmarksPage() {
                   </button>
                   <div>
                      <h3 className="font-extrabold text-[var(--text-primary)] text-sm tracking-tight">Question review</h3>
-                     <span className="text-[11px] text-[var(--text-muted)] font-semibold">{question.subject} • {question.topic}</span>
+                     <span className="text-[11px] text-[var(--text-muted)] font-semibold inline-flex flex-wrap items-center gap-1.5">{question.subject} • {question.topic} <PaperChip q={question} /></span>
                   </div>
                 </div>
 

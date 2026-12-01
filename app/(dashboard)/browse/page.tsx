@@ -1,5 +1,9 @@
 "use client";
 
+import { OtherBranchToggle } from "@/components/branch/other-branch-toggle";
+import { useOtherBranchStore } from "@/store/use-other-branch-store";
+import { foreignBranch } from "@/lib/branch/other-branch";
+import { getCurrentBranch } from "@/lib/branch/current";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
@@ -16,17 +20,22 @@ export default function BrowseTopicsPage() {
   const [q, setQ] = useState("");
   useEffect(() => { useDataStore.getState().loadRepository(); }, []);
 
+  const includeOther = useOtherBranchStore((st) => st.include);
   const subjects = useMemo(() => {
     if (!isInitialized) return [];
+    const cur = getCurrentBranch();
+    const fromOther = new Map<string, Map<string, number>>();
     const by = new Map<string, Map<string, number>>();
     for (const x of QuestionRepository.getAllQuestions()) {
       if ((x as { isAiGenerated?: boolean }).isAiGenerated || !x.subject) continue;
       const t = by.get(x.subject) ?? new Map<string, number>();
       t.set(x.topic || "General", (t.get(x.topic || "General") ?? 0) + 1);
       by.set(x.subject, t);
+      const f = foreignBranch(x, cur);
+      if (f) { const m = fromOther.get(x.subject) ?? new Map<string, number>(); m.set(f.code, (m.get(f.code) ?? 0) + 1); fromOther.set(x.subject, m); }
     }
-    return [...by.entries()].map(([subject, topics]) => ({ subject, total: [...topics.values()].reduce((a, b) => a + b, 0), topics: [...topics.entries()].sort((a, b) => b[1] - a[1]) })).sort((a, b) => b.total - a.total);
-  }, [isInitialized]);
+    return [...by.entries()].map(([subject, topics]) => ({ subject, other: [...(fromOther.get(subject)?.entries() ?? [])], total: [...topics.values()].reduce((a, b) => a + b, 0), topics: [...topics.entries()].sort((a, b) => b[1] - a[1]) })).sort((a, b) => b.total - a.total);
+  }, [isInitialized, includeOther]);
 
   // Focus Target (goal slider): topics inside it are starred, the rest dimmed and labelled.
   const { targetPercent, load } = useGoalSliderStore();
@@ -46,6 +55,7 @@ export default function BrowseTopicsPage() {
       <header>
         <h1 className="text-xl font-black tracking-tight text-[var(--text-primary)]">Browse topics</h1>
         <p className="text-xs font-semibold text-[var(--text-secondary)]">Every subject and topic in your paper, with the number of questions. Tap a topic to practise it.</p>
+        <div className="mt-3"><OtherBranchToggle /></div>
       </header>
       <label className="relative block max-w-xl">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" aria-hidden />
@@ -71,7 +81,7 @@ export default function BrowseTopicsPage() {
                     <Link href={`/setup?subject=${encodeURIComponent(s.subject)}`} className="pill-soft shrink-0 !h-8 !px-3 !text-xs">Subject test</Link>
                   </div>
                   <div className="mt-3 h-1.5 rounded-full bg-[color-mix(in_srgb,var(--tint-ink)_14%,transparent)]"><div className="h-full rounded-full bg-[var(--tint-ink)]" style={{ width: `${Math.max(4, share * 3)}%` }} /></div>
-                  <p className="mt-1.5 text-[11px] font-semibold text-[var(--text-muted)]">{s.total} questions · {s.topics.length} topics</p>
+                  <p className="mt-1.5 text-[11px] font-semibold text-[var(--text-muted)]">{s.total} questions · {s.topics.length} topics{s.other.length ? ` · ${s.other.reduce((a, [, n]) => a + n, 0)} from other branches' papers (${s.other.map(([c]) => c).join(", ")})` : ""}</p>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {s.topics.map(([topic, n]) => (
                       <li key={topic} className="max-w-full">

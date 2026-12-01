@@ -16,22 +16,35 @@ import { PracticeGenerator } from "@/lib/ai/practice-generator";
 import { savePracticeSet } from "@/lib/ai/save-practice-set";
 import { useToastStore } from "@/store/use-toast-store";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
+import { useOtherBranchStore } from "@/store/use-other-branch-store";
+import { OtherBranchToggle } from "@/components/branch/other-branch-toggle";
+import { foreignBranch } from "@/lib/branch/other-branch";
+import { getCurrentBranch } from "@/lib/branch/current";
 import { Segmented } from "@/components/ui/folder-tabs";
 
 const PER_SET = 8;
 
 export function SparkGenerator({ onMade }: { onMade?: (n: number) => void }) {
   const { tier, loading } = useEntitlements();
-  const map = useMemo(() => {
+  // Spark can write questions on any topic in the bank, including the familiar topics asked in other branches' papers (when the switch is on).
+  const includeOther = useOtherBranchStore((st) => st.include);
+  const { map, own, other } = useMemo(() => {
     const m = new Map<string, Set<string>>();
+    const ownN = new Map<string, number>(), otherN = new Map<string, Map<string, number>>();
+    const cur = getCurrentBranch();
     for (const q of QuestionRepository.getAllQuestions()) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       if ((q as any).isAiGenerated || !q.subject || !q.topic) continue;
       if (!m.has(q.subject)) m.set(q.subject, new Set());
       m.get(q.subject)!.add(q.topic);
+      const key = q.subject + "||" + q.topic, f = foreignBranch(q, cur);
+      if (f) { if (!otherN.has(key)) otherN.set(key, new Map()); otherN.get(key)!.set(f.code, (otherN.get(key)!.get(f.code) ?? 0) + 1); }
+      else ownN.set(key, (ownN.get(key) ?? 0) + 1);
     }
-    return m;
-  }, []);
+    return { map: m, own: ownN, other: otherN };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [includeOther]);
+  const fromOther = (key: string) => { const o = other.get(key); return o ? [...o.keys()].join(", ") : ""; };
   const subjects = [...map.keys()].sort();
   const [subject, setSubject] = useState(subjects[0] ?? "");
   const topics = [...(map.get(subject) ?? [])].sort();
@@ -79,9 +92,10 @@ export function SparkGenerator({ onMade }: { onMade?: (n: number) => void }) {
           <label className="block"><span className="mb-1.5 block text-sm font-semibold text-[var(--text-secondary)]">Subject</span>
             <CustomDropdown value={subject} onChange={(v) => { setSubject(v); setTopic(""); }} options={subjects.map((s) => ({ label: s, value: s }))} className="w-full text-sm" /></label>
           <label className="block"><span className="mb-1.5 block text-sm font-semibold text-[var(--text-secondary)]">Topic</span>
-            <CustomDropdown value={t} onChange={setTopic} options={topics.map((x) => ({ label: x, value: x }))} className="w-full text-sm" /></label>
+            <CustomDropdown value={t} onChange={setTopic} options={topics.map((x) => { const k = subject + "||" + x, o = other.get(k); const n = (own.get(k) ?? 0) + (o ? [...o.values()].reduce((a, b) => a + b, 0) : 0); return { label: x, value: x, count: n, subLabel: o ? `includes ${[...o.values()].reduce((a, b) => a + b, 0)} from ${fromOther(k)} papers` : undefined }; })} className="w-full text-sm" /></label>
           <div><span className="mb-1.5 block text-sm font-semibold text-[var(--text-secondary)]">How many</span>
             <Segmented label="Number of sets" value={sets} onChange={setSets} options={[{ id: "1", label: `${PER_SET} Qs` }, { id: "2", label: `${PER_SET * 2} Qs` }, { id: "3", label: `${PER_SET * 3} Qs` }]} /></div>
+          <div className="md:col-span-3"><OtherBranchToggle compact /></div>
           <div className="md:col-span-3 flex flex-wrap items-center gap-3">
             <button type="button" onClick={make} disabled={busy || !t} className="btn-main disabled:opacity-60">
               {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Making questions…</> : <><Sparkles className="h-4 w-4" /> Make {Number(sets) * PER_SET} questions</>}

@@ -9,7 +9,13 @@ let cache: Promise<BankPaper[]> | null = null;
 const idle = () => new Promise<void>((res) => { const ric = (globalThis as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback; if (ric) ric(() => res(), { timeout: 1500 }); else setTimeout(res, 0); });
 
 export function loadBank(): Promise<BankPaper[]> {
-  cache ??= fetch("/data/questions.json").then((r) => r.text()).then(async (t) => { await idle(); return JSON.parse(t) as BankPaper[]; }).catch((e) => { cache = null; throw e; });
+  // The CS papers, then the shared maths and aptitude questions that other branches' papers asked (each carries origin_branch, so screens
+  // can tag it "ECE paper"). A missing shared file is not an error: the books then just show the CS papers.
+  cache ??= Promise.all([
+    fetch("/data/questions.json").then((r) => r.text()),
+    fetch("/data/shared/CSE.json").then((r) => (r.ok ? r.json() : { papers: [] })).catch(() => ({ papers: [] })),
+  ]).then(async ([t, shared]) => { await idle(); return [...(JSON.parse(t) as BankPaper[]), ...((shared as { papers?: BankPaper[] }).papers ?? [])]; })
+    .catch((e) => { cache = null; throw e; });
   return cache;
 }
 

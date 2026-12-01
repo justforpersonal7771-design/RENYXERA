@@ -1,3 +1,5 @@
+import { foreignBranch, isFamiliar } from "@/lib/branch/other-branch";
+import { useOtherBranchStore } from "@/store/use-other-branch-store";
 import { paperRows } from "./paper-rows";
 import { branchImageBase, branchManifestUrl } from "@/lib/branches";
 import { getCurrentBranch } from "@/lib/branch/current";
@@ -284,59 +286,91 @@ class QuestionRepositorySingleton {
     return this.getQuestion(id);
   }
 
+  /**
+   * Questions from other branches' papers are offered only when they are on a topic this branch studies, and only while the
+   * "include other branches" switch is on. Own questions and Forge/Spark questions are always shown. Lookups by id are never filtered,
+   * so history, mistakes and bookmarks still open every question the student has met.
+   */
+  private show = (q: RenderableQuestion): boolean => {
+    const cur = getCurrentBranch();
+    if (!foreignBranch(q, cur)) return true;
+    return isFamiliar(q, cur) && useOtherBranchStore.getState().include;
+  };
+  private visible(list: RenderableQuestion[]): RenderableQuestion[] {
+    return list.some((q) => !this.show(q)) ? list.filter(this.show) : list;
+  }
+  private keysOf(map: Map<string, RenderableQuestion[]>): string[] {
+    const out: string[] = [];
+    for (const [k, v] of map) if (v.some(this.show)) out.push(k);
+    return out;
+  }
+
+  /** How many familiar questions from other branches' papers this account can include, by the branch that asked them (ignores the switch). */
+  public getOtherBranchSummary(): { total: number; byBranch: Record<string, number> } {
+    if (!this.isReady() || !this.indexes) return { total: 0, byBranch: {} };
+    const cur = getCurrentBranch();
+    const byBranch: Record<string, number> = {};
+    let total = 0;
+    for (const q of this.indexes.allQuestions) {
+      const f = foreignBranch(q, cur);
+      if (f && isFamiliar(q, cur)) { byBranch[f.code] = (byBranch[f.code] ?? 0) + 1; total++; }
+    }
+    return { total, byBranch };
+  }
+
   public getQuestionsByYear(year: string): RenderableQuestion[] {
     this.checkReady();
-    return this.indexes!.questionsByYear.get(year) || [];
+    return this.visible(this.indexes!.questionsByYear.get(year) || []);
   }
 
   public getQuestionsByShift(shift: string): RenderableQuestion[] {
     this.checkReady();
-    return this.indexes!.questionsByShift.get(shift) || [];
+    return this.visible(this.indexes!.questionsByShift.get(shift) || []);
   }
 
   public getQuestionsBySubject(subject: string): RenderableQuestion[] {
     this.checkReady();
-    return this.indexes!.questionsBySubject.get(subject) || [];
+    return this.visible(this.indexes!.questionsBySubject.get(subject) || []);
   }
 
   public getQuestionsByTopic(topic: string): RenderableQuestion[] {
     this.checkReady();
-    return this.indexes!.questionsByTopic.get(topic) || [];
+    return this.visible(this.indexes!.questionsByTopic.get(topic) || []);
   }
 
   public getQuestionsByDifficulty(difficulty: string): RenderableQuestion[] {
     this.checkReady();
-    return this.indexes!.questionsByDifficulty.get(difficulty) || [];
+    return this.visible(this.indexes!.questionsByDifficulty.get(difficulty) || []);
   }
 
   public getAllQuestions(): RenderableQuestion[] {
     this.checkReady();
-    return this.indexes!.allQuestions;
+    return this.visible(this.indexes!.allQuestions);
   }
 
   public getUniqueSubjects(): string[] {
     this.checkReady();
-    return Array.from(this.indexes!.questionsBySubject.keys());
+    return this.keysOf(this.indexes!.questionsBySubject);
   }
 
   public getUniqueTopics(): string[] {
     this.checkReady();
-    return Array.from(this.indexes!.questionsByTopic.keys());
+    return this.keysOf(this.indexes!.questionsByTopic);
   }
 
   public getPaper(yearShift: string): RenderableQuestion[] {
     this.checkReady();
-    return this.indexes!.questionsByYearShift.get(yearShift) || [];
+    return this.visible(this.indexes!.questionsByYearShift.get(yearShift) || []);
   }
 
   public getSubjectBank(subject: string): RenderableQuestion[] {
     this.checkReady();
-    return this.indexes!.questionsBySubject.get(subject) || [];
+    return this.visible(this.indexes!.questionsBySubject.get(subject) || []);
   }
 
   public getAvailableSubjects(): string[] {
     this.checkReady();
-    return Array.from(this.indexes!.questionsBySubject.keys());
+    return this.keysOf(this.indexes!.questionsBySubject);
   }
 
   public getAvailableTopics(subject?: string): string[] {
@@ -347,24 +381,24 @@ class QuestionRepositorySingleton {
       for (const q of bank) if (q.topic) topics.add(q.topic);
       return Array.from(topics);
     }
-    return Array.from(this.indexes!.questionsByTopic.keys());
+    return this.keysOf(this.indexes!.questionsByTopic);
   }
 
   public getAvailableSections(): string[] {
     this.checkReady();
-    return Array.from(this.indexes!.questionsBySection.keys());
+    return this.keysOf(this.indexes!.questionsBySection);
   }
 
   public getQuestionsBySection(section: string): RenderableQuestion[] {
     this.checkReady();
-    return this.indexes!.questionsBySection.get(section) || [];
+    return this.visible(this.indexes!.questionsBySection.get(section) || []);
   }
 
   /** Newest paper first (2026-FN, 2026-AN, 2025-FN, …); forenoon before afternoon. */
   public getAvailablePapers(): string[] {
     this.checkReady();
     const shiftRank = (s: string) => (s === "FN" ? 0 : s === "AN" ? 1 : 2);
-    return Array.from(this.indexes!.questionsByYearShift.keys()).sort((a, b) => {
+    return this.keysOf(this.indexes!.questionsByYearShift).sort((a, b) => {
       const [ya, sa = ""] = a.split("-");
       const [yb, sb = ""] = b.split("-");
       return Number(yb) - Number(ya) || shiftRank(sa) - shiftRank(sb) || a.localeCompare(b);
@@ -379,7 +413,7 @@ class QuestionRepositorySingleton {
   public buildCustomTest(config: CustomTestConfig): RenderableQuestion[] {
     this.checkReady();
 
-    let pool = this.indexes!.allQuestions;
+    let pool = this.visible(this.indexes!.allQuestions);
 
     if (config.years && config.years.length > 0) {
       const yearSet = new Set(config.years);

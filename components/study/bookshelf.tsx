@@ -44,8 +44,9 @@ function MarksPeek({ b }: { b: ShelfBook }) {
     void loadBank().then((papers) => {
       const subs = BANK[b.id] ?? [];
       let marks = 0, qs = 0, two = 0; const top = new Map<string, number>();
-      for (const p of papers) for (const q of p.questions) if (subs.includes(q.subject)) { marks += q.marks; qs++; if (q.marks === 2) two++; if (q.topic) top.set(q.topic, (top.get(q.topic) ?? 0) + 1); }
-      setD({ papers: papers.length, perPaper: papers.length ? marks / papers.length : 0, qs, two, top: [...top.entries()].sort((x, y) => y[1] - x[1]).slice(0, 3) });
+      const own = papers.filter((p) => /^\d{4}-(FN|AN)$/.test(p.exam_metadata["year-shift"])); // the CS papers; shared papers of other branches are not CS papers
+      for (const p of own) for (const q of p.questions) if (subs.includes(q.subject)) { marks += q.marks; qs++; if (q.marks === 2) two++; if (q.topic) top.set(q.topic, (top.get(q.topic) ?? 0) + 1); }
+      setD({ papers: own.length, perPaper: own.length ? marks / own.length : 0, qs, two, top: [...top.entries()].sort((x, y) => y[1] - x[1]).slice(0, 3) });
     }).catch(() => setD({ papers: 0, perPaper: 0, qs: 0, two: 0, top: [] }));
   }, [open, d, b.id]);
   return (

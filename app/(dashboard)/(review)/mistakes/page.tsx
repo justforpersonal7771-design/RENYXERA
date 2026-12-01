@@ -1,5 +1,6 @@
 "use client";
 
+import { PaperChip } from "@/components/branch/paper-chip";
 import { StudyOffer } from "@/components/study/study-offer";
 import { SmartUpgrade } from "@/components/growth/smart-upgrade";
 import { LoadMore } from "@/components/system/load-more";
@@ -432,7 +433,7 @@ export default function MistakesPage() {
                   </button>
                   <div>
                     <h3 className="font-extrabold text-[var(--text-primary)] text-sm tracking-tight">Mistake review</h3>
-                    <span className="text-[11px] text-[var(--text-muted)] font-semibold block">{question.subject} • {question.topic}</span>
+                    <span className="text-[11px] text-[var(--text-muted)] font-semibold flex flex-wrap items-center gap-1.5">{question.subject} • {question.topic} <PaperChip q={question} /></span>
                   </div>
                 </div>
 

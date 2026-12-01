@@ -1,6 +1,8 @@
 "use client";
 
 /** The student's Focus Target (top-bar goal slider) as the study screens see it: the shelf, the Contents sheet and every chapter page. */
+import { useOtherBranchStore } from "@/store/use-other-branch-store";
+import { foreignBranch } from "@/lib/branch/other-branch";
 import { useEffect, useMemo, useState } from "react";
 import { fromBank } from "@/lib/study/bank";
 import { BANK_SUBJECTS } from "@/lib/study/packs";
@@ -18,7 +20,10 @@ export function useLibraryFocus() {
   const target = useGoalSliderStore((x) => x.targetPercent);
   const loaded = useGoalSliderStore((x) => x.loaded);
   const loadGoal = useGoalSliderStore((x) => x.load);
-  const [qs, setQs] = useState<RenderableQuestion[] | null>(null);
+  const [allQs, setQs] = useState<RenderableQuestion[] | null>(null);
+  // Questions from other branches' papers (tagged to the same chapters) count in the books while the switch is on.
+  const includeOther = useOtherBranchStore((st) => st.include);
+  const qs = useMemo(() => (allQs ? allQs.filter((q) => includeOther || !foreignBranch(q as { question_id: string; origin_branch?: string }, "CSE")) : null), [allQs, includeOther]);
   useEffect(() => { void loadGoal(); }, [loadGoal]);
   useEffect(() => {
     void fromBank("all-questions", (papers) => papers.flatMap((p) => p.questions) as unknown as RenderableQuestion[]).then(setQs).catch(() => setQs([]));

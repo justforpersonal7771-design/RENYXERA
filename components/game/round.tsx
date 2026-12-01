@@ -8,6 +8,7 @@
  * Either way the round is saved as a normal test and graded by the server (lib/game/train.ts), so the building
  * level and the battle score come from stored, server-graded data.
  */
+import { PaperChip } from "@/components/branch/paper-chip";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, Loader2, Shield, SkipForward, Timer, X } from "lucide-react";
@@ -240,6 +241,7 @@ export function Round({ spec, onClose }: { spec: RoundSpec; onClose: (r: RoundRe
               className="mx-auto grid w-full max-w-5xl gap-4">
               <motion.div className="g-parchment" animate={verdict && !verdict.ok && !verdict.unchecked && !reduce ? { x: [0, -5, 5, -3, 0] } : { x: 0 }} transition={{ duration: 0.28 }}>
                 <p className="mb-2 text-xs font-extrabold uppercase tracking-wide opacity-70">{q.subject}, {q.marks} mark{q.marks > 1 ? "s" : ""}, {q.question_type}{q.question_type === "MSQ" ? " (pick all that apply)" : ""}</p>
+                <PaperChip q={q} className="mb-2" />
                 <AstNodeRenderer nodes={q.contentAst} className="text-[17px] leading-relaxed" />
               </motion.div>
               <div className={`grid gap-2.5 ${q.question_type === "NAT" ? "" : "md:grid-cols-2"}`}>

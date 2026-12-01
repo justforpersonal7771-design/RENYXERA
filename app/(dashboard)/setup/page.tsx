@@ -2,7 +2,13 @@
 import Link from "next/link";
 import { paperLabel } from "@/lib/branch/current";
 
+import { GUEST_MAX_QUESTIONS } from "@/store/use-exam-store";
 import { SourceMixer, useForgeOk, useSourceMix } from "@/components/exam/source-mixer";
+import { useOtherBranchStore } from "@/store/use-other-branch-store";
+import { OtherBranchToggle } from "@/components/branch/other-branch-toggle";
+import { PaperChip } from "@/components/branch/paper-chip";
+import { foreignBranch } from "@/lib/branch/other-branch";
+import { getCurrentBranch } from "@/lib/branch/current";
 import { assembleBlend, planBlend } from "@/lib/exam/blend-plan";
 import { loadForgeQuestions } from "@/lib/forge/forge-question";
 import type { RenderableQuestion } from "@/types/question.types";
@@ -54,6 +60,8 @@ export default function ExamSetupPage() {
   const customBuilderRef = useRef<CustomTestBuilderHandle>(null);
   const [customTotal, setCustomTotal] = useState(0);
   const { isInitialized, totalQuestions } = useDataStore();
+  // The "other branches' questions" switch changes every pool below, so everything that reads the repository depends on it.
+  const includeOther = useOtherBranchStore((st) => st.include);
   const { createDraft, currentDraft } = useExamStore();
   // After the person taps Generate, glide to the blueprint card (it sits below the form on phones).
   const blueprintRef = useRef<HTMLDivElement>(null);
@@ -139,14 +147,12 @@ export default function ExamSetupPage() {
     if (!isInitialized) return [];
     return QuestionRepository.getAllQuestions().filter(q => (q as any).isAiGenerated === true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isInitialized, totalQuestions, sparkMade]);
+  }, [isInitialized, totalQuestions, sparkMade, includeOther]);
   // Official PYQs for flashcards; the Questions view exists only for Forge and Spark.
   const pyqList = useMemo(() => {
     if (!isInitialized) return [];
     return QuestionRepository.getAllQuestions().filter(q => !(q as any).isAiGenerated);
-  }, [isInitialized, totalQuestions]);
-  // The official questions of this branch's own papers (the shared maths and aptitude pool from other branches' papers is practice, not "your PYQs").
-  const ownPyqList = useMemo(() => pyqList.filter((q) => !(q as unknown as { origin_branch?: string }).origin_branch), [pyqList]);
+  }, [isInitialized, totalQuestions, includeOther]);
   // Forge questions released to this account, for Blend (loaded when Blend is chosen).
   const forgeAllowed = useForgeOk();
   const [forgePool, setForgePool] = useState<RenderableQuestion[] | null>(null);
@@ -156,6 +162,14 @@ export default function ExamSetupPage() {
     void loadForgeQuestions().then((qs) => { if (live) setForgePool(qs); });
     return () => { live = false; };
   }, [sourceMix.mode, sourceType, forgeAllowed, forgePool]);
+  // Dropdown rows with a count, and how many of them were asked in other branches' papers (the pools already follow the switch).
+  const sourcedOption = (bank: RenderableQuestion[], label: string, value: string) => {
+    const cur = getCurrentBranch();
+    const from = new Map<string, number>();
+    for (const q of bank) { const f = foreignBranch(q, cur); if (f) from.set(f.code, (from.get(f.code) ?? 0) + 1); }
+    const n = [...from.values()].reduce((a, b) => a + b, 0);
+    return { label, value, count: bank.length, subLabel: n ? `${n} from other branches' papers (${[...from.keys()].join(", ")})` : undefined };
+  };
   const canBrowse = sourceType === "ai_generated" || sourceMix.mode === "forge";
   // Blend has no flashcards: a Blend test is built, not flipped through, so a stored "flash" view falls back to Build a test.
   const isBlend = sourceType === "standard" && sourceMix.mode === "mix";
@@ -351,7 +365,7 @@ export default function ExamSetupPage() {
     if (isInitialized) {
       useDataStore.getState().refreshAIGeneratedQuestions();
     }
-  }, [isInitialized, sourceType]);
+  }, [isInitialized, sourceType, includeOther]);
 
   useEffect(() => {
     if (isInitialized) {
@@ -416,7 +430,7 @@ export default function ExamSetupPage() {
       setSelectedPaper(papers.length > 0 ? papers[0] : "");
       setSelectedSection(sections.length > 0 ? sections[0] : "");
     }
-  }, [isInitialized, sourceType, totalQuestions, searchParams, isGoalSliderActive, goalRecommendedTopics]);
+  }, [isInitialized, sourceType, totalQuestions, searchParams, isGoalSliderActive, goalRecommendedTopics, includeOther]);
 
   useEffect(() => {
     if (isInitialized && selectedSubject && (examType === "TOPIC_TEST" || examType === "SUBJECT_TEST")) {
@@ -434,7 +448,7 @@ export default function ExamSetupPage() {
       if (selectedTopic && selectedTopic === deepTopicRef.current) { if (!filteredTopics.includes(selectedTopic)) setAvailableTopics([...filteredTopics, selectedTopic].sort()); }
       else if (filteredTopics.length > 0 && !filteredTopics.includes(selectedTopic)) setSelectedTopic(filteredTopics[0]);
     }
-  }, [selectedSubject, isInitialized, examType, selectedTopic, sourceType, isGoalSliderActive, goalRecommendedTopics]);
+  }, [selectedSubject, isInitialized, examType, selectedTopic, sourceType, isGoalSliderActive, goalRecommendedTopics, includeOther]);
 
   // If the chosen subject isn't in the chosen section (for example after a deep link), move the Section to the subject's own.
   useEffect(() => {
@@ -468,7 +482,7 @@ export default function ExamSetupPage() {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [examType, selectedSubject, selectedTopic, selectedSection, isInitialized, sourceType, isGoalSliderActive, goalRecommendedTopics]);
+  }, [examType, selectedSubject, selectedTopic, selectedSection, isInitialized, sourceType, isGoalSliderActive, goalRecommendedTopics, includeOther]);
 
   // Easy -> Medium -> Hard, so a Focus-Target-scoped test warms up before getting harder.
   const DIFFICULTY_RANK: Record<string, number> = { Easy: 0, Moderate: 1, Medium: 1, Hard: 2 };
@@ -661,6 +675,8 @@ export default function ExamSetupPage() {
             </div>
           </div>
 
+          <div className="flex flex-wrap items-center justify-end gap-3"><OtherBranchToggle compact /></div>
+
           {/* Source toggle: comet border, a gradient pill that springs between the
               options with a recurring light sweep, a ripple on click, and icons that
               pop when their option becomes active. */}
@@ -722,7 +738,7 @@ export default function ExamSetupPage() {
 
         {view === "flash" ? (
           <div className="flash-area flex-1 min-h-0 overflow-y-auto custom-scrollbar pb-12">
-            <Flashcards source={sourceType === "ai_generated" ? "ai" : sourceMix.mode} pyq={ownPyqList} ai={aiQuestionsList} />
+            <Flashcards source={sourceType === "ai_generated" ? "ai" : sourceMix.mode} pyq={pyqList} ai={aiQuestionsList} />
           </div>
         ) : sourceType === "ai_generated" && view === "questions" ? (
           <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar space-y-6 -mx-4 px-4 pt-1 pb-12">
@@ -968,6 +984,7 @@ export default function ExamSetupPage() {
                                                         <div className="flex items-center gap-2">
                                                           <span className="text-[9px] font-black text-indigo-500 uppercase font-num tracking-wider">Q{q.question_no}</span>
                                                           <span className="text-[9px] px-1.5 py-0.5 bg-[var(--surface-secondary)] text-[var(--text-muted)] font-black uppercase rounded-md">{q.question_type}</span>
+                                                          <PaperChip q={q} />
                                                           <span className={`text-[9px] px-1.5 py-0.5 font-bold uppercase rounded-md ${
                                                             q.difficulty === "Hard" 
                                                               ? "bg-rose-500/10 text-rose-500" 
@@ -1176,7 +1193,7 @@ export default function ExamSetupPage() {
                 </div>
               )}
               {!(sourceType === "standard" && sourceMix.mode === "forge") && (<>
-              {sourceType === "standard" && sourceMix.mode === "mix" && <div className="px-5 md:px-6 pt-4"><SourceMixer mix={sourceMix} onChange={setSourceMix} yearPaper={examType === "YEAR_PAPER"} total={questionCount}
+              {sourceType === "standard" && sourceMix.mode === "mix" && <div className="px-5 md:px-6 pt-4"><SourceMixer mix={sourceMix} onChange={setSourceMix} yearPaper={examType === "YEAR_PAPER"} total={questionCount} capped={guestUser ? undefined : GUEST_MAX_QUESTIONS}
                 available={{ pyq: maxAvailable, forge: blendScoped.forge.length, ai: blendScoped.ai.length }} loading={forgeAllowed && forgePool === null} /></div>}
               {examType === "CUSTOM_TEST" ? (
                 <div className="px-5 md:px-6 pb-5 md:pb-6 pt-4">
@@ -1246,7 +1263,7 @@ export default function ExamSetupPage() {
                           <CustomDropdown
                             value={selectedSubject}
                             onChange={(v) => setSelectedSubject(v)}
-                            options={(sectionSubjects[selectedSection] ?? availableSubjects).map((s) => ({ label: s, value: s }))}
+                            options={(sectionSubjects[selectedSection] ?? availableSubjects).map((s) => sourcedOption(QuestionRepository.getSubjectBank(s).filter((q) => sourceType === "ai_generated" ? (q as unknown as { isAiGenerated?: boolean }).isAiGenerated === true : !(q as unknown as { isAiGenerated?: boolean }).isAiGenerated), s, s))}
                           />
                         </div>
                       </div>
@@ -1279,10 +1296,7 @@ export default function ExamSetupPage() {
                               const bRec = goalRecommendedTopics.has(b) ? 0 : 1;
                               return aRec - bRec || a.localeCompare(b);
                             })
-                            .map((t) => ({
-                              label: goalRecommendedTopics.has(t) ? `★ ${t}` : t,
-                              value: t,
-                            }))}
+                            .map((t) => sourcedOption(QuestionRepository.getQuestionsByTopic(t).filter((q) => q.subject === selectedSubject && (sourceType === "ai_generated" ? (q as unknown as { isAiGenerated?: boolean }).isAiGenerated === true : !(q as unknown as { isAiGenerated?: boolean }).isAiGenerated)), goalRecommendedTopics.has(t) ? `★ ${t}` : t, t))}
                         />
                       </div>
                       {isGoalSliderActive && (
