@@ -40,7 +40,9 @@ export function ArrayView({ fig }: { fig: ArrayFig }) {
   const id = useId().replace(/:/g, ""), rows = fig.data.length, cols = Math.max(...fig.data.map((r) => r.length));
   const cw = 52, ch = fig.base !== undefined ? 50 : 38, left = fig.rowLabels ? 46 : fig.rowIndex ? 34 : 8, top = fig.index || fig.colLabels ? 24 : 8;
   const ptrs = fig.pointers ?? [], bottom = ptrs.length && rows === 1 ? 14 + (Math.max(...ptrs.map((p) => ptrs.filter((q) => q.at[0] === p.at[0] && q.at[1] === p.at[1]).length)) + 1) * 14 : 8;
-  const W = left + cols * cw + 8, H = top + rows * ch + bottom;
+  // a single column (a stack drawn upright): the pointer is named beside its cell, so it never covers the value
+  const sideLabels = rows > 1 && cols === 1;
+  const W = left + cols * cw + (sideLabels ? 70 : 8), H = top + rows * ch + bottom;
   const seen: Record<string, number> = {};
   return (
     <FigFrame title={fig.title} note={fig.note} label={fig.title ?? "Array diagram"}>
@@ -60,6 +62,7 @@ export function ArrayView({ fig }: { fig: ArrayFig }) {
             const k = p.at.join(","); const lvl = (seen[k] = (seen[k] ?? 0) + 1);
             const cx = left + p.at[1] * cw + cw / 2, by = top + (p.at[0] + 1) * ch;
             // in a grid the arrow would run into the next row, so the pointer is a small badge in the cell's top corner
+            if (sideLabels) return <g key={i}><text x={left + cw + 10} y={top + p.at[0] * ch + ch / 2 + 4} fontSize="13" fontWeight="800" fill="var(--st-accent)">{"← " + p.name}</text></g>;
             if (rows > 1) { const bw = Math.max(16, p.name.length * 7 + 8); const bx = left + p.at[1] * cw + 3 + (lvl - 1) * (bw + 2), byy = top + p.at[0] * ch + 3; return <g key={i}><rect x={bx} y={byy} width={bw} height="14" rx="7" fill="var(--st-accent)" /><text x={bx + bw / 2} y={byy + 10.5} textAnchor="middle" fontSize="10" fontWeight="800" fill="var(--surface)">{p.name}</text></g>; }
             return <g key={i}><line x1={cx} y1={by + 4 + lvl * 14 - 2} x2={cx} y2={by + 1} stroke="var(--st-accent)" strokeWidth="2" markerEnd={`url(#${id}-a)`} /><text x={cx + 5} y={by + 4 + lvl * 14 + 6} fontSize="12" fontWeight="800" fill="var(--st-accent)">{p.name}</text></g>;
           })}
