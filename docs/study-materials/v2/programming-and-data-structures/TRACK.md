@@ -17,7 +17,7 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 
 **Totals:** 4 chapters (4 in v2, 0 in v1, 0 not written) · 23 topics · 106 diagrams · 7 table figures · 90 worked examples (56 are real PYQs) · 0 labs · PYQs worked **57/57** · picture PYQs worked **5/5**
 
-**Final gate (premium, worth buying): not final yet, 5 of 10 checks pass**
+**Final gate (premium, worth buying): not final yet, 6 of 10 checks pass**
 
 | Check | Pass |
 |---|---|
@@ -25,7 +25,7 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 | 2 Every tagged PYQ worked in its lesson | [x] |
 | 3 Every picture PYQ worked from its figure | [x] |
 | 4 Rich diagrams: every chapter row has 3 or more real diagrams and no more tables than diagrams | [x] |
-| 5 Answer keys of all its PYQs verified (recomputed or read from the pictures) | [ ] |
+| 5 Answer keys of all its PYQs verified (recomputed or read from the pictures) | [x] |
 | 6 Concept inventory reviewed and every gap closed | [x] |
 | 7 Twisted multi-concept questions added, with full solutions | [ ] |
 | 8 Cross-links to prerequisite and later chapters in every chapter | [ ] |
