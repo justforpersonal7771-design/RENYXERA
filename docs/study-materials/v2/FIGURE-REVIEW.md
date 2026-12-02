@@ -18,17 +18,17 @@ Counted from the source by `npx tsx scripts/figure-review.ts`. **THIN** = fewer 
 | pds-c9.ts | 4 | 1 | 0 | array×2 trace×1 frames×1 |  |
 | pds-c11.ts | 6 | 1 | 0 | array×4 frames×1 trace×1 |  |
 | pds-c12.ts | 4 | 1 | 0 | array×2 frames×1 trace×1 |  |
-| pds-c13.ts | 2 | 1 | 0 | memory×1 frames×1 | THIN |
-| pds-c14.ts | 2 | 1 | 0 | frames×1 array×1 | THIN |
+| pds-c13.ts | 5 | 1 | 0 | diagram×1 trace×1 memory×2 frames×1 |  |
+| pds-c14.ts | 5 | 1 | 0 | array×3 linked×1 frames×1 |  |
 | pds-c15.ts | 4 | 1 | 1 | matrix×1 linked×2 frames×1 memory×1 |  |
-| pds-c16.ts | 2 | 1 | 0 | frames×1 trace×1 | THIN |
-| pds-c17.ts | 2 | 0 | 0 | memory×1 trace×1 | THIN |
-| pds-c18.ts | 2 | 0 | 0 | trace×2 | THIN |
+| pds-c16.ts | 4 | 1 | 0 | diagram×1 trace×2 frames×1 |  |
+| pds-c17.ts | 4 | 1 | 0 | stackframe×1 frames×1 memory×1 trace×1 |  |
+| pds-c18.ts | 4 | 1 | 0 | frames×1 array×1 trace×2 |  |
 | pds-c19.ts | 3 | 0 | 0 | trace×3 |  |
 | pds-c20.ts | 1 | 0 | 1 | trace×1 matrix×1 | THIN |
 | pds-c21.ts | 1 | 0 | 1 | trace×1 matrix×1 | THIN |
 | pds-c22.ts | 5 | 0 | 0 | bits×3 diagram×2 |  |
-| **total** | **78** | **17** | **7** | | |
+| **total** | **90** | **19** | **7** | | |
 
 ## Data Structures
 
@@ -129,13 +129,8 @@ Counted from the source by `npx tsx scripts/figure-review.ts`. **THIN** = fewer 
 | db-v2-d10.ts | 2 | 0 | 0 | trace×2 | THIN |
 | **total** | **22** | **0** | **0** | | |
 
-## Thin chapters (48)
+## Thin chapters (43)
 
-- Programming in C: pds-c13.ts (2 diagrams, 0 tables)
-- Programming in C: pds-c14.ts (2 diagrams, 0 tables)
-- Programming in C: pds-c16.ts (2 diagrams, 0 tables)
-- Programming in C: pds-c17.ts (2 diagrams, 0 tables)
-- Programming in C: pds-c18.ts (2 diagrams, 0 tables)
 - Programming in C: pds-c20.ts (1 diagrams, 1 tables)
 - Programming in C: pds-c21.ts (1 diagrams, 1 tables)
 - Data Structures: pds-d1.ts (2 diagrams, 4 tables)
