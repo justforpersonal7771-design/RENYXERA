@@ -17,6 +17,8 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 
 **Totals:** 6 chapters (6 in v2, 0 in v1, 0 not written) · 7 topics · 14 diagrams · 0 table figures · 55 worked examples (53 are real PYQs) · 0 labs · PYQs worked **69/69** · picture PYQs worked **25/25**
 
+**Diagrams by version:** v1 0 diagrams (0 step-by-step) + 0 tables, v2 14 diagrams (0 step-by-step) + 0 tables. Net diagrams added in v2: **+14**.
+
 | Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Number representation and codes | `/study/number-codes` | v2 | 1 | 2 | 0 | 7 (7) | 0 | 16 | **16/16** | 0 | 14 / 2 |

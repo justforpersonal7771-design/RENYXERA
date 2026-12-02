@@ -2,7 +2,7 @@
 //   npx tsx scripts/gen-track.ts
 // Writes docs/study-materials/TRACK.md (all subjects) and docs/study-materials/v2/<subject>/TRACK.md (one per subject, chapter by chapter).
 // Hand-kept facts (stage ticks, notes) live in META below; edit them there, then rerun. Everything numeric is computed.
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { CS_SHELF } from "../lib/study/catalog";
 
 const ROOT = "docs/study-materials/";
@@ -48,6 +48,28 @@ const META: Record<string, Meta> = {
 
 /** Books whose v2 files are not named -v2 (pds-*.ts). */
 const V2_BY_BOOK = ["pds", "ds"];
+
+/** Diagram counts by version, counted in the source files: v1 = the first brief files, v2 = the textbook rewrite. A figure block is a diagram unless its figure is a table (matrix). */
+const FILES: Record<string, { v1: RegExp | null; v2: RegExp | null }> = {
+  os: { v1: /^os-(?!v2)/, v2: /^os-v2/ }, dbms: { v1: /^db-(?!v2)/, v2: /^db-v2/ }, cn: { v1: /^cn-(?!pyq)/, v2: null }, algo: { v1: null, v2: /^algo-v2/ },
+  pds: { v1: /^pds-[abc]\.ts$/, v2: /^pds-c\d+\.ts$/ }, ds: { v1: /^pds-d\.ts$/, v2: /^pds-d\d+\.ts$/ }, toc: { v1: /^toc-(?!pyq)/, v2: null }, dm: { v1: /^dm-(?!pyq)/, v2: null },
+  coa: { v1: /^coa-[a-f]\.ts$/, v2: /^coa-v2/ }, dl: { v1: null, v2: /^dl-v2/ },
+};
+function countFigs(re: RegExp | null): { diagrams: number; tables: number; steps: number } {
+  const out = { diagrams: 0, tables: 0, steps: 0 };
+  if (!re) return out;
+  for (const f of readdirSync("content/study/CS")) {
+    if (!re.test(f)) continue;
+    for (const ln of readFileSync("content/study/CS/" + f, "utf8").split("\n")) {
+      if (!ln.includes('type: "figure"')) continue;
+      if (/fig: \{ kind: "matrix"/.test(ln)) out.tables++;
+      else { out.diagrams++; if (/fig: \{ kind: "frames"/.test(ln)) out.steps++; }
+    }
+  }
+  return out;
+}
+const dcount: Record<string, { v1: ReturnType<typeof countFigs>; v2: ReturnType<typeof countFigs> }> = {};
+for (const [id, f] of Object.entries(FILES)) dcount[id] = { v1: countFigs(f.v1), v2: countFigs(f.v2) };
 type Block = { type: string; level?: string; title?: string; fig?: { kind?: string } };
 type Row = { id: string; title: string; href?: string; mod?: string; v2: boolean; topics: number; figs: number; tables: number; labs: number; examples: number; pyqEx: number; checks: number; tagged: number; worked: number; pics: number; picsWorked: number; marks1: number; marks2: number };
 
@@ -108,6 +130,8 @@ async function main() {
       md += `## ${b.title}\n\n| Version | Status |\n|---|---|\n| v1 (brief) | ${m.v1} |\n| v2 (full textbook) | ${m.v2} |\n| Verified | ${m.verified} |\n| Live | ${m.live} |\n\n`;
       if (m.note) md += `**Note:** ${m.note}\n\n`;
       md += `**Totals:** ${rows.length} chapters (${rows.filter((r) => r.v2).length} in v2, ${rows.filter((r) => r.href && !r.v2).length} in v1, ${rows.filter((r) => !r.href).length} not written) · ${sum(rows, "topics")} topics · ${sum(rows, "figs")} diagrams · ${sum(rows, "tables")} table figures · ${sum(rows, "examples")} worked examples (${sum(rows, "pyqEx")} are real PYQs) · ${sum(rows, "labs")} labs · PYQs worked ${tick(sum(rows, "worked"), sum(rows, "tagged"))} · picture PYQs worked ${tick(sum(rows, "picsWorked"), sum(rows, "pics"))}\n\n`;
+      const dc = dcount[id];
+      if (dc) md += `**Diagrams by version:** v1 ${dc.v1.diagrams} diagrams (${dc.v1.steps} step-by-step) + ${dc.v1.tables} tables, v2 ${dc.v2.diagrams} diagrams (${dc.v2.steps} step-by-step) + ${dc.v2.tables} tables. ${dc.v2.diagrams ? "Net diagrams added in v2: **+" + (dc.v2.diagrams - dc.v1.diagrams) + "**." : "v2 not written yet."}\n\n`;
       md += `| Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n`;
       for (const r of rows) {
         const ver = !r.href ? "not written" : r.v2 ? "v2" : "v1";
@@ -123,14 +147,14 @@ async function main() {
   const tail = tailAt >= 0 ? keepFrom.slice(tailAt) : "## Cross-cutting open items\n";
   let md = `# Study books: central track list (all subjects)\n\nThe one page that shows every subject's progress. **v1** = the first, brief version. **v2** = the full textbook-depth rewrite (the one worth the price). Counts are generated from the code and the question bank by \`npx tsx scripts/gen-track.ts\`; do not edit the tables by hand, edit META in that script. Each subject links to its own track file with chapter-by-chapter detail (diagrams, PYQs, pictures, topics).\n\n**Last updated:** ${date}\n\n`;
   md += `**Stages:** 1 Review input written · 2 Reviews merged · 3 Book v2 (textbook quality: numbered headings, figures, PYQs, traps with worked examples) · 4 Verified (compile, tsc, browser, contrast) · 5 Live\n\nLegend: \`[x]\` done · \`[~]\` partly · \`[ ]\` not started\n\n`;
-  md += `## At a glance\n\n| Subject | Track file | v1 (brief) | v2 (full) | Chapters v2 / total | Topics | Diagrams | PYQs worked | Picture PYQs worked | Verified | Live |\n|---|---|---|---|---|---|---|---|---|---|---|\n`;
+  md += `## At a glance\n\n| Subject | Track file | v1 (brief) | v2 (full) | Chapters v2 / total | Topics | Diagrams v1 | Diagrams v2 | Added | Step-by-step (v2) | PYQs worked | Picture PYQs worked | Verified | Live |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n`;
   let T = { pt: 0, pw: 0, ct: 0, cw: 0 };
   for (const b of CS_SHELF) {
     const m = META[b.id], rows = perBook[b.id];
     const file = `v2/${DIR[b.id]}/TRACK.md`;
     const v1 = m.v1.startsWith("[x]") ? "[x]" : "[ ]", v2 = m.v2.startsWith("[x]") ? "[x]" : "[ ]";
     T.pt += sum(rows, "tagged"); T.pw += sum(rows, "worked"); T.ct += sum(rows, "pics"); T.cw += sum(rows, "picsWorked");
-    md += `| **${b.title}** | [${DIR[b.id].replace(/-/g, " ")}](${file}) | ${v1} | ${v2} | ${rows.filter((r) => r.v2).length} / ${rows.length} | ${sum(rows, "topics")} | ${sum(rows, "figs")} | ${tick(sum(rows, "worked"), sum(rows, "tagged"))} | ${sum(rows, "pics") ? tick(sum(rows, "picsWorked"), sum(rows, "pics")) : "0"} | ${m.verified.slice(0, 3)} | ${m.live.slice(0, 3)} |\n`;
+    md += `| **${b.title}** | [${DIR[b.id].replace(/-/g, " ")}](${file}) | ${v1} | ${v2} | ${rows.filter((r) => r.v2).length} / ${rows.length} | ${sum(rows, "topics")} | ${dcount[b.id]?.v1.diagrams ?? 0} | ${dcount[b.id]?.v2.diagrams ?? 0} | ${(dcount[b.id]?.v2.diagrams ?? 0) ? "+" + ((dcount[b.id]?.v2.diagrams ?? 0) - (dcount[b.id]?.v1.diagrams ?? 0)) : "n/a (v2 not written)"} | ${dcount[b.id]?.v2.steps ?? 0} | ${tick(sum(rows, "worked"), sum(rows, "tagged"))} | ${sum(rows, "pics") ? tick(sum(rows, "picsWorked"), sum(rows, "pics")) : "0"} | ${m.verified.slice(0, 3)} | ${m.live.slice(0, 3)} |\n`;
   }
   md += `\nAll subjects: ${T.pw}/${T.pt} tagged PYQs worked, ${T.cw}/${T.ct} picture PYQs worked.\n\n## Stage notes per subject\n\n`;
   for (const b of CS_SHELF) {

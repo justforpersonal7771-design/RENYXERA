@@ -10,26 +10,26 @@ Legend: `[x]` done · `[~]` partly · `[ ]` not started
 
 ## At a glance
 
-| Subject | Track file | v1 (brief) | v2 (full) | Chapters v2 / total | Topics | Diagrams | PYQs worked | Picture PYQs worked | Verified | Live |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **Operating Systems** | [operating systems](v2/operating-systems/TRACK.md) | [x] | [x] | 7 / 7 | 9 | 28 | **78/78** | **9/9** | [x] | [~] |
-| **Databases** | [databases](v2/databases/TRACK.md) | [x] | [x] | 8 / 8 | 11 | 22 | **72/72** | **16/16** | [x] | [~] |
-| **Computer Networks** | [computer networks](v2/computer-networks/TRACK.md) | [x] | [ ] | 0 / 5 | 25 | 22 | **76/76** | **9/9** | [ ] | old |
-| **Algorithms** | [algorithms](v2/algorithms/TRACK.md) | [x] | [x] | 9 / 9 | 11 | 27 | **73/73** | **12/12** | [x] | [x] |
-| **Programming in C** | [programming and data structures](v2/programming-and-data-structures/TRACK.md) | [x] | [x] | 4 / 4 | 23 | 92 | **57/57** | **5/5** | [x] | [~] |
-| **Data Structures** | [programming and data structures](v2/programming-and-data-structures/TRACK.md) | [x] | [x] | 10 / 10 | 17 | 43 | **42/42** | **5/5** | [x] | [x] |
-| **Theory of Computation** | [theory of computation](v2/theory-of-computation/TRACK.md) | [x] | [ ] | 0 / 6 | 19 | 10 | **77/77** | **13/13** | [ ] | old |
-| **Compiler Design** | [compiler design](v2/compiler-design/TRACK.md) | [ ] | [ ] | 0 / 8 | 0 | 0 | 0/55 | 0/11 | [ ] | no |
-| **Computer Organisation** | [computer organisation](v2/computer-organisation/TRACK.md) | [x] | [x] | 6 / 6 | 8 | 21 | **72/72** | **9/9** | [x] | [~] |
-| **Digital Logic** | [digital logic](v2/digital-logic/TRACK.md) | [x] | [x] | 6 / 6 | 7 | 14 | **69/69** | **25/25** | [x] | [~] |
-| **Discrete Mathematics** | [discrete mathematics](v2/discrete-mathematics/TRACK.md) | [x] | [ ] | 0 / 8 | 30 | 22 | **75/75** | **4/4** | [ ] | old |
-| **Linear Algebra** | [linear algebra](v2/linear-algebra/TRACK.md) | [ ] | [ ] | 0 / 4 | 0 | 0 | 0/108 | 0/1 | [ ] | no |
-| **Probability and Statistics** | [probability and statistics](v2/probability-and-statistics/TRACK.md) | [ ] | [ ] | 0 / 4 | 0 | 0 | 0/106 | 0/1 | [ ] | no |
-| **Calculus** | [calculus](v2/calculus/TRACK.md) | [ ] | [ ] | 0 / 4 | 0 | 0 | 0/68 | 0 | [ ] | no |
-| **Verbal Aptitude** | [verbal aptitude](v2/verbal-aptitude/TRACK.md) | [ ] | [ ] | 0 / 11 | 0 | 0 | 0/113 | 0 | [ ] | no |
-| **Quantitative Aptitude** | [quantitative aptitude](v2/quantitative-aptitude/TRACK.md) | [ ] | [ ] | 0 / 17 | 0 | 0 | 0/193 | 0/13 | [ ] | no |
-| **Analytical Aptitude** | [analytical aptitude](v2/analytical-aptitude/TRACK.md) | [ ] | [ ] | 0 / 8 | 0 | 0 | 0/111 | 0/7 | [ ] | no |
-| **Spatial Aptitude** | [spatial aptitude](v2/spatial-aptitude/TRACK.md) | [ ] | [ ] | 0 / 8 | 0 | 0 | 0/63 | 0/12 | [ ] | no |
+| Subject | Track file | v1 (brief) | v2 (full) | Chapters v2 / total | Topics | Diagrams v1 | Diagrams v2 | Added | Step-by-step (v2) | PYQs worked | Picture PYQs worked | Verified | Live |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Operating Systems** | [operating systems](v2/operating-systems/TRACK.md) | [x] | [x] | 7 / 7 | 9 | 62 | 28 | +-34 | 0 | **78/78** | **9/9** | [x] | [~] |
+| **Databases** | [databases](v2/databases/TRACK.md) | [x] | [x] | 8 / 8 | 11 | 24 | 22 | +-2 | 0 | **72/72** | **16/16** | [x] | [~] |
+| **Computer Networks** | [computer networks](v2/computer-networks/TRACK.md) | [x] | [ ] | 0 / 5 | 25 | 22 | 0 | n/a (v2 not written) | 0 | **76/76** | **9/9** | [ ] | old |
+| **Algorithms** | [algorithms](v2/algorithms/TRACK.md) | [x] | [x] | 9 / 9 | 11 | 0 | 27 | +27 | 0 | **73/73** | **12/12** | [x] | [x] |
+| **Programming in C** | [programming and data structures](v2/programming-and-data-structures/TRACK.md) | [x] | [x] | 4 / 4 | 23 | 20 | 78 | +58 | 17 | **57/57** | **5/5** | [x] | [~] |
+| **Data Structures** | [programming and data structures](v2/programming-and-data-structures/TRACK.md) | [x] | [x] | 10 / 10 | 17 | 10 | 51 | +41 | 15 | **42/42** | **5/5** | [x] | [x] |
+| **Theory of Computation** | [theory of computation](v2/theory-of-computation/TRACK.md) | [x] | [ ] | 0 / 6 | 19 | 10 | 0 | n/a (v2 not written) | 0 | **77/77** | **13/13** | [ ] | old |
+| **Compiler Design** | [compiler design](v2/compiler-design/TRACK.md) | [ ] | [ ] | 0 / 8 | 0 | 0 | 0 | n/a (v2 not written) | 0 | 0/55 | 0/11 | [ ] | no |
+| **Computer Organisation** | [computer organisation](v2/computer-organisation/TRACK.md) | [x] | [x] | 6 / 6 | 8 | 0 | 21 | +21 | 0 | **72/72** | **9/9** | [x] | [~] |
+| **Digital Logic** | [digital logic](v2/digital-logic/TRACK.md) | [x] | [x] | 6 / 6 | 7 | 0 | 14 | +14 | 0 | **69/69** | **25/25** | [x] | [~] |
+| **Discrete Mathematics** | [discrete mathematics](v2/discrete-mathematics/TRACK.md) | [x] | [ ] | 0 / 8 | 30 | 22 | 0 | n/a (v2 not written) | 0 | **75/75** | **4/4** | [ ] | old |
+| **Linear Algebra** | [linear algebra](v2/linear-algebra/TRACK.md) | [ ] | [ ] | 0 / 4 | 0 | 0 | 0 | n/a (v2 not written) | 0 | 0/108 | 0/1 | [ ] | no |
+| **Probability and Statistics** | [probability and statistics](v2/probability-and-statistics/TRACK.md) | [ ] | [ ] | 0 / 4 | 0 | 0 | 0 | n/a (v2 not written) | 0 | 0/106 | 0/1 | [ ] | no |
+| **Calculus** | [calculus](v2/calculus/TRACK.md) | [ ] | [ ] | 0 / 4 | 0 | 0 | 0 | n/a (v2 not written) | 0 | 0/68 | 0 | [ ] | no |
+| **Verbal Aptitude** | [verbal aptitude](v2/verbal-aptitude/TRACK.md) | [ ] | [ ] | 0 / 11 | 0 | 0 | 0 | n/a (v2 not written) | 0 | 0/113 | 0 | [ ] | no |
+| **Quantitative Aptitude** | [quantitative aptitude](v2/quantitative-aptitude/TRACK.md) | [ ] | [ ] | 0 / 17 | 0 | 0 | 0 | n/a (v2 not written) | 0 | 0/193 | 0/13 | [ ] | no |
+| **Analytical Aptitude** | [analytical aptitude](v2/analytical-aptitude/TRACK.md) | [ ] | [ ] | 0 / 8 | 0 | 0 | 0 | n/a (v2 not written) | 0 | 0/111 | 0/7 | [ ] | no |
+| **Spatial Aptitude** | [spatial aptitude](v2/spatial-aptitude/TRACK.md) | [ ] | [ ] | 0 / 8 | 0 | 0 | 0 | n/a (v2 not written) | 0 | 0/63 | 0/12 | [ ] | no |
 
 All subjects: 691/1508 tagged PYQs worked, 107/152 picture PYQs worked.
 

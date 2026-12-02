@@ -1,5 +1,15 @@
 import type { Topic } from "@/lib/study/schema";
 
+/** A stack drawn the way it is: one vertical column, empty slots above, the top item highlighted and named. */
+const stk = (xs: (string | number)[], cap = 4, title?: string) => {
+  const e = cap - xs.length;
+  const data: (string | number)[][] = [...Array.from({ length: e }, () => ["·"]), ...[...xs].reverse().map((x) => [x])];
+  const tones: Record<string, "dim" | "hl"> = {};
+  for (let i = 0; i < e; i++) tones[i + ",0"] = "dim";
+  if (xs.length) tones[e + ",0"] = "hl";
+  return { kind: "array" as const, title, data, index: false, rowIndex: true, rowLabels: Array.from({ length: cap }, (_, i) => String(cap - 1 - i)), tones, pointers: xs.length ? [{ name: "top", at: [e, 0] as [number, number] }] : [] };
+};
+
 /**
  * Data Structures chapter D4 "Stacks: last in, first out" (28 Nov 2026). Real GATE questions (texts from public/data/questions.json):
  * 2026 AN Q50 (stack and queue assignment, keys A and B), 2025 AN Q45 (stack with an O(1) MIN, key A). Programs compiled and run with gcc:
@@ -40,6 +50,7 @@ int main(void) {
     { t: "trap", i: 0 },
 
     { t: "h2", text: "Matching brackets" },
+    { t: "fig", id: "d4-f5" },
     { t: "p", text: "A bracket expression is balanced if every closer matches the most recent unmatched opener. 'Most recent unmatched' is exactly what a stack gives. Scan left to right: push every opener; at a closer, pop and check that the popped opener is its partner. At the end the stack must be empty." },
     { t: "code", text: `#include <stdio.h>
 #include <string.h>
@@ -93,6 +104,7 @@ int main(void) {
     { t: "ex", id: "d4-e2" },
     { t: "trap", i: 1 },
     { t: "h3", text: "Infix to postfix" },
+    { t: "fig", id: "d4-f6" },
     { t: "p", text: "To convert by hand, write the operands in their original order and place each operator just after its right operand, respecting precedence (× and / bind tighter than + and −) and left-to-right order for equal precedence. With a stack the rule is: operands go straight to the output; an operator first pops from the stack every operator of **greater or equal** precedence to the output, then is pushed; a `(` is pushed and a `)` pops until the matching `(`; at the end pop everything." },
     { t: "ex", id: "d4-e3" },
 
@@ -127,6 +139,7 @@ int main(void) {
     { t: "trap", i: 3 },
 
     { t: "h2", text: "The stack inside your program" },
+    { t: "fig", id: "d4-f7" },
     { t: "p", text: "Every running C program has a **call stack**. Calling a function pushes a **frame** holding its parameters, its local variables and the place to return to; returning pops the frame. This is why recursion works, and why recursion deeper than the stack's capacity ends in a **stack overflow** (chapters C6 and C8). A recursive algorithm can always be rewritten with an explicit stack of your own, and tree traversals in the next chapters can be done either way." },
     { t: "ex", id: "d4-e6" },
 
@@ -162,10 +175,41 @@ int main(void) {
       { say: "B: park 400 and 300; output 200; bring 300 back, output it; bring 400 back, output it; output 100.", result: "possible" },
       { say: "A: 100 first needs three elements parked, but S2 holds two.", result: "impossible" },
     ], answer: "B, C, D", check: "A search over all operation sequences (done by program) finds exactly these three." },
-    { type: "figure", id: "d4-f1", caption: "A stack holding 10, 20, 30 with 30 on top. push(40) puts 40 above 30; pop() would remove 30 first.", alt: "Four boxes in a column with the top pointer at the box holding 30.", fig: { kind: "array", title: "stack, top pointer at the last item", data: [[10, 20, 30, "·"]], base: 1000, size: 4, index: true, tones: { "0,3": "dim", "0,2": "hl" }, pointers: [{ name: "top", at: [0, 2] }] } },
-    { type: "figure", id: "d4-f2", caption: "Evaluating 5 6 2 + * 12 4 / − step by step. The stack is drawn bottom to top.", alt: "A table of the scanned symbol and the stack after each of the nine symbols, ending with 37.", fig: { kind: "matrix", title: "5 6 2 + * 12 4 / −", cols: ["symbol", "stack after"], rows: [{ label: "1", cells: ["5", "5"] }, { label: "2", cells: ["6", "5 6"] }, { label: "3", cells: ["2", "5 6 2"] }, { label: "4", cells: ["+", "5 8"], hl: true }, { label: "5", cells: ["*", "40"], hl: true }, { label: "6", cells: ["12", "40 12"] }, { label: "7", cells: ["4", "40 12 4"] }, { label: "8", cells: ["/", "40 3"], hl: true }, { label: "9", cells: ["−", "37"], hl: true }] } },
+    { type: "figure", id: "d4-f1", caption: "A stack is one column with one open end. Push 10, 20, 30, then push 40; then pop twice. Only the top ever changes, and the item that came in last is the first to leave.", alt: "Six frames of a vertical stack: empty, then 10, then 10 20, then 10 20 30, then 40 pushed on top, then two pops remove 40 and 30.", fig: { kind: "frames", title: "push and pop on a stack of capacity 4", frames: [
+      { caption: "Empty stack: nothing to pop.", fig: stk([]) },
+      { caption: "push(10): the first item is the top.", fig: stk([10]) },
+      { caption: "push(20): 20 sits above 10.", fig: stk([10, 20]) },
+      { caption: "push(30): top is 30.", fig: stk([10, 20, 30]) },
+      { caption: "push(40): the stack is now full (capacity 4); another push would overflow.", fig: stk([10, 20, 30, 40]) },
+      { caption: "pop() returns 40, the last item in.", fig: stk([10, 20, 30]) },
+      { caption: "pop() returns 30. 10 and 20 wait for their turn.", fig: stk([10, 20]) },
+    ] } },
+    { type: "figure", id: "d4-f2", caption: "Evaluating 5 6 2 + * 12 4 / − one symbol at a time. An operand is pushed; an operator pops two items (right operand first) and pushes the result.", alt: "Nine frames of a vertical stack as the postfix expression is scanned, ending with the single value 37.", fig: { kind: "frames", title: "5 6 2 + * 12 4 / −", frames: [
+      { caption: "Read 5: push it.", fig: stk([5], 4) },
+      { caption: "Read 6: push it.", fig: stk([5, 6], 4) },
+      { caption: "Read 2: push it.", fig: stk([5, 6, 2], 4) },
+      { caption: "Read +: pop 2 and 6, push 6 + 2 = 8.", fig: stk([5, 8], 4) },
+      { caption: "Read *: pop 8 and 5, push 5 * 8 = 40.", fig: stk([40], 4) },
+      { caption: "Read 12: push it.", fig: stk([40, 12], 4) },
+      { caption: "Read 4: push it.", fig: stk([40, 12, 4], 4) },
+      { caption: "Read /: pop 4 and 12, push 12 / 4 = 3.", fig: stk([40, 3], 4) },
+      { caption: "Read −: pop 3 and 40, push 40 − 3 = 37. The answer is the one item left.", fig: stk([37], 4) },
+    ] } },
     { type: "figure", id: "d4-f3", caption: "Input 1, 2, 3. Five of the six orders are possible; 3 1 2 is not, because 1 would have to leave before 2, which lies above it.", alt: "A table of the six permutations of 1 2 3 with the push and pop sequence for each, and 3 1 2 marked impossible.", fig: { kind: "matrix", title: "Output orders of 1 2 3", cols: ["push / pop sequence", "possible"], rows: [{ label: "1 2 3", cells: ["push 1, pop, push 2, pop, push 3, pop", "yes"] }, { label: "1 3 2", cells: ["push 1, pop, push 2, push 3, pop, pop", "yes"] }, { label: "2 1 3", cells: ["push 1, push 2, pop, pop, push 3, pop", "yes"] }, { label: "2 3 1", cells: ["push 1, push 2, pop, push 3, pop, pop", "yes"] }, { label: "3 2 1", cells: ["push 1, 2, 3, then pop, pop, pop", "yes"] }, { label: "3 1 2", cells: ["3 pops first, then 2 is above 1", "no"], hl: true }] } },
     { type: "figure", id: "d4-f4", caption: "Each item stores the minimum of itself and everything below. Pushing 5, 3, 8, 2 gives mins 5, 3, 3, 2. Min reads the top's value; after popping 2, the top is 8 and Min is 3 again.", alt: "A table of four stack items with their running minimum.", fig: { kind: "matrix", title: "Stack with a running minimum", cols: ["item", "min below and including"], rows: [{ label: "bottom", cells: [5, 5] }, { label: "", cells: [3, 3] }, { label: "", cells: [8, 3] }, { label: "top", cells: [2, 2], hl: true }] } },
+    { type: "figure", id: "d4-f5", caption: "Checking { [ ( ) ] } with a stack: push every opener; at a closer the top must be its partner. The stack ends empty, so the string is balanced.", alt: "A dry-run table with the symbol read and the stack after it, for the string { [ ( ) ] }.", fig: { kind: "trace", title: "{ [ ( ) ] }", cols: ["symbol", "action", "stack (bottom to top)"], rows: [
+      { cells: ["{", "push", "{"] }, { cells: ["[", "push", "{ ["], changed: [2] }, { cells: ["(", "push", "{ [ ("], changed: [2] },
+      { cells: [")", "top is ( : match, pop", "{ ["], changed: [2], tone: "ok" }, { cells: ["]", "top is [ : match, pop", "{"], changed: [2], tone: "ok" },
+      { cells: ["}", "top is { : match, pop", "(empty)"], changed: [2], tone: "ok" } ] } },
+    { type: "figure", id: "d4-f6", caption: "Infix a + b * c − d to postfix. Operands go straight to the output; an operator waits on the stack until an operator of lower precedence (or the end) forces it out.", alt: "A dry-run table with the symbol read, the operator stack and the output for a + b * c − d, ending with a b c * + d −.", fig: { kind: "trace", title: "a + b * c − d", cols: ["symbol", "operator stack", "output"], rows: [
+      { cells: ["a", "", "a"] }, { cells: ["+", "+", "a"], changed: [1] }, { cells: ["b", "+", "a b"], changed: [2] },
+      { cells: ["*", "+ *", "a b"], changed: [1], note: "* binds tighter than +, so + stays" }, { cells: ["c", "+ *", "a b c"], changed: [2] },
+      { cells: ["−", "−", "a b c * +"], changed: [1, 2], note: "− is not tighter than *, or +: both leave first" }, { cells: ["d", "−", "a b c * + d"], changed: [2] },
+      { cells: ["end", "", "a b c * + d −"], changed: [1, 2], tone: "ok" } ] } },
+    { type: "figure", id: "d4-f7", caption: "The call stack while f(3) calls f(2), which calls f(1). Frames are pushed on each call and popped on each return, newest on top.", alt: "Three function frames stacked, f(1) on top, each showing its parameter n.", fig: { kind: "stackframe", title: "call stack at the deepest point of f(3)", frames: [
+      { title: "f(1)", tone: "hl", rows: [{ name: "n", value: 1 }, { name: "returns to", value: "f(2)" }] },
+      { title: "f(2)", rows: [{ name: "n", value: 2 }, { name: "returns to", value: "f(3)" }] },
+      { title: "f(3)", rows: [{ name: "n", value: 3 }, { name: "returns to", value: "main" }] } ] } },
 
     { type: "example", id: "d4-e1", level: "easy", title: "Bracket checking: trace the stack", file: "bracket_trace.txt", given: `Expression: ( [ ] { } )
 Scan left to right, pushing openers and popping at closers.`, find: "Is it balanced? What is the greatest depth of the stack?", steps: [

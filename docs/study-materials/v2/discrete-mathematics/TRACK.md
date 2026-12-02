@@ -17,6 +17,8 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 
 **Totals:** 8 chapters (0 in v2, 8 in v1, 0 not written) · 30 topics · 22 diagrams · 38 table figures · 165 worked examples (75 are real PYQs) · 30 labs · PYQs worked **75/75** · picture PYQs worked **4/4**
 
+**Diagrams by version:** v1 22 diagrams (0 step-by-step) + 38 tables, v2 0 diagrams (0 step-by-step) + 0 tables. v2 not written yet.
+
 | Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Propositional logic | `/study/logic` | v1 | 4 | 2 | 6 | 18 (6) | 4 | 6 | **6/6** | 0 | 5 / 1 |

@@ -17,6 +17,8 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 
 **Totals:** 6 chapters (6 in v2, 0 in v1, 0 not written) · 8 topics · 21 diagrams · 0 table figures · 63 worked examples (55 are real PYQs) · 0 labs · PYQs worked **72/72** · picture PYQs worked **9/9**
 
+**Diagrams by version:** v1 0 diagrams (0 step-by-step) + 40 tables, v2 21 diagrams (0 step-by-step) + 0 tables. Net diagrams added in v2: **+21**.
+
 | Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Machine instructions and addressing modes | `/study/instructions-addressing` | v2 | 2 | 5 | 0 | 13 (11) | 0 | 15 | **15/15** | **3/3** | 5 / 10 |

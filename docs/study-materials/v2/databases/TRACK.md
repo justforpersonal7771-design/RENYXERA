@@ -17,6 +17,8 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 
 **Totals:** 8 chapters (8 in v2, 0 in v1, 0 not written) · 11 topics · 22 diagrams · 0 table figures · 68 worked examples (63 are real PYQs) · 0 labs · PYQs worked **72/72** · picture PYQs worked **16/16**
 
+**Diagrams by version:** v1 24 diagrams (0 step-by-step) + 28 tables, v2 22 diagrams (0 step-by-step) + 0 tables. Net diagrams added in v2: **+-2**.
+
 | Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | ER model | `/study/er-model` | v2 | 2 | 4 | 0 | 7 (6) | 0 | 6 | **6/6** | **1/1** | 6 / 0 |

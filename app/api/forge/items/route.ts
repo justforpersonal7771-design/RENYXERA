@@ -38,10 +38,16 @@ export async function GET(req: NextRequest) {
       .eq("branch", branch).eq("status", "approved").eq("mock_only", false).eq("study_book", book).eq("study_chapter", chapter)
       .lte("release_at", new Date().toISOString());
     if (!rules.hardX) cq = cq.neq("difficulty", "X");
-    if (rules.questions && !rules.archive) cq = cq.gte("release_at", new Date(Date.now() - 7 * 86_400_000).toISOString());
-    const { data: rows, error: cerr } = await cq.order("difficulty").order("id").limit(60);
+    const plusWindow = rules.questions && !rules.archive;
+    // Plus: the last 7 days of released items, or the 10 newest when fewer than 10 are that recent (owner rule, 2 Dec 2026). Pro: the whole archive.
+    const { data: rows, error: cerr } = await (plusWindow ? cq.order("release_at", { ascending: false }).limit(60) : cq.order("difficulty").order("id").limit(60));
     if (cerr) return NextResponse.json({ items: [], locked: 0, tier: ent.tier }, { headers: { "Cache-Control": "private, no-store" } });
-    const all = rows ?? [];
+    let all = rows ?? [];
+    if (plusWindow) {
+      const cut = Date.now() - 7 * 86_400_000;
+      const recent = all.filter((r: { release_at: string }) => new Date(r.release_at).getTime() >= cut);
+      all = recent.length >= 10 ? recent : all.slice(0, 10);
+    }
     if (rules.questions) return NextResponse.json({ items: all, locked: 0, tier: ent.tier }, { headers: { "Cache-Control": "private, no-store" } });
     // Free: only the taster questions in full; the rest are counted, never sent.
     const taster = new Set(await teaserIds(db, branch, rules.teaser));

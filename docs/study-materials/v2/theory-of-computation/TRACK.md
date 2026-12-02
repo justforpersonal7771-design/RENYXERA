@@ -17,6 +17,8 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 
 **Totals:** 6 chapters (0 in v2, 6 in v1, 0 not written) · 19 topics · 10 diagrams · 29 table figures · 135 worked examples (77 are real PYQs) · 17 labs · PYQs worked **77/77** · picture PYQs worked **13/13**
 
+**Diagrams by version:** v1 10 diagrams (0 step-by-step) + 29 tables, v2 0 diagrams (0 step-by-step) + 0 tables. v2 not written yet.
+
 | Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Regular expressions and finite automata | `/study/finite-automata` | v1 | 4 | 4 | 5 | 39 (26) | 4 | 26 | **26/26** | **11/11** | 12 / 14 |

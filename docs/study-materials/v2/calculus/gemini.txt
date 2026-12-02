@@ -339,3 +339,97 @@ Because `Part B.2` lists **"none | not written"** for all 4 chapters, here is ev
 
 `CONTINUE FROM PART 6`
 
+## PART 6. EVERY PYQ LISTED BELOW (All 18 Questions Re-Solved)
+
+| # | PYQ ID | (a) Ch / Lesson | (b) Exact Concept Tested | (c) Trap / Finer Point | (d) Official Key Check & Working | (e) Transcription Check |
+|---|---|---|---|---|---|---|
+| 1 | `2026_AN_Q27` | Ch 00, 04 / L00.1, L04.2 | Odd-function symmetry on `[-1, 1]` (`I(a) = \int_{-1}^1 (3x^2 - ax + 1)\,dx`). | `-ax` is odd on `[-1, 1]`, so its integral is `0` regardless of `a`! Remaining even terms integrate to `2(1 + 1) = 4 > 0` (`A, C` true; `B, D` false!). | **CORRECT (A, C).** | Clean. |
+| 2 | `2026_FN_Q32` | Ch 00, 01 / L00.1, L01.1, L01.2 | Continuity at `x = 0` with blowing-up `\ln(1/x)` term as `x -> 0^+`. | `\ln(1/x) -> +\infty` as `x -> 0^+`, so `c_2` MUST be `0` to keep limit finite; then `c_1 e^0 = 3 => c_1 = 3` (`c_1 + c_2 = 3`)! | **CORRECT (3).** | Clean. |
+| 3 | `2026_FN_Q46` | Ch 00, 01, 02 / L01.2, L02.1 | Differentiability of `f` vs `f'` & local maximum of `f(x) = -(|x/2| - x)^2`. | `f(x) = -x^2/4` ($x \ge 0$), `-9x^2/4` ($x < 0$). Clearly `f(x) <= 0 = f(0)` (`A` local max true, `B` false). At `0`, `f'(0^-) = 0 = f'(0^+)` (`f` IS differentiable everywhere!), while `f'(x) = -x/2` ($x \ge 0$) vs `-9x/2` ($x < 0$) is continuous (`C` meant `f'`) and has a sharp corner at `0` (`f''(0^+) = -1/2 != -9/2 = f''(0^-)` -> `D` meant **`f'`** not differentiable)! | **A, C TRUE; FACT-DOUBT on D (CRITICAL MIS-TRANSCRIPTION)!** As printed, `"f is not differentiable over R"` (`D ✔ official`) is **MATHEMATICALLY FALSE** because $f'(0) = 0$ exists! Actual GATE 2026 Options C & D tested **`f'`** (`f' continuous`, `f' not differentiable`)! | **MIS-TRANSCRIPTION:** Dropped prime `'` on `f'` in Options C (`f'`) and D (`f'`)! |
+| 4 | `2026_AN_Q64` | Ch 01 / L01.2 | Counting discontinuity points of decimal-digit step function `f(r) = 1` iff 2nd digit `d_2 \in {2, 3, 6, 7}`. | **Adjacent digits merge!** `[0.d_1 2, 0.d_1 4)` has NO discontinuity at `0.d_1 3`, and `[0.d_1 6, 0.d_1 8)` has NO discontinuity at `0.d_1 7` -> exact `4` jumps per tenth (`0.d_1 2, 0.d_1 4, 0.d_1 6, 0.d_1 8`) × `10` tenths (`d_1 = 0..9`) = `40`! | **CORRECT (40).** | Clean. |
+| 5 | `2025_AN_Q12` | Ch 04 / L04.1 | Integration by Parts (`ILATE`: `u = \ln t`) solving for upper limit `x > 1`. | `\int_1^x t \ln t\,dt = [t^2/2 \ln t - t^2/4]_1^x = (x^2/2)\ln x - x^2/4 + 1/4 = 1/4 => \ln x = 1/2 => x = \sqrt{e}` (`A`)! | **CORRECT (A: `\sqrt{e}`).** | Clean. |
+| 6 | `2025_FN_Q31` | Ch 01 / L01.2 | Piecewise differentiability everywhere at `x = 1` (`ax + b` vs `x^3 + x^2 + 1`). | Continuity: `a + b = 3`. Differentiability: `a = (3x^2 + 2x)|_1 = 5`. Thus `b = 3 - 5 = -2.0`! | **CORRECT (-2.0, inside `-2.1 to -1.9`).** | Clean. |
+| 7 | `2024_FN_Q15` | Ch 00, 01 / L00.1, L01.2 | Non-differentiability points of `f(x) = \max\{x, x^3\}`. | Curves cross at `x = x^3 => x \in {-1, 0, 1}`. Left/right slopes differ at all 3 crossings (`1 vs 3` at `-1` and `1`; `0 vs 1` at `0`) -> `{-1, 0, 1}` (`D`)! | **CORRECT (D).** | Clean. |
+| 8 | `2024_AN_Q35` | Ch 04 / L04.2 | Definite integral using **King's Property** (`f(x) = 1 - f(2 - x)`). | `I = \int_0^2 f(x)\,dx = \int_0^2 f(2 - x)\,dx`. Adding gives `2I = \int_0^2 (f(x) + f(2-x))\,dx = \int_0^2 1\,dx = 2 => I = 1` (`B`)! | **CORRECT (B: 1).** | Clean. |
+| 9 | `2023_FN_Q28` | Ch 02 / L02.1 | Local maxima & minima of unbounded cubic `x^3 + 15x^2 - 33x - 36`. | `f'(x) = 3(x + 11)(x - 1) = 0`; `f''(-11) = -36 < 0` (Local Max `B`) and `f''(1) = +36 > 0` (Local Min `D`). (Unboundedness only rules out *global* extrema!). | **CORRECT (B, D).** | Clean. |
+| 10 | `2023_FN_Q31` | Ch 00, 04 / L00.1, L04.2 | Triple integral over symmetric box `[-3,3] × [-2,2] × [-1,1]`. | `4x^2 y` is odd in `y` on `[-2, 2]` (`0`) and `z^3` is odd in `z` on `[-1, 1]` (`0`) -> integral = `0` in 3 seconds! | **CORRECT (0).** | Clean. |
+| 11 | `2022_FN_Q34` | Ch 01 / L01.1 | Limit via `u = \sqrt{x} -> 0^+` substitution & standard exponential limit. | `\lim_{u->0^+} u / (1 - e^{2u}) = -1 / 2 = -0.5`! | **CORRECT (-0.5).** | Clean. |
+| 12 | `2021_FN_Q54` | Ch 01 / L01.1 | Evaluating `0/0` radical limit via L'Hôpital or rationalization. | Differentiate top & bottom: `(1 / \sqrt{2(-3)+22}) / 1 = 1 / 4 = 0.25`. | **CORRECT (0.25).** | Clean. |
+| 13 | `2021_AN_Q63` | Ch 03 / L03.1 | Upper bound on `f(3)` using **Lagrange's Mean Value Theorem** (`f'(x) <= 2`). | `(f(3) - f(-3)) / (3 - (-3)) = f'(c) <= 2 => f(3) <= 7 + 6(2) = 19`. (Interval length = `6`, NOT `3`!). | **CORRECT (19).** | Clean. |
+| 14 | `2020_FN_Q17` | Ch 02 / L02.1 | Testing `f'(x) >= 0` across ALL `[0, 1]` (`e^{-x}, x^2 - \sin x, \sqrt{x^3+1}`). | `I`: `-e^{-x} < 0` (dec). `II`: `2x - \cos x` at `x=0` is `-1 < 0` (dips near `0` even though `f(1) > f(0)`!). `III`: `3x^2 / (2\sqrt{x^3+1}) >= 0` (`>0` on `(0,1]`) -> `III` only (`A`)! | **CORRECT (A: III only).** | Clean. |
+| 15 | `2019_FN_Q34` | Ch 01 / L01.1 | Polynomial `0/0` limit at `x -> 3` via L'Hôpital or factoring. | `4x^3 / (4x - 5)` at `x = 3` = `4(27) / (12 - 5) = 108 / 7` (`C`). | **CORRECT (C: `108/7`).** | Clean. |
+| 16 | `2018_FN_Q26` | Ch 03, 04 / L03.1, L04.1 | Definite substitution (`u = x^2`) + Maclaurin/RAD trig evaluation. | `0.5 [\sin(x^2)]_0^{\pi/4} = 0.5 \sin(\pi^2/16) = 0.5 \sin(0.6162\text{ rad}) \approx 0.5(0.578) = 0.289`! (Must use **RAD**, not DEG!). | **CORRECT (0.289, inside `0.27–0.30`).** | Clean. |
+| 17 | `2017_AN_Q33` | Ch 01, 04 / L01.2, L04.1 | Finding `(R, S)` from trig derivative `f'(1/2) = \sqrt{2}` & definite integral `\int_0^1 f = 2R/\pi`. | `(R\pi/2) \cos(\pi/4) = \sqrt{2} => R\pi/(2\sqrt{2}) = \sqrt{2} => R = 4/\pi`. Integral = `[-2R/\pi \cos(\pi x/2)]_0^1 + S = 2R/\pi + S = 2R/\pi => S = 0` (`C`)! | **CORRECT (C: `4/\pi and 0`).** | Clean. |
+| 18 | `2017_FN_Q42` | Ch 01 / L01.1 | Higher-degree polynomial `0/0` limit at `x -> 1` via L'Hôpital. | `(7x^6 - 10x^4) / (3x^2 - 6x)` at `x = 1` = `(7 - 10)/(3 - 6) = -3/-3 = 1` (`C`). | **CORRECT (C: 1).** | Clean. |
+
+---
+
+## PART 7. MORE QUESTIONS NEEDED (3 New Ideas Per Lesson)
+
+### Chapter 00 · Pre-Calculus Toolkit
+- **Lesson 00.1 (`Piecewise |x|, max/min, Logs, Trig & Wavy Curve`):**
+  1. Unpack $g(x) = |x - 1| + |x + 2|$ into its three piecewise linear intervals and find its minimum value (`NAT`).
+  2. Solve the Wavy Curve inequality $\frac{(x - 3)(x + 1)}{x - 2} \le 0$ (`MCQ`).
+  3. Evaluate $\lim_{x \to 0^+} e^{-1/x}$ vs $\lim_{x \to 0^-} e^{-1/x}$ (`MCQ`).
+
+### Chapter 01 · Limits, Continuity and Differentiability
+- **Lesson 01.1 (`Limits, 7 Indeterminate Forms & L'Hôpital`):**
+  1. Compute the `1^\infty` limit $\lim_{n \to \infty} \left(\frac{n + 3}{n - 1}\right)^{2n}$ (`MCQ`).
+  2. Evaluate $\lim_{x \to -\infty} \frac{\sqrt{4x^2 + 5x}}{x + 2}$ watching the negative sign of `\sqrt{x^2} = |x| = -x` (`NAT`).
+  3. Identify which limit expressions (`\lim_{x\to 0} x \sin(1/x)`, `\lim_{x\to \infty} (x + \sin x)/x`, `\lim_{x\to 0} (e^{2x}-1)/\sin(3x)`) exist and equal `0`, `1`, or `2/3` (`MSQ`).
+- **Lesson 01.2 (`Continuity, Digit Steps, Differentiation & Corner Traps`):**
+  1. Find all points of non-differentiability of $f(x) = |x - 2| + (x - 2)|x - 2| + \min(x, x^2)$ (`MSQ`).
+  2. Find constants `a, b` so $f(x) = x^2 + ax + 1$ ($x < 2$) and $bx + 3$ ($x \ge 2$) is differentiable at $x = 2$ (`NAT`).
+  3. Given $f(x) = x^3 + 2x + 1$, compute $(f^{-1})'(4)$ using the inverse-derivative theorem (`NAT`).
+
+### Chapter 02 · Maxima, Minima and Monotonicity
+- **Lesson 02.1 (`Monotonicity, Local vs Global Extrema & Derivative Tests`):**
+  1. Find the **global maximum** and **global minimum** of $f(x) = x^3 - 3x + 1$ on the closed interval $[0, 3]$ (`NAT`).
+  2. Determine the exact open interval(s) where $f(x) = x e^{-x}$ is strictly decreasing (`MCQ`).
+  3. Check critical points of $f(x) = x^4 - 4x^3$ (`x = 0` inflection vs `x = 3` global min!) (`MSQ`).
+
+### Chapter 03 · Mean Value Theorems and Taylor Series
+- **Lesson 03.1 (`Rolle's, Lagrange's MVT, Cauchy's MVT & Taylor Series`):**
+  1. Using Rolle's Theorem, find the maximum number of distinct real roots of $x^7 + 3x + 5 = 0$ (`NAT`).
+  2. Suppose $f$ is continuous on $[1, 5]$, differentiable on $(1, 5)$, $f(1) = 4$, and $2 \le f'(x) \le 5$ everywhere: find the valid range of $f(5)$ (`MCQ`).
+  3. Use Maclaurin Series to evaluate $\lim_{x \to 0} \frac{e^x - 1 - x - x^2/2}{\sin(x^3)}$ (`NAT`).
+
+### Chapter 04 · Integration
+- **Lesson 04.1 (`Substitution, ILATE, Partial Fractions & Leibniz Rule`):**
+  1. Evaluate $\frac{d}{dx} \int_{x}^{x^2} e^{-t^2}\,dt$ at $x = 1$ using Leibniz's Rule (`NAT`).
+  2. Compute $\int_0^1 \frac{1}{x^2 + 3x + 2}\,dx$ using partial fractions (`MCQ`).
+  3. Evaluate $\lim_{x \to 0} \frac{\int_0^{x} \sin(t^2)\,dt}{x^3}$ combining Leibniz's Rule with L'Hôpital (`NAT`).
+- **Lesson 04.2 (`Definite Properties, King's Rule & Multiple Integrals`):**
+  1. Using King's Property, evaluate $\int_0^{\pi/2} \frac{\sqrt{\sin x}}{\sqrt{\sin x} + \sqrt{\cos x}}\,dx$ (`NAT`).
+  2. Swap the order of integration of $\int_0^2 \int_{y^2}^4 x y \, dx \, dy$ and evaluate (`NAT`).
+  3. Find the geometric area enclosed between the curves $y = x^2$ and $y = 2x$ (`NAT`).
+
+---
+
+## PART 8. WHAT IS MISSING FROM THE SUBJECT
+
+Because `Part B.2` lists **"none | not written"** for all 4 chapters, here is everything missing from `Part B.2` against the GATE CS syllabus (`Part B.1`) and `Part C` (18 PYQs):
+
+1. **Chapter 00 (`Pre-Calculus Toolkit`):** `|x|` zero-point unpacking (`2026_FN_Q46`), `max(f, g)` crossing envelopes (`2024_FN_Q15`), fraction power inequalities `(0, 1)` vs `(-1, 0)`, `e^x` & `\ln(1/x)` blow-up (`2026_FN_Q32`), Even/Odd rules (`2026_AN_Q27`, `2023_FN_Q31`), Radian trig values + virtual calculator `RAD` warning (`2018_FN_Q26`), and Wavy Curve sign charts (`2023_FN_Q28`).
+2. **Limits, Continuity & Differentiability Depth (`Ch 01` — `57%` of Calculus!):** 7 indeterminate forms, `\sqrt{x}` substitution (`2022_FN_Q34`), Rationalizing (`2021_FN_Q54`), L'Hôpital pitfalls (`2019_FN_Q34`, `2017_FN_Q42`), `1^\infty` shortcut, `x -> -\infty` `\sqrt{x^2} = -x`, Squeeze Theorem, Discontinuity types & **Decimal-digit discontinuity counting (`2026_AN_Q64`: `40`)**, IVT, Differentiation rules toolbox, **`LHD = RHD` after continuity (`2025_FN_Q31`)**, `max{x, x^3}` corners (`2024_FN_Q15`), and **`C^1` vs `C^2` higher-order `f'` corners (`2026_FN_Q46` — fix missing primes!)**.
+3. **Maxima, Minima & Monotonicity Depth (`Ch 02`):** `f'(x) >= 0` everywhere (`2020_FN_Q17` initial dip trap!), critical points where `f'` doesn't exist, 1st vs 2nd derivative tests (`2023_FN_Q28`, `2026_FN_Q46`), Inflection points (`x^3`), and Local vs Global extrema on closed `[a, b]` vs $\mathbb{R}$.
+4. **MVT & Taylor Series Depth (`Ch 03`):** Rolle's root-counting, **Lagrange's MVT inequalities (`2021_AN_Q63`: `19`)**, Cauchy's MVT, and **Maclaurin/Taylor series** for limits & calculator-free approximations (`2018_FN_Q26`).
+5. **Integration & Multiple Integrals Depth (`Ch 04`):** Substitution (`2018_FN_Q26`), **`ILATE` Integration by Parts (`2025_AN_Q12`)**, Partial Fractions, Leibniz Integral Rule, **Even/Odd `[-a, a]` (`2026_AN_Q27`)**, **King's Property (`2024_AN_Q35`)**, Improper Integrals, and **Double/Triple Integrals (`2023_FN_Q31` symmetric bounds + order swaps)** + explicit CS-vs-EC/ME syllabus scope note!
+
+---
+
+## PART 9. WEIGHTS
+
+### Chapter Weight Tags & Comparison with the Bank (`Part B.3`)
+
+| Chapter | Proposed Weight Tag | Bank Stats (2017–2026, 15 CS Papers) | Does the Bank Weight Look Fair? |
+|---|---|---|---|
+| **Ch 00 · Pre-Calculus Toolkit** *(New)* | **Foundation** (Quick 60-min bridge before Ch 01) | Embedded in `2026_FN_Q32`, `2026_FN_Q46`, `2024_FN_Q15`, `2023_FN_Q28`, `2018_FN_Q26` | **Under-isolated in bank.** Fixes the `|x|`, `\ln(1/x)`, `x^3 < x` on `(0, 1)`, and `RAD`-mode mistakes before Calculus starts. |
+| **Ch 01 · Limits, Continuity & Differentiability** | **Very High** (#1 Priority in Calculus!) | 9 Qs / 12 marks (`0.80%`; asked 7/10 yrs — `7` Med, `2` Hard!) | **Fair — `57%` of ALL Calculus marks!** L'Hôpital, substitution limits, `LHL=RHL`, corners of `max`/`|x|`, and piecewise parameters dominate Calculus. |
+| **Ch 02 · Maxima, Minima & Monotonicity** | **Low-Medium** (Short 65-min chapter) | 2 Qs / 2 marks (`0.13%`; asked only 2/10 yrs, both Medium) | **Fair (plus overlaps into `2026_FN_Q46`).** Keep focused on `f'(x) >= 0` dip traps (`2020_FN_Q17`) and 1st/2nd derivative local extrema (`2023_FN_Q28`). |
+| **Ch 03 · Mean Value Theorems & Taylor Series** | **Low-Medium** (Combined with Ch 04 in bank) | Shared inside `MVT & Definite Integration` (`7` Qs / `7` marks across 7/10 yrs) | **Slightly over-represented as its own standalone chapter** (`only 1 pure MVT PYQ in 15 papers: 2021_AN_Q63!`), YET pairing it with **Taylor/Maclaurin series** (`2018_FN_Q26` + fast limits) makes it a super high-utility 60-min chapter! |
+| **Ch 04 · Integration (`Indefinite, Definite & Multiple`)** | **High** (Fast 1-mark & Probability bridge!) | Shared inside `7` Qs / `7` marks (`all 1-markers!` + essential foundation for Continuous PDFs!) | **Fair — and doubly valuable because it directly unlocks Probability PDFs!** Odd/Even `[-a, a]`, `King's Property`, `ILATE`, Substitution, and Triple Integrals appear regularly (`6/7` Qs of that bucket!). |
+
+### Overall Assessment of Bank Distribution (`1.4%` = ~1.4 marks/paper)
+- Calculus is the **smallest book (`21` marks across 15 papers = `1.4%` of GATE CS)**, yet carries a **0% Easy rate (`0` Easy, `14` Medium, `4` Hard out of 18 Qs!)** — meaning every question tests a crisp conceptual edge (`adjacent digit merging 2026_AN_Q64`, `f' vs f 2026_FN_Q46`, `x^2 - sin x dipping near 0 2020_FN_Q17`, `King's property 2024_AN_Q35`, `triple integral symmetry 2023_FN_Q31`).
+- For a 100-day dropper: spend **3–4 focused days** locking **Ch 00 -> Ch 01 (`Limits, Continuity, Corners`) -> Ch 04 (`Even/Odd, King's, ILATE, Substitution`) -> Ch 02–03 (`1st/2nd Deriv, LMVT, Taylor`)** (and repair **`2026_FN_Q46`** missing primes `'` immediately!). (Beyond the 2017–2026 bank provided, exact future paper weights: **not sure**.)

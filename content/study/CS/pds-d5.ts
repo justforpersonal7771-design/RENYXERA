@@ -1,5 +1,17 @@
 import type { Topic } from "@/lib/study/schema";
 
+/** A queue in an array of `cap` slots: slots before front are dequeued (dim), front and rear are named. Horizontal, the way a queue is read: out at the left, in at the right. */
+const que = (xs: string[], head = 0, cap = 6, title?: string) => {
+  const data: (string | number)[][] = [Array.from({ length: cap }, (_, i) => (i >= head && i < head + xs.length ? xs[i - head] : "·"))];
+  const tones: Record<string, "dim" | "hl"> = {};
+  for (let i = 0; i < cap; i++) if (i < head || i >= head + xs.length) tones["0," + i] = "dim";
+  if (xs.length) tones["0," + head] = "hl";
+  const ptrs: { name: string; at: [number, number] }[] = [];
+  if (xs.length) ptrs.push({ name: "front", at: [0, head] });
+  if (head + xs.length < cap) ptrs.push({ name: "rear", at: [0, head + xs.length] });
+  return { kind: "array" as const, title, data, index: true, tones, pointers: ptrs };
+};
+
 /**
  * Data Structures chapter D5 "Queues: first in, first out" (28 Nov 2026). Real GATE questions (texts from public/data/questions.json):
  * 2023 FN Q59 (stack and queue operations, top = 8 when "repeat VII three times" means three more), 2018 FN Q13 (queue on a singly list with
@@ -18,6 +30,7 @@ export const chapterD5: Topic = {
     { t: "h2", text: "The queue and its operations" },
     { t: "p", text: "A queue has two ends. **Enqueue(x)** adds x at the **rear** (back). **Dequeue()** removes and returns the item at the **front**. Usually there are also **Peek** (read the front) and **IsEmpty**. As with the stack, dequeuing from an empty queue is underflow and enqueuing on a full fixed-size queue is overflow." },
     { t: "callout", kind: "key", text: "Queue: add at the rear, remove from the front. FIFO. A good implementation makes both Θ(1)." },
+    { t: "fig", id: "d5-f3" },
     { t: "p", text: "The obvious array implementation keeps two indices, `front` and `rear`, and moves `rear` up on enqueue and `front` up on dequeue. It has a flaw: both indices only ever move **forward**, so after enough operations `rear` reaches the end of the array even though there is free space at the start, where items have left. We can shift everything left, but that costs Θ(n). The better answer is to let the indices **wrap around**." },
 
     { t: "h2", text: "The circular queue" },
@@ -55,6 +68,7 @@ int main(void) {
     { t: "trap", i: 1 },
 
     { t: "h2", text: "Queues from stacks, and stacks from queues" },
+    { t: "fig", id: "d5-f4" },
     { t: "p", text: "A famous exercise: build a queue from two stacks, `inbox` and `outbox`. **Enqueue** pushes onto `inbox`. **Dequeue** pops from `outbox`; if `outbox` is empty, first pour every item from `inbox` into `outbox` (popping from one and pushing onto the other), which **reverses** the order, so the oldest item is now on top. Two reversals restore the original order, which is why the queue works." },
     { t: "code", text: `#include <stdio.h>
 
@@ -124,6 +138,18 @@ A) I only   B) II only   C) both   D) neither`, find: "The needed pointer.", ste
     ], answer: "B", check: "The circle goes front, ..., rear, then back to front." },
     { type: "figure", id: "d5-f1", caption: "A circular queue with N = 6 boxes. A, B were enqueued at the far end and D at the start: the queue wraps round. front is at A; rear is the next free box.", alt: "A ring of six boxes holding D, empty, empty, empty, A, B with front pointing at A and rear at the box after D.", fig: { kind: "ring", n: 6, items: ["D", null, null, null, "A", "B"], front: 4, rear: 0 } },
     { type: "figure", id: "d5-f2", caption: "A queue on a singly linked list. head is the front, tail the rear. Enqueue links after tail; dequeue moves head along. Both touch one end only.", alt: "Four nodes 10, 20, 30, 40 with head at 10 and tail at 40.", fig: { kind: "linked", title: "dequeue here (head) … enqueue here (tail)", nodes: [{ id: "a", data: 10, next: "b" }, { id: "b", data: 20, next: "c" }, { id: "c", data: 30, next: "d" }, { id: "d", data: 40, next: null }], heads: [{ name: "head", to: "a" }, { name: "tail", to: "d" }] } },
+    { type: "figure", id: "d5-f3", caption: "Enqueue A, B, C; dequeue twice; enqueue D. Items enter at the rear and leave at the front, so the order out is the order in. Note that front only moves right: the freed boxes at the left are wasted in a plain array.", alt: "Seven frames of a six-box array queue showing front and rear markers as A, B, C are added, two are removed and D is added.", fig: { kind: "frames", title: "a queue in an array of 6 boxes", frames: [
+      { caption: "Empty queue.", fig: que([]) },
+      { caption: "enqueue(A): A is at the front and at the rear end.", fig: que(["A"]) },
+      { caption: "enqueue(B), enqueue(C): they line up behind A.", fig: que(["A", "B", "C"]) },
+      { caption: "dequeue() returns A, the oldest item. front moves right.", fig: que(["B", "C"], 1) },
+      { caption: "dequeue() returns B.", fig: que(["C"], 2) },
+      { caption: "enqueue(D): D goes at the rear, behind C.", fig: que(["C", "D"], 2) },
+    ] } },
+    { type: "figure", id: "d5-f4", caption: "A queue built from two stacks. Enqueue always pushes on inbox. When outbox is empty, dequeue first pours inbox into outbox, which reverses the order, so the oldest item ends on top.", alt: "A table of operations with the contents of inbox and outbox, ending with the items leaving in the order they entered.", fig: { kind: "trace", title: "enqueue 1, 2, 3; dequeue; enqueue 4; dequeue", cols: ["operation", "inbox (bottom to top)", "outbox (bottom to top)", "returns"], rows: [
+      { cells: ["enqueue(1)", "1", "", ""] }, { cells: ["enqueue(2)", "1 2", "", ""], changed: [1] }, { cells: ["enqueue(3)", "1 2 3", "", ""], changed: [1] },
+      { cells: ["dequeue()", "", "3 2", "1"], changed: [1, 2, 3], note: "outbox was empty: pour inbox over (reverses), then pop 1", tone: "hl" },
+      { cells: ["enqueue(4)", "4", "3 2", ""], changed: [1] }, { cells: ["dequeue()", "4", "3", "2"], changed: [2, 3], note: "outbox not empty: just pop", tone: "hl" } ] } },
 
     { type: "example", id: "d5-e1", level: "gate", title: "Circular queue: how many items?", file: "circular_count.txt", given: `A circular queue of capacity N = 8 uses one box kept empty. front = 6 and rear = 2 (rear is the next free box).`, find: "The number of items, and the largest number the queue can hold.", steps: [
       { say: "Items run from box 6 up to box 1, wrapping: boxes 6, 7, 0, 1.", result: "4 items" },

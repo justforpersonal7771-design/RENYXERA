@@ -24,6 +24,7 @@ export const chapterD12: Topic = {
     { t: "callout", kind: "key", text: "Hash table: slot = h(key). A collision is two keys with the same slot. Load factor α = n / m." },
 
     { t: "h2", text: "Chaining" },
+    { t: "fig", id: "d12-f3" },
     { t: "p", text: "In **chaining** each slot holds a linked list (a chain) of all the keys that hash to it. Insert a key by adding it to the chain of its slot; look it up by scanning that chain. A chain is usually short, so the work is small. The table can hold more keys than slots (α can exceed 1), since the chains simply grow." },
     { t: "p", text: "With n keys in m slots and an even spread, an average chain has α = n/m keys, so an unsuccessful search takes about 1 + α steps. In the worst case all the keys land in one slot and the table becomes a single list of n keys, so the worst case is Θ(n)." },
     { t: "code", text: `#include <stdio.h>
@@ -66,6 +67,7 @@ int main(void) {
 }`, out: "15 24 -1 -1 -1 -1 -1 22 1 13 11 ", file: "linear_probing.c" },
     { t: "p", text: "The program is GATE 2026 (forenoon): h(x) = (x + 7) mod 11, keys 1, 13, 22, 15, 11, 24. Key 1 goes to slot 8, 13 to 9, 22 to 7, 15 to 0. Key 11 hashes to 7, taken, then 8, taken, then 9, taken, then 10: free. Key 24 hashes to 9, taken, then 10 taken, then 0 taken, then 1: free. The final table has slot 2 empty, along with 3 to 6." },
     { t: "fig", id: "d12-f2" },
+    { t: "fig", id: "d12-f4" },
     { t: "p", text: "Linear probing has a known weakness, **clustering**: a run of occupied slots makes it more likely that the next key lands in the run and extends it, so long runs form. Another is **deletion**: removing a key leaves a hole that breaks the probe sequences of the keys behind it, so a deleted slot is marked with a special tombstone, not emptied. The final layout also depends on the **order of insertion**." },
     { t: "p", text: "To find a key in a linearly probed table, start at h(k) and move along until you meet the key (found) or an empty slot (not present). That is why a deleted slot cannot simply be emptied: an empty slot in the middle of a run would stop the search too early." },
     { t: "ex", id: "d12-e2" },
@@ -122,6 +124,20 @@ int main(void) {
     ], answer: "C", check: "A program that replays each sequence and compares the shapes confirms C only." },
     { type: "figure", id: "d12-f1", caption: "A hash table with 11 slots and h(k) = k mod 11. Key 25 goes to slot 3 and key 14 also to slot 3: a collision.", alt: "A row of 11 slots numbered 0 to 10 with the keys 25 and 14 both belonging to slot 3.", fig: { kind: "array", title: "h(k) = k mod 11", data: [["·", "·", "·", "25", "·", "·", "·", "·", "·", "·", "·"]], base: 0, size: 1, index: false, tones: { "0,3": "bad" } } },
     { type: "figure", id: "d12-f2", caption: "The table of GATE 2026 FN Q24 after the six insertions: 15 24 and slots 2 to 6 empty, then 22, 1, 13, 11 in slots 7 to 10.", alt: "A table of 11 slots holding 15, 24, five empty slots, then 22, 1, 13 and 11.", fig: { kind: "array", title: "Linear probing, h(x) = (x + 7) mod 11", data: [[15, 24, "·", "·", "·", "·", "·", 22, 1, 13, 11]], base: 0, size: 1, index: false, tones: { "0,2": "ok", "0,3": "dim", "0,4": "dim", "0,5": "dim", "0,6": "dim" } } },
+    { type: "figure", id: "d12-f3", caption: "Chaining with m = 5 slots and h(k) = k mod 5. Keys 12, 22, 7, 5, 10 arrive; 12, 22 and 7 all hash to slot 2, so slot 2 holds a chain of three. Slots 0 and 3 stay short or empty.", alt: "Five frames of a hash table of five slots as keys are inserted; slot 2 grows a chain 12, 22, 7.", fig: { kind: "frames", title: "chaining, h(k) = k mod 5", frames: [
+      { caption: "Start: five empty slots.", fig: { kind: "hashtable", slots: [{}, {}, {}, {}, {}] } },
+      { caption: "insert 12: 12 mod 5 = 2.", fig: { kind: "hashtable", slots: [{}, {}, { chain: [12], tone: "hl" }, {}, {}] } },
+      { caption: "insert 22: 22 mod 5 = 2 too, so it joins the chain of slot 2.", fig: { kind: "hashtable", slots: [{}, {}, { chain: [12, 22], tone: "hl" }, {}, {}] } },
+      { caption: "insert 7: 7 mod 5 = 2 again; the chain is now three long.", fig: { kind: "hashtable", slots: [{}, {}, { chain: [12, 22, 7], tone: "hl" }, {}, {}] } },
+      { caption: "insert 5 and 10: both hash to 0.", fig: { kind: "hashtable", slots: [{ chain: [5, 10], tone: "hl" }, {}, { chain: [12, 22, 7] }, {}, {}] } },
+      { caption: "search 7: go to slot 2 and walk the chain: 12, 22, 7. Three steps; the load factor is 5/5 = 1.", fig: { kind: "hashtable", slots: [{ chain: [5, 10] }, {}, { chain: [12, 22, 7], tone: "hl" }, {}, {}] } },
+    ] } },
+    { type: "figure", id: "d12-f4", caption: "Deletion in linear probing, m = 7, h(k) = k mod 7. Keys 8, 15, 22 all hash to slot 1 and settle in slots 1, 2, 3. Delete 15: if slot 2 is simply emptied, the search for 22 stops there and wrongly says absent. A tombstone keeps the probe going.", alt: "Four frames of a seven-slot table showing three keys in a run, a deletion leaving a tombstone, and a search that passes over it to find 22.", fig: { kind: "frames", title: "linear probing and a tombstone", frames: [
+      { caption: "After inserting 8, 15, 22 (each probes 1, then 2, then 3).", fig: { kind: "hashtable", slots: [{}, { key: 8 }, { key: 15 }, { key: 22 }, {}, {}, {}] } },
+      { caption: "Wrong: delete 15 by emptying slot 2.", fig: { kind: "hashtable", slots: [{}, { key: 8 }, { tone: "bad" }, { key: 22 }, {}, {}, {}] } },
+      { caption: "search 22 now probes slot 1 (8), then slot 2 (empty) and stops: 'not found'. Wrong answer, 22 is in slot 3.", fig: { kind: "hashtable", slots: [{}, { key: 8 }, { tone: "bad" }, { key: 22 }, {}, {}, {}], probes: [1, 2] } },
+      { caption: "Right: mark slot 2 as deleted (a tombstone). search 22 probes 1, 2 (skip), 3 and finds it.", fig: { kind: "hashtable", slots: [{}, { key: 8 }, { tombstone: true }, { key: 22, tone: "hl" }, {}, {}, {}], probes: [1, 2, 3] } },
+    ] } },
 
     { type: "example", id: "d12-e1", level: "gate", title: "GATE CS 2026 (afternoon), Q30 · 1 mark · NAT: the longest chain", file: "gate2026_an_q30.txt", given: `Keys 5, 28, 19, 15, 26, 33, 12, 17, 10 are inserted into a hash table with h(k) = k mod 9, collisions resolved by chaining.
 The length of the longest chain?`, find: "The longest chain.", steps: [

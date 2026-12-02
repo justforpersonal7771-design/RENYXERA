@@ -17,6 +17,8 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 
 **Totals:** 9 chapters (9 in v2, 0 in v1, 0 not written) · 11 topics · 27 diagrams · 0 table figures · 65 worked examples (60 are real PYQs) · 0 labs · PYQs worked **73/73** · picture PYQs worked **12/12**
 
+**Diagrams by version:** v1 0 diagrams (0 step-by-step) + 0 tables, v2 27 diagrams (0 step-by-step) + 0 tables. Net diagrams added in v2: **+27**.
+
 | Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Asymptotics and recurrences | `/study/asymptotics` | v2 | 2 | 5 | 0 | 13 (10) | 0 | 19 | **19/19** | 0 | 11 / 8 |
