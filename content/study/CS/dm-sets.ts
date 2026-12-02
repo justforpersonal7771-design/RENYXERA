@@ -1,4 +1,5 @@
 import type { Chapter, Topic } from "@/lib/study/schema";
+import { DM_PYQ_SETS_ALL as PQ } from "./dm-pyq-a";
 import { DM_PROOF, DM_COMPLETE, DM_TRANSLATE, DM_SETALG, DM_COMPOSE, DM_BOOLEAN, DM_COSETS } from "@/content/study/CS/dm-more";
 
 /**
@@ -56,6 +57,7 @@ const relations: Topic = {
     { type: "trap", wrong: "The empty relation is reflexive.", tempting: "It has no violations of anything.", whyWrong: "Reflexive demands every (a, a) be present; the empty relation has none. It is symmetric, antisymmetric and transitive vacuously.", rule: "Reflexive needs the full diagonal." },
     { type: "gate", text: "GATE asks property checks on a given relation, which combination of properties is possible, closures, and counting equivalence classes. Use the matrix picture for every one." },
     { type: "recall", cards: [{ q: "Equivalence relation", a: "Reflexive, symmetric, transitive" }, { q: "Partial order", a: "Reflexive, antisymmetric, transitive" }, { q: "Asymmetric", a: "Antisymmetric + irreflexive" }] },
+    ...(PQ["cs.dm.sets.rel"] ?? []),
     { type: "check", questions: [
       { id: "rl1", kind: "NAT", marks: 1, q: "R = {(1,1), (1,2), (2,1), (2,2), (3,3)} on {1, 2, 3}. How many equivalence classes?", answer: "2", solution: "{1, 2} and {3}." },
       { id: "rl2", kind: "MSQ", marks: 2, q: "The empty relation on {1, 2, 3} is", options: ["Reflexive", "Symmetric", "Antisymmetric", "Transitive"], answer: "B, C, D", solution: "Vacuously true except reflexivity." },
@@ -119,6 +121,7 @@ const functions: Topic = {
     { type: "trap", wrong: "Antisymmetric relations number 2^(n(n+1)/2).", tempting: "That is the symmetric count.", whyWrong: "Each mirrored pair has 3 allowed states under antisymmetry, not 2.", rule: "2ⁿ · 3^(n(n−1)/2)." },
     { type: "gate", text: "Counting functions and relations is a frequent 1- or 2-mark NAT. Write the matrix, mark which cells are fixed, tied or free, and the count follows." },
     { type: "recall", cards: [{ q: "Functions m → n", a: "nᵐ" }, { q: "Reflexive relations on n", a: "2^(n² − n)" }, { q: "Equivalence relations on 4", a: "15" }] },
+    ...(PQ["cs.dm.sets.func"] ?? []),
     { type: "check", questions: [
       { id: "fn1", kind: "NAT", marks: 2, q: "Number of onto functions from a 4-element set to a 3-element set?", answer: "36", solution: "81 − 48 + 3." },
       { id: "fn2", kind: "NAT", marks: 2, q: "Number of antisymmetric relations on a 3-element set?", answer: "216", solution: "2³ · 3³." },
@@ -180,6 +183,7 @@ const posets: Topic = {
     { type: "trap", wrong: "Draw every pair a ≤ b as an edge in the Hasse diagram.", tempting: "All relations seem important.", whyWrong: "Edges implied by transitivity and loops are omitted; only covers are drawn.", rule: "Hasse diagram = cover edges only." },
     { type: "gate", text: "GATE asks join, meet, upper and lower bounds in a given Hasse diagram, the number of edges in a divisor lattice's diagram, and whether a poset is a lattice." },
     { type: "recall", cards: [{ q: "Join in Dₙ", a: "lcm" }, { q: "Meet in Dₙ", a: "gcd" }, { q: "Covers in D₃₀", a: "12 (a cube)" }] },
+    ...(PQ["cs.dm.poset.hasse"] ?? []),
     { type: "check", questions: [
       { id: "ps1", kind: "NAT", marks: 1, q: "In D₁₂, 4 ∨ 6 = ?", answer: "12", solution: "lcm." },
       { id: "ps2", kind: "NAT", marks: 2, q: "How many edges are in the Hasse diagram of D₁₂?", answer: "7", solution: "Covers by a prime factor." },
@@ -241,6 +245,7 @@ const lattices: Topic = {
     { type: "trap", wrong: "Every element in a lattice has exactly one complement.", tempting: "Sets have unique complements.", whyWrong: "In a chain middle elements have none; in M₃ some have two.", rule: "Uniqueness holds in distributive lattices only." },
     { type: "gate", text: "GATE asks whether a lattice is distributive or complemented, how many complements an element has, and for which n Dₙ is Boolean. Look for M₃ and N₅ shapes first." },
     { type: "recall", cards: [{ q: "Non-distributive shapes", a: "M₃ and N₅" }, { q: "Dₙ Boolean when", a: "n square-free" }, { q: "Boolean algebra", a: "Distributive + complemented" }] },
+    ...(PQ["cs.dm.poset.lattice"] ?? []),
     { type: "check", questions: [
       { id: "lt1", kind: "MSQ", marks: 2, q: "Which are true of M₃?", options: ["It is a lattice", "It is distributive", "It is complemented", "Each middle element has two complements"], answer: "A, C, D", solution: "Not distributive." },
       { id: "lt2", kind: "MCQ", marks: 2, q: "Which divisor lattice is a Boolean algebra?", options: ["D₁₂", "D₁₈", "D₃₀", "D₃₆"], answer: "C", solution: "30 is square-free." },
@@ -303,6 +308,7 @@ const groups: Topic = {
     { type: "trap", wrong: "(ab)⁻¹ = a⁻¹b⁻¹.", tempting: "Like distributing a power.", whyWrong: "Undo the last step first: (ab)⁻¹ = b⁻¹a⁻¹. The two agree only in abelian groups.", rule: "Socks and shoes: reverse the order." },
     { type: "gate", text: "GATE asks which structure a given set and operation form (often with mod arithmetic or unusual operations like a ∗ b = a + b − ab), identity and inverse values, and counts of binary operations." },
     { type: "recall", cards: [{ q: "Monoid", a: "Semigroup + identity" }, { q: "(ab)⁻¹", a: "b⁻¹a⁻¹" }, { q: "{1..n−1}, × mod n is a group when", a: "n is prime" }] },
+    ...(PQ["cs.dm.groups.struct"] ?? []),
     { type: "check", questions: [
       { id: "gp1", kind: "MCQ", marks: 1, q: "Z₆ under × mod 6 is", options: ["A group", "A monoid but not a group", "Not closed", "Not associative"], answer: "B", solution: "Identity 1, but 0, 2, 3, 4 lack inverses." },
       { id: "gp2", kind: "MSQ", marks: 2, q: "Which are groups?", options: ["{1, 2, 3, 4} under × mod 5", "{1, 2, 3, 4, 5} under × mod 6", "Z₆ under + mod 6", "U(8) under × mod 8"], answer: "A, C, D", solution: "B is not closed." },
@@ -364,6 +370,7 @@ const cyclic: Topic = {
     { type: "trap", wrong: "Generators of Zₙ are its prime elements.", tempting: "1, 5, 7, 11 in Z₁₂ look prime-ish.", whyWrong: "Generators are the k coprime to n, not prime numbers. In Z₉, 2, 4, 5, 7, 8 and 1 are generators.", rule: "Generator ⇔ gcd(k, n) = 1." },
     { type: "gate", text: "GATE asks element orders in Zₙ or U(n), the number of generators (φ(n)), the number of subgroups, and Lagrange-based impossibility. Use n/gcd(k, n) and φ." },
     { type: "recall", cards: [{ q: "Order of k in Zₙ", a: "n / gcd(k, n)" }, { q: "Generators of Zₙ", a: "φ(n)" }, { q: "Subgroups of Zₙ", a: "One per divisor of n" }] },
+    ...(PQ["cs.dm.groups.cyclic"] ?? []),
     { type: "check", questions: [
       { id: "cy1", kind: "NAT", marks: 1, q: "Order of 8 in Z₁₂?", answer: "3", solution: "12/gcd(8, 12)." },
       { id: "cy2", kind: "NAT", marks: 1, q: "Number of generators of Z₁₂?", answer: "4", solution: "φ(12)." },

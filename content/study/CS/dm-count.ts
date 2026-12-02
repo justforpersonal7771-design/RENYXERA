@@ -1,4 +1,5 @@
 import type { Chapter, Topic } from "@/lib/study/schema";
+import { DM_PYQ_COUNT_ALL as PQ } from "./dm-pyq-b";
 import { DM_SPANNING, DM_PLANAR, DM_HALL, DM_ISO, DM_PIGEON, DM_BINOM, DM_MASTER } from "@/content/study/CS/dm-more2";
 
 /**
@@ -54,6 +55,7 @@ const counting: Topic = {
     { type: "trap", wrong: "n people at a round table: n!.", tempting: "Arrange n people in n seats.", whyWrong: "Rotating everyone gives the same seating; divide by n.", rule: "Circular: (n − 1)!." },
     { type: "gate", text: "GATE asks counting NATs: strings with conditions, distributions (stars and bars), committee choices with restrictions, and pigeonhole minimums. Decide 'ordered?' and 'repeats?' before writing a formula." },
     { type: "recall", cards: [{ q: "Unordered with repetition", a: "C(n + r − 1, r)" }, { q: "Round table", a: "(n − 1)!" }, { q: "k of one kind among n kinds", a: "n(k − 1) + 1" }] },
+    ...(PQ["cs.dm.count.basic"] ?? []),
     { type: "check", questions: [
       { id: "ct1", kind: "NAT", marks: 1, q: "Ways to choose a president, secretary and treasurer from 7 people?", answer: "210", solution: "P(7, 3)." },
       { id: "ct2", kind: "NAT", marks: 2, q: "Non-negative integer solutions of x₁ + x₂ + x₃ + x₄ = 10?", answer: "286", solution: "C(13, 3)." },
@@ -116,6 +118,7 @@ const inclusion: Topic = {
     { type: "trap", wrong: "Derangements of n = n! − n.", tempting: "Remove the n ways to fix one item.", whyWrong: "Permutations fixing several items get removed more than once; inclusion–exclusion is needed.", rule: "Dₙ = n! Σ (−1)ᵏ/k!." },
     { type: "gate", text: "GATE asks derangement counts and probabilities, 'divisible by none of' counts, onto functions, and Venn-style survey questions. Write the alternating sum term by term." },
     { type: "recall", cards: [{ q: "D₄, D₅", a: "9, 44" }, { q: "Derangement probability → ", a: "1/e ≈ 0.368" }, { q: "Onto 5 → 3", a: "150" }] },
+    ...(PQ["cs.dm.count.ie"] ?? []),
     { type: "check", questions: [
       { id: "ie1", kind: "NAT", marks: 1, q: "D₅ (derangements of 5 items)?", answer: "44", solution: "4(D₄ + D₃)." },
       { id: "ie2", kind: "NAT", marks: 2, q: "Integers from 1 to 100 divisible by none of 2, 3, 5?", answer: "26", solution: "100 − 74." },
@@ -178,6 +181,7 @@ const recur: Topic = {
     { type: "trap", wrong: "The characteristic equation of aₙ = 5aₙ₋₁ − 6aₙ₋₂ is r² + 5r − 6 = 0.", tempting: "Copying the coefficients directly.", whyWrong: "Move everything to one side: r² − 5r + 6 = 0, roots 2 and 3.", rule: "r² − c₁r − c₂ = 0." },
     { type: "gate", text: "GATE asks closed forms of given recurrences, the n-th term, setting up recurrences for strings or tilings, and Fibonacci-type counts. Always check the answer against the first three terms." },
     { type: "recall", cards: [{ q: "Distinct roots form", a: "A r₁ⁿ + B r₂ⁿ" }, { q: "Hanoi closed form", a: "2ⁿ − 1" }, { q: "No '11' strings of length n", a: "Fₙ₊₂" }] },
+    ...(PQ["cs.dm.recur.linear"] ?? []),
     { type: "check", questions: [
       { id: "rc1", kind: "NAT", marks: 2, q: "aₙ = 5aₙ₋₁ − 6aₙ₋₂, a₀ = 1, a₁ = 4. a₄ = ?", answer: "146", solution: "2·81 − 16." },
       { id: "rc2", kind: "NAT", marks: 2, q: "aₙ = 4aₙ₋₁ − 4aₙ₋₂, a₀ = 1, a₁ = 6. a₃ = ?", answer: "56", solution: "(1 + 6)·8." },
@@ -241,6 +245,7 @@ const genfun: Topic = {
     { type: "trap", wrong: "Cₙ = C(2n, n).", tempting: "The central binomial coefficient is close.", whyWrong: "Catalan divides by n + 1: C₄ = 70/5 = 14, not 70.", rule: "Cₙ = C(2n, n)/(n + 1)." },
     { type: "gate", text: "GATE asks coefficients of products (often as 'number of solutions with constraints'), Catalan counts of trees or bracket sequences, and generating functions of simple sequences." },
     { type: "recall", cards: [{ q: "1/(1 − x)ᵏ coefficient of xⁿ", a: "C(n + k − 1, k − 1)" }, { q: "C₄", a: "14" }, { q: "Factor for 0 ≤ x ≤ m", a: "1 + x + … + xᵐ" }] },
+    ...(PQ["cs.dm.recur.gf"] ?? []),
     { type: "check", questions: [
       { id: "gf1", kind: "NAT", marks: 2, q: "Solutions of x₁ + x₂ + x₃ = 8 with x₁ ≤ 3, x₂ ≤ 4, x₃ ≤ 5 (non-negative)?", answer: "14", solution: "45 − 15 − 10 − 6." },
       { id: "gf2", kind: "NAT", marks: 1, q: "Number of distinct binary tree shapes with 4 nodes?", answer: "14", solution: "C₄." },

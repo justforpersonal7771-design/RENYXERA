@@ -341,3 +341,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Flag 3, 2021 AN Q18 option D:** printed as w x x w^R w^R (not context-free), key says it is context-free; matches w x x^R w^R. Probable transcription slip.
 - **Also:** 2020 FN Q22 (odd number of 1s) is stored with all four options correct: none matches exactly (A makes 1111, B misses 10, C and D miss 01), so it is the marks-to-all case; the lesson shows the counter-examples.
 - **Owner action:** check these three against the official papers; I changed no key.
+
+## L-062 · 2 Dec 2026 · CN and DM: all 151 tagged PYQs worked into the lessons
+- **Done:** Computer Networks 76 (layers 5, data link 18, IP 29, TCP 15, application 9) and Discrete Maths 75 (logic 6, FOL 8, sets 8, posets 3, groups 10, counting 7+3, recurrences 6, graphs 24 with colouring) now have a worked example each, in content/study/CS/cn-pyq-a..c.ts and dm-pyq-a..b.ts, spread into the topics by scripts/wire-pyq.py. Audit: 0 unexplained for toc, cn and dm; validator and tsc clean. Every number was recomputed (CRC remainders by register, fragment sizes by the multiple-of-8 rule, windows, DV updates); image questions read from public/images.
+- **Key notes:** 2019 FN Q12 (Hamiltonian cycles) is stored with C and D accepted; the working gives (n-1)!/2, which equals 1 only at n = 3. 2024 AN Q63 (chromatic number of the octagon drawing) is taken from the key (2) with the colouring argument; I could not verify every chord from the picture.
+- **Tool:** scripts/dump-pyq-rows.py dumps the tagged questions of chosen rows with keys and image names; scripts/wire-pyq.py inserts a worked-example map before each topic's check block (CRLF and LF aware).

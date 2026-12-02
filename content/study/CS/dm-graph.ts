@@ -1,4 +1,5 @@
 import type { Chapter, Topic } from "@/lib/study/schema";
+import { DM_PYQ_GRAPH as PQ } from "./dm-pyq-b";
 import { DM_SPANNING, DM_PLANAR, DM_HALL, DM_ISO, DM_PIGEON, DM_BINOM, DM_MASTER } from "@/content/study/CS/dm-more2";
 
 /**
@@ -54,6 +55,7 @@ const basics: Topic = {
     { type: "trap", wrong: "Euler circuits need every vertex visited once.", tempting: "Mixing up Euler and Hamilton.", whyWrong: "Euler uses every edge exactly once; vertices may repeat.", rule: "Euler: edges. Hamilton: vertices." },
     { type: "gate", text: "GATE asks degree-sum and edge-count NATs, Euler path existence, number of components or edges in forests, cut vertices, and statements about trees and complements." },
     { type: "recall", cards: [{ q: "Handshake lemma", a: "Σ deg = 2m" }, { q: "Euler circuit iff", a: "Connected, all degrees even" }, { q: "Labelled trees on n vertices", a: "nⁿ⁻²" }] },
+    ...(PQ["cs.dm.graph.basic"] ?? []),
     { type: "check", questions: [
       { id: "gb1", kind: "NAT", marks: 1, q: "Sum of degrees of a graph with 15 edges?", answer: "30", solution: "2m." },
       { id: "gb2", kind: "NAT", marks: 2, q: "Maximum edges of a simple graph on 10 vertices with 3 components?", answer: "28", solution: "C(8, 2)." },
@@ -116,6 +118,7 @@ const colouring: Topic = {
     { type: "trap", wrong: "m ≤ 3n − 6 proves a graph is planar.", tempting: "It is the planarity bound.", whyWrong: "It is necessary, not sufficient: K₃,₃ has 9 ≤ 12 edges but is not planar.", rule: "The bound only rules graphs out." },
     { type: "gate", text: "GATE asks chromatic numbers of named graphs (cycles, wheels, complete, bipartite), maximum matchings, planarity via Euler's formula, and face counts. Odd cycles and the two edge bounds settle most of them." },
     { type: "recall", cards: [{ q: "Bipartite iff", a: "No odd cycle" }, { q: "Planar edge bound", a: "m ≤ 3n − 6" }, { q: "Euler's formula", a: "n − m + f = 2" }] },
+    ...(PQ["cs.dm.graph.colour"] ?? []),
     { type: "check", questions: [
       { id: "gc1", kind: "NAT", marks: 1, q: "Chromatic number of the cycle C₇?", answer: "3", solution: "Odd cycle." },
       { id: "gc2", kind: "NAT", marks: 2, q: "Chromatic number of the wheel W₆ (hub + 5-cycle)?", answer: "4", solution: "3 for the odd rim + 1 for the hub." },

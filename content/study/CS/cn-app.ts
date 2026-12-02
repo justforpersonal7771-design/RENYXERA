@@ -1,4 +1,5 @@
 import * as DB2 from "./cn-deep-b";
+import { CN_PYQ_APP as PQ } from "./cn-pyq-c";
 import type { Chapter, Topic } from "@/lib/study/schema";
 
 /**
@@ -54,6 +55,7 @@ const web: Topic = {
     { type: "trap", wrong: "DNS always uses TCP.", tempting: "Reliability matters for names.", whyWrong: "Ordinary queries use UDP port 53; TCP is used for zone transfers and large responses.", rule: "DNS queries: UDP 53." },
     { type: "gate", text: "GATE asks page-load time in RTTs for the HTTP variants, iterative versus recursive DNS query counts, and which protocol uses which transport. Write the RTT count before multiplying." },
     { type: "recall", cards: [{ q: "Non-persistent page", a: "2(N + 1) RTT" }, { q: "Pipelined persistent", a: "3 RTT" }, { q: "MX record", a: "Mail server for a domain" }] },
+    ...(PQ["cs.cn.app.web"] ?? []),
     { type: "check", questions: [
       { id: "wb1", kind: "NAT", marks: 2, q: "RTT 20 ms, base + 8 objects, non-persistent serial. Time in ms?", answer: "360", solution: "18 × 20." },
       { id: "wb2", kind: "NAT", marks: 2, q: "Same page, persistent without pipelining. Time in ms?", answer: "200", solution: "10 × 20." },
@@ -116,6 +118,7 @@ const protocols: Topic = {
     { type: "trap", wrong: "FTP sends commands and data on one connection.", tempting: "HTTP does.", whyWrong: "FTP uses a separate control connection (21) and data connections (20 in active mode).", rule: "FTP control is out of band." },
     { type: "gate", text: "Expect MSQs matching protocols to ports and transports, the email path, DHCP steps, and which protocols are stateless or use out-of-band control." },
     { type: "recall", cards: [{ q: "SMTP port", a: "25 (TCP)" }, { q: "DHCP steps", a: "Discover, Offer, Request, Ack" }, { q: "FTP control port", a: "21" }] },
+    ...(PQ["cs.cn.app.protocols"] ?? []),
     { type: "check", questions: [
       { id: "pr1", kind: "MSQ", marks: 2, q: "Which normally run over UDP?", options: ["DNS queries", "DHCP", "SMTP", "SNMP"], answer: "A, B, D", solution: "SMTP uses TCP." },
       { id: "pr2", kind: "NAT", marks: 1, q: "Port number of SMTP?", answer: "25", solution: "Well-known port." },

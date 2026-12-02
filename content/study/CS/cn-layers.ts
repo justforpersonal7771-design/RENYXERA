@@ -1,4 +1,5 @@
 import * as DA from "./cn-deep-a";
+import { CN_PYQ_A as PQ } from "./cn-pyq-a";
 import type { Chapter, Topic } from "@/lib/study/schema";
 
 /**
@@ -52,6 +53,7 @@ const layers: Topic = {
     { type: "trap", wrong: "Each layer adds a header and a trailer.", tempting: "Ethernet frames have a trailer.", whyWrong: "Only the data link layer adds a trailer (the CRC). Transport and network layers add headers only.", rule: "Trailers belong to the data link layer." },
     { type: "gate", text: "GATE asks which layer does what (often as MSQs), which device works at which layer, collision and broadcast domain counts, and header overhead NATs. Learn the layer order both ways." },
     { type: "recall", cards: [{ q: "Router works at", a: "Network layer" }, { q: "Transport data unit", a: "Segment" }, { q: "Who adds a trailer", a: "Data link layer (CRC)" }] },
+    ...(PQ["cs.cn.layers.stack"] ?? []),
     { type: "check", questions: [
       { id: "ly1", kind: "NAT", marks: 1, q: "1000 bytes of data, TCP 20, IP 20, Ethernet 18 bytes. Frame size in bytes?", answer: "1058", solution: "1000 + 20 + 20 + 18." },
       { id: "ly2", kind: "NAT", marks: 2, q: "A router has 2 interfaces: one to a 6-host switch, one to a 4-host hub. How many collision domains?", answer: "8", solution: "7 switch ports (6 hosts + uplink) + 1 hub domain." },
@@ -115,6 +117,7 @@ const switching: Topic = {
     { type: "trap", wrong: "P packets over k links take P × k × (Tt + Tp).", tempting: "Each packet seems to pay the whole path.", whyWrong: "The links pipeline: after the first packet, each extra packet adds only one Tt.", rule: "(k + P − 1) Tt + k Tp." },
     { type: "gate", text: "Delay NATs appear almost every year, often with store-and-forward and several packets or a message split into packets with headers. Convert units first and count links, not routers." },
     { type: "recall", cards: [{ q: "Transmission delay", a: "L / R" }, { q: "Propagation delay", a: "d / v" }, { q: "P packets, k links", a: "(k + P − 1) Tt + k Tp" }] },
+    ...(PQ["cs.cn.layers.delay"] ?? []),
     { type: "check", questions: [
       { id: "sw1", kind: "NAT", marks: 2, q: "1000-byte packet, 3 links of 1 Mbps, 10 ms propagation each, store-and-forward. Delay in ms?", answer: "54", solution: "3 × (8 + 10)." },
       { id: "sw2", kind: "NAT", marks: 2, q: "Same network, 5 packets of 1000 bytes back to back. Delay until the last bit arrives, in ms?", answer: "86", solution: "(3 + 5 − 1) × 8 + 3 × 10." },

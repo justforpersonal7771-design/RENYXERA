@@ -1,4 +1,5 @@
 import * as DB2 from "./cn-deep-b";
+import { CN_PYQ_C as PQ } from "./cn-pyq-c";
 import type { Chapter, Topic } from "@/lib/study/schema";
 
 /**
@@ -55,6 +56,7 @@ const tcp: Topic = {
     { type: "trap", wrong: "A pure ACK uses one sequence number.", tempting: "SYN and FIN do.", whyWrong: "Only SYN, FIN and data bytes consume sequence numbers.", rule: "SYN + 1, FIN + 1, data + length, ACK + 0." },
     { type: "gate", text: "GATE asks ack numbers after a handshake and data, header sizes and fields, window-limited throughput, sequence-number wrap time, and UDP versus TCP properties." },
     { type: "recall", cards: [{ q: "UDP header", a: "8 bytes" }, { q: "TCP minimum header", a: "20 bytes" }, { q: "Ack number means", a: "Next byte expected" }] },
+    ...(PQ["cs.cn.tcp.basics"] ?? []),
     { type: "check", questions: [
       { id: "tc1", kind: "NAT", marks: 2, q: "Client ISN 4000. After the handshake it sends 300 bytes and then 500 bytes. The server's ack for the second segment?", answer: "4801", solution: "4001 + 300 + 500." },
       { id: "tc2", kind: "NAT", marks: 2, q: "Window 65,535 bytes, RTT 100 ms. Maximum throughput in Mbps? (Two decimals.)", answer: "5.24", solution: "655,350 × 8 / 10⁶." },
@@ -117,6 +119,7 @@ const congestion: Topic = {
     { type: "trap", wrong: "Slow start adds one segment per RTT.", tempting: "'Slow' suggests linear.", whyWrong: "Slow start grows exponentially (doubling); congestion avoidance is the linear phase.", rule: "Below ssthresh: double. Above: +1." },
     { type: "gate", text: "A favourite NAT: give ssthresh, loss rounds and loss type, ask cwnd at round n or the number of rounds to reach a window. Tabulate round by round and check the capping convention." },
     { type: "recall", cards: [{ q: "Timeout reaction", a: "ssthresh = cwnd/2, cwnd = 1" }, { q: "3 dup ACKs (Reno)", a: "ssthresh = cwnd = cwnd/2" }, { q: "Send window", a: "min(cwnd, rwnd)" }] },
+    ...(PQ["cs.cn.tcp.congestion"] ?? []),
     { type: "check", questions: [
       { id: "cg1", kind: "NAT", marks: 2, q: "ssthresh 16, timeout in round 9 (cwnd 20), Tahoe. cwnd in round 14?", answer: "10", solution: "1, 2, 4, 8, 10 in rounds 10–14." },
       { id: "cg2", kind: "NAT", marks: 2, q: "Same flow with Reno (3 duplicate ACKs in round 9). cwnd in round 14?", answer: "14", solution: "10, 11, 12, 13, 14 in rounds 10–14." },

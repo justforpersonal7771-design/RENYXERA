@@ -1,4 +1,5 @@
 import type { Chapter, Topic } from "@/lib/study/schema";
+import { DM_PYQ_LOGIC as PQ } from "./dm-pyq-a";
 import { DM_PROOF, DM_COMPLETE, DM_TRANSLATE, DM_SETALG, DM_COMPOSE, DM_BOOLEAN, DM_COSETS } from "@/content/study/CS/dm-more";
 
 /**
@@ -54,6 +55,7 @@ const connectives: Topic = {
     { type: "trap", wrong: "'p only if q' means q → p.", tempting: "The word 'if' sits next to q.", whyWrong: "'Only if' marks a necessary condition: p cannot happen without q, so p → q.", rule: "p only if q ≡ p → q." },
     { type: "gate", text: "GATE asks which formulas are tautologies, translation of English sentences (only if, unless, necessary, sufficient), and counting satisfying assignments. Falsify instead of tabulating whenever the main connective is →." },
     { type: "recall", cards: [{ q: "p → q false when", a: "p true, q false" }, { q: "p unless q", a: "p ∨ q" }, { q: "Truth functions of n variables", a: "2^(2ⁿ)" }] },
+    ...(PQ["cs.dm.logic.prop"] ?? []),
     { type: "check", questions: [
       { id: "pl1", kind: "MSQ", marks: 2, q: "Which are tautologies?", options: ["((p → q) ∧ (q → r)) → (p → r)", "(p → q) → p", "p → (q → p)", "(p ∨ q) ∧ (¬p ∨ r) → (q ∨ r)"], answer: "A, C, D", solution: "(p → q) → p is false when p is false." },
       { id: "pl2", kind: "NAT", marks: 1, q: "How many rows of the truth table of (p → q) → p are true?", answer: "2", solution: "Rows TF and TT." },
@@ -117,6 +119,7 @@ const equivalence: Topic = {
     { type: "trap", wrong: "The converse of a true implication is true.", tempting: "It feels symmetric.", whyWrong: "p → q and q → p differ on the rows TF and FT.", rule: "Only the contrapositive is equivalent." },
     { type: "gate", text: "Expect 'which is equivalent to' MCQs and MSQs, normal-form or minterm counting, and validity of arguments. Rewrite arrows as ¬ ∨ first, then use De Morgan." },
     { type: "recall", cards: [{ q: "¬(p → q)", a: "p ∧ ¬q" }, { q: "(p ∨ q) → r", a: "(p → r) ∧ (q → r)" }, { q: "Affirming the consequent", a: "Invalid: q, p → q ⊬ p" }] },
+    ...(PQ["cs.dm.logic.equiv"] ?? []),
     { type: "check", questions: [
       { id: "eq1", kind: "MSQ", marks: 2, q: "Which are equivalent to p → (q ∧ r)?", options: ["(p → q) ∧ (p → r)", "¬p ∨ (q ∧ r)", "(p → q) ∨ (p → r)", "(¬p ∨ q) ∧ (¬p ∨ r)"], answer: "A, B, D", solution: "The ∨ version is weaker." },
       { id: "eq2", kind: "MCQ", marks: 1, q: "¬(p → q) is equivalent to", options: ["¬p → ¬q", "p ∧ ¬q", "¬p ∨ q", "¬p ∧ q"], answer: "B", solution: "¬(¬p ∨ q)." },
@@ -178,6 +181,7 @@ const quantifiersT: Topic = {
     { type: "trap", wrong: "¬∀x P(x) ≡ ∀x ¬P(x).", tempting: "Just negate the inside.", whyWrong: "'Not all are P' means at least one is not P, not that none are.", rule: "Flip the quantifier when negating." },
     { type: "gate", text: "GATE gives English sentences and asks the right formula (often with 'only', 'no', 'not every'), asks which nested statements imply others, and asks negations. Check ∀ with → and ∃ with ∧ first; it eliminates most wrong options." },
     { type: "recall", cards: [{ q: "¬∃x P(x)", a: "∀x ¬P(x)" }, { q: "All A are B", a: "∀x (A(x) → B(x))" }, { q: "∃y∀x R implies", a: "∀x∃y R (not conversely)" }] },
+    ...(PQ["cs.dm.fol.quant"] ?? []),
     { type: "check", questions: [
       { id: "fq1", kind: "MCQ", marks: 2, q: "'Not every student passed' (S: student, P: passed) is", options: ["∀x (S(x) → ¬P(x))", "∃x (S(x) ∧ ¬P(x))", "¬∃x (S(x) ∧ P(x))", "∃x (S(x) → ¬P(x))"], answer: "B", solution: "¬∀x (S → P) ≡ ∃x (S ∧ ¬P)." },
       { id: "fq2", kind: "MSQ", marks: 2, q: "Which are always true?", options: ["∃y ∀x R(x, y) → ∀x ∃y R(x, y)", "∀x ∃y R(x, y) → ∃y ∀x R(x, y)", "∀x ∀y R(x, y) → ∀y ∀x R(x, y)", "∃x ∃y R(x, y) → ∃y ∃x R(x, y)"], answer: "A, C, D", solution: "B fails on the cyclic relation." },
@@ -240,6 +244,7 @@ const validity: Topic = {
     { type: "trap", wrong: "One model that satisfies a formula shows it is valid.", tempting: "It worked in the example.", whyWrong: "Validity needs every interpretation. One model only shows satisfiability.", rule: "One counterexample refutes; one example proves nothing." },
     { type: "gate", text: "A standard GATE MSQ lists four quantified statements and asks which are valid. Use the two-object model (P-only, Q-only) on each; it settles nearly every option in seconds." },
     { type: "recall", cards: [{ q: "∀x(P∧Q) ≡", a: "∀xP ∧ ∀xQ" }, { q: "∃x(P∨Q) ≡", a: "∃xP ∨ ∃xQ" }, { q: "Refute validity with", a: "One counterexample model" }] },
+    ...(PQ["cs.dm.fol.valid"] ?? []),
     { type: "check", questions: [
       { id: "fv1", kind: "MSQ", marks: 2, q: "Which are valid?", options: ["∀x (P(x) ∧ Q(x)) ↔ ∀x P(x) ∧ ∀x Q(x)", "(∃x P(x) ∧ ∃x Q(x)) → ∃x (P(x) ∧ Q(x))", "∃x (P(x) ∨ Q(x)) ↔ ∃x P(x) ∨ ∃x Q(x)", "∀x (P(x) ∨ Q(x)) → ∀x P(x) ∨ ∀x Q(x)"], answer: "A, C", solution: "B and D fail on the two-object model." },
       { id: "fv2", kind: "MCQ", marks: 2, q: "Which is valid?", options: ["(∀x P → ∀x Q) → ∀x (P → Q)", "∀x (P → Q) → (∀x P → ∀x Q)", "∃x P → ∀x P", "∀x (P ∨ Q) → ∀x P"], answer: "B", solution: "Only the forward implication law." },

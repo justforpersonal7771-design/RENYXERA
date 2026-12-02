@@ -1,4 +1,5 @@
 import * as DA from "./cn-deep-a";
+import { CN_PYQ_B as PQ } from "./cn-pyq-b";
 import type { Chapter, Topic } from "@/lib/study/schema";
 
 /**
@@ -56,6 +57,7 @@ const addressing: Topic = {
     { type: "trap", wrong: "The router picks the first matching entry.", tempting: "Tables are read top to bottom.", whyWrong: "IP forwarding uses the longest matching prefix, whatever the order.", rule: "Most specific match wins." },
     { type: "gate", text: "GATE gives a forwarding table and asks the outgoing interface, or asks network/broadcast addresses, the number of subnets or hosts, and whether two hosts share a subnet. Work in binary only in the octet where the prefix ends." },
     { type: "recall", cards: [{ q: "Usable hosts in /n", a: "2^(32 − n) − 2" }, { q: "Network address", a: "Address AND mask" }, { q: "Forwarding rule", a: "Longest-prefix match" }] },
+    ...(PQ["cs.cn.ip.subnet"] ?? []),
     { type: "check", questions: [
       { id: "ip1", kind: "NAT", marks: 1, q: "Usable host addresses in a /26?", answer: "62", solution: "2⁶ − 2." },
       { id: "ip2", kind: "MCQ", marks: 2, q: "The broadcast address of 172.20.77.130/26 is", options: ["172.20.77.127", "172.20.77.191", "172.20.77.255", "172.20.77.192"], answer: "B", solution: "Block 128–191." },
@@ -118,6 +120,7 @@ const frag: Topic = {
     { type: "trap", wrong: "Routers reassemble fragments before forwarding.", tempting: "It sounds tidy.", whyWrong: "Fragments may take different paths; only the destination host reassembles.", rule: "Reassembly at the destination only." },
     { type: "gate", text: "Fragmentation NATs ask the number of fragments, an offset, the total length of the last fragment, or which bytes a fragment holds. Remember the 8-byte rounding and the 20-byte header per fragment." },
     { type: "recall", cards: [{ q: "Offset unit", a: "8 bytes" }, { q: "HLEN unit", a: "4 bytes" }, { q: "Who reassembles", a: "The destination host" }] },
+    ...(PQ["cs.cn.ip.frag"] ?? []),
     { type: "check", questions: [
       { id: "fr1", kind: "NAT", marks: 2, q: "4020-byte datagram (20-byte header), MTU 1500. Offset of the last fragment?", answer: "370", solution: "2960 / 8." },
       { id: "fr2", kind: "NAT", marks: 2, q: "Same datagram. Total length of the last fragment in bytes?", answer: "1060", solution: "1040 + 20." },
@@ -183,6 +186,7 @@ const routing: Topic = {
     { type: "trap", wrong: "Split horizon cures every count-to-infinity case.", tempting: "It fixes the two-router example.", whyWrong: "Loops of three or more routers can still count up.", rule: "Split horizon handles two-node loops only." },
     { type: "gate", text: "GATE asks distance-vector tables after one exchange, Dijkstra results or settling order, and statements about count-to-infinity and the protocols (RIP, OSPF, BGP). Tabulate each round carefully." },
     { type: "recall", cards: [{ q: "OSPF uses", a: "Link state (Dijkstra)" }, { q: "RIP uses", a: "Distance vector" }, { q: "DV update", a: "min over v of c(x,v) + D_v(y)" }] },
+    ...(PQ["cs.cn.ip.routing"] ?? []),
     { type: "check", questions: [
       { id: "rt1", kind: "NAT", marks: 2, q: "In the lab graph, shortest distance from A to F?", answer: "13", solution: "A–C–B–D–E–F." },
       { id: "rt2", kind: "NAT", marks: 2, q: "X: link to A cost 2, to B cost 5. A says 7 to D, B says 3. X's distance to D?", answer: "8", solution: "min(9, 8)." },

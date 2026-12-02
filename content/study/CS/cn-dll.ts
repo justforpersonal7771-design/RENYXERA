@@ -1,4 +1,5 @@
 import * as DA from "./cn-deep-a";
+import { CN_PYQ_DLL as PQ } from "./cn-pyq-a";
 import type { Chapter, Topic } from "@/lib/study/schema";
 
 /**
@@ -55,6 +56,7 @@ const errors: Topic = {
     { type: "trap", wrong: "A distance-4 code corrects 2 errors.", tempting: "Half of 4 is 2.", whyWrong: "Correction needs fewer than d/2 errors: ⌊(4 − 1)/2⌋ = 1.", rule: "Correct ⌊(d − 1)/2⌋; detect d − 1." },
     { type: "gate", text: "GATE asks CRC remainders, the CRC of a given frame, minimum Hamming distance and what it can detect or correct, and bit stuffing outputs. Do the XOR division on paper, line by line." },
     { type: "recall", cards: [{ q: "CRC check bits", a: "Degree of generator (length − 1)" }, { q: "Detect with distance d", a: "d − 1 errors" }, { q: "Hamming check bits", a: "2^r ≥ m + r + 1" }] },
+    ...(PQ["cs.cn.dll.errors"] ?? []),
     { type: "check", questions: [
       { id: "er1", kind: "MCQ", marks: 2, q: "Data 110101, generator 1011. The CRC check bits are", options: ["011", "101", "111", "110"], answer: "C", solution: "Remainder of 110101000 ÷ 1011 is 111." },
       { id: "er2", kind: "NAT", marks: 1, q: "A code has minimum distance 5. How many errors can it correct?", answer: "2", solution: "⌊4/2⌋ = 2." },
@@ -118,6 +120,7 @@ const windowT: Topic = {
     { type: "trap", wrong: "Efficiency = W / (1 + a).", tempting: "Propagation happens once per frame.", whyWrong: "The sender waits for the frame to arrive and the acknowledgement to come back: two propagations.", rule: "Cycle = Tt + 2Tp." },
     { type: "gate", text: "One of the most frequent CN NATs: efficiency, required window, or sequence bits for GBN or SR. Write a = Tp/Tt first and check whether an acknowledgement time is given." },
     { type: "recall", cards: [{ q: "Stop-and-wait efficiency", a: "1 / (1 + 2a)" }, { q: "GBN max window", a: "2ⁿ − 1" }, { q: "SR max window", a: "2ⁿ⁻¹" }] },
+    ...(PQ["cs.cn.dll.window"] ?? []),
     { type: "check", questions: [
       { id: "wn1", kind: "NAT", marks: 2, q: "Tt = 1 ms, Tp = 4.5 ms, window 7. Efficiency in percent?", answer: "70", solution: "7 / 10." },
       { id: "wn2", kind: "NAT", marks: 2, q: "1 + 2a = 10. Minimum sequence bits for 100% efficiency with Selective Repeat?", answer: "5", solution: "2⁴ = 16 ≥ 10." },
@@ -181,6 +184,7 @@ const mac: Topic = {
     { type: "trap", wrong: "Minimum frame = Tp × R.", tempting: "One trip seems enough to reach the far end.", whyWrong: "The sender must hear the collision, which needs a round trip.", rule: "L_min = 2 Tp R." },
     { type: "gate", text: "Expect the CSMA/CD minimum frame or maximum distance NAT, ALOHA throughput values, and backoff probabilities. Keep units straight: µs × Mbps gives bits." },
     { type: "recall", cards: [{ q: "Pure ALOHA max", a: "18.4% at G = 0.5" }, { q: "Slotted ALOHA max", a: "36.8% at G = 1" }, { q: "CSMA/CD min frame", a: "2 × Tp × R" }] },
+    ...(PQ["cs.cn.dll.mac"] ?? []),
     { type: "check", questions: [
       { id: "mc1", kind: "NAT", marks: 2, q: "10 Mbps, 2 km, 2 × 10⁸ m/s. CSMA/CD minimum frame in bits?", answer: "200", solution: "2 × 10 µs × 10⁷." },
       { id: "mc2", kind: "NAT", marks: 2, q: "512-bit minimum frame at 10 Mbps, 2 × 10⁸ m/s. Maximum cable length in metres?", answer: "5120", solution: "Tp = 25.6 µs." },
