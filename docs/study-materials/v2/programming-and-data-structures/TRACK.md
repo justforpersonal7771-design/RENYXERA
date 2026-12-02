@@ -15,7 +15,7 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 
 **Note:** Deepening pass (concept inventory, more diagrams, twisted questions) is next in the owner's order: INVENTORY-C.md
 
-**Totals:** 4 chapters (4 in v2, 0 in v1, 0 not written) · 23 topics · 104 diagrams · 7 table figures · 90 worked examples (56 are real PYQs) · 0 labs · PYQs worked **57/57** · picture PYQs worked **5/5**
+**Totals:** 4 chapters (4 in v2, 0 in v1, 0 not written) · 23 topics · 106 diagrams · 7 table figures · 90 worked examples (56 are real PYQs) · 0 labs · PYQs worked **57/57** · picture PYQs worked **5/5**
 
 **Final gate (premium, worth buying): not final yet, 5 of 10 checks pass**
 
@@ -32,14 +32,14 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 | 9 Verified in a browser: desktop and mobile, light and dark, contrast clean, signed-in pass | [ ] |
 | 10 Owner sign-off: read and accepted as worth the price | [ ] |
 
-**Diagrams by version:** v1 20 diagrams (0 step-by-step) + 16 tables, v2 90 diagrams (19 step-by-step) + 7 tables. Net diagrams added in v2: **+70**.
+**Diagrams by version:** v1 20 diagrams (0 step-by-step) + 16 tables, v2 92 diagrams (19 step-by-step) + 7 tables. Net diagrams added in v2: **+72**.
 
 | Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Foundations: types, operators, loops | `/study/c-programming` | v2 | 7 | 30 | 3 | 26 (9) | 0 | 9 | **9/9** | **2/2** | 2 / 7 |
 | Functions, recursion, arrays | `/study/c-functions` | v2 | 5 | 23 | 1 | 25 (23) | 0 | 24 | **24/24** | **3/3** | 10 / 14 |
 | Pointers, strings, memory | `/study/c-pointers` | v2 | 6 | 38 | 1 | 23 (19) | 0 | 20 | **20/20** | 0 | 11 / 9 |
-| Reading code and practice | `/study/c-reading` | v2 | 5 | 13 | 2 | 16 (5) | 0 | 4 | **4/4** | 0 | 1 / 3 |
+| Reading code and practice | `/study/c-reading` | v2 | 5 | 15 | 2 | 16 (5) | 0 | 4 | **4/4** | 0 | 1 / 3 |
 
 Code: `content/study/CS/pds-cparts.ts`
 

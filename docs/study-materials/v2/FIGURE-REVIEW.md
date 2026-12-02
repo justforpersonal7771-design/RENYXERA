@@ -25,10 +25,10 @@ Counted from the source by `npx tsx scripts/figure-review.ts`. **THIN** = fewer 
 | pds-c17.ts | 4 | 1 | 0 | stackframe×1 frames×1 memory×1 trace×1 |  |
 | pds-c18.ts | 4 | 1 | 0 | frames×1 array×1 trace×2 |  |
 | pds-c19.ts | 3 | 0 | 0 | trace×3 |  |
-| pds-c20.ts | 1 | 0 | 1 | trace×1 matrix×1 | THIN |
-| pds-c21.ts | 1 | 0 | 1 | trace×1 matrix×1 | THIN |
+| pds-c20.ts | 2 | 0 | 1 | diagram×1 trace×1 matrix×1 | THIN |
+| pds-c21.ts | 2 | 0 | 1 | diagram×1 trace×1 matrix×1 | THIN |
 | pds-c22.ts | 5 | 0 | 0 | bits×3 diagram×2 |  |
-| **total** | **90** | **19** | **7** | | |
+| **total** | **92** | **19** | **7** | | |
 
 ## Data Structures
 
@@ -131,8 +131,8 @@ Counted from the source by `npx tsx scripts/figure-review.ts`. **THIN** = fewer 
 
 ## Thin chapters (43)
 
-- Programming in C: pds-c20.ts (1 diagrams, 1 tables)
-- Programming in C: pds-c21.ts (1 diagrams, 1 tables)
+- Programming in C: pds-c20.ts (2 diagrams, 1 tables)
+- Programming in C: pds-c21.ts (2 diagrams, 1 tables)
 - Data Structures: pds-d1.ts (2 diagrams, 4 tables)
 - Data Structures: pds-d2.ts (2 diagrams, 2 tables)
 - Data Structures: pds-d6.ts (2 diagrams, 1 tables)

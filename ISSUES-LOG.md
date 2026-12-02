@@ -381,3 +381,7 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Added:** C13 function-pointer dispatch diagram, declaration-reading trace, array-of-pointers memory picture; C14 union byte overlay, struct node padding bytes, linked struct chain; C16 source-to-program pipeline, MAX(i++, j) double-evaluation trace; C17 static versus dynamic scope on the call stack, value-result in four memory frames; C18 file position and EOF in five frames, the number 12 as text versus binary bytes.
 - **Check:** tsc and study-validate clean. Not yet seen in a browser (C pages need a browser pass: owner account not needed for C, the free chapters can be swept with scripts/book-browser-sweep.mjs, to run next).
 - **Still thin (see FIGURE-REVIEW.md):** C20, C21; Data Structures D1, D2, D6, D11; Algorithms, Digital Logic, COA, OS, Databases chapters.
+
+## L-068 · 2 Dec 2026 · C20 and C21 diagrams; the browser sweep was vacuous
+- **Added:** C20 decision-flow diagram for any output question; C21 eight-pattern hub diagram.
+- **Finding:** scripts/book-browser-sweep.mjs reported "all topics clean" for the C books but counted 0 figures on every topic, because a signed-out visitor is not served the lesson body. The earlier "clean" results for the browser sweep therefore proved nothing about figures. Check 9 of the final gate needs a signed-in session; until then it stays unchecked.
