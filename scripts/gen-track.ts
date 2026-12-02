@@ -70,6 +70,40 @@ function countFigs(re: RegExp | null): { diagrams: number; tables: number; steps
 }
 const dcount: Record<string, { v1: ReturnType<typeof countFigs>; v2: ReturnType<typeof countFigs> }> = {};
 for (const [id, f] of Object.entries(FILES)) dcount[id] = { v1: countFigs(f.v1), v2: countFigs(f.v2) };
+
+/** The FINAL gate: a book may be called complete, premium and worth buying only when every check below passes. Checks 1 to 5 are computed from the code and the bank;
+ *  checks 6 to 10 are judgements that are switched on here by hand, only after the work is done and verified. */
+const GATE_NAMES = [
+  "1 Full textbook v2 written for every chapter",
+  "2 Every tagged PYQ worked in its lesson",
+  "3 Every picture PYQ worked from its figure",
+  "4 Rich diagrams: every chapter row has 3 or more real diagrams and no more tables than diagrams",
+  "5 Answer keys of all its PYQs verified (recomputed or read from the pictures)",
+  "6 Concept inventory reviewed and every gap closed",
+  "7 Twisted multi-concept questions added, with full solutions",
+  "8 Cross-links to prerequisite and later chapters in every chapter",
+  "9 Verified in a browser: desktop and mobile, light and dark, contrast clean, signed-in pass",
+  "10 Owner sign-off: read and accepted as worth the price",
+] as const;
+/** Hand-set judgements for checks 5 to 10 (index 0 = check 5). Keep false until true. */
+const GATES: Record<string, boolean[]> = {
+  pds: [false, true, false, false, false, false], ds: [false, false, false, false, false, false], algo: [false, false, false, false, false, false],
+  dl: [false, false, false, false, false, false], coa: [false, false, false, false, false, false], os: [false, false, false, false, false, false],
+  dbms: [false, false, false, false, false, false], cn: [false, false, false, false, false, false], toc: [true, false, false, false, false, false], dm: [false, false, false, false, false, false],
+};
+function gateResult(id: string, rows: Row[]): boolean[] {
+  const hand = GATES[id] ?? [false, false, false, false, false, false];
+  const built = rows.length > 0 && rows.every((r) => r.href && r.v2);
+  const tagged = sum(rows, "tagged"), pics = sum(rows, "pics");
+  return [
+    built,
+    tagged > 0 && sum(rows, "worked") === tagged,
+    pics === 0 ? built : sum(rows, "picsWorked") === pics,
+    built && rows.every((r) => r.figs >= 3 && r.tables <= r.figs),
+    ...hand,
+  ];
+}
+const isFinal = (g: boolean[]) => g.length === GATE_NAMES.length && g.every(Boolean);
 type Block = { type: string; level?: string; title?: string; fig?: { kind?: string } };
 type Row = { id: string; title: string; href?: string; mod?: string; v2: boolean; topics: number; figs: number; tables: number; labs: number; examples: number; pyqEx: number; checks: number; tagged: number; worked: number; pics: number; picsWorked: number; marks1: number; marks2: number };
 
@@ -130,6 +164,8 @@ async function main() {
       md += `## ${b.title}\n\n| Version | Status |\n|---|---|\n| v1 (brief) | ${m.v1} |\n| v2 (full textbook) | ${m.v2} |\n| Verified | ${m.verified} |\n| Live | ${m.live} |\n\n`;
       if (m.note) md += `**Note:** ${m.note}\n\n`;
       md += `**Totals:** ${rows.length} chapters (${rows.filter((r) => r.v2).length} in v2, ${rows.filter((r) => r.href && !r.v2).length} in v1, ${rows.filter((r) => !r.href).length} not written) · ${sum(rows, "topics")} topics · ${sum(rows, "figs")} diagrams · ${sum(rows, "tables")} table figures · ${sum(rows, "examples")} worked examples (${sum(rows, "pyqEx")} are real PYQs) · ${sum(rows, "labs")} labs · PYQs worked ${tick(sum(rows, "worked"), sum(rows, "tagged"))} · picture PYQs worked ${tick(sum(rows, "picsWorked"), sum(rows, "pics"))}\n\n`;
+      const g = gateResult(id, rows);
+      md += `**Final gate (premium, worth buying): ${isFinal(g) ? "PASSED, this book is FINAL" : "not final yet, " + g.filter(Boolean).length + " of " + GATE_NAMES.length + " checks pass"}**\n\n| Check | Pass |\n|---|---|\n${GATE_NAMES.map((n, k) => "| " + n + " | " + (g[k] ? "[x]" : "[ ]") + " |").join("\n")}\n\n`;
       const dc = dcount[id];
       if (dc) md += `**Diagrams by version:** v1 ${dc.v1.diagrams} diagrams (${dc.v1.steps} step-by-step) + ${dc.v1.tables} tables, v2 ${dc.v2.diagrams} diagrams (${dc.v2.steps} step-by-step) + ${dc.v2.tables} tables. ${dc.v2.diagrams ? "Net diagrams added in v2: **+" + (dc.v2.diagrams - dc.v1.diagrams) + "**." : "v2 not written yet."}\n\n`;
       md += `| Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n`;
@@ -145,16 +181,18 @@ async function main() {
   const keepFrom = readFileSync(ROOT + "TRACK.md", "utf8");
   const tailAt = keepFrom.indexOf("## Cross-cutting open items");
   const tail = tailAt >= 0 ? keepFrom.slice(tailAt) : "## Cross-cutting open items\n";
-  let md = `# Study books: central track list (all subjects)\n\nThe one page that shows every subject's progress. **v1** = the first, brief version. **v2** = the full textbook-depth rewrite (the one worth the price). Counts are generated from the code and the question bank by \`npx tsx scripts/gen-track.ts\`; do not edit the tables by hand, edit META in that script. Each subject links to its own track file with chapter-by-chapter detail (diagrams, PYQs, pictures, topics).\n\n**Last updated:** ${date}\n\n`;
+  let md = `# Study books: central track list (all subjects)\n\nThe one page that shows every subject's progress. **v1** = the first, brief version. **v2** = the full textbook-depth rewrite (the one worth the price). Counts are generated from the code and the question bank by \`npx tsx scripts/gen-track.ts\`; do not edit the tables by hand, edit META in that script. Each subject links to its own track file with chapter-by-chapter detail (diagrams, PYQs, pictures, topics).\n\n**Final column:** a book is called FINAL (complete, premium, stable, worth buying) only when all ten checks of the final gate pass: ${GATE_NAMES.join('; ')}. Until then the column shows how many checks pass. Each subject's track file lists its own checklist.
+
+**Last updated:** ${date}\n\n`;
   md += `**Stages:** 1 Review input written · 2 Reviews merged · 3 Book v2 (textbook quality: numbered headings, figures, PYQs, traps with worked examples) · 4 Verified (compile, tsc, browser, contrast) · 5 Live\n\nLegend: \`[x]\` done · \`[~]\` partly · \`[ ]\` not started\n\n`;
-  md += `## At a glance\n\n| Subject | Track file | v1 (brief) | v2 (full) | Chapters v2 / total | Topics | Diagrams v1 | Diagrams v2 | Added | Step-by-step (v2) | PYQs worked | Picture PYQs worked | Verified | Live |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n`;
+  md += `## At a glance\n\n| Subject | Track file | v1 (brief) | v2 (full) | Chapters v2 / total | Topics | Diagrams v1 | Diagrams v2 | Added | Step-by-step (v2) | PYQs worked | Picture PYQs worked | Verified | Live | Final (worth buying) |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n`;
   let T = { pt: 0, pw: 0, ct: 0, cw: 0 };
   for (const b of CS_SHELF) {
     const m = META[b.id], rows = perBook[b.id];
     const file = `v2/${DIR[b.id]}/TRACK.md`;
     const v1 = m.v1.startsWith("[x]") ? "[x]" : "[ ]", v2 = m.v2.startsWith("[x]") ? "[x]" : "[ ]";
     T.pt += sum(rows, "tagged"); T.pw += sum(rows, "worked"); T.ct += sum(rows, "pics"); T.cw += sum(rows, "picsWorked");
-    md += `| **${b.title}** | [${DIR[b.id].replace(/-/g, " ")}](${file}) | ${v1} | ${v2} | ${rows.filter((r) => r.v2).length} / ${rows.length} | ${sum(rows, "topics")} | ${dcount[b.id]?.v1.diagrams ?? 0} | ${dcount[b.id]?.v2.diagrams ?? 0} | ${(dcount[b.id]?.v2.diagrams ?? 0) ? "+" + ((dcount[b.id]?.v2.diagrams ?? 0) - (dcount[b.id]?.v1.diagrams ?? 0)) : "n/a (v2 not written)"} | ${dcount[b.id]?.v2.steps ?? 0} | ${tick(sum(rows, "worked"), sum(rows, "tagged"))} | ${sum(rows, "pics") ? tick(sum(rows, "picsWorked"), sum(rows, "pics")) : "0"} | ${m.verified.slice(0, 3)} | ${m.live.slice(0, 3)} |\n`;
+    md += `| **${b.title}** | [${DIR[b.id].replace(/-/g, " ")}](${file}) | ${v1} | ${v2} | ${rows.filter((r) => r.v2).length} / ${rows.length} | ${sum(rows, "topics")} | ${dcount[b.id]?.v1.diagrams ?? 0} | ${dcount[b.id]?.v2.diagrams ?? 0} | ${(dcount[b.id]?.v2.diagrams ?? 0) ? "+" + ((dcount[b.id]?.v2.diagrams ?? 0) - (dcount[b.id]?.v1.diagrams ?? 0)) : "n/a (v2 not written)"} | ${dcount[b.id]?.v2.steps ?? 0} | ${tick(sum(rows, "worked"), sum(rows, "tagged"))} | ${sum(rows, "pics") ? tick(sum(rows, "picsWorked"), sum(rows, "pics")) : "0"} | ${m.verified.slice(0, 3)} | ${m.live.slice(0, 3)} | ${(() => { const g = gateResult(b.id, rows); return isFinal(g) ? "**FINAL**" : "no, " + g.filter(Boolean).length + "/" + GATE_NAMES.length; })()} |\n`;
   }
   md += `\nAll subjects: ${T.pw}/${T.pt} tagged PYQs worked, ${T.cw}/${T.ct} picture PYQs worked.\n\n## Stage notes per subject\n\n`;
   for (const b of CS_SHELF) {
