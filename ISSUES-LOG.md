@@ -346,3 +346,13 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Done:** Computer Networks 76 (layers 5, data link 18, IP 29, TCP 15, application 9) and Discrete Maths 75 (logic 6, FOL 8, sets 8, posets 3, groups 10, counting 7+3, recurrences 6, graphs 24 with colouring) now have a worked example each, in content/study/CS/cn-pyq-a..c.ts and dm-pyq-a..b.ts, spread into the topics by scripts/wire-pyq.py. Audit: 0 unexplained for toc, cn and dm; validator and tsc clean. Every number was recomputed (CRC remainders by register, fragment sizes by the multiple-of-8 rule, windows, DV updates); image questions read from public/images.
 - **Key notes:** 2019 FN Q12 (Hamiltonian cycles) is stored with C and D accepted; the working gives (n-1)!/2, which equals 1 only at n = 3. 2024 AN Q63 (chromatic number of the octagon drawing) is taken from the key (2) with the colouring argument; I could not verify every chord from the picture.
 - **Tool:** scripts/dump-pyq-rows.py dumps the tagged questions of chosen rows with keys and image names; scripts/wire-pyq.py inserts a worked-example map before each topic's check block (CRLF and LF aware).
+
+## L-063 · 2 Dec 2026 · Flagged keys verified and corrected
+- **Method (standing rule):** every flagged key is now settled by me, from the images and by recomputation, not left to the owner.
+- **2025 FN Q44:** brute force on the definition: both languages regular. Key C changed to A.
+- **2021 FN Q26:** read all four DFA pictures: (d) accepts 0111, (a) is the correct machine. Key D changed to A.
+- **2021 AN Q18 option D:** printed w x x w^R w^R (not context-free) against key B, C, D; text corrected to w x x^R w^R in both bank files.
+- **2020 FN Q22:** tested all four expressions on every string up to length 8: each one misses or adds strings (A misses 01, B misses 10, C and D miss 01). Marks-to-all stays as stored.
+- **2019 FN Q12:** (n-1)!/2 is correct; "1" is true only at n = 3. Both stay accepted, as in the official key.
+- **2024 AN Q63:** read the figure: 8 vertices on an octagon, with the 8 sides plus the 8 chords that skip two vertices, i.e. every edge joins vertices of opposite parity. The graph is bipartite: chromatic number 2. Key confirmed.
+- **Files:** data/Aggregated_Output.json, public/data/questions.json, lessons toc-pyq-a, b, d, and supabase/migrations/0070_toc_key_corrections.sql (**owner runs it once**).

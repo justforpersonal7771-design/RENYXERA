@@ -6029,7 +6029,7 @@
           {
             "option_id": "A",
             "text": "Both \\( L_1 \\) and \\( L_2 \\) are regular languages.",
-            "is_correct": false,
+            "is_correct": true,
             "has_image": false
           },
           {
@@ -6041,7 +6041,7 @@
           {
             "option_id": "C",
             "text": "\\( L_1 \\) is not a regular language but \\( L_2 \\) is a regular language.",
-            "is_correct": true,
+            "is_correct": false,
             "has_image": false
           },
           {
@@ -19374,7 +19374,7 @@
           {
             "option_id": "A",
             "text": "[IMAGE_Q_26_A]",
-            "is_correct": false,
+            "is_correct": true,
             "has_image": true
           },
           {
@@ -19392,7 +19392,7 @@
           {
             "option_id": "D",
             "text": "[IMAGE_Q_26_D]",
-            "is_correct": true,
+            "is_correct": false,
             "has_image": true
           }
         ],
@@ -21692,7 +21692,7 @@
           },
           {
             "option_id": "D",
-            "text": "\\(\\{wxxw^R w^R \\mid w, x \\in \\{0, 1\\}^*\\}\\)",
+            "text": "\\(\\{wxx^Rw^R \\mid w, x \\in \\{0, 1\\}^*\\}\\)",
             "is_correct": true,
             "has_image": false
           }

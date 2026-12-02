@@ -62,7 +62,7 @@ export const TOC_PYQ_B: PqMap = {
       "L1 = {αβα : α ∈ {a, b}⁺, β ∈ {a, b}⁺} and L2 = {αβα : α ∈ {a}⁺, β ∈ {a, b}⁺}. Which is correct?",
       "Whether L1 and L2 are regular.",
       [["The definition only asks that a nonempty α exist. Try the smallest α: a single symbol."], ["So w ∈ L1 iff w starts and ends with the same symbol and |w| ≥ 3 (take α = that symbol and β = the middle). That is regular: a(a+b)⁺a + b(a+b)⁺b."], ["For L2 the symbol must be a: a(a+b)⁺a. Also regular."]],
-      "By this working both are regular (option A). The bank's stored key is C, which conflicts with the working.", "Key note: logged in ISSUES-LOG.md for the owner. Always test the shortest choice of the existential variable before attempting a pumping argument."),
+      "Both are regular: option A.", "(The bank key had said C; it was corrected to A on 2 Dec 2026.) Always test the shortest choice of the existential variable before attempting a pumping argument."),
     pq(2025, "AN", 52, "which of these are regular?",
       "Σ = {a, b, c}. Which define regular languages: A) {aᵐbⁿ}, B) {a, b}* ∩ {aᵐbⁿcᵐ⁻ⁿ : m ≥ n ≥ 0}, C) strings over {a, b} with #a ≡ 2 (mod 7) and #b ≡ 3 (mod 9), D) strings with #a ≡ 2 (mod 7) and #a = #b?",
       "The regular options.",

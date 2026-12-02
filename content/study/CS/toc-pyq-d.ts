@@ -39,10 +39,10 @@ export const TOC_PYQ_D: PqMap = {
       [["The union is a union of two CFLs: context-free."], ["The intersection is {aⁿbⁿcⁿ}: not context-free."]],
       "A: I only.", "The standard proof that CFLs are not closed under intersection."),
     pq(2021, "AN", 18, "four languages with a reversed string",
-      "A) {w x wᴿ xᴿ}, B) {w wᴿ x xᴿ}, C) {w x wᴿ}, D) {w x x wᴿ wᴿ} (as printed in the bank), all over {0, 1}.",
+      "A) {w x wᴿ xᴿ}, B) {w wᴿ x xᴿ}, C) {w x wᴿ}, D) {w x xᴿ wᴿ}, all over {0, 1}.",
       "Which are context-free.",
-      [["A: w and wᴿ nest, and x and xᴿ nest, but the two nested pairs interleave: not context-free."], ["B: two palindromes in a row: S → T T, T → 0T0 | 1T1 | ε: context-free."], ["C: wᴿ matches w with any x in the middle: S → 0S0 | 1S1 | X, X → 0X | 1X | ε: context-free."], ["D: the key marks it context-free; this holds when the middle is x xᴿ, because w x xᴿ wᴿ = (w x)(w x)ᴿ is an even palindrome."]],
-      "B, C and D.", "Check note: the bank prints option D as w x x wᴿ wᴿ, which would not be context-free; this looks like a transcription slip for x xᴿ wᴿ, logged in ISSUES-LOG.md. The reasoning shows how to settle it: nested pairs are fine, crossing pairs are not."),
+      [["A: w and wᴿ nest, and x and xᴿ nest, but the two nested pairs interleave: not context-free."], ["B: two palindromes in a row: S → T T, T → 0T0 | 1T1 | ε: context-free."], ["C: wᴿ matches w with any x in the middle: S → 0S0 | 1S1 | X, X → 0X | 1X | ε: context-free."], ["D: w x xᴿ wᴿ = (w x)(w x)ᴿ is an even palindrome: context-free."]],
+      "B, C and D.", "Nested pairs are fine, crossing pairs are not. (Option D had been printed as w x x wᴿ wᴿ, a transcription slip, corrected 2 Dec 2026.)"),
   ],
   "cs.toc.cfclass": [
     pq(2020, "FN", 24, "aⁿ ∪ aⁿbⁿ and the LL(k) class",

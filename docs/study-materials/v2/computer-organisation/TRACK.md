@@ -1,0 +1,30 @@
+# Computer Organisation: track
+
+Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the code and the question bank; stage facts are in the script's META). Back to the [central track](../../TRACK.md).
+
+**Plans and reviews:** [00-REVIEW-INPUT.md](00-REVIEW-INPUT.md) · [01-REVIEW-MERGE-AND-PLAN.md](01-REVIEW-MERGE-AND-PLAN.md) · [../INVENTORY-C.md](../INVENTORY-C.md) · [gemini.md](gemini.md)
+
+## Computer Organisation
+
+| Version | Status |
+|---|---|
+| v1 (brief) | [x] brief (coa-a..f) |
+| v2 (full textbook) | [x] O0-O7 written (29 Nov) |
+| Verified | [x] chapter-check 8/8, sweep, contrast |
+| Live | [~] live check pending |
+
+**Note:** Owner review pending
+
+**Totals:** 6 chapters (6 in v2, 0 in v1, 0 not written) · 8 topics · 21 diagrams · 0 table figures · 63 worked examples (55 are real PYQs) · 0 labs · PYQs worked **72/72** · picture PYQs worked **9/9**
+
+| Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Machine instructions and addressing modes | `/study/instructions-addressing` | v2 | 2 | 5 | 0 | 13 (11) | 0 | 15 | **15/15** | **3/3** | 5 / 10 |
+| ALU, data path and control unit | `/study/alu-datapath-control` | v2 | 1 | 3 | 0 | 5 (3) | 0 | 3 | **3/3** | **2/2** | 3 / 0 |
+| Instruction pipelining and hazards | `/study/pipelining` | v2 | 1 | 3 | 0 | 14 (14) | 0 | 16 | **16/16** | **2/2** | 4 / 12 |
+| Cache memory | `/study/cache-memory` | v2 | 1 | 4 | 0 | 18 (18) | 0 | 27 | **27/27** | **2/2** | 7 / 20 |
+| Main memory and secondary storage | `/study/main-memory` | v2 | 1 | 2 | 0 | 4 (2) | 0 | 2 | **2/2** | 0 | 1 / 1 |
+| I/O interface: interrupts and DMA | `/study/io-interrupts-dma` | v2 | 2 | 4 | 0 | 9 (7) | 0 | 9 | **9/9** | 0 | 9 / 0 |
+
+Code: `content/study/CS/coa-v2.ts`
+
