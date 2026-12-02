@@ -56,6 +56,7 @@ export const chapterD16: Topic = {
     { t: "p", text: "Use the same five steps for every data structure question. First, name the structure and the pattern. Second, write down the quantity asked for (a number, a position, a complexity, a statement that must be true or false). Third, draw a small example that follows the question's rules. Fourth, apply the formula or trace the operations on the example. Fifth, check the answer against a simple case or against the options." },
     { t: "p", text: "The method is short on purpose. The second step, writing the quantity asked for, prevents the commonest error of all: solving a different question from the one in front of you." },
     { t: "fig", id: "d16-f2" },
+    { t: "fig", id: "d16-f3" },
 
     { t: "h2", text: "How GATE asks it" },
     { t: "gate" },
@@ -69,6 +70,7 @@ export const chapterD16: Topic = {
     { t: "ul", items: ["Five patterns: trace, count, cost, build and traverse, index arithmetic.", "Trace by redrawing the structure after every step.", "Count with the short list of formulas, tested on a tiny case.", "Cost from the table: balanced or not, worst or average, singly or doubly linked.", "Build a tree key by key, then read the answer off the drawing.", "Check the first index of an array tree before using 2i or 2i + 1."] },
   ],
   blocks: [
+    { type: "figure", id: "d16-f3", caption: "Index arithmetic, the pattern behind many questions. A heap of 7 keys indexed from 1: the node at index i has its parent at i / 2 (integer division) and its children at 2i and 2i + 1. Node 3 (value 80) has parent 1 and children 6 and 7.", alt: "A heap of seven keys with indexes 1 to 7; the node at index 3 and its children are highlighted.", fig: { kind: "heap", title: "a max-heap of 7 keys, indexes from 1", values: [90, 70, 80, 40, 50, 60, 30], tones: { 3: "hl", 6: "ok", 7: "ok", 1: "dim" } } },
     { type: "figure", id: "d16-f1", caption: "The 26 real questions of this book by pattern: cost 9, build and traverse 6, count 5, trace 4, index arithmetic 2.", alt: "A table of the five patterns with the number of real questions explained in this book for each.", fig: { kind: "matrix", title: "Questions per pattern", cols: ["questions"], rows: [{ label: "Cost", cells: [9], hl: true }, { label: "Build and traverse", cells: [6] }, { label: "Count", cells: [5] }, { label: "Trace", cells: [4] }, { label: "Index arithmetic", cells: [2] }] } },
     { type: "figure", id: "d16-f2", caption: "The five steps for any data structure question.", alt: "Five steps: name the structure and pattern, write the quantity asked, draw a small example, apply the formula or trace, check on a simple case.", fig: { kind: "strip", items: [{ label: "1. Name it", sub: "structure, pattern", state: "done" }, { label: "2. Quantity", sub: "what is asked", state: "done" }, { label: "3. Draw", sub: "a small example", state: "done" }, { label: "4. Apply", sub: "formula or trace", state: "done" }, { label: "5. Check", sub: "a simple case", state: "done" }] } },
 

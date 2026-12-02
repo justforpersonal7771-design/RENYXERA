@@ -39,22 +39,22 @@ Code: `content/study/CS/pds-cparts.ts`
 
 **Note:** Deepening pass pending
 
-**Totals:** 10 chapters (10 in v2, 0 in v1, 0 not written) · 17 topics · 56 diagrams · 18 table figures · 107 worked examples (50 are real PYQs) · 0 labs · PYQs worked **42/42** · picture PYQs worked **5/5**
+**Totals:** 10 chapters (10 in v2, 0 in v1, 0 not written) · 17 topics · 62 diagrams · 18 table figures · 107 worked examples (50 are real PYQs) · 0 labs · PYQs worked **42/42** · picture PYQs worked **5/5**
 
-**Diagrams by version:** v1 10 diagrams (0 step-by-step) + 4 tables, v2 56 diagrams (20 step-by-step) + 18 tables. Net diagrams added in v2: **+46**.
+**Diagrams by version:** v1 10 diagrams (0 step-by-step) + 4 tables, v2 62 diagrams (22 step-by-step) + 18 tables. Net diagrams added in v2: **+52**.
 
 | Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Foundations: structures and cost | `/study/data-structures` | v2 | 2 | 6 | 6 | 9 (0) | 0 | 0 | n/a | 0 | 0 / 0 |
 | Arrays | `/study/arrays` | v2 | 1 | 2 | 2 | 7 (0) | 0 | 0 | n/a | 0 | 0 / 0 |
-| Linked lists | `/study/linked-lists` | v2 | 1 | 5 | 0 | 9 (6) | 0 | 6 | **6/6** | **2/2** | 4 / 2 |
+| Linked lists | `/study/linked-lists` | v2 | 1 | 6 | 0 | 9 (6) | 0 | 6 | **6/6** | **2/2** | 4 / 2 |
 | Stacks and queues | `/study/stacks-queues` | v2 | 2 | 10 | 2 | 13 (7) | 0 | 8 | **8/8** | **3/3** | 3 / 5 |
 | Recursion | `/study/recursion` | v2 | 1 | 2 | 1 | 4 (1) | 0 | 0 | n/a | 0 | 0 / 0 |
-| Trees and binary search trees | `/study/trees` | v2 | 4 | 13 | 2 | 30 (21) | 0 | 17 | **17/17** | 0 | 11 / 6 |
+| Trees and binary search trees | `/study/trees` | v2 | 4 | 15 | 2 | 30 (21) | 0 | 17 | **17/17** | 0 | 11 / 6 |
 | Binary heaps | `/study/heaps` | v2 | 1 | 3 | 0 | 11 (9) | 0 | 10 | **10/10** | 0 | 4 / 6 |
-| Hashing | `/study/ds-hashing` | v2 | 1 | 5 | 0 | 5 (5) | 0 | 0 | n/a | 0 | 0 / 0 |
+| Hashing | `/study/ds-hashing` | v2 | 1 | 6 | 0 | 5 (5) | 0 | 0 | n/a | 0 | 0 / 0 |
 | Graphs | `/study/graph-representation` | v2 | 2 | 8 | 3 | 10 (0) | 0 | 0 | n/a | 0 | 0 / 0 |
-| Choosing the right structure | `/study/choosing-structures` | v2 | 2 | 2 | 2 | 9 (1) | 0 | 1 | **1/1** | 0 | 0 / 1 |
+| Choosing the right structure | `/study/choosing-structures` | v2 | 2 | 4 | 2 | 9 (1) | 0 | 1 | **1/1** | 0 | 0 / 1 |
 
 Code: `content/study/CS/pds-ds.ts`
 

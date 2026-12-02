@@ -371,3 +371,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** D13 BFS and DFS are now step-by-step frames drawn on the graph itself (discovered vertices shaded, used edges bold, queue or stack in the caption). D14 gains path compression (before and after), union by rank (bad merge versus good merge) with two paragraphs of text (rank rule, 2^r nodes, O(m alpha(n))), and a trie built step by step. 5 new figures.
 - **Check:** tsc and study-validate clean. Not yet seen in a signed-in browser (pages are behind sign-in).
 - **Migration 0071:** reported done by the owner.
+
+## L-066 · 2 Dec 2026 · Inventory gaps closed, thin Data Structures chapters, figure review of all v2 books
+- **Added (Data Structures):** red-black trees in D9 (five rules, black height, height <= 2 log2(n+1), comparison with AVL, one figure); quadratic probing in D12 (primary versus secondary clustering, probe figure, warning on unreachable slots); XOR linked list in D3 (trace of the walk); preorder drawn on the tree in D7 (6 frames); a "which structure" decision diagram in D15; heap index arithmetic drawn on a heap in D16.
+- **Review:** scripts/figure-review.ts counts diagrams, step-by-step figures and tables per chapter and writes docs/study-materials/v2/FIGURE-REVIEW.md. Result: 48 of the written v2 chapters are THIN (fewer than 3 real diagrams): most have exactly 2. These are the chapters to deepen next, book by book, with figures that show the right structure for the topic.
+- **Not done in this entry:** the signed-in browser check (needs the owner's account) and the figure additions for the 48 thin chapters.
