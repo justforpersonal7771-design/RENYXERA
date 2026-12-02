@@ -18,6 +18,7 @@ export const chapterD14: Topic = {
     { t: "h2", text: "The trie: a tree of letters" },
     { t: "p", text: "A **trie** (from retrieval, said 'try') is a tree in which each edge is labelled with a letter and each path from the root spells a prefix. A word is stored as a path, and the node at the end of the path is marked as the end of a word. Words that share a beginning share the first part of their path: 'cat' and 'car' share the nodes for c and a." },
     { t: "fig", id: "d14-f1" },
+    { t: "fig", id: "d14-f5" },
     { t: "p", text: "Look at the figure: the words cat, car, dog and do. The path c, a, t spells cat; the path c, a, r spells car and branches off after the a. The node after d, o is marked as a word end (for 'do') and also has a child g (for 'dog'). A node can be a word end and still have children." },
     { t: "code", text: `#include <stdio.h>
 #include <stdlib.h>
@@ -59,6 +60,10 @@ int main(void) {
     { t: "p", text: "Suppose n items start in n groups of one, and over time pairs of groups are merged. The two operations are **find(x)**, which names the group of x, and **union(a, b)**, which merges the groups of a and b. The question 'are a and b in the same group?' is answered by comparing find(a) and find(b)." },
     { t: "p", text: "The standard structure is a **forest**: each group is a tree, the root is the group's name, and every item stores a pointer to its parent (the root points to itself). Find follows parent pointers up to the root. Union makes the root of one tree a child of the root of the other." },
     { t: "fig", id: "d14-f2" },
+    { t: "fig", id: "d14-f3" },
+    { t: "fig", id: "d14-f4" },
+    { t: "p", text: "**Union by rank** is the rule behind the good merge: keep for each root a number, its **rank**, an upper bound on the height of its tree, and always hang the root of lower rank under the root of higher rank (on a tie, pick either and add 1 to the winner)." },
+    { t: "p", text: "With this rule a tree of rank r has at least 2^r nodes, so no tree is ever taller than log2 n and find costs O(log n). Used together with path compression (figure above), a sequence of m operations on n items costs almost linear time: O(m α(n)), where α is the inverse Ackermann function and never exceeds 4 for any size that fits in a computer." },
     { t: "p", text: "Done naively, this can build a long chain and find then costs Θ(n). Two small ideas fix that. **Union by size**: hang the smaller tree under the root of the larger, so trees stay shallow (the height is at most log₂ n). **Path compression**: during a find, make every item on the path point straight to the root, so the next find on any of them is one step." },
     { t: "code", text: `#include <stdio.h>
 
@@ -105,6 +110,21 @@ int main(void) {
   blocks: [
     { type: "figure", id: "d14-f1", caption: "A trie of the words cat, car, dog and do. The node after d, o is a word end (do) and has a child g (dog). There are 8 nodes including the root.", alt: "A tree with a root having children c and d; c has a, which has t and r; d has o, which has g.", fig: { kind: "tree", title: "cat, car, dog, do", root: { label: "·", kids: [{ label: "c", kids: [{ label: "a", kids: [{ label: "t", tone: "ok" }, { label: "r", tone: "ok" }] }] }, { label: "d", kids: [{ label: "o", tone: "ok", kids: [{ label: "g", tone: "ok" }] }] }] } } },
     { type: "figure", id: "d14-f2", caption: "Disjoint sets as a forest: the groups {0, 1, 2, 3} and {4, 5, 6, 7}. The root names the group; find(3) follows 3 to its root 0.", alt: "Two trees: 0 with children 1 and 2 and 2 having child 3; and 4 with children 5 and 6 and 6 having child 7.", fig: { kind: "tree", title: "Two groups", root: { label: "0 | 4", kids: [{ label: "0: 1, 2 (3 under 2)" }, { label: "4: 5, 6 (7 under 6)" }] } } },
+    { type: "figure", id: "d14-f3", caption: "Path compression. The chain 3 → 2 → 1 → 0 is long. find(3) walks to the root 0 and, on the way back, points every node on the path straight at 0. The next find(3) is one step.", alt: "Two trees: a chain 0, 1, 2, 3 before, and root 0 with three children 1, 2, 3 after the find.", fig: { kind: "frames", title: "find(3) with path compression", frames: [
+      { caption: "Before: a chain of height 3. find(3) costs 3 steps.", fig: { kind: "tree", root: { label: 0, tone: "hl", kids: [{ label: 1, kids: [{ label: 2, kids: [{ label: 3 }] }] }] } } },
+      { caption: "After find(3): 1, 2 and 3 all point at the root 0. Height 1.", fig: { kind: "tree", root: { label: 0, tone: "hl", kids: [{ label: 1 }, { label: 2 }, { label: 3 }] } } },
+    ] } },
+    { type: "figure", id: "d14-f4", caption: "Union by rank. Merging a taller tree (root 0, rank 1) with a single node 2: hang the shorter tree under the taller root and the height stays 1. Hanging the taller tree under the single node makes the height 2, and repeated bad choices build long chains.", alt: "Three trees: the two groups, the bad merge of height 2 and the good merge of height 1.", fig: { kind: "frames", title: "attach the shorter tree under the taller root", frames: [
+      { caption: "Two groups: {0, 1} with root 0, and {2} alone.", fig: { kind: "tree", root: { label: "0 | 2", kids: [{ label: "0 (1 under it)" }, { label: "2" }] } } },
+      { caption: "Bad: make 0 a child of 2. The tree 2 → 0 → 1 has height 2.", fig: { kind: "tree", root: { label: 2, tone: "bad", kids: [{ label: 0, kids: [{ label: 1 }] }] } } },
+      { caption: "Good: make 2 a child of 0. The tree has height 1.", fig: { kind: "tree", root: { label: 0, tone: "ok", kids: [{ label: 1 }, { label: 2 }] } } },
+    ] } },
+    { type: "figure", id: "d14-f5", caption: "Building a trie by inserting cat, car, do, dog. Shared prefixes share nodes: ca is stored once. Shaded nodes mark where a word ends.", alt: "Four frames of a trie growing: the path c a t, then a branch r, then the branch d o, then g under o.", fig: { kind: "frames", title: "insert cat, car, do, dog", frames: [
+      { caption: "insert cat: three new nodes c, a, t.", fig: { kind: "tree", root: { label: "·", kids: [{ label: "c", kids: [{ label: "a", kids: [{ label: "t", tone: "ok" }] }] }] } } },
+      { caption: "insert car: c and a already exist; only r is new.", fig: { kind: "tree", root: { label: "·", kids: [{ label: "c", kids: [{ label: "a", kids: [{ label: "t", tone: "ok" }, { label: "r", tone: "ok" }] }] }] } } },
+      { caption: "insert do: a new branch d, then o, which ends a word.", fig: { kind: "tree", root: { label: "·", kids: [{ label: "c", kids: [{ label: "a", kids: [{ label: "t", tone: "ok" }, { label: "r", tone: "ok" }] }] }, { label: "d", kids: [{ label: "o", tone: "ok" }] }] } } },
+      { caption: "insert dog: d and o exist; g is new. do is a word and also a prefix of dog.", fig: { kind: "tree", root: { label: "·", kids: [{ label: "c", kids: [{ label: "a", kids: [{ label: "t", tone: "ok" }, { label: "r", tone: "ok" }] }] }, { label: "d", kids: [{ label: "o", tone: "ok", kids: [{ label: "g", tone: "ok" }] }] }] } } },
+    ] } },
 
     { type: "example", id: "d14-e1", level: "easy", title: "Nodes of a trie", file: "trie_count.txt", given: `Insert the words bat, bad, be, cat into an empty trie.`, find: "The number of nodes, counting the root.", steps: [
       { say: "bat: root, b, a, t: 3 new nodes.", result: "3" },

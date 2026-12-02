@@ -365,3 +365,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Track:** gen-track.ts now shows diagrams v1, diagrams v2, net added and step-by-step counts per subject.
 - **Forge, Plus rule:** Plus sees a chapter's Forge items from the last 7 days, or the 10 newest if fewer than 10 are that recent (app/api/forge/items/route.ts). Pro keeps the full archive; Free keeps the taster.
 - **Forge, unmapped items:** scripts/forge-chapter-sql.py now places every label that has no tagged past-year question by hand (aptitude to the quant and analytical rows, CS labels to the chapter that teaches them). 330 of 330 items mapped; migration 0071_forge_chapter_fill.sql (**owner runs it once, after 0069**).
+
+## L-065 · 2 Dec 2026 · Graph, disjoint-set and trie diagrams (Data Structures D13, D14)
+- **Cause:** D13 had one real graph picture (BFS and DFS were tables or text) and D14 had two crude trees.
+- **Fix:** D13 BFS and DFS are now step-by-step frames drawn on the graph itself (discovered vertices shaded, used edges bold, queue or stack in the caption). D14 gains path compression (before and after), union by rank (bad merge versus good merge) with two paragraphs of text (rank rule, 2^r nodes, O(m alpha(n))), and a trie built step by step. 5 new figures.
+- **Check:** tsc and study-validate clean. Not yet seen in a signed-in browser (pages are behind sign-in).
+- **Migration 0071:** reported done by the owner.

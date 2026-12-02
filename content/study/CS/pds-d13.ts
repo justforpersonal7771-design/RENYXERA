@@ -1,5 +1,12 @@
 import type { Topic } from "@/lib/study/schema";
 
+/** The six-vertex graph of figure 13.1 with the visited vertices and the edges used so far highlighted. */
+const gr = (seen: string[], used: [string, string][] = []) => ({
+  kind: "net" as const, w: 360, h: 200,
+  nodes: [["0", 40, 100], ["1", 140, 40], ["2", 140, 160], ["3", 240, 40], ["4", 240, 160], ["5", 330, 100]].map(([id, x, y]) => ({ id: id as string, label: id as string, x: x as number, y: y as number, hl: seen.includes(id as string) })),
+  edges: [["0", "1"], ["0", "2"], ["1", "3"], ["2", "4"], ["3", "5"], ["4", "5"]].map(([a, b]) => ({ a, b, hl: used.some(([u, v]) => (u === a && v === b) || (u === b && v === a)) })),
+});
+
 /**
  * Data Structures chapter D13 "Graphs: representation and traversal" (29 Nov 2026). No past question is tagged to this chapter in the bank
  * (graph questions sit under Algorithms and Discrete Maths); the chapter builds the representations and the two traversals those questions use.
@@ -56,6 +63,7 @@ int main(void) {
     { t: "p", text: "To **traverse** a graph is to visit every vertex reachable from a starting vertex, once each. **Breadth-first search** (BFS) explores the graph in rings. Visit the start vertex, then all its neighbours, then all the neighbours of those neighbours, and so on: first everything one step away, then everything two steps away. It uses a **queue** (chapter D5): take a vertex from the front, visit it, and put its unseen neighbours at the back." },
     { t: "p", text: "The one subtle point is the **marking** of vertices as seen. A vertex can be reached from several of its neighbours, and if it were put in the queue each time it would be visited several times, and a graph with a cycle would loop forever. So mark a vertex as seen **when it is put into the queue** and put in only unseen vertices." },
     { t: "fig", id: "d13-f4" },
+    { t: "fig", id: "d13-f5" },
     { t: "code", text: `#include <stdio.h>
 
 #define N 6
@@ -92,6 +100,7 @@ int main(void) {
     { t: "ex", id: "d13-e4" },
 
     { t: "h2", text: "Depth-first search" },
+    { t: "fig", id: "d13-f6" },
     { t: "p", text: "**Depth-first search** (DFS) does the opposite: from the current vertex go to an unseen neighbour and carry on from there, as far as possible; when there is nothing new to go to, **back up** one step and try the next neighbour. It is naturally recursive, and the recursion is a **stack** (chapter D4) in disguise: each call remembers where to come back to." },
     { t: "p", text: "In the program above, DFS from 0 goes 0 → 1 → 3 → 5 → 4 → 2: it dives down the path 0-1-3-5, then at 5 goes to 4, and at 4 finds vertex 2 as the only unseen neighbour. The order depends on the order in which each vertex lists its neighbours; the question usually says to take them in increasing order." },
     { t: "table", head: ["", "Breadth-first (BFS)", "Depth-first (DFS)"], rows: [["Helper structure", "queue", "stack (or recursion)"], ["Explores", "ring by ring, nearest first", "as deep as possible, then backs up"], ["Time with lists", "Θ(n + e)", "Θ(n + e)"], ["Time with a matrix", "Θ(n²)", "Θ(n²)"], ["Good for", "fewest edges between two vertices", "cycles, components, topological order"]] },
@@ -120,6 +129,21 @@ int main(void) {
     { type: "figure", id: "d13-f2", caption: "The adjacency matrix of the graph above. The matrix is symmetric because the edges are undirected; row 0 has two 1s (degree 2).", alt: "A 6 by 6 table of zeros and ones with a one wherever two vertices are joined.", fig: { kind: "matrix", title: "Adjacency matrix", cols: ["0", "1", "2", "3", "4", "5"], rows: [{ label: "0", cells: [0, 1, 1, 0, 0, 0] }, { label: "1", cells: [1, 0, 0, 1, 0, 0] }, { label: "2", cells: [1, 0, 0, 0, 1, 0] }, { label: "3", cells: [0, 1, 0, 0, 0, 1] }, { label: "4", cells: [0, 0, 1, 0, 0, 1] }, { label: "5", cells: [0, 0, 0, 1, 1, 0] }] } },
     { type: "figure", id: "d13-f3", caption: "The same graph as adjacency lists. Each vertex keeps the list of its neighbours; there are 2e = 12 entries in all.", alt: "A table listing each vertex and its neighbours.", fig: { kind: "matrix", title: "Adjacency lists", cols: ["neighbours"], rows: [{ label: "0", cells: ["1, 2"] }, { label: "1", cells: ["0, 3"] }, { label: "2", cells: ["0, 4"] }, { label: "3", cells: ["1, 5"] }, { label: "4", cells: ["2, 5"] }, { label: "5", cells: ["3, 4"] }] } },
     { type: "figure", id: "d13-f4", caption: "BFS from 0. The queue is shown after each vertex is taken out. Vertices are marked as soon as they enter the queue, so none is queued twice.", alt: "A table of the BFS steps with the vertex taken out and the queue after it.", fig: { kind: "matrix", title: "BFS from 0", cols: ["visit", "queue after"], rows: [{ label: "1", cells: [0, "1, 2"] }, { label: "2", cells: [1, "2, 3"] }, { label: "3", cells: [2, "3, 4"] }, { label: "4", cells: [3, "4, 5"] }, { label: "5", cells: [4, "5"] }, { label: "6", cells: [5, "empty"], hl: true }] } },
+    { type: "figure", id: "d13-f5", caption: "BFS on the graph itself. Shaded vertices are discovered; the bold edges are the ones used to discover them. The search spreads outwards in rings: distance 0, then 1 (vertices 1 and 2), then 2 (3 and 4), then 3 (5).", alt: "Six frames of the six-vertex graph with more vertices shaded each time, in the order 0, 1, 2, 3, 4, 5.", fig: { kind: "frames", title: "BFS from 0", frames: [
+      { caption: "Start: 0 is discovered, queue = [0].", fig: gr(["0"]) },
+      { caption: "Take 0 out. Its neighbours 1 and 2 are discovered. Queue = [1, 2].", fig: gr(["0", "1", "2"], [["0", "1"], ["0", "2"]]) },
+      { caption: "Take 1 out. Its new neighbour 3 is discovered. Queue = [2, 3].", fig: gr(["0", "1", "2", "3"], [["0", "1"], ["0", "2"], ["1", "3"]]) },
+      { caption: "Take 2 out. Its new neighbour 4 is discovered. Queue = [3, 4].", fig: gr(["0", "1", "2", "3", "4"], [["0", "1"], ["0", "2"], ["1", "3"], ["2", "4"]]) },
+      { caption: "Take 3 out: 5 is discovered. Queue = [4, 5]. Taking 4 and 5 out finds nothing new; the queue empties.", fig: gr(["0", "1", "2", "3", "4", "5"], [["0", "1"], ["0", "2"], ["1", "3"], ["2", "4"], ["3", "5"]]) },
+    ] } },
+    { type: "figure", id: "d13-f6", caption: "DFS on the same graph, taking neighbours in increasing order. It dives 0 → 1 → 3 → 5 → 4 → 2; at 4 the only unseen neighbour is 2, so the walk turns back along 4-2. Bold edges are the path followed.", alt: "Six frames of the graph with the path 0, 1, 3, 5, 4, 2 growing one vertex at a time.", fig: { kind: "frames", title: "DFS from 0", frames: [
+      { caption: "Start at 0. Stack (the recursion) = [0].", fig: gr(["0"]) },
+      { caption: "Go to 1 (first neighbour of 0). Stack = [0, 1].", fig: gr(["0", "1"], [["0", "1"]]) },
+      { caption: "Go to 3. Stack = [0, 1, 3].", fig: gr(["0", "1", "3"], [["0", "1"], ["1", "3"]]) },
+      { caption: "Go to 5. Stack = [0, 1, 3, 5].", fig: gr(["0", "1", "3", "5"], [["0", "1"], ["1", "3"], ["3", "5"]]) },
+      { caption: "Go to 4. Stack = [0, 1, 3, 5, 4].", fig: gr(["0", "1", "3", "5", "4"], [["0", "1"], ["1", "3"], ["3", "5"], ["5", "4"]]) },
+      { caption: "Go to 2, the last unseen vertex. Then every call returns, popping the stack back to empty.", fig: gr(["0", "1", "3", "5", "4", "2"], [["0", "1"], ["1", "3"], ["3", "5"], ["5", "4"], ["4", "2"]]) },
+    ] } },
 
     { type: "example", id: "d13-e1", level: "easy", title: "Edges from degrees", file: "degrees.txt", given: `A simple undirected graph has 5 vertices with degrees 3, 3, 2, 2, 2.`, find: "The number of edges, and the largest number of edges a simple graph on 5 vertices can have.", steps: [
       { say: "Handshake rule: the degree sum is 2e.", result: "3 + 3 + 2 + 2 + 2 = 12" },

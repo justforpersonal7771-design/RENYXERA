@@ -17,7 +17,7 @@ Legend: `[x]` done · `[~]` partly · `[ ]` not started
 | **Computer Networks** | [computer networks](v2/computer-networks/TRACK.md) | [x] | [ ] | 0 / 5 | 25 | 22 | 0 | n/a (v2 not written) | 0 | **76/76** | **9/9** | [ ] | old |
 | **Algorithms** | [algorithms](v2/algorithms/TRACK.md) | [x] | [x] | 9 / 9 | 11 | 0 | 27 | +27 | 0 | **73/73** | **12/12** | [x] | [x] |
 | **Programming in C** | [programming and data structures](v2/programming-and-data-structures/TRACK.md) | [x] | [x] | 4 / 4 | 23 | 20 | 78 | +58 | 17 | **57/57** | **5/5** | [x] | [~] |
-| **Data Structures** | [programming and data structures](v2/programming-and-data-structures/TRACK.md) | [x] | [x] | 10 / 10 | 17 | 10 | 51 | +41 | 15 | **42/42** | **5/5** | [x] | [x] |
+| **Data Structures** | [programming and data structures](v2/programming-and-data-structures/TRACK.md) | [x] | [x] | 10 / 10 | 17 | 10 | 56 | +46 | 20 | **42/42** | **5/5** | [x] | [x] |
 | **Theory of Computation** | [theory of computation](v2/theory-of-computation/TRACK.md) | [x] | [ ] | 0 / 6 | 19 | 10 | 0 | n/a (v2 not written) | 0 | **77/77** | **13/13** | [ ] | old |
 | **Compiler Design** | [compiler design](v2/compiler-design/TRACK.md) | [ ] | [ ] | 0 / 8 | 0 | 0 | 0 | n/a (v2 not written) | 0 | 0/55 | 0/11 | [ ] | no |
 | **Computer Organisation** | [computer organisation](v2/computer-organisation/TRACK.md) | [x] | [x] | 6 / 6 | 8 | 0 | 21 | +21 | 0 | **72/72** | **9/9** | [x] | [~] |
