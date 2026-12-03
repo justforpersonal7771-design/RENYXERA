@@ -1745,13 +1745,13 @@
           },
           {
             "option_id": "C",
-            "text": "\\( f \\) continuous over \\( \\mathbb{R} \\)",
+            "text": "\\( f' \\) continuous over \\( \\mathbb{R} \\)",
             "is_correct": true,
             "has_image": false
           },
           {
             "option_id": "D",
-            "text": "\\( f \\) is not differentiable over \\( \\mathbb{R} \\)",
+            "text": "\\( f' \\) is not differentiable over \\( \\mathbb{R} \\)",
             "is_correct": true,
             "has_image": false
           }
@@ -20438,7 +20438,7 @@
           {
             "option_id": "A",
             "text": "exponent = 00000001 and mantissa = 00000000000000000000000",
-            "is_correct": false,
+            "is_correct": true,
             "has_image": false
           },
           {
@@ -20450,7 +20450,7 @@
           {
             "option_id": "C",
             "text": "exponent = 00000000 and mantissa = 00000000000000000000000",
-            "is_correct": true,
+            "is_correct": false,
             "has_image": false
           },
           {
@@ -22829,7 +22829,7 @@
           },
           {
             "option_id": "C",
-            "text": "I only",
+            "text": "II only",
             "is_correct": false,
             "has_image": false
           },

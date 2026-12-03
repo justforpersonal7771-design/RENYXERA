@@ -1,0 +1,310 @@
+# In-Depth Review: Spatial Aptitude
+
+---
+
+## PART 1. FEELINGS
+
+1. Looking at `Part B.2` felt insulting: all 8 chapters are labeled `"none | not written"`, which means there is no study plan, no explanations, and no roadmap for a student starting from zero.
+2. Spatial Aptitude carries **15 questions and 24 marks** in the recent papers, yet coaching notes treat it as an afterthought and leave me to guess shapes in my head.
+3. In `2024_FN_Q4`, I initially fell into the classic trap of halving the 20 cm side three times ($2.5 \times 8 \to \text{perimeter } 21\text{ cm}$) and was completely baffled by the official key **18 cm** until I realized the long edge switches to the 8 cm side on the third fold ($5 \times 4 \to \text{perimeter } 18\text{ cm}$).
+4. That one question alone proves that Spatial Aptitude is not "common sense"—it is rigorous geometric rule-following that demands structured teaching.
+5. Out of 15 previous-year questions, **12 questions have missing figure tags (`[IMAGE_...]`)**, which is disastrous for a purely visual subject.
+6. In `2024_AN_Q6`, seeing how 3 mutually perpendicular planar cuts produce $2 \times 2 \times 2 = 8$ equal cubes gave me hope that spatial problems can be broken down into clean math.
+7. Reading `2023_FN_Q5` about smooth 3D surfaces having local regions of both concavity and convexity terrified me, because I had no idea what Gaussian curvature or saddle points were.
+8. Cube unfolding (`2025_AN_Q4`) and paper punching (`2025_FN_Q9`, `2021_FN_Q3`) are impossible to solve under timed exam pressure without a systematic opposite-face and reverse-unfolding method.
+9. **Would I pay ₹149 for this right now? NO.**
+10. The draft currently has zero written content, missing figures for 80% of the questions, and no systematic framework for 2D/3D transformations, cube nets, or orthographic views.
+
+---
+
+## PART 2. GAP TABLE (85 Rows Across All Chapters)
+
+| # | Where (chapter/topic/line) | What I could not understand or what is missing | Type | What to add or change | Priority |
+|---|---|---|---|---|---|
+| 1 | `Part B.2` (All 8 chapters `"none"`) | No written lessons, subtopics, or reading estimates for Spatial Aptitude. | STEP-SKIPPED | Replace blank placeholders with an 8-chapter syllabus and priority tags. | HIGH |
+| 2 | `Ch 01 Translation` (Coordinate Shifts) | No definition of pure coordinate shifts $(x \pm \Delta x, y \pm \Delta y)$ without rotation. | UNEXPLAINED-WORD | Add a 2D coordinate shift reference box showing orientation preservation. | MEDIUM |
+| 3 | `Ch 01 Scaling` (Uniform vs Non-Uniform) | Aspect ratio distortion $(s_x \neq s_y)$ alters angles and circular geometry, unlike uniform scaling. | MISSING-FINER-POINT | Show an ellipse produced by non-uniform scaling of a circle. | LOW |
+| 4 | `Ch 01 Scaling` (Area & Volume Multipliers) | Unclear how linear scale factor $k$ scales area by $k^2$ and volume by $k^3$. | MISSING-GATE-CONCEPT | Add a geometric scaling rule card showing $k \to k^2 \to k^3$. | HIGH |
+| 5 | `Ch 01 Translation` (Grid Tessellation) | Any arbitrary triangle or quadrilateral can tile the 2D plane by $180^\circ$ rotation and translation. | MISSING-GATE-CONCEPT | Illustrate a general scalene quadrilateral tiling the plane via translation. | LOW |
+| 6 | `Ch 01 Translation` (Vectors in Motion) | Confusing pure translation with rolling motion when a polygon moves along a line. | UNEXPLAINED-WORD | Differentiate sliding (pure translation) from rolling (translation + rotation). | MEDIUM |
+| 7 | `Ch 02 Rotation` (2D Planar Rotations `2023_FN_Q10`) | Missing diagram `[IMAGE_Q_10_1]` prevents verifying $90^\circ$ clockwise rotation vs reflection. | NEEDS-DIAGRAM | Reconstruct the transformation sequence $P \rightarrow Q \rightarrow R$. | HIGH |
+| 8 | `Ch 02 Rotation` (Clockwise vs Counter-Clockwise Rules) | No formal reference for $90^\circ, 180^\circ, 270^\circ$ coordinate rotation rules about the origin. | MISSING-GATE-CONCEPT | Include a table of 2D rotation transformations: $(x, y) \rightarrow (y, -x)$ etc. | HIGH |
+| 9 | `Ch 02 Rotation` (Origin vs Centroid as Pivot) | Rotating a shape about its own center vs rotating about an external coordinate origin $(0, 0)$ is unexplained. | UNEXPLAINED-WORD | Illustrate origin rotation vs center-of-mass rotation. | MEDIUM |
+| 10 | `Ch 02 Rotation` (Chirality / Handedness Invariance) | Unclear explanation of why 2D planar rotation can never invert chirality (handedness), while reflection does. | MISSING-GATE-CONCEPT | Include a chiral hand illustration showing 2D rotation cannot produce a mirror image. | HIGH |
+| 11 | `Ch 02 Rotation` (Angular Speed & Pointer Tracking) | Angular displacement calculations for rotating pointers ($30^\circ$ per hour, $6^\circ$ per minute) are missing. | NEEDS-EXAMPLE | Add a clock-face angular rotation tracking drill. | LOW |
+| 12 | `Ch 02 Rotation` (3D Principal Axis Rotations) | Unclear visualization of rotating a 3D solid about $X, Y, Z$ axes (yaw, pitch, roll). | NEEDS-DIAGRAM | Illustrate rotations of a 3D solid about principal axes. | LOW |
+| 13 | `Ch 03 Mirror & Water` (Line of Symmetry Addition `2024_FN_Q7`) | Missing diagram `[IMAGE_Q_07_1]` prevents verifying the 6 squares needed for symmetry. | NEEDS-DIAGRAM | Reconstruct the grid and show the reflected square positions across axis AB. | HIGH |
+| 14 | `Ch 03 Mirror & Water` (Horizontal vs Vertical Reflections) | Unclear distinction between vertical mirror reflection (left-right flip) and water reflection (top-bottom flip). | UNEXPLAINED-WORD | Add a side-by-side illustration of mirror reflection vs water reflection. | HIGH |
+| 15 | `Ch 03 Mirror & Water` (Diagonal Reflection $y = x$) | Folding along diagonal lines ($45^\circ$) swaps horizontal and vertical coordinates ($x \leftrightarrow y$), which is unexplained. | NEEDS-DIAGRAM | Illustrate a square sheet folded along its diagonal axis. | MEDIUM |
+| 16 | `Ch 03 Mirror & Water` (Symmetric Alphabet Letters) | Missing reference for alphabet letters invariant under vertical ($A, H, I, M, O, T, U, V, W, X, Y$) and horizontal mirrors. | MISSING-FINER-POINT | Add a reference table of horizontally and vertically symmetric characters. | LOW |
+| 17 | `Ch 03 Mirror & Water` (Mirror Clock Inversion) | When an analog clock showing time $H:M$ is viewed in a vertical mirror, time appears as $11:60 - H:M$. | MISSING-GATE-CONCEPT | Add the mirror clock formula: $\text{Reflected Time} = 11:60 - \text{Real Time}$. | LOW |
+| 18 | `Ch 03 Mirror & Water` (Multiple Mirror Angle Formula) | Omits total images formed by two intersecting mirrors at angle $\theta$ ($360^\circ/\theta - 1$). | MISSING-FINER-POINT | Add the angular mirror reflection formula box. | LOW |
+| 19 | `Ch 03 Mirror & Water` (3D Planes of Symmetry) | A cube has 9 planes of symmetry (3 parallel to faces, 6 diagonal through opposite edges). | MISSING-FINER-POINT | Add an illustration showing all 9 symmetry planes of a cube. | LOW |
+| 20 | `Ch 03 Mirror & Water` (Asymmetric Character Flips) | Characters like $P, F, R, G, J$ flip horizontally across vertical mirrors, causing confusion in string reflection questions. | NEEDS-EXAMPLE | Provide an alphabet chart showing vertical and horizontal mirror reflections for all 26 letters. | LOW |
+| 21 | `Ch 04 Assembling` (Tessellation & Polyominoes `2026_FN_Q2`) | Missing diagram `[IMAGE_Q_02_1]` prevents verifying which pattern cannot be constructed. | NEEDS-DIAGRAM | Reconstruct the two 4-tile shapes and demonstrate tiling/area constraints. | HIGH |
+| 22 | `Ch 04 Assembling` (Geometric Complement Matching `2026_AN_Q2`, `2021_AN_Q5`) | Missing diagrams `[IMAGE_Q_02_1]` and `[IMAGE_Q_05_1]` prevent finding the matching puzzle piece. | NEEDS-DIAGRAM | Restore cut square and incomplete rectangle graphics. | HIGH |
+| 23 | `Ch 04 Assembling` (Straight Through-Cuts of a Cube `2024_AN_Q6`) | No explanation of why 3 orthogonal Cartesian plane cuts produce $2 \times 2 \times 2 = 8$ equal pieces. | STEP-SKIPPED | Add a 3D isometric diagram of 3 mutually perpendicular cuts dividing a cube. | HIGH |
+| 24 | `Ch 04 Assembling` (Area Parity in Tiling Puzzles) | No check on whether total tile area divides the target shape's area before attempting tessellation. | MISSING-FINER-POINT | Add an area divisibility and parity check for polyomino tiling. | MEDIUM |
+| 25 | `Ch 04 Assembling` (Tetromino & Tromino Classification) | Missing definitions of Monominos, Dominos, Trominoes (I and L), and Tetrominoes (I, O, T, L, S). | UNEXPLAINED-WORD | Add an illustrated catalog of all 5 free tetrominoes and 2 trominoes. | MEDIUM |
+| 26 | `Ch 04 Assembling` (Checkerboard Color-Parity Tiling) | Why a $6 \times 6$ board with two opposite corners removed cannot be tiled by $2 \times 1$ dominoes. | MISSING-GATE-CONCEPT | Explain the checkerboard black/white color parity proof for domino tiling. | MEDIUM |
+| 27 | `Ch 04 Assembling` (3D Slicing Formula) | Cake-cutting formula in 3D: $\frac{n^3 + 5n + 6}{6}$ pieces for $n$ non-parallel, non-concurrent cuts. | MISSING-FINER-POINT | Add a formula box contrasting 2D line slicing $\frac{n^2+n+2}{2}$ with 3D planar slicing. | MEDIUM |
+| 28 | `Ch 04 Assembling` (Jigsaw Tab/Blank Matching) | Matching male (tab) and female (blank) edges when assembling planar puzzle pieces. | NEEDS-DIAGRAM | Show interlocking tab/blank boundary matching for jigsaw pieces. | LOW |
+| 29 | `Ch 04 Assembling` (Planar Rotation vs 3D Flip) | Problem stems specify "in any orientation" vs "without flipping". The difference between planar rotation and 3D flip is not explained. | UNEXPLAINED-WORD | Explain 2D rigid rotation vs 3D reflection (flipping over). | MEDIUM |
+| 30 | `Ch 04 Assembling` (Congruent Dissections of Squares) | Dividing a square into 4 congruent shapes of various geometries (triangles, L-trominoes, rectangles). | NEEDS-EXAMPLE | Illustrate 4 different ways to dissect a square into 4 congruent parts. | LOW |
+| 31 | `Ch 05 Paper Folding` (Symmetry Folding Perimeter `2024_FN_Q4`) | Unclear how 3 folds perpendicular to the current long edge switch dimensions ($20 \times 8 \to 10 \times 8 \to 5 \times 8 \to 5 \times 4$). | FACT-DOUBT | Explain step by step why the 3rd fold acts on the 8 cm edge, giving perimeter $2(5+4)=18\text{ cm}$. | HIGH |
+| 32 | `Ch 05 Paper Folding` (Transparent Sheet Overlay `2021_AN_Q10`) | Missing diagram `[IMAGE_Q_10_1]` prevents checking pattern overlay across the dotted fold line. | NEEDS-DIAGRAM | Restore the transparent sheet graphics and show the overlapping lines. | HIGH |
+| 33 | `Ch 05 Paper Folding` (Fold Line Coordinate Reflection) | Lacks algebraic formulation for reflecting a point $(x, y)$ across lines $y = x$, $x = a$, or $y = b$. | MISSING-GATE-CONCEPT | Provide coordinate reflection formulas for standard fold lines. | MEDIUM |
+| 34 | `Ch 05 Paper Folding` (Crease as Angle Bisector) | Folding a paper flap creates a crease that is the exact angle bisector of the folded corner. | MISSING-GATE-CONCEPT | Draw a geometric crease diagram showing angle bisection during paper folding. | MEDIUM |
+| 35 | `Ch 05 Paper Folding` (Mountain vs Valley Folds) | Standard origami convention of dashed lines (valley folds) vs dot-dash lines (mountain folds) is unexplained. | UNEXPLAINED-WORD | Add a glossary defining mountain and valley fold notations. | LOW |
+| 36 | `Ch 05 Paper Folding` (Sheet Superposition Darkness) | When transparent sheets with semi-transparent patterns overlap, intersecting areas darken. | UNEXPLAINED-WORD | Illustrate pattern overlap resulting in darker intersection zones. | LOW |
+| 37 | `Ch 05 Paper Folding` (Perimeter Reduction vs Invariance) | Folding along midlines decreases perimeter, whereas folding corners into the center can leave perimeter invariant. | MISSING-FINER-POINT | Contrast corner-folding with midline-folding. | MEDIUM |
+| 38 | `Ch 05 Paper Folding` (Dimensional Trace Table) | Dimensional tracking of rectangular boundaries across multiple folds is not formalized into a step table. | NEEDS-TRACE | Provide a dimensional trace table for sheet folding (`Length`, `Width`, `Perimeter`). | HIGH |
+| 39 | `Ch 06 Paper Cutting` (Fold-and-Punch Unfolding `2025_FN_Q9`, `2021_FN_Q3`) | Missing diagrams `[IMAGE_Q_09_1]` and `[IMAGE_Q_03_1]` prevent reverse-unfolding verification. | NEEDS-DIAGRAM | Draw step-by-step unrolling diagrams reflecting punch holes across fold axes. | HIGH |
+| 40 | `Ch 06 Paper Cutting` (Number of Layers After $k$ Folds) | Missing general rule: folding a sheet $k$ times creates $2^k$ layers, so 1 punch produces up to $2^k$ holes. | MISSING-FINER-POINT | Add a formula box for layer multipliers and hole counts ($2^k$). | MEDIUM |
+| 41 | `Ch 06 Paper Cutting` (Punches on Fold Edges vs Corners) | Unclear distinction between holes punched on interior folds (symmetric interior holes) vs open edges (notches). | NEEDS-DIAGRAM | Illustrate unfold results when punching on a fold-edge vs an open edge. | HIGH |
+| 42 | `Ch 06 Paper Cutting` (Symmetry of Fold-and-Cut Operations) | Unclear how lines of fold act as consecutive reflection axes upon unfolding in reverse chronological order. | STEP-SKIPPED | Trace unfolding by applying consecutive mirror reflections in reverse order. | HIGH |
+| 43 | `Ch 06 Paper Cutting` (Triangular Corner Cut Multipliers) | Cutting a corner off a sheet folded into a triangle produces a central diamond or octagon upon full unfolding. | NEEDS-DIAGRAM | Illustrate a corner notch unfolding into an interior diamond cutout. | HIGH |
+| 44 | `Ch 06 Paper Cutting` (Off-Center Punches & Radial Symmetry) | Punching a hole off-center on a circular sheet folded in wedges creates a circular ring of holes upon unfolding. | NEEDS-EXAMPLE | Trace an off-center punch on an 8-fold circular wedge opening into 8 radial holes. | MEDIUM |
+| 45 | `Ch 06 Paper Cutting` (Edge Notches vs Complete Holes) | Cutting along an unfolded outer perimeter reduces perimeter/area, while internal punches preserve the outer boundary. | UNEXPLAINED-WORD | Contrast edge notches with interior holes in unfolded sheets. | LOW |
+| 46 | `Ch 06 Paper Cutting` (Circular Wedge Angle Formula) | Folding a circle in half ($180^\circ$), then half again ($90^\circ$), then half again ($45^\circ$) produces 8-fold radial symmetry. | NEEDS-DIAGRAM | Show the sector angle $\theta = 360^\circ / 2^k$ determining radial symmetry. | MEDIUM |
+| 47 | `Ch 06 Paper Cutting` (Single-Cut Star Generation) | Folding a square paper into an 8-layer triangle and cutting a single straight diagonal produces an 8-pointed star. | NEEDS-DIAGRAM | Illustrate folding and single-cut star generation. | LOW |
+| 48 | `Ch 07 2D Patterns` (Missing Matrix Tiles `2026_AN_Q7`) | Missing diagram `[IMAGE_Q_07_1]` prevents testing 2D pattern rules (rotation, shape progression). | NEEDS-DIAGRAM | Restore the pattern matrix grid and options. | HIGH |
+| 49 | `Ch 07 2D Patterns` (Tessellation & Non-Overlapping Shapes `2022_FN_Q10`) | Missing diagram `[IMAGE_Q_10]` prevents checking rope placement across pole grids. | NEEDS-DIAGRAM | Reconstruct the pole grid and rope configurations. | HIGH |
+| 50 | `Ch 07 2D Patterns` (Analogy in Figure Matrices) | No step-by-step method for solving $3 \times 3$ visual matrix progressions (element addition, XOR, rotation). | NEEDS-EXAMPLE | Add a 3-step inspection strategy for visual matrix tests. | MEDIUM |
+| 51 | `Ch 07 2D Patterns` (Counting Shapes in Grids) | No systematic combinatorial formulas for counting triangles or rectangles in composite grids. | MISSING-GATE-CONCEPT | Provide formulas for counting rectangles in an $m \times n$ grid ($\binom{m+1}{2}\binom{n+1}{2}$). | MEDIUM |
+| 52 | `Ch 07 2D Patterns` (XOR Pattern Addition Across Rows) | In $3 \times 3$ pattern matrices, Row 1 + Row 2 = Row 3 under XOR rule (overlapping lines vanish). | MISSING-GATE-CONCEPT | Add an XOR rule pattern-matrix worked example. | HIGH |
+| 53 | `Ch 07 2D Patterns` (Dot Shift Direction Invariants) | Tracking moving dots along grid borders: clockwise single-step, alternating jumps, or arithmetic progressions. | NEEDS-TRACE | Provide a 4-step sequence tracking a dot moving around a square boundary. | MEDIUM |
+| 54 | `Ch 07 2D Patterns` (Embedded Figure Spotting) | Spotting whether a simple target shape (e.g., an $F$ or $Z$ shape) is embedded within a complex line network. | NEEDS-EXAMPLE | Provide a visual drill for finding a hidden geometric motif inside complex hatching. | MEDIUM |
+| 55 | `Ch 07 2D Patterns` (Pattern Analogy: Side Count Progression) | Transitions like Triangle $\rightarrow$ Square paired with Pentagon $\rightarrow$ Hexagon ($n \rightarrow n+1$). | NEEDS-EXAMPLE | Show rule: inner shape sides increment while outer shape sides decrement. | LOW |
+| 56 | `Ch 07 2D Patterns` (Spiral Progressions in Grids) | Elements moving in a clockwise inward spiral in $4 \times 4$ visual puzzle arrays. | NEEDS-EXAMPLE | Add an inward spiral symbol progression pattern drill. | LOW |
+| 57 | `Ch 07 2D Patterns` (Shift Registers of Shapes) | Each step moves the front symbol to the rear while shifting remaining symbols forward. | NEEDS-EXAMPLE | Provide a 4-step linear shift register shape puzzle. | LOW |
+| 58 | `Ch 08 3D Patterns` (Orthographic Projections: Front/Top Views `2026_FN_Q7`) | Missing diagram `[IMAGE_Q_07_1]` prevents matching 3D isometric blocks to 2D projections. | NEEDS-DIAGRAM | Restore front/top view projections and 3D isometric models. | HIGH |
+| 59 | `Ch 08 3D Patterns` (Cube Folding from Flat Net `2025_AN_Q4`) | Missing diagram `[IMAGE_Q_04_1]` prevents validating opposite-face and adjacent-face rules. | NEEDS-DIAGRAM | Reconstruct the 6-square cross net and show 3D folded orientations. | HIGH |
+| 60 | `Ch 08 3D Patterns` (Smooth 3D Surfaces: Concave vs Convex `2023_FN_Q5`) | Mathematical meaning of smooth surfaces having local regions of both concavity and convexity is unexplained. | UNEXPLAINED-WORD | Add illustrations of convex surfaces (sphere), concave surfaces, and saddle surfaces (hyperboloid). | MEDIUM |
+| 61 | `Ch 08 3D Patterns` (The "Skip-One-Square" Opposite-Face Theorem) | Missing rule: on standard cube nets, two squares separated by exactly one square along a line are opposite. | MISSING-GATE-CONCEPT | Add the "Skip-One-Square" opposite-face theorem for cube nets. | HIGH |
+| 62 | `Ch 08 3D Patterns` (The 11 Valid Cube Nets) | Fails to show all 11 distinct planar hexamino nets that can fold into a cube. | MISSING-GATE-CONCEPT | Diagram the 11 valid unfolding nets of a cube. | HIGH |
+| 63 | `Ch 08 3D Patterns` (Right-Hand Rule for Adjacent Faces) | Unclear how to check if adjacent face markings rotate clockwise or counter-clockwise when folded. | STEP-SKIPPED | Add a 3-face corner perspective diagram explaining the cyclic corner rule. | HIGH |
+| 64 | `Ch 08 3D Patterns` (Counting Hidden Faces in Block Stacks) | No systematic counting method for blocks stacked in isometric views. | NEEDS-EXAMPLE | Add a layered top-down counting method for 3D block isometric views. | MEDIUM |
+| 65 | `Ch 08 3D Patterns` (Cross-Sections of 3D Solids) | No visualization for planar slicing through cubes, cones, and cylinders (producing conic sections or polygons). | NEEDS-DIAGRAM | Illustrate cube cross-sections (triangle, square, hexagon). | LOW |
+| 66 | `Ch 08 3D Patterns` (First-Angle vs Third-Angle Projection) | Standard first-angle and third-angle projection principles are not explained. | UNEXPLAINED-WORD | Add a comparison of First-Angle vs Third-Angle multiview projections. | LOW |
+| 67 | `Ch 08 3D Patterns` (Corner Vertex Matching on Flat Nets) | Which 3 faces meet at vertex $V$ when an unfolded T-net or cross-net folds into a cube. | STEP-SKIPPED | Illustrate vertex identification on a flat net using corner-walking rules. | HIGH |
+| 68 | `Ch 08 3D Patterns` (Opposite Face Identification in Non-Cross Nets) | In non-cross nets (like the 2-3-1 or 3-3 staircase nets), finding opposite faces is harder than in simple cross nets. | NEEDS-DIAGRAM | Label opposite face pairs across all 11 cube net layouts. | HIGH |
+| 69 | `Ch 08 3D Patterns` (Painted Cube Cutting Formulas) | A $3 \times 3 \times 3$ cube painted on the outside is cut into 27 unit cubes: count 3-, 2-, 1-, 0-painted faces. | MISSING-GATE-CONCEPT | Add the standard Painted Cube Formula Box: $8$, $12(n-2)$, $6(n-2)^2$, $(n-2)^3$. | HIGH |
+| 70 | `Ch 08 3D Patterns` (Orthographic Hidden Lines) | Invisible interior steps or holes in 3D structures appear as dashed lines in standard orthographic projections. | UNEXPLAINED-WORD | Illustrate a stepped block with hidden dashed lines in Front and Side views. | MEDIUM |
+| 71 | `Ch 08 3D Patterns` (Top View / Plan View Perspective Traps) | Looking straight down on a pyramid produces a square with diagonal lines crossing at the center, confusing beginners. | NEEDS-DIAGRAM | Draw Top View, Front View, and Isometric View for a Cone, Cylinder, and Square Pyramid. | MEDIUM |
+| 72 | `Ch 08 3D Patterns` (Saddle Points and Gaussian Curvature) | In `2023_FN_Q5`, explaining Gaussian curvature $K = \kappa_1 \kappa_2$: sphere has $K > 0$, cylinder $K = 0$, saddle $K < 0$. | STEP-SKIPPED | Add a 2-line explanation linking principal curvatures to surface shape. | MEDIUM |
+| 73 | `Ch 08 3D Patterns` (Max Visible Faces on a Polyhedron) | An isometric drawing of a cube can show at most 3 faces at once; an orthographic view shows exactly 1 face. | MISSING-FINER-POINT | Note: a standard perspective/isometric view of a convex polyhedron shows $\le 3$ adjacent faces meeting at a vertex. | LOW |
+| 74 | `Ch 08 3D Patterns` (Standard Dice Opposite-Sum Rule) | If a question specifies a "standard die", opposite faces must sum to 7 ($1 \leftrightarrow 6, 2 \leftrightarrow 5, 3 \leftrightarrow 4$). | MISSING-GATE-CONCEPT | Highlight the Standard Die rule: $1 \leftrightarrow 6$, $2 \leftrightarrow 5$, $3 \leftrightarrow 4$. | MEDIUM |
+| 75 | `Ch 08 3D Patterns` (Cylinder Unfolding Dimensions) | Lateral surface of a cylinder unrolls into a flat rectangle of length equal to circumference $2\pi r$. | NEEDS-DIAGRAM | Show a cylinder unrolling into a rectangle alongside circular top and bottom caps. | LOW |
+| 76 | `Ch 08 3D Patterns` (Shadow Casting Under Parallel Rays) | Directional parallel light rays creating 2D shadow projections of 3D wireframe solids on horizontal ground planes. | NEEDS-DIAGRAM | Draw an isometric cube casting a shadow under a $45^\circ$ parallel light source. | LOW |
+| 77 | `Ch 01 Scaling` (Perimeter Scaling Factor) | Students often scale perimeter by $k^2$ instead of linear factor $k$. | UNCLEAR-ENGLISH | State explicitly: lengths and perimeters scale by $k$; areas scale by $k^2$; volumes scale by $k^3$. | MEDIUM |
+| 78 | `Ch 02 Rotation` (Center of Rotation Shift) | Rotating about $(a, b)$ instead of $(0, 0)$ requires shifting origin: $(x-a, y-b) \to \text{rotate} \to + (a, b)$. | STEP-SKIPPED | Add the 3-step formula for rotating about an arbitrary point $(a, b)$. | MEDIUM |
+| 79 | `Ch 03 Mirror` (Mirror Symmetry in Regular Polygons) | An $n$-sided regular polygon has exactly $n$ axes of symmetry. | MISSING-FINER-POINT | Add a diagram of regular polygons ($n = 3, 4, 5, 6$) showing all axes of symmetry. | MEDIUM |
+| 80 | `Ch 04 Assembling` (Minimum Rope Boundaries `2022_FN_Q10`) | Connecting pins with ropes to partition a grid into similar shapes without moving existing ropes. | STEP-SKIPPED | Trace how adding 3 specific straight segments splits the remaining grid into 4 similar polygons. | MEDIUM |
+| 81 | `Ch 05 Paper Folding` (Corner Folding Perimeter Invariance) | Folding a corner along its base leaves perimeter invariant because the two lost legs equal the two folded hypotenuse edges? No, crease becomes new boundary. | NEEDS-EXAMPLE | Trace perimeter changes when folding a corner into the center vs folding along midlines. | MEDIUM |
+| 82 | `Ch 06 Paper Cutting` (Hole Duplication Across Multiple Folds) | Punching a hole through an uncreased edge creates fewer holes than punching through folded spines. | NEEDS-DIAGRAM | Draw cross-sectional layers showing which punch locations hit all $2^k$ sheets. | HIGH |
+| 83 | `Ch 07 2D Patterns` (Matrix Element Replacement Rules) | Identifying whether an element in a matrix changes by color inversion, line deletion, or replacement. | NEEDS-EXAMPLE | Provide a 3-pattern reference card for common non-verbal reasoning transformations. | MEDIUM |
+| 84 | `Ch 08 3D Patterns` (Cone Flattened Sector Angle) | A cone of slant height $L$ and base radius $r$ unrolls into a circle sector with angle $\theta = 360^\circ \times (r / L)$. | MISSING-FINER-POINT | Add the cone unrolling sector angle formula. | LOW |
+| 85 | `Part B.3` (Syllabus Representation & Strategy) | Spatial Aptitude represents 1.6% of GATE CS, but carries consistent 1-mark and 2-mark visual questions. | UNCLEAR-ENGLISH | Establish an optimal time-budget strategy for visual aptitude. | MEDIUM |
+
+---
+
+## PART 3. WHAT A COMPLETE SUBJECT MUST HAVE
+
+1. **2D Transformations:** Translation vectors, scaling multipliers, and planar rotations ($90^\circ, 180^\circ, 270^\circ$ clockwise and counter-clockwise).
+2. **Mirror & Water Images:** Symmetry lines, reflection across vertical/horizontal/diagonal axes, and invariant character references.
+3. **Paper Folding & Dimensional Analysis:** Tracking sheet length, width, and perimeter across progressive symmetrical folds; transparent sheet superposition.
+4. **Paper Cutting & Hole Punching:** Reverse unfolding via consecutive mirror reflections, layer-multiplier rules ($2^k$), and hole positioning on edges vs corners.
+5. **Shape Assembly & Tessellation:** Complementary shape matching (fitting missing puzzle parts), polyomino tiling, and area/parity constraints.
+6. **2D & 3D Pattern Recognition:** Matrix puzzle progressions (element addition, removal, rotation), sequence completions, and surface topology classifications.
+7. **Cubes and Net Folding:** All 11 valid flat nets of a cube, the "skip-one-square" opposite-face rule, corner cyclic orientation matching, and 3D straight-cut partitioning.
+8. **Orthographic & Isometric Projections:** Front, top, and side view reconstructions from 3D block assemblies and solid perspective viewing.
+
+---
+
+## PART 4. THE DIAGRAMS I NEED
+
+1. **Planar Rotation Transformations:** Diagrams showing a 2D shape rotated by $90^\circ, 180^\circ,$ and $270^\circ$ with coordinate mappings.
+2. **Horizontal vs Vertical Reflections:** Side-by-side comparison of mirror reflection (across vertical axis) and water reflection (across horizontal axis).
+3. **Paper Folding Dimensional Steps:** 4-step sequence showing a $20 \times 8\text{ cm}$ sheet folded 3 times along its long-edge symmetry lines.
+4. **Reverse Unfolding & Hole Punching:** Step-by-step reverse unrolling diagram reflecting punched holes across fold lines.
+5. **Cube Slicing:** Isometric 3D rendering showing 3 mutually perpendicular planar cuts dividing a cube into 8 identical smaller cubes.
+6. **The 11 Cube Nets:** Catalog of all 11 valid unfolded planar nets of a cube with opposite faces marked in matching colors.
+7. **Multiview Orthographic Projection:** 3D isometric block shown with corresponding Front View and Top View projections.
+8. **Curvature Types:** Visual diagrams of a sphere (convex everywhere), cylinder (zero curvature), and saddle/torus (regions of both convexity and concavity).
+
+---
+
+## PART 5. THE FULL PLAN, CHAPTER BY CHAPTER
+
+### Chapter 01 · 2D Transformations: Translation, Scaling & Rotation
+- **Lesson 01.1 · Coordinate Shifts, Scaling & Planar Rotations [MUST]**
+  - *Prerequisites:* Basic 2D coordinates.
+  - *Beginner must-see:* 2D rotation turns a shape around a pivot point; it never flips its mirror orientation.
+  - *Finer points:* Rotating $90^\circ$ clockwise maps $(x, y) \rightarrow (y, -x)$; $180^\circ$ maps $(x, y) \rightarrow (-x, -y)$; $270^\circ$ clockwise maps $(x, y) \rightarrow (-y, x)$.
+  - *GATE items:* Two-step sequence of rotation followed by horizontal reflection (`2023_FN_Q10`).
+  - *Diagrams:* $90^\circ$ clockwise/counter-clockwise transformation grid.
+  - *Hand traces:* Tracking coordinates of vertices through $90^\circ$ rotation and horizontal line reflection.
+  - *Common mistakes:* Confusing a $90^\circ$ rotation followed by reflection with a single $270^\circ$ rotation.
+
+### Chapter 02 · Symmetry, Mirroring and Water Images
+- **Lesson 02.1 · Axis of Symmetry & Reflection Diagnostics [MUST]**
+  - *Prerequisites:* None.
+  - *Beginner must-see:* In any mirror reflection, distance from the mirror line is preserved: points closest to the line stay closest on the other side.
+  - *Finer points:* Horizontal mirror line produces a water image; diagonal mirror line ($y=x$) swaps horizontal and vertical offsets.
+  - *GATE items:* Adding minimum squares to make an axis a line of symmetry (`2024_FN_Q7`), transparent sheet folding reflection (`2021_AN_Q10`).
+  - *Diagrams:* Axis-symmetric grid marking missing reflected squares across line AB.
+  - *Hand traces:* Counting squares requiring reflection partners across diagonal/vertical lines.
+  - *Common mistakes:* Reflecting a shape across a vertical axis when the fold line is diagonal.
+
+### Chapter 03 · Paper Folding & Dimensional Tracking
+- **Lesson 03.1 · Symmetrical Sheet Folds & Perimeter Accounting [MUST]**
+  - *Prerequisites:* Rectangle perimeter formula.
+  - *Beginner must-see:* Each fold perpendicular to the *current* long edge halves that specific dimension. Always recalculate which edge is the longest before making the next fold!
+  - *Finer points:* Tracking dimensions: Start ($20 \times 8$, long edge 20) $\to$ Fold 1 ($10 \times 8$, long edge 10) $\to$ Fold 2 ($5 \times 8$, long edge 8!) $\to$ Fold 3 ($5 \times 4$, final perimeter $= 2(5 + 4) = 18\text{ cm}$).
+  - *GATE items:* Folding a $20 \times 8\text{ cm}$ sheet 3 times and computing final perimeter (`2024_FN_Q4`).
+  - *Diagrams:* 4-step progressive folding diagram showing edge orientation swap on Fold 3.
+  - *Hand traces:* Step 0: $20 \times 8$ $\rightarrow$ Step 1: $10 \times 8$ $\rightarrow$ Step 2: $5 \times 8$ (switches to vertical fold!) $\rightarrow$ Step 3: $5 \times 4$ ($\text{perimeter} = 18$).
+  - *Common mistakes:* Halving the 20 cm side three consecutive times without checking that 8 cm became the longer edge after fold 2.
+
+### Chapter 04 · Paper Cutting and Punching
+- **Lesson 04.1 · Reverse Unfolding & Hole Multiplier Geometry [MUST]**
+  - *Prerequisites:* Lesson 02.1.
+  - *Beginner must-see:* To unfold, reverse the folding steps backwards, reflecting all cuts and punches across each fold line like a mirror.
+  - *Finer points:* Number of layers after $k$ folds is $2^k$; a punch through $2^k$ layers creates up to $2^k$ holes unless punched on a fold axis.
+  - *GATE items:* Unfolding square and circular sheets with geometric cuts (`2025_FN_Q9`, `2021_FN_Q3`).
+  - *Diagrams:* Multi-step reverse-unrolling sequence showing hole reflection across dashed fold axes.
+  - *Hand traces:* Tracing hole reflections from quadrant IV $\rightarrow$ lower half $\rightarrow$ full circle.
+  - *Common mistakes:* Forgetting that a cut on an outer open edge does not create an interior symmetric cutout.
+
+### Chapter 05 · Shape Assembly, Tiling and Dissection
+- **Lesson 05.1 · Polyomino Assembly, Dissection & Straight Cuts [MUST]**
+  - *Prerequisites:* Area calculations.
+  - *Beginner must-see:* Check area compatibility and parity first: can the pieces even sum to the target area without overlapping?
+  - *Finer points:* 3 straight planar through-cuts divide a 3D solid into at most $2 \times 2 \times 2 = 8$ equal pieces; finding complementary negative shapes.
+  - *GATE items:* Reconstructing a square/rectangle from cut parts (`2026_AN_Q2`, `2021_AN_Q5`), 4-tile pattern assembly (`2026_FN_Q2`), cube cuts (`2024_AN_Q6`).
+  - *Diagrams:* 3D orthogonal cube slicing planes; 2D interlocking puzzle piece diagrams.
+  - *Hand traces:* Fitting complementary polygons into an enclosing square/rectangle.
+  - *Common mistakes:* Assuming cutting a cube into 8 equal pieces requires 7 cuts (forgetting 3 simultaneous orthogonal through-cuts).
+
+### Chapter 06 · 2D and 3D Patterns
+- **Lesson 06.1 · Matrix Patterns, Tiling & Surface Topology [SHOULD]**
+  - *Prerequisites:* None.
+  - *Beginner must-see:* Scan rows and columns for invariants: number of elements, rotational shifts, or boolean operations (XOR/overlay).
+  - *Finer points:* Smooth 3D surfaces can exhibit positive Gaussian curvature (convex like a dome), negative curvature (saddle-like/concave), or zero curvature (flat/cylinder).
+  - *GATE items:* Missing tile matrix completion (`2026_AN_Q7`), rope-and-pole land partitioning (`2022_FN_Q10`), 3D smooth surface curvature classification (`2023_FN_Q5`).
+  - *Diagrams:* Shape progression matrix; 3D curvature comparisons (dome vs saddle vs cylinder).
+  - *Hand traces:* Checking invariant property shifts along matrix rows.
+  - *Common mistakes:* Assuming a smooth closed 3D object must be convex everywhere (forgetting dimples, indentations, or torus shapes).
+
+### Chapter 07 · Cubes, Nets and Dice
+- **Lesson 07.1 · Flat Nets, Opposite Faces & Cyclic Corner Perspectives [MUST]**
+  - *Prerequisites:* None.
+  - *Beginner must-see:* In any flat 6-square net of a cube, two squares separated by exactly one square along a straight row/column are ALWAYS opposite faces.
+  - *Finer points:* Opposite faces can never be adjacent in a folded cube; three faces meeting at a vertex preserve their cyclic clockwise order.
+  - *GATE items:* Identifying the correct folded cube from an unfolded net (`2025_AN_Q4`).
+  - *Diagrams:* The 11 valid cube nets with color-coded opposite face pairs; 3D vertex cyclic corner perspective.
+  - *Hand traces:* Checking each candidate cube view against opposite-face and corner-adjacent rules.
+  - *Common mistakes:* Selecting a cube showing two faces simultaneously visible that are opposite in the flat net.
+
+### Chapter 08 · Orthographic and Isometric Projections
+- **Lesson 08.1 · Multiview Projections & 3D Block Reconstructions [MUST]**
+  - *Prerequisites:* None.
+  - *Beginner must-see:* Front view gives Width and Height; Top view gives Width and Depth; Side view gives Depth and Height.
+  - *Finer points:* Projecting features from 2D views into 3D isometric blocks by verifying silhouettes and hidden edges.
+  - *GATE items:* Identifying a 3D structure from Front View and Top View drawings (`2026_FN_Q7`).
+  - *Diagrams:* Multiview 2D orthographic projections aligned with corresponding 3D isometric block assemblies.
+  - *Hand traces:* Eliminating candidate 3D blocks whose top or front silhouette contradicts the 2D orthographic projections.
+  - *Common mistakes:* Confusing the Top view orientation with a bottom-up perspective.
+
+---
+
+## PART 6. EVERY PYQ LISTED BELOW
+
+| # | PYQ ID | (a) Plan Ch / Lesson | (b) Concept Tested | (c) Trap or Finer Point | (d) Official Key Verification | (e) Transcription / Text Doubts |
+|---|---|---|---|---|---|---|
+| 1 | `2026_FN_Q2` | Ch 05 / L05.1 | Tiling patterns & assembling polyominoes | Check area parity and perimeter boundary compatibility of the two 4-tile shapes. | **CANNOT VERIFY (Key C)**. Figure `[IMAGE_Q_02_1]` and options missing. | Figures missing. |
+| 2 | `2026_AN_Q2` | Ch 05 / L05.1 | Complementary shape matching for a square | Missing part must geometrically fit with Panel I to form a complete square PQRS. | **CANNOT VERIFY (Key C)**. Figure `[IMAGE_Q_02_1]` missing. | Figures missing. |
+| 3 | `2026_FN_Q7` | Ch 08 / L08.1 | 3D reconstruction from Front and Top views | Structure must simultaneously match the 2D front silhouette and top silhouette. | **CANNOT VERIFY (Key D)**. Figure `[IMAGE_Q_07_1]` missing. | Figures missing. |
+| 4 | `2026_AN_Q7` | Ch 06 / L06.1 | 2D pattern tile completion | Identify the pattern rule across rows and columns to find the missing tiles. | **CANNOT VERIFY (Key A)**. Figure `[IMAGE_Q_07_1]` missing. | Figures missing. |
+| 5 | `2025_AN_Q4` | Ch 07 / L07.1 | Folding flat net into a cube | Opposite faces in the net cannot be adjacent; verify cyclic order around corners. | **CANNOT VERIFY (Key A)**. Figure `[IMAGE_Q_04_1]` and options missing. | Figures missing. |
+| 6 | `2025_FN_Q9` | Ch 04 / L04.1 | Paper folding and hole cutting / unfolding | Unfold backwards step by step, reflecting cutouts across each fold line. | **CANNOT VERIFY (Key A)**. Figure `[IMAGE_Q_09_1]` and options missing. | Figures missing. |
+| 7 | `2024_FN_Q4` | Ch 03 / L03.1 | Symmetrical folding dimensional tracking | Long edge switches on fold 3! Start: $20 \times 8 \to$ Fold 1: $10 \times 8 \to$ Fold 2: $5 \times 8$ (now 8 is the long edge!) $\to$ Fold 3: $5 \times 4$. Perimeter $= 2(5 + 4) = 18\text{ cm}$. | **CORRECT (A: 18)**. Most students get trapped answering 21 cm by assuming 20 cm is halved 3 times. | Clean. Essential trap to document. |
+| 8 | `2024_AN_Q6` | Ch 05 / L05.1 | Minimum straight through-cuts of a cube | 3 mutually perpendicular cuts through the midplanes produce $2 \times 2 \times 2 = 8$ identical cubes. | **CORRECT (A: 3)**. $k$ planar cuts yield at most $2^k$ pieces. | Clean. |
+| 9 | `2024_FN_Q7` | Ch 02 / L02.1 | Minimum squares added for line of symmetry | Every un-mirrored square across line AB requires adding its reflected partner. | **CANNOT VERIFY (Key A)**. Figure `[IMAGE_Q_07_1]` missing. | Figures missing. |
+| 10 | `2023_FN_Q5` | Ch 06 / L06.1 | Smooth 3D surface topology and curvature | A smooth 3D object can have dimples, indentations, or neck regions, exhibiting both convexity and concavity. | **CORRECT (C)**. Surface may be concave in some places and convex in others. | Clean. |
+| 11 | `2023_FN_Q10` | Ch 01 / L01.1 | 2D Transformation sequence | Identify rotation angle/direction from $P \rightarrow Q$ and reflection line from $Q \rightarrow R$. | **CANNOT VERIFY (Key A)**. Figure `[IMAGE_Q_10_1]` missing. | Figures missing. |
+| 12 | `2022_FN_Q10` | Ch 06 / L06.1 | Geometric grid partitioning into similar shapes | Adding straight lines through a grid of points to partition into 4 mutually similar plots. | **CANNOT VERIFY (Key D)**. Figure `[IMAGE_Q_10]` missing. | Figures missing. |
+| 13 | `2021_AN_Q10` | Ch 02 / L02.1 | Transparent sheet folding superposition | Folding across dotted line reflects one half onto the other, superimposing lines. | **CANNOT VERIFY (Key B)**. Figures missing. | Figures missing. |
+| 14 | `2021_FN_Q3` | Ch 04 / L04.1 | Circular sheet folding, punching & unfolding | Reverse circular quadrant folds and reflect hole patterns to generate full circle. | **CANNOT VERIFY (Key A)**. Figures missing. | Figures missing. |
+| 15 | `2021_AN_Q5` | Ch 05 / L05.1 | Geometric shape completion for rectangle | Finding the exact complementary shape that fits into the outline to complete a rectangle. | **CANNOT VERIFY (Key A)**. Figures missing. | Figures missing. |
+
+---
+
+## PART 7. MORE QUESTIONS NEEDED (3 Per Lesson)
+
+- **Lesson 01.1:**
+  1. A shape with coordinates $(2, 3), (4, 3), (3, 6)$ is rotated $90^\circ$ counter-clockwise about the origin and then translated by vector $(+2, -1)$. What are the final coordinates of its top vertex? [MCQ]
+  2. A regular hexagon is scaled by factor $k = 1.5$ along the x-axis and $k = 1.0$ along the y-axis. Which property is preserved: area, interior angle equality, or bilateral symmetry? [MSQ]
+  3. Find the minimum non-zero angle of rotation that maps a regular 8-pointed star onto itself. [NAT]
+
+- **Lesson 02.1:**
+  1. How many lines of symmetry does a regular nonagon (9-sided polygon) possess? [NAT]
+  2. A digital clock displays `12:05`. What time appears when the clock face is reflected in a vertical mirror? [MCQ]
+  3. A square grid has 5 shaded cells. What is the minimum number of additional cells that must be shaded so that the line $y = x$ becomes an axis of symmetry? [NAT]
+
+- **Lesson 03.1:**
+  1. A sheet of paper measuring $24\text{ cm} \times 9\text{ cm}$ is folded twice along the line of symmetry perpendicular to its longest edge at each step. What is the perimeter of the resulting sheet? [NAT]
+  2. A square sheet of side $16\text{ cm}$ is folded along its diagonal. What is the perimeter of the resulting triangle? [NAT]
+  3. If a rectangular sheet of length $L$ and width $W$ ($L > W > L/2$) is folded once along its line of symmetry perpendicular to $L$, under what condition is the new sheet similar in aspect ratio to the original? [MCQ]
+
+- **Lesson 04.1:**
+  1. A circular paper is folded in half 3 times into a $45^\circ$ wedge. Two circular holes are punched through the middle of the wedge. How many total holes appear when fully unfolded? [NAT]
+  2. A square sheet folded into 4 quadrants has a triangular notch cut out of the folded center corner. What shape does the cutout form upon unfolding? [MCQ]
+  3. Which of the following cut placements on a folded quadrant paper can produce an asymmetrical unfolded pattern? [MSQ]
+
+- **Lesson 05.1:**
+  1. What is the maximum number of pieces into which a cube can be cut using 4 straight planar cuts? [NAT]
+  2. Can an $8 \times 8$ chessboard with two diagonally opposite corners removed be completely tiled using thirty-one $2 \times 1$ dominoes? [MCQ]
+  3. Which of the following polyominoes can tile a $4 \times 6$ rectangle without overlaps or gaps? [MSQ]
+
+- **Lesson 06.1:**
+  1. A $3 \times 3$ pattern matrix has figures whose line count increments by 1 across rows and rotates $45^\circ$ across columns. Identify the missing tile in position $(3, 3)$. [MCQ]
+  2. Which of the following closed smooth 3D surfaces has positive Gaussian curvature at every single point: torus, sphere, cylinder, or cone? [MCQ]
+  3. In a 2D line pattern, lines alternate between dashed, dotted, and solid while thickness doubles every step. What are the attributes of the 5th element? [MCQ]
+
+- **Lesson 07.1:**
+  1. In a standard die where opposite faces sum to 7, if face 1 is on the top and face 2 is facing north, which number faces east? [MCQ]
+  2. Out of the 35 hexaminoes, how many distinct planar arrangements can be folded into a closed cube? [NAT]
+  3. A $4 \times 4 \times 4$ cube painted blue on all 6 faces is cut into 64 unit cubes. How many unit cubes have exactly 2 faces painted? [NAT]
+
+- **Lesson 08.1:**
+  1. A structure consists of a cylinder resting coaxially on a square prism of larger width. What does the top view (plan) look like? [MCQ]
+  2. Given the front view (triangle) and top view (circle with center dot), identify the 3D solid (cone, cylinder, pyramid, sphere). [MCQ]
+  3. An L-shaped 3D block composed of 4 unit cubes is viewed from the right side. How many square units of area are visible? [NAT]
+
+---
+
+## PART 8. WHAT IS MISSING FROM THE SUBJECT
+
+1. **Systematic 2D Transformation Formulas:** Clear coordinate rules for $90^\circ, 180^\circ, 270^\circ$ clockwise and counter-clockwise rotations, plus reflection matrices across $x$-axis, $y$-axis, and $y = x$.
+2. **The Long-Edge Swapping Rule in Paper Folding:** Clear instruction that each fold along the line of symmetry perpendicular to the "long edge" requires re-evaluating which edge is the longest after each fold (as proved in `2024_FN_Q4`).
+3. **The 11 Cube Nets Catalog:** A visual reference sheet showing all 11 valid planar nets of a cube, paired with the "Skip-One-Square" rule for identifying opposite faces.
+4. **Reverse-Unfolding Algorithm for Paper Cutting:** A step-by-step procedure for unfolding hole punches by reflecting cuts across fold lines in reverse chronological order.
+5. **Multiview Orthographic Projection Rules:** Principles connecting Front, Top, and Side views to 3D isometric structures.
+6. **Curvature and Topology Definitions:** Plain-English explanations of Gaussian curvature, convexity, and concavity on smooth 3D surfaces.
+
+---
+
+## PART 9. WEIGHTS
+
+| Chapter | Proposed Weight Tag | Bank Stats (2017–2026, 15 CS Papers) | Assessment |
+|---|---|---|---|
+| **Ch 01 · 2D Transformations (Rotation, Translation)** | **Medium** | 1 Q / 2 marks | Recent addition. Core visual concept across spatial tests. |
+| **Ch 02 · Symmetry & Mirror Reflections** | **High** | 2 Qs / 3 marks | High yield. Regular appearance in symmetry completion problems. |
+| **Ch 03 · Paper Folding & Dimensional Tracking** | **High** | 1 Q / 2 marks | Critical for geometric reasoning and perimeter calculations. |
+| **Ch 04 · Paper Cutting and Punching** | **Very High** | 2 Qs / 3 marks | Standard recurring visual pattern question. |
+| **Ch 05 · Shape Assembly, Dissection & Tiling** | **Very High** | 4 Qs / 7 marks | Highest question concentration in Spatial Aptitude (cuts, tiling). |
+| **Ch 06 · 2D and 3D Patterns & Topology** | **Medium** | 2 Qs / 3 marks | Covers visual matrix puzzles and surface properties. |
+| **Ch 07 · Cubes, Nets and Dice** | **Very High** | 1 Q / 1 mark | Classic aptitude staple. Frequently asked across all GATE branches. |
+| **Ch 08 · Projections (Orthographic & Isometric)** | **High** | 1 Q / 2 marks | Critical 2-mark engineering graphics concept tested in CS. |

@@ -407,3 +407,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Method:** zz-figcheck.mjs (admin magic link), desktop light 1440 and mobile dark 390, every figure visible, none wider than the page, step-by-step figures keep one size, no page errors.
 - **Result:** 0 wide, 0 unstable, 0 page-side scroll, 0 errors in every chapter. Two false alarms were dev-server compile delays (a click timeout on C2 and an empty D15 body); both passed on rerun with a longer wait.
 - **Track:** C and Data Structures each pass check 9; both now stand at 9 of 10 (only the owner sign-off, check 10, is open).
+
+## L-073 · 3 Dec 2026 · Second-round review audit; three bank text/key fixes
+- **Trigger:** owner asked for one more detailed pass over every uploaded ChatGPT and Gemini review and a base spec for the books.
+- **Found:** many "defects" in the reviews were already fixed in the bank (2021_FN_Q27, 2022_FN_Q45, 2026_FN_Q21, 2025_AN_Q40, 2026_AN_Q41, 2024_FN_Q64, 2026_AN_Q51 all checked: text and key correct). One review (Spatial 1) wrongly doubted the key of 2024_FN_Q4 (18 cm is right: the long edge changes after two folds).
+- **Real defects fixed in data/Aggregated_Output.json:** 2026_FN_Q46 options C and D (lost prime on f'), 2020_FN_Q35 option C ("II only"), 2021_AN_Q17 key letter C to A (smallest normalised positive = exponent 00000001, mantissa 0; the DB was already fixed by migration 0067, the JSON now matches).
+- **Still open:** 2025_AN_Q50 option D text (needs the original paper), six DB keys, about 134 figure-dependent keys.
+- **Deliverables:** docs/study-materials/v2/BOOK-BASE-SPEC.md and 01-REVIEW-MERGE-AND-PLAN.md for calculus, quantitative, analytical, spatial and verbal aptitude.
