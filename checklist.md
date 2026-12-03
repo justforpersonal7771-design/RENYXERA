@@ -14,7 +14,8 @@ Rule: a chapter is Done only when every gate G1 to G11 in that file is ticked, w
 ## 0-reels. 4 Dec 2026: PRIORITY: Instagram reels to attract GATE aspirants (plan: [docs/growth/instagram/03-REELS-PLAN-2026-12-04.md](docs/growth/instagram/03-REELS-PLAN-2026-12-04.md)). Telegram deferred.
 - [x] **(me)** Read the 5 reels and 3 profiles (login-walled, metadata only), researched keyword funnels, new video skills; HyperFrames skills installed; plan written.
 - [x] **(you)** Decided 4 Dec: official comment-to-DM only, faceless, real human voice-over, Hinglish like the reference reels.
-- [ ] **(you)** Setup steps A and B in [docs/growth/instagram/04-PROPER-SETUP-2026-12-04.md](docs/growth/instagram/04-PROPER-SETUP-2026-12-04.md) (Professional account check, link in bio with tag), then tell me which app page the bio link should open; decide who records the voice.
+- [ ] **(you)** Add bio link (doc 04 section 10): https://gate.renyxera.workers.dev/pyq?utm_source=instagram&utm_medium=social&utm_campaign=bio ; read ReplyKaro privacy and verified pages, then tell me before connecting; decide who records the voice (a real person, free, phone).
+- [x] **(you)** Account already Professional.
 - [x] **(me)** Vetted video-shotcraft, editar-video, setor-reels, Scenario skills: none installed (reasons in doc 04). Installed: HyperFrames, 13 ig-* skills.
 - [ ] **(me)** Count repeats per subject from our own bank; test render one 9:16 reel with HyperFrames and Roman Hindi captions; draft week-1 (7 reels); add to content/calendar.json; check Meta app permissions for comment-to-DM.
 

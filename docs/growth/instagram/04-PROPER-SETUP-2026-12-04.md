@@ -94,3 +94,48 @@ So no new install this round. Installed so far: HyperFrames (8 skills) and the 1
 1. You: steps A and B, then tell me the practice page address you want in the bio.
 2. Me: test render (HyperFrames, 9:16), week-1 drafts, Meta Business Suite check.
 3. You: decide who records the voice.
+
+---
+
+## 10. Decisions and research, later on 4 Dec
+
+### Account and bio link
+- Account is already Professional (your answer). Step A is done.
+- **Bio link (my pick):** the public PYQ page, which returned HTTP 200 on 4 Dec:
+  `https://gate.renyxera.workers.dev/pyq?utm_source=instagram&utm_medium=social&utm_campaign=bio`
+  Why: it is free to read, shows real questions, and matches every "PYQ" reel. The address is the free workers.dev one because the custom domain is deferred. Add it under Edit profile, Links.
+
+### Voice-over, free
+- I found no reliable data on what GATE creators use. Search returned only tool vendors' own pages, so I cannot say what others do.
+- **Final voice: a real person, recorded on a phone, free.** Quiet room, phone about a hand's width from the mouth, one take per line. I clean the sound with ffmpeg (already installed).
+- **Draft voice only for timing:** free web voices that claim Hinglish and no sign-up exist (VoiceGenerator.in, DMLAI and others). Their free terms, watermarks and commercial-use rights are not verified, so they are for drafts, never for published reels.
+- The caption lines are typed by us in Roman Hindi and timed to the recorded voice. Whisper-type tools would give Devanagari, so we do not auto-caption.
+
+### Comment-to-DM: the tool, and one DM per reel
+**Pick: ReplyKaro** (replykaro.com), for these reasons from its own pages (self-reported, not independently checked):
+- Free plan: 1 Instagram account, 3 active automations, 1,000 DMs a month, no card.
+- Connects with Instagram's official login, "never asks for your password". Says "Verified by Meta as a Tech Provider".
+- Choose a post or reel, set keywords, and it also posts a public comment reply.
+- Hinglish spellings are added as separate keywords (for example PYQ, pyq, Pyq).
+- Optional follow-gate: followers get the DM straight away, others get a nudge to follow.
+- Mumbai company; support hello@replykaro.com.
+- Instagram's own rule applies: one private reply per comment, within 7 days.
+
+**Before you connect it (your steps, I will wait):**
+1. Open replykaro.com/privacy and replykaro.com/verified and read them. Tell me anything odd.
+2. Only if you are happy: sign in with Instagram's own login screen (not a password form on their site).
+3. Never paste a token or password into chat.
+
+**Alternatives if it fails:** ManyChat (can tie an automation to one reel; free tier reported as 25 active contacts, which is too small for us), SuperProfile (free, one keyword per automation), Meta Business Suite (free, desktop only, keywords case-sensitive, reported 15-minute delay, not confirmed from Meta's own page because I could not load it).
+
+**Separating the reels (your requirement):**
+- One automation per reel. Each has its own keyword, its own public reply and its own DM.
+- The DM text names the reel's topic and gives the one link that belongs to it. A cache reel's DM points to cache questions; a scheduling reel's DM points to scheduling questions. Never a shared link.
+- Name each automation `YYYY-MM-DD reel-slug` so we can tell them apart.
+- **Limit:** free allows 3 active automations. So the 3 newest reels stay live; older reels get their link in a pinned comment. If we need more, the paid Starter plan is about ₹99 a month (price on its page looked garbled, so check).
+- The DM link points to the matching public page in the app, for example `/pyq` or `/topics/<subject>`, with a tag per reel: `?utm_source=instagram&utm_medium=reel&utm_campaign=<reel-slug>`.
+- **Rule:** the tool must never send a DM to someone who did not comment.
+
+### Still to do
+- Test render and week-one drafts (me).
+- You: read ReplyKaro's privacy and verified pages; add the bio link; decide who records the voice.
