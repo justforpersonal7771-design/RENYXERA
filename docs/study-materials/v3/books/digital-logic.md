@@ -1,6 +1,6 @@
 # Digital Logic: v3 contents and upgrade list
 
-Deep pass of 3 Dec 2026. Inputs: Unacademy Digital Logic (199 pp, outline plus the Booth, carry-look-ahead and number-system pages read in full), GFG Digital Logic short notes (58 pp, outline), GATE-O-Pedia Digital Logic (75 pp, outline), PYQ Volume 3 (281 questions, 37 topics), our seven chapters as built, and the ten v2 reviewer findings in `v2/digital-logic/01-REVIEW-MERGE-AND-PLAN.md`.
+Deep pass of 3 Dec 2026. Inputs: Unacademy Digital Logic (199 pp, outline plus the Booth, carry-look-ahead and number-system pages read in full), GFG Digital Logic short notes (58 pp, outline), GATE-O-Pedia Digital Logic (75 pp, outline), PYQ Volume 3 (281 questions, 37 topics), our seven chapters as built, and the v2 merge doc `v2/digital-logic/01-REVIEW-MERGE-AND-PLAN.md`.
 
 **Not used yet:** the Digital Logic textbook in `NOTES/Textbooks` is a scan with no text layer (title not checked). Textbook-depth items below are therefore marked "textbook pass pending (OCR)"; they come from the syllabus and the other sources, not from that book.
 
@@ -19,8 +19,8 @@ Seven chapters, 14 figures in total (2 per chapter), 0 step-by-step sequences, 8
 
 ## 3. Where Unacademy is thin (and so would we be if we copied it)
 
-- Booth's algorithm is shown as recoding and counting. The register-level run (A, Q, Q−1 and the right shift, step by step) is only one example (p183). Volume 3 has 6 Booth questions; many ask for the register contents after a given step.
-- Sequential design stops at counters and shift-register counters; there is no state-assignment or counter-design-from-excitation-table walkthrough with one figure per step.
+- Booth's algorithm is shown as recoding and counting. The register-level run (A, Q, Q−1 and the right shift, step by step) is only one example (p183). Volume 3 has 6 Booth questions; I have not extracted them to see how many need the register-level run.
+- From the outline, the sequential chapter reaches flip-flops, counters and shift-register counters; I did not read it to confirm whether a counter-design walkthrough from the excitation table, one figure per step, exists. If it does not, we add it.
 - The text under a circuit is short; students must read the picture.
 
 ## 4. Volume 3 topics mapped to chapters (281 PYQs)
