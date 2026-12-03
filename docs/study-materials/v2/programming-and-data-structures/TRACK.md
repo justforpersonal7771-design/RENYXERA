@@ -15,9 +15,9 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 
 **Note:** Deepening pass (concept inventory, more diagrams, twisted questions) is next in the owner's order: INVENTORY-C.md
 
-**Totals:** 4 chapters (4 in v2, 0 in v1, 0 not written) · 23 topics · 106 diagrams · 7 table figures · 90 worked examples (56 are real PYQs) · 0 labs · PYQs worked **57/57** · picture PYQs worked **5/5**
+**Totals:** 4 chapters (4 in v2, 0 in v1, 0 not written) · 23 topics · 106 diagrams · 7 table figures · 94 worked examples (56 are real PYQs) · 0 labs · PYQs worked **57/57** · picture PYQs worked **5/5**
 
-**Final gate (premium, worth buying): not final yet, 6 of 10 checks pass**
+**Final gate (premium, worth buying): not final yet, 7 of 10 checks pass**
 
 | Check | Pass |
 |---|---|
@@ -26,9 +26,9 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 | 3 Every picture PYQ worked from its figure | [x] |
 | 4 Rich diagrams: every chapter row has 3 or more real diagrams and no more tables than diagrams | [x] |
 | 5 Answer keys of all its PYQs verified (recomputed or read from the pictures) | [x] |
-| 6 Concept inventory reviewed and every gap closed | [x] |
-| 7 Twisted multi-concept questions added, with full solutions | [ ] |
-| 8 Cross-links to prerequisite and later chapters in every chapter | [ ] |
+| 6 Concept inventory reviewed and every gap closed | [ ] |
+| 7 Twisted multi-concept questions added, with full solutions | [x] |
+| 8 Cross-links to prerequisite and later chapters in every chapter | [x] |
 | 9 Verified in a browser: desktop and mobile, light and dark, contrast clean, signed-in pass | [ ] |
 | 10 Owner sign-off: read and accepted as worth the price | [ ] |
 
@@ -39,7 +39,7 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 | Foundations: types, operators, loops | `/study/c-programming` | v2 | 7 | 30 | 3 | 26 (9) | 0 | 9 | **9/9** | **2/2** | 2 / 7 |
 | Functions, recursion, arrays | `/study/c-functions` | v2 | 5 | 23 | 1 | 25 (23) | 0 | 24 | **24/24** | **3/3** | 10 / 14 |
 | Pointers, strings, memory | `/study/c-pointers` | v2 | 6 | 38 | 1 | 23 (19) | 0 | 20 | **20/20** | 0 | 11 / 9 |
-| Reading code and practice | `/study/c-reading` | v2 | 5 | 15 | 2 | 16 (5) | 0 | 4 | **4/4** | 0 | 1 / 3 |
+| Reading code and practice | `/study/c-reading` | v2 | 5 | 15 | 2 | 20 (5) | 0 | 4 | **4/4** | 0 | 1 / 3 |
 
 Code: `content/study/CS/pds-cparts.ts`
 

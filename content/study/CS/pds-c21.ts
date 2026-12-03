@@ -38,6 +38,14 @@ export const chapterC21: Topic = {
     { t: "p", text: "A recent trend is to combine patterns, so that two ideas are needed at once, such as recursion over a pointer that moves along an array (2025 FN Q61), or a static counter inside a recursion (2020 FN Q48). The method is the same, but the table has more columns: one for every variable and, for a recursion, one for the frame. Two combined examples follow." },
     { t: "ex", id: "c21-e1" },
     { t: "ex", id: "c21-e2" },
+
+    { t: "h2", text: "Twisted questions: three or four ideas at once" },
+    { t: "p", text: "A twisted question hides its second idea in a place you do not look: a type conversion in a loop test, a pointer that is passed by address, a recursion that also counts. The four below each mix three or more chapters. Work them yourself before you open the steps, and name the patterns first." },
+    { t: "ex", id: "c21-t1" },
+    { t: "ex", id: "c21-t2" },
+    { t: "ex", id: "c21-t3" },
+    { t: "ex", id: "c21-t4" },
+    { t: "callout", kind: "note", text: "These questions lead straight into the second part of the book. Divide-and-conquer recursion with a counter is the recurrence T(n) = 2T(n/2) + 1 of Algorithms; the pointer-to-pointer list is the base of Linked lists (D3) and Trees (D7); the unsigned test is the same conversion rule that Computer Organisation uses for comparing numbers." },
     { t: "callout", kind: "tip", text: "For a combined question, write down **first** the list of patterns you see (for example: recursion + pointer move + global counter). Then build one table with a column for each variable that the patterns involve." },
 
     { t: "trap", i: 0 },
@@ -61,6 +69,94 @@ export const chapterC21: Topic = {
     { type: "figure", id: "c21-f1", caption: "Real GATE questions on C programming by chapter (bank of 2017 to 2026): 56 questions, 88 marks.", alt: "A table of chapter, topic, number of questions and marks, with recursion the largest.", fig: { kind: "trace", title: "Questions and marks per chapter", cols: ["Chapter", "Topic", "Questions", "Marks"], rows: [{ cells: ["2", "Variables and data types", 1, 2] }, { cells: ["3", "Operators", 4, 7] }, { cells: ["5", "Loops", 4, 7] }, { cells: ["6", "Functions", 4, 5] }, { cells: ["7", "Scope and storage", 5, 7] }, { cells: ["8", "Recursion", 12, 20], tone: "hl" }, { cells: ["9", "Arrays", 2, 4] }, { cells: ["10", "Pointers I", 4, 5] }, { cells: ["11", "Pointers II", 7, 11], tone: "hl" }, { cells: ["12", "Strings", 3, 4] }, { cells: ["13", "Pointers III", 1, 2] }, { cells: ["14", "Structures", 1, 1] }, { cells: ["15", "Dynamic memory", 3, 4] }, { cells: ["19", "Mystery functions", 5, 9] }, { cells: ["", "Total", 56, 88], tone: "ok" }] } },
 
     { type: "figure", id: "c21-f2", caption: "What to look for in the first thirty seconds. The symbols in the code name the pattern.", alt: "A table of the symbols seen in the code and the pattern and chapter each one points to.", fig: { kind: "matrix", title: "First glance", cols: ["Pattern", "Chapter"], rows: [{ label: "i++, ++i, &&, ||, &, ==", cells: ["trace a short program", "3, 4"] }, { label: "for with i *= 2, j += i; while with a strange update", cells: ["count loop passes", "5"] }, { label: "a function that calls itself; a print before or after", cells: ["recursion", "8"] }, { label: "static, the same name twice", cells: ["static and scope", "7"] }, { label: "*p++, a + 1, arr[1] + 9, **pp", cells: ["pointers and arrays", "9, 10, 11, 13"] }, { label: "*t, strlen, the null, 2[p]", cells: ["strings", "12"] }, { label: "struct, malloc, next, free", cells: ["structures and the heap", "14, 15"] }, { label: "n % 10, x * total + y, x - y until x == y", cells: ["mystery function", "19"] }] } },
+    { type: "example", id: "c21-t1", level: "gate", title: "Divide and conquer on an array, with a global call counter", file: "twist_one.c", given: `#include <stdio.h>
+
+int calls = 0;
+
+int walk(int *a, int n) {
+    calls++;
+    if (n <= 1) return a[0];
+    int m = n / 2;
+    int l = walk(a, m);
+    int r = walk(a + m, n - m);
+    return l > r ? l : r;
+}
+
+int main(void) {
+    int v[5] = {3, 9, 2, 7, 5};
+    int best = walk(v, 5);
+    printf("%d %d", best, calls);
+    return 0;
+}`, find: "The output. (Patterns: recursion, pointer arithmetic, a global counter, a conditional expression.)", steps: [
+      { say: "walk(v, 5) splits 5 into m = 2 and 3. The left call sees {3, 9}, the right call sees {2, 7, 5} because a + 2 moves the pointer two elements on.", result: "two halves" },
+      { say: "Left half {3, 9}: m = 1. walk on {3} returns 3, walk on {9} returns 9, the larger is 9. That is 3 calls (one for the pair and one for each single).", result: "9, 3 calls" },
+      { say: "Right half {2, 7, 5}: m = 1. walk on {2} returns 2. walk on {7, 5} splits into {7} and {5}, returns 7, and costs 3 calls. The larger of 2 and 7 is 7. The right half costs 1 + 1 + 3 = 5 calls.", result: "7, 5 calls" },
+      { say: "The top call returns the larger of 9 and 7, and the counter is 1 (top) + 3 + 5.", result: "9 and 9 calls" },
+    ], answer: "9 9", check: "Traced by hand and checked on a smaller input: for {3, 9} alone the output is 9 and 3 calls, which matches the first half above." },
+    { type: "example", id: "c21-t2", level: "gate", title: "An unsigned comparison hidden in a loop test", file: "twist_two.c", given: `#include <stdio.h>
+
+int main(void) {
+    unsigned int u = 3;
+    int i, c = 0;
+    for (i = 5; i >= 0 && u - i < 10; i--)
+        c++;
+    printf("%d %d", c, i);
+    return 0;
+}`, find: "The output. (Patterns: usual arithmetic conversions, short-circuit &&, a loop.) Then say what would change if u were a plain int.", steps: [
+      { say: "In u - i the int i is converted to unsigned int, because the other operand is unsigned. For i = 5 the subtraction is 3 - 5 computed modulo 2 to the 32, a very large number.", result: "u - i = 4294967294" },
+      { say: "The test u - i < 10 is false at once, so the body never runs and i keeps its starting value.", result: "c = 0, i = 5" },
+      { say: "If u were int, 3 - 5 = -2 would be less than 10, and the loop would run for i = 5, 4, 3, 2, 1, 0, six passes, ending with i = -1.", result: "the twist" },
+    ], answer: "0 5", check: "Traced by hand; the signed version (6 passes, i = -1) follows from the same table with one row per value of i." },
+    { type: "example", id: "c21-t3", level: "gate", title: "Pointer to pointer: build a list, then reverse it", file: "twist_three.c", given: `#include <stdio.h>
+#include <stdlib.h>
+
+struct N { int v; struct N *next; };
+
+void push(struct N **h, int x) {
+    struct N *n = malloc(sizeof *n);
+    n->v = x;
+    n->next = *h;
+    *h = n;
+}
+
+void rev(struct N **h) {
+    struct N *p = NULL, *c = *h;
+    while (c) {
+        struct N *t = c->next;
+        c->next = p;
+        p = c;
+        c = t;
+    }
+    *h = p;
+}
+
+int main(void) {
+    struct N *h = NULL;
+    for (int i = 1; i <= 4; i++) push(&h, i * i);
+    rev(&h);
+    printf("%d %d", h->v, h->next->next->v);
+    return 0;
+}`, find: "The output. (Patterns: pointer to pointer, malloc, a structure, a pointer loop.)", steps: [
+      { say: "push puts each new node at the front, through the address of h. After the four pushes the list is 16, 9, 4, 1 (the last pushed is first).", result: "16 → 9 → 4 → 1" },
+      { say: "rev walks once. Each pass saves the next node in t, points the current node back at p, then moves p and c forward by one.", result: "pointers reversed" },
+      { say: "After the loop, p is the old last node. *h = p writes it back to main's h, because rev received the address of h.", result: "1 → 4 → 9 → 16" },
+      { say: "h->v is the first node and h->next->next->v is the third.", result: "1 and 9" },
+    ], answer: "1 9", check: "Traced by hand on the four nodes; the same two steps give the reversed order for any length." },
+    { type: "example", id: "c21-t4", level: "gate", title: "sizeof, pointer difference and a cast, together", file: "twist_four.c", given: `#include <stdio.h>
+
+int main(void) {
+    int a[10];
+    int *p = a + 3;
+    printf("%d %d %d",
+           (int)(sizeof a / sizeof a[0]),
+           (int)(p - a),
+           (int)((char *)(p + 1) - (char *)p));
+    return 0;
+}`, find: "The output. Assume a 4-byte int. (Patterns: sizeof on an array, pointer subtraction, pointer arithmetic after a cast.)", steps: [
+      { say: "sizeof a is the whole array: 10 × 4 = 40 bytes. Dividing by sizeof a[0] = 4 gives the number of elements, not the bytes.", result: "10" },
+      { say: "p - a counts elements, not bytes: p is three elements after a.", result: "3" },
+      { say: "p + 1 moves p by one int, which is 4 bytes. Once both are cast to char *, the subtraction counts bytes.", result: "4" },
+    ], answer: "10 3 4", check: "Traced by hand with the stated 4-byte int; with an 8-byte int the last number would be 8 and the first still 10." },
     { type: "example", id: "c21-e1", level: "gate", title: "Recursion + a pointer that moves + a global counter", file: "combined_one.c", given: `#include <stdio.h>
 
 int cnt = 0;

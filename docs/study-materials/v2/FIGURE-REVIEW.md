@@ -1,4 +1,4 @@
-# Figure review (generated 2026-12-02)
+# Figure review (generated 2026-12-03)
 
 Counted from the source by `npx tsx scripts/figure-review.ts`. **THIN** = fewer than 3 real diagrams, or more tables than diagrams. Step = a step-by-step (frames) figure. Kinds are the figure kinds used, with counts.
 

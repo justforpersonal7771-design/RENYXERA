@@ -395,4 +395,4 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 ## L-070 · 3 Dec 2026 · Programming in C: check 5 (keys) passed
 - **Method:** no C compiler on this machine (gcc/clang/tcc absent, WSL has no distro, installing one was not permitted), so all 57 tagged C keys were recomputed by hand-tracing each program.
 - **Result:** every key matches; the four figure-dependent ones (2024 FN Q30, 2026 AN Q19, 2023 FN Q36, Q47) stay as worked from their pictures. No key changed, no migration.
-- **Track:** C now 5 of 10 to 5 of 10 passing counted as checks 1,2,3,5 plus 4 pending; see TRACK.md.
+- **Track:** C passes checks 1, 2, 3 and 5 (6 of 10 at this point); twisted questions (check 7) and cross-links (check 8) followed in the next commit.

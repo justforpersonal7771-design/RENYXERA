@@ -87,7 +87,7 @@ const GATE_NAMES = [
 ] as const;
 /** Hand-set judgements for checks 5 to 10 (index 0 = check 5). Keep false until true. */
 const GATES: Record<string, boolean[]> = {
-  pds: [true, true, false, false, false, false], ds: [false, false, false, false, false, false], algo: [false, false, false, false, false, false],
+  pds: [true, false, true, true, false, false], ds: [false, false, false, false, false, false], algo: [false, false, false, false, false, false],
   dl: [false, false, false, false, false, false], coa: [false, false, false, false, false, false], os: [false, false, false, false, false, false],
   dbms: [false, false, false, false, false, false], cn: [false, false, false, false, false, false], toc: [true, false, false, false, false, false], dm: [false, false, false, false, false, false],
 };
