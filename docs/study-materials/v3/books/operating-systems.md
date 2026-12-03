@@ -33,14 +33,37 @@ Not verified against the pages; from the outline only, so treat as "check while 
 
 Total 318. Synchronisation (65), virtual memory with page replacement (70) and files and disk (52) are the heavy chapters; memory management proper is only 12, but its formulas feed the 39 virtual-memory questions.
 
-## 4. Verified gaps in our book
+## 4. Verified gaps in our book (corrected)
 
-Keyword probe of `os-v2*.ts` (case-insensitive substrings; a 0 means the phrase is absent, a variant spelling could still hide a hit, so confirm by reading before writing):
+**Which files are the live book.** The app serves OS from `os-v2.ts` and `os-v2-s0` to `s8` only (`lib/study/chapters-server.ts` lines 18 to 61). The older files (`os-deep-a`, `os-deep-b`, `os-extra`, `os-depth`, `os-fs`, `os-memory`, `os-vm`, `os-sync`, `os-scheduling`, `os-processes*`, `os-deadlock*`, about 450 KB together) import only each other and no route loads them. My first probe covered the live files only; it was right about the live book but I had not said that the older files hold some of the missing topics.
 
-- Zero hits: lock variable, strict alternation, dispatch latency, priority inversion, HRRN / response ratio, DMA, FAT, spooling, RAID, rate monotonic / EDF, linker / loader, booting, real-time systems, optimal page size, frame allocation (equal and proportional), hard and symbolic links, bakery algorithm, Dekker.
-- One hit each, so probably a passing mention: compare-and-swap, C-SCAN, segmented paging, multilevel feedback queue.
-- Present: convoy, Belady, thrashing, working set, inode, Banker, Peterson, Mutex, starvation, copy-on-write, zombie / orphan, inverted page table.
-- Structural: the book has no frame sequences at all (0 across all ten OS files), so no figure-per-step for any trace.
+**Probe method.** Count of lines containing the phrase, case-insensitive, in the live files and in the older files. A 0 means the phrase is absent; a variant spelling could hide a hit, so read before writing.
+
+| Topic | Live book | Older files (not shipped) |
+|---|---|---|
+| DMA, polling | 0, 0 | 22, 12 |
+| RAID, parity | 0, 0 | 31, 13 |
+| Buddy and slab allocation | 0 | 26 |
+| Clock (second-chance) page replacement | 2 | 38 |
+| Copy-on-write | 2 | 10 |
+| Spooling | 0 | 9 |
+| Real-time scheduling | 0 | 5 |
+| Multicore, Amdahl | 0 | 5 |
+| Processor affinity, load balancing | 0 | 4 |
+| Mounting | 0 | 9 |
+| Journaling | 0 | 1 |
+| Readers-writers | 2 | 43 |
+| Memory-mapped files | 2 | 11 |
+| Protection, access matrix | 0 | 1 |
+| Kernel memory | 0 | 3 |
+
+**Absent in both.** Lock variable, strict alternation, dispatch latency, priority inversion, HRRN, FAT, linker and loader, booting, optimal page size, frame allocation, hard and symbolic links, bakery, Dekker, memory barriers, liveness, thread pools, RPC, virtual file system, NFS, virtual machines, NUMA, memory compression, log-structured file systems.
+
+**What this means.** Some of the missing topics (the first table) already have written material in the older files. That material was written to the earlier standard, so it must be re-read, checked and rewritten in the v3 style (T15) before it goes in. It is a head start, not a finished chapter.
+
+**Present in the live book:** convoy, Belady, thrashing, working set, inode, Banker, Peterson, mutex, starvation, inverted page table, SSTF, TLB, valid and dirty bits, first/best/worst fit.
+
+**Structural:** no frame sequences anywhere in the OS book.
 
 ## 5. v3 chapter list
 
@@ -85,9 +108,44 @@ Keep the nine existing chapters; deepen and extend as follows.
 - Inode and file-size calculations at three block sizes.
 - Coverage appendix: every Volume 3 OS topic mapped to a question number.
 
-## 8. Sources and pending checks
+## 8. Textbook comparison: Silberschatz, Galvin and Gagne, 10th edition
 
-- Unacademy OS outline, 258 pages (headings only read).
-- GFG OS short notes: outline shows threads, process states, schedulers, dispatcher, scheduling algorithms including HRRN and multilevel queue, synchronisation, deadlock, memory, virtual memory, file systems, disk scheduling.
-- Silberschatz, Galvin and Gagne, 10th edition: text-readable, not yet compared chapter by chapter. Pending.
-- Not yet extracted: the individual Volume 3 OS questions (only counts used here).
+Read for this pass: the full table of contents (levels 1 to 3) and the section titles of the 15 chapters that matter to GATE. I did not read the section text against our chapters line by line; the match below is by section topic against the probe in section 4. Chapter 16 (Security), 18 (Virtual Machines), 19 (Networks and Distributed Systems), 20 (Linux) and 21 (Windows) are outside the GATE syllabus.
+
+| Textbook chapter | Sections GATE can ask | In our live book | Action |
+|---|---|---|---|
+| 1 Introduction | OS operations, dual mode, interrupts, kernel data structures | Foundations chapter covers modes, calls, interrupts | Add computer-system organisation, DMA and the interrupt-driven I/O cycle (also asked in COA) |
+| 2 OS structures | Services, system calls, linkers and loaders, structure (monolithic, layered, microkernel), booting | System calls yes; structure 3 line-matches; linker, loader and booting absent | Add 2.5 and 2.9 |
+| 3 Processes | States, PCB, scheduling queues, fork, IPC (shared memory, message passing, pipes) | Mostly yes | Add fork-tree frame sequence; zombie and orphan with a trace |
+| 4 Threads | Models, libraries, implicit threading, threading issues (fork, cancellation, signals) | Models yes; thread pools and cancellation absent | Add 4.2, 4.5 and 4.6 |
+| 5 CPU scheduling | FCFS, SJF, RR, priority, MLFQ, multiprocessor scheduling, real-time (rate monotonic, EDF) | FCFS, SJF, RR, priority yes; real-time, HRRN, affinity absent | Add 5.5 and 5.6 and a model-evaluation note |
+| 6 Synchronisation tools | Critical section, Peterson, hardware support, mutex, semaphores, monitors, liveness | Peterson, mutex, semaphores yes; liveness, memory barriers, compare-and-swap detail thin | Rebuild as the ladder (section 5) |
+| 7 Synchronisation examples | Bounded buffer, readers-writers, dining philosophers | Present | Add the full semaphore solutions with a frame trace each |
+| 8 Deadlocks | Characterisation, prevention, avoidance (Banker), detection, recovery | Yes | Add frame sequences |
+| 9 Main memory | Contiguous allocation, paging, page-table structures, swapping | Yes | Add linker/loader links, optimal page size, compaction |
+| 10 Virtual memory | Demand paging, copy-on-write, replacement, frame allocation, thrashing, kernel memory | Replacement, thrashing yes; frame allocation, kernel memory, compression absent | Add 10.5, 10.8 |
+| 11 Mass storage | HDD scheduling, error detection, RAID | HDD scheduling yes; RAID absent | Add 11.4 and 11.8 |
+| 12 I/O systems | I/O hardware, polling, interrupts, DMA, kernel I/O subsystem (buffering, caching, spooling) | Absent | Add the chapter section |
+| 13 File-system interface | Access methods, directory structures, protection, memory-mapped files | Directories partly | Add the five directory structures, links, protection |
+| 14 File-system implementation | Allocation methods, free-space management, journaling | Allocation, free space, inode yes | Add directory implementation, journaling, FAT |
+| 15 File-system internals | Mounting, VFS, consistency | Absent | Short section only; low GATE weight |
+
+**Priority.** (1) Topics GATE has asked: I/O and interrupts (Volume 3 has 13), protection (3), threads (8), page replacement variants, directory and inode questions. (2) Topics the textbook teaches and GATE asks rarely: RAID, buddy and slab, real-time scheduling, journaling, VFS. Give them a short, clear section each. (3) Skip: NFS, Linux and Windows case studies, security, virtual machines.
+
+## 9. The Volume 3 question index
+
+All 318 OS questions are listed by topic in `operating-systems-pyq-index.md`, with year, question number, a numerical-answer mark, and keyword shape counts for the six biggest topics. Facts from the extraction:
+- 318 questions across 29 topics, 1987 to 2023.
+- 39 are numerical-answer questions.
+- The volume tags marks on only 39 questions (17 one-mark, 22 two-mark), so the one-mark versus two-mark split cannot be taken from it.
+- Difficulty tags: 205 normal, 46 easy, 67 untagged; none hard.
+- Keyword shape: in Process Synchronization of 52, 29 mention semaphores and 22 locks, test-and-set or Peterson. In Process Scheduling of 44, 19 are waiting-time or average calculations and 13 mention round robin. In Virtual Memory of 39, 22 are page-table size or bit-count questions. In Resource Allocation of 27, 25 are deadlock or safe-state questions.
+- Equations in the volume's text are lost in extraction, so the working file has the stems without their symbols. Worked solutions must come from the source images or the repo's `data/Aggregated_Output.json`, not from this extraction.
+
+## 10. Sources and pending checks
+
+- Unacademy OS outline, 258 pages (headings; pages read: race condition, convoy effect, Peterson).
+- GFG OS short notes outline.
+- Silberschatz, Galvin and Gagne, 10th edition: table of contents compared (section 8). Section text not yet read line by line.
+- Volume 3 OS questions: extracted and indexed (section 9). Not yet solved.
+- Pending: read the textbook sections for the "Add" items while writing each chapter.
