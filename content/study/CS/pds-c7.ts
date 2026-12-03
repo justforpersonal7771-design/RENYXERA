@@ -83,6 +83,10 @@ int main(void) {
     { t: "p", text: "`extern` says that a variable is declared somewhere else, usually in another file: this line does not make a box, it only tells the compiler the name and type so that it can be used here. A program may declare a global many times with `extern`, but define it (create its box) only once." },
     { t: "trap", i: 2 },
 
+    { t: "h2", text: "const and volatile: two promises about a variable" },
+    { t: "p", text: "`const` is a promise **from you**: the program will not change this variable through this name. Writing to it is an error the compiler reports. `volatile` is a promise **to the compiler**: the value may change by something outside the program (a hardware register, another thread, an interrupt), so every read must really read memory and the compiler may not keep the value in a register or remove the read." },
+    { t: "p", text: "A question on `volatile` is about what the compiler may assume. Without it, `while (flag == 0) ;` may be optimised into an endless loop, because nothing in the loop changes `flag`. With `volatile int flag;` the value is read again on every test. The two words can be combined: `const volatile int status;` is read-only for your code but can still change underneath it." },
+    { t: "callout", kind: "note", text: "`volatile` never changes the answer of a single-threaded trace on paper. Trace the program as written; use `volatile` only to explain why an optimiser must not remove a read." },
     { t: "h2", text: "The memory map" },
     { t: "p", text: "A running program's memory is divided into regions, and the storage class decides which region a variable lives in. The **code** (or text) region holds the instructions. The **data** region holds initialised globals and statics, and the **BSS** holds those without an initial value (set to zero). The **heap** is for memory you ask for while running (chapter 15). The **stack** holds the frames of function calls, with their local variables." },
     { t: "fig", id: "c7-f2" },

@@ -103,6 +103,10 @@ int main(void) {
     return 0;
 }`, out: "123 12", file: "increment_in_test.c" },
 
+    { t: "h2", text: "goto, the jump you rarely write" },
+    { t: "p", text: "`goto label;` jumps to a statement marked `label:` in the same function. It can build any loop (`again: ... if (cond) goto again;`) and it is the one clean way to leave several nested loops at once, because `break` leaves only the innermost loop." },
+    { t: "p", text: "In a question, treat a `goto` as an arrow on your trace table: after the statement, continue from the labelled line, with every variable keeping its current value. A jump backwards is a loop, so count its passes exactly as in the section on counting iterations." },
+    { t: "callout", kind: "note", text: "A `goto` cannot jump into another function, and jumping past a declaration with an initialiser skips the initialisation. Both are mistakes, not exam material; the exam uses `goto` only as a loop or an exit." },
     { t: "h2", text: "Loops that never end" },
     { t: "p", text: "A loop never ends when its condition can never become false. Three causes appear in GATE questions. First, the body does not move the variable towards the end, or moves it back (`a = a / 12 + 1` keeps resetting a to 1). Second, an **unsigned** counter that is tested for `>= 0`, which is always true. Third, a **decimal** counter compared with `==`, which may never hit the value exactly." },
     { t: "trap", i: 2 },

@@ -66,6 +66,10 @@ int main(void) {
 }`, out: "abcd 4\n1 1 1", file: "string_library.c" },
     { t: "callout", kind: "warning", text: "`strlen` returns an **unsigned** number. The expression `strlen(s) - strlen(t)` can never be negative; if t is longer it wraps to a huge number (chapter 2)." },
 
+    { t: "h2", text: "Converting between text and numbers" },
+    { t: "p", text: "`sprintf(buf, \"%d-%d\", 7, 9)` writes formatted text into the array `buf` instead of the screen, adds the terminating zero, and returns the number of characters written (3 here). `sscanf(\"12 34\", \"%d %d\", &a, &b)` reads values back out of a string and returns how many it filled. `atoi(\"42abc\")` gives 42: it reads digits from the start and stops at the first character that is not part of the number." },
+    { t: "p", text: "In a trace, treat `sprintf` as a `printf` whose output goes into the array, so the array must be big enough for the text and the zero. The return value of all three is a count, and a question can print it." },
+    { t: "callout", kind: "note", text: "Always make the destination of `sprintf` large enough: the text plus one byte for the zero. Writing past the end of `buf` is undefined behaviour, the same as the string-copy overflow earlier in this chapter." },
     { t: "h2", text: "Walking a string with a pointer" },
     { t: "p", text: "Since a string ends with a zero and zero is false, a loop can run **until the end of a string** without knowing its length: `while (*p)` is true as long as the character `p` points at is not the null. A pointer that moves along with `p++` visits every character." },
     { t: "code", text: `#include <stdio.h>
