@@ -64,3 +64,35 @@ Rule used from the merge policy: items found by two or more reviewers are accept
 6. **Machine assumption** for the whole book: GATE style 32-bit (`int` 4 B, pointer 4 B, little endian) unless the question says otherwise, *and* a standing box explaining why your laptop prints 8 for `sizeof(int *)` and addresses like `0x7ffe...`.
 7. **Standard:** examples follow C11 and are compiled with `gcc -std=c11 -Wall`. UB examples are always labelled as UB. `gets` is shown only as a warning.
 8. **Pilot lesson** (unchanged): C10 "Pointers I: memory and addresses". It is now chapter C10 in v2 (renumbered; see the new ladder).
+
+## 6. Second full pass (3 Dec 2026): every line of all three reviews, checked against the written book and the 57 C PYQs
+
+Read in full: Gemini C (Parts 1, 3, 4 and the fact-doubt table), ChatGPT C-2 (all 20 topic lines, 9 diagrams, fix list, rewrite order, pilot list) and the ChatGPT master review (C part: 3.3 audit table of 37 rows, the 15 facts to correct, diagram table 4.1, corrections 5.2, production plan 6, fact-doubt rows 33 to 100). Method: each claim was grepped in `content/study/CS/pds-c*.ts` (776 KB) and each of the 57 C PYQs was matched to a chapter.
+
+### 6.1 PYQ coverage (57 questions, 2017 to 2026)
+Topics the PYQs actually ask, and where the book owns them: scope shadowing and `static` (C7), recursion output and call counts (C8), pointer dereference and swap through `char **` (C9, C12), pointer-to-array and 3-D array indexing (C10), string copy with overlap (C11), subtraction-loop GCD and base-conversion loops (C5, mystery-function section), unsigned `strlen(s) - strlen(t)` (C22), bit-count loops (C3), `struct` pointer printing (C13), `malloc` and `NULL` checks (C14), `register`/`static` memory matching (C7), argument evaluation order (C3, C6), float loop terminating on a halving test (C22), custom precedence table (C3), activation tree and runtime heap (C6, cross-link to Compiler Design). **No PYQ topic is uncovered.**
+
+### 6.2 Reviewer claims already satisfied in the written book
+Machine assumption box, `gets` warning, `void main` warning, calloc all-bits-zero note, endianness, memmove versus memcpy, bit-fields, restrict, aliasing, comma and ternary operators, `argc/argv`, `va_list`, file positioning, C89/C99/C11/C17 tags, maximal munch, `sizeof` not evaluating its operand, lvalue/rvalue, usual arithmetic conversions, promotions, call-by-value versus the theory models, lexical versus dynamic scope, MSQ and NAT formats, mystery-function reading, recursion with `static`, mutual recursion, McCarthy 91.
+
+### 6.3 Verified gaps (zero or near-zero hits in the book): to add
+| # | Gap | Source | Where to add | Tag |
+|---|---|---|---|---|
+| 1 | `strncpy` missing-terminator trap, `strncat`, `snprintf` return value | ChatGPT master 3.3 row 69, Gemini Part 3.5 | C11 (strings) finer points | [GATE+] |
+| 2 | Variable-length arrays: C99 feature, optional in C11, `sizeof` is a run-time value | ChatGPT master 3.3 row 56 and fact-doubt 65, Gemini Part 3.4 | C8 note | [BEYOND] |
+| 3 | Word **indeterminate value** for uninitialised automatics (the book says garbage in three places) | ChatGPT master fact 13 and row 60 | C7 and C1: replace the wording, keep the example | [CORE] |
+| 4 | Translation phases (preprocess, compile, assemble, link, load) named as a list, and the term translation unit | ChatGPT master 3.3 row 48 | C0 or C15 | [CORE] |
+| 5 | `n & -n` (isolate lowest set bit) beside `n & (n-1)` | Gemini Part 3.2 | C3 mystery-function list | [GATE+] |
+| 6 | `CHAR_BIT`, and KiB versus kB | ChatGPT master 3.3 and fact-doubt 33, 34 | C0 note | [GATE+] |
+| 7 | Statement that two's complement is the assumed model, not a C11 guarantee | ChatGPT master fact 4 | C2 box | [CORE] |
+| 8 | `switch` jump table and `inline` (one line each) | ChatGPT C-2 | C4 and C6 notes | [BEYOND] |
+| 9 | Standard policy line (`gcc -std=c11 -Wall`) in the book front matter | merge doc decision 7, not yet in the shipped text | C0 or the hub | [CORE] |
+| 10 | Check the 11 places that say a union is "as large as its largest member": add "and may include trailing padding" | ChatGPT master fact-doubt 83 | C13 | [CORE] |
+
+### 6.4 Reviewer claims rejected or narrowed on this pass
+- "Frequency: not sure" on every row: we now have a tagged bank, so the book may state counts for **our** 57 C PYQs and nothing wider.
+- "Never assume a 4-byte pointer": the book already says GATE style 32-bit unless the question states otherwise, with a box on why a laptop prints 8. Kept.
+- "Do not draw NULL as ground": the one occurrence of the word is in a C22 comment, not in a learner-facing figure. No change.
+- "Use ISO C17 as baseline": we state C11 with gcc; C17 only fixed defects of C11, so there is no teaching difference. Kept C11.
+- "Pilot with five beginners": stays an owner step.
+- Spec section 9.2 additionally holds the C23 trap chapter (`bool`, `nullptr`, `typeof`, binary literals) as a new [BEYOND] chapter.

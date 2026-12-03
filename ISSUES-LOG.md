@@ -423,3 +423,12 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Figure keys:** OS 9/9, Quant 13/13 and the computable Spatial/Analytical ones recomputed, all correct. Open doubt: 2022_FN_Q55.
 - **Also:** pds-c12.ts string-literal note corrected (read-only memory, writing is undefined behaviour).
 
+
+## L-075 · 3 Dec 2026 · Second full pass over every review merge doc
+- **Trigger:** owner asked to go through the ChatGPT and Gemini reviews of every book once more, word by word, from Programming in C to Verbal, check them against the PYQs and update each merged doc.
+- **Method:** each reviewer statement was checked against the bank, every key of the subjects not yet re-solved was recomputed (by hand, by numpy where needed, by program for the geometry puzzle 2022_FN_Q9, and from the pictures for figure questions), and each subject's gaps were listed with a policy tag and a PYQ anchor. 18 merge docs updated.
+- **Keys:** no key changed in the bank. Open: 2021_FN_Q3 (picture measurement favours C, bank key A); 2023_FN_Q27 alternative key and 2020_FN_Q22 multi-key (grader is server-side, owner-run); 2017_FN_Q39 and 2022_FN_Q55 (optional confirmation).
+- **Real data items found:** 2026_AN_Q35 token-definition spacing; 2020_FN_Q3 stem lacks the geometric-progression sentence; Quantitative typos (macoutrients, unpainted are, that that); picture captions crossed with option letters in 2019_FN_Q9 and 2021_FN_Q8; stray images 50.png and 54.png in public/images/2018-FN (unreferenced). Prepared for the next correction migration (0073), not written yet.
+- **Mistake caught during the pass:** the Quantitative table first said "key C" for 2021_FN_Q8 (the picture caption) where the bank option is A; corrected before commit.
+- **Gaps that matter most:** Networks (virtual-circuit switching, a named bullet with no teaching text), Theory of Computation (dovetailing, Mealy/Moore, 0 hits), Discrete Mathematics (conjugacy, 0 hits), Computer Organisation (inclusive/exclusive caches, 0 hits), Compiler (runtime environments, constant propagation).
+- **Commit:** docs only; dev-server artifacts (next-env.d.ts, tsconfig.json) reverted first.

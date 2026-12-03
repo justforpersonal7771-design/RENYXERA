@@ -69,3 +69,43 @@ Bank evidence (coarse, shared labels): asymptotics 19 q / 27 marks; graph traver
 1. Tag the 73 PYQs by lesson; check the 11 figure questions and the two wording issues from the page images.
 2. Add the `source` field; attach the 29 Forge questions.
 3. Build sorting, DP-table, Dijkstra and DFS-time labs on the figure engine.
+
+## 8. Second full pass (3 Dec 2026): all three reviews read line by line, checked against the written book and the 73 PYQs
+
+Read in full: ChatGPT (Parts 1, 3 with its 66-row topic table, 4 with 56 diagram rows, 8, 9, the Claude patch and six-lesson pilot, the fact-doubt rows), Gemini complete (Parts 1, 3 with 5 blocks, 4 with 22 diagrams, 8, 9) and Gemini partial (the earlier, shorter copy of the same text; nothing in it is missing from the complete one). Method: every claim grepped in `content/study/CS/algo*.ts` (330 KB) and each of the 73 PYQs matched to a chapter.
+
+### 8.1 PYQ coverage
+All 73 are matched: recurrences (coupled, unequal split, square-root, change of variable, exponential unrolling), function ranking, loop counting (halving, harmonic, repeated squaring), hashing (linear, double, chaining, dynamic bit-trie, universal), sorting (void merges, bubble-sort swaps, quicksort pivot probability, adaptive choice), selection (min/max, non-maximum, median of medians), bitonic and transition search, max subarray, Huffman with tie rules, 0/1 versus fractional knapsack, rod cutting with counted optima, matrix chain with sibling pairs, LNDS distance, DP table fill order, DFS times and edge types, BFS rules, articulation points, MST cut and cycle statements, distinct-MST counts, constant added to weights, reweighting, DAG product path and DAG shortest path, Bellman-Ford layers. **No PYQ topic is uncovered.**
+
+### 8.2 Reviewer errors found on this pass (do not copy them into the book)
+- **2021_AN_Q55 (ChatGPT):** says that with a = 1 the case-1 result can become Θ(log n). Wrong. With a = 1, n to the log_b a is n to the 0 = 1, and f = O(n to the minus epsilon) makes the sum of the f terms a geometric series dominated by its last term, so T = Θ(1). The key C stands even for a = 1.
+- **2025_AN_Q20 (ChatGPT):** the N ≥ 2 caveat is valid (for N = 1 no non-maximum exists). Bank text unchanged; the lesson states the assumption.
+- **2021_FN_Q50 (ChatGPT, also noted before):** with the ceiling, T(1) calls T(1), so the printed "n > 0" has no base case below 1. This is a genuine wording defect of the printed recurrence; the key (Θ(n)) is unaffected because the child sizes sum to 9n/10 at every level. Owner may confirm the original from the official 2021 paper; no change to the bank until then.
+- **Gemini, "12 PYQs lack figures":** the figures exist under `public/images`; checked and keyed in the 3 Dec figure-key round.
+
+### 8.3 Reviewer claims already satisfied in the written book
+Little-o/omega, space complexity, median of medians, tournament min-max and non-maximum search, randomised quicksort pivot probability, universal hashing, LIS/LNDS, LCS, 0/1 knapsack, coin change, DFS edge types and the parenthesis theorem, articulation points, SCC, topological sort, bipartite test, tree diameter, Bellman-Ford with negative cycles, Floyd-Warshall, Johnson reweighting, Dijkstra failing on negative edges, the added-constant trap, cut and cycle properties, Kruskal, Prim, Huffman ties, Strassen, max subarray and Kadane, tombstones, double hashing, bitonic search, rod cutting, matrix chain.
+
+### 8.4 Verified gaps (zero or very low hit count): to add
+| # | Gap | Source | Where | Tag |
+|---|---|---|---|---|
+| 1 | Akra-Bazzi (the unequal-split recurrence of 2021_FN_Q50 as a rule, not only a tree) | Gemini Part 8 item 2 | A1 | [SHOULD] |
+| 2 | Amortised analysis: aggregate and potential method, with the dynamic-array and counter examples | Gemini Part 3 item 2 | A1 | [SHOULD] |
+| 3 | Edit distance beside LCS | Gemini Part 3 item 4 | A6 | [SHOULD] |
+| 4 | Explicit scope note: P, NP and NP-completeness are not in the Algorithms line or the bank | Gemini Part 8 item 7 | A0 | [CORE] |
+| 5 | DFS vertex colours (white, grey, black) named; a back edge goes to a grey vertex | Gemini diagram 16 | A7 | [CORE] |
+| 6 | MST with negative weights is allowed (Kruskal and Prim unchanged); shortest path is not | Gemini Part 3 item 5 | A8, A9 | [CORE] |
+| 7 | Decision-tree lower bound for comparison sorts (one hit only): the 3-element tree, leaves 3! and height at least ceil(log2 n!) | Gemini diagram 6 | A2 | [CORE] |
+| 8 | Memoisation versus tabulation and **valid fill orders** (2 hits only; PYQ 2026_AN_Q39 asks it) | ChatGPT rows 76, 77, 81 | A6 | [CORE] |
+| 9 | Load factor and expected chain length (2 hits) | ChatGPT rows 58, 59 | A3 | [CORE] |
+| 10 | Adaptive sorting named (2 hits), with insertion sort on nearly sorted input | ChatGPT row 50, Gemini diagram 6 | A2 | [CORE] |
+| 11 | Counting distinct MSTs by multiplying the tie groups (3 hits) | Gemini diagram 20 | A8 | [CORE] |
+| 12 | Job sequencing with deadlines, optimal merge pattern, interval partitioning | Gemini Part 3 item 4 | A5 | [SHOULD] |
+| 13 | Fast exponentiation, k-way merge, closest pair | Gemini Part 3 items 3, 4 | A4 | [BEYOND] |
+| 14 | Subset sum | Gemini Part 3 item 4 | A6 | [BEYOND] |
+
+### 8.5 Narrowed or rejected on this pass
+- Gemini's rating of Divide and Conquer as Low-Medium and Greedy as Medium: kept as Medium-High in our plan because both are named in the official line and the sorting and MST chapters depend on them.
+- Gemini "move hashing to Data Structures": rejected again; Algorithms owns hashing (section 3 above).
+- ChatGPT "six-lesson pilot with five weak learners": remains an owner step; the first pilot lesson is already written in the C book.
+- Spec section 9.4 stays the master register; this section is the line-by-line evidence behind it.

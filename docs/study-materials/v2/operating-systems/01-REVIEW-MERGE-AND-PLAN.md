@@ -53,3 +53,46 @@ Weights from the bank (coarse, shared labels): memory + virtual memory 21 q / 37
 2. Store 2023_FN_Q27's alternative keys; add the `source` field.
 3. Reorder the OS catalog chapters; add chapter 0 and the IPC lesson.
 4. Build scheduling, paging and disk labs on the figure engine (Gantt and page-table figures).
+
+
+## 8. Second full pass (3 Dec 2026)
+Both reviews were re-read line by line, the book (`os-*.ts`, 23 files, S0 to S8) was searched with loose patterns, and the 78 OS PYQs were listed from the bank.
+
+### 8.1 Reviewer statements checked
+| Statement | Verdict |
+|---|---|
+| Gemini and ChatGPT: "there is no Chapter 0" | Done: S0 exists (mode bit 34 hits, trap 170, library calls 27). |
+| Gemini: deadlock should not be Chapter 1 | Adopted in section 3 of this doc; catalog order follows it. |
+| Both: 2024_FN_Q64 `a = 2 + a` | Fixed earlier; ChatGPT also cites the official paper (CS124S5, page 26) which agrees. |
+| Both: 2026_AN_Q51 option C has four stars | Fixed earlier. |
+| ChatGPT: 2023_FN_Q27 should carry the alternative official key "A, C, D or C, D" | Still open in the bank: it stores A, C, D only. The bank has one key slot; the lesson must show the FIFO-starvation reading that accepts A and the reading that does not. Stays an owner decision on whether the grader accepts both. |
+| ChatGPT: 2020_FN_Q37 denominator | Already recorded: 10% applies to the 5% TLB-miss path (154.5 ns); the lesson shows the 720 ns reading as the trap. |
+| ChatGPT: "30 Forge questions not attached" | Review artefact only; Forge questions are in the repo and are not PYQs. |
+| ChatGPT: state the model (abstract, POSIX, pseudocode) in every code question | Valid and cheap: add a one-line "Model:" header to the fork, thread and semaphore lessons. |
+| ChatGPT: separate CPU scheduling from disk-head scheduling | Valid: the book teaches disk-head scheduling in S7 and cross-tags it. Keep. |
+| Gemini: "7 of 12 process questions are Easy" | Bank fact, usable as a bank statement only. |
+| ChatGPT: pilot with five weak readers | Not verifiable here; stays an owner process step. |
+
+### 8.2 Coverage confirmed (hits across `os-*.ts`)
+zombie 30, orphan 20, copy-on-write 12, pipe 29, monitor 37, Hoare/Mesa 14, livelock 25, Peterson 10, TSL/CAS 59, readers-writers 45, dining 15, segmentation 48, inverted 29, hashed 14, TLB reach 7, working set 24, thrashing 31, Belady 34, Clock 40, LFU/MFU 13, MLFQ 39, RMS/EDF 20, hard and soft links 15, RAID 30, inode 48, bitmap and free space 35, C-LOOK and LOOK 82, ASID 5, buddy 24, slab 13. All of these are present.
+
+### 8.3 Verified gaps
+| # | Gap | Evidence | Tag | Action |
+|---|---|---|---|---|
+| 1 | Priority inversion and priority inheritance | 4 hits | SHOULD | Add a worked three-process example to the locks lesson |
+| 2 | Spinlock against sleeping mutex cost trade-off | spin 13 hits but few numeric comparisons | SHOULD | One NAT: spin time against context-switch cost |
+| 3 | Open-file table, per-process descriptor table and the dup/fork inheritance of offsets | descriptors 3 hits | GATE+ | Add a figure (three tables) and two statement traps; ties to fork lessons |
+| 4 | Local against global page replacement and frame allocation | 1 hit | SHOULD | Add to the thrashing lesson with a two-process example |
+| 5 | Page-fault-frequency control | 2 to 3 hits | BEYOND | One paragraph with the working-set comparison |
+| 6 | Journaling and fsck | 1 hit | BEYOND | Keep as a short [LATER] note, as ChatGPT also recommends |
+| 7 | Microkernel against monolithic and layered structures | 3 hits | SHOULD | Add to S0 as a comparison table |
+| 8 | FAT as a distinct allocation method | 3 hits | SHOULD | Add the FAT table size formula and a chain-walk example next to linked allocation |
+| 9 | Binding times and relocation register | 2 to 8 hits | SHOULD | Add compile, load and run binding to O5.1 |
+| 10 | Dispatcher against scheduler and dispatch latency | 3 to 11 hits | SHOULD | One boxed definition in O4.1 |
+| 11 | Non-divisible multilevel splits | phrased as "uneven" or "remaining bits" in 8 places; 2025_AN_Q58 and 2023_FN_Q58 depend on it | covered | Satisfied |
+
+### 8.4 PYQ coverage
+All 78 OS PYQs map to lessons. The pattern-level checks that matter: 2023_FN_Q57 (column-major faults) has 7 hits; 2025_FN_Q54 (limited lookahead optimal) has 9; 2019_FN_Q42 and word-addressable paging have 7; 2025_FN_Q29 (CPU and I/O queue loop) has only 4 hits, so add one more worked example of counting ready-queue entries. 2023_FN_Q42 is a COA chip-select question inside the OS bank: keep the COA cross-link.
+
+### 8.5 Rejected or narrowed
+Distributed file systems, real-time proofs and Linux internals stay out. RAID stays at its present depth (30 hits is already generous). No new key defects were found; 2023_FN_Q27 remains the one open key question.

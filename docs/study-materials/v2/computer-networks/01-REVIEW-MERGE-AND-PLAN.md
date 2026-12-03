@@ -42,3 +42,44 @@ Test with real weak readers first: why layers; delay, throughput and utilisation
 2. Tag the 76 PYQs one-per-chapter and by concept; retag the three security questions.
 3. Check the nine figure questions against their images.
 4. Build subnetting, fragmentation, CRC and congestion-window labs on the figure engine.
+
+
+## 7. Second full pass (3 Dec 2026)
+Both reviews were re-read line by line, the book (`cn-layers`, `cn-dll`, `cn-ip`, `cn-tcp`, `cn-app`, `cn-deep-a`, `cn-deep-b`, `cn-pyq-a` to `c`) was searched with about 90 loose patterns, the official 2027 line in `OFFICIAL-SYLLABUS-2027.md` was compared with each chapter, and the 76 CN PYQs were listed.
+
+### 7.1 Reviewer statements checked
+| Statement | Verdict |
+|---|---|
+| ChatGPT: our syllabus is the 2026 one | Settled in section 2 and in the official file: the 2027 CN line is the shorter one. Nothing deleted; legacy topics carry tags. |
+| Gemini: "Security is not in the syllabus, is it in GATE 2027?" | Answered: not in the 2027 line. The three RSA and signature questions are retagged to a cryptography note [BEYOND]. |
+| Gemini: put link ARQ and sliding window in the data link chapter | Adopted in section 4 (kept in chapter 2). Under the 2027 line, ChatGPT calls it [SHOULD] support; keep the lesson, tag it [LEGACY-ASKED] for syllabus status but [CORE] for the bank because 16 of the 18 data link questions are 2-mark and many are ARQ. |
+| ChatGPT: UDP, ARP, DHCP, ICMP, IPv6, SMTP, FTP are not 2027 | Agreed, but they are asked in 2017 to 2026 papers (2025_AN_Q16, 2025_AN_Q23, 2018_FN_Q23, 2017_AN_Q18, 2019_FN_Q62). They stay as [LEGACY-ASKED] sections. The book already has 32 ARP, 35 DHCP, 31 ICMP, 31 IPv6, 46 mail-protocol hits: no cuts. |
+| ChatGPT: 2026_AN_Q21 (64 s) depends on a pipelining model | Valid: state the model in the lesson (bottleneck throughput against whole-message store-and-forward). No key change. |
+| ChatGPT: stop-and-wait utilisation formulations differ (2017_FN_Q56, 2025_AN_Q36) | Valid: the lesson must say which times are in the cycle (ACK transmission, processing). |
+| ChatGPT: TCP version assumptions (Tahoe, Reno) | Valid: 16 hits for Reno and Tahoe exist; add a "model used" line to each cwnd trace question. |
+| ChatGPT: 2025_AN_Q23 names UDP | Fine: the tested part is fragmentation. |
+| ChatGPT: question difficulty and completeness have no rubric | Known; bank facts only. |
+| Gemini: 9 PYQs have missing images | Stale; checked in section 3 (figures are in the images folder). |
+
+### 7.2 Coverage confirmed (hits across `cn*.ts`)
+CRC 30, Hamming 29, checksum 41, ARQ protocols 31, sequence-number wrap 28, ALOHA 20, CSMA 26, backoff 19, spanning tree 15, collision and broadcast domains 15, fragmentation 67, aggregation 19, longest prefix 13, NAT 181, distance vector 13, count-to-infinity 12, link state 35, slow start 18, ssthresh 30, fast retransmit and Reno 16, rwnd 36, Karn and Nagle 14, DNS 59, HTTP 58, persistent and pipelined 50, cookies and status codes 15, SMTP and mail 46, FTP 23, BDP 19, store-and-forward 11, pipelining 35, throughput 45, utilisation 25, Dijkstra 19. All present.
+
+### 7.3 Verified gaps
+| # | Gap | Evidence | Tag | Action |
+|---|---|---|---|---|
+| 1 | **Virtual-circuit switching** as a taught idea | 2 hits, both only in a syllabus tag line (`cn-layers.ts:141`) | **2027-CORE** | Add a lesson section: setup phase, VC identifier swapped at each switch, forwarding table, teardown; compare timing with circuit and datagram. This is a named 2027 bullet with no teaching text. |
+| 2 | Circuit switching delay formula (setup + transmission + propagation) | 5 hits | 2027-CORE | One worked example comparing circuit, datagram and VC totals for the same file |
+| 3 | PDU names (segment, packet, frame, bits) as one table | 2 hits | 2027-CORE | Add the encapsulation table; ties to hop-by-hop MAC against end-to-end IP (13 hits exist) |
+| 4 | Socket API at call level: `connect`, `close`, half-close | 0 hits for connect() and close(); bind and accept 11 | 2027-CORE | Add a call-sequence figure for TCP and for connected UDP (2017_AN_Q18); state which side blocks where |
+| 5 | TCP simultaneous close and FIN-WAIT-2 | 1 and 2 hits; 2026_FN_Q18, 2017_FN_Q12 | GATE+ | Add the two-column simultaneous-close timeline to the state-diagram lesson |
+| 6 | Bit and byte unit trap as a named drill | covered in chapter 0, but "10^3 against 2^10" appears in few worked solutions | SHOULD | Add a one-line units banner to every delay solution |
+| 7 | VLSM as a named method | 3 hits | SHOULD | One example that carves unequal subnets from a block |
+| 8 | Token and leaky bucket, jitter, QoS | 0 and 2 hits | BEYOND | One-paragraph note only; not in 2027 and no PYQ |
+| 9 | VLAN, BGP, MPLS | 3, 8, 0 hits | BEYOND | Keep as is |
+| 10 | Count-to-infinity probability (2022_FN_Q57) | covered (12 hits) | none | Satisfied |
+
+### 7.4 PYQ coverage
+All 76 CN PYQs map to lessons. The security trio (2019_FN_Q46, 2017_FN_Q47, 2017_FN_Q28) is [BEYOND]. 2025_AN_Q16 (ARP and piggybacking) and 2018_FN_Q23 (field sizes) are retag-by-concept examples. No key changes were found.
+
+### 7.5 Rejected
+Wireless routing, TLS, QUIC and cloud networking stay out. ChatGPT's request to remove ARP, DHCP and email entirely is declined: they were asked in our own papers.

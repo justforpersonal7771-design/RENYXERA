@@ -44,3 +44,54 @@ RC (19) and vocabulary and idioms (12) are 69% of the subject. No Hard questions
 
 ## 7. Open
 All unwritten (keys already verified); passages need their text read in full (RC) and a practice set of short original passages in the GATE style (clearly marked as practice, never as PYQ).
+
+
+## 6. Second full pass (3 Dec 2026)
+The Gemini review was re-read line by line. The first merge said "all 33 keys verified"; this pass re-solved all 33 individually (grammar rule, passage evidence or sentence logic for each) and compared the chapters with the GATE General Aptitude line for verbal ability (English grammar, sentence completion, verbal analogies, word groups, instructions, critical reasoning and verbal deduction; this line is from the GATE information brochure and is not in `OFFICIAL-SYLLABUS-2027.md`). No Verbal book exists yet in `content/study/`.
+
+### 6.1 Reviewer statements checked
+| Statement | Verdict |
+|---|---|
+| "45 marks, 33 questions, 3.0%" | Matches the bank. |
+| "RC is 19 of 45 marks" | Counted: ten passage questions (2026_FN_Q6, 2025_FN_Q6, 2022_FN_Q6, 2021_FN_Q6, 2021_AN_Q2, 2020_FN_Q9, 2020_FN_Q1, 2019_FN_Q10, 2017_FN_Q06, 2017_AN_Q08) worth 9 x 2 + 1 = 19 marks. |
+| "All 33 keys are solid" | Confirmed (6.2). |
+| "Chapter 00 sentence architecture is missing" | Agreed; it supports 2019_FN_Q2 (subject "expenditure" is singular) and 2021_FN_Q5 (the pronoun test). |
+| "Homophones and commonly confused pairs" | Confirmed as asked three times: 2022_FN_Q1 (fare, fair), 2018_FN_Q01 (their, they're, there), 2024_AN_Q1 (fazed against phased and phrased). Keep as a short chapter, not a footnote. |
+| "Phrasal verbs: break down, carry out" | Only 2019_FN_Q2 (breaks down) touches it; keep in the idiom chapter. |
+| "Instructions" (named in the brochure) | **Not covered by the review and no PYQ asks it.** Add one lesson on following written instructions (order of steps, conditions, exceptions), tagged [SHOULD]. |
+| "Verbal analogies" (named in the brochure) | Asked, but the bank files them under Analytical (2026_AN_Q6, 2025_AN_Q2, 2024_FN_Q6, 2021_AN_Q3, 2020_FN_Q8, 2019_FN_Q4, 2021_FN_Q7): cross-link, do not duplicate. |
+
+### 6.2 Keys re-solved (all 33 agree with the bank)
+- **Grammar and usage:** 2025_FN_Q1 (a younger, a university [/j/], an honorable [silent h]) key A; 2023_FN_Q1 (nearly missed) key B; 2021_AN_Q4 (as well as) key A; 2020_FN_Q2 (within six months, for the last three weeks) key D; 2019_FN_Q2 (a single total, so "breaks down") key C; 2017_FN_Q03 (past sequence: wished) key C; 2017_FN_Q04 (besides money) key D; 2017_AN_Q03 (adjective then enough) key B; 2021_FN_Q5 ((i) correct, (ii) ambiguous pronoun) key C; 2022_FN_Q1 (fare, fair) key D; 2018_FN_Q01 (They're bringing their books from there) key B.
+- **Vocabulary and context:** 2026_FN_Q1 (antagonist) key B; 2026_AN_Q1 (accelerate) key A; 2025_FN_Q2 (myopic means shortsighted) key B; 2025_AN_Q1 ("despite hesitation... never wavered" needs resolve) key C; 2024_AN_Q1 (bothered, fazed, daunted) key C; 2020_FN_Q7 ("but" contrasts, so extremely poor) key A; 2018_FN_Q02 ("typically organized ones" contrasts with meandering) key A; 2017_AN_Q04 (yielding and resistant are opposites) key D; 2019_FN_Q5 (revolves around the fulcrum) key A; 2024_FN_Q3 (down, out, for, on) key C.
+- **Sequencing:** 2024_AN_Q7 (S collision, P energy and heat, R cooling and carbon dioxide, Q the conclusion) key C; 2023_FN_Q8 (bags heavy, then climb, then the terrace, then the man) key D.
+- **Reading comprehension:** 2026_FN_Q6 (always is false, probability assignment is stated) key B; 2025_FN_Q6 (the infant of the sword is quoted) key C; 2022_FN_Q6 (good culture: metrics help) key B; 2021_FN_Q6 (sidestep means superficial) key D; 2021_AN_Q2 (clear effect on exercise, mixed effect on learning) key C; 2020_FN_Q9 key D; 2020_FN_Q1 (destination-based, so tax at usage) key D; 2019_FN_Q10 (failure of the state) key B; 2017_FN_Q06 (nationalist filter) key B; 2017_AN_Q08 (seemingly marks doubt about urgency) key B.
+No new key defects.
+
+### 6.3 Verified gaps for the plan
+| # | Gap | Tag | Anchor |
+|---|---|---|---|
+| 1 | Articles by sound (a university, an honest man, an MBA) and the zero article | CORE | 2025_FN_Q1 |
+| 2 | Subject-verb agreement: single total ("expenditure ... breaks down"), "everybody", intervening phrases | CORE | 2019_FN_Q2, 2021_FN_Q5 |
+| 3 | Pronoun reference: one pronoun with two possible antecedents | CORE | 2021_FN_Q5 |
+| 4 | Time prepositions (within, for, since, in) | CORE | 2020_FN_Q2 |
+| 5 | Besides against beside; adverb placement (enough after the adjective); near against nearly | CORE | 2017_FN_Q04, 2017_AN_Q03, 2023_FN_Q1 |
+| 6 | Comparison structure (as well as, as ... as) | CORE | 2021_AN_Q4 |
+| 7 | Homophones and look-alikes (fare/fair, their/there/they're, fazed/phased/phrased, resolve/revolve) | CORE | 2022_FN_Q1, 2018_FN_Q01, 2024_AN_Q1, 2025_AN_Q1 |
+| 8 | Contrast and cause signals in a sentence (despite, but, typically) | CORE | 2025_AN_Q1, 2020_FN_Q7, 2018_FN_Q02 |
+| 9 | Synonym, antonym and "not synonyms" with intensity ladders | CORE | 2026_FN_Q1, 2026_AN_Q1, 2025_FN_Q2, 2017_AN_Q04, 2024_AN_Q1 |
+| 10 | Idioms in a group (head down, heading out, head for, head on shoulders) | GATE+ | 2024_FN_Q3 |
+| 11 | RC: stated against inferred against assumed; qualifier scale (always, all, never are false triggers); passage-scope check | CORE | ten passage questions |
+| 12 | RC: author's attitude by one word (seemingly, sidestep) | GATE+ | 2017_AN_Q08, 2021_FN_Q6 |
+| 13 | Parajumble: anchors (cause then effect, chronology, noun then pronoun, "thus" last) | CORE | 2024_AN_Q7, 2023_FN_Q8 |
+| 14 | Tense sequence after a past event | CORE | 2017_FN_Q03 |
+| 15 | Following written instructions (steps, conditions, exceptions) | SHOULD | named in the brochure, no PYQ |
+| 16 | Word groups: odd one out, same family | SHOULD | named in the brochure; 2017_AN_Q04 is the nearest |
+| 17 | Verbal deduction: the passage-to-conclusion move (shared with Analytical) | CORE | 2022_FN_Q6, 2021_AN_Q2 |
+| 18 | Idiom dictionaries beyond the body-part group, essay or précis writing, formal letter format | BEYOND | no PYQ |
+
+### 6.4 PYQ coverage
+All 33 PYQs map to a chapter in section 3: chapter 9 (RC) 10, chapter 7 (vocabulary) 8, chapter 6 (tenses, voice, pronouns) 4, chapter 5 (agreement) 2, chapter 3 (prepositions) 3, chapters 1, 2, 4, 10, 11 the rest. No question falls outside the plan.
+
+### 6.5 Rejected
+Poetry analysis, the full English phonetic alphabet, and register or dialect study: no PYQ and not in the brochure line.

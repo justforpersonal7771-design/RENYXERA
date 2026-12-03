@@ -35,7 +35,54 @@ Official line: *Propositional and first order logic. Sets, relations, functions,
 **9 · Previous-year practice**.
 
 ## 5. Next steps
-1. Correct 2021_FN_Q27 and 2022_FN_Q51 in the bank; add the wording notes above.
+1. ~~Correct 2021_FN_Q27 and 2022_FN_Q51 in the bank~~ Done (migration 0067 and the bank JSON: S1 ends in q, option C reads 5·2^n); the wording notes above are still to add to the lessons.
 2. Restore the three figures (owner).
 3. Do not reuse Gemini's difficulty tally.
 4. Tag the 75 PYQs to lessons; pilot logic and graph theory.
+
+
+## 6. Second full pass (3 Dec 2026)
+Both reviews were re-read line by line, the book (`dm-logic`, `dm-sets`, `dm-graph`, `dm-count`, `dm-more`, `dm-more2`, `dm-pyq-a`, `dm-pyq-b`) was searched with about 100 loose patterns, and the 75 DM PYQs were listed from the bank.
+
+### 6.1 Reviewer statements checked
+| Statement | Verdict |
+|---|---|
+| Both: 2021_FN_Q27 prints `-> p`, official is `-> q` | **Fixed** (migration 0067; the bank now prints `-> q` and key B). Gemini also says the key was "wrong"; it was the text that was wrong. ChatGPT's source check (official paper Q.7 and key B) agrees. |
+| ChatGPT: 2022_FN_Q51 `5.2^n` | Fixed (migration 0067). |
+| Both: 2019_FN_Q12 has two accepted keys | Both kept (C: 1, D: (n-1)!/2). The lesson must explain the labelled against unlabelled reading. |
+| ChatGPT: 2018_FN_Q29, 2019_FN_Q54, 2020_FN_Q52, 2017_FN_Q55 need wording notes | Already in section 2; carry them into the lessons. |
+| Gemini: difficulty tally 31 Hard | Wrong; the bank has 33 Hard (section 1). Not reused. |
+| Gemini: restore three figures (2024_AN_Q63, 2022_FN_Q50, 2018_FN_Q28) | Stale; the images exist and 2018_FN_Q28 and 2022_FN_Q50 were checked on 29 Nov. 2024_AN_Q63 is a NAT question (answer 2) whose graph is in the image; the image exists and the key was checked from the picture on 3 Dec: eight vertices on an octagon, every edge joins positions that differ by 1 or 3 (odd), so the graph is bipartite (K4,4) and the chromatic number 2 is correct. |
+| ChatGPT: distributive and complemented lattices may be out of scope | The book has 37 hits; the PYQs 2025_AN_Q42 and 2017_AN_Q28 test them. Stay in. |
+| Gemini: split graph theory into 06A and 06B | Adopted in section 4. |
+| ChatGPT: domain must be printed above every predicate question | Valid; add as a house rule in the logic lessons (15 hits today, many solutions do not state it). |
+
+### 6.2 Coverage confirmed (hits across `dm*.ts`)
+squarefree 13, GCD 26, Fermat and modular 11, only-if and unless 20, normal forms 21, resolution 18, functional completeness 9, exactly-one 24, countability 23, quotient and partitions 23, surjections and Stirling 40, Hasse 16, lattice 51, distributive and complemented 37, Boolean algebra 28, monoids 18, Lagrange 16, cyclic 37, homomorphism and isomorphism 42, planar 57, Hamilton 17, Euler 18, Petersen 8, vertex cover and independent set 13, matching 80, colouring 39, bipartite 31, bridges and cut vertices 19, derangements 15, partitions 14, pigeonhole 18, characteristic roots 9, repeated root 7, generating functions 23, Catalan 11, Fibonacci path matchings 12. All present.
+
+### 6.3 Verified gaps
+| # | Gap | Evidence | Tag | Action |
+|---|---|---|---|---|
+| 1 | Conjugacy in groups | 0 hits; 2019_FN_Q35 | GATE+ | Add a short section: definition, conjugacy classes, abelian groups have singleton classes |
+| 2 | Arborescences and counting parent choices in a DAG | 0 hits; 2022_FN_Q58 | GATE+ | Add the "each non-root vertex picks one parent" product rule with the 5-node example |
+| 3 | Adjacency matrix inverse and A squared equals I | 0 hits for the pattern; 2024_AN_Q15, 2021_FN_Q35 | GATE+ | Add "A^2 = I iff every vertex has degree 1" with a perfect-matching figure; matrix powers have only 8 hits |
+| 4 | Disjoint spanning trees and the edge-count bound | 1 hit; 2026_AN_Q36 | GATE+ | One worked example on K5 with the 2(n-1) <= n(n-1)/2 test |
+| 5 | Prenex normal form | 0 hits | SHOULD | Short lesson with the free-variable pulling rule (2020_FN_Q46 uses it) |
+| 6 | Finite model property for exists-star forall-star sentences | 5 weak hits; 2018_FN_Q38 | GATE+ | Add the witness-shrinking argument with a seven-element example |
+| 7 | OGF odd-term extraction and shift tricks | 0 hits for extraction; 2022_FN_Q36 | GATE+ | Add the (f(x) - f(-x))/2 filter on the OGF identity card |
+| 8 | Initial-condition cancellation of a dominant characteristic root | 0 hits for "initial condition"; 2024_AN_Q20 | GATE+ | State the trap and show one example where the dominant root drops out |
+| 9 | Josephus or binary-rotation recurrences | 1 hit; 2022_FN_Q51 | GATE+ | Add the f(n) bit-rotation view with a table of f(1) to f(10) |
+| 10 | Divisibility over negative divisors (domain convention) | 0 hits for the convention | GATE+ | Add the "positive divisors only" convention note to the logic chapter (2019_FN_Q54) |
+| 11 | Function-quotient bijection | 1 hit; 2023_FN_Q49 | GATE+ | Add the "f(a1) = f(a2) classes map one to one onto the image" lemma |
+| 12 | Edge colouring and Vizing | 3 hits; 2020_FN_Q53 | GATE+ | Add the chi' is delta or delta + 1 statement and a K4 against K3 example |
+| 13 | Ternary strings with no equal neighbours, adjacency-pair counting | 2 hits; 2025_FN_Q30 | GATE+ | One state-table example |
+| 14 | Falsification method as a named technique | 4 hits | SHOULD | Make it a boxed method with the three-line tautology check |
+| 15 | Pointwise function lattices | 3 hits; 2025_AN_Q42 | SHOULD | One example |
+| 16 | Bridges against cut vertices, connectivity and Menger | 7 hits for connectivity | SHOULD | Keep brief; one PYQ-free note |
+| 17 | Rings and fields | 62 loose hits but mostly the word "ring" in other senses | LATER | Awareness note only |
+
+### 6.4 PYQ coverage
+All 75 DM PYQs map to lessons except where the table above lists a thin spot (rows 1 to 4 and 7 to 13 each correspond to one named PYQ). 2024_AN_Q63 (NAT, answer 2) was verified from the image: the graph is K4,4, bipartite, chromatic number 2. No other key changes found.
+
+### 6.5 Rejected
+Advanced matching theory (Hall and Konig proofs) stays at statement level. Full group theory beyond Lagrange and cyclic groups stays out.

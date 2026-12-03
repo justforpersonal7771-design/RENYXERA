@@ -41,3 +41,36 @@ Official line: *Instruction set and addressing modes. Design of ALU. Design of c
 2. ~~Restore the nine figures~~ Done 29 Nov (checked against the pictures in the app).
 3. Correct the difficulty tallies if Gemini's table is reused anywhere.
 4. Tag the 72 PYQs to lessons and pilot the cache chapter first (largest mark share).
+
+
+## 6. Second full pass (3 Dec 2026)
+Both reviews were re-read line by line, the book (`coa-a` to `coa-f`, `coa-v2-o0` to `o7`) was searched with loose patterns, and all 72 COA PYQs were listed from the bank.
+
+### 6.1 Reviewer statements checked
+| Statement | Verdict |
+|---|---|
+| ChatGPT: 2023_FN_Q64 "19 needs a zero-byte block, under-specified" | Wrong. Already settled on 29 Nov: key 19 stands, the stem carries the block size. Not a defect. |
+| ChatGPT: 2020_FN_Q27 accepted values 13.3 and 13.5 are a FACT-DOUBT | Already recorded: both AMAT readings are accepted by design. Teach both and say which the question uses. |
+| Gemini and ChatGPT: 2026_FN_Q38 prints K = 2^k | Already a recorded defect (stem fix queued). |
+| Gemini: "Booth, microprogrammed, hardwired, DRAM refresh, cycle stealing are missing" | False for the current book: Booth 37 hits, hardwired 32, microprogrammed 29, refresh 46, cycle stealing 28, daisy chain 39. The reviewers saw only the v0 contents list. |
+| Gemini: "Chapter 00 on Hz and ns, hex, endianness, byte against word" | Satisfied by O0; endianness has 19 hits. Only word-addressable wording is thin (see 6.3). |
+| ChatGPT: nine figures missing | Done 29 Nov. |
+| Gemini: "Cache is 41% of COA marks" | Bank fact (47 of 115), usable as a bank statement only. |
+
+### 6.2 Verified gaps (each searched with 3 patterns)
+| # | Gap | Evidence | Tag | Action |
+|---|---|---|---|---|
+| 1 | Inclusive and exclusive L1/L2, back-invalidation | "inclusi" 0 hits in the book; 2021_AN_Q39 states an inclusive hierarchy; 2026_FN_Q54 turns on page eviction invalidating cache lines | LEGACY-ASKED | Add a short section to the cache chapter: inclusive, exclusive, NINE; what a write-through L1 over a write-back L2 does; the invalidation wire |
+| 2 | Write-policy pairing as a statement trap | 2021_AN_Q39 S2 ("write allocate must go with write-through") and 2022_FN_Q24, 2024_FN_Q41 | CORE | Add a 2 by 2 table plus three false-pairing statements to the write-policy lesson, with the reason each pairing is only customary |
+| 3 | Critical-word-first and early restart | 0 hits for critical word; only the burst lesson mentions row buffers; 2020_FN_Q27 and 2019_FN_Q60 use block transfer time | GATE+ | One worked example: miss penalty with and without critical word first |
+| 4 | Carry-lookahead gate-delay arithmetic | 2 to 3 hits; the lesson explains the idea but few timing examples | SHOULD | Add G and P definitions, a 4-bit lookahead delay count against ripple, one NAT |
+| 5 | Sign extension and zero extension in immediates | 1 hit; 2017_FN_Q60 and 2024_AN_Q43 depend on a signed offset field | GATE+ | Add a boxed rule and one example next to PC-relative |
+| 6 | Word-addressable memory in tag and offset splits | "word.addressable" 0 hits (10 for "addressable") | GATE+ | State both conventions in the address-split lesson; 2026_FN_Q38, 2018_FN_Q44 and 2025_FN_Q36 use word or byte units |
+| 7 | Status word (PSW) saved in the interrupt sequence | 1 hit; 2025_FN_Q11 and 2018_FN_Q19 list the steps | SHOULD | Add PSW to the ordered interrupt sequence figure |
+| 8 | CPI with stalls from an instruction mix | 139 hits, covered | none | Already satisfied (ChatGPT's FACT-DOUBT 49) |
+
+### 6.3 Rejected or narrowed
+Division algorithms stay [BEYOND] (no PYQ in 72). Nested-interrupt masking stays [SHOULD] (12 hits already). Disk geometry stays in OS. Cache-coherence and out-of-order stay out of scope.
+
+### 6.4 PYQ coverage
+All 72 COA PYQs map to existing lessons except the points in 6.2 rows 1, 2, 3 and 5. No new key defects were found; the 29 Nov key checks stand.

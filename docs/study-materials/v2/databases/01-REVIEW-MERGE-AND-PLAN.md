@@ -48,3 +48,45 @@ Weights (bank, verified): Transactions/CC 15 q / 23, RA+TRC 13 / 21, SQL 10 / 17
 2. ~~Restore the 14 figures~~ Done 29 Nov: the pictures were already in the app; add them to the review input if a reviewer needs them again.
 3. Add a `source` field and a note for the three assumption-dependent keys (2017_FN_Q39, 2025_AN_Q54, 2025_AN_Q57).
 4. Tag the 72 PYQs to the lessons above, then write a six-lesson pilot (ChatGPT's list: DB0.1, DB1.2, DB5.3, DB6.2, DB7.4, DB8.2).
+
+
+## 6. Second full pass (3 Dec 2026)
+Both reviews were re-read line by line, the book (`db-a` to `db-c`, `db-v2-d0` to `d10`) was searched with about 90 loose patterns, and the 72 DB PYQs were listed from the bank.
+
+### 6.1 Reviewer statements checked
+| Statement | Verdict |
+|---|---|
+| Both: no Chapter 0 on three-schema architecture and data independence | Done: D0 exists (three-schema 7 hits, data independence 8). 2026_AN_Q15 is covered. |
+| Gemini: 2017_FN_Q39 official key D is "formally wrong" (t[DeptId] unbound) | Treated as a convention question, not a key defect. The key stays; the lesson must show the active-domain convention and the strict range-restriction reading side by side. ChatGPT cites the official paper (question 41) which carries the same marker. Owner confirmation stays optional. |
+| ChatGPT: 2025_AN_Q53 and 2023_FN_Q62 are "figure missing" | Already refuted in section 2 (solvable from the printed text: only B; answer 6). |
+| ChatGPT: 2017_FN_Q31 SQL is non-standard | Already recorded; add the corrected equivalent query to the lesson. |
+| ChatGPT: 2022_FN_Q56 `NOT EXIST` | Already recorded as a wording fix (0072 style correction, queue with the next batch). |
+| ChatGPT: 2021_FN_Q45 has two accepted readings (820 and 205) | Both are in the key range by design; the lesson explains the two counting conventions (1200 tuples against 300 distinct value pairs). |
+| Gemini: "16 PYQs have missing images" | Stale; the images exist in the app (29 Nov check). |
+| Gemini: FDs and normal forms in one chapter | Rejected in section 4; they stay split. |
+| ChatGPT: four sources include community sites (GATE Overflow, ExamSide) | Fine for reading, never cited as authority in the book. |
+| ChatGPT: pilot of six lessons with five weak readers | Owner process step; not testable here. |
+
+### 6.2 Coverage confirmed (hits across `db*.ts`)
+weak entity 45, specialisation and ISA 61, outer join 41, division 43, safety and active domain 46, three-valued logic 58, NOT IN 45, HAVING 44, EXISTS 42, Armstrong 11, canonical cover 32, chase 16, dependency preservation 19, synthesis 23, 4NF and MVD 32, B+ 67, hash index 33, recoverability 62, cascadeless 37, view serializability 20, blind write 11, precedence graph 33, 2PL 62, Thomas 39, wait-die and wound-wait 29, isolation levels 12, multiple granularity 8, checkpoint 24, WAL 56, undo and redo 44. ChatGPT's proposed finer points (set against bag, referential actions, minimal cover, B+ deletion) are all present.
+
+### 6.3 Verified gaps
+| # | Gap | Evidence | Tag | Action |
+|---|---|---|---|---|
+| 1 | Spanned against unspanned records in blocking factor | "spanned" 2 hits; BFR itself has 16 | GATE+ | Add the spanned formula (records may straddle blocks, no wasted space) beside floor(B/R); one NAT in each form |
+| 2 | Lock upgrade and the upgrade deadlock (two readers both asking for X) | 1 hit | GATE+ | Add to the 2PL lesson with the two-transaction timeline; 2024_AN_Q31(D) turns on deadlock under 2PL |
+| 3 | Commit dependency and the read-from relation as the test for recoverability | 2 hits for commit order | GATE+ | State the read-from definition and the commit-order test before the recoverable, cascadeless and strict onion; 2025_FN_Q15 and 2021_AN_Q34 use it |
+| 4 | Self-join patterns (not minimum, at least k items) | self-join 6 hits | GATE+ | Add the "k-1 cross products" counting rule and the "everyone except the minimum" rewrite; 2024_AN_Q59 and 2021_FN_Q53 |
+| 5 | Ternary relationships and their mapping to tables | 5 hits | SHOULD | One ER-to-tables example with a ternary diamond and its key |
+| 6 | CREATE INDEX and where an SQL index meets the indexing chapter | 2 hits | SHOULD | One paragraph bridging SQL to the B+ chapter |
+| 7 | Triggers, assertions and CHECK | 8 hits | SHOULD | Keep brief; no PYQ in 72 |
+| 8 | Shadow paging | 1 hit | BEYOND | Keep as a one-line note under recovery |
+| 9 | Embedded SQL and cursors | 0 hits | BEYOND | Not in the official line; one-line note only |
+| 10 | 5NF and join dependency | 4 hits | BEYOND | Keep as the existing short note |
+| 11 | TRC safety convention for 2017_FN_Q39 | 4 hits on range restriction | CORE | Make sure the lesson shows the strict and the textbook reading and states which one the key follows |
+
+### 6.4 PYQ coverage
+All 72 DB PYQs map to lessons. Items that rest on a stated convention and so need the convention printed in the solution: 2017_FN_Q39 (active domain), 2025_AN_Q54 (set semantics), 2025_AN_Q57 (copy-up against push-up), 2021_FN_Q45 (two counts). No key changes found.
+
+### 6.5 Rejected
+ChatGPT's "30 Forge questions are missing from the input" is a review-input artefact, not a book gap. Distributed databases, NoSQL and data warehousing stay out (not in the official line).

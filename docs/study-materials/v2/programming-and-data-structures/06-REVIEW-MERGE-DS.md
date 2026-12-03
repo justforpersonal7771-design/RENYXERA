@@ -46,3 +46,33 @@ Two replies: `gemini-ds.md` (G) and `chatgpt-GATE_C_AND_DATA_STRUCTURES_MASTER_R
 - **Diagram kinds** `BITS`, `HEAP`, `HASHTABLE`, `QUEUE_RING` (G): accepted (listed in `04` §2); added to the engine to-do list.
 - **ChatGPT's 18 per lesson** (6+6+4+2): I chose 20; the difference is small. Say if you want 18.
 - **Hard claims about GATE frequency**: none made.
+
+## 6. Second full pass (3 Dec 2026): every line of both reviews, checked against the written book and the 42 DS PYQs
+
+Read in full: Gemini DS (Parts 1, 3 with its 7 gap blocks, Part 4 with 43 diagrams, fact-doubt rows 13, 28, 30, 37, 39, 45) and the ChatGPT master review (3.4 audit table of 45 rows, scope table, diagram table 4.2, fact-doubt rows 102 to 168). Method: each claim grepped in `content/study/CS/pds-d*.ts`, `pds-ds.ts`, `pds-e.ts` (600 KB); every one of the 42 DS PYQs matched to a chapter.
+
+### 6.1 PYQ coverage (42 questions, 2017 to 2026)
+Heap index of the maximum and height of a heap of n keys; height of a full binary tree; BST built from a sequence, complete BST from 1 to 15, traversal conversions (pre to post, in plus post), leaf property of a BST; linked-list code reading (count nodes, join, remove common nodes, reverse, sorted insert); circular queue with two pointers; queue and stack operation sequences (including capacity-limited, two-stack and two-queue puzzles); stack augmented to return a maximum; meld cost of P/Q/R structures; AVL insertion of n squared keys; range reporting in a balanced BST; counting min-heaps; max-heap validity; priority-queue Extract-Max. **All matched to chapters. None uncovered.**
+
+### 6.2 Reviewer claims already satisfied in the written book
+Valid BST search-path interval rule, tombstone deletion, `Node **head` trap, tail pointer cost note, edge-based versus node-based height (118 mentions), "other books call it" naming warning, b-tree order definitions (35 mentions), open versus chaining probe formulas, Catalan counts, amortised doubling, dynamic-array resize, circular-queue conventions, build-heap versus repeated insert, heap counting recurrence, DFS edge types, union-find with path compression, AVL N(h) base cases and rotation counts, two stacks as a queue, sparse triplets, level order, BST deletion with successor and predecessor.
+
+### 6.3 Verified gaps (zero or one hit): to add
+| # | Gap | Source | Where to add | Tag |
+|---|---|---|---|---|
+| 1 | Traversal-equality theorems (Pre = In, Pre = Post, In = Post, Pre = reverse Post) and the count of trees sharing one pre plus post pair (2 to the k) | Gemini Part 3 item 2 | D6 | [GATE+] |
+| 2 | Hashing probability: collision probability 1/m, expected collisions n(n-1)/2m, expected empty buckets, birthday product | Gemini Part 3 item 5 | D12 | [GATE+] |
+| 3 | Double hashing validity (second hash never 0, coprime to table size) | Gemini Part 3 item 5; ChatGPT row 147 | D12 | [CORE] |
+| 4 | Directed cycle detection with the three DFS states named (unvisited, on stack, done), and why undirected needs only the parent check | Gemini Part 3 item 6, diagram 41 | D13 | [CORE] |
+| 5 | Prefix evaluation: first popped item is the **left** operand; reversing the input for infix to prefix flips associativity | Gemini Part 3 item 7, diagram 15 | D4 | [CORE] |
+| 6 | Short-circuit guard `p && p->next` in list loops | Gemini Part 3 item 7 | D3 | [CORE] |
+| 7 | Toeplitz matrix storage (index formula; only 2n-1 distinct values are stored) next to triangular and tridiagonal | Gemini Part 3 item 4 | D2 | [GATE+] |
+| 8 | Stack built from queues (one line plus a picture), the only direction missing | Gemini diagram order fix 3 | D5 | [SHOULD] |
+| 9 | Planar graph facts (v - e + f = 2, e <= 3v - 6) and bipartite maximum edges: owner is Discrete Mathematics; D13 should link to it, not repeat | Gemini Part 3 item 6 | cross-link | [BEYOND] here |
+| 10 | Splay, Fenwick and segment trees: absent on purpose ([BEYOND], scope decision in section 3). Keep absent. | ChatGPT scope table | none | [BEYOND] |
+
+### 6.4 Reviewer claims narrowed or rejected on this pass
+- "Gap: D1 asymptotic prerequisite module": exists (the maths chapter before arrays); no change.
+- "AVL only as an extension": AVL stays in as [SHOULD] because a GATE 2020 question asks the insertion cost of n squared keys into an AVL tree.
+- B and B+ remain a bridge here, with full teaching in Databases.
+- ChatGPT's frequency policy: counts may be stated only for our 42 DS PYQs.
