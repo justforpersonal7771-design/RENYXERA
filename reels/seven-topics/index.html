@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --bg:#070716; --ink:#F4F6FF; --mute:#BAC2E2; --blue:#0a5ff2; --cyan:#06c2fb; --mag:#dd42fb; --card:#F6F8FF; --navy:#16123a; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+      #root { position:absolute; inset:0; background:var(--bg); color:var(--ink); font-family:"Poppins",sans-serif; overflow:hidden; }
+      #glow1 { position:absolute; left:-200px; top:-100px; width:1000px; height:1000px; border-radius:50%; background:radial-gradient(circle, rgba(10,95,242,.55), rgba(10,95,242,0) 65%); }
+      #glow2 { position:absolute; right:-300px; top:900px; width:900px; height:900px; border-radius:50%; background:radial-gradient(circle, rgba(221,66,251,.28), rgba(221,66,251,0) 65%); }
+      #ghost { position:absolute; left:0; width:1080px; top:1500px; text-align:center; font-weight:800; font-size:200px; letter-spacing:-0.04em; color:transparent; -webkit-text-stroke:3px rgba(255,255,255,.07); }
+      #top { position:absolute; left:100px; width:850px; top:300px; height:60px; }
+      #top .tag { position:absolute; left:0; top:12px; font-family:"Space Mono",monospace; font-weight:700; font-size:28px; letter-spacing:.06em; color:var(--mute); }
+      #top .brand { position:absolute; right:0; top:0; display:flex; align-items:center; gap:14px; }
+      #top .brand img { height:56px; width:auto; }
+      #top .brand b { font-family:"Archivo Black",sans-serif; font-weight:400; font-size:34px; letter-spacing:.04em; }
+      .blk { position:absolute; left:100px; width:850px; }
+      #i7 { top:400px; font-weight:800; font-size:380px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#fff,#7fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      #i7 small { font-size:96px; letter-spacing:-0.02em; margin-left:24px; font-weight:700; -webkit-text-fill-color:var(--ink); }
+      #isub { top:800px; font-weight:700; font-size:46px; line-height:1.25; }
+      #isub em, .cap em { font-family:"Playfair Display",serif; font-style:italic; font-weight:600; color:var(--cyan); }
+      #chips { top:940px; display:flex; gap:10px; }
+      .chip { position:relative; width:76px; height:76px; border-radius:18px; background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; }
+      .chip span { position:relative; font-weight:800; font-size:30px; }
+      .chip .on { position:absolute; inset:-2px; border-radius:18px; background:linear-gradient(135deg,var(--cyan),var(--blue)); opacity:0; }
+      #btitle { top:380px; font-weight:800; font-size:76px; letter-spacing:-0.03em; line-height:1; }
+      #bsub { top:272px; }
+      #bsub2 { top:305px; }
+      .row { position:absolute; left:100px; width:850px; height:76px; border-radius:20px; background:rgba(255,255,255,.045); border:2px solid rgba(255,255,255,.09); overflow:hidden; }
+      .row .hl { position:absolute; inset:-2px; border-radius:20px; border:3px solid var(--cyan); box-shadow:0 0 36px rgba(6,194,251,.55); opacity:0; }
+      .row .hid, .row .real { position:absolute; inset:0; display:flex; align-items:center; padding:0 22px; gap:18px; }
+      .rk { font-family:"Space Mono",monospace; font-weight:700; font-size:30px; color:var(--mute); width:54px; }
+      .hid .q { font-weight:800; font-size:36px; letter-spacing:.2em; color:rgba(255,255,255,.35); }
+      .real { opacity:0; }
+      .nm { font-weight:700; font-size:36px; white-space:nowrap; }
+      .tg { font-family:"Space Mono",monospace; font-weight:700; font-size:28px; color:var(--mute); }
+      .ct { margin-left:auto; font-weight:800; font-size:46px; }
+      .bar { position:absolute; left:22px; right:22px; bottom:7px; height:7px; border-radius:4px; background:rgba(255,255,255,.1); }
+      .bar span { position:absolute; left:0; top:0; bottom:0; width:100%; border-radius:4px; background:linear-gradient(90deg,var(--cyan),var(--blue),var(--mag)); transform-origin:left center; transform:scaleX(0); }
+      #big176 { top:400px; font-weight:800; font-size:340px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#fff,#7fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      #s176 { top:760px; font-weight:700; font-size:50px; }
+      #track { top:860px; height:30px; border-radius:15px; background:rgba(255,255,255,.1); overflow:hidden; }
+      #track span { position:absolute; left:0; top:0; bottom:0; width:100%; border-radius:15px; background:linear-gradient(90deg,var(--cyan),var(--mag)); transform-origin:left center; transform:scaleX(0); }
+      #tlab { top:915px; font-weight:700; font-size:40px; color:var(--mute); }
+      #tlab b { color:var(--ink); }
+      #stamp { left:130px; top:985px; width:790px; text-align:center; font-weight:800; font-size:70px; letter-spacing:.01em; color:var(--mag); border:7px solid var(--mag); border-radius:18px; padding:8px 0; background:rgba(221,66,251,.1); transform:rotate(-4deg); }
+      #card { top:380px; background:var(--card); color:var(--navy); border-radius:40px; padding:46px 46px 40px; box-shadow:0 30px 80px rgba(6,194,251,.25); }
+      #card .badge { position:absolute; right:36px; top:34px; background:var(--navy); color:#fff; font-weight:800; font-size:28px; padding:8px 18px; border-radius:14px; }
+      #card h2 { font-weight:800; font-size:62px; letter-spacing:-0.03em; margin-top:34px; }
+      #card p { font-weight:600; font-size:38px; line-height:1.35; margin-top:16px; opacity:.85; }
+      #card .field { margin-top:30px; background:var(--navy); border-radius:26px; height:96px; display:flex; align-items:center; padding:0 18px 0 24px; gap:16px; }
+      #card .av { width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),var(--mag)); }
+      #card .typed { color:#fff; font-weight:700; font-size:44px; flex:1; letter-spacing:.02em; }
+      #card .typed i { font-style:normal; opacity:0; }
+      #card .post { background:var(--blue); color:#fff; font-weight:800; font-size:34px; padding:16px 30px; border-radius:18px; }
+      #cbrand { top:1010px; display:flex; align-items:center; gap:20px; }
+      #cbrand img { height:84px; width:auto; }
+      #cbrand b { font-family:"Archivo Black",sans-serif; font-weight:400; font-size:52px; letter-spacing:.04em; }
+      .cap { position:absolute; left:0; width:1080px; top:1160px; text-align:center; }
+      .cap span { display:inline-block; background:rgba(18,20,48,.88); border:2px solid rgba(255,255,255,.14); border-radius:26px; padding:16px 34px; font-weight:600; font-size:48px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.6" data-width="1080" data-height="1920">
+      <div id="glow1"></div><div id="glow2"></div>
+      <div id="ghost">2017–2026</div>
+
+      <div id="top" class="clip" data-start="0" data-duration="29.6" data-track-index="2">
+        <div class="tag">GATE CS · 2017–2026</div>
+        <div class="brand"><img src="assets/mark.png" alt=""/><b>RENYXERA</b></div>
+      </div>
+
+      <div id="i7" class="blk clip" data-start="0" data-duration="3.4" data-track-index="3">7<small>topics</small></div>
+      <div id="isub" class="blk clip" data-start="0" data-duration="3.4" data-track-index="4">Har ek, 10 mein se <em>10 saal</em> aaya.</div>
+      <div id="chips" class="blk clip" data-start="0" data-duration="3.4" data-track-index="5"><div class="chip"><div class="on" id="k0"></div><span>17</span></div><div class="chip"><div class="on" id="k1"></div><span>18</span></div><div class="chip"><div class="on" id="k2"></div><span>19</span></div><div class="chip"><div class="on" id="k3"></div><span>20</span></div><div class="chip"><div class="on" id="k4"></div><span>21</span></div><div class="chip"><div class="on" id="k5"></div><span>22</span></div><div class="chip"><div class="on" id="k6"></div><span>23</span></div><div class="chip"><div class="on" id="k7"></div><span>24</span></div><div class="chip"><div class="on" id="k8"></div><span>25</span></div><div class="chip"><div class="on" id="k9"></div><span>26</span></div></div>
+
+      <div id="board" class="clip" data-start="3.4" data-duration="13.6" data-track-index="3" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
+        <div id="btitle" class="blk">Sabse pakke 7 topics</div>
+      <div id="r1" class="row" style="top:470px">
+        <div class="hl"></div>
+        <div class="hid"><span class="rk">#1</span><span class="q">? ? ?</span></div>
+        <div class="real"><span class="rk">#1</span><span class="nm">Parsing: LL, LR, LALR</span><span class="tg">Compiler</span><span class="ct" id="c1">0</span></div>
+        <div class="bar"><span id="b1"></span></div>
+      </div>
+      <div id="r2" class="row" style="top:556px">
+        <div class="hl"></div>
+        <div class="hid"><span class="rk">#2</span><span class="q">? ? ?</span></div>
+        <div class="real"><span class="rk">#2</span><span class="nm">Cache mapping</span><span class="tg">COA</span><span class="ct" id="c2">0</span></div>
+        <div class="bar"><span id="b2"></span></div>
+      </div>
+      <div id="r3" class="row" style="top:642px">
+        <div class="hl"></div>
+        <div class="hid"><span class="rk">#3</span><span class="q">? ? ?</span></div>
+        <div class="real"><span class="rk">#3</span><span class="nm">Finite automata</span><span class="tg">TOC</span><span class="ct" id="c3">0</span></div>
+        <div class="bar"><span id="b3"></span></div>
+      </div>
+      <div id="r4" class="row" style="top:728px">
+        <div class="hl"></div>
+        <div class="hid"><span class="rk">#4</span><span class="q">? ? ?</span></div>
+        <div class="real"><span class="rk">#4</span><span class="nm">Number representation</span><span class="tg">DL</span><span class="ct" id="c4">0</span></div>
+        <div class="bar"><span id="b4"></span></div>
+      </div>
+      <div id="r5" class="row" style="top:814px">
+        <div class="hl"></div>
+        <div class="hid"><span class="rk">#5</span><span class="q">? ? ?</span></div>
+        <div class="real"><span class="rk">#5</span><span class="nm">CFL aur pumping lemma</span><span class="tg">TOC</span><span class="ct" id="c5">0</span></div>
+        <div class="bar"><span id="b5"></span></div>
+      </div>
+      <div id="r6" class="row" style="top:900px">
+        <div class="hl"></div>
+        <div class="hid"><span class="rk">#6</span><span class="q">? ? ?</span></div>
+        <div class="real"><span class="rk">#6</span><span class="nm">BST aur heaps</span><span class="tg">DS</span><span class="ct" id="c6">0</span></div>
+        <div class="bar"><span id="b6"></span></div>
+      </div>
+      <div id="r7" class="row" style="top:986px">
+        <div class="hl"></div>
+        <div class="hid"><span class="rk">#7</span><span class="q">? ? ?</span></div>
+        <div class="real"><span class="rk">#7</span><span class="nm">Paging aur virtual memory</span><span class="tg">OS</span><span class="ct" id="c7">0</span></div>
+        <div class="bar"><span id="b7"></span></div>
+      </div>
+      </div>
+
+      <div id="big176" class="blk clip" data-start="17" data-duration="7.1" data-track-index="3"><span id="n176">0</span></div>
+      <div id="s176" class="blk clip" data-start="17" data-duration="7.1" data-track-index="4">sawaal, sirf in 7 topics se.</div>
+      <div id="track" class="blk clip" data-start="17" data-duration="7.1" data-track-index="5"><span id="tfill"></span></div>
+      <div id="tlab" class="blk clip" data-start="17" data-duration="7.1" data-track-index="6"><b>1500 marks</b> mein se <b>272</b> marks</div>
+      <div id="stamp" class="clip" data-start="20.7" data-duration="3.4" data-track-index="7" style="position:absolute">SKIP MAT KARNA</div>
+
+      <div id="card" class="blk clip" data-start="24.1" data-duration="5.5" data-track-index="3">
+        <div class="badge">SAVE KARO</div>
+        <h2>Ye list save karo.</h2>
+        <p>In 7 topics ke saare GATE PYQs RENYXERA pe free practice karo.</p>
+        <div class="field"><div class="av"></div><div class="typed"><i>P</i><i>Y</i><i>Q</i></div><div class="post" id="post">Post</div></div>
+      </div>
+      <div id="cbrand" class="blk clip" data-start="25.0" data-duration="4.6" data-track-index="4"><img src="assets/mark.png" alt=""/><b>RENYXERA</b></div>
+
+      <div id="cap0" class="cap clip" data-start="0.20" data-duration="1.50" data-track-index="9"><span>Sirf <em>7</em> topics.</span></div>
+      <div id="cap1" class="cap clip" data-start="1.70" data-duration="1.60" data-track-index="9"><span>Har saal aaye.</span></div>
+      <div id="cap2" class="cap clip" data-start="3.50" data-duration="1.70" data-track-index="9"><span>Seven: <em>Paging</em> aur VM.</span></div>
+      <div id="cap3" class="cap clip" data-start="5.30" data-duration="1.70" data-track-index="9"><span>Six: <em>BST</em> aur heaps.</span></div>
+      <div id="cap4" class="cap clip" data-start="7.10" data-duration="1.70" data-track-index="9"><span>Five: <em>CFL</em>, pumping lemma.</span></div>
+      <div id="cap5" class="cap clip" data-start="8.90" data-duration="1.70" data-track-index="9"><span>Four: <em>Number</em> representation.</span></div>
+      <div id="cap6" class="cap clip" data-start="10.70" data-duration="1.70" data-track-index="9"><span>Three: <em>Finite</em> automata.</span></div>
+      <div id="cap7" class="cap clip" data-start="12.50" data-duration="1.70" data-track-index="9"><span>Two: <em>Cache</em> mapping.</span></div>
+      <div id="cap8" class="cap clip" data-start="14.30" data-duration="1.70" data-track-index="9"><span>Aur number one: <em>Parsing.</em></span></div>
+      <div id="cap9" class="cap clip" data-start="17.10" data-duration="1.60" data-track-index="9"><span>Total: <em>176</em> sawaal.</span></div>
+      <div id="cap10" class="cap clip" data-start="18.70" data-duration="1.80" data-track-index="9"><span>1500 mein <em>272</em> marks.</span></div>
+      <div id="cap11" class="cap clip" data-start="20.50" data-duration="1.80" data-track-index="9"><span>Poore paper ka <em>18%</em>.</span></div>
+      <div id="cap12" class="cap clip" data-start="22.30" data-duration="1.80" data-track-index="9"><span>Isliye skip mat karna.</span></div>
+      <div id="cap13" class="cap clip" data-start="24.20" data-duration="1.80" data-track-index="9"><span>Ye list <em>save</em> karo.</span></div>
+      <div id="cap14" class="cap clip" data-start="26.00" data-duration="1.80" data-track-index="9"><span>PYQ practice karni hai?</span></div>
+      <div id="cap15" class="cap clip" data-start="27.80" data-duration="1.70" data-track-index="9"><span>Comment karo <em>PYQ</em>.</span></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const IN = (sel, t, y=40, d=.28) => tl.fromTo(sel, { opacity:0, y:y }, { opacity:1, y:0, duration:d, ease:"power3.out" }, t);
+      // slow ambient drift
+      tl.fromTo("#glow1", { x:0, y:0, scale:1 }, { x:120, y:80, scale:1.15, duration:29.6, ease:"none" }, 0);
+      tl.fromTo("#glow2", { x:0, y:0, scale:1 }, { x:-140, y:-90, scale:1.2, duration:29.6, ease:"none" }, 0);
+      // intro: visible on frame 0
+      tl.fromTo("#i7", { scale:1.12, filter:"blur(10px)" }, { scale:1, filter:"blur(0px)", duration:.5, ease:"power4.out" }, 0);
+      IN("#isub", .35, 30); IN("#chips", .6, 30);
+      for (let i=0;i<10;i++) tl.fromTo("#k"+i, { opacity:0 }, { opacity:1, duration:.12 }, 1.0 + i*.17);
+      tl.to(["#i7","#isub","#chips"], { opacity:0, y:-30, duration:.25, ease:"power2.in" }, 3.1);
+      // board
+      IN("#btitle", 3.5, 30);
+      const rows = [[1,14.20,30],[2,12.40,27],[3,10.60,26],[4,8.80,26],[5,7.00,25],[6,5.20,21],[7,3.40,21]];
+      rows.forEach(([rk,t,n]) => {
+        const r="#r"+rk;
+        IN(r, 3.5 + (rk-1)*.04, 30, .3);
+        tl.to(r+" .hid", { opacity:0, duration:.15 }, t);
+        tl.fromTo(r+" .real", { opacity:0, x:24 }, { opacity:1, x:0, duration:.22, ease:"power3.out" }, t);
+        tl.fromTo(r+" .hl", { opacity:0 }, { opacity:1, duration:.15 }, t);
+        tl.to(r+" .hl", { opacity: rk===1 ? .9 : .25, duration:.5 }, t+.9);
+        tl.fromTo("#b"+rk, { scaleX:0 }, { scaleX:n/30, duration:.8, ease:"power3.out" }, t+.1);
+        const o={v:0};
+        tl.to(o, { v:n, duration:.8, ease:"power2.out", onUpdate:()=>{ document.getElementById("c"+rk).textContent=Math.round(o.v); } }, t+.1);
+      });
+      tl.to("#board", { opacity:0, y:-30, duration:.3, ease:"power2.in" }, 16.7);
+      // payoff
+      const c={v:0};
+      tl.fromTo("#big176", { opacity:0, scale:.9 }, { opacity:1, scale:1, duration:.4, ease:"back.out(1.6)" }, 17.0);
+      tl.to(c, { v:176, duration:1.4, ease:"power2.out", onUpdate:()=>{ document.getElementById("n176").textContent=Math.round(c.v); } }, 17.1);
+      IN("#s176", 17.5, 20); IN("#track", 18.7, 20); IN("#tlab", 18.9, 20);
+      tl.fromTo("#tfill", { scaleX:0 }, { scaleX:.181, duration:1.1, ease:"power3.out" }, 18.8);
+      tl.fromTo("#stamp", { opacity:0, scale:2.4, rotate:-10 }, { opacity:1, scale:1, rotate:-4, duration:.28, ease:"power4.out" }, 20.8);
+      tl.to("#stamp", { x:6, duration:.05, yoyo:true, repeat:3 }, 21.1);
+      // cta
+      IN("#card", 24.15, 60, .4);
+      ["P","Y","Q"].forEach((_,i)=> tl.fromTo("#card .typed i:nth-child("+(i+1)+")", { opacity:0 }, { opacity:1, duration:.05 }, 26.3 + i*.22));
+      tl.fromTo("#post", { scale:1 }, { scale:1.12, duration:.2, yoyo:true, repeat:1, ease:"power2.inOut" }, 27.4);
+      IN("#cbrand", 25.1, 20);
+      // captions
+      document.querySelectorAll(".cap").forEach((el) => {
+        const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+        tl.fromTo("#"+el.id+" span", { opacity:0, y:18, scale:.96 }, { opacity:1, y:0, scale:1, duration:.18, ease:"power3.out" }, s);
+        tl.to("#"+el.id+" span", { opacity:0, duration:.1 }, s + d - .12);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
