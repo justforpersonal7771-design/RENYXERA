@@ -16,6 +16,9 @@ Rule: a chapter is Done only when every gate G1 to G11 in that file is ticked, w
 - [x] **(you)** Decided 4 Dec: official comment-to-DM only, faceless, real human voice-over, Hinglish like the reference reels.
 - [ ] **(you)** Add bio link (doc 04 section 10): https://gate.renyxera.workers.dev/pyq?utm_source=instagram&utm_medium=social&utm_campaign=bio ; read ReplyKaro privacy and verified pages, then tell me before connecting; decide who records the voice (a real person, free, phone).
 - [x] **(you)** Account already Professional.
+- [x] **(me)** Test reel built in HyperFrames (reels/cache-tag-test, 1080x1920, 27.5 s, check passes); week-1 plan of 7 reels in docs/growth/marketing/WEEK-01-REELS-DRAFT-2026-12-04.md; comment-to-DM tools verified (ReplyKaro free 3 automations/1,000 DMs).
+- [ ] **(you)** Send the audio file you obtained and say whose voice/tool it is; read ReplyKaro privacy and verified pages before connecting.
+- [ ] **(me)** Solve and check the 18 chosen questions; build reels 2 to 7; add voice when recorded; calendar entries.
 - [x] **(me)** Vetted video-shotcraft, editar-video, setor-reels, Scenario skills: none installed (reasons in doc 04). Installed: HyperFrames, 13 ig-* skills.
 - [ ] **(me)** Count repeats per subject from our own bank; test render one 9:16 reel with HyperFrames and Roman Hindi captions; draft week-1 (7 reels); add to content/calendar.json; check Meta app permissions for comment-to-DM.
 

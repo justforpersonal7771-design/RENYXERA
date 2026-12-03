@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground:#FFF6E6; --ink:#1B1B2F; --accent:#E8452C; --soft:#F1DFC2; --ok:#1F8A5B; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ground); }
+      #root { position:absolute; inset:0; background:var(--ground); color:var(--ink); font-family:"Poppins",sans-serif; }
+      .sc { position:absolute; left:120px; width:768px; display:block; }
+      .hook { top:430px; font-family:"Archivo Black",sans-serif; font-size:112px; line-height:1.08; letter-spacing:-0.02em; }
+      .hook .acc { color:var(--accent); }
+      .hook small { display:block; font-family:"Poppins",sans-serif; font-weight:700; font-size:40px; letter-spacing:0; margin-top:40px; opacity:.7; }
+      #grid { top:380px; display:grid; grid-template-columns:repeat(5,128px); gap:14px; }
+      .tile { width:128px; height:140px; border-radius:20px; background:var(--soft); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+      .tile b { font-family:"Archivo Black",sans-serif; font-size:34px; }
+      .tile i { font-style:normal; font-weight:700; font-size:28px; opacity:.8; }
+      .tile.on { background:var(--accent); color:#fff; }
+      .tile.miss.on { background:#C9C2B4; color:var(--ink); }
+      #count { top:860px; font-family:"Archivo Black",sans-serif; font-size:130px; letter-spacing:-0.03em; }
+      #count span { color:var(--accent); }
+      #countnote { top:1030px; font-weight:700; font-size:38px; line-height:1.3; }
+      #fhead { top:470px; font-weight:800; font-size:46px; opacity:.75; }
+      #formula { top:560px; font-family:"Space Mono",monospace; font-weight:700; font-size:54px; line-height:1.35; background:var(--ink); color:#fff; border-radius:28px; padding:44px 40px; width:768px; }
+      #formula em { font-style:normal; color:#FFB703; }
+      #fnote { top:900px; font-weight:700; font-size:40px; line-height:1.35; }
+      .q { top:400px; width:768px; background:#fff; border:4px solid var(--ink); border-radius:32px; padding:44px 40px; }
+      .q .tag { font-family:"Archivo Black",sans-serif; font-size:34px; color:var(--accent); }
+      .q .txt { font-weight:700; font-size:42px; line-height:1.3; margin-top:18px; }
+      .q .calc { font-family:"Space Mono",monospace; font-weight:700; font-size:44px; line-height:1.4; margin-top:30px; }
+      .q .ans { font-family:"Archivo Black",sans-serif; font-size:96px; color:var(--ok); margin-top:22px; }
+      #cta { top:520px; font-family:"Archivo Black",sans-serif; font-size:84px; line-height:1.12; }
+      #cta .acc { color:var(--accent); }
+      #cta2 { top:1000px; font-weight:800; font-size:44px; line-height:1.35; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.5" data-width="1080" data-height="1920">
+
+      <div id="hook" class="sc hook clip" data-start="0" data-duration="4" data-track-index="1">
+        <div>GATE ke 15 paper.</div>
+        <div>14 mein <span class="acc">CACHE</span></div>
+        <div>ka sawaal.</div>
+        <small>2017 se 2026, har paper ginke dekha</small>
+      </div>
+
+      <div id="grid" class="sc clip" data-start="4" data-duration="5.4" data-track-index="1">
+        <div id="t0" class="tile"><b>2017</b><i>AN</i></div>
+        <div id="t1" class="tile"><b>2017</b><i>FN</i></div>
+        <div id="t2" class="tile"><b>2018</b><i>FN</i></div>
+        <div id="t3" class="tile"><b>2019</b><i>FN</i></div>
+        <div id="t4" class="tile"><b>2020</b><i>FN</i></div>
+        <div id="t5" class="tile"><b>2021</b><i>AN</i></div>
+        <div id="t6" class="tile"><b>2021</b><i>FN</i></div>
+        <div id="t7" class="tile"><b>2022</b><i>FN</i></div>
+        <div id="t8" class="tile"><b>2023</b><i>FN</i></div>
+        <div id="t9" class="tile miss"><b>2024</b><i>AN</i></div>
+        <div id="t10" class="tile"><b>2024</b><i>FN</i></div>
+        <div id="t11" class="tile"><b>2025</b><i>AN</i></div>
+        <div id="t12" class="tile"><b>2025</b><i>FN</i></div>
+        <div id="t13" class="tile"><b>2026</b><i>AN</i></div>
+        <div id="t14" class="tile"><b>2026</b><i>FN</i></div>
+      </div>
+      <div id="count" class="sc clip" data-start="4" data-duration="5.4" data-track-index="2"><span id="n">0</span> / 15</div>
+      <div id="countnote" class="sc clip" data-start="4" data-duration="5.4" data-track-index="3">Sirf 2024 AN mein nahi aaya.</div>
+
+      <div id="fhead" class="sc clip" data-start="9.4" data-duration="3.8" data-track-index="1">Tag bits ka ek hi formula:</div>
+      <div id="formula" class="sc clip" data-start="9.4" data-duration="3.8" data-track-index="2">Tag = <em>Address bits</em><br>&minus; log&#8322;(<em>Cache</em> &divide; <em>Ways</em>)</div>
+      <div id="fnote" class="sc clip" data-start="9.4" data-duration="3.8" data-track-index="3">Direct-mapped matlab Ways = 1.</div>
+
+      <div id="q1" class="sc q clip" data-start="13.2" data-duration="3.3" data-track-index="1">
+        <div class="tag">GATE 2021 FN</div>
+        <div class="txt">32-bit address, direct-mapped, 32 KB. Tag?</div>
+        <div class="calc">32 &minus; log&#8322;(32K &divide; 1)<br>= 32 &minus; 15</div>
+        <div class="ans">= 17</div>
+      </div>
+      <div id="q2" class="sc q clip" data-start="16.5" data-duration="3.3" data-track-index="1">
+        <div class="tag">GATE 2023 FN</div>
+        <div class="txt">8-way, 64 KB, 32-bit address. Tag?</div>
+        <div class="calc">32 &minus; log&#8322;(64K &divide; 8)<br>= 32 &minus; 13</div>
+        <div class="ans">= 19</div>
+      </div>
+      <div id="q3" class="sc q clip" data-start="19.8" data-duration="3.3" data-track-index="1">
+        <div class="tag">GATE 2021 AN</div>
+        <div class="txt">2 KB cache, 22-bit tag, 32-bit address. Ways?</div>
+        <div class="calc">32 &minus; log&#8322;(2K &divide; W) = 22<br>2K &divide; W = 2&#xB9;&#8304;</div>
+        <div class="ans">W = 2</div>
+      </div>
+
+      <div id="cta" class="sc clip" data-start="23.1" data-duration="4.4" data-track-index="1">Is topic ke <span class="acc">27</span> sawaal.<br>Link chahiye?</div>
+      <div id="cta2" class="sc clip" data-start="23.1" data-duration="4.4" data-track-index="2">Comment karo <span style="color:#E8452C">CACHE</span><br>link DM mein aa jayega.</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const IN = (sel, t, y=40) => tl.fromTo(sel, { opacity:0, y:y }, { opacity:1, y:0, duration:.22, ease:"power3.out" }, t);
+      // hook
+      tl.set("#hook > div:nth-child(1)", { opacity:1 }, 0); IN("#hook > div:nth-child(2)", .6); IN("#hook > div:nth-child(3)", 1.05); IN("#hook small", 1.7, 20);
+      // grid
+      const base = 4;
+      for (let i = 0; i < 15; i++) {
+        tl.fromTo("#t"+i, { scale:.8, opacity:.0 }, { scale:1, opacity:1, duration:.15, ease:"back.out(2)" }, base + .1 + i*.07);
+        tl.call(() => document.getElementById("t"+i).classList.add("on"), null, base + .45 + i*.22);
+      }
+      const cnt = { v:0 };
+      tl.to(cnt, { v:14, duration:3.2, ease:"none", onUpdate:() => { document.getElementById("n").textContent = Math.round(cnt.v); } }, base + .45);
+      IN("#countnote", base + 2.7, 20);
+      // formula
+      IN("#fhead", 9.5, 20); IN("#formula", 9.8, 30); IN("#fnote", 11.0, 20);
+      // questions
+      [["#q1",13.2],["#q2",16.5],["#q3",19.8]].forEach(([s,t]) => {
+        IN(s + " .tag", t + .05, 20); IN(s + " .txt", t + .25, 20); IN(s + " .calc", t + .85, 20); IN(s + " .ans", t + 1.5, 20);
+      });
+      // cta
+      IN("#cta", 23.2); IN("#cta2", 24.0);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
