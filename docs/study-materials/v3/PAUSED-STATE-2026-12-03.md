@@ -1,0 +1,15 @@
+# Books v3: where we paused (3 Dec 2026)
+
+Paused by the owner for a priority item: Instagram reels and marketing. Telegram is explicitly not the priority; keep concerns separate.
+
+## Done (all committed locally on master, none pushed)
+- Reference analysis, Unacademy outlines, Volumes taxonomy, v3 spec with gates T1 to T15 (T15 = plain English, see 03-WRITING-STYLE-SIMPLE-ENGLISH.md).
+- Deep passes: Digital Logic (books/digital-logic.md), Operating Systems (books/operating-systems.md + operating-systems-pyq-index.md, 318 questions).
+- DS depth frames: heap, AVL, B-tree, BST.
+
+## Next when we resume
+1. Deep pass for TOC, Networks, COA, Databases, Algorithms, Discrete Maths, then the new books (Compiler, Linear Algebra, Calculus, Probability, four aptitude books), same format as books/operating-systems.md.
+2. Short Notes feature: strategise, research design, use 5 to 10 design skills, build on each book's contents page, bundled with the book purchase; desktop and mobile, light and dark.
+3. Rebuild the thin books in order: Digital Logic, OS, TOC, CN, COA, DB, Algorithms, Discrete Maths. Exercises to standard 3.1; concept map per chapter; writing per T15.
+4. Open items: unverified keys (2017_FN_Q39, 2022_FN_Q55), five spatial shape keys, crossed captions (2019_FN_Q9, 2021_FN_Q8), stray images, check:figures failure, browser check of the new DS figures, push of the unpushed commits (owner confirmation pending).
+5. OS: recover and rewrite material from the unshipped older os-*.ts files (DMA, RAID, buddy/slab, clock, spooling) in the v3 style.
