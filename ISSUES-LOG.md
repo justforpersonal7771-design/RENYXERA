@@ -439,3 +439,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **2020_FN_Q22:** none of the four expressions is correct (brute force); stays Marks To All.
 - **Text:** 2026_AN_Q35 spacing, 2020_FN_Q3 progression sentence, three typos. All in data/Aggregated_Output.json and supabase/migrations/0073_key_and_text_corrections.sql (owner runs it once).
 - **Source limits:** gateoverflow and collegedunia returned 403; the official sheets were not reachable, so these rest on recomputation plus one published solution.
+
+## L-077 · 3 Dec 2026 · Owner: DS chapters too thin (one diagram per topic, no traversals)
+- **Cause:** heap, AVL, B-tree and BST chapters showed final trees or a single frame set; delete-min, build-heap, heapsort, decrease-key, double rotation, AVL delete, B-tree borrow and merge, and BST search, insert and delete cases had no step-by-step trace.
+- **Fix (frame figures, each simulated so the steps are exact):** heap d10-f2 to f7 (insert, delete-min, wrong-child trap, build-heap, heapsort, decrease-key) plus a decrease-key and arbitrary-delete section and a cost table; AVL d9-f5 to f7 (LR double rotation, full 10..25 build with three rotations, delete with a balanced child) plus a deletion section; B-tree d11-f4 to f6 (order-3 build, borrow, cascading merge) plus the underflow rules; BST d8-f5 to f7 (search found and absent, eight-key insert sequence, leaf, one-child and two-child delete).
+- **Merge docs:** section 9 added to all 10 written books: complete as-built contents (chapters, sections, figures, examples), generated from the chapter files.
+- **Commits:** 2344781, aef681e, d7af2d7 and two more (B-tree, BST). tsc and study-validate pass. Not yet checked: browser view in light and dark, desktop and mobile.
+- **Still open:** audit of the C chapters and the remaining DS chapters (queues, recursion, hashing) for the same depth; Compiler and Linear Algebra books not started.

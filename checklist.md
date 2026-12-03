@@ -10,6 +10,8 @@ Every open task below has its key steps, a "done when" check and a reference. Fu
 
 ## 0-books. 26 Nov 2026: P&DS books, chapter by chapter (tracker: [docs/study-materials/v2/programming-and-data-structures/BOOK-PROGRESS.md](docs/study-materials/v2/programming-and-data-structures/BOOK-PROGRESS.md))
 Rule: a chapter is Done only when every gate G1 to G11 in that file is ticked, with proof.
+- [x] **(me)** 3 Dec 2026, DS depth pass 1: step-by-step frames for heap (insert, delete-min, build-heap, heapsort, decrease-key), AVL (double rotation, full build, delete), B-tree (build, borrow, cascading merge) and BST (search, insert sequence, three delete cases); merge docs now list the complete as-built contents of all 10 written books (section 9). Log L-077.
+- [ ] **(me)** Depth pass 2: audit C chapters and the remaining DS chapters (queues, recursion with Hanoi frames, hashing, trees terminology) for single-diagram topics; then write the Compiler and Linear Algebra books; browser check light/dark, desktop/mobile; push.
 - [x] **(me)** Chapter 10 Pointers I written as a textbook chapter (10 sections, 4 real GATE questions explained in full with variations, 12 step-by-step and diagram figures, 10 exercises); compiled, figure-validated, browser-tested (47 figures x 4 settings); push pending
 - [x] **(me)** Code styling: statements in text look different from prose; code in the editor, never on one line; figure titles as code lines; one soft card palette; icon watermarks; top bar overlap fixed; sign-in hero full width
 - [x] **(me)** Chapters C0, C1, C10 done (tracker). Focus mode with study time in Analytics and the dashboard timer; smoother scrolling; sticky chapter header; rail with differentiated sections
