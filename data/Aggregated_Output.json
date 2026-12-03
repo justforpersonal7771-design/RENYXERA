@@ -3558,7 +3558,7 @@
         "subject": "Compiler Design",
         "topic": "Lexical Analysis & Parsing Architectures (LL(1), LR(1), LALR)",
         "difficulty": "Medium",
-        "question_text": "A lexical analyzer uses the following token definitions\n• letter \\(\\rightarrow\\) [A - Za - z]\n• digit \\(\\rightarrow\\) [0 - 9]\n• id \\(\\rightarrow\\) letter (letter \\(|\\) digit)\\(*\\)\n• number \\(\\rightarrow\\) digit\\(^+\\)\n• ws \\(\\rightarrow\\) (blank \\(|\\) tab \\(|\\) newline)\\(^+\\)\nFor the string given below,\nx1 23 mm 78 y 7z zz5 14A 8H AaYcD\nthe number of tokens (excluding ws) that will be produced by the lexical analyzer is ________. (answer in integer)",
+        "question_text": "A lexical analyzer uses the following token definitions\n• letter \\(\\rightarrow\\) [A-Za-z]\n• digit \\(\\rightarrow\\) [0-9]\n• id \\(\\rightarrow\\) letter (letter \\(|\\) digit)\\(*\\)\n• number \\(\\rightarrow\\) digit\\(^+\\)\n• ws \\(\\rightarrow\\) (blank \\(|\\) tab \\(|\\) newline)\\(^+\\)\nFor the string given below,\nx1 23 mm 78 y 7z zz5 14A 8H AaYcD\nthe number of tokens (excluding ws) that will be produced by the lexical analyzer is ________. (answer in integer)",
         "has_image": false,
         "images_required": [],
         "options": [],
@@ -9085,7 +9085,7 @@
         "subject": "Quantitative Aptitude",
         "topic": "Data Interpretation (Bar Graphs, Pie Charts, Histograms)",
         "difficulty": "Medium",
-        "question_text": "The pie chart present the percentage contribution of different macronutrients to a typical 2,000 kcal diet of a person.\n[IMAGE_Q_05_1]\nThe typical energy density (kcal/g) of these macoutrients is given in the table.\n[IMAGE_Q_05_2]\nThe total fat (all three types), in grams, this person consumes is",
+        "question_text": "The pie chart present the percentage contribution of different macronutrients to a typical 2,000 kcal diet of a person.\n[IMAGE_Q_05_1]\nThe typical energy density (kcal/g) of these macronutrients is given in the table.\n[IMAGE_Q_05_2]\nThe total fat (all three types), in grams, this person consumes is",
         "has_image": true,
         "images_required": [
           "IMAGE_Q_05_1",
@@ -14354,7 +14354,7 @@
           {
             "option_id": "A",
             "text": "First-in First-Out",
-            "is_correct": true,
+            "is_correct": false,
             "has_image": false
           },
           {
@@ -17852,7 +17852,7 @@
           {
             "option_id": "A",
             "text": "[IMAGE_Q_03_A]",
-            "is_correct": true,
+            "is_correct": false,
             "has_image": true
           },
           {
@@ -17864,7 +17864,7 @@
           {
             "option_id": "C",
             "text": "[IMAGE_Q_03_C]",
-            "is_correct": false,
+            "is_correct": true,
             "has_image": true
           },
           {
@@ -22325,7 +22325,7 @@
         "subject": "Quantitative Aptitude",
         "topic": "Mathematical Operations (Powers, Exponents, Logarithms)",
         "difficulty": "Easy",
-        "question_text": "If \\( P = 3 \\), \\( R = 27 \\), \\( T = 243 \\), then \\( Q + S = \\) ________.",
+        "question_text": "If \\( P = 3 \\), \\( R = 27 \\), \\( T = 243 \\), then \\( Q + S = \\) ________. (The numbers P, Q, R, S, T form a geometric progression.)",
         "has_image": false,
         "images_required": [],
         "options": [
@@ -22365,7 +22365,7 @@
         "subject": "Quantitative Aptitude",
         "topic": "Mensuration and Geometry",
         "difficulty": "Medium",
-        "question_text": "The figure below shows an annular ring with outer and inner radii as \\( b \\) and \\( a \\), respectively. The annular space has been painted in the form of blue colour circles touching the outer and inner periphery of annular space. If maximum \\( n \\) number of circles can be painted, then the unpainted are available in annular space is ________.\n[IMAGE_Q_05]",
+        "question_text": "The figure below shows an annular ring with outer and inner radii as \\( b \\) and \\( a \\), respectively. The annular space has been painted in the form of blue colour circles touching the outer and inner periphery of annular space. If maximum \\( n \\) number of circles can be painted, then the unpainted area available in annular space is ________.\n[IMAGE_Q_05]",
         "has_image": true,
         "images_required": [
           "IMAGE_Q_05"
@@ -30016,7 +30016,7 @@
         "subject": "Quantitative Aptitude",
         "topic": "Mathematical Operations (Powers, Exponents, Logarithms)",
         "difficulty": "Easy",
-        "question_text": "Find the smallest number \\(y\\) such that that \\(y \\times 162\\) is a perfect cube.",
+        "question_text": "Find the smallest number \\(y\\) such that \\(y \\times 162\\) is a perfect cube.",
         "has_image": false,
         "images_required": [],
         "options": [

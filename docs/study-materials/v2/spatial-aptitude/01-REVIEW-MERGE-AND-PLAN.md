@@ -93,3 +93,6 @@ All 15 PYQs map to a module in section 3. Module 2 (paper folding) holds 4 quest
 
 ### 6.6 Rejected
 Rubik-cube moves, 3D rotation by Euler angles, and projections with perspective: no PYQ and not in the official line.
+
+### 6.8 Resolution of 2021_FN_Q3 (3 Dec 2026, later the same day)
+The picture measurement (wide horizontal slots top and bottom, narrow vertical slots left and right) matches option C, and ExamSIDE's published solution also ends "the correct option is (C)". The official IIT answer sheet could not be fetched (403 and size limits), so the bank key was changed from A to C by reasoning and by that solution; migration 0073 carries the change. If the official sheet is ever seen to say otherwise, revert in one line.

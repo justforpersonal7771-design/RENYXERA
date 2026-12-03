@@ -432,3 +432,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Mistake caught during the pass:** the Quantitative table first said "key C" for 2021_FN_Q8 (the picture caption) where the bank option is A; corrected before commit.
 - **Gaps that matter most:** Networks (virtual-circuit switching, a named bullet with no teaching text), Theory of Computation (dovetailing, Mealy/Moore, 0 hits), Discrete Mathematics (conjugacy, 0 hits), Computer Organisation (inclusive/exclusive caches, 0 hits), Compiler (runtime environments, constant propagation).
 - **Commit:** docs only; dev-server artifacts (next-env.d.ts, tsconfig.json) reverted first.
+
+## L-076 · 3 Dec 2026 · Open keys settled; migration 0073
+- **2023_FN_Q27:** bank had A, C, D; first-in first-out is starvation-free; key now C, D.
+- **2021_FN_Q3:** bank key A, picture geometry and ExamSIDE say C; key now C.
+- **2020_FN_Q22:** none of the four expressions is correct (brute force); stays Marks To All.
+- **Text:** 2026_AN_Q35 spacing, 2020_FN_Q3 progression sentence, three typos. All in data/Aggregated_Output.json and supabase/migrations/0073_key_and_text_corrections.sql (owner runs it once).
+- **Source limits:** gateoverflow and collegedunia returned 403; the official sheets were not reachable, so these rest on recomputation plus one published solution.
