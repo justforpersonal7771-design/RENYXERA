@@ -63,7 +63,7 @@ A book that has full coverage but fails F1 to F4 is not final.
 | Spatial Aptitude | none | 2 | read both; they disagree on one key (below) |
 | Verbal Aptitude | none | 1 | |
 
-Honest limit of this round: the five aptitude and calculus subjects and both Programming reviews were re-read in full this round. For Computer Organisation, Databases, Digital Logic, Discrete Mathematics, Operating Systems, Computer Networks, Theory of Computation, Linear Algebra and Probability, the earlier merge documents (written from full reads on 28 to 30 Nov) were re-checked against the question bank for the data defects, but their Part 8 lists were not re-read line by line again. Where this spec states a gap for those subjects it comes from the merge document and is marked "per merge doc".
+Coverage of this audit: every review in the table was re-read in full for its missing-topics list (Part 8, or Part 3 for the older Programming and Data Structures reviews), including both Gemini files where a subject has two, and each named topic was searched for in our written chapters. The result is the verified gap register in section 9. Not done by this audit: the 72-question key recomputation for every subject (that is each book's check 5), and the 30 Forge practice questions the reviewers never received.
 
 ### 3.2 How reliable the reviewers were
 
@@ -83,7 +83,7 @@ Gemini was the more complete reviewer on structure (chapter lists, diagram lists
 | "Over 75 questions have missing figures" (several reviews) | True of the **review input text** (tags like `[IMAGE_Q_17_1]`), not of the app: every figure question has its image in `public/images/<paper>/`. What is open is that each such key must still be read from its figure (about 134 across subjects) |
 | Calculus: `2026_FN_Q46` options C and D lost the prime on f′ | **Right** and now fixed in the bank (3 Dec) |
 | Digital Logic: `2021_AN_Q17` key mis-mapped | **Right**: smallest normalised positive has exponent 00000001, mantissa 0 = option A. The DB was corrected by migration 0067; the JSON is now fixed to match (3 Dec) |
-| Verbal: "all 33 keys are solid" | Not independently verified by us; treat as unverified until check 5 is run for the book |
+| Verbal: "all 33 keys are solid" | **Confirmed** (3 Dec): all 33 keys re-derived by hand from the question text (articles by sound, within/for, as well as, fare/fair, inference by qualifier, parajumble order); no key is wrong |
 | Counts of figure-less questions differ between reviews (Spatial 10, 11 and 12; Analytical 7 and 10) | The reviewers counted different tag patterns; the real list comes from `public/data/image-manifest.json` |
 | ChatGPT and Gemini disagree on weights for small subjects | Weights in this spec are regenerated from the bank, not copied from either |
 
@@ -98,7 +98,7 @@ Gemini was the more complete reviewer on structure (chapter lists, diagram lists
 | 2026_FN_Q46 | options C and D lost the prime | fixed in JSON (3 Dec); DB text migration optional |
 | 2020_FN_Q35 | option C text | fixed in JSON (3 Dec) |
 | 2021_AN_Q17 | key letter | DB fixed by 0067; JSON fixed to match (3 Dec) |
-| 2025_AN_Q50 option D | printed text fails at all eight D = 1 points yet the key says D | open: needs the original paper's text |
+| 2025_AN_Q50 option D | printed text fails at all eight D = 1 points yet the key says D | resolved 3 Dec 2026: right side was AD + CD' (spurious overline removed; migration 0072) |
 | 2017_FN_Q01 | key 0.7^k assumes a leading zero is allowed; for true k-digit integers it is (10/9) × 0.7^k | keep key; explain in the lesson |
 | 2020_FN_Q3 | stem omits that P, Q, R, S, T are in geometric progression | add a note to the stem |
 | 2021_FN_Q1 | official keys C and D (existential import) | explain both readings; accept both |
@@ -106,7 +106,7 @@ Gemini was the more complete reviewer on structure (chapter lists, diagram lists
 | 2019_FN_Q12 | two official keys, 1 and (n−1)!/2 | explain the two readings |
 | 2020_FN_Q22 | all four options marked correct (marks to all) | banner in the lesson |
 | 2023_FN_Q2, 2021_FN_Q1 | multi-key notes | in the lessons |
-| DB keys to settle from images | 2026 FN Q31, 2026 AN Q46, 2017 FN Q39, 2025 AN Q54, 2025 AN Q57, 2020 FN Q12 | open: verify myself, then fix |
+| DB keys to settle from images | 2026 FN Q31, 2026 AN Q46, 2017 FN Q39, 2025 AN Q54, 2025 AN Q57, 2020 FN Q12 | resolved 3 Dec 2026: all six settled from images and recomputation |
 | About 134 figure-dependent keys | read from the picture, not from the transcription | open, done subject by subject at check 5 |
 
 Rule for a key doubt: settle it from the image and a recomputation, fix the bank, log it in `ISSUES-LOG.md`, and give the owner only the DB migration to run.
@@ -227,3 +227,68 @@ See `verbal-aptitude/01-REVIEW-MERGE-AND-PLAN.md`.
 - [ ] figures pass `figure-review.ts`; content passes `study-validate.ts`
 - [ ] desktop and mobile, light and dark, signed in; contrast clean
 - [ ] keys verified and logged
+
+---
+
+## 9. Verified gap register (line-by-line re-read of every review, 3 Dec 2026)
+
+Method: every "missing from the subject" list (Part 8, or Part 3 for the older Programming and Data Structures reviews) was re-read in full for all 18 reviews, then each named topic was searched for in our written chapters (`content/study/CS`). "Absent" means the words are not in any chapter of that subject (a text search, so a topic taught under another name can look absent; each item is confirmed when its chapter is written). "Thin" means the merge document or the chapter inventory says it is only touched. Written books: Programming in C, Data Structures, Algorithms (v2 partly), Digital Logic, COA, OS, Databases (all v2 drafts); older: TOC, CN, DM.
+
+### 9.1 Scope decisions the reviews forced (official 2027 syllabus wins)
+
+| Question | Decision |
+|---|---|
+| Computer Networks: the 2027 line drops ARP, DHCP, ICMP, UDP, SMTP, FTP, e-mail, flooding, IPv6, bridging by name; Gemini wants security and RSA, ChatGPT wants them out | Core = the 2027 line (layering, switching and performance metrics, error detection, MAC and Ethernet, DV and LS routing, IPv4 fragmentation, CIDR, NAT, TCP flow and congestion control, socket API, DNS, HTTP). Everything asked in 2017 to 2026 outside it is tagged **[LEGACY-ASKED]** and kept as an appendix lesson (RSA, digital signature and the three security PYQs 2019_FN_Q46, 2017_FN_Q28, 2017_FN_Q47 go there). Nothing on QUIC, HTTP/3, BGP detail, TLS |
+| Theory of Computation: P, NP, NP-complete, deep CSL theory | Not in the four syllabus lines: a one-page **[BEYOND]** note. But the Chomsky hierarchy, CSL and LBA get a short real lesson because 2017_AN_Q38 needs them |
+| Algorithms: P and NP | Same: a scope note saying it is not examined, no chapter |
+| COA: virtual memory, secondary storage, floating point, cache coherence | Short bridge lessons only (TLB, page table, page fault against TLB miss; seek, rotation and transfer time); floating point is Digital Logic's; no coherence, out-of-order, advanced predictors, RAID or disk scheduling in COA |
+| Data Structures: AVL, B and B+ trees, tries, red-black, splay, union-find | We keep AVL and the B and B+ mechanics (asked in the bank). Red-black, splay, 2-3, tries, Fenwick and segment trees stay **[BEYOND]** one-paragraph notes. Hashing analysis and union-find analysis are owned by Algorithms (section 4) |
+| Discrete Mathematics: Hall and König, distributive and complemented lattices, general recurrence solving | After the essentials, labelled **[LATER]** |
+| Operating Systems: advanced real-time, distributed, kernel internals | Out of the core path; RMS and EDF as a short [LEGACY-ASKED] note |
+| Databases: 4NF and 5NF | Short enrichment [LATER]; priority unknown (both reviews say "not sure") |
+
+### 9.2 Programming in C (done to 9 of 10; these are the remaining items)
+Absent by search: variable-length arrays and the C89, C99 and C11 differences (VLA, `//`, `for (int i...)`, implicit int removed, `gets` removed in C11), the Turbo C myths (`void main`, `conio.h`, `clrscr`, `getch`, `fflush(stdin)`, 16-bit int), `strncpy` and its missing-terminator trap, the bit tricks `n & (n - 1)` and `n & -n` (the eight patterns use digit loops, not these), `CHAR_BIT` and "a C byte is not necessarily 8 bits", the words "indeterminate value" for uninitialised objects, constant-initialiser rule (`static int y = x;` is an error), the translation stages (preprocess, compile, assemble, link, load) by name, integer-constant suffix typing (`0xffU`, `010L`), header guards, the `"GATE" + 2` and `1["GATE"]` string-pointer puzzles, `char s[3][10]` against `char *s[3]`, and tail padding. Present but worth tightening against ChatGPT's list of 15 facts: pointer sizes and two's complement are labelled as assumptions in C2 and C22; "read-only memory" for string literals was softened to "usually kept in read-only memory, and writing is undefined behaviour" (fixed 3 Dec).
+Plan: one C23 chapter "Rules that GATE tests as traps" (the missing items above) plus bit tricks added to C22 and the version and Turbo C note added to C1. Recursion, mystery functions and endianness (Gemini's first three gaps) are already written (C8, C19 to C21, C2).
+
+### 9.3 Data Structures (9 of 10)
+Absent by search: the k-ary leaf formula L = (k − 1)I + 1 and node count kI + 1, the terminology warning (full, complete, strict, almost complete; edge height against node height), the BST "can this be a search sequence" test and the count of insertion orders giving one BST (binomial times subtree counts), array addressing with arbitrary lower bounds and the special-matrix packing (lower and upper triangular, symmetric, tridiagonal, Toeplitz; only the triangular case is touched), hashing probability (birthday collision, expected empty buckets, expected probes 1/(1 − α)), quadratic-probing failure after about m/2 probes and the double-hashing validity rule gcd(h2, m) = 1, counting labelled graphs, maximum bipartite edges, planar bound 3v − 6 (Discrete Mathematics owns the proof; DS needs the one-line link), 3-colour cycle detection, prefix-evaluation operand order, dummy header node, stack permutation test and its Catalan count. Present: edge classification, path compression, deque, build-heap, tombstones, dynamic array.
+Plan: one added DS chapter "Counting and conventions that GATE tests" and a short matrix-packing section in D1; hashing probability goes to the Algorithms hashing chapter with a link from D12.
+
+### 9.4 Algorithms (not yet 10 checks)
+Absent by search: little-o and little-omega rules, auxiliary against stack space, Akra–Bazzi, Stirling and log(n!), tournament minimum and maximum (3n/2 − 2), finding a non-maximum in one comparison, median of medians (BFPRT) as a named algorithm, randomised quicksort and the worst-pivot probability, decision-tree lower bound, dynamic and extendible hashing, LIS and LNDS, edit distance, DFS edge types as a named theorem set, amortised analysis (aggregate, accounting, potential), the P/NP scope note. Merge-doc extras: coupled recurrences, √n substitution, void merges, DAG shortest path, edge insertion into an MST in Θ(V), counting distinct MSTs, Johnson reweighting. Rewrite note from ChatGPT: three questions need their wording checked, 2021_FN_Q50, 2021_AN_Q55, 2025_AN_Q41.
+
+### 9.5 Digital Logic
+Absent by search: subtractor (adder-subtractor), race-around, setup and hold and f_max, rounding in IEEE 754 (guard, round, sticky), fractional base conversion. Thin per merge doc: K-map procedure (wrap-around, don't-cares, cyclic ties), Quine–McCluskey (named in the 2027 syllabus), sequential design, hazards, state minimisation, IEEE 754 addition, multiplication and division (2026_FN_Q36, 2023_FN_Q45, 2020_FN_Q59), unknown-radix equations, sign-magnitude overflow, Gray and BCD. Moves: number representation to Chapter 1.
+
+### 9.6 Computer Organisation
+Absent by search: carry-lookahead adder, inclusive and exclusive caches, critical-word-first, chip-select decoding for memory interfacing (named in the 2027 syllabus), word-addressable memory. Thin per merge doc and review: instruction encoding and expanding opcodes (six questions), Booth's algorithm and bit-pair shortcut, hardwired against microprogrammed control as two real lessons (both named in 2027), multi-cycle EX structural stalls, branch prediction, split I and D cache CPI, local against global miss rate, burst and cycle-stealing DMA rates, DRAM refresh overhead, interrupt steps, vectored against daisy chain. Add: Chapter 0 (clock, byte against word addressing, endianness, ISA against microarchitecture).
+
+### 9.7 Operating Systems
+Absent by search: rate-monotonic scheduling, exponential-average burst prediction, TSL, optimal page size, the stack property proof of Belady's anomaly, `fsck`. Thin per merge doc and review: Chapter 0 (dual mode, privileged instructions, interrupt against trap against exception, library function against system call), IPC (shared memory, message passing, pipes, signals), fork loop and short-circuit trees, thread shared against private memory, non-atomic LOAD-ADD-STORE interleavings, monitors (Hoare against Mesa), barriers, priority inversion, TLB reach, non-divisible multilevel paging, minimum and maximum page-table pages, inverted against hashed page tables, 2-D array page faults, dirty-page EMAT, Unix inode counts, disk geometry, SCAN and LOOK against C-SCAN and C-LOOK, hard against soft links. Reorder: deadlock after synchronisation.
+
+### 9.8 Databases
+Absent by search: "specialization" as a word (ISA mapping), canonical cover as a named three-step procedure. Everything else named was found in some form, so the work is depth, not coverage: ER-to-relational mapping rules (weak entity, double diamond, many-to-one merge, ternary, ISA), referential actions in cycles, relational division and its rewrite, outer-join selection pushdown failure, TRC safety (2017_FN_Q39), NOT IN and NULL, the chase test, 3NF synthesis, byte arithmetic for B and B+ trees, copy-up against push-up splits, recovery with a crash during recovery, view serializability with blind writes, Thomas' rule, wait-die and wound-wait, phantom reads. Add Chapter 0 (three-schema, data independence, schema against instance).
+
+### 9.9 Computer Networks (rewrite)
+Absent by search: performance metrics as a named lesson, queuing delay, VLSM, leaky and token bucket, digital signature. Thin per both reviews: delay and bandwidth-delay product with store-and-forward pipelining, sliding-window ARQ moved to the data-link chapter, CRC by XOR division from first principles, CSMA/CD (2Tp) and the Ethernet frame, CIDR alignment and route aggregation, longest-prefix match, multi-hop fragmentation with 8-byte offsets, NAT state and header changes, distance-vector convergence and count-to-infinity, link-state with a Dijkstra trace, TCP sequence wrap-around, simultaneous close and FIN-WAIT-2, round-indexed slow start and congestion avoidance, timeout against three duplicate ACKs, the socket API calls (listen, accept, connected UDP), iterative against recursive DNS, HTTP persistent and pipelined timing. Legacy appendix per 9.1.
+
+### 9.10 Theory of Computation (rewrite)
+Absent by search (words): left-linear grammars, transducers (Mealy and Moore machines), null-production removal, linear bounded automata, and the words "sink state" and "epsilon" (the book writes ε and "trap state"; check). Thin per both reviews: Chapter 0 (alphabet, string, language algebra, ε against {ε} against ∅, Lᵏ, countability and Cantor's diagonal for 2019_FN_Q50), DFA minimisation with Myhill–Nerode and group DFAs, FA to regex (Thompson, state elimination, Arden), decision properties (membership, emptiness, finiteness, universality, equivalence) for regular languages and CFGs, CNF with the 2n − 1 step count and GNF, ambiguity against inherent ambiguity, DPDA against NPDA and DCFL, both pumping lemmas with proof templates, TM variants and enumerators, mapping reductions, Rice's theorem traps, co-RE, PCP.
+
+### 9.11 Discrete Mathematics (rewrite)
+Absent by search: squarefree factorisation, Bernays–Schönfinkel finite-model bound (2018_FN_Q38), injection counting as a named lesson, M₃ and N₅ lattice tests, direct-product self-inverses, arborescence, Josephus recurrence, the twelvefold way. Thin per both reviews: proof toolbox as Chapter 0, English arrow traps ("only if", "unless"), backward falsification, "exactly one" templates, free-variable scope flip, relation counting by matrix, circular relations, linear extension counting, pointwise function lattices, algebraic structures with custom operators, exponent-2 groups, Petersen graph, vertex cover bound deg ≥ k + 1, path matchings, chromatic bounds, Vizing, repeated-letter derangements, binary and Josephus recurrences, OGF identities. Split graph theory into structure and theorems.
+
+### 9.12 Linear Algebra, Probability, Compiler Design (new books)
+Linear Algebra: Chapter 00 vectors, norms, angle, bisector, maximum orthogonal set, subspaces and Null(A) closure, the four subspaces; matrix powers (A² = 5I), trace identity tr(AB) = tr(BA), skew-symmetric odd determinant zero, outer product, det(kA), Vandermonde, row echelon rank and rank inequalities, rank–nullity; Rouché–Capelli, underdetermined nullity ≥ m − n, affine solution space; six eigenvalue shortcuts, AM against GM and defective matrices, Frobenius norm of a symmetric matrix; Doolittle against Crout against Cholesky, PA = LU. Restore the figure of 2023_FN_Q30.
+Probability: Chapter 00 equally-likely counting, event Venn algebra, the integrals and quadratic inequalities; shrinking sample space, exclusive against independent, pairwise against mutual independence, Pólya's urn symmetry, Bayes tree and joint table, infinite waiting trials; mixed CDF, joint PMF and PDF, E[XY], indicators and symmetry, conditional expectation, covariance and Cauchy–Schwarz, generating functions; descriptive statistics (grouped formulas, change of origin and scale, skewness relation, combined mean and variance) before the distributions; geometric, binomial, Poisson, uniform, exponential (memoryless), normal. Restore the figure of 2021_FN_Q57.
+Compiler Design: Chapter 00 (phases, front against back end, symbol table through all phases, error classes); lexical (maximal munch and priority); left recursion removal, left factoring, FIRST and FOLLOW with nullable cascades, LL(1) elimination; shift-reduce, LR(0) closure and goto with conflict counts, SLR against LALR against CLR; SDD against SDT, S- against L-attributed; activation records and static against dynamic links, display; three-address code, quadruples against triples, SSA and φ, backpatching, basic blocks and leaders, DAGs, peephole, Ershov numbers; live variables, available expressions, reaching definitions, constant propagation. Fix 2020_FN_Q35 duplicate option C; restore 11 figures.
+
+### 9.13 What the "feel" still needs beyond topics
+The reviews rarely mention it, so these are added here from the F1 to F8 tests in section 2: a pattern index and trap list per chapter (not yet in any written book except where the C and Data Structures "patterns" chapters supply them); a timed pass per subject (the subject's PYQs in exam order with the time budget); a one-page recall sheet per chapter; and a "where marks are lost" note per subject built from the bank (the questions with the lowest correct rate, once real user data exists).
+
+## 10. Figure-key verification (3 Dec 2026)
+Recomputed from the images: Networks (9), Algorithms (all), Databases (most), Operating Systems (9 of 9), Quantitative (13 of 13), Spatial and Analytical (the arithmetic and counting ones: 2024_FN_Q7, 2026_AN_Q8/Q9, 2025_AN_Q10, 2024_AN_Q2, 2020_FN_Q6, 2019_FN_Q8, 2023_FN_Q42 and others). No key changed.
+Not recomputed (shape-matching, trusted to the published key): 2026_FN_Q2/Q7, 2026_AN_Q2/Q7, 2025_FN_Q9, 2025_AN_Q4, 2023_FN_Q10, 2022_FN_Q10, 2021_FN_Q3, 2021_AN_Q10/Q5, 2022_FN_Q5, 2019_FN_Q9, 2024_AN_Q63, 2022_FN_Q50 C.
+Doubt: 2022_FN_Q55 (a /21 option also aggregates exactly; key says B, D). 2025_AN_Q53 image typo W1(X) should read W2(X); key B stands.
+Image corruption: 76 files under public/images had a damaged first byte; replaced from images/. scripts/check-image-integrity.mjs guards against repeats.

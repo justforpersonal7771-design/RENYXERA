@@ -8450,7 +8450,7 @@
           },
           {
             "option_id": "D",
-            "text": "\\( (A + \\overline{B} + \\overline{D})(C + D)(\\overline{A} + C + D)(A + B + \\overline{D}) = \\overline{A}D + C\\overline{D} \\)",
+            "text": "\\( (A + \\overline{B} + \\overline{D})(C + D)(\\overline{A} + C + D)(A + B + \\overline{D}) = AD + C\\overline{D} \\)",
             "is_correct": true,
             "has_image": false
           }

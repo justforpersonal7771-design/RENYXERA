@@ -3,7 +3,7 @@
 Source: Gemini (`gemini.md`). Part of [BOOK-BASE-SPEC.md](../BOOK-BASE-SPEC.md).
 
 ## 1. How good was it
-Good and practical: it correctly sees that Verbal is mostly reading comprehension (19 of 45 marks) and vocabulary in context (12), and it gives usable techniques (qualifier scale, parajumble anchors, polarity tags). Bank facts: 33 questions, 45 marks (3.0%), 21 Easy, 12 Medium, 0 Hard. Weakness: the claim that all 33 keys are solid is not independently checked; run the check-5 verification before relying on it. It proposes a Chapter 00 on sentence structure, which is right: GATE's grammar questions turn on spotting subject and verb.
+Good and practical: it correctly sees that Verbal is mostly reading comprehension (19 of 45 marks) and vocabulary in context (12), and it gives usable techniques (qualifier scale, parajumble anchors, polarity tags). Bank facts: 33 questions, 45 marks (3.0%), 21 Easy, 12 Medium, 0 Hard. Its claim that all 33 keys are solid was checked on 3 Dec 2026 and is true. It proposes a Chapter 00 on sentence structure, which is right: GATE's grammar questions turn on spotting subject and verb.
 
 ## 2. Data notes
 | Question | Note |
@@ -11,7 +11,7 @@ Good and practical: it correctly sees that Verbal is mostly reading comprehensio
 | 2021_FN_Q5 | pronoun ambiguity ("he enjoys playing chess") is the tested error: teach the referent check |
 | 2024_FN_Q3 | four blanks on "head" idioms: group idioms by theme |
 | 2025_FN_Q1 | article choice follows the **sound**: a university, an honest man |
-| all 33 | verify keys from the text before the book is final |
+| all 33 | keys verified 3 Dec 2026: all 33 correct |
 
 ## 3. Chapters
 | Ch | Title | Content | Weight |
@@ -43,4 +43,4 @@ grammar + vocabulary in one sentence; RC inference + a qualifier trap; idiom in 
 RC (19) and vocabulary and idioms (12) are 69% of the subject. No Hard questions and no arithmetic: 30 to 45 seconds each once the checklists are internal. For a student with 100 days left this is the fastest return per minute after Quantitative.
 
 ## 7. Open
-All unwritten; verify the 33 keys; passages need their text read in full (RC) and a practice set of short original passages in the GATE style (clearly marked as practice, never as PYQ).
+All unwritten (keys already verified); passages need their text read in full (RC) and a practice set of short original passages in the GATE style (clearly marked as practice, never as PYQ).

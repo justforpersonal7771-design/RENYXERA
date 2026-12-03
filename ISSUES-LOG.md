@@ -414,3 +414,12 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Real defects fixed in data/Aggregated_Output.json:** 2026_FN_Q46 options C and D (lost prime on f'), 2020_FN_Q35 option C ("II only"), 2021_AN_Q17 key letter C to A (smallest normalised positive = exponent 00000001, mantissa 0; the DB was already fixed by migration 0067, the JSON now matches).
 - **Still open:** 2025_AN_Q50 option D text (needs the original paper), six DB keys, about 134 figure-dependent keys.
 - **Deliverables:** docs/study-materials/v2/BOOK-BASE-SPEC.md and 01-REVIEW-MERGE-AND-PLAN.md for calculus, quantitative, analytical, spatial and verbal aptitude.
+
+## L-074 · 3 Dec 2026 · Key verification round, 76 damaged images, 2025_AN_Q50 D
+- **Verbal:** all 33 keys re-checked, all correct.
+- **2025_AN_Q50 D:** printed right side had a spurious overline on A; fixed to AD + CD' in the JSON; migration 0072 holds the DB update (owner runs it). Key unchanged.
+- **Databases:** the six open keys settled from images and recomputation; none needed a change.
+- **Images:** 76 PNGs under public/images had a damaged first byte (broken in the browser). Replaced with valid copies from images/. New scripts/check-image-integrity.mjs: 1356 checked, 0 damaged.
+- **Figure keys:** OS 9/9, Quant 13/13 and the computable Spatial/Analytical ones recomputed, all correct. Open doubt: 2022_FN_Q55.
+- **Also:** pds-c12.ts string-literal note corrected (read-only memory, writing is undefined behaviour).
+
