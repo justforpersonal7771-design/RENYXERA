@@ -33,3 +33,12 @@ Scope rule: only what GATE asks, or what a GATE-asked topic needs first. Each li
 8. **Cross-links** from each chapter to the C chapters it relies on (pointers, structures, recursion) and the Algorithms chapters that reuse it (heap sort, BFS and DFS, Dijkstra with a heap, MST with disjoint sets).
 
 Say "add" or "skip" for any line. Lines 1 to 5 are small enough to add in one pass each; lines 6 to 8 are the larger deepening work.
+
+## Review of 3 Dec 2026: all gaps closed
+
+- Red-black trees (D9), quadratic probing (D12), union by rank (D14), XOR linked list (D3): written, with figures, earlier this stretch.
+- Euler-tour view (D7): added with a three-numbers-per-node diagram.
+- Twisted multi-concept questions: four worked examples in D16 (BST with heap, chaining with search cost, AVL with traversal, Kruskal with disjoint sets), each traced by hand.
+- Diagrams: every chapter row now has 3 or more diagrams (D1, D2, D6, D11, D15, D16 raised in this pass).
+- Cross-links: every chapter D0 to D16 carries a links block (prerequisites, later chapters, other subjects).
+- Keys: 99 of 99 tagged DS and C questions re-derived by hand or read from the figure; the six figure-dependent ones were read from their pictures on 3 Dec 2026.

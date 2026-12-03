@@ -54,37 +54,37 @@ Code: `content/study/CS/pds-cparts.ts`
 
 **Note:** Deepening pass pending
 
-**Totals:** 10 chapters (10 in v2, 0 in v1, 0 not written) · 17 topics · 62 diagrams · 18 table figures · 107 worked examples (50 are real PYQs) · 0 labs · PYQs worked **42/42** · picture PYQs worked **5/5**
+**Totals:** 10 chapters (10 in v2, 0 in v1, 0 not written) · 17 topics · 70 diagrams · 18 table figures · 111 worked examples (50 are real PYQs) · 0 labs · PYQs worked **42/42** · picture PYQs worked **5/5**
 
-**Final gate (premium, worth buying): not final yet, 3 of 10 checks pass**
+**Final gate (premium, worth buying): not final yet, 8 of 10 checks pass**
 
 | Check | Pass |
 |---|---|
 | 1 Full textbook v2 written for every chapter | [x] |
 | 2 Every tagged PYQ worked in its lesson | [x] |
 | 3 Every picture PYQ worked from its figure | [x] |
-| 4 Rich diagrams: every chapter row has 3 or more real diagrams and no more tables than diagrams | [ ] |
-| 5 Answer keys of all its PYQs verified (recomputed or read from the pictures) | [ ] |
-| 6 Concept inventory reviewed and every gap closed | [ ] |
-| 7 Twisted multi-concept questions added, with full solutions | [ ] |
-| 8 Cross-links to prerequisite and later chapters in every chapter | [ ] |
+| 4 Rich diagrams: every chapter row has 3 or more real diagrams and no more tables than diagrams | [x] |
+| 5 Answer keys of all its PYQs verified (recomputed or read from the pictures) | [x] |
+| 6 Concept inventory reviewed and every gap closed | [x] |
+| 7 Twisted multi-concept questions added, with full solutions | [x] |
+| 8 Cross-links to prerequisite and later chapters in every chapter | [x] |
 | 9 Verified in a browser: desktop and mobile, light and dark, contrast clean, signed-in pass | [ ] |
 | 10 Owner sign-off: read and accepted as worth the price | [ ] |
 
-**Diagrams by version:** v1 10 diagrams (0 step-by-step) + 4 tables, v2 62 diagrams (22 step-by-step) + 18 tables. Net diagrams added in v2: **+52**.
+**Diagrams by version:** v1 10 diagrams (0 step-by-step) + 4 tables, v2 70 diagrams (24 step-by-step) + 18 tables. Net diagrams added in v2: **+60**.
 
 | Chapter | Route | Version | Topics | Diagrams | Tables | Examples (PYQ) | Labs | PYQs tagged | PYQs worked | Picture PYQs | 1-mark / 2-mark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Foundations: structures and cost | `/study/data-structures` | v2 | 2 | 6 | 6 | 9 (0) | 0 | 0 | n/a | 0 | 0 / 0 |
-| Arrays | `/study/arrays` | v2 | 1 | 2 | 2 | 7 (0) | 0 | 0 | n/a | 0 | 0 / 0 |
+| Foundations: structures and cost | `/study/data-structures` | v2 | 2 | 8 | 6 | 9 (0) | 0 | 0 | n/a | 0 | 0 / 0 |
+| Arrays | `/study/arrays` | v2 | 1 | 3 | 2 | 7 (0) | 0 | 0 | n/a | 0 | 0 / 0 |
 | Linked lists | `/study/linked-lists` | v2 | 1 | 6 | 0 | 9 (6) | 0 | 6 | **6/6** | **2/2** | 4 / 2 |
 | Stacks and queues | `/study/stacks-queues` | v2 | 2 | 10 | 2 | 13 (7) | 0 | 8 | **8/8** | **3/3** | 3 / 5 |
-| Recursion | `/study/recursion` | v2 | 1 | 2 | 1 | 4 (1) | 0 | 0 | n/a | 0 | 0 / 0 |
-| Trees and binary search trees | `/study/trees` | v2 | 4 | 15 | 2 | 30 (21) | 0 | 17 | **17/17** | 0 | 11 / 6 |
+| Recursion | `/study/recursion` | v2 | 1 | 3 | 1 | 4 (1) | 0 | 0 | n/a | 0 | 0 / 0 |
+| Trees and binary search trees | `/study/trees` | v2 | 4 | 17 | 2 | 30 (21) | 0 | 17 | **17/17** | 0 | 11 / 6 |
 | Binary heaps | `/study/heaps` | v2 | 1 | 3 | 0 | 11 (9) | 0 | 10 | **10/10** | 0 | 4 / 6 |
 | Hashing | `/study/ds-hashing` | v2 | 1 | 6 | 0 | 5 (5) | 0 | 0 | n/a | 0 | 0 / 0 |
 | Graphs | `/study/graph-representation` | v2 | 2 | 8 | 3 | 10 (0) | 0 | 0 | n/a | 0 | 0 / 0 |
-| Choosing the right structure | `/study/choosing-structures` | v2 | 2 | 4 | 2 | 9 (1) | 0 | 1 | **1/1** | 0 | 0 / 1 |
+| Choosing the right structure | `/study/choosing-structures` | v2 | 2 | 6 | 2 | 13 (1) | 0 | 1 | **1/1** | 0 | 0 / 1 |
 
 Code: `content/study/CS/pds-ds.ts`
 

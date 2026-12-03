@@ -35,23 +35,23 @@ Counted from the source by `npx tsx scripts/figure-review.ts`. **THIN** = fewer 
 | Chapter file | Diagrams | Step | Tables | Kinds | Flag |
 |---|---|---|---|---|---|
 | pds-d0.ts | 4 | 2 | 2 | matrix×2 array×1 linked×1 frames×2 |  |
-| pds-d1.ts | 2 | 0 | 4 | matrix×4 strip×1 calltree×1 | THIN |
-| pds-d2.ts | 2 | 1 | 2 | array×1 matrix×2 frames×1 | THIN |
+| pds-d1.ts | 4 | 0 | 4 | diagram×2 matrix×4 strip×1 calltree×1 |  |
+| pds-d2.ts | 3 | 2 | 2 | frames×2 array×1 matrix×2 |  |
 | pds-d3.ts | 6 | 3 | 0 | trace×1 frames×3 linked×2 |  |
 | pds-d4.ts | 6 | 2 | 2 | trace×3 frames×2 matrix×2 stackframe×1 |  |
 | pds-d5.ts | 4 | 1 | 0 | ring×1 linked×1 frames×1 trace×1 |  |
-| pds-d6.ts | 2 | 0 | 1 | tree×1 calltree×1 matrix×1 | THIN |
-| pds-d7.ts | 4 | 1 | 1 | frames×1 tree×3 matrix×1 |  |
+| pds-d6.ts | 3 | 0 | 1 | stackframe×1 tree×1 calltree×1 matrix×1 |  |
+| pds-d7.ts | 5 | 1 | 1 | frames×1 diagram×1 tree×3 matrix×1 |  |
 | pds-d8.ts | 6 | 2 | 0 | frames×2 tree×4 |  |
 | pds-d9.ts | 3 | 1 | 1 | tree×2 matrix×1 frames×1 |  |
 | pds-d10.ts | 3 | 1 | 0 | heap×2 frames×1 |  |
-| pds-d11.ts | 2 | 0 | 0 | tree×2 | THIN |
+| pds-d11.ts | 3 | 1 | 0 | frames×1 tree×2 |  |
 | pds-d12.ts | 6 | 3 | 0 | diagram×1 frames×3 array×2 |  |
 | pds-d13.ts | 3 | 2 | 3 | net×1 matrix×3 frames×2 |  |
 | pds-d14.ts | 5 | 3 | 0 | tree×2 frames×3 |  |
-| pds-d15.ts | 2 | 0 | 1 | diagram×1 matrix×1 strip×1 | THIN |
-| pds-d16.ts | 2 | 0 | 1 | heap×1 matrix×1 strip×1 | THIN |
-| **total** | **62** | **22** | **18** | | |
+| pds-d15.ts | 3 | 0 | 1 | diagram×2 matrix×1 strip×1 |  |
+| pds-d16.ts | 3 | 0 | 1 | diagram×1 heap×1 matrix×1 strip×1 |  |
+| **total** | **70** | **24** | **18** | | |
 
 ## Algorithms
 
@@ -129,14 +129,8 @@ Counted from the source by `npx tsx scripts/figure-review.ts`. **THIN** = fewer 
 | db-v2-d10.ts | 2 | 0 | 0 | trace×2 | THIN |
 | **total** | **22** | **0** | **0** | | |
 
-## Thin chapters (41)
+## Thin chapters (35)
 
-- Data Structures: pds-d1.ts (2 diagrams, 4 tables)
-- Data Structures: pds-d2.ts (2 diagrams, 2 tables)
-- Data Structures: pds-d6.ts (2 diagrams, 1 tables)
-- Data Structures: pds-d11.ts (2 diagrams, 0 tables)
-- Data Structures: pds-d15.ts (2 diagrams, 1 tables)
-- Data Structures: pds-d16.ts (2 diagrams, 1 tables)
 - Algorithms: algo-v2-a0.ts (2 diagrams, 0 tables)
 - Algorithms: algo-v2-a3.ts (2 diagrams, 0 tables)
 - Algorithms: algo-v2-a4.ts (2 diagrams, 0 tables)
