@@ -446,3 +446,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Merge docs:** section 9 added to all 10 written books: complete as-built contents (chapters, sections, figures, examples), generated from the chapter files.
 - **Commits:** 2344781, aef681e, d7af2d7 and two more (B-tree, BST). tsc and study-validate pass. Not yet checked: browser view in light and dark, desktop and mobile.
 - **Still open:** audit of the C chapters and the remaining DS chapters (queues, recursion, hashing) for the same depth; Compiler and Linear Algebra books not started.
+
+## L-078 · 3 Dec 2026 · Reference material analysed (Unacademy notes in depth)
+- **Folder:** reference material (2.6 GB, 299 PDFs). Unacademy notes (12 PDFs, about 2,500 pages) fully text-extracted, outlined (docs/study-materials/v2/reference-analysis/unacademy-outlines/), measured, 12 pages viewed, about 15 passages read. Not read line by line.
+- **Output:** docs/study-materials/v2/reference-analysis/REFERENCE-MATERIAL-ANALYSIS.md (inventory, teaching moves to copy, per-subject strengths, verified gaps in our books, priority list).
+- **Not readable:** AIR 1 notes, Made Easy workbooks, several textbooks are scans (0 characters per page); need OCR. PYQ files inventoried only.
+- **Verified gaps (0 hits in content/study):** TOC state-equivalence minimisation, LBA, right quotient, dovetailing; OS compare-and-swap, lock variable; DBMS graph-based protocols, ER specialization/generalization, irrecoverable schedules; Networks Manchester, leaky/token bucket; COA Flynn, VLIW; DL race-around, 7-segment; Algorithms OBST, multistage, amortized, TSP; DM Havel-Hakimi, well-ordered, Burnside. Compiler, Linear Algebra, Calculus, Probability have no books.
