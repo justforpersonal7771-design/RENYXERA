@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
+      @font-face { font-family:"Bruno Ace SC"; src:url("assets/fonts/BrunoAceSC-Regular.ttf"); font-weight:400; }
       :root { --bg:#070716; --ink:#F4F6FF; --mute:#BAC2E2; --blue:#0a5ff2; --cyan:#06c2fb; --mag:#dd42fb; --card:#F6F8FF; --navy:#16123a; }
       * { margin:0; padding:0; box-sizing:border-box; }
       html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
@@ -12,54 +13,54 @@
       #glow1 { position:absolute; left:-200px; top:-100px; width:1000px; height:1000px; border-radius:50%; background:radial-gradient(circle, rgba(10,95,242,.55), rgba(10,95,242,0) 65%); }
       #glow2 { position:absolute; right:-300px; top:900px; width:900px; height:900px; border-radius:50%; background:radial-gradient(circle, rgba(221,66,251,.28), rgba(221,66,251,0) 65%); }
       #ghost { position:absolute; left:0; width:1080px; top:1500px; text-align:center; font-weight:800; font-size:200px; letter-spacing:-0.04em; color:transparent; -webkit-text-stroke:3px rgba(255,255,255,.07); }
-      #top { position:absolute; left:100px; width:850px; top:300px; height:60px; }
+      #top { position:absolute; left:100px; width:850px; top:215px; height:60px; }
       #top .tag { position:absolute; left:0; top:12px; font-family:"Space Mono",monospace; font-weight:700; font-size:28px; letter-spacing:.06em; color:var(--mute); }
       #top .brand { position:absolute; right:0; top:0; display:flex; align-items:center; gap:14px; }
       #top .brand img { height:56px; width:auto; }
-      #top .brand b { font-family:"Archivo Black",sans-serif; font-weight:400; font-size:34px; letter-spacing:.04em; }
+      #top .brand b { font-family:"Bruno Ace SC",sans-serif; font-weight:400; font-size:34px; letter-spacing:.04em; }
       .blk { position:absolute; left:100px; width:850px; }
-      #i7 { top:400px; font-weight:800; font-size:380px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#fff,#7fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      #i7 { top:430px; font-weight:800; font-size:520px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#fff,#7fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
       #i7 small { font-size:96px; letter-spacing:-0.02em; margin-left:24px; font-weight:700; -webkit-text-fill-color:var(--ink); }
-      #isub { top:800px; font-weight:700; font-size:46px; line-height:1.25; }
-      #isub em, .cap em { font-family:"Playfair Display",serif; font-style:italic; font-weight:600; color:var(--cyan); }
-      #chips { top:940px; display:flex; gap:10px; }
-      .chip { position:relative; width:76px; height:76px; border-radius:18px; background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; }
+      #isub { top:980px; font-weight:700; font-size:50px; line-height:1.25; }
+      #isub em, .cap em { font-family:"Poppins",sans-serif; font-style:normal; font-weight:800; color:var(--cyan); }
+      #chips { top:1120px; display:flex; gap:10px; }
+      .chip { position:relative; width:76px; height:96px; border-radius:18px; background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; }
       .chip span { position:relative; font-weight:800; font-size:30px; }
       .chip .on { position:absolute; inset:-2px; border-radius:18px; background:linear-gradient(135deg,var(--cyan),var(--blue)); opacity:0; }
-      #btitle { top:380px; font-weight:800; font-size:76px; letter-spacing:-0.03em; line-height:1; }
+      #btitle { top:372px; white-space:nowrap; font-weight:800; font-size:64px; letter-spacing:-0.03em; line-height:1; }
       #bsub { top:272px; }
       #bsub2 { top:305px; }
-      .row { position:absolute; left:100px; width:850px; height:76px; border-radius:20px; background:rgba(255,255,255,.045); border:2px solid rgba(255,255,255,.09); overflow:hidden; }
+      .row { position:absolute; left:100px; width:850px; height:102px; border-radius:20px; background:rgba(255,255,255,.045); border:2px solid rgba(255,255,255,.09); overflow:hidden; }
       .row .hl { position:absolute; inset:-2px; border-radius:20px; border:3px solid var(--cyan); box-shadow:0 0 36px rgba(6,194,251,.55); opacity:0; }
       .row .hid, .row .real { position:absolute; inset:0; display:flex; align-items:center; padding:0 22px; gap:18px; }
       .rk { font-family:"Space Mono",monospace; font-weight:700; font-size:30px; color:var(--mute); width:54px; }
       .hid .q { font-weight:800; font-size:36px; letter-spacing:.2em; color:rgba(255,255,255,.35); }
       .real { opacity:0; }
-      .nm { font-weight:700; font-size:36px; white-space:nowrap; }
-      .tg { font-family:"Space Mono",monospace; font-weight:700; font-size:28px; color:var(--mute); }
-      .ct { margin-left:auto; font-weight:800; font-size:46px; }
-      .bar { position:absolute; left:22px; right:22px; bottom:7px; height:7px; border-radius:4px; background:rgba(255,255,255,.1); }
+      .nm { font-weight:700; font-size:42px; white-space:nowrap; }
+      .tg { font-family:"Space Mono",monospace; font-weight:700; font-size:30px; color:var(--mute); }
+      .ct { margin-left:auto; font-weight:800; font-size:60px; }
+      .bar { position:absolute; left:22px; right:22px; bottom:10px; height:9px; border-radius:4px; background:rgba(255,255,255,.1); }
       .bar span { position:absolute; left:0; top:0; bottom:0; width:100%; border-radius:4px; background:linear-gradient(90deg,var(--cyan),var(--blue),var(--mag)); transform-origin:left center; transform:scaleX(0); }
-      #big176 { top:400px; font-weight:800; font-size:340px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#fff,#7fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
-      #s176 { top:760px; font-weight:700; font-size:50px; }
-      #track { top:860px; height:30px; border-radius:15px; background:rgba(255,255,255,.1); overflow:hidden; }
+      #big176 { top:430px; font-weight:800; font-size:470px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#fff,#7fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      #s176 { top:960px; font-weight:700; font-size:56px; }
+      #track { top:1060px; height:36px; border-radius:15px; background:rgba(255,255,255,.1); overflow:hidden; }
       #track span { position:absolute; left:0; top:0; bottom:0; width:100%; border-radius:15px; background:linear-gradient(90deg,var(--cyan),var(--mag)); transform-origin:left center; transform:scaleX(0); }
-      #tlab { top:915px; font-weight:700; font-size:40px; color:var(--mute); }
+      #tlab { top:1130px; font-weight:700; font-size:44px; color:var(--mute); }
       #tlab b { color:var(--ink); }
-      #stamp { left:130px; top:985px; width:790px; text-align:center; font-weight:800; font-size:70px; letter-spacing:.01em; color:var(--mag); border:7px solid var(--mag); border-radius:18px; padding:8px 0; background:rgba(221,66,251,.1); transform:rotate(-4deg); }
-      #card { top:380px; background:var(--card); color:var(--navy); border-radius:40px; padding:46px 46px 40px; box-shadow:0 30px 80px rgba(6,194,251,.25); }
+      #stamp { left:130px; top:1230px; width:790px; text-align:center; font-weight:800; font-size:70px; letter-spacing:.01em; color:var(--mag); border:7px solid var(--mag); border-radius:18px; padding:8px 0; background:rgba(221,66,251,.1); transform:rotate(-4deg); }
+      #card { top:470px; background:var(--card); color:var(--navy); border-radius:40px; padding:46px 46px 40px; box-shadow:0 30px 80px rgba(6,194,251,.25); }
       #card .badge { position:absolute; right:36px; top:34px; background:var(--navy); color:#fff; font-weight:800; font-size:28px; padding:8px 18px; border-radius:14px; }
-      #card h2 { font-weight:800; font-size:62px; letter-spacing:-0.03em; margin-top:34px; }
-      #card p { font-weight:600; font-size:38px; line-height:1.35; margin-top:16px; opacity:.85; }
-      #card .field { margin-top:30px; background:var(--navy); border-radius:26px; height:96px; display:flex; align-items:center; padding:0 18px 0 24px; gap:16px; }
+      #card h2 { font-weight:800; font-size:72px; letter-spacing:-0.03em; margin-top:34px; }
+      #card p { font-weight:600; font-size:44px; line-height:1.35; margin-top:16px; opacity:.85; }
+      #card .field { margin-top:30px; background:var(--navy); border-radius:26px; height:120px; display:flex; align-items:center; padding:0 18px 0 24px; gap:16px; }
       #card .av { width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),var(--mag)); }
       #card .typed { color:#fff; font-weight:700; font-size:44px; flex:1; letter-spacing:.02em; }
       #card .typed i { font-style:normal; opacity:0; }
       #card .post { background:var(--blue); color:#fff; font-weight:800; font-size:34px; padding:16px 30px; border-radius:18px; }
-      #cbrand { top:1010px; display:flex; align-items:center; gap:20px; }
+      #cbrand { top:1120px; display:flex; align-items:center; gap:20px; }
       #cbrand img { height:84px; width:auto; }
-      #cbrand b { font-family:"Archivo Black",sans-serif; font-weight:400; font-size:52px; letter-spacing:.04em; }
-      .cap { position:absolute; left:0; width:1080px; top:1160px; text-align:center; }
+      #cbrand b { font-family:"Bruno Ace SC",sans-serif; font-weight:400; font-size:52px; letter-spacing:.04em; }
+      .cap { position:absolute; left:0; width:1080px; top:1370px; text-align:center; }
       .cap span { display:inline-block; background:rgba(18,20,48,.88); border:2px solid rgba(255,255,255,.14); border-radius:26px; padding:16px 34px; font-weight:600; font-size:48px; }
     </style>
   </head>
@@ -85,37 +86,37 @@
         <div class="real"><span class="rk">#1</span><span class="nm">Parsing: LL, LR, LALR</span><span class="tg">Compiler</span><span class="ct" id="c1">0</span></div>
         <div class="bar"><span id="b1"></span></div>
       </div>
-      <div id="r2" class="row" style="top:556px">
+      <div id="r2" class="row" style="top:586px">
         <div class="hl"></div>
         <div class="hid"><span class="rk">#2</span><span class="q">? ? ?</span></div>
         <div class="real"><span class="rk">#2</span><span class="nm">Cache mapping</span><span class="tg">COA</span><span class="ct" id="c2">0</span></div>
         <div class="bar"><span id="b2"></span></div>
       </div>
-      <div id="r3" class="row" style="top:642px">
+      <div id="r3" class="row" style="top:702px">
         <div class="hl"></div>
         <div class="hid"><span class="rk">#3</span><span class="q">? ? ?</span></div>
         <div class="real"><span class="rk">#3</span><span class="nm">Finite automata</span><span class="tg">TOC</span><span class="ct" id="c3">0</span></div>
         <div class="bar"><span id="b3"></span></div>
       </div>
-      <div id="r4" class="row" style="top:728px">
+      <div id="r4" class="row" style="top:818px">
         <div class="hl"></div>
         <div class="hid"><span class="rk">#4</span><span class="q">? ? ?</span></div>
         <div class="real"><span class="rk">#4</span><span class="nm">Number representation</span><span class="tg">DL</span><span class="ct" id="c4">0</span></div>
         <div class="bar"><span id="b4"></span></div>
       </div>
-      <div id="r5" class="row" style="top:814px">
+      <div id="r5" class="row" style="top:934px">
         <div class="hl"></div>
         <div class="hid"><span class="rk">#5</span><span class="q">? ? ?</span></div>
         <div class="real"><span class="rk">#5</span><span class="nm">CFL aur pumping lemma</span><span class="tg">TOC</span><span class="ct" id="c5">0</span></div>
         <div class="bar"><span id="b5"></span></div>
       </div>
-      <div id="r6" class="row" style="top:900px">
+      <div id="r6" class="row" style="top:1050px">
         <div class="hl"></div>
         <div class="hid"><span class="rk">#6</span><span class="q">? ? ?</span></div>
         <div class="real"><span class="rk">#6</span><span class="nm">BST aur heaps</span><span class="tg">DS</span><span class="ct" id="c6">0</span></div>
         <div class="bar"><span id="b6"></span></div>
       </div>
-      <div id="r7" class="row" style="top:986px">
+      <div id="r7" class="row" style="top:1166px">
         <div class="hl"></div>
         <div class="hid"><span class="rk">#7</span><span class="q">? ? ?</span></div>
         <div class="real"><span class="rk">#7</span><span class="nm">Paging aur virtual memory</span><span class="tg">OS</span><span class="ct" id="c7">0</span></div>
