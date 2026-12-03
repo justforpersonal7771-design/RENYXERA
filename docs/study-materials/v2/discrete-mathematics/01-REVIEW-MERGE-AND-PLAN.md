@@ -86,3 +86,129 @@ All 75 DM PYQs map to lessons except where the table above lists a thin spot (ro
 
 ### 6.5 Rejected
 Advanced matching theory (Hall and Konig proofs) stays at statement level. Full group theory beyond Lagrange and cyclic groups stays out.
+
+## 9. Complete contents of the book as built (3 Dec 2026)
+
+Generated from the live chapter files, not from memory: every chapter, then its sections in reading order, with the number of figures (of which step-by-step frame sequences), worked examples and check questions. Compare this list with the gap lists above: anything a review asked for that is not here is still to be written.
+
+### 0. Propositions, connectives and truth tables  (`cs.dm.logic.prop`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 1. Equivalences, normal forms and inference  (`cs.dm.logic.equiv`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 2. Rules of inference and methods of proof  (`cs.dm.logic.proof`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 3. Normal forms and functional completeness  (`cs.dm.logic.complete`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 4. Predicates and quantifiers  (`cs.dm.fol.quant`)
+- Figures 2 (frame sequences 0) · worked examples 8 · check questions 5
+  (older block-style topic: no section list)
+
+### 5. Valid statements and quantifier laws  (`cs.dm.fol.valid`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 6. Translating nested quantified statements  (`cs.dm.fol.translate`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 7. Relations and their properties  (`cs.dm.sets.rel`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 8. Functions and counting relations  (`cs.dm.sets.func`)
+- Figures 2 (frame sequences 0) · worked examples 8 · check questions 5
+  (older block-style topic: no section list)
+
+### 9. Set algebra, power sets and countability  (`cs.dm.sets.algebra`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 10. Composition, inverses and equivalence classes  (`cs.dm.sets.compose`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 11. Partial orders and Hasse diagrams  (`cs.dm.poset.hasse`)
+- Figures 2 (frame sequences 0) · worked examples 5 · check questions 5
+  (older block-style topic: no section list)
+
+### 12. Lattices: distributive, complemented, Boolean  (`cs.dm.poset.lattice`)
+- Figures 2 (frame sequences 0) · worked examples 4 · check questions 5
+  (older block-style topic: no section list)
+
+### 13. Boolean algebra as a lattice  (`cs.dm.poset.boolean`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 14. Semigroups, monoids and groups  (`cs.dm.groups.struct`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 5
+  (older block-style topic: no section list)
+
+### 15. Subgroups, order and cyclic groups  (`cs.dm.groups.cyclic`)
+- Figures 2 (frame sequences 0) · worked examples 9 · check questions 5
+  (older block-style topic: no section list)
+
+### 16. Cosets, normal subgroups and isomorphism  (`cs.dm.groups.cosets`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 17. Degrees, connectivity, Euler and Hamilton  (`cs.dm.graph.basic`)
+- Figures 2 (frame sequences 0) · worked examples 22 · check questions 5
+  (older block-style topic: no section list)
+
+### 18. Colouring, matching and planarity  (`cs.dm.graph.colour`)
+- Figures 2 (frame sequences 0) · worked examples 8 · check questions 5
+  (older block-style topic: no section list)
+
+### 19. Trees and spanning trees  (`cs.dm.graph.trees`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 20. Planarity and Euler's formula  (`cs.dm.graph.planar`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 21. Matching and Hall's theorem  (`cs.dm.graph.hall`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 22. Graph isomorphism  (`cs.dm.graph.iso`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 23. Permutations, combinations and the pigeonhole principle  (`cs.dm.count.basic`)
+- Figures 2 (frame sequences 0) · worked examples 10 · check questions 5
+  (older block-style topic: no section list)
+
+### 24. Inclusion–exclusion and derangements  (`cs.dm.count.ie`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 25. The pigeonhole principle in depth  (`cs.dm.count.pigeon`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 26. Binomial coefficients and identities  (`cs.dm.count.binom`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 27. Linear recurrence relations  (`cs.dm.recur.linear`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 28. Generating functions  (`cs.dm.recur.gf`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 29. Divide-and-conquer recurrences and the master theorem  (`cs.dm.recur.dc`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+**Totals: 30 chapters, 60 figures, 165 worked examples.**

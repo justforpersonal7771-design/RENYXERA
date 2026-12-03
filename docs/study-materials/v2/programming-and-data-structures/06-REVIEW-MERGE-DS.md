@@ -76,3 +76,208 @@ Valid BST search-path interval rule, tombstone deletion, `Node **head` trap, tai
 - "AVL only as an extension": AVL stays in as [SHOULD] because a GATE 2020 question asks the insertion cost of n squared keys into an AVL tree.
 - B and B+ remain a bridge here, with full teaching in Databases.
 - ChatGPT's frequency policy: counts may be stated only for our 42 DS PYQs.
+
+## 9. Complete contents of the book as built (3 Dec 2026)
+
+Generated from the live chapter files, not from memory: every chapter, then its sections in reading order, with the number of figures (of which step-by-step frame sequences), worked examples and check questions. Compare this list with the gap lists above: anything a review asked for that is not here is still to be written.
+
+### 0. What a data structure is  (`cs.pds.ds.what0`)
+- Figures 6 (frame sequences 2) · worked examples 3 · check questions 8
+  1. Why we organise data
+  2. The abstract data type: the buttons
+  3. The data structure: the wiring
+  4. Two ways to place data in memory
+  5. Fixed size and growing
+  6. Linear and non-linear structures
+  7. The five operations
+  8. Time and space
+  9. How GATE asks it — What these questions are really testing; Where students lose marks
+  10. Chapter summary
+
+### 1. Counting and growth: the maths toolkit  (`cs.pds.ds.growth1`)
+- Figures 8 (frame sequences 0) · worked examples 6 · check questions 8
+  1. Counting steps
+  2. Growth rates and Big-O
+  3. Logarithms: halving until one
+  4. Sums GATE needs
+  5. Reading a recurrence from a call tree
+  6. Amortised cost: the piggy bank
+  7. Just enough probability
+  8. Space, and auxiliary space
+  9. How GATE asks it — What these questions are really testing; Where students lose marks
+  10. Chapter summary
+
+### 2. Recursion on data structures  (`cs.pds.ds.recursion6`)
+- Figures 4 (frame sequences 0) · worked examples 4 · check questions 8
+  1. The shape of a recursive function
+  2. Recursion on a tree
+  3. Reading a recursion from its call tree
+  4. What recursion costs
+  5. How GATE asks it — What these questions are really testing; Where students lose marks
+  6. Chapter summary
+
+### 3. Arrays: the block of boxes  (`cs.pds.ds.arrays2`)
+- Figures 5 (frame sequences 2) · worked examples 7 · check questions 8
+  1. What an array is
+  2. What each operation costs
+  3. Finding the address of an element
+  4. Two-dimensional arrays: rows first or columns first
+  5. Special matrices stored compactly
+  6. Binary search: using the order
+  7. Arrays that grow
+  8. How GATE asks it — What these questions are really testing; Where students lose marks
+  9. Chapter summary
+
+### 4. Stacks: last in, first out  (`cs.pds.ds.stacks4`)
+- Figures 8 (frame sequences 2) · worked examples 8 · check questions 8
+  1. The stack and its operations
+  2. Stack in an array
+  3. Matching brackets
+  4. Postfix expressions
+  5. Which orders can a stack produce?
+  6. A stack that knows its minimum
+  7. The stack inside your program
+  8. How GATE asks it — What these questions are really testing; Where students lose marks
+  9. More real GATE questions, each explained — GATE 2021 (forenoon), Q43: a stack and a queue trace; GATE 2024 (afternoon), Q65: sorting out an output with two stacks
+  10. Chapter summary
+
+### 5. Queues: first in, first out  (`cs.pds.ds.queues5`)
+- Figures 4 (frame sequences 1) · worked examples 5 · check questions 8
+  1. The queue and its operations
+  2. The circular queue
+  3. A queue on a linked list
+  4. Queues from stacks, and stacks from queues
+  5. Tracing stack and queue operations together
+  6. How GATE asks it — What these questions are really testing; Where students lose marks
+  7. More real GATE questions, each explained — GATE 2017 (afternoon), Q20: a circular queue on a singly linked list
+  8. Chapter summary
+
+### 6. Linked lists: nodes and pointers  (`cs.pds.ds.lists3`)
+- Figures 6 (frame sequences 3) · worked examples 9 · check questions 8
+  1. A node, and a chain of nodes
+  2. Walking and searching
+  3. Inserting
+  4. Deleting
+  5. Reversing a list in place
+  6. Doubly and circular lists
+  7. Recursion on a list
+  8. A doubly linked list with one pointer: the XOR link
+  9. How GATE asks it — What these questions are really testing; Where students lose marks
+  10. More real GATE questions, each explained — GATE 2017 (forenoon), Q35: join two lists by walking to the end of the first; GATE 2025 (forenoon), Q62: removing the nodes that also occur in another list; GATE 2020 (forenoon), Q15: keeping a linked list sorted
+  11. Chapter summary
+
+### 7. Trees and binary trees  (`cs.pds.ds.trees7`)
+- Figures 6 (frame sequences 1) · worked examples 5 · check questions 8
+  1. Trees and their words
+  2. Binary trees and their shapes
+  3. Representing a binary tree
+  4. Visiting every node: traversals
+  5. The Euler tour: one walk, three orders
+  6. Rebuilding a tree from two traversals
+  7. How GATE asks it — What these questions are really testing; Where students lose marks
+  8. Chapter summary
+
+### 8. Binary search trees  (`cs.pds.ds.bst8`)
+- Figures 6 (frame sequences 2) · worked examples 13 · check questions 8
+  1. The BST property
+  2. Search and insert
+  3. Inorder traversal gives sorted order
+  4. Deleting a key
+  5. Height decides the cost
+  6. Building a BST from a traversal
+  7. A BST stored in an array
+  8. Counting binary search trees
+  9. How GATE asks it — What these questions are really testing; Where students lose marks
+  10. More real GATE questions, each explained — Five questions on what a BST fixes and what it does not; GATE 2020 (forenoon), Q20: post-order from a pre-order
+  11. Chapter summary
+
+### 9. AVL trees: staying balanced  (`cs.pds.ds.avl9`)
+- Figures 7 (frame sequences 4) · worked examples 6 · check questions 8
+  1. The balance condition
+  2. How tall can an AVL tree be?
+  3. Rotations
+  4. Deleting from an AVL tree
+  5. Cost of the operations
+  6. Red-black trees: a looser balance
+  7. How GATE asks it — What these questions are really testing; Where students lose marks
+  8. More real GATE questions, each explained — GATE 2020 (forenoon), Q23: inserting n² elements into an AVL tree of n elements
+  9. Chapter summary
+
+### 10. Multi-way trees: B-trees and B+ trees  (`cs.pds.ds.btree11`)
+- Figures 3 (frame sequences 1) · worked examples 6 · check questions 8
+  1. Why many children per node
+  2. The B-tree
+  3. The B+ tree
+  4. How big is a node: the block calculation
+  5. Insertion and splitting
+  6. A note on red-black trees
+  7. How GATE asks it — What these questions are really testing; Where students lose marks
+  8. Chapter summary
+
+### 11. Binary heaps and priority queues  (`cs.pds.ds.heaps10`)
+- Figures 8 (frame sequences 6) · worked examples 11 · check questions 8
+  1. What a heap is
+  2. Stored in an array
+  3. Insert: sift up
+  4. Delete the minimum: sift down
+  5. Building a heap in Θ(n)
+  6. Decrease-key, and deleting from the middle
+  7. Priority queues, and counting heaps
+  8. How GATE asks it — What these questions are really testing; Where students lose marks
+  9. More real GATE questions, each explained — GATE 2024 (forenoon), Q42: the first three elements of a heapified array; Three questions about where the extreme elements sit; GATE 2024 (forenoon), Q54: where the maximum of a min-heap can be
+  10. Chapter summary
+
+### 12. Graphs: representation and traversal  (`cs.pds.ds.graphs13`)
+- Figures 6 (frame sequences 2) · worked examples 6 · check questions 8
+  1. What a graph is
+  2. The adjacency matrix
+  3. Adjacency lists
+  4. Breadth-first search
+  5. Depth-first search
+  6. Components, cycles and trees
+  7. How GATE asks it — What these questions are really testing; Where students lose marks
+  8. Chapter summary
+
+### 13. Extras: tries and disjoint sets  (`cs.pds.ds.extras14`)
+- Figures 5 (frame sequences 3) · worked examples 4 · check questions 8
+  1. The trie: a tree of letters
+  2. Disjoint sets: groups that merge
+  3. Where each is used
+  4. Comparing with the structures you know
+  5. How GATE asks it — What these questions would test; Where students lose marks
+  6. Chapter summary
+
+### 14. Hashing: a short bridge  (`cs.pds.ds.hashing12`)
+- Figures 6 (frame sequences 3) · worked examples 5 · check questions 8
+  1. The idea: a locker for every key
+  2. Chaining
+  3. Open addressing: linear probing
+  4. Quadratic probing
+  5. Double hashing
+  6. How GATE asks it — What these questions are really testing; Where students lose marks
+  7. More real GATE questions, each explained — GATE 2021 (forenoon), Q49: a dynamic hash table that splits on demand
+  8. Chapter summary
+
+### 15. Choosing the right structure  (`cs.pds.ds.choose15`)
+- Figures 4 (frame sequences 0) · worked examples 4 · check questions 8
+  1. One table to remember
+  2. Matching a structure to a workload
+  3. Melding two structures
+  4. Worst case, average case, and balanced or not
+  5. How GATE asks it — What these questions are really testing; Where students lose marks
+  6. Chapter summary
+
+### 16. Previous-year patterns and mixed practice  (`cs.pds.ds.patterns16`)
+- Figures 4 (frame sequences 0) · worked examples 9 · check questions 8
+  1. The five patterns
+  2. Trace questions
+  3. Count questions
+  4. Cost questions
+  5. Build and traverse questions
+  6. Index arithmetic questions
+  7. Twisted questions: two or three structures at once
+  8. A method for any question
+  9. How GATE asks it — What these questions are really testing; Where students lose marks
+  10. Chapter summary
+
+**Totals: 17 chapters, 96 figures, 111 worked examples.**

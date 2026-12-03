@@ -101,3 +101,85 @@ All 77 TOC PYQs map to lessons. The open items are now 2020_FN_Q22 (grader side)
 
 ### 7.5 Rejected
 Full complexity classes stay out. A full Chomsky-hierarchy chapter stays at its present depth (31 hits).
+
+## 9. Complete contents of the book as built (3 Dec 2026)
+
+Generated from the live chapter files, not from memory: every chapter, then its sections in reading order, with the number of figures (of which step-by-step frame sequences), worked examples and check questions. Compare this list with the gap lists above: anything a review asked for that is not here is still to be written.
+
+### 0. The Turing machine: definition, configurations and design  (`cs.toc.tm`)
+- Figures 2 (frame sequences 0) · worked examples 4 · check questions 5
+  (older block-style topic: no section list)
+
+### 1. Variants of Turing machines and the Church–Turing thesis  (`cs.toc.tmvariants`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 2. Decidable, recognisable and the classes of languages  (`cs.toc.recre`)
+- Figures 2 (frame sequences 0) · worked examples 4 · check questions 5
+  (older block-style topic: no section list)
+
+### 3. The halting problem and diagonalisation  (`cs.toc.halting`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 4. Reductions, Rice's theorem and other undecidable problems  (`cs.toc.reductions`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 5. The decidability toolkit: automata and grammars  (`cs.toc.decsummary`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 5
+  (older block-style topic: no section list)
+
+### 6. Closure properties and decision problems for context-free languages  (`cs.toc.cflclosure`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 7. The pumping lemma for context-free languages  (`cs.toc.cfpump`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 5
+  (older block-style topic: no section list)
+
+### 8. Which class is it? Regular, context-free or neither  (`cs.toc.cfclass`)
+- Figures 2 (frame sequences 0) · worked examples 4 · check questions 5
+  (older block-style topic: no section list)
+
+### 9. Context-free grammars, derivations and ambiguity  (`cs.toc.cfg`)
+- Figures 2 (frame sequences 0) · worked examples 13 · check questions 5
+  (older block-style topic: no section list)
+
+### 10. Simplifying grammars, normal forms and the CYK algorithm  (`cs.toc.cnf`)
+- Figures 2 (frame sequences 0) · worked examples 4 · check questions 5
+  (older block-style topic: no section list)
+
+### 11. Pushdown automata and their equivalence with grammars  (`cs.toc.pda`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 12. Closure properties and decision problems for regular languages  (`cs.toc.closure`)
+- Figures 2 (frame sequences 0) · worked examples 13 · check questions 5
+  (older block-style topic: no section list)
+
+### 13. The pumping lemma for regular languages  (`cs.toc.pump`)
+- Figures 2 (frame sequences 0) · worked examples 8 · check questions 5
+  (older block-style topic: no section list)
+
+### 14. Deciding whether a language is regular: a toolkit  (`cs.toc.classify`)
+- Figures 2 (frame sequences 0) · worked examples 5 · check questions 5
+  (older block-style topic: no section list)
+
+### 15. Strings, languages and the deterministic finite automaton  (`cs.toc.dfa`)
+- Figures 3 (frame sequences 0) · worked examples 10 · check questions 5
+  (older block-style topic: no section list)
+
+### 16. Non-determinism, ε-moves and the subset construction  (`cs.toc.nfa`)
+- Figures 2 (frame sequences 0) · worked examples 9 · check questions 5
+  (older block-style topic: no section list)
+
+### 17. Regular expressions and Kleene's theorem  (`cs.toc.regex`)
+- Figures 2 (frame sequences 0) · worked examples 10 · check questions 5
+  (older block-style topic: no section list)
+
+### 18. DFA minimisation and the Myhill–Nerode theorem  (`cs.toc.min`)
+- Figures 2 (frame sequences 0) · worked examples 10 · check questions 5
+  (older block-style topic: no section list)
+
+**Totals: 19 chapters, 39 figures, 135 worked examples.**

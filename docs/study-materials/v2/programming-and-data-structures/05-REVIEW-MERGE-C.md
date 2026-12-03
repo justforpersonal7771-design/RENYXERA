@@ -96,3 +96,257 @@ Machine assumption box, `gets` warning, `void main` warning, calloc all-bits-zer
 - "Use ISO C17 as baseline": we state C11 with gcc; C17 only fixed defects of C11, so there is no teaching difference. Kept C11.
 - "Pilot with five beginners": stays an owner step.
 - Spec section 9.2 additionally holds the C23 trap chapter (`bool`, `nullptr`, `typeof`, binary literals) as a new [BEYOND] chapter.
+
+## 9. Complete contents of the book as built (3 Dec 2026)
+
+Generated from the live chapter files, not from memory: every chapter, then its sections in reading order, with the number of figures (of which step-by-step frame sequences), worked examples and check questions. Compare this list with the gap lists above: anything a review asked for that is not here is still to be written.
+
+### 0. How a computer runs a program  (`cs.pds.c.how`)
+- Figures 6 (frame sequences 3) · worked examples 4 · check questions 8
+  1. What a program is
+  2. Memory: bits, bytes and addresses — Counting bytes with address bits
+  3. Number systems
+  4. Sizes and units
+  5. From source code to a running program
+  6. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise
+  7. Chapter summary
+
+### 1. Your first program  (`cs.pds.c.first`)
+- Figures 5 (frame sequences 1) · worked examples 4 · check questions 8
+  1. Getting C running
+  2. Printing with printf
+  3. Reading with scanf
+  4. Tokens, comments and mistakes
+  5. How GATE asks it
+  6. Chapter summary
+
+### 2. Variables and data types  (`cs.pds.c.types2`)
+- Figures 5 (frame sequences 2) · worked examples 3 · check questions 10
+  1. A variable is a labelled box
+  2. Integers
+  3. Bytes in memory: endianness
+  4. Characters
+  5. Mixing types: conversions
+  6. Decimal numbers and constants
+  7. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise
+  8. Chapter summary
+
+### 3. Operators and expressions  (`cs.pds.c.operators`)
+- Figures 5 (frame sequences 0) · worked examples 3 · check questions 10
+  1. Kinds of operator
+  2. Precedence and associativity
+  3. Increment and decrement
+  4. Logical operators and short-circuit
+  5. Bitwise operators
+  6. When the value is not defined
+  7. Lvalues and rvalues: what can stand on the left of =
+  8. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise
+  9. Chapter summary
+
+### 4. Bits, integers and floating point in C  (`cs.pds.c.bits22`)
+- Figures 5 (frame sequences 0) · worked examples 5 · check questions 8
+  1. Integers in C: sizes, ranges and two's complement
+  2. The bit toolkit
+  3. Shifts in depth
+  4. Overflow and wrap-around
+  5. Promotion and the usual arithmetic conversions
+  6. Characters are small integers
+  7. Floating point: inexact by nature
+  8. Putting the edges together: twisted questions
+  9. Chapter summary
+
+### 5. Decisions  (`cs.pds.c.decisions`)
+- Figures 3 (frame sequences 1) · worked examples 3 · check questions 8
+  1. The if statement
+  2. The switch statement
+  3. The conditional operator
+  4. Combining conditions
+  5. Choosing between if, switch and ?:
+  6. How GATE asks it
+  7. Chapter summary
+
+### 6. Loops  (`cs.pds.c.loops`)
+- Figures 4 (frame sequences 0) · worked examples 4 · check questions 10
+  1. The three loops
+  2. Counting iterations
+  3. break and continue
+  4. goto, the jump you rarely write
+  5. Loops that never end
+  6. Loop invariants
+  7. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise
+  8. Chapter summary
+
+### 7. Functions and the call stack  (`cs.pds.c.functions6`)
+- Figures 4 (frame sequences 1) · worked examples 3 · check questions 8
+  1. What a function is
+  2. Defining, declaring and calling
+  3. Passing arguments: copies
+  4. The call stack
+  5. Return values
+  6. Order of evaluating arguments
+  7. Prototypes: what the compiler knows about a call
+  8. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise
+  9. Chapter summary
+
+### 8. Scope, lifetime and storage classes  (`cs.pds.c.storage7`)
+- Figures 4 (frame sequences 0) · worked examples 5 · check questions 8
+  1. Scope: where a name can be used
+  2. Lifetime: how long the box exists
+  3. Storage classes
+  4. const and volatile: two promises about a variable
+  5. The memory map
+  6. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing
+  7. Chapter summary
+
+### 9. Parameter passing and scoping rules  (`cs.pds.c.passing17`)
+- Figures 4 (frame sequences 1) · worked examples 2 · check questions 8
+  1. Words: formal and actual parameters
+  2. Call by value
+  3. Call by reference
+  4. Call by value-result and call by name
+  5. Comparing the four
+  6. Scope: which variable does a name mean?
+  7. How GATE asks it
+  8. Chapter summary
+
+### 10. Recursion in C  (`cs.pds.c.recursion8`)
+- Figures 8 (frame sequences 2) · worked examples 13 · check questions 10
+  1. The shape of a recursive function
+  2. How recursion runs: the call stack
+  3. Output order: before or after the call
+  4. Counting calls and drawing the call tree
+  5. Recursion that does not stop
+  6. Static variables and recursion
+  7. Activation trees
+  8. Recursion on a tree: the print line decides the order
+  9. How GATE asks it — GATE 2026 (forenoon), Q61: the smallest n with foo(n) = 5; GATE 2026 (afternoon), Q61: the largest value that func can return; GATE 2021 (afternoon), Q47: subtraction as division; GATE 2021 (afternoon), Q48: a double recursion; GATE 2018 (forenoon), Q31: how many calls?; GATE 2024 (forenoon), Q27: reading characters recursively; GATE 2017 (forenoon), Q64: two functions that call each other; GATE 2019 (forenoon), Q40: a recursion that never reaches its base case; GATE 2020 (forenoon), Q48: two functions, two statics; GATE 2017 (forenoon), Q57: foo and bar; GATE 2023 (forenoon), Q36: draw the activation tree; GATE 2021 (forenoon), Q62: pre-order and post-order
+  10. Chapter summary
+
+### 11. Arrays in C  (`cs.pds.c.arrays9`)
+- Figures 4 (frame sequences 1) · worked examples 2 · check questions 8
+  1. One-dimensional arrays
+  2. Two- and three-dimensional arrays
+  3. Arrays and functions
+  4. Loops over arrays
+  5. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise
+  6. Chapter summary
+
+### 12. Pointers I: memory and addresses  (`cs.pds.c.ptr1`)
+- Figures 14 (frame sequences 8) · worked examples 6 · check questions 10
+  1. Memory — How many values can a byte hold?
+  2. Addresses
+  3. Variables: name, value and address
+  4. Pointers
+  5. Following a pointer
+  6. Pointers and functions
+  7. Pointers that must not be followed
+  8. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise
+  9. Chapter summary
+
+### 13. Pointers II: arithmetic, and arrays with pointers  (`cs.pds.c.ptr2`)
+- Figures 6 (frame sequences 1) · worked examples 7 · check questions 10
+  1. Adding to a pointer
+  2. Arrays and pointers
+  3. Increment with pointers
+  4. Two-dimensional arrays and pointers
+  5. Passing part of an array
+  6. How GATE asks it
+  7. Chapter summary
+
+### 14. Pointers III: pointer to pointer, function pointers, declarations, const  (`cs.pds.c.ptr3`)
+- Figures 5 (frame sequences 1) · worked examples 2 · check questions 8
+  1. Pointer to pointer
+  2. Changing a pointer in a function
+  3. Arrays of pointers
+  4. Function pointers
+  5. Reading declarations
+  6. const and pointers
+  7. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise
+  8. Chapter summary
+
+### 15. Strings  (`cs.pds.c.strings12`)
+- Figures 4 (frame sequences 1) · worked examples 3 · check questions 8
+  1. A string is a character array with a zero at the end
+  2. Two ways to make a string
+  3. The string library
+  4. Converting between text and numbers
+  5. Walking a string with a pointer
+  6. Copying when the pieces overlap
+  7. memcpy, memmove and memset: copying raw bytes
+  8. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise
+  9. Chapter summary
+
+### 16. Structures, unions, enums and typedef  (`cs.pds.c.structs14`)
+- Figures 5 (frame sequences 1) · worked examples 2 · check questions 8
+  1. Structures
+  2. How a structure sits in memory: padding
+  3. Unions
+  4. Enumerations, typedef and bit-fields
+  5. Reading a structure through a char pointer
+  6. Self-referential structures: a structure that points to its own kind
+  7. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise
+  8. Chapter summary
+
+### 17. Dynamic memory: the heap  (`cs.pds.c.heap15`)
+- Figures 5 (frame sequences 1) · worked examples 3 · check questions 8
+  1. Where memory comes from
+  2. The four functions
+  3. Building things on the heap
+  4. What goes wrong
+  5. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; Where students lose marks; Variations to practise
+  6. Chapter summary
+
+### 18. The preprocessor and macros  (`cs.pds.c.preproc16`)
+- Figures 4 (frame sequences 1) · worked examples 3 · check questions 8
+  1. What the preprocessor does
+  2. Object-like macros
+  3. Function-like macros
+  4. Stringizing and token pasting
+  5. Conditional compilation and #include
+  6. How GATE asks it
+  7. Chapter summary
+
+### 19. Files, errors and variable arguments  (`cs.pds.c.files18`)
+- Figures 4 (frame sequences 1) · worked examples 2 · check questions 8
+  1. Streams and FILE
+  2. Opening and closing
+  3. Reading and writing text
+  4. The end of a file
+  5. Text and binary files
+  6. When something goes wrong
+  7. Variable numbers of arguments
+  8. How GATE asks it
+  9. Chapter summary
+
+### 20. Reading mystery functions  (`cs.pds.c.mystery19`)
+- Figures 3 (frame sequences 0) · worked examples 6 · check questions 8
+  1. A method for reading code
+  2. Digit-peeling loops
+  3. Loops that subtract: gcd
+  4. Loops that multiply and add: Horner's rule
+  5. Binary exponentiation
+  6. Windows over an array
+  7. How GATE asks it — What the question is really testing; Where students lose marks; Variations to practise; What the question is really testing; What the question is really testing; What the question is really testing; What the question is really testing; Where students lose marks; Variations to practise
+  8. Chapter summary
+
+### 21. The output-prediction method and undefined behaviour  (`cs.pds.c.method20`)
+- Figures 4 (frame sequences 1) · worked examples 3 · check questions 8
+  1. The method
+  2. The checklist of traps
+  3. Four levels of 'not defined'
+  4. Sequence points and order of evaluation
+  5. Worked examples
+  6. How GATE asks it
+  7. Chapter summary
+
+### 22. Previous-year patterns and mixed practice  (`cs.pds.c.practice21`)
+- Figures 4 (frame sequences 0) · worked examples 6 · check questions 14
+  1. The real questions, chapter by chapter
+  2. The eight patterns
+  3. When the patterns combine
+  4. Twisted questions: three or four ideas at once
+  5. Reading a question in thirty seconds
+  6. Marks, time and review
+  7. Chapter summary
+
+**Totals: 23 chapters, 115 figures, 94 worked examples.**

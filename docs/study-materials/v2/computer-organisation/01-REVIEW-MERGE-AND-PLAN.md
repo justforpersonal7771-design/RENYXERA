@@ -74,3 +74,91 @@ Division algorithms stay [BEYOND] (no PYQ in 72). Nested-interrupt masking stays
 
 ### 6.4 PYQ coverage
 All 72 COA PYQs map to existing lessons except the points in 6.2 rows 1, 2, 3 and 5. No new key defects were found; the 29 Nov key checks stand.
+
+## 9. Complete contents of the book as built (3 Dec 2026)
+
+Generated from the live chapter files, not from memory: every chapter, then its sections in reading order, with the number of figures (of which step-by-step frame sequences), worked examples and check questions. Compare this list with the gap lists above: anything a review asked for that is not here is still to be written.
+
+### 0. Cache memory  (`cs.coa.v2.cache4`)
+- Figures 4 (frame sequences 0) · worked examples 18 · check questions 8
+  1. Locality and the memory hierarchy
+  2. Blocks and the address split
+  3. Counting tag, index and offset bits
+  4. Set-associative and fully associative caches
+  5. Which set does an address map to
+  6. Replacement and tracing a sequence
+  7. Write policies
+  8. Average memory access time
+  9. Chapter summary
+
+### 1. Foundations: words, registers, endianness and performance  (`cs.coa.v2.found0`)
+- Figures 2 (frame sequences 0) · worked examples 4 · check questions 8
+  1. Bits, bytes, words and addresses
+  2. Architecture and implementation
+  3. RISC and CISC
+  4. Byte order: big endian and little endian
+  5. The performance equation
+  6. Chapter summary
+
+### 2. Machine instructions and addressing modes  (`cs.coa.v2.isa1`)
+- Figures 3 (frame sequences 0) · worked examples 9 · check questions 8
+  1. What an instruction contains
+  2. Counting immediate and opcode bits
+  3. Expanding opcodes
+  4. Load-store and memory-operand machines
+  5. Addressing modes
+  6. Branches and PC-relative addressing
+  7. Chapter summary
+
+### 3. ALU, data path and control unit  (`cs.coa.v2.datapath2`)
+- Figures 3 (frame sequences 0) · worked examples 5 · check questions 8
+  1. The ALU and the status flags
+  2. Registers, buses and the data path
+  3. The instruction cycle on a single bus
+  4. The control unit: hardwired and microprogrammed
+  5. Multiplication: shift-and-add and Booth's algorithm
+  6. Division
+  7. Chapter summary
+
+### 4. Instruction pipelining, performance and hazards  (`cs.coa.v2.pipe3`)
+- Figures 3 (frame sequences 0) · worked examples 14 · check questions 8
+  1. The five-stage pipeline
+  2. The time of a pipeline
+  3. Speedup and cycles per instruction
+  4. Hazards
+  5. Dependencies in a sequence
+  6. Forwarding and the stalls that remain
+  7. Stages of unequal length and stalls from a long stage
+  8. The limit of a parallel speedup
+  9. Chapter summary
+
+### 5. Main memory and secondary storage  (`cs.coa.v2.mem5`)
+- Figures 2 (frame sequences 0) · worked examples 4 · check questions 8
+  1. SRAM and DRAM
+  2. Building a memory from chips
+  3. DRAM refresh and the time it costs
+  4. Interleaving and ROM
+  5. Secondary storage: the disk
+  6. TLB, page table and cache on one reference
+  7. Chapter summary
+
+### 6. I/O: polling, interrupts and DMA  (`cs.coa.v2.io6`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 8
+  1. The I/O interface
+  2. Programmed I/O and polling
+  3. Interrupt-driven I/O
+  4. Direct memory access
+  5. Choosing a method, and who owns the bus
+  6. Chapter summary
+
+### 7. Previous-year patterns and mixed practice  (`cs.coa.v2.practice7`)
+- Figures 2 (frame sequences 0) · worked examples 2 · check questions 8
+  1. Where the marks are
+  2. Every question, by chapter
+  3. The six patterns
+  4. A method for each pattern
+  5. Mixed practice
+  6. Time and the usual slips
+  7. Chapter summary
+
+**Totals: 8 chapters, 21 figures, 63 worked examples.**

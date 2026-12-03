@@ -60,3 +60,82 @@ Number representation moved first; all four data defects of section 2 fixed; Qui
 ### 6.5 Rejected or narrowed
 - Gemini's weight "Fair" for every chapter: unchanged; study priorities, not forecasts.
 - Hazard waveforms are listed as a new figure kind (waveform) in the spec section 5; no separate change here.
+
+## 9. Complete contents of the book as built (3 Dec 2026)
+
+Generated from the live chapter files, not from memory: every chapter, then its sections in reading order, with the number of figures (of which step-by-step frame sequences), worked examples and check questions. Compare this list with the gap lists above: anything a review asked for that is not here is still to be written.
+
+### 0. Number representation and codes  (`cs.dl.v2.number1`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 8
+  1. Positional notation and radix
+  2. Binary, octal and hexadecimal
+  3. Unsigned numbers and fixed point
+  4. Signed integers: three representations
+  5. Addition, subtraction and overflow
+  6. Codes: BCD, Gray and parity
+  7. Chapter summary
+
+### 1. Gates and Boolean algebra  (`cs.dl.v2.boolean2`)
+- Figures 2 (frame sequences 0) · worked examples 8 · check questions 8
+  1. Gates and truth tables
+  2. The laws of Boolean algebra
+  3. XOR, XNOR and their identities
+  4. Minterms, maxterms and the two canonical forms
+  5. Proving equivalence and simplifying
+  6. Universal gates and the majority function
+  7. Chapter summary
+
+### 2. Minimisation: K-maps, tabular method and NOR/NAND  (`cs.dl.v2.minimise3`)
+- Figures 2 (frame sequences 0) · worked examples 9 · check questions 8
+  1. The Karnaugh map
+  2. Grouping rules, prime and essential prime implicants
+  3. Don't-care terms
+  4. Choosing among nearly equal answers
+  5. Product of sums
+  6. The tabular method
+  7. Gate counts: NAND and NOR implementations
+  8. Chapter summary
+
+### 3. Combinational circuits and hazards  (`cs.dl.v2.comb4`)
+- Figures 2 (frame sequences 0) · worked examples 10 · check questions 8
+  1. Multiplexers
+  2. Decoders, encoders and demultiplexers
+  3. Reading a circuit of gates
+  4. Adders
+  5. Addresses and chip select
+  6. Hazards: when the gates are not instant
+  7. Chapter summary
+
+### 4. Sequential circuits: flip-flops, counters and state machines  (`cs.dl.v2.seq5`)
+- Figures 2 (frame sequences 0) · worked examples 10 · check questions 8
+  1. Latches and flip-flops
+  2. The four flip-flops
+  3. Registers and shift registers
+  4. Counters: ripple and synchronous
+  5. Ring and Johnson counters
+  6. State machines: Moore and Mealy
+  7. Minimising the states of a machine
+  8. Chapter summary
+
+### 5. Computer arithmetic: IEEE 754 floating point  (`cs.dl.v2.float6`)
+- Figures 2 (frame sequences 0) · worked examples 9 · check questions 8
+  1. The single-precision format
+  2. Converting a decimal number to IEEE 754
+  3. Special values and the extremes
+  4. Adding floating-point numbers
+  5. Multiplication and division
+  6. Checking a set of statements about floating-point words
+  7. Precision, range and double precision
+  8. Chapter summary
+
+### 6. Previous-year patterns and mixed practice  (`cs.dl.v2.practice7`)
+- Figures 2 (frame sequences 0) · worked examples 2 · check questions 8
+  1. Where the marks are
+  2. Every question, by chapter
+  3. The five patterns
+  4. Method for the multiple-select questions
+  5. Mixed practice
+  6. Habits that save marks
+  7. Chapter summary
+
+**Totals: 7 chapters, 14 figures, 55 worked examples.**

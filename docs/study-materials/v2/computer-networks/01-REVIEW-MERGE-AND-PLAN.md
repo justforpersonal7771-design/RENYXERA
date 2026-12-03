@@ -83,3 +83,109 @@ All 76 CN PYQs map to lessons. The security trio (2019_FN_Q46, 2017_FN_Q47, 2017
 
 ### 7.5 Rejected
 Wireless routing, TLS, QUIC and cloud networking stay out. ChatGPT's request to remove ARP, DHCP and email entirely is declined: they were asked in our own papers.
+
+## 9. Complete contents of the book as built (3 Dec 2026)
+
+Generated from the live chapter files, not from memory: every chapter, then its sections in reading order, with the number of figures (of which step-by-step frame sequences), worked examples and check questions. Compare this list with the gap lists above: anything a review asked for that is not here is still to be written.
+
+### 0. Layers, encapsulation and devices  (`cs.cn.layers.stack`)
+- Figures 2 (frame sequences 0) · worked examples 6 · check questions 5
+  (older block-style topic: no section list)
+
+### 1. Switching and delays  (`cs.cn.layers.delay`)
+- Figures 2 (frame sequences 0) · worked examples 5 · check questions 5
+  (older block-style topic: no section list)
+
+### 2. Network performance: delay, throughput and the bandwidth-delay product  (`cs.cn.layers.perf`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 3. Framing and error detection  (`cs.cn.dll.errors`)
+- Figures 2 (frame sequences 0) · worked examples 8 · check questions 5
+  (older block-style topic: no section list)
+
+### 4. Flow control: stop-and-wait and sliding windows  (`cs.cn.dll.window`)
+- Figures 2 (frame sequences 0) · worked examples 11 · check questions 5
+  (older block-style topic: no section list)
+
+### 5. Medium access: ALOHA, CSMA/CD and Ethernet  (`cs.cn.dll.mac`)
+- Figures 2 (frame sequences 0) · worked examples 8 · check questions 5
+  (older block-style topic: no section list)
+
+### 6. Hamming code: construction and single-error correction  (`cs.cn.dll.hamming`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 7. Ethernet frames, learning switches and spanning tree  (`cs.cn.dll.bridge`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 8. Wireless LANs and CSMA/CA  (`cs.cn.dll.wifi`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 9. IPv4 addressing, subnetting and CIDR  (`cs.cn.ip.subnet`)
+- Figures 2 (frame sequences 0) · worked examples 16 · check questions 5
+  (older block-style topic: no section list)
+
+### 10. The IPv4 header and fragmentation  (`cs.cn.ip.frag`)
+- Figures 2 (frame sequences 0) · worked examples 13 · check questions 5
+  (older block-style topic: no section list)
+
+### 11. Routing: distance vector and link state  (`cs.cn.ip.routing`)
+- Figures 2 (frame sequences 0) · worked examples 9 · check questions 5
+  (older block-style topic: no section list)
+
+### 12. ARP, DHCP, ICMP and NAT  (`cs.cn.ip.support`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 13. IPv6 essentials  (`cs.cn.ip.v6`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 14. Classful addressing and supernetting  (`cs.cn.ip.classful`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 15. UDP, TCP segments and connections  (`cs.cn.tcp.basics`)
+- Figures 2 (frame sequences 0) · worked examples 13 · check questions 5
+  (older block-style topic: no section list)
+
+### 16. TCP congestion control  (`cs.cn.tcp.congestion`)
+- Figures 2 (frame sequences 0) · worked examples 8 · check questions 5
+  (older block-style topic: no section list)
+
+### 17. Receive window and flow control  (`cs.cn.tcp.flow`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 18. TCP timers and RTO estimation (Jacobson, Karn)  (`cs.cn.tcp.rto`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 19. UDP and the Internet checksum  (`cs.cn.tcp.udp`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 20. DNS and HTTP  (`cs.cn.app.web`)
+- Figures 2 (frame sequences 0) · worked examples 8 · check questions 5
+  (older block-style topic: no section list)
+
+### 21. Email, FTP, DHCP and well-known ports  (`cs.cn.app.protocols`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 5
+  (older block-style topic: no section list)
+
+### 22. DNS records and resolution in depth  (`cs.cn.app.dns`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 23. Email: SMTP, MIME, POP3 and IMAP  (`cs.cn.app.email`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+### 24. HTTP versions, cookies and caching  (`cs.cn.app.http`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 5
+  (older block-style topic: no section list)
+
+**Totals: 25 chapters, 50 figures, 151 worked examples.**

@@ -96,3 +96,98 @@ All 78 OS PYQs map to lessons. The pattern-level checks that matter: 2023_FN_Q57
 
 ### 8.5 Rejected or narrowed
 Distributed file systems, real-time proofs and Linux internals stay out. RAID stays at its present depth (30 hits is already generous). No new key defects were found; 2023_FN_Q27 remains the one open key question.
+
+## 9. Complete contents of the book as built (3 Dec 2026)
+
+Generated from the live chapter files, not from memory: every chapter, then its sections in reading order, with the number of figures (of which step-by-step frame sequences), worked examples and check questions. Compare this list with the gap lists above: anything a review asked for that is not here is still to be written.
+
+### 0. Deadlock  (`cs.os.v2.dead3`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 8
+  1. What a deadlock needs
+  2. Resource-allocation and wait-for graphs
+  3. Prevention, avoidance, detection
+  4. Safe states and the Banker's algorithm
+  5. How many instances make deadlock impossible
+  6. Detection, recovery, starvation and livelock
+  7. Chapter summary
+
+### 1. What an operating system does: modes, system calls and interrupts  (`cs.os.v2.found0`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 8
+  1. What an operating system does
+  2. User mode and kernel mode
+  3. System calls
+  4. Interrupts, exceptions and traps
+  5. Cost of crossing the boundary
+  6. Chapter summary
+
+### 2. Processes, threads and inter-process communication  (`cs.os.v2.proc1`)
+- Figures 6 (frame sequences 0) · worked examples 7 · check questions 8
+  1. The states of a process
+  2. The process control block and the context switch
+  3. Creating processes: fork, exec, wait, exit
+  4. Threads
+  5. Inter-process communication
+  6. Chapter summary
+
+### 3. CPU scheduling  (`cs.os.v2.sched4`)
+- Figures 8 (frame sequences 0) · worked examples 8 · check questions 8
+  1. Bursts, criteria and the Gantt chart
+  2. First come first served
+  3. Shortest job first and shortest remaining time first
+  4. Round robin
+  5. Priority scheduling and starvation
+  6. I/O, several processors and the statements
+  7. Chapter summary
+
+### 4. Concurrency and synchronisation  (`cs.os.v2.sync2`)
+- Figures 2 (frame sequences 0) · worked examples 9 · check questions 8
+  1. Races and critical sections
+  2. Locks, test-and-set and Peterson's solution
+  3. Semaphores
+  4. Semaphore programs: what is printed, what can happen
+  5. Producer-consumer and the other classical problems
+  6. Monitors and condition variables
+  7. Chapter summary
+
+### 5. Memory management  (`cs.os.v2.mem5`)
+- Figures 2 (frame sequences 0) · worked examples 10 · check questions 8
+  1. Logical and physical addresses
+  2. Contiguous allocation and fragmentation
+  3. Paging and address translation
+  4. The TLB and its reach
+  5. Multi-level page tables
+  6. Inverted and hashed page tables, and the work of the MMU
+  7. Segmentation and memory interfacing
+  8. Chapter summary
+
+### 6. Virtual memory  (`cs.os.v2.vm6`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 8
+  1. Demand paging and the page fault
+  2. The effective access time
+  3. Page replacement: FIFO, optimal and LRU
+  4. Counting the faults of a program
+  5. Belady's anomaly and stack algorithms
+  6. Other policies, thrashing and the working set
+  7. Chapter summary
+
+### 7. File systems and disk  (`cs.os.v2.fs7`)
+- Figures 2 (frame sequences 0) · worked examples 10 · check questions 8
+  1. Files and directories
+  2. Allocation methods
+  3. The Unix inode
+  4. Free-space management
+  5. The disk and its access time
+  6. Disk-head scheduling
+  7. Chapter summary
+
+### 8. Previous-year patterns and mixed practice  (`cs.os.v2.practice8`)
+- Figures 2 (frame sequences 0) · worked examples 2 · check questions 8
+  1. Where the marks are
+  2. Every question, by chapter
+  3. The eight patterns
+  4. A method for each pattern
+  5. Mixed practice
+  6. Time and the usual slips
+  7. Chapter summary
+
+**Totals: 9 chapters, 28 figures, 63 worked examples.**

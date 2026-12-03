@@ -109,3 +109,133 @@ Little-o/omega, space complexity, median of medians, tournament min-max and non-
 - Gemini "move hashing to Data Structures": rejected again; Algorithms owns hashing (section 3 above).
 - ChatGPT "six-lesson pilot with five weak learners": remains an owner step; the first pilot lesson is already written in the C book.
 - Spec section 9.4 stays the master register; this section is the line-by-line evidence behind it.
+
+## 9. Complete contents of the book as built (3 Dec 2026)
+
+Generated from the live chapter files, not from memory: every chapter, then its sections in reading order, with the number of figures (of which step-by-step frame sequences), worked examples and check questions. Compare this list with the gap lists above: anything a review asked for that is not here is still to be written.
+
+### 0. Before the algorithms: the toolbox  (`cs.algo.v2.toolbox0`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 8
+  1. What an algorithm is
+  2. Counting steps
+  3. Correctness and the loop invariant
+  4. Edge cases
+  5. Logarithms, floors and ceilings
+  6. Sums you must know
+  7. Induction and the small proofs
+  8. Chapter summary
+
+### 1. Asymptotics and recurrences  (`cs.algo.v2.asym1`)
+- Figures 3 (frame sequences 0) · worked examples 10 · check questions 8
+  1. Counting work, not seconds
+  2. The growth notation: O, Ω, Θ, o and ω
+  3. The growth ladder
+  4. Reading a loop
+  5. From a recursive routine to a recurrence
+  6. Solving recurrences: the recursion tree
+  7. The Master theorem
+  8. Subtraction and substitution
+  9. Square roots and double logarithms
+  10. Chapter summary
+
+### 2. Searching and sorting  (`cs.algo.v2.sort2`)
+- Figures 3 (frame sequences 0) · worked examples 9 · check questions 8
+  1. Searching
+  2. The three elementary sorts
+  3. Merge sort
+  4. Quicksort
+  5. Heap sort, stability and the whole table
+  6. Why n log n is the limit, and how to beat it
+  7. Minimum, maximum and the median
+  8. Questions that come with a picture
+  9. Chapter summary
+
+### 3. Hashing  (`cs.algo.v2.hash3`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 8
+  1. The hash function and the load factor
+  2. Chaining
+  3. Open addressing: the probe sequence
+  4. Deletion: why a slot needs a tombstone
+  5. How many probes? The expected cost
+  6. Choosing a good function, and the adversary
+  7. Questions that come with a picture
+  8. Chapter summary
+
+### 4. Divide and conquer  (`cs.algo.v2.dc4`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 8
+  1. The pattern and its recurrence
+  2. The maximum subarray
+  3. Recursive minimum and maximum
+  4. Fast multiplication: fewer recursive calls
+  5. Selection in linear time
+  6. When divide and conquer helps, and when it does not
+  7. Chapter summary
+
+### 5. Greedy algorithms  (`cs.algo.v2.greedy5`)
+- Figures 3 (frame sequences 0) · worked examples 4 · check questions 8
+  1. The greedy idea and when it is safe
+  2. Activity selection
+  3. Knapsack: where greedy works and where it fails
+  4. Huffman coding
+  5. Other greedy problems, and how to recognise one
+  6. Questions that come with a picture
+  7. Chapter summary
+
+### 6. Dynamic programming  (`cs.algo.v2.dp6`)
+- Figures 3 (frame sequences 0) · worked examples 4 · check questions 8
+  1. When a problem needs dynamic programming
+  2. The four steps
+  3. Rod cutting
+  4. The 0/1 knapsack
+  5. Longest common subsequence
+  6. Longest non-decreasing subsequence and the distance to sorted
+  7. Matrix-chain multiplication
+  8. The order of filling a table
+  9. Chapter summary
+
+### 7. Graph traversals  (`cs.algo.v2.graph7`)
+- Figures 3 (frame sequences 0) · worked examples 10 · check questions 8
+  1. Representing a graph
+  2. Breadth-first search
+  3. Depth-first search and its clock
+  4. Edges in a directed acyclic graph
+  5. Components, cycles and the DFS forest
+  6. Topological order and strongly connected components
+  7. Articulation points
+  8. BFS at work: bipartite graphs and the diameter of a tree
+  9. Questions that come with a picture
+  10. Chapter summary
+
+### 8. Minimum spanning trees  (`cs.algo.v2.mst8`)
+- Figures 2 (frame sequences 0) · worked examples 10 · check questions 8
+  1. Spanning trees
+  2. The cut property and the cycle property
+  3. Kruskal's algorithm
+  4. Prim's algorithm
+  5. Is the MST unique? Counting MSTs
+  6. When the graph changes
+  7. Questions that come with a picture
+  8. Chapter summary
+
+### 9. Shortest paths  (`cs.algo.v2.sp9`)
+- Figures 2 (frame sequences 0) · worked examples 3 · check questions 8
+  1. Relaxation: the one operation
+  2. Equal weights and DAGs: linear time
+  3. Dijkstra's algorithm
+  4. Bellman–Ford
+  5. All pairs: Floyd–Warshall
+  6. Changing weights: potentials and Johnson's idea
+  7. Choosing the algorithm
+  8. Chapter summary
+
+### 10. Previous-year patterns and mixed practice  (`cs.algo.v2.practice10`)
+- Figures 2 (frame sequences 0) · worked examples 2 · check questions 8
+  1. Where the marks are
+  2. Every question, by chapter
+  3. The five patterns
+  4. Method for each kind of recurrence
+  5. Mixed practice
+  6. A study plan from here
+  7. Chapter summary
+
+**Totals: 11 chapters, 27 figures, 65 worked examples.**

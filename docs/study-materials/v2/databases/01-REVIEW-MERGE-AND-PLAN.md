@@ -90,3 +90,117 @@ All 72 DB PYQs map to lessons. Items that rest on a stated convention and so nee
 
 ### 6.5 Rejected
 ChatGPT's "30 Forge questions are missing from the input" is a review-input artefact, not a book gap. Distributed databases, NoSQL and data warehousing stay out (not in the official line).
+
+## 9. Complete contents of the book as built (3 Dec 2026)
+
+Generated from the live chapter files, not from memory: every chapter, then its sections in reading order, with the number of figures (of which step-by-step frame sequences), worked examples and check questions. Compare this list with the gap lists above: anything a review asked for that is not here is still to be written.
+
+### 0. Database foundations: why a DBMS, the three schemas, keys and NULL  (`cs.db.v2.found0`)
+- Figures 2 (frame sequences 0) · worked examples 2 · check questions 8
+  1. Why a database system
+  2. The three-schema architecture and data independence
+  3. The relational model: the vocabulary
+  4. Keys
+  5. NULL and three-valued logic
+  6. A map of the book
+  7. Chapter summary
+
+### 1. The entity-relationship model  (`cs.db.v2.er1`)
+- Figures 2 (frame sequences 0) · worked examples 5 · check questions 8
+  1. Entities and attributes
+  2. Relationships, cardinality and participation
+  3. Weak entities
+  4. Reading a diagram against a specification
+  5. Specialisation and aggregation
+  6. From the diagram to tables
+  7. Chapter summary
+
+### 2. The relational model and integrity constraints  (`cs.db.v2.rel2`)
+- Figures 2 (frame sequences 0) · worked examples 4 · check questions 8
+  1. Relations as sets
+  2. The four kinds of integrity constraint
+  3. Foreign keys
+  4. Referential actions
+  5. Counting superkeys
+  6. Queries on the model: what comes next
+  7. Chapter summary
+
+### 3. Relational algebra and tuple relational calculus  (`cs.db.v2.ra3`)
+- Figures 2 (frame sequences 0) · worked examples 8 · check questions 8
+  1. The basic operators
+  2. Joins
+  3. Division and 'for all' queries
+  4. What an expression computes
+  5. Estimating the size of a selection
+  6. Tuple relational calculus
+  7. Chapter summary
+
+### 4. SQL  (`cs.db.v2.sql4`)
+- Figures 2 (frame sequences 0) · worked examples 10 · check questions 8
+  1. The shape of a query and the order of evaluation
+  2. Joins
+  3. Aggregates, GROUP BY and HAVING
+  4. Subqueries
+  5. EXISTS, EXCEPT and the 'for all' pattern
+  6. A query on a picture, and when a printed query is wrong
+  7. The language around the query
+  8. Chapter summary
+
+### 5. Functional dependencies  (`cs.db.v2.fd5`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 8
+  1. What a functional dependency says
+  2. Armstrong's axioms and the derived rules
+  3. The closure of an attribute set
+  4. Candidate keys and counting superkeys
+  5. Equivalence and the minimal cover
+  6. Chapter summary
+
+### 6. Normal forms and decomposition  (`cs.db.v2.nf6`)
+- Figures 2 (frame sequences 0) · worked examples 7 · check questions 8
+  1. Why normalise: the anomalies
+  2. The normal forms
+  3. Decomposition and the lossless join
+  4. Dependency preservation
+  5. How to decompose
+  6. Chapter summary
+
+### 7. File organisation and indexing  (`cs.db.v2.idx7`)
+- Figures 2 (frame sequences 0) · worked examples 9 · check questions 8
+  1. Blocks, records and the cost of access
+  2. File organisations
+  3. Indexes: primary, clustering, secondary; dense and sparse
+  4. B trees and B+ trees
+  5. Insertion into a B+ tree
+  6. Hash indexes and choosing an index
+  7. Chapter summary
+
+### 8. Transactions, schedules and recovery  (`cs.db.v2.txn8`)
+- Figures 2 (frame sequences 0) · worked examples 10 · check questions 8
+  1. Transactions and the ACID properties
+  2. Schedules and conflicts
+  3. Conflict serializability and the precedence graph
+  4. Recoverability
+  5. Logging and recovery
+  6. Counting schedules
+  7. Chapter summary
+
+### 9. Concurrency control  (`cs.db.v2.cc9`)
+- Figures 2 (frame sequences 0) · worked examples 4 · check questions 8
+  1. Locks and their compatibility
+  2. Two-phase locking
+  3. Deadlock in locking
+  4. Timestamp ordering and the Thomas write rule
+  5. Granularity, phantoms and isolation levels
+  6. Chapter summary
+
+### 10. Previous-year patterns and mixed practice  (`cs.db.v2.practice10`)
+- Figures 2 (frame sequences 0) · worked examples 2 · check questions 8
+  1. Where the marks are
+  2. Every question, by chapter
+  3. The eight patterns
+  4. A method for each pattern
+  5. Mixed practice
+  6. Time and the usual slips
+  7. Chapter summary
+
+**Totals: 11 chapters, 22 figures, 68 worked examples.**
