@@ -15,4 +15,4 @@ Important facts:
 - This uses **Instagram Login with the Instagram API**. It needs a **Professional** account (Creator or Business). **No Facebook Page is needed** with this method.
 - Posting to your own account in the app's development mode works **without Meta app review**.
 - Instagram needs a **public HTTPS video link** and recommends **1080x1920** vertical Reels. The free Supabase limit is 50 MB per file, so upload the 1080x1920 cut to Instagram and the 4K cut to YouTube.
-- Do **not** use auto-like, auto-follow or auto-DM tools. Only publishing is automated.
+- Do **not** use auto-like, auto-follow or cold-DM tools. (4 Dec: an official comment-to-DM reply, one message to a person who commented, is allowed; see 03-REELS-PLAN-2026-12-04.md.) Only publishing is automated.
