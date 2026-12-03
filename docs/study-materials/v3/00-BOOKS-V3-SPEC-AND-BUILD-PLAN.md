@@ -52,7 +52,7 @@ For comparison, the real GATE CS questions in our own bank (825 non-aptitude que
 | BST chapter: search (found and absent), the eight-key insert sequence, and the three delete cases | `pds-d8.ts` | 5da8bfc |
 | Section 9 "Complete contents as built" in the merge doc of all 10 written books (chapters, sections, figures, examples), generated from the chapter files | `docs/study-materials/v2/*/` | d7af2d7 |
 | Reference folder analysis: inventory, Unacademy teaching moves, per-subject strengths and verified gaps, plus 12 topic outlines with page numbers | `docs/study-materials/v2/reference-analysis/` | a82da96 |
-| PYQ Volumes taxonomy: all 430 topics with question counts and a coverage status (this doc set) | `docs/study-materials/v3/01-PYQ-VOLUMES-TAXONOMY.md` | this commit |
+| PYQ Volumes taxonomy: all 430 topics with question counts and a coverage status; GFG short notes, GATE-O-Pedia and textbook-edition analysis (`02-SHORT-NOTES-HANDBOOK-AND-TEXTBOOKS-ANALYSIS.md`) | `docs/study-materials/v3/01-PYQ-VOLUMES-TAXONOMY.md` | this commit |
 | Logged as L-075 to L-079; checklist updated | `ISSUES-LOG.md`, `checklist.md` | various |
 
 Build check on the pushed-ready state: `tsc`, `study-validate` and `npm run build` pass. The new figures have not been looked at in a browser (light and dark, desktop and mobile), and nothing has been pushed.
@@ -136,8 +136,12 @@ Both apply to all ten written books and to every new book, and both are part of 
 - **Concept maps:** one per chapter (T13). Build them by listing, for each topic, the past questions that combined it with another topic (the 910 tagged questions in the spreadsheet carry a "framing" note that helps) and the Volumes topics adjacent to it. Add the likely future combinations from the syllabus.
 - **A PYQ-combination index:** a table of the cross-topic questions GATE has asked (for example "Dijkstra with a binary heap and with a Fibonacci heap", "TLB with multilevel paging and EMAT", "B+ tree order from the block size"), tagged with the chapters involved; it feeds both the concept maps and the combination items.
 
-### 4.6 A short-notes section for every subject
-The owner asked for a separate section for each subject built from the short notes. My reading of that: each subject gets a revision section next to its chapters: one page per chapter with the formulas, definitions, comparison tables and "must remember" facts, linked back to the chapter and to its PYQs. Sources: the GFG short notes (17 to 58 pages per subject), the AIR 1 notes (needs OCR) and GATE-O-Pedia. This is a product feature as well as a document; confirm the intended form before building (a page per chapter inside the book, or a separate "Notes" tab per subject).
+### 4.6 Short Notes: a separate item in each book, bundled with the book
+**Owner decision (3 Dec 2026):** Short Notes is not a page inside a chapter. It is its own entry on the book's contents page (the modal that lists the chapter groups, for example Data Structures with 01 Foundations to 10 Choosing the right structure), shown beside the chapters but not as one of them, and it comes with the book the user buys. It opens a tabbed experience like the books but looks different, so a student feels they are in a revision space and not in a lesson. The owner left the exact design open and asked for more than they could put into words, so it is ours to design.
+
+Process the owner set: finish analysing the sources and strategise first; then research the design (Dribbble, Mobbin and similar), use five to ten of the installed design skills and plugins while building, and only then build.
+
+Content sources: GFG short notes (12 PDFs), GATE-O-Pedia, the AIR 1 notes (needs OCR), the Unacademy "Chapter Summary" and "Important formulae" boxes. Open design questions to settle after the analysis: tab set per subject (formulas, definitions, comparison tables, traps, one-line revision cards, 10-minute last-day sheet), whether notes link out to chapters and PYQs, light and dark, mobile first, how it is entitled with the book purchase (the study access model is packs and bundles, checkout live in migration 0063), and what Free sees (the "tease, don't block" rule: a small fixed sample plus a subscribe prompt).
 
 ## 5. Source hierarchy for writing a v3 chapter
 
@@ -149,7 +153,7 @@ The owner asked for a separate section for each subject built from the short not
 
 ## 6. What is not done yet (said plainly)
 
-- **GFG short notes (12 PDFs) and GATE-O-Pedia (541 pages): only sized and typed.** I have not yet read them subject by subject. They are text-readable and are next.
+- **GFG short notes and GATE-O-Pedia: outlined and sampled, not read sentence by sentence** (see `02-...`).
 - **The Unacademy notes: structure and gaps recorded, but the deep pass is still to do.** For each subject the plan is: read the Unacademy treatment of every topic, read the matching textbook section, and write what the student needs that Unacademy leaves out. Not started.
 - **PYQ Volumes: taxonomy and counts recorded, questions not extracted.** Extracting the 3,903 questions to compare against our bank (975 own questions plus the shared sets) and to find questions we have never worked is a separate task.
 - **OCR** for the scanned notes, workbooks and textbooks.
@@ -159,8 +163,8 @@ The owner asked for a separate section for each subject built from the short not
 
 ## 7. Next steps, in order
 
-1. Read the GFG short notes subject by subject and write the per-subject revision sections' outlines.
-2. Read GATE-O-Pedia the same way.
+1. (Done 3 Dec) Outline the GFG short notes and GATE-O-Pedia; check textbook editions.
+2. Strategy for Short Notes (tabs per subject, content sources, entitlement), then design research with 5 to 10 design skills, then build.
 3. Extract the PYQs from the three Volumes into a working file keyed by subject and topic (needed for the exercise rebuild and for the coverage proof).
 4. Deep pass subject by subject: Unacademy against textbook against Volumes list, producing a chapter-by-chapter v3 contents list per book (replacing section 9 of each v2 merge doc with a "v3 contents and upgrade list").
 5. Start rebuilding in the order of section 4.1, beginning with Digital Logic and Operating System, then the missing books in 4.2.

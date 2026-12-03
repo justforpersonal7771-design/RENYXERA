@@ -457,3 +457,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Measured:** 8 of 10 books have no step-by-step frame sequences and average about 2 figures per chapter; 74 chapters are in the old block format. Exercises: 5 to 9 questions per chapter, average question text 44 to 94 characters for items marked 2 marks; real GATE 2-mark median 361 characters (1-mark 231) in our own bank.
 - **Written:** docs/study-materials/v3/00-BOOKS-V3-SPEC-AND-BUILD-PLAN.md (changelog, chapter gates T1 to T14 incl. concept maps and the GATE-level exercise standard, work packages, source hierarchy, what is not done) and 01-PYQ-VOLUMES-TAXONOMY.md (430 topics, 3,903 PYQs, coverage status).
 - **Not done:** GFG short notes and GATE-O-Pedia read-through, deep Unacademy-vs-textbook pass per subject, PYQ extraction from the Volumes, OCR, the exercise rebuild itself.
+
+## L-080 · 3 Dec 2026 · GFG short notes, GATE-O-Pedia, textbooks analysed; Short Notes decision
+- **Owner decision:** Short Notes is a separate entry on each book's contents page (not a chapter page), bundled with the book purchase, tabbed but looking different; analyse and strategise first, then research design and use 5 to 10 design skills, then build.
+- **Written:** docs/study-materials/v3/02-SHORT-NOTES-HANDBOOK-AND-TEXTBOOKS-ANALYSIS.md. Textbook editions identified (Networks and DBMS 4th editions, CLRS 3rd, Rosen 7th: outdated only in non-syllabus content); no downloads made (files look like unofficial copies).
+- **New verified gaps:** subtract-and-conquer master theorem, Toom-Cook, optimal merge pattern, left factoring, leaders and basic blocks, indirect triples, VLSM, canonical cover, line graph, dominating set, LU decomposition, null/row/column space, Bayes, Jacobian.
+- **Rule recorded:** reference notes are copyrighted; our books must be original text.
