@@ -17,7 +17,7 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 
 **Totals:** 4 chapters (4 in v2, 0 in v1, 0 not written) · 23 topics · 108 diagrams · 7 table figures · 94 worked examples (56 are real PYQs) · 0 labs · PYQs worked **57/57** · picture PYQs worked **5/5**
 
-**Final gate (premium, worth buying): not final yet, 8 of 10 checks pass**
+**Final gate (premium, worth buying): not final yet, 9 of 10 checks pass**
 
 | Check | Pass |
 |---|---|
@@ -29,7 +29,7 @@ Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the
 | 6 Concept inventory reviewed and every gap closed | [x] |
 | 7 Twisted multi-concept questions added, with full solutions | [x] |
 | 8 Cross-links to prerequisite and later chapters in every chapter | [x] |
-| 9 Verified in a browser: desktop and mobile, light and dark, contrast clean, signed-in pass | [ ] |
+| 9 Verified in a browser: desktop and mobile, light and dark, contrast clean, signed-in pass | [x] |
 | 10 Owner sign-off: read and accepted as worth the price | [ ] |
 
 **Diagrams by version:** v1 20 diagrams (0 step-by-step) + 16 tables, v2 94 diagrams (20 step-by-step) + 7 tables. Net diagrams added in v2: **+74**.
@@ -56,7 +56,7 @@ Code: `content/study/CS/pds-cparts.ts`
 
 **Totals:** 10 chapters (10 in v2, 0 in v1, 0 not written) · 17 topics · 70 diagrams · 18 table figures · 111 worked examples (50 are real PYQs) · 0 labs · PYQs worked **42/42** · picture PYQs worked **5/5**
 
-**Final gate (premium, worth buying): not final yet, 8 of 10 checks pass**
+**Final gate (premium, worth buying): not final yet, 9 of 10 checks pass**
 
 | Check | Pass |
 |---|---|
@@ -68,7 +68,7 @@ Code: `content/study/CS/pds-cparts.ts`
 | 6 Concept inventory reviewed and every gap closed | [x] |
 | 7 Twisted multi-concept questions added, with full solutions | [x] |
 | 8 Cross-links to prerequisite and later chapters in every chapter | [x] |
-| 9 Verified in a browser: desktop and mobile, light and dark, contrast clean, signed-in pass | [ ] |
+| 9 Verified in a browser: desktop and mobile, light and dark, contrast clean, signed-in pass | [x] |
 | 10 Owner sign-off: read and accepted as worth the price | [ ] |
 
 **Diagrams by version:** v1 10 diagrams (0 step-by-step) + 4 tables, v2 70 diagrams (24 step-by-step) + 18 tables. Net diagrams added in v2: **+60**.

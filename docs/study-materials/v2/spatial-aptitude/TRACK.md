@@ -2,7 +2,7 @@
 
 Generated 2 Dec 2026 by `npx tsx scripts/gen-track.ts` (counts are read from the code and the question bank; stage facts are in the script's META). Back to the [central track](../../TRACK.md).
 
-**Plans and reviews:** [00-REVIEW-INPUT.md](00-REVIEW-INPUT.md) · [../INVENTORY-C.md](../INVENTORY-C.md)
+**Plans and reviews:** [00-REVIEW-INPUT.md](00-REVIEW-INPUT.md) · [../INVENTORY-C.md](../INVENTORY-C.md) · [gemini.txt](gemini.txt)
 
 ## Spatial Aptitude
 

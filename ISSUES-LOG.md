@@ -402,3 +402,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** .next/dev (the Turbopack dev cache) had grown to 7.8 GB over several long dev sessions.
 - **Fix:** stopped the dev server and the check, deleted .next (a pure build artifact), freed 7.8 GB, restarted. No source file was affected (git status and zero-byte scan clean, validator clean).
 - **Rule:** delete .next after each long browser pass; next dev also rewrites next-env.d.ts and tsconfig.json, which are reverted with git checkout before committing.
+
+## L-072 · 3 Dec 2026 · Signed-in browser pass: all 22 C chapters and 17 Data Structures chapters
+- **Method:** zz-figcheck.mjs (admin magic link), desktop light 1440 and mobile dark 390, every figure visible, none wider than the page, step-by-step figures keep one size, no page errors.
+- **Result:** 0 wide, 0 unstable, 0 page-side scroll, 0 errors in every chapter. Two false alarms were dev-server compile delays (a click timeout on C2 and an empty D15 body); both passed on rerun with a longer wait.
+- **Track:** C and Data Structures each pass check 9; both now stand at 9 of 10 (only the owner sign-off, check 10, is open).
