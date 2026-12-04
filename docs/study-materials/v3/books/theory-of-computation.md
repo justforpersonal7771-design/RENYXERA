@@ -43,6 +43,9 @@ Counts add to 279. The heaviest areas are "identify the class of this language" 
 
 **The 30 "identify class" questions need their own chapter section** (taxonomy status NOT FOUND): given a language, decide regular, DCFL, CFL, recursive, RE or none; the method is a decision tree (can a finite memory do it? can one stack do it? two comparisons need a tape). It is the highest-value new section in this book.
 
+### 3.1 Tagging done (4 Dec 2026)
+All 279 questions are extracted from the volume's own text and tagged to one chapter each in `theory-of-computation-pyq-index.md`. First-pass counts by rule (topic name, then keywords): ch1 38, ch2 31, ch3 37, ch4 30, ch5 33, ch6 50, ch7 25, ch8 30, ch9 5 (total 279). They differ from the topic-level estimate above because the mixed topics (finite automata, regular language, closure, context free language) were split by what each question asks. The tags are reviewed when each chapter's exercise is written.
+
 ## 4. The v3 chapter list
 Keep the 19 existing chapters' content as raw material, but regroup them into the sequence below and rebuild each to the standard in `00-BOOKS-V3-SPEC-AND-BUILD-PLAN.md`. Writing per T15: plain words first, then the step trace.
 
@@ -87,4 +90,4 @@ Per the exercise standard (spec section 3.1): the 279 Volume PYQs worked, by cha
 ## 6. Open items for this book
 - Textbook pass pending (OCR); Unacademy page bodies were not read, so its worked-example counts above are not measured.
 - 2020 FN Q22 needs a Marks To All marker in the bank (owner decision).
-- Tag each of the 77 original PYQs and the 279 Volume PYQs to one chapter (planned, same method as P&DS).
+- Review the first-pass chapter tags of the 279 Volume PYQs (done by rule; some questions have math in images). Tag our own 77 bank questions the same way.
