@@ -8,6 +8,13 @@ import os, shutil, json
 PAPERS = ["2026-FN","2026-AN","2025-FN","2025-AN","2024-FN","2024-AN","2023-FN","2022-FN","2021-FN","2021-AN","2020-FN","2019-FN","2018-FN","2017-FN","2017-AN"]
 
 REELS = [
+ dict(slug="cache-tag-test", word="CACHE", topic="cache mapping", missing=["2024-AN"], total_q=27, link="computer-organization-and-architecture-coa",
+  rule_title="Tag bits ka formula", rule=["Tag = address bits - log2(cache / ways)","Direct-mapped: ways = 1","Index + offset = log2(cache / ways)"],
+  qs=[
+   dict(tag="GATE 2021 FN · 1 mark", q="2^32 byte memory, direct-mapped cache 32 KB, block 64 bytes. Tag kitne bit?", steps=["Cache / ways = 32 KB = 2^15","Index + offset = 15 bit","Tag = 32 - 15"], ans="Answer: 17 bits"),
+   dict(tag="GATE 2023 FN · 2 marks", q="8-way set associative cache 64 KB, 32-bit address. Tag kitne bit?", steps=["Cache / ways = 64 KB / 8 = 2^13","Index + offset = 13 bit","Tag = 32 - 13"], ans="Answer: 19 bits"),
+   dict(tag="GATE 2021 AN · 1 mark", q="Cache 2 KB, block 64 bytes, 32-bit address, tag 22 bit. Associativity?", steps=["Index + offset = 32 - 22 = 10","Cache / ways = 2^10 = 1 KB","2 KB / ways = 1 KB"], ans="Answer: 2-way"),
+  ]),
  dict(slug="dfa", word="DFA", topic="DFA", missing=[], total_q=26, link="theory-of-computation-toc",
   rule_title="Yaad rakho", rule=["NFA: n states","Min DFA <= 2^n states","Kam bhi ho sakta hai"],
   qs=[

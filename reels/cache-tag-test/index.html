@@ -5,116 +5,191 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      :root { --ground:#FFF6E6; --ink:#1B1B2F; --accent:#E8452C; --soft:#F1DFC2; --ok:#1F8A5B; }
+      @font-face { font-family:"Bruno Ace SC"; src:url("assets/fonts/BrunoAceSC-Regular.ttf"); font-weight:400; }
+      :root { --bg:#070716; --ink:#F4F6FF; --mute:#D2D8F2; --blue:#0a5ff2; --cyan:#06c2fb; --mag:#dd42fb; --card:#F6F8FF; --navy:#16123a; }
       * { margin:0; padding:0; box-sizing:border-box; }
-      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ground); }
-      #root { position:absolute; inset:0; background:var(--ground); color:var(--ink); font-family:"Poppins",sans-serif; }
-      .sc { position:absolute; left:120px; width:768px; display:block; }
-      .hook { top:430px; font-family:"Archivo Black",sans-serif; font-size:112px; line-height:1.08; letter-spacing:-0.02em; }
-      .hook .acc { color:var(--accent); }
-      .hook small { display:block; font-family:"Poppins",sans-serif; font-weight:700; font-size:40px; letter-spacing:0; margin-top:40px; opacity:.7; }
-      #grid { top:380px; display:grid; grid-template-columns:repeat(5,128px); gap:14px; }
-      .tile { width:128px; height:140px; border-radius:20px; background:var(--soft); display:flex; flex-direction:column; align-items:center; justify-content:center; }
-      .tile b { font-family:"Archivo Black",sans-serif; font-size:34px; }
-      .tile i { font-style:normal; font-weight:700; font-size:28px; opacity:.8; }
-      .tile.on { background:var(--accent); color:#fff; }
-      .tile.miss.on { background:#C9C2B4; color:var(--ink); }
-      #count { top:860px; font-family:"Archivo Black",sans-serif; font-size:130px; letter-spacing:-0.03em; }
-      #count span { color:var(--accent); }
-      #countnote { top:1030px; font-weight:700; font-size:38px; line-height:1.3; }
-      #fhead { top:470px; font-weight:800; font-size:46px; opacity:.75; }
-      #formula { top:560px; font-family:"Space Mono",monospace; font-weight:700; font-size:54px; line-height:1.35; background:var(--ink); color:#fff; border-radius:28px; padding:44px 40px; width:768px; }
-      #formula em { font-style:normal; color:#FFB703; }
-      #fnote { top:900px; font-weight:700; font-size:40px; line-height:1.35; }
-      .q { top:400px; width:768px; background:#fff; border:4px solid var(--ink); border-radius:32px; padding:44px 40px; }
-      .q .tag { font-family:"Archivo Black",sans-serif; font-size:34px; color:var(--accent); }
-      .q .txt { font-weight:700; font-size:42px; line-height:1.3; margin-top:18px; }
-      .q .calc { font-family:"Space Mono",monospace; font-weight:700; font-size:44px; line-height:1.4; margin-top:30px; }
-      .q .ans { font-family:"Archivo Black",sans-serif; font-size:96px; color:var(--ok); margin-top:22px; }
-      #cta { top:520px; font-family:"Archivo Black",sans-serif; font-size:84px; line-height:1.12; }
-      #cta .acc { color:var(--accent); }
-      #cta2 { top:1000px; font-weight:800; font-size:44px; line-height:1.35; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+      #root { position:absolute; inset:0; background:var(--bg); color:var(--ink); font-family:"Poppins",sans-serif; overflow:hidden; }
+      #glow1 { position:absolute; left:-200px; top:-100px; width:1000px; height:1000px; border-radius:50%; background:radial-gradient(circle, rgba(10,95,242,.55), rgba(10,95,242,0) 65%); }
+      #glow2 { position:absolute; right:-300px; top:900px; width:900px; height:900px; border-radius:50%; background:radial-gradient(circle, rgba(221,66,251,.28), rgba(221,66,251,0) 65%); }
+      #ghost { position:absolute; left:0; width:1080px; top:1500px; text-align:center; font-weight:800; font-size:200px; letter-spacing:-0.04em; color:transparent; -webkit-text-stroke:3px rgba(255,255,255,.07); }
+      #top { position:absolute; left:100px; width:850px; top:215px; height:60px; }
+      #top .tag { position:absolute; left:0; top:12px; font-family:"Space Mono",monospace; font-weight:700; font-size:28px; letter-spacing:.06em; color:var(--mute); }
+      #top .brand { position:absolute; right:0; top:0; display:flex; align-items:center; gap:14px; }
+      #top .brand img { height:56px; width:auto; }
+      #top .brand b { font-family:"Bruno Ace SC",sans-serif; font-weight:400; font-size:34px; letter-spacing:.04em; }
+      .blk { position:absolute; left:100px; width:850px; }
+      #i7 { top:430px; font-weight:800; font-size:520px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#fff,#7fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      #i7 small { font-size:96px; letter-spacing:-0.02em; margin-left:24px; font-weight:700; -webkit-text-fill-color:var(--ink); }
+      #isub { top:980px; font-weight:700; font-size:50px; line-height:1.25; }
+      #isub em, .cap em { font-family:"Poppins",sans-serif; font-style:normal; font-weight:800; color:var(--cyan); }
+      #chips { top:1120px; display:flex; gap:10px; }
+      .chip { position:relative; width:76px; height:96px; border-radius:18px; background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; }
+      .chip span { position:relative; font-weight:800; font-size:30px; }
+      .chip .on { position:absolute; inset:-2px; border-radius:18px; background:linear-gradient(135deg,var(--cyan),var(--blue)); opacity:0; }
+      #btitle { top:372px; white-space:nowrap; font-weight:800; font-size:64px; letter-spacing:-0.03em; line-height:1; }
+      #bsub { top:272px; }
+      #bsub2 { top:305px; }
+      .row { position:absolute; left:100px; width:850px; height:102px; border-radius:20px; background:rgba(255,255,255,.045); border:2px solid rgba(255,255,255,.09); overflow:hidden; }
+      .row .hl { position:absolute; inset:-2px; border-radius:20px; border:3px solid var(--cyan); box-shadow:0 0 36px rgba(6,194,251,.55); opacity:0; }
+      .row .hid, .row .real { position:absolute; inset:0; display:flex; align-items:center; padding:0 22px; gap:18px; }
+      .rk { font-family:"Space Mono",monospace; font-weight:700; font-size:30px; color:var(--mute); width:54px; }
+      .hid .q { font-weight:800; font-size:36px; letter-spacing:.2em; color:rgba(255,255,255,.35); }
+      .real { opacity:0; }
+      .nm { font-weight:700; font-size:42px; white-space:nowrap; }
+      .tg { font-family:"Space Mono",monospace; font-weight:700; font-size:30px; color:var(--mute); }
+      .ct { margin-left:auto; font-weight:800; font-size:60px; }
+      .bar { position:absolute; left:22px; right:22px; bottom:10px; height:9px; border-radius:4px; background:rgba(255,255,255,.1); }
+      .bar span { position:absolute; left:0; top:0; bottom:0; width:100%; border-radius:4px; background:linear-gradient(90deg,var(--cyan),var(--blue),var(--mag)); transform-origin:left center; transform:scaleX(0); }
+      #big176 { top:430px; font-weight:800; font-size:470px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#fff,#7fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      #s176 { top:960px; font-weight:700; font-size:56px; }
+      #track { top:1060px; height:36px; border-radius:15px; background:rgba(255,255,255,.1); overflow:hidden; }
+      #track span { position:absolute; left:0; top:0; bottom:0; width:100%; border-radius:15px; background:linear-gradient(90deg,var(--cyan),var(--mag)); transform-origin:left center; transform:scaleX(0); }
+      #tlab { top:1130px; font-weight:700; font-size:44px; color:var(--mute); }
+      #tlab b { color:var(--ink); }
+      #stamp { left:130px; top:1230px; width:790px; text-align:center; font-weight:800; font-size:70px; letter-spacing:.01em; color:var(--mag); border:7px solid var(--mag); border-radius:18px; padding:8px 0; background:rgba(221,66,251,.1); transform:rotate(-4deg); }
+      #card { top:470px; background:var(--card); color:var(--navy); border-radius:40px; padding:46px 46px 40px; box-shadow:0 30px 80px rgba(6,194,251,.25); }
+      #card .badge { position:absolute; right:36px; top:34px; background:var(--navy); color:#fff; font-weight:800; font-size:28px; padding:8px 18px; border-radius:14px; }
+      #card h2 { font-weight:800; font-size:72px; letter-spacing:-0.03em; margin-top:34px; }
+      #card p { font-weight:600; font-size:44px; line-height:1.35; margin-top:16px; opacity:.85; }
+      #card .field { margin-top:30px; background:var(--navy); border-radius:26px; height:120px; display:flex; align-items:center; padding:0 18px 0 24px; gap:16px; }
+      #card .av { width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),var(--mag)); }
+      #card .typed { color:#fff; font-weight:700; font-size:44px; flex:1; letter-spacing:.02em; }
+      #card .typed i { font-style:normal; opacity:0; }
+      #card .post { background:var(--blue); color:#fff; font-weight:800; font-size:34px; padding:16px 30px; border-radius:18px; }
+      #cbrand { top:1120px; display:flex; align-items:center; gap:20px; }
+      #cbrand img { height:84px; width:auto; }
+      #cbrand b { font-family:"Bruno Ace SC",sans-serif; font-weight:400; font-size:52px; letter-spacing:.04em; }
+      .cap { position:absolute; left:0; width:1080px; top:1370px; text-align:center; }
+      .cap span { display:inline-block; background:rgba(18,20,48,.88); border:2px solid rgba(255,255,255,.14); border-radius:26px; padding:16px 34px; font-weight:600; font-size:48px; }
+    
+      .tile { position:relative; width:150px; height:84px; border-radius:18px; background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; }
+      .tile span { position:relative; font-family:"Space Mono",monospace; font-weight:700; font-size:30px; }
+      .tile .on { position:absolute; inset:-2px; border-radius:18px; background:linear-gradient(135deg,var(--cyan),var(--blue)); opacity:0; }
+      #tiles { top:1010px; display:flex; flex-wrap:wrap; gap:18px 17px; }
+      #bignum { top:400px; font-weight:800; font-size:430px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#fff,#7fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      #bignum small { font-size:110px; -webkit-text-fill-color:var(--mute); letter-spacing:-0.02em; margin-left:12px; font-weight:700; }
+      #hook { top:860px; font-weight:700; font-size:50px; line-height:1.25; }
+      #hook em, .cap em { font-style:normal; font-weight:800; color:var(--cyan); }
+      .scene { position:absolute; left:100px; top:0; width:850px; height:1920px; }
+      #rulecard { top:430px; background:rgba(255,255,255,.06); border:2px solid rgba(6,194,251,.45); border-radius:36px; padding:44px 46px; box-shadow:0 0 70px rgba(6,194,251,.18); }
+      #rulecard h3 { font-weight:800; font-size:56px; letter-spacing:-0.02em; margin-bottom:26px; }
+      .rl { font-family:"Space Mono",monospace; font-weight:700; font-size:40px; line-height:1.4; padding:16px 0; border-top:2px solid rgba(255,255,255,.1); color:var(--ink); }
+      .qtag { position:absolute; left:0; top:400px; font-family:"Space Mono",monospace; font-weight:700; font-size:30px; color:var(--cyan); }
+      .qtext { position:absolute; left:0; top:460px; width:850px; font-weight:700; font-size:46px; line-height:1.3; }
+      .steps { position:absolute; left:0; top:710px; width:850px; }
+      .st { font-family:"Space Mono",monospace; font-weight:700; font-size:36px; padding:18px 24px; margin-bottom:12px; border-radius:18px; background:rgba(255,255,255,.07); border-left:6px solid var(--blue); white-space:nowrap; }
+      .ans { position:absolute; left:0; top:1190px; width:850px; font-weight:800; font-size:46px; padding:20px 28px; border-radius:22px; color:var(--navy); background:linear-gradient(90deg,var(--cyan),#8ad8ff); text-align:center; }
+      #cta { top:470px; background:var(--card); color:var(--navy); border-radius:40px; padding:46px 46px 40px; box-shadow:0 30px 80px rgba(6,194,251,.25); }
+      #cta .badge { position:absolute; right:36px; top:34px; background:var(--navy); color:#fff; font-weight:800; font-size:28px; padding:8px 18px; border-radius:14px; }
+      #cta h2 { font-weight:800; font-size:70px; letter-spacing:-0.03em; margin-top:34px; }
+      #cta p { font-weight:600; font-size:42px; line-height:1.35; margin-top:16px; opacity:.85; }
+      #cta .field { margin-top:30px; background:var(--navy); border-radius:26px; height:120px; display:flex; align-items:center; padding:0 18px 0 24px; gap:16px; }
+      #cta .av { width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),var(--mag)); }
+      #cta .typed { color:#fff; font-weight:700; font-size:44px; flex:1; letter-spacing:.02em; }
+      #cta .typed i { font-style:normal; opacity:0; }
+      #cta .post { background:var(--blue); color:#fff; font-weight:800; font-size:34px; padding:16px 30px; border-radius:18px; }
+      #cbrand { top:1130px; display:flex; align-items:center; gap:20px; }
+      #cbrand img { height:84px; width:auto; }
+      #cbrand b { font-family:"Bruno Ace SC",sans-serif; font-weight:400; font-size:52px; letter-spacing:.04em; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="27.5" data-width="1080" data-height="1920">
-
-      <div id="hook" class="sc hook clip" data-start="0" data-duration="4" data-track-index="1">
-        <div>GATE ke 15 paper.</div>
-        <div>14 mein <span class="acc">CACHE</span></div>
-        <div>ka sawaal.</div>
-        <small>2017 se 2026, har paper ginke dekha</small>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.4" data-width="1080" data-height="1920">
+      <div id="glow1"></div><div id="glow2"></div>
+      <div id="ghost">CACHE</div>
+      <div id="top" class="clip" data-start="0" data-duration="36.4" data-track-index="2">
+        <div class="tag">GATE CS · 2017-2026</div>
+        <div class="brand"><img src="assets/mark.png" alt=""/><b>RENYXERA</b></div>
       </div>
 
-      <div id="grid" class="sc clip" data-start="4" data-duration="5.4" data-track-index="1">
-        <div id="t0" class="tile"><b>2017</b><i>AN</i></div>
-        <div id="t1" class="tile"><b>2017</b><i>FN</i></div>
-        <div id="t2" class="tile"><b>2018</b><i>FN</i></div>
-        <div id="t3" class="tile"><b>2019</b><i>FN</i></div>
-        <div id="t4" class="tile"><b>2020</b><i>FN</i></div>
-        <div id="t5" class="tile"><b>2021</b><i>AN</i></div>
-        <div id="t6" class="tile"><b>2021</b><i>FN</i></div>
-        <div id="t7" class="tile"><b>2022</b><i>FN</i></div>
-        <div id="t8" class="tile"><b>2023</b><i>FN</i></div>
-        <div id="t9" class="tile miss"><b>2024</b><i>AN</i></div>
-        <div id="t10" class="tile"><b>2024</b><i>FN</i></div>
-        <div id="t11" class="tile"><b>2025</b><i>AN</i></div>
-        <div id="t12" class="tile"><b>2025</b><i>FN</i></div>
-        <div id="t13" class="tile"><b>2026</b><i>AN</i></div>
-        <div id="t14" class="tile"><b>2026</b><i>FN</i></div>
-      </div>
-      <div id="count" class="sc clip" data-start="4" data-duration="5.4" data-track-index="2"><span id="n">0</span> / 15</div>
-      <div id="countnote" class="sc clip" data-start="4" data-duration="5.4" data-track-index="3">Sirf 2024 AN mein nahi aaya.</div>
+      <div id="bignum" class="blk clip" data-start="0" data-duration="4.4" data-track-index="3">14<small>/ 15</small></div>
+      <div id="hook" class="blk clip" data-start="0" data-duration="4.4" data-track-index="4">Paper me <em>cache mapping</em> ka sawaal aaya.</div>
+      <div id="tiles" class="blk clip" data-start="0" data-duration="4.4" data-track-index="5"><div class="tile" id="t0"><div class="on" id="k0"></div><span>26F</span></div><div class="tile" id="t1"><div class="on" id="k1"></div><span>26A</span></div><div class="tile" id="t2"><div class="on" id="k2"></div><span>25F</span></div><div class="tile" id="t3"><div class="on" id="k3"></div><span>25A</span></div><div class="tile" id="t4"><div class="on" id="k4"></div><span>24F</span></div><div class="tile" id="t5"><div class="on" id="k5"></div><span>24A</span></div><div class="tile" id="t6"><div class="on" id="k6"></div><span>23F</span></div><div class="tile" id="t7"><div class="on" id="k7"></div><span>22F</span></div><div class="tile" id="t8"><div class="on" id="k8"></div><span>21F</span></div><div class="tile" id="t9"><div class="on" id="k9"></div><span>21A</span></div><div class="tile" id="t10"><div class="on" id="k10"></div><span>20F</span></div><div class="tile" id="t11"><div class="on" id="k11"></div><span>19F</span></div><div class="tile" id="t12"><div class="on" id="k12"></div><span>18F</span></div><div class="tile" id="t13"><div class="on" id="k13"></div><span>17F</span></div><div class="tile" id="t14"><div class="on" id="k14"></div><span>17A</span></div></div>
 
-      <div id="fhead" class="sc clip" data-start="9.4" data-duration="3.8" data-track-index="1">Tag bits ka ek hi formula:</div>
-      <div id="formula" class="sc clip" data-start="9.4" data-duration="3.8" data-track-index="2">Tag = <em>Address bits</em><br>&minus; log&#8322;(<em>Cache</em> &divide; <em>Ways</em>)</div>
-      <div id="fnote" class="sc clip" data-start="9.4" data-duration="3.8" data-track-index="3">Direct-mapped matlab Ways = 1.</div>
-
-      <div id="q1" class="sc q clip" data-start="13.2" data-duration="3.3" data-track-index="1">
-        <div class="tag">GATE 2021 FN</div>
-        <div class="txt">32-bit address, direct-mapped, 32 KB. Tag?</div>
-        <div class="calc">32 &minus; log&#8322;(32K &divide; 1)<br>= 32 &minus; 15</div>
-        <div class="ans">= 17</div>
+      <div id="rule" class="scene clip" data-start="4.4" data-duration="4.6" data-track-index="3">
+        <div id="rulecard" class="blk" style="left:0">
+          <h3>Tag bits ka formula</h3>
+          <div class="rl" id="rl0">Tag = address bits - log2(cache / ways)</div><div class="rl" id="rl1">Direct-mapped: ways = 1</div><div class="rl" id="rl2">Index + offset = log2(cache / ways)</div>
+        </div>
       </div>
-      <div id="q2" class="sc q clip" data-start="16.5" data-duration="3.3" data-track-index="1">
-        <div class="tag">GATE 2023 FN</div>
-        <div class="txt">8-way, 64 KB, 32-bit address. Tag?</div>
-        <div class="calc">32 &minus; log&#8322;(64K &divide; 8)<br>= 32 &minus; 13</div>
-        <div class="ans">= 19</div>
+      <div id="q0" class="scene clip" data-start="9.00" data-duration="7.05" data-track-index="3">
+        <div class="qtag">GATE 2021 FN · 1 mark</div>
+        <div class="qtext">2^32 byte memory, direct-mapped cache 32 KB, block 64 bytes. Tag kitne bit?</div>
+        <div class="steps"><div class="st" id="q0s0">Cache / ways = 32 KB = 2^15</div><div class="st" id="q0s1">Index + offset = 15 bit</div><div class="st" id="q0s2">Tag = 32 - 15</div></div>
+        <div class="ans" id="q0a">Answer: 17 bits</div>
       </div>
-      <div id="q3" class="sc q clip" data-start="19.8" data-duration="3.3" data-track-index="1">
-        <div class="tag">GATE 2021 AN</div>
-        <div class="txt">2 KB cache, 22-bit tag, 32-bit address. Ways?</div>
-        <div class="calc">32 &minus; log&#8322;(2K &divide; W) = 22<br>2K &divide; W = 2&#xB9;&#8304;</div>
-        <div class="ans">W = 2</div>
+      <div id="q1" class="scene clip" data-start="16.05" data-duration="7.05" data-track-index="3">
+        <div class="qtag">GATE 2023 FN · 2 marks</div>
+        <div class="qtext">8-way set associative cache 64 KB, 32-bit address. Tag kitne bit?</div>
+        <div class="steps"><div class="st" id="q1s0">Cache / ways = 64 KB / 8 = 2^13</div><div class="st" id="q1s1">Index + offset = 13 bit</div><div class="st" id="q1s2">Tag = 32 - 13</div></div>
+        <div class="ans" id="q1a">Answer: 19 bits</div>
+      </div>
+      <div id="q2" class="scene clip" data-start="23.10" data-duration="7.05" data-track-index="3">
+        <div class="qtag">GATE 2021 AN · 1 mark</div>
+        <div class="qtext">Cache 2 KB, block 64 bytes, 32-bit address, tag 22 bit. Associativity?</div>
+        <div class="steps"><div class="st" id="q2s0">Index + offset = 32 - 22 = 10</div><div class="st" id="q2s1">Cache / ways = 2^10 = 1 KB</div><div class="st" id="q2s2">2 KB / ways = 1 KB</div></div>
+        <div class="ans" id="q2a">Answer: 2-way</div>
       </div>
 
-      <div id="cta" class="sc clip" data-start="23.1" data-duration="4.4" data-track-index="1">Is topic ke <span class="acc">27</span> sawaal.<br>Link chahiye?</div>
-      <div id="cta2" class="sc clip" data-start="23.1" data-duration="4.4" data-track-index="2">Comment karo <span style="color:#E8452C">CACHE</span><br>link DM mein aa jayega.</div>
+      <div id="cta" class="blk clip" data-start="30.15" data-duration="6.2" data-track-index="3">
+        <div class="badge">SAVE KARO</div>
+        <h2>Ye list save karo.</h2>
+        <p>Is topic ke saare GATE PYQs RENYXERA pe free practice karo.</p>
+        <div class="field"><div class="av"></div><div class="typed"><i>C</i><i>A</i><i>C</i><i>H</i><i>E</i></div><div class="post" id="post">Post</div></div>
+      </div>
+      <div id="cbrand" class="blk clip" data-start="31.05" data-duration="5.30" data-track-index="4"><img src="assets/mark.png" alt=""/><b>RENYXERA</b></div>
+
+      <div id="cap0" class="cap clip" data-start="0.20" data-duration="2.60" data-track-index="9"><span>14 paper me <em>cache mapping</em></span></div>
+      <div id="cap1" class="cap clip" data-start="4.50" data-duration="2.00" data-track-index="9"><span>Ye <em>rule</em> yaad rakho.</span></div>
+      <div id="cap2" class="cap clip" data-start="9.10" data-duration="1.80" data-track-index="9"><span>Pehla sawaal.</span></div>
+      <div id="cap3" class="cap clip" data-start="16.15" data-duration="1.80" data-track-index="9"><span>Doosra sawaal.</span></div>
+      <div id="cap4" class="cap clip" data-start="23.20" data-duration="1.80" data-track-index="9"><span>Teesra sawaal.</span></div>
+      <div id="cap5" class="cap clip" data-start="30.25" data-duration="1.40" data-track-index="9"><span>List <em>save</em> karo.</span></div>
+      <div id="cap6" class="cap clip" data-start="31.85" data-duration="1.80" data-track-index="9"><span>Practice karni hai?</span></div>
+      <div id="cap7" class="cap clip" data-start="33.85" data-duration="1.40" data-track-index="9"><span>Comment karo <em>CACHE</em>.</span></div>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      const IN = (sel, t, y=40) => tl.fromTo(sel, { opacity:0, y:y }, { opacity:1, y:0, duration:.22, ease:"power3.out" }, t);
-      // hook
-      tl.set("#hook > div:nth-child(1)", { opacity:1 }, 0); IN("#hook > div:nth-child(2)", .6); IN("#hook > div:nth-child(3)", 1.05); IN("#hook small", 1.7, 20);
-      // grid
-      const base = 4;
-      for (let i = 0; i < 15; i++) {
-        tl.fromTo("#t"+i, { scale:.8, opacity:.0 }, { scale:1, opacity:1, duration:.15, ease:"back.out(2)" }, base + .1 + i*.07);
-        tl.call(() => document.getElementById("t"+i).classList.add("on"), null, base + .45 + i*.22);
-      }
-      const cnt = { v:0 };
-      tl.to(cnt, { v:14, duration:3.2, ease:"none", onUpdate:() => { document.getElementById("n").textContent = Math.round(cnt.v); } }, base + .45);
-      IN("#countnote", base + 2.7, 20);
-      // formula
-      IN("#fhead", 9.5, 20); IN("#formula", 9.8, 30); IN("#fnote", 11.0, 20);
-      // questions
-      [["#q1",13.2],["#q2",16.5],["#q3",19.8]].forEach(([s,t]) => {
-        IN(s + " .tag", t + .05, 20); IN(s + " .txt", t + .25, 20); IN(s + " .calc", t + .85, 20); IN(s + " .ans", t + 1.5, 20);
+      const IN = (sel, t, y=40, d=.28) => tl.fromTo(sel, { opacity:0, y:y }, { opacity:1, y:0, duration:d, ease:"power3.out" }, t);
+      tl.fromTo("#glow1", { x:0, y:0, scale:1 }, { x:120, y:80, scale:1.15, duration:36.4, ease:"none" }, 0);
+      tl.fromTo("#glow2", { x:0, y:0, scale:1 }, { x:-140, y:-90, scale:1.2, duration:36.4, ease:"none" }, 0);
+      tl.fromTo("#bignum", { scale:1.12, filter:"blur(10px)" }, { scale:1, filter:"blur(0px)", duration:.5, ease:"power4.out" }, 0);
+      IN("#hook", .35, 30); IN("#tiles", .6, 30);
+      const lit = [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+      lit.forEach((i, j) => tl.fromTo("#k"+i, { opacity:0 }, { opacity:1, duration:.12 }, 1.0 + j*.18));
+      tl.to(["#bignum","#hook","#tiles"], { opacity:0, y:-30, duration:.25, ease:"power2.in" }, 4.1000000000000005);
+      IN("#rulecard", 4.5, 40, .4);
+      [0, 1, 2].forEach(i => IN("#rl"+i, 5.1000000000000005 + i*.8, 20));
+      tl.to("#rule", { opacity:0, y:-24, duration:.25, ease:"power2.in" }, 8.7);
+      IN("#q0 .qtag", 9.10, 20); IN("#q0 .qtext", 9.35, 30);
+      IN("#q0s0", 11.20, 24);
+      IN("#q0s1", 12.15, 24);
+      IN("#q0s2", 13.10, 24);
+      tl.fromTo("#q0a", {opacity:0, scale:.85}, {opacity:1, scale:1, duration:.35, ease:"back.out(1.7)"}, 14.15);
+      tl.to("#q0", {opacity:0, y:-24, duration:.25, ease:"power2.in"}, 15.75);
+      IN("#q1 .qtag", 16.15, 20); IN("#q1 .qtext", 16.40, 30);
+      IN("#q1s0", 18.25, 24);
+      IN("#q1s1", 19.20, 24);
+      IN("#q1s2", 20.15, 24);
+      tl.fromTo("#q1a", {opacity:0, scale:.85}, {opacity:1, scale:1, duration:.35, ease:"back.out(1.7)"}, 21.20);
+      tl.to("#q1", {opacity:0, y:-24, duration:.25, ease:"power2.in"}, 22.80);
+      IN("#q2 .qtag", 23.20, 20); IN("#q2 .qtext", 23.45, 30);
+      IN("#q2s0", 25.30, 24);
+      IN("#q2s1", 26.25, 24);
+      IN("#q2s2", 27.20, 24);
+      tl.fromTo("#q2a", {opacity:0, scale:.85}, {opacity:1, scale:1, duration:.35, ease:"back.out(1.7)"}, 28.25);
+      tl.to("#q2", {opacity:0, y:-24, duration:.25, ease:"power2.in"}, 29.85);
+      IN("#cta", 30.20, 60, .4);
+      [0,1,2,3,4,5,6,7].slice(0,5).forEach((_, i) => tl.fromTo("#cta .typed i:nth-child("+(i+1)+")", { opacity:0 }, { opacity:1, duration:.05 }, 33.45 + i*.2));
+      tl.fromTo("#post", { scale:1 }, { scale:1.12, duration:.2, yoyo:true, repeat:1, ease:"power2.inOut" }, 34.95);
+      IN("#cbrand", 31.15, 20);
+      document.querySelectorAll(".cap").forEach((el) => {
+        const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+        tl.fromTo("#"+el.id+" span", { opacity:0, y:18, scale:.96 }, { opacity:1, y:0, scale:1, duration:.18, ease:"power3.out" }, s);
+        tl.to("#"+el.id+" span", { opacity:0, duration:.1 }, s + d - .12);
       });
-      // cta
-      IN("#cta", 23.2); IN("#cta2", 24.0);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
