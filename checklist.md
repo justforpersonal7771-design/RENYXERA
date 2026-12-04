@@ -645,3 +645,7 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] Battles in the navbar (badge for waiting challenges), player card, Challenge a friend with Play now / Schedule (migration 0058 applied), live prompt top-centre with do-not-disturb during tests, VS screen + countdown, dashboard banner. Pushed.
 - [x] Analytics: full-width subject radar added. Study lesson: side panes scroll without bars (not yet pushed).
 - [ ] Not done: live two-way match room, clubs, rewards; Study reader fixes (highlights/notes); Analytics reorganisation + extra metrics; test-taking/review redesign; casing audit; Test Centre mobile card order; Interview mock session/date plan; run scripts/upload-interview-packs.mjs.
+- [x] Reels 2-7 built as silent sources (reels/dfa, parsing, ieee, heap, paging, gantt) via reels/_gen/build_topic_reels.py
+- [x] Voice scripts: docs/growth/marketing/WEEK-01-VOICE-SCRIPTS-2026-12-04.md
+- [ ] Voice for reels 2-7; retime captions; per-reel caption and DM text
+- [ ] Meta account restriction (4 Dec): wait, then connect existing portfolio once; hold ScaleDM/ReplyKaro connect until it clears
