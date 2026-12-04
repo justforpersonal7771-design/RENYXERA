@@ -17,3 +17,6 @@ Paused by the owner for a priority item: Instagram reels and marketing. Telegram
 ## Update 4 Dec 2026: resumed
 - TOC deep pass done: `books/theory-of-computation.md` (Unacademy read by headings only, GFG in full; textbook scan still needs OCR).
 - Next in order: Networks, COA, Databases, Algorithms, Discrete Maths, then the new books.
+
+## Update 4 Dec 2026 (later): deep passes written
+TOC, Networks, COA, Databases, Algorithms and Discrete Maths deep-pass docs are in `v3/books/` with PYQ index files (279, 193, 218, 250, 308, 360 questions tagged by chapter). Next: Compiler, Linear Algebra, Calculus, Probability and the four aptitude books, then Short Notes design.

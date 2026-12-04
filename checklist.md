@@ -649,3 +649,9 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] Voice scripts: docs/growth/marketing/WEEK-01-VOICE-SCRIPTS-2026-12-04.md
 - [ ] Voice for reels 2-7; retime captions; per-reel caption and DM text
 - [ ] Meta account restriction (4 Dec): wait, then connect existing portfolio once; hold ScaleDM/ReplyKaro connect until it clears
+
+## Study deep passes (4 Dec 2026)
+- [x] TOC deep pass + 279 PYQs tagged
+- [x] Networks, COA, Databases, Algorithms, Discrete Maths deep passes + PYQ indexes
+- [ ] Compiler, Linear Algebra, Calculus, Probability, 4 aptitude books deep passes
+- [ ] Review first-pass chapter tags; textbook OCR pass
