@@ -25,3 +25,8 @@ TOC, Networks, COA, Databases, Algorithms and Discrete Maths deep-pass docs are 
 - Deep-pass docs now exist for all 14 books in `v3/books/` (new: compiler-design, linear-algebra, calculus, probability-and-statistics, verbal, quantitative, analytical, spatial aptitude). Index generators: `scripts/volumes-pyq-index.py` (now also reads older and other-branch headers, so counts match the Volume bookmarks: CN 195, DB 251, DM 361, Calculus 47; Linear Algebra 79 of 80, one header still unparsed) and `scripts/volumes-pyq-index-2.py`.
 - Short Notes strategy and design: `v3/04-SHORT-NOTES-FEATURE-DESIGN.md` (no UI built; design research and skills run at the start of the build turn; pilot on Operating Systems).
 - Next: owner decisions in section 9 of the Short Notes doc; chapter-tag review (done only for completeness of counts, not question by question); then rebuild the thin books in order.
+
+## Update 4 Dec 2026 (rebuild started): Digital Logic
+- Chapter L3 (minimisation) now has a K-map step sequence (`l3-f3`, GATE 2018 essential primes: 6 primes, 3 essential, verified by `scripts/dl-kmap-frames.py`). Not yet browser-checked (desktop and mobile, light and dark).
+- Remaining Digital Logic targets are in `books/digital-logic.md` section 5 (counters, flip-flop conversion, carry look-ahead, Booth trace, circuit-reading chapter, exercises). Then OS, TOC, CN, COA, DB, Algorithms, Discrete Maths.
+- Known pre-existing check failures: `check:figures` (gantt and diagram have no sample) and `chapter-check` (gcc missing on this machine, 11 C compile checks).
