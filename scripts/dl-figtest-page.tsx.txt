@@ -1,0 +1,20 @@
+"use client";
+import { Diagram } from "@/components/study/diagram";
+import { chapterL3 } from "@/content/study/CS/dl-v2-l3";
+import { chapterL5 } from "@/content/study/CS/dl-v2-l5";
+import { chapterL6 } from "@/content/study/CS/dl-v2-l6";
+
+const pick = (t: { blocks?: unknown[] }, id: string) => (t.blocks as { type?: string; id?: string; fig?: unknown; caption?: string }[]).find((b) => b.type === "figure" && b.id === id)!;
+export default function Page() {
+  const figs = [pick(chapterL3, "l3-f3"), pick(chapterL5, "l5-f3"), pick(chapterL6, "l6-f3")];
+  return (
+    <main style={{ padding: 16 }}>
+      {figs.map((f) => (
+        <figure key={f.id} data-fig={f.id} style={{ marginBottom: 32 }}>
+          <Diagram fig={f.fig as never} />
+          <figcaption>{f.caption}</figcaption>
+        </figure>
+      ))}
+    </main>
+  );
+}

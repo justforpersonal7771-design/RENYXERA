@@ -32,3 +32,5 @@ TOC, Networks, COA, Databases, Algorithms and Discrete Maths deep-pass docs are 
 - Known pre-existing check failures: `check:figures` (gantt and diagram have no sample) and `chapter-check` (gcc missing on this machine, 11 C compile checks).
 
 - Digital Logic L5: Johnson counter frame sequence added (`l5-f3`, 8 states, verified by `scripts/dl-counter-frames.py`). Browser check of l3-f3 and l5-f3 (desktop and mobile, light and dark) still pending: the existing `scripts/chapter-figures-browser.mjs` is wired to the C book and needs the dev server on :3111 plus a topic-selector change for Digital Logic.
+
+- Digital Logic L6: Booth's multiplication section and trace (`l6-f3`, verified for all 4-bit pairs; fails only for M = 1000, noted in the text). **Browser check done** for l3-f3, l5-f3, l6-f3: desktop 1440 and mobile 390, light and dark, no overflow, no page errors. Study chapters sit behind the pack paywall, so the check used a temporary /figtest route (page source kept in `scripts/dl-figtest-page.tsx.txt`, route removed) driven by `scripts/dl-figs-browser.mjs`. A signed-in check of the real chapter pages is still pending.

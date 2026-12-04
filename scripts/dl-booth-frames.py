@@ -32,8 +32,8 @@ M, QQ = 0b0111, 0b1101  # 7 x -3
 p, rows = booth(M, QQ)
 assert sx(M) * sx(QQ) == -21 and p == (-21 & 255), p
 b = lambda v: format(v, "04b")
-trace = {"kind": "trace", "title": f"Booth: M = {b(M)} (7), Q = {b(QQ)} (−3)", "cols": ["step", "A", "Q", "Q−1", "what happens"],
-         "rows": [{"cells": [k, b(A), b(Q), qm, act], "changed": [] if k == 0 else [1, 2, 3]} for k, act, A, Q, qm in rows],
+trace = {"kind": "trace", "title": f"Booth: M = {b(M)} (7), Q = {b(QQ)} (−3)", "cols": ["A", "Q", "Q−1", "what happens"],
+         "rows": [{"cells": [b(A), b(Q), qm, act if k == 0 else f"round {k}: {act}"], "changed": [] if k == 0 else [0, 1, 2]} for k, act, A, Q, qm in rows],
          "note": f"Product = A Q = {format(p, '08b')} = −21"}
 text = ("Booth's algorithm multiplies two signed numbers in 2's complement without treating the signs separately. The idea: a block of ones in the multiplier is a difference of two powers of two, "
         "for example 0110 = 8 − 2 (that is, 1000 − 0010), so only the two ends of the block cost an operation, and the ones in the middle cost nothing. The registers are A (starts at 0), Q (the multiplier) and one extra bit Q−1 (starts at 0). "
