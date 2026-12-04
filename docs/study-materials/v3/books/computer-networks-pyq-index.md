@@ -1,17 +1,17 @@
-# Computer Networks: Volume question index and chapter tags (193)
+# Computer Networks: Volume question index and chapter tags (195)
 
 Every Volume question for this book, tagged to one v3 chapter by its topic name (the volume's own bookmark). Reference = year-(set)-question number as printed in the volume (IT = GATE IT). Topics that mix several ideas are assigned to the closest chapter and may be linked from a second one while the exercise is written. 
 
 | Chapter | Questions |
 |---|---|
 | 1 Layers, devices, switching and delays | 15 |
-| 2 Data link: errors and flow control | 34 |
+| 2 Data link: errors and flow control | 36 |
 | 3 Medium access and LANs | 25 |
 | 4 IP addressing, subnetting and the IP packet | 38 |
 | 5 Routing | 24 |
 | 6 Transport: TCP, UDP, congestion | 36 |
 | 7 Application layer and protocols | 21 |
-| Total | 193 |
+| Total | 195 |
 
 ## 1 Layers, devices, switching and delays (15)
 
@@ -21,13 +21,14 @@ Every Volume question for this book, tagged to one v3 chapter by its topic name 
 - **Routers Bridge Hubs Switches (1):** 2004-16
 - **Serial Communication (1):** 1992-02
 
-## 2 Data link: errors and flow control (34)
+## 2 Data link: errors and flow control (36)
 
 - **Crc Polynomial (4):** 2007-68, 2017-S1-32, 2021-S2-34, 2005IT-78
-- **Error Detection (7):** 1992-01, 1995-1.12, 2009-48, 2014-S3-24, 2005IT-74, 2007IT-43, 2008IT-66
+- **Error Detection (8):** 1992-01, 1995-1.12, 2009-48, 2014-S3-24, 2005IT-74, 2007IT-43, 2008IT-66, GATE1987-2-i
 - **Hamming Code (2):** 1994-9, 2021-S1-29
 - **Sliding Window (15):** 2003-84, 2005-25, 2006-44, 2006-46, 2007-69, 2009-57, 2009-58, 2014-S1-28, 2015-S3-28, 2016-S2-55, 2004IT-81, 2004IT-83, 2004IT-88, 2006IT-64, 2008IT-64
 - **Stop And Wait (6):** 2015-S1-53, 2016-S1-55, 2017-S1-45, 2023-7, 2005IT-72, 2006IT-68
+- **Go Back N (1):** GATE CS Applied Course Test Series
 
 ## 3 Medium access and LANs (25)
 

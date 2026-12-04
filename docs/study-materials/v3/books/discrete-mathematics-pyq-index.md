@@ -1,20 +1,20 @@
-# Discrete Mathematics: Volume question index and chapter tags (360)
+# Discrete Mathematics: Volume question index and chapter tags (361)
 
 Every Volume question for this book, tagged to one v3 chapter by its topic name (the volume's own bookmark). Reference = year-(set)-question number as printed in the volume (IT = GATE IT). Topics that mix several ideas are assigned to the closest chapter and may be linked from a second one while the exercise is written. 
 
 | Chapter | Questions |
 |---|---|
-| 1 Propositional and first-order logic, proofs | 75 |
+| 1 Propositional and first-order logic, proofs | 76 |
 | 2 Sets, relations and functions | 101 |
 | 3 Partial orders and lattices | 19 |
 | 4 Algebraic structures, groups and number theory | 44 |
 | 5 Graph theory | 74 |
 | 6 Combinatorics and recurrences | 47 |
-| Total | 360 |
+| Total | 361 |
 
-## 1 Propositional and first-order logic, proofs (75)
+## 1 Propositional and first-order logic, proofs (76)
 
-- **First Order Logic (32):** 1989-14a, 1991-15, 1992-92, 2003-32, 2003-33, 2004-23, 2005-41, 2006-26, 2007-22, 2008-30, 2009-23, 2009-26, 2010-30, 2011-30, 2012-13, 2013-27, 2013-47, 2014-S1-1, 2014-S3-53, 2015-S2-55, 2016-S2-27, 2017-S1-02, 2018-28, 2019-35, 2020-39, 2023-16, 2004IT-3, 2005IT-36, 2006IT-21, 2007IT-21, 2008IT-21, 2008IT-22
+- **First Order Logic (33):** 1989-14a, 1991-15, 1992-92, 2003-32, 2003-33, 2004-23, 2005-41, 2006-26, 2007-22, 2008-30, 2009-23, 2009-26, 2010-30, 2011-30, 2012-13, 2013-27, 2013-47, 2014-S1-1, 2014-S3-53, 2015-S2-55, 2016-S2-27, 2017-S1-02, 2018-28, 2019-35, 2020-39, 2023-16, 2004IT-3, 2005IT-36, 2006IT-21, 2007IT-21, 2008IT-21, 2008IT-22, GATE 2008 | Question 21
 - **Logical Reasoning (3):** 2012-1, 2015-S2-3, 2015-S3-24
 - **Propositional Logic (38):** 1987-10e, 1988-2vii, 1989-3-v, 1990-3-x, 1991-03, 1992-02, 1992-15.a, 1993-18, 1993-8.2, 1994-3.13, 1995-13, 1995-2.19, 1996-2.3, 1997-3.2, 1998-1.5, 1999-14, 2000-2.7, 2001-1.3, 2002-1.8, 2002-5b, 2003-72, 2004-70, 2005-40, 2006-27, 2008-31, 2009-24, 2014-S1-53, 2014-S2-53, 2014-S3-1, 2015-S1-14, 2016-S1-1, 2016-S2-01, 2017-S1-01, 2017-S1-29, 2017-S2-11, 2021-S1-7, 2021-S2-15, 2004IT-31
 - **Mathematical Induction (2):** 1995-23, 2000-3

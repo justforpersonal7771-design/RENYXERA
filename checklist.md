@@ -622,7 +622,8 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] Next: test-taking screen and review screens redesign.
 - [x] 9 Nov (later): no native dropdowns anywhere (all <select> replaced with CustomDropdown; lint rule bans new ones); the app's thin hide-until-active scrollbar now applies to every scroll area; content stops below the navbar with a soft blurred edge (nothing behind the bar); chapter and lab pickers wider lists; phone overflow from the picker fixed.
 
-## 0-newest. 11 Nov 2026: Classic only, Battles lobby, college picker
+## 0-newest. 11 Nov 2026: Classic only, Battles lobby, college picker
+
 - [x] Dashboard toolkit deck back to the classic pinned stack, now also on phones (tighter pile above the dock)
 - [x] More sheet: floats above the dock, dock stays bright, no empty cell in the grid
 - [x] Review screen no longer shows the Test Centre pills; Interview: removed duplicate Books/Last moments and Mock/Tutor toggles
@@ -653,5 +654,6 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 ## Study deep passes (4 Dec 2026)
 - [x] TOC deep pass + 279 PYQs tagged
 - [x] Networks, COA, Databases, Algorithms, Discrete Maths deep passes + PYQ indexes
-- [ ] Compiler, Linear Algebra, Calculus, Probability, 4 aptitude books deep passes
+- [x] Compiler, Linear Algebra, Calculus, Probability, 4 aptitude books deep passes + PYQ indexes
+- [x] Short Notes feature strategy and design doc (no UI yet)
 - [ ] Review first-pass chapter tags; textbook OCR pass

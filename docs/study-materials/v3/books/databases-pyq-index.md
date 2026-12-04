@@ -1,4 +1,4 @@
-# Databases: Volume question index and chapter tags (250)
+# Databases: Volume question index and chapter tags (251)
 
 Every Volume question for this book, tagged to one v3 chapter by its topic name (the volume's own bookmark). Reference = year-(set)-question number as printed in the volume (IT = GATE IT). Topics that mix several ideas are assigned to the closest chapter and may be linked from a second one while the exercise is written. 
 
@@ -7,10 +7,10 @@ Every Volume question for this book, tagged to one v3 chapter by its topic name 
 | 1 ER model and the relational model | 16 |
 | 2 Relational algebra and calculus | 52 |
 | 3 SQL | 54 |
-| 4 Functional dependencies, keys and normal forms | 55 |
+| 4 Functional dependencies, keys and normal forms | 56 |
 | 5 File organisation and indexing (B and B+ trees) | 40 |
 | 6 Transactions and concurrency control | 33 |
-| Total | 250 |
+| Total | 251 |
 
 ## 1 ER model and the relational model (16)
 
@@ -31,10 +31,10 @@ Every Volume question for this book, tagged to one v3 chapter by its topic name 
 
 - **Sql (54):** 1988-12iii, 1988-12iv, 1990-10-a, 1991-12, 1991-12-a, 1997-76-b, 1998-7-a, 1999-2.25, 1999-22-a, 1999-22-b, 2000-2.25, 2000-2.26, 2000-22, 2001-2.25, 2001-21-a, 2001-21-b, 2001-21-c, 2003-86, 2004-53, 2005-77, 2006-67, 2006-68, 2006-69, 2007-61, 2009-55, 2009-56, 2010-19, 2011-32, 2011-46, 2012-15, 2012-51, 2014-S1-22, 2014-S1-54, 2014-S2-54, 2014-S3-54, 2015-S1-27, 2015-S3-3, 2016-S2-52, 2017-S1-23, 2017-S2-46, 2018-12, 2019-51, 2020-13, 2021-S1-23, 2021-S2-31, 2022-46, 2023-51, 2004IT-74, 2004IT-76, 2004IT-78, 2005IT-69, 2006IT-84, 2006IT-85, 2008IT-74
 
-## 4 Functional dependencies, keys and normal forms (55)
+## 4 Functional dependencies, keys and normal forms (56)
 
 - **Candidate Key (5):** 1994-3.7, 2011-12, 2014-S2-21, 2014-S2-22, 2014-S3-22
-- **Database Normalization (49):** 1987-2n, 1988-12i, 1988-12iia, 1988-12iib, 1988-12iic, 1990-2-iv, 1990-3-ii, 1994-3.6, 1995-26, 1997-6.9, 1998-1.34, 1998-26, 1999-1.24, 1999-2.7, 2000-2.24, 2001-2.23, 2002-1.19, 2002-16, 2002-2.24, 2002-2.25, 2003-85, 2004-50, 2005-29, 2005-78, 2006-70, 2007-62, 2008-69, 2012-2, 2013-54, 2013-55, 2014-S1-21, 2014-S1-30, 2015-S3-20, 2016-S1-21, 2016-S1-23, 2017-S1-16, 2018-42, 2019-32, 2020-36, 2021-S1-33, 2021-S2-40, 2022-21, 2022-4, 2004IT-75, 2005IT-22, 2005IT-70, 2006IT-60, 2008IT-61, 2008IT-62
+- **Database Normalization (50):** 1987-2n, 1988-12i, 1988-12iia, 1988-12iib, 1988-12iic, 1990-2-iv, 1990-3-ii, 1994-3.6, 1995-26, 1997-6.9, 1998-1.34, 1998-26, 1999-1.24, 1999-2.7, 2000-2.24, 2001-2.23, 2002-1.19, 2002-16, 2002-2.24, 2002-2.25, 2003-85, 2004-50, 2005-29, 2005-78, 2006-70, 2007-62, 2008-69, 2012-2, 2013-54, 2013-55, 2014-S1-21, 2014-S1-30, 2015-S3-20, 2016-S1-21, 2016-S1-23, 2017-S1-16, 2018-42, 2019-32, 2020-36, 2021-S1-33, 2021-S2-40, 2022-21, 2022-4, 2004IT-75, 2005IT-22, 2005IT-70, 2006IT-60, 2008IT-61, 2008IT-62, GATE2001-1.23, UGCNET-June2012-III: 18
 - **Multivalued Dependency 4nf (1):** 2007IT-67
 
 ## 5 File organisation and indexing (B and B+ trees) (40)

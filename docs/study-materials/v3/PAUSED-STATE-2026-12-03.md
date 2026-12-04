@@ -20,3 +20,8 @@ Paused by the owner for a priority item: Instagram reels and marketing. Telegram
 
 ## Update 4 Dec 2026 (later): deep passes written
 TOC, Networks, COA, Databases, Algorithms and Discrete Maths deep-pass docs are in `v3/books/` with PYQ index files (279, 193, 218, 250, 308, 360 questions tagged by chapter). Next: Compiler, Linear Algebra, Calculus, Probability and the four aptitude books, then Short Notes design.
+
+## Update 4 Dec 2026 (end of turn): all deep passes and Short Notes design written
+- Deep-pass docs now exist for all 14 books in `v3/books/` (new: compiler-design, linear-algebra, calculus, probability-and-statistics, verbal, quantitative, analytical, spatial aptitude). Index generators: `scripts/volumes-pyq-index.py` (now also reads older and other-branch headers, so counts match the Volume bookmarks: CN 195, DB 251, DM 361, Calculus 47; Linear Algebra 79 of 80, one header still unparsed) and `scripts/volumes-pyq-index-2.py`.
+- Short Notes strategy and design: `v3/04-SHORT-NOTES-FEATURE-DESIGN.md` (no UI built; design research and skills run at the start of the build turn; pilot on Operating Systems).
+- Next: owner decisions in section 9 of the Short Notes doc; chapter-tag review (done only for completeness of counts, not question by question); then rebuild the thin books in order.

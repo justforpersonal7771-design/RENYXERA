@@ -68,6 +68,12 @@ def questions(doc, lo, hi):
         if m.group("topic"):
             last = m.group("topic").strip()
         out.append((last, ref))
+    # older or other-exam headers on one line (e.g. 'Topic: GATE1987-2-i top') that the pattern above does not match
+    odd = re.compile(r'^(?:\d+(?:\.\d+)*\s+)?(?P<topic>[A-Za-z0-9 ]+): (?P<ref>(?!GATE (?:CSE|IT) \d{4}).+?) top☝$', re.M)
+    for m in odd.finditer(txt):
+        if 'Question:' in m.group('ref'):
+            continue
+        out.append((m.group('topic').strip(), re.sub(r'\s+', ' ', m.group('ref')).strip()))
     return out
 
 
