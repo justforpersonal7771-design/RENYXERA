@@ -13,3 +13,7 @@ Paused by the owner for a priority item: Instagram reels and marketing. Telegram
 3. Rebuild the thin books in order: Digital Logic, OS, TOC, CN, COA, DB, Algorithms, Discrete Maths. Exercises to standard 3.1; concept map per chapter; writing per T15.
 4. Open items: unverified keys (2017_FN_Q39, 2022_FN_Q55), five spatial shape keys, crossed captions (2019_FN_Q9, 2021_FN_Q8), stray images, check:figures failure, browser check of the new DS figures, push of the unpushed commits (owner confirmation pending).
 5. OS: recover and rewrite material from the unshipped older os-*.ts files (DMA, RAID, buddy/slab, clock, spooling) in the v3 style.
+
+## Update 4 Dec 2026: resumed
+- TOC deep pass done: `books/theory-of-computation.md` (Unacademy read by headings only, GFG in full; textbook scan still needs OCR).
+- Next in order: Networks, COA, Databases, Algorithms, Discrete Maths, then the new books.
