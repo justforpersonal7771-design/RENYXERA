@@ -30,3 +30,5 @@ TOC, Networks, COA, Databases, Algorithms and Discrete Maths deep-pass docs are 
 - Chapter L3 (minimisation) now has a K-map step sequence (`l3-f3`, GATE 2018 essential primes: 6 primes, 3 essential, verified by `scripts/dl-kmap-frames.py`). Not yet browser-checked (desktop and mobile, light and dark).
 - Remaining Digital Logic targets are in `books/digital-logic.md` section 5 (counters, flip-flop conversion, carry look-ahead, Booth trace, circuit-reading chapter, exercises). Then OS, TOC, CN, COA, DB, Algorithms, Discrete Maths.
 - Known pre-existing check failures: `check:figures` (gantt and diagram have no sample) and `chapter-check` (gcc missing on this machine, 11 C compile checks).
+
+- Digital Logic L5: Johnson counter frame sequence added (`l5-f3`, 8 states, verified by `scripts/dl-counter-frames.py`). Browser check of l3-f3 and l5-f3 (desktop and mobile, light and dark) still pending: the existing `scripts/chapter-figures-browser.mjs` is wired to the C book and needs the dev server on :3111 plus a topic-selector change for Digital Logic.
