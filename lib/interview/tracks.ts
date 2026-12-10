@@ -1,6 +1,7 @@
-/** How the 27 books are grouped for study: track, then book, then chapters. Books not listed fall into "More". */
+/** How the 28 books are grouped for study: track, then book, then chapters. Books not listed fall into "More". */
 export type Track = { id: string; title: string; blurb: string; tint: "sky" | "lilac" | "mint" | "peach" | "butter" | "rose"; books: string[] };
 export const TRACKS: Track[] = [
+  { id: "placement", title: "Placement Ready: start here", blurb: "One book, zero to hero: .NET, SQL, React, your projects, scenarios and the interview kit", tint: "rose", books: ["Placement-Ready"] },
   { id: "backend", title: "Backend and cloud", blurb: ".NET, SQL Server, Azure, DevOps and your codebase", tint: "sky", books: ["Book-00-complyia-codebase", "Book-01-dotnet", "Book-02-sql-server", "Book-03-azure", "Book-04-azure-devops", "Book-05-fullstack-integration", "Book-06-run-build-debug"] },
   { id: "frontend", title: "Frontend and product", blurb: "React, TypeScript and the RENYXERA guide", tint: "lilac", books: ["Book-07-react-typescript", "Book-08-renyxera"] },
   { id: "dsa", title: "Data structures and algorithms", blurb: "Patterns and problems in C# and C++", tint: "mint", books: ["DSA-1-foundations", "DSA-2-structures-graphs", "DSA-3-paradigms-problems"] },

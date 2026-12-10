@@ -64,9 +64,10 @@ for (const d of readdirSync(root).sort()) {
     }
   }
 }
-// Docs are large (whole chapters), so they go in small batches; a timeout is retried twice.
-async function put(table, rows, size = table === "interview_docs" ? 15 : 100) {
+// Docs are large (whole chapters): small batches with a pause, so the shared pool is never saturated; a timeout is retried twice.
+async function put(table, rows, size = table === "interview_docs" ? 5 : 100) {
   for (let i = 0; i < rows.length; i += size) {
+    if (i) await new Promise((r) => setTimeout(r, table === "interview_docs" ? 1500 : 300));
     let error;
     for (let attempt = 0; attempt < 3; attempt++) {
       ({ error } = await db.from(table).upsert(rows.slice(i, i + size)));
