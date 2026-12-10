@@ -94,6 +94,10 @@ int main(void) {
     { t: "callout", kind: "shortcut", text: "Unequal split T(n) = T(αn) + T(βn) + cn: if α + β < 1 the answer is Θ(n); if α + β = 1 it is Θ(n log n); if α + β > 1 the tree has more than n worth of work per level and the answer is polynomially larger than n. Quicksort's average case is the α + β = 1 case." },
 
     { t: "h2", text: "The Master theorem" },
+    { t: "p", text: "Before the formula, watch the three possible shapes. In each tree below the problem has size 8 and splits in two halves, and only the cost of the work done at a node changes. Step through each tree and add the levels: the sum is dominated by the middle, the top or the bottom." },
+    { t: "fig", id: "a1-f4" },
+    { t: "fig", id: "a1-f5" },
+    { t: "fig", id: "a1-f6" },
     { t: "p", text: "For recurrences of the divide shape T(n) = a · T(n/b) + f(n), with constants a ≥ 1 and b > 1, compare f(n) with the **critical function** n^(log_b a), the number of leaves of the tree. There are three cases." },
     { t: "table", head: ["Case", "Condition", "Result", "Who wins"], rows: [
       ["1", "f(n) = O(n^(log_b a − ε)) for some ε > 0", "Θ(n^(log_b a))", "leaves"],
@@ -121,6 +125,29 @@ int main(void) {
     { t: "p", text: "The same idea gives the general rule asked in GATE 2020: for T(n) = T(n^(1/a)) + 1 with T(b) = 1, each step replaces n by its a-th root, so after k steps the size is n^(1/aᵏ). The recursion stops when that equals b, that is when aᵏ = log_b n, so k = log_a(log_b n). The number of steps is Θ(log_a log_b n)." },
     { t: "trap", i: 1 },
     { t: "callout", kind: "key", text: "One call on √n, constant work: Θ(log log n). Two calls on √n, constant work: Θ(log n). Divide by the multiplier first if the recurrence has √n · T(√n)." },
+
+    { t: "h2", text: "More GATE questions: the growth notation" },
+    { t: "p", text: "The twenty Volume 2 questions on asymptotic notation. For each, take logarithms or divide the two functions and ask whether the ratio tends to 0, to a constant, or to infinity." },
+    { t: "ex", id: "a1-v1" },
+    { t: "ex", id: "a1-v2" },
+    { t: "ex", id: "a1-v3" },
+    { t: "ex", id: "a1-v4" },
+    { t: "ex", id: "a1-v5" },
+    { t: "ex", id: "a1-v6" },
+    { t: "ex", id: "a1-v7" },
+    { t: "ex", id: "a1-v8" },
+    { t: "ex", id: "a1-v9" },
+    { t: "ex", id: "a1-v10" },
+    { t: "ex", id: "a1-v11" },
+    { t: "ex", id: "a1-v12" },
+    { t: "ex", id: "a1-v13" },
+    { t: "ex", id: "a1-v14" },
+    { t: "ex", id: "a1-v15" },
+    { t: "ex", id: "a1-v16" },
+    { t: "ex", id: "a1-v17" },
+    { t: "ex", id: "a1-v18" },
+    { t: "ex", id: "a1-v19" },
+    { t: "ex", id: "a1-v20" },
 
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["Count basic steps against the input size; GATE usually means the worst case.", "O is at most, Ω at least, Θ both; o and ω are strict; the limit of f/g decides.", "Ladder: constant, log log n, log n, powers of log, n^(1/k), n, n log n, n², 2ⁿ, n!; log(n!) = Θ(n log n) and 2^(log n) = n.", "Nested loops: sum the inner count over the outer variable (harmonic, geometric and arithmetic series).", "Divide recurrences: compare f(n) with n^(log_b a); watch the log-gaps. Unequal splits: add the fractions.", "Subtraction recurrences: unroll, or divide out an exponential. Square-root recurrences: n = 2ᵐ, or divide by the multiplier."] },
@@ -242,6 +269,92 @@ A) Θ(n log log n)   B) Θ(n log n)   C) Θ(n² log n)   D) Θ(n² log log n)`, 
       { id: "a1c7", kind: "MCQ", marks: 2, q: "T(n) = T(√n) + 1, T(2) = 1. Then T(n) is", options: ["Θ(log log n)", "Θ(log n)", "Θ(√n)", "Θ(n)"], answer: "A", solution: "Each call takes the square root; the exponent halves each time." },
       { id: "a1c8", kind: "NAT", marks: 2, q: "T(n) = T(n/2) + T(n/4) + n. If T(n) = c·n for large n, what is c? (T(n) = T(n/2) + T(n/4) + n gives c = c/2 + c/4 + 1)", answer: "4", solution: "c = 0.75c + 1, so c = 4." },
     ] },
+    { type: "figure", id: "a1-f4", caption: "The recursion tree of T(n) = 2T(n/2) + n, one level at a time. Case 2 of the master theorem: equal work at every level.", alt: "A recursion tree drawn one level at a time with the cost of each level.", fig: {"kind": "frames", "title": "Recursion tree of T(n) = 2T(n/2) + n, level by level", "frames": [{"caption": "Level 0 is drawn. Its cost is 8 (1 node of cost 8 each). Level sums so far: 8.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + n, n = 8", "root": {"label": "cost 8", "tone": "ok"}, "note": "sum of levels so far: 8"}}, {"caption": "Level 1 is drawn. Its cost is 8 (2 nodes of cost 4 each). Level sums so far: 8, 8.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + n, n = 8", "root": {"label": "cost 8", "kids": [{"label": "cost 4", "tone": "ok"}, {"label": "cost 4", "tone": "ok"}]}, "note": "sum of levels so far: 16"}}, {"caption": "Level 2 is drawn. Its cost is 8 (4 nodes of cost 2 each). Level sums so far: 8, 8, 8.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + n, n = 8", "root": {"label": "cost 8", "kids": [{"label": "cost 4", "kids": [{"label": "cost 2", "tone": "ok"}, {"label": "cost 2", "tone": "ok"}]}, {"label": "cost 4", "kids": [{"label": "cost 2", "tone": "ok"}, {"label": "cost 2", "tone": "ok"}]}]}, "note": "sum of levels so far: 24"}}, {"caption": "Level 3 is drawn. Its cost is 8 (8 nodes of cost 1 each). Level sums so far: 8, 8, 8, 8. Every level costs 8, and there are 4 levels (sizes 8, 4, 2, 1): 8 x 4 = 32. In general n per level times log n levels: Theta(n log n). The work is spread evenly, so this is the middle case of the master theorem.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + n, n = 8", "root": {"label": "cost 8", "kids": [{"label": "cost 4", "kids": [{"label": "cost 2", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}, {"label": "cost 2", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}]}, {"label": "cost 4", "kids": [{"label": "cost 2", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}, {"label": "cost 2", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}]}]}, "note": "sum of levels so far: 32"}}]} },
+    { type: "figure", id: "a1-f5", caption: "The recursion tree of T(n) = 2T(n/2) + n^2, one level at a time. Case 3: the work at the root dominates.", alt: "A recursion tree drawn one level at a time with the cost of each level.", fig: {"kind": "frames", "title": "Recursion tree of T(n) = 2T(n/2) + n^2, level by level", "frames": [{"caption": "Level 0 is drawn. Its cost is 64 (1 node of cost 64 each). Level sums so far: 64.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + n^2, n = 8", "root": {"label": "cost 64", "tone": "ok"}, "note": "sum of levels so far: 64"}}, {"caption": "Level 1 is drawn. Its cost is 32 (2 nodes of cost 16 each). Level sums so far: 64, 32.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + n^2, n = 8", "root": {"label": "cost 64", "kids": [{"label": "cost 16", "tone": "ok"}, {"label": "cost 16", "tone": "ok"}]}, "note": "sum of levels so far: 96"}}, {"caption": "Level 2 is drawn. Its cost is 16 (4 nodes of cost 4 each). Level sums so far: 64, 32, 16.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + n^2, n = 8", "root": {"label": "cost 64", "kids": [{"label": "cost 16", "kids": [{"label": "cost 4", "tone": "ok"}, {"label": "cost 4", "tone": "ok"}]}, {"label": "cost 16", "kids": [{"label": "cost 4", "tone": "ok"}, {"label": "cost 4", "tone": "ok"}]}]}, "note": "sum of levels so far: 112"}}, {"caption": "Level 3 is drawn. Its cost is 8 (8 nodes of cost 1 each). Level sums so far: 64, 32, 16, 8. The level costs are 64, 32, 16, 8, halving each time: the root dominates and the sum is about 2 x 64. Theta(n^2). The work sits at the top, so this is the case where f(n) wins.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + n^2, n = 8", "root": {"label": "cost 64", "kids": [{"label": "cost 16", "kids": [{"label": "cost 4", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}, {"label": "cost 4", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}]}, {"label": "cost 16", "kids": [{"label": "cost 4", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}, {"label": "cost 4", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}]}]}, "note": "sum of levels so far: 120"}}]} },
+    { type: "figure", id: "a1-f6", caption: "The recursion tree of T(n) = 2T(n/2) + 1, one level at a time. Case 1: the work at the leaves dominates.", alt: "A recursion tree drawn one level at a time with the cost of each level.", fig: {"kind": "frames", "title": "Recursion tree of T(n) = 2T(n/2) + 1, level by level", "frames": [{"caption": "Level 0 is drawn. Its cost is 1 (1 node of cost 1 each). Level sums so far: 1.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + 1, n = 8", "root": {"label": "cost 1", "tone": "ok"}, "note": "sum of levels so far: 1"}}, {"caption": "Level 1 is drawn. Its cost is 2 (2 nodes of cost 1 each). Level sums so far: 1, 2.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + 1, n = 8", "root": {"label": "cost 1", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}, "note": "sum of levels so far: 3"}}, {"caption": "Level 2 is drawn. Its cost is 4 (4 nodes of cost 1 each). Level sums so far: 1, 2, 4.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + 1, n = 8", "root": {"label": "cost 1", "kids": [{"label": "cost 1", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}, {"label": "cost 1", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}]}, "note": "sum of levels so far: 7"}}, {"caption": "Level 3 is drawn. Its cost is 8 (8 nodes of cost 1 each). Level sums so far: 1, 2, 4, 8. The level costs are 1, 2, 4, 8: doubling each time, so the leaves dominate and the sum is 15, close to 2n. Theta(n). The work sits at the bottom, so this is the case where the leaves win.", "fig": {"kind": "tree", "title": "T(n) = 2T(n/2) + 1, n = 8", "root": {"label": "cost 1", "kids": [{"label": "cost 1", "kids": [{"label": "cost 1", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}, {"label": "cost 1", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}]}, {"label": "cost 1", "kids": [{"label": "cost 1", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}, {"label": "cost 1", "kids": [{"label": "cost 1", "tone": "ok"}, {"label": "cost 1", "tone": "ok"}]}]}]}, "note": "sum of levels so far: 15"}}]} },
+    { type: "example", id: "a1-v1", level: "gate", title: "GATE CSE 1994, Q1.23 · two functions that change shape", given: "g1(n) = n^3 for 0 <= n <= 10 000 and n^2 for n > 10 000. g2(n) = n for 0 <= n <= 100 and n^3 for n > 100. Which are true? A) g1(n) is O(g2(n))  B) g1(n) is O(n^3)  C) g2(n) is O(g1(n))  D) g2(n) is O(n)", find: "Judge each claim for large n.", steps: [
+      {"say": "Big-O only cares about large n, so ignore where each function starts. For large n, g1 is n^2 and g2 is n^3.", "result": "g1 = n^2, g2 = n^3"},
+      {"say": "A: n^2 is O(n^3). True. B: n^2 is O(n^3). True (g1 is at most n^3 everywhere). C: n^3 is not O(n^2). False. D: n^3 is not O(n). False.", "result": "A and B"}
+    ], answer: "A and B" },
+    { type: "example", id: "a1-v2", level: "gate", title: "GATE CSE 1996, Q1.11 · the false statement", given: "Which is false? A) 100 n log n = O(n log n / 100)  B) sqrt(log n) = O(log log n)  C) if 0 < x < y then n^x = O(n^y)  D) 2^n is not O(n^k)", find: "The false claim.", steps: [
+      {"say": "A: constants do not matter, so 100 n log n and n log n / 100 are in the same class. True.", "result": "A true"},
+      {"say": "B: log log n is much smaller than sqrt(log n). Put m = log n: sqrt(m) against log m. A square root beats a logarithm. So sqrt(log n) is not O(log log n). False.", "result": "B false"},
+      {"say": "C: a smaller power is O of a larger power. True. D: exponentials beat every fixed power. True.", "result": "C, D true"}
+    ], answer: "B", check: "The same test works for C: n^x / n^y = n^(x-y) tends to 0." },
+    { type: "example", id: "a1-v3", level: "gate", title: "GATE CSE 1999, Q2.21 · match the recurrences with their solutions", given: "With T1 = O(1), match M) T_n = T_(n-1) + n, N) T_n = T_(n/2) + n, O) T_n = T_(n/2) + n log n, P) T_n = T_(n-1) + log n to U) O(n), V) O(n log n), W) O(n^2), X) O(log^2 n).", find: "The four solutions.", steps: [
+      {"say": "M: add n, n - 1, ..., 1: about n^2 / 2, so O(n^2). That is W.", "result": "M - W"},
+      {"say": "N: n + n/2 + n/4 + ... = 2n, so O(n). That is U.", "result": "N - U"},
+      {"say": "O: n log n + (n/2) log (n/2) + ... is below 2 n log n, so O(n log n). That is V.", "result": "O - V"},
+      {"say": "P: add log n, log (n - 1), ... = log (n!), which is Theta(n log n). That is V as well, not X (X would be T_(n/2) + log n).", "result": "P - V"}
+    ], answer: "M-W, N-U, O-V, P-V. None of the four printed options says this; the Volume marks no valid option." },
+    { type: "example", id: "a1-v4", level: "gate", title: "GATE CSE 2000, Q2.17 · three fast functions", given: "f(n) = 3 n^(sqrt n), g(n) = 2^(sqrt n log2 n), h(n) = n!. Which is true? A) h is O(f)  B) h is O(g)  C) g is not O(f)  D) f is O(g)", find: "The relation among them.", steps: [
+      {"say": "Simplify g: 2^(sqrt n log2 n) = (2^(log2 n))^(sqrt n) = n^(sqrt n). So f = 3 g: they differ only by the constant 3.", "result": "f = 3 g"},
+      {"say": "So f is O(g) and g is O(f). D is true and C is false.", "result": "D"},
+      {"say": "h = n! is about (n/e)^n, which beats n^(sqrt n) by far. So A and B are false.", "result": "h is bigger"}
+    ], answer: "D" },
+    { type: "example", id: "a1-v5", level: "gate", title: "GATE CSE 2001, Q1.16 · n squared log n against n log^10 n", given: "f(n) = n^2 log n and g(n) = n (log n)^10. Which is correct? A) f = O(g) and g is not O(f)  B) g = O(f) and f is not O(g)  C) neither  D) both", find: "The relation.", steps: [
+      {"say": "Divide: g / f = (log n)^9 / n. A power of n beats any power of log n, so this tends to 0.", "result": "g / f -> 0"},
+      {"say": "So g grows more slowly: g = O(f), and f is not O(g).", "result": "B"}
+    ], answer: "B", check: "The Volume's answer key has no entry here; the working above settles it." },
+    { type: "example", id: "a1-v6", level: "gate", title: "GATE CSE 2003, Q20 · three claims", given: "I) (n + k)^m = Theta(n^m) with constants k and m. II) 2^(n+1) = O(2^n). III) 2^(2n+1) = O(2^n). Which are correct?", find: "The true claims.", steps: [
+      {"say": "I: for large n, n + k is about n, so (n + k)^m is about n^m. True.", "result": "I true"},
+      {"say": "II: 2^(n+1) = 2 x 2^n, a constant multiple. True.", "result": "II true"},
+      {"say": "III: 2^(2n+1) = 2 x 4^n, and 4^n / 2^n = 2^n grows without limit. False.", "result": "III false"}
+    ], answer: "I and II" },
+    { type: "example", id: "a1-v7", level: "gate", title: "GATE CSE 2004, Q29 · the sorting lower bound", given: "The tightest lower bound on the number of comparisons, in the worst case, for comparison-based sorting is of the order of A) n  B) n^2  C) n log n  D) n log^2 n", find: "The order.", steps: [
+      {"say": "A comparison sort is a decision tree with n! leaves. A binary tree with n! leaves has height at least log2 (n!), which is Theta(n log n).", "result": "log2 (n!) = Theta(n log n)"}
+    ], answer: "C" },
+    { type: "example", id: "a1-v8", level: "gate", title: "GATE CSE 2005, Q37 · the false bound on a recurrence", given: "T(n) = 2T(n/2) + n with T(0) = T(1) = 1. Which is false? A) T = O(n^2)  B) T = Theta(n log n)  C) T = Omega(n^2)  D) T = O(n log n)", find: "The false claim.", steps: [
+      {"say": "The solution is Theta(n log n) (see the recursion tree above).", "result": "Theta(n log n)"},
+      {"say": "O(n^2) and O(n log n) are true upper bounds. Omega(n^2) is not: n log n is below n^2.", "result": "C is false"}
+    ], answer: "C" },
+    { type: "example", id: "a1-v9", level: "gate", title: "GATE CSE 2008, Q39 · 2^n, n! and n^(log n)", given: "f(n) = 2^n, g(n) = n!, h(n) = n^(log n). Which is true? A) f = O(g), g = O(h)  B) f = Omega(g), g = O(h)  C) g = O(f), h = O(f)  D) h = O(f), g = Omega(f)", find: "The ordering.", steps: [
+      {"say": "Take logarithms. log f = n log 2, log g = n log n - n, log h = (log n)^2.", "result": "n, n log n, (log n)^2"},
+      {"say": "(log n)^2 < n < n log n, so h < f < g in growth.", "result": "h < f < g"}
+    ], answer: "D", check: "A script comparing the logarithms at n of about 10^130 and 10^260 agreed." },
+    { type: "example", id: "a1-v10", level: "gate", title: "GATE CSE 2011, Q37 · the increasing order of four functions", given: "f1 = 2^n, f2 = n^(3/2), f3 = n log2 n, f4 = n^(log2 n). Which option lists them in increasing order? A) f3, f2, f4, f1  B) f3, f2, f1, f4  C) f2, f3, f1, f4  D) f2, f3, f4, f1", find: "The order.", steps: [
+      {"say": "n log n is below n^(3/2) because log n is below sqrt n.", "result": "f3 < f2"},
+      {"say": "n^(log n) = 2^((log n)^2) grows faster than any polynomial but slower than 2^n (since (log n)^2 < n).", "result": "f2 < f4 < f1"}
+    ], answer: "A (f3, f2, f4, f1)" },
+    { type: "example", id: "a1-v11", level: "gate", title: "GATE CSE 2012, Q18 · worst case and average case", given: "W(n) and A(n) are the worst-case and average-case times of an algorithm on inputs of size n. Which is always true? A) A = Omega(W)  B) A = Theta(W)  C) A = O(W)  D) A = o(W)", find: "The safe relation.", steps: [
+      {"say": "The average over inputs of a size can never exceed the worst input of that size, so A(n) <= W(n). That is A = O(W).", "result": "A <= W"},
+      {"say": "A and W may be equal (Theta) but need not be, so B and A are not always true. o(W) is too strong: it fails when A = W.", "result": "only C"}
+    ], answer: "C" },
+    { type: "example", id: "a1-v12", level: "gate", title: "GATE CSE 2015 Set 3, Q4 · replacing the answer of a sum", given: "The sum of i^3 for i = 0 to n equals X. The equality stays correct if X is replaced by I) Theta(n^4)  II) Theta(n^5)  III) O(n^5)  IV) Omega(n^3).", find: "Which replacements are valid?", steps: [
+      {"say": "The sum is (n (n + 1) / 2)^2, which is Theta(n^4).", "result": "Theta(n^4)"},
+      {"say": "I is true. II is false (the sum is not of order n^5). III is true (n^4 is below n^5). IV is true (n^4 is above n^3).", "result": "I, III, IV"}
+    ], answer: "I or III or IV but not II" },
+    { type: "example", id: "a1-v13", level: "gate", title: "GATE CSE 2015 Set 3, Q42 · a function that oscillates", given: "f(n) = n and g(n) = n^(1 + sin n). Which is correct? I) f = O(g)  II) f = Omega(g)", find: "The relations.", steps: [
+      {"say": "sin n moves between -1 and 1 forever, so g(n) moves between about n^0 = 1 and n^2.", "result": "g swings from 1 to n^2"},
+      {"say": "When sin n is near 1, g is about n^2 and f is not Omega(g). When sin n is near -1, g is about 1 and f is not O(g). Neither holds.", "result": "neither I nor II"}
+    ], answer: "Neither I nor II" },
+    { type: "example", id: "a1-v14", level: "gate", title: "GATE CSE 2017 Set 1, Q4 · order of 10, sqrt n, n, log2 n and 100/n", given: "Arrange 10, sqrt n, n, log2 n, 100/n in increasing order of asymptotic growth.", find: "The order.", steps: [
+      {"say": "100/n shrinks to 0, so it is the smallest. 10 is a constant. log n grows, but slower than sqrt n, which is slower than n.", "result": "100/n < 10 < log n < sqrt n < n"}
+    ], answer: "100/n, 10, log2 n, sqrt n, n (option B)", check: "The Volume's key line for this question was not read cleanly; the order above is certain." },
+    { type: "example", id: "a1-v15", level: "gate", title: "GATE CSE 2021 Set 1, Q3 · 10^n, n^(log n) and n^(sqrt n)", given: "f1 = 10^n, f2 = n^(log n), f3 = n^(sqrt n). Which is the increasing order? A) f3, f2, f1  B) f2, f1, f3  C) f1, f2, f3  D) f2, f3, f1", find: "The order.", steps: [
+      {"say": "Take logarithms: log f1 = n log 10, log f2 = (log n)^2, log f3 = sqrt n log n.", "result": "n, (log n)^2, sqrt n log n"},
+      {"say": "(log n)^2 < sqrt n log n < n for large n, so f2 < f3 < f1.", "result": "f2, f3, f1"}
+    ], answer: "D", check: "Checked with logarithms at n of about 10^130 and 10^260." },
+    { type: "example", id: "a1-v16", level: "gate", title: "GATE CSE 2022, Q1 · the true statement for all functions", given: "Which is TRUE for all positive functions f(n)? A) f(n^2) = Theta((f(n))^2) when f is a polynomial  B) f(n^2) = o((f(n))^2)  C) f(n^2) = O((f(n))^2) when f is exponential  D) f(n^2) = Omega((f(n))^2)", find: "The statement that always holds.", steps: [
+      {"say": "If f(n) = n^k, then f(n^2) = n^(2k) = (n^k)^2 = (f(n))^2 exactly. So A is true for polynomials.", "result": "A"},
+      {"say": "B, C and D need only one counterexample each: for f(n) = 2^n, f(n^2) = 2^(n^2) is far bigger than (2^n)^2 = 2^(2n), so B and C fail; for f(n) = log n, f(n^2) = 2 log n is much smaller than (log n)^2, so D fails.", "result": "the rest fail"}
+    ], answer: "A" },
+    { type: "example", id: "a1-v17", level: "gate", title: "GATE CSE 2023, Q19 · f = n and g = n^2", given: "Which of these are true? A) f in O(g)  B) f in Omega(g)  C) f in o(g)  D) f in Theta(g)", find: "The true relations.", steps: [
+      {"say": "n grows slower than n^2. So n is O(n^2) and, strictly, o(n^2). It is not Omega or Theta of n^2.", "result": "A and C"}
+    ], answer: "A and C" },
+    { type: "example", id: "a1-v18", level: "gate", title: "GATE CSE 2023, Q44 · two pseudocode functions", given: "Function_1: while n > 1: for i = 1 to n: x = x + 1; then n = floor (n/2). Function_2: for i = 1 to 100 n: x = x + 1. f1(n) and f2(n) count the executions of x = x + 1. Which are true? A) f1 in Theta(f2)  B) f1 in o(f2)  C) f1 in omega(f2)  D) f1 in O(n)", find: "The relation of the counts.", steps: [
+      {"say": "Function_1 runs the inner loop n times, then n/2, then n/4, and so on: n + n/2 + n/4 + ... < 2n. So f1 = Theta(n).", "result": "f1 = Theta(n)"},
+      {"say": "Function_2 runs exactly 100 n times: f2 = Theta(n).", "result": "f2 = Theta(n)"},
+      {"say": "So f1 in Theta(f2) (A) and f1 in O(n) (D); o and omega need a strict gap, which is not there.", "result": "A and D"}
+    ], answer: "A and D", check: "A script counted f1 = 2n - 1 style sums for n = 2^10, 2^16, 2^20." },
+    { type: "example", id: "a1-v19", level: "gate", title: "GATE IT 2004, Q55 · the false statement among four", given: "f = O(g), g is not O(f), g = O(h) and h = O(g). Which is false? A) f + g = O(h + h)  B) f = O(h)  C) h is not O(f)  D) f h is not O(g h)", find: "The false one.", steps: [
+      {"say": "g and h are in the same class (each is O of the other), and f is strictly smaller than g. So f is below h too.", "result": "f < g = h"},
+      {"say": "A is true, B is true, C is true (h is bigger than f). D claims f h is not O(g h), but f = O(g) gives f h = O(g h): false.", "result": "D false"}
+    ], answer: "D" },
+    { type: "example", id: "a1-v20", level: "gate", title: "GATE IT 2008, Q10 · five functions in order", given: "Arrange in increasing order: a) n^(1/3), b) e^n, c) n^(7/4), d) n log^9 n, e) 1.0000001^n.", find: "The order.", steps: [
+      {"say": "Polynomials first: n^(1/3), then n log^9 n (almost n), then n^(7/4). The last step uses that n^(3/4) beats (log n)^9 for large n, although only beyond n of about 2^80.", "result": "a, d, c"},
+      {"say": "Exponentials after every polynomial, and a smaller base is slower: 1.0000001^n before e^n.", "result": "e, b"}
+    ], answer: "a, d, c, e, b (option A)", check: "Checked with logarithms at n of about 10^130 and 10^260. Both crossovers (log^9 n against n^(3/4), and 1.0000001^n against a polynomial) happen only at very large n, but the order is an order of limits." },
     { type: "practice", links: [{ label: "Real GATE questions on asymptotics", sub: "Algorithms", href: "/topics/algorithms" }, { label: "Counting and growth", sub: "the gentle start, Data Structures D1", href: "/study/data-structures" }] },
     { type: "links", prereq: ["Counting and growth (D1)", "Recursion (C8)"], usedIn: ["Every later Algorithms chapter", "Compiler Design: parsing costs"], cross: ["Data Structures: the cost of operations"] },
   ],
