@@ -463,3 +463,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Written:** docs/study-materials/v3/02-SHORT-NOTES-HANDBOOK-AND-TEXTBOOKS-ANALYSIS.md. Textbook editions identified (Networks and DBMS 4th editions, CLRS 3rd, Rosen 7th: outdated only in non-syllabus content); no downloads made (files look like unofficial copies).
 - **New verified gaps:** subtract-and-conquer master theorem, Toom-Cook, optimal merge pattern, left factoring, leaders and basic blocks, indirect triples, VLSM, canonical cover, line graph, dominating set, LU decomposition, null/row/column space, Bayes, Jacobian.
 - **Rule recorded:** reference notes are copyrighted; our books must be original text.
+
+## L-081 · 11 Dec 2026 · Array figure: pointer pill covered the cell value (Clock hand)
+- **Cause:** in a grid (rows > 1) the pointer is a badge in the cell's top corner, and the value is centred, so the badge hid part of the digit.
+- **Fix:** components/study/figures/linear.tsx drops the value 4 px lower in a grid cell that has a pointer. The pill sits above it.
+- **Check:** Clock figure s6-f6 browser-checked at 390 and 1440 earlier (no overflow); re-check of this nudge pending with the next figure batch.

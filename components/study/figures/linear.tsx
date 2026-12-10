@@ -54,7 +54,7 @@ export function ArrayView({ fig }: { fig: ArrayFig }) {
           {fig.data.map((row, r) => row.map((v, c) => (
             <g key={`${r}-${c}`}>
               <rect x={left + c * cw} y={top + r * ch} width={cw} height={ch} strokeWidth="1.6" style={toneStyle(fig.tones?.[`${r},${c}`])} />
-              <text x={left + c * cw + cw / 2} y={top + r * ch + (fig.base !== undefined ? 22 : ch / 2 + 5)} textAnchor="middle" fontSize="14" fontWeight="700" fill={INK}>{String(v)}</text>
+              <text x={left + c * cw + cw / 2} y={top + r * ch + (fig.base !== undefined ? 22 : ch / 2 + (rows > 1 && cols > 1 && ptrs.some((q) => q.at[0] === r && q.at[1] === c) ? 9 : 5))} textAnchor="middle" fontSize="14" fontWeight="700" fill={INK}>{String(v)}</text>
               {fig.base !== undefined && <text x={left + c * cw + cw / 2} y={top + r * ch + 40} textAnchor="middle" fontSize="10" fill={SUB} fontFamily="ui-monospace,monospace">{fmt(cellAddress(fig.base, fig.size ?? 4, rows, cols, r, c, fig.colMajor), fig.hex)}</text>}
             </g>
           )))}
