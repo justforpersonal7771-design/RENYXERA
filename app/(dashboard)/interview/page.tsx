@@ -3,10 +3,11 @@
 /** Interview home: what to do today (practise, test, fix, ask), where you stopped, and how each track is going. All numbers are yours. */
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, BookOpenText, Brain, ChartNoAxesColumn, ClipboardCheck, Code2, Database, Dumbbell, NotebookPen, Sparkles, Target, Timer, Wrench } from "lucide-react";
+import { ArrowRight, BookOpen, BookOpenText, Brain, ChartNoAxesColumn, ClipboardCheck, Code2, Database, Dumbbell, NotebookPen, Sparkles, Target, Timer, Wrench } from "lucide-react";
 import { useIvLibrary } from "@/components/interview/use-iv-library";
 import { TRACKS, bookIdOf } from "@/lib/interview/tracks";
 import { InterviewDatePlan } from "@/components/interview/interview-date-plan";
+import { TiltCard } from "@/components/ui/interactive";
 
 type Att = { item_kind: string; item_id: string; ok: boolean; created_at: string };
 const SR_KEY = "renyxera_interview_sr";
@@ -31,6 +32,8 @@ export default function InterviewHome() {
     for (const a of att) { if (a.item_kind !== "card" && a.item_kind !== "mock" && a.item_kind !== "lab") continue; const b = bookIdOf(a.item_id); const e = m.get(b) ?? { n: 0, f: 0 }; e.n++; if (!a.ok) e.f++; m.set(b, e); }
     return [...m.entries()].filter(([, e]) => e.f > 0).sort((a, b) => b[1].f / b[1].n - a[1].f / a[1].n).slice(0, 3).map(([b, e]) => ({ book: b, title: docs.find((d) => d.book === b)?.book_title ?? b, pct: Math.round((e.f / e.n) * 100) }));
   }, [att, docs]);
+  const upNext = useMemo(() => docs.filter((d) => !done.has(d.id) && d.kind === "chapter" && d.id !== nextDoc?.id).slice(0, 4), [docs, done, nextDoc]);
+  const mocks = useMemo(() => { const m = att.filter((a) => a.item_kind === "mock"); return { n: m.length, pct: m.length ? Math.round((m.filter((a) => a.ok).length / m.length) * 100) : 0 }; }, [att]);
   const total = docs.length, read = docs.filter((d) => done.has(d.id)).length;
 
   const tiles = [
@@ -42,21 +45,47 @@ export default function InterviewHome() {
 
   return (
     <div className="space-y-8">
-      <section className="card-pastel p-6 sm:p-8" data-tint="butter" aria-label="Interview plan">
-        <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <div>
-            <span className="section-label"><Target className="h-3.5 w-3.5" /> Interview preparation</span>
-            <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.08] text-[var(--text-primary)] sm:text-5xl">Read it, run it,<br />get tested on it.</h1>
-            <p className="mt-3 max-w-xl text-[var(--text-secondary)]">One loop for every topic: read the lesson, practise with cards and code, sit a mock, then fix what you missed. Your highlights, notes and mistakes follow you everywhere.</p>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <section className="card-pastel p-6 sm:p-8" data-tint="butter" aria-label="Interview plan">
+          <span className="section-label"><Target className="h-3.5 w-3.5" /> Your interview preparation</span>
+          <p className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)]"><Sparkles className="h-4 w-4" />{read ? "Pick up where you stopped" : "Start here"}</p>
+          <h1 className="mt-1 font-display text-3xl font-extrabold leading-[1.08] text-[var(--text-primary)] sm:text-4xl">{nextDoc ? nextDoc.title : ready ? "You have read everything" : "Loading your books…"}</h1>
+          {nextDoc && <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold"><span className="pill-soft !h-8">{nextDoc.book_title}</span>{nextDoc.meta?.minutes ? <span className="pill-soft !h-8">{nextDoc.meta.minutes} min</span> : null}<span className="pill-soft !h-8">{read}/{total} read</span></div>}
+          <div className="mt-3 h-2 max-w-md overflow-hidden rounded-full bg-[var(--surface)]"><div className="h-full rounded-full bg-[var(--ink)]" style={{ width: `${total ? (read / total) * 100 : 0}%` }} /></div>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            {nextDoc && <Link href={`/interview/read?doc=${encodeURIComponent(nextDoc.id)}`} className="btn-main">{read ? "Continue" : "Start"} <ArrowRight className="h-4 w-4" /></Link>}
+            <Link href="/interview/read" className="text-sm font-bold underline">See all tracks</Link>
           </div>
-          <div className="card-inset space-y-3 p-5">
-            <p className="text-sm font-semibold text-[var(--text-secondary)]">{ready ? `${read} of ${total} lessons read` : "Loading your books…"}</p>
-            <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-secondary)]"><div className="h-full rounded-full bg-[var(--ink)]" style={{ width: `${total ? (read / total) * 100 : 0}%` }} /></div>
-            {nextDoc ? <Link href={`/interview/read?doc=${encodeURIComponent(nextDoc.id)}`} className="btn-main w-full justify-center">{read ? "Continue" : "Start"}: {nextDoc.title.slice(0, 26)}{nextDoc.title.length > 26 ? "…" : ""}</Link> : <Link href="/interview/read" className="btn-main w-full justify-center">Open the library</Link>}
-            {nextDoc && <p className="truncate text-xs text-[var(--text-muted)]">{nextDoc.book_title}</p>}
-          </div>
-        </div>
-      </section>
+          {upNext.length > 0 && <>
+            <p className="mt-6 text-xs font-extrabold uppercase tracking-[.14em] text-[var(--text-secondary)]">Up next in your books</p>
+            <ol className="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">{upNext.map((d, i) => (
+              <li key={d.id}><Link href={`/interview/read?doc=${encodeURIComponent(d.id)}`} className="flex h-full items-start gap-2.5 rounded-2xl bg-[var(--surface)] p-3 text-sm font-bold text-[var(--text-primary)]"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--surface-secondary)] font-num text-xs">{i + 1}</span><span className="min-w-0"><span className="block truncate text-[11px] font-extrabold uppercase tracking-wide text-[var(--text-secondary)]">{d.book_title}</span><span className="line-clamp-2">{d.title}</span></span></Link></li>
+            ))}</ol>
+          </>}
+        </section>
+        <section aria-label="Your numbers" className="grid grid-cols-2 gap-3">
+          <TiltCard tint="mint" className="card-pastel p-4 sm:p-5">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)]"><BookOpen className="h-4 w-4" /> Lessons read</p>
+            <p className="mt-1 font-display text-3xl font-extrabold text-[var(--text-primary)]"><span className="font-num">{read}</span><span className="text-base text-[var(--text-secondary)]"> / {total}</span></p>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--surface)]"><div className="h-full rounded-full bg-[var(--tint-mint-ink)]" style={{ width: `${total ? (read / total) * 100 : 0}%` }} /></div>
+          </TiltCard>
+          <TiltCard tint="lilac" className="card-pastel p-4 sm:p-5">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)]"><Brain className="h-4 w-4" /> Cards due</p>
+            <p className="mt-1 font-display text-3xl font-extrabold font-num text-[var(--text-primary)]">{due}</p>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">{due ? "review them today" : "nothing due"}</p>
+          </TiltCard>
+          <TiltCard tint="sky" className="card-pastel p-4 sm:p-5">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)]"><ClipboardCheck className="h-4 w-4" /> Mock answers</p>
+            <p className="mt-1 font-display text-3xl font-extrabold font-num text-[var(--text-primary)]">{mocks.n}</p>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">{mocks.n ? `${mocks.pct}% passed` : "take your first mock"}</p>
+          </TiltCard>
+          <TiltCard tint="peach" className="card-pastel p-4 sm:p-5">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)]"><Wrench className="h-4 w-4" /> Still failing</p>
+            <p className="mt-1 font-display text-3xl font-extrabold font-num text-[var(--text-primary)]">{open}</p>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">{open ? "open the fix list" : "nothing failing"}</p>
+          </TiltCard>
+        </section>
+      </div>
 
       <section aria-label="Where everything is">
         <h2 className="font-display text-xl font-extrabold text-[var(--text-primary)]">Where everything is</h2>
