@@ -136,6 +136,12 @@ int main(void) {
     { t: "p", text: "A **parity bit** is one extra bit that makes the total number of 1s even (even parity) or odd (odd parity). It detects any single-bit error, because a flipped bit changes the parity, but it cannot correct it or detect two flipped bits. Codes with more check bits (Hamming codes) can also locate and correct a single error. These appear in the Computer Organisation and Networks books." },
     { t: "p", text: "Another encoding worth knowing is the **excess (biased) representation**, used for the exponent of floating-point numbers: the stored value is the true value plus a fixed bias, so that the range of negative to positive exponents becomes a range of non-negative integers that compares correctly as an unsigned number. Chapter L6 uses it." },
 
+    { t: "h2", text: "More GATE questions: octal in a byte, Gray code and code distance" },
+    { t: "p", text: "These three questions come from the topic-wise volumes of earlier years. Work each yourself before opening the steps." },
+    { t: "ex", id: "l1-v1" },
+    { t: "ex", id: "l1-v2" },
+    { t: "ex", id: "l1-v3" },
+
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["Value of digits d in radix r: Σ d·rᵏ; fractions use negative powers; n bits hold 0 to 2ⁿ − 1.", "Decimal to radix r: divide and collect remainders (last remainder is the first digit). Hex = 4 bits per digit, octal = 3 bits per digit.", "Fixed point: step 2⁻ᶠ, range 0 to 2ⁱ − 2⁻ᶠ; a decimal is exact only if it is a multiple of the step.", "Sign-magnitude and 1's complement: ±(2ⁿ⁻¹ − 1), two zeros. 2's complement: −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1, one zero, −x = invert + 1, widen by sign extension.", "2's complement overflow: same-sign operands with opposite-sign result; carry out of the top bit alone is unsigned overflow.", "Sign-magnitude overflow: decode, compute, compare with ±(2ⁿ⁻¹ − 1); a difference of two n-bit values needs n + 1 bits.", "BCD, Gray code (one bit changes), parity (detects one error), excess code for exponents."] },
     { t: "gate" },
@@ -212,6 +218,22 @@ A) Z = X + Y   B) Z = X − Y   C) Z = −X + Y   D) Z = −X − Y`, find: "The
       { id: "l1c7", kind: "NAT", marks: 2, q: "A number is 45 in base 6. Written in base 9, it is ...", answer: "29", solution: "45₆ = 4·6 + 5 = 29 decimal; 29 = 3·9 + 2, so 32 in base 9." },
       { id: "l1c8", kind: "NAT", marks: 2, q: "A 7-bit sign-magnitude number system is used. What is the largest positive number it can hold?", answer: "63", solution: "2⁶ − 1 = 63." },
     ] },
+    { type: "example", id: "l1-v1", level: "gate", title: "GATE CSE 1998, Q1.17 · an octal number read as an 8-bit signed integer", given: "The octal number (342)₈ is treated as an eight-bit integer in an 8085-based computer. Its decimal equivalent is\nA) 226   B) −98   C) 76   D) −30", find: "The signed decimal value.", steps: [
+      {"say": "Convert from octal: 3 × 64 + 4 × 8 + 2 = 192 + 32 + 2.", "result": "226"},
+      {"say": "In 8 bits the largest signed value is 127, so 226 has its top bit set (226 = 11100010) and is negative.", "result": "top bit = 1"},
+      {"say": "A negative 8-bit pattern is its value minus 256: 226 − 256.", "result": "−30"}
+    ], answer: "D", check: "Flip the bits of 11100010 and add 1: 00011110 = 30, so the number is −30." },
+    { type: "example", id: "l1-v2", level: "gate", title: "GATE CSE 2006, Q40 · the Gray code of the next number", given: "Numbers are in 4-bit Gray code. h₃h₂h₁h₀ is the Gray code of n, and g₃g₂g₁g₀ is the Gray code of (n + 1) modulo 16. Which function is correct?\nA) g₀ = Σ(1, 2, 3, 6, 10, 13, 14, 15)   B) g₁ = Σ(4, 9, 10, 11, 12, 13, 14, 15)\nC) g₂ = Σ(2, 4, 5, 6, 7, 12, 13, 15)   D) g₃ = Σ(0, 1, 6, 7, 10, 11, 12, 13)", find: "The correct minterm list.", steps: [
+      {"say": "The minterm number is the value of the input pattern h₃h₂h₁h₀ itself, so each input is a Gray code word, not a number n.", "result": "decode first"},
+      {"say": "Take h = 0010. Its Gray code decodes to n = 3. Then n + 1 = 4, whose Gray code is 0110, so g₂ = 1 for h = 2. This is a minterm of g₂.", "result": "2 ∈ g₂"},
+      {"say": "Do this for all 16 inputs and collect the h values where each output bit is 1. g₂ = 1 for h = 2, 4, 5, 6, 7, 12, 13, 15.", "result": "g₂ = Σ(2, 4, 5, 6, 7, 12, 13, 15)"},
+      {"say": "The same table gives g₀ = Σ(0, 1, 6, 7, 10, 11, 12, 13), which is option D's list under the wrong name, and g₁ and g₃ are the lists of A and B under the wrong names.", "result": "only C is correctly named"}
+    ], answer: "C", check: "A program built the table for all 16 inputs; only option C pairs a name with its own list." },
+    { type: "example", id: "l1-v3", level: "gate", title: "GATE CSE 2017 Set 2, Q34 · distance and error correction of a four-word code", given: "A code has only four valid codewords: 00000, 01011, 10101, 11110. Let p be the minimum Hamming distance of the code and q the maximum number of erroneous bits it can correct. Then\nA) p = 3 and q = 1   B) p = 3 and q = 2   C) p = 4 and q = 1   D) p = 4 and q = 2", find: "p and q.", steps: [
+      {"say": "Hamming distance is the number of positions where two words differ. Compare all six pairs: 00000 and 01011 differ in 3 places; 00000 and 10101 in 3; 00000 and 11110 in 4; 01011 and 10101 in 4; 01011 and 11110 in 3; 10101 and 11110 in 3.", "result": "smallest is 3"},
+      {"say": "Minimum distance p = 3.", "result": "p = 3"},
+      {"say": "A code with minimum distance d corrects up to ⌊(d − 1) / 2⌋ errors: ⌊2 / 2⌋.", "result": "q = 1"}
+    ], answer: "A", check: "Two errors would move a word to distance 2 from its own codeword but possibly distance 1 from another, so correction fails at q = 2." },
     { type: "practice", links: [{ label: "Real GATE questions on number representation", sub: "Digital Logic", href: "/topics/digital-logic" }, { label: "Computer arithmetic", sub: "fixed and floating point, the last chapter", href: "/study/computer-arithmetic" }] },
     { type: "links", prereq: ["How a computer runs a program (C0)", "Binary and hexadecimal (C0)"], usedIn: ["Every later Digital Logic chapter", "Computer Organisation: data representation"], cross: ["Programming in C: data types and overflow"] },
   ],

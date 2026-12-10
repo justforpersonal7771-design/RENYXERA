@@ -41,3 +41,8 @@ TOC, Networks, COA, Databases, Algorithms and Discrete Maths deep-pass docs are 
 
 - `check:figures` now passes: added gantt and diagram samples to `lib/study/figure-samples.ts` (they were the only kinds without one). The samples are used only by the check, not rendered on a page. `chapter-check` still fails 11 C compile checks because gcc is not installed on this machine.
 - Digital Logic status: done = L3 K-map frames, L4 carry-lookahead trace, L5 Johnson counter and flip-flop conversion, L6 Booth trace. Not done = circuit-reading chapter (L4 already has a worked 'Reading a circuit of gates' section), the 281 worked exercises, a signed-in browser check. Other 13 books: not started beyond the deep-pass docs.
+
+## Digital Logic exercises (option one: all 281 Volume 3 questions worked)
+Method: render the Volume page to an image (the text layer drops the maths), read each question, solve it, verify by a script, write it as an `example` block under a 'More GATE questions' heading in the chapter that owns the topic. Keys are not in the PDF, so every key is my own recomputation (standing rule: settle keys myself).
+- Batch 1 done (15 of 281): 8085 (1), Adder (10), Array multiplier (2), Binary codes (2) in L1, L4, L6. Checker `scripts/dl-volume-batch1-check.py`; inserter `scripts/dl-volume-batch1-insert.py`. Note 2016 Set 2 Q07: B = 127 ties on latency but overflows, so the answer is -1.
+- Remaining: 266 questions across the other Volume topics (Boolean algebra 31, circuit output 40, number representation 51, K-map 19, minimum SOP 13, multiplexer 13, counters 16, etc.).

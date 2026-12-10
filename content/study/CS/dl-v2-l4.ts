@@ -107,6 +107,19 @@ int main(void) {
     { t: "fig", id: "l4-fcla" },
     { t: "p", text: "The overflow flag of an adder (met in Chapter L1) is the XOR of the carry into and the carry out of the sign bit. A **comparator** that tests a = b is a row of XNOR gates ANDed together; a **parity generator** is a chain of XOR gates." },
 
+    { t: "h2", text: "More GATE questions: adders" },
+    { t: "p", text: "Ten adder questions from the topic-wise volumes, from the plain design questions to the timing ones. Each answer was checked by a program." },
+    { t: "ex", id: "l4-v1" },
+    { t: "ex", id: "l4-v2" },
+    { t: "ex", id: "l4-v3" },
+    { t: "ex", id: "l4-v4" },
+    { t: "ex", id: "l4-v5" },
+    { t: "ex", id: "l4-v6" },
+    { t: "ex", id: "l4-v7" },
+    { t: "ex", id: "l4-v8" },
+    { t: "ex", id: "l4-v9" },
+    { t: "ex", id: "l4-v10" },
+
     { t: "h2", text: "Addresses and chip select" },
     { t: "p", text: "A memory system turns the address lines into a chip-select signal with a combinational circuit, usually one AND gate (sometimes with inverted inputs, drawn as a small circle, a **bubble**) or a decoder. The number of lines needed is the base-2 logarithm of the number of items, rounded up." },
     { t: "p", text: "A decoder that addresses a byte-addressable 1 KB RAM has 1024 = 2¹⁰ locations to select, so it needs m = 10 input lines and n = 2¹⁰ = 1024 output lines: m + n = **1034** (GATE 2020). The same reasoning sizes the display system of GATE 2022: the memory segment S has 1024 words, so the circuit P that takes the 10-bit S-address and picks one word is a 10 : 2¹⁰ **decoder**; the 32-word register file R needs a 5 : 2⁵ decoder Q; and T, which picks between the S word and the R word under the control of the single mode bit M, is a 2 : 1 **multiplexer**. That is option C." },
@@ -244,6 +257,55 @@ A) with no delays, Y is always 0   B) with no delays, Y is always 1   C) with de
       { id: "l4c8", kind: "NAT", marks: 2, q: "A full adder adds 1, 1 and a carry-in of 1. What is the carry-out?", answer: "1", solution: "1 + 1 + 1 = 11 in binary: sum 1, carry 1." },
     ] },
     { type: "figure", id: "l4-fcla", caption: "Carry-lookahead on 1011 + 0110 (g = a·b, p = a⊕b, sum = p⊕c, next carry = g + p·c): generate and propagate per bit, the carry into each bit, the sum bit and the carry out.", alt: "A table with one row per bit showing a, b, generate, propagate, carry in, sum and carry out for a four-bit addition.", fig: {"kind": "trace", "title": "Carry-lookahead on A = 1011 (11) + B = 0110 (6), c0 = 0", "cols": ["bit i", "aᵢ", "bᵢ", "gᵢ", "pᵢ", "cᵢ", "sumᵢ", "cᵢ₊₁"], "rows": [{"cells": [0, 1, 0, 0, 1, 0, 1, 0], "changed": [3, 4]}, {"cells": [1, 1, 1, 1, 0, 0, 0, 1], "changed": [3, 4]}, {"cells": [2, 0, 1, 0, 1, 1, 0, 1], "changed": [3, 4]}, {"cells": [3, 1, 0, 0, 1, 1, 0, 1], "changed": [3, 4]}], "note": "Sum bits s3 s2 s1 s0 = 0001 with carry-out c4 = 1: 10001 = 17"} },
+    { type: "example", id: "l4-v1", level: "gate", title: "GATE CSE 1988, Q4(ii) · design a 4-bit adder in 2's complement", given: "Using binary full adders and other logic gates if necessary, design an adder for adding 4-bit numbers (including sign) in 2's complement notation.", find: "A design, with overflow detection.", steps: [
+      {"say": "Use four full adders in a row (a ripple-carry adder): bit 0 to bit 3, the carry-out of each into the carry-in of the next, and carry-in 0 at bit 0.", "result": "FA₃ FA₂ FA₁ FA₀"},
+      {"say": "2's complement addition needs no special sign handling: the sign bits are added like any other bits, and a carry out of the top is thrown away.", "result": "result = S₃S₂S₁S₀"},
+      {"say": "Overflow happens only when both operands have the same sign and the result has the opposite sign, which is the same as the carry into the sign bit differing from the carry out of it: V = c₃ ⊕ c₄.", "result": "V = c₃ ⊕ c₄"}
+    ], answer: "four full adders in a ripple chain; overflow V = c₃ ⊕ c₄", check: "7 + 1 = 0111 + 0001 = 1000: c₃ = 1, c₄ = 0, V = 1, and 1000 is −8, so the overflow is flagged." },
+    { type: "example", id: "l4-v2", level: "gate", title: "GATE CSE 1990, Q1-i · the two-bit adder and subtractor with a switch", given: "Fill in the blanks: in the two-bit full-adder/subtractor unit shown (the B inputs pass through XOR gates controlled by the switch, which also feeds the carry-in), when the switch is in position 2 the unit performs ______ using ______ arithmetic.", find: "The two blanks.", steps: [
+      {"say": "Position 2 connects the switch line to Vcc, a logic 1. That 1 goes to every XOR gate on the B inputs and also to the carry-in.", "result": "K = 1 and Cin = 1"},
+      {"say": "An XOR with 1 inverts B, and adding 1 completes the 2's complement of B: A + B̄ + 1 = A − B.", "result": "A − B"},
+      {"say": "The unit therefore performs subtraction, using 2's complement arithmetic.", "result": "subtraction, 2's complement"}
+    ], answer: "subtraction (A − B), using 2's complement arithmetic", check: "Position 1 (ground) gives A + B with Cin = 0. A program checked both settings for all 4-bit pairs." },
+    { type: "example", id: "l4-v3", level: "gate", title: "GATE CSE 1993, Q9 · any function from half adders only", given: "Assume that only half adders are available in your laboratory. Show that any binary function can be implemented using half adders only.", find: "A proof by building a universal gate.", steps: [
+      {"say": "A half adder has outputs sum = x ⊕ y and carry = x · y.", "result": "XOR and AND"},
+      {"say": "Feed y = 1 (a constant): the sum is x ⊕ 1 = x̄. So one half adder is a NOT gate.", "result": "NOT"},
+      {"say": "The carry output is AND. Put a NOT after an AND to get NAND = (x · y)′: that takes two half adders.", "result": "NAND"}
+    ], answer: "NAND is available and NAND is universal, so any function can be built", check: "A program built NAND from half adders and printed its truth table 1, 1, 1, 0." },
+    { type: "example", id: "l4-v4", level: "gate", title: "GATE CSE 1997, Q2.5 · adders built from 74181 and 74182 chips", given: "An N-bit carry-lookahead adder, where N is a multiple of 4, uses ICs 74181 (4-bit ALU) and 74182 (4-bit carry lookahead generator). The minimum addition time using the best architecture is\nA) proportional to N   B) proportional to log N   C) a constant   D) none of the above", find: "How the time grows with N.", steps: [
+      {"say": "The 74181 gives the group generate and propagate for each 4 bits. A 74182 combines four such groups into a 16-bit group, and its outputs can feed another 74182.", "result": "a tree of lookahead generators"},
+      {"say": "Each level of the tree multiplies the group size by 4, so N bits need log₄ N levels.", "result": "depth log₄ N"},
+      {"say": "The delay is a constant per level times the number of levels: proportional to log N.", "result": "B"}
+    ], answer: "B", check: "A plain ripple of the 4-bit blocks would be proportional to N; the tree is what the question calls the best architecture." },
+    { type: "example", id: "l4-v5", level: "gate", title: "GATE CSE 1999, Q2.16 · how many half and full adders for 16 bits", given: "The number of full and half-adders required to add 16-bit numbers is\nA) 8 half-adders, 8 full-adders   B) 1 half-adder, 15 full-adders\nC) 16 half-adders, 0 full-adders   D) 4 half-adders, 12 full-adders", find: "The count of each.", steps: [
+      {"say": "The lowest bit has no carry coming in, so two bits are added: a half adder is enough.", "result": "1 half adder"},
+      {"say": "Each of the other 15 bits adds two bits and a carry, which needs a full adder.", "result": "15 full adders"}
+    ], answer: "B", check: "Check with 2 bits: 1 half adder + 1 full adder." },
+    { type: "example", id: "l4-v6", level: "gate", title: "GATE CSE 2003, Q46 · what the control lines K and C₀ can do", given: "An ALU adds A and B bitwise; the B input of every full adder passes through an XOR with the control line K, and C₀ is the carry-in. If the operands are in 2's complement, which of the operations can be done by setting K and C₀ only?\nA) A + B and A − B, but not A + 1   B) A + B and A + 1, but not A − B\nC) A + B, but not A − B or A + 1   D) A + B, A − B and A + 1", find: "The operations available.", steps: [
+      {"say": "K = 0 passes B unchanged: with C₀ = 0 the result is A + B.", "result": "A + B"},
+      {"say": "K = 1 inverts every bit of B: with C₀ = 1 the result is A + B̄ + 1 = A − B.", "result": "A − B"},
+      {"say": "A + 1 needs B to be zero, but B is an input we cannot force to zero with K and C₀ alone: K = 0 gives A + B (+ C₀), and K = 1 gives A − B − 1 (+ C₀).", "result": "A + 1 is not available"}
+    ], answer: "A", check: "A program tried all four settings on all 4-bit pairs: the four results are A + B, A + B + 1, A − B − 1, A − B." },
+    { type: "example", id: "l4-v7", level: "gate", title: "GATE CSE 2004, Q62 · delay of a 4-bit lookahead adder", given: "A 4-bit carry-lookahead adder is built from AND, OR, NOT, NAND, NOR gates only. All inputs are available in both complemented and true form, each gate has a delay of one time unit, and the carry network is two-level AND-OR logic. The overall propagation delay is\nA) 4   B) 6   C) 10   D) 12 time units", find: "The delay.", steps: [
+      {"say": "The propagate pᵢ = aᵢ ⊕ bᵢ is a two-level AND-OR (aᵢb̄ᵢ + āᵢbᵢ) because the complements are free: 2 units. The generate gᵢ = aᵢbᵢ is 1 unit, done in parallel.", "result": "p ready at 2"},
+      {"say": "Each carry is a two-level AND-OR in g, p and c₀: 2 more units.", "result": "carries ready at 4"},
+      {"say": "The sum sᵢ = pᵢ ⊕ cᵢ is again a two-level XOR: 2 more units.", "result": "sum ready at 6"}
+    ], answer: "B", check: "The same count for a ripple adder would grow with the number of bits; here the carry time does not." },
+    { type: "example", id: "l4-v8", level: "gate", title: "GATE CSE 2015 Set 2, Q48 · timing of a 4-bit ripple adder built from half adders", given: "A half adder is an XOR and an AND. A full adder is two half adders and an OR gate. An XOR gate has twice the delay of an AND or OR gate, and an AND or OR gate takes 1.2 microseconds. Four full adders form a 4-bit ripple-carry adder. The total propagation time of the adder, in microseconds, is ______.", find: "The time until all outputs are stable.", steps: [
+      {"say": "XOR takes 2 × 1.2 = 2.4, AND and OR take 1.2.", "result": "XOR 2.4, AND/OR 1.2"},
+      {"say": "Inside one full adder with all inputs at time 0: the first half adder's XOR is ready at 2.4 and its AND at 1.2. The carry-in can arrive later: the second half adder's XOR (the sum) and AND then follow, and the OR makes the carry-out.", "result": "from a, b: carry-out at 2.4 + 1.2 + 1.2 = 4.8"},
+      {"say": "Each later full adder gets its carry-in late, so its carry-out comes 1.2 + 1.2 = 2.4 after the carry-in (second AND, then OR).", "result": "carries at 4.8, 7.2, 9.6, 12.0"},
+      {"say": "The last sum is the carry-in 9.6 plus the second XOR, 2.4, which is 12.0, the same time as the final carry.", "result": "12"}
+    ], answer: "12", check: "A timing program that propagates the arrival times through the 4 full adders gave 12.0 for the last sum and the last carry." },
+    { type: "example", id: "l4-v9", level: "gate", title: "GATE CSE 2016 Set 1, Q33 · time of an n-bit lookahead adder with fan-in two", given: "A carry-lookahead adder adds two n-bit integers using gates of fan-in at most two. The time to perform the addition is\nA) Θ(1)   B) Θ(log n)   C) Θ(√n)   D) Θ(n)", find: "How the time grows.", steps: [
+      {"say": "With unlimited fan-in a carry is a two-level function of the inputs, a constant depth. With fan-in two, an AND or OR of n terms needs a tree of depth log₂ n.", "result": "depth log n"},
+      {"say": "Every carry is an OR of at most n product terms, each an AND of at most n inputs, so a few such trees in series.", "result": "Θ(log n)"}
+    ], answer: "B", check: "Doubling n adds a constant number of gate levels." },
+    { type: "example", id: "l4-v10", level: "gate", title: "GATE CSE 2016 Set 2, Q07 · slowest input for an eight-bit ripple adder", given: "An eight-bit ripple-carry adder computes the sum of A and B, integers in 2's complement. If A is 1, the decimal value of B that leads to the longest latency for the sum to stabilise is ______.", find: "B.", steps: [
+      {"say": "The delay comes from the carry rippling upwards. The longest time needs the carry to be generated at bit 0 and then passed on through every bit above it.", "result": "generate at 0, propagate after that"},
+      {"say": "A = 00000001. A carry is generated at bit 0 only if B₀ = 1. Bits 1 to 7 of A are 0, so a bit passes the carry on only if its B bit is 1 (0 + 1 + carry gives a carry).", "result": "B = 11111111"},
+      {"say": "11111111 in 2's complement is −1. (B = 127 = 01111111 also ripples through all bits but gives 1 + 127 = 128, which does not fit in 8 bits, so it is an overflow and not a valid answer.)", "result": "−1"}
+    ], answer: "−1", check: "A simulation with a one-unit delay per stage over all 256 values of B gave the maximum time of 8 for B = −1 and for 127; 127 overflows." },
     { type: "practice", links: [{ label: "Real GATE questions on combinational circuits", sub: "Digital Logic", href: "/topics/digital-logic" }, { label: "Sequential circuits", sub: "the next chapter", href: "/study/sequential" }] },
     { type: "links", prereq: ["Gates and Boolean algebra (L2)", "Minimisation (L3)"], usedIn: ["Sequential circuits (L5)", "Computer Organisation: ALU and memory addressing"], cross: ["Computer Organisation: memory chips and address decoding"] },
   ],

@@ -172,6 +172,11 @@ int main(void) {
     { t: "fig", id: "l6-f3" },
     { t: "p", text: "The run below multiplies M = 0111 (7) by Q = 1101 (−3). At the start Q0 = 1 and Q−1 = 0, so the pair is 10: subtract M. Next the pair is 01 (add M), then 10 (subtract M), then 11 (do nothing). Four rounds, three operations, and the answer 11101011 is −21 in 8 bits, which is 7 × −3. Count the operations from the multiplier alone: one add or subtract for each place where a block of ones starts or ends in Q−1 Q3 Q2 Q1 Q0. Edge case: with n-bit registers the method breaks only when M is the most negative number (1000 for n = 4), because its negation does not fit; every other pair of 4-bit inputs was checked by a program." },
 
+    { t: "h2", text: "More GATE questions: array multipliers" },
+    { t: "p", text: "Two questions on the delay of an array multiplier. The point of both: count the longest path, not the number of gates." },
+    { t: "ex", id: "l6-v1" },
+    { t: "ex", id: "l6-v2" },
+
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["Single precision: 1 sign, 8 exponent (bias 127), 23 fraction; value = (−1)ˢ × 1.F × 2^(E − 127) for E = 1..254.", "Decode by splitting the binary 1 + 8 + 23; encode by normalising to 1.F × 2ᵉ and storing e + 127.", "E = 0: zero or denormal (no hidden 1); E = 255: infinity (F = 0) or NaN (F ≠ 0).", "Smallest normalised positive: E = 1, F = 0 (0x00800000). Largest finite: E = 254, F all ones (0x7F7FFFFF).", "Addition: align exponents, add significands, normalise, round. Multiplication: add exponents (minus bias), multiply significands. Division: subtract exponents.", "Floating-point addition is not associative; most decimals like 0.1 are inexact.", "Double precision: 1 + 11 + 52, bias 1023, about 16 digits."] },
     { t: "gate" },
@@ -264,6 +269,15 @@ A) 1.45 × 10¹   B) 1.45 × 10⁻¹   C) 2.27 × 10⁻¹   D) 2.27 × 10¹`, fi
       { id: "l6c8", kind: "NAT", marks: 2, q: "How many different normal single-precision numbers have exponent field 127 and a positive sign?", answer: "8388608", solution: "The 23 fraction bits are free: 2²³ = 8388608." },
     ] },
     { type: "figure", id: "l6-f3", caption: "Booth's algorithm on 7 x (-3) with 4-bit registers. Each row is one round; the changed cells are in the A, Q and Q-1 columns after the shift.", alt: "A table of four rounds of Booth multiplication showing registers A, Q and Q minus 1 after each step.", fig: {"kind": "trace", "title": "Booth: M = 0111 (7), Q = 1101 (−3)", "cols": ["A", "Q", "Q−1", "what happens"], "rows": [{"cells": ["0000", "1101", 0, "start"], "changed": []}, {"cells": ["1100", "1110", 1, "round 1: A = A - M, then shift right"], "changed": [0, 1, 2]}, {"cells": ["0001", "1111", 0, "round 2: A = A + M, then shift right"], "changed": [0, 1, 2]}, {"cells": ["1101", "0111", 1, "round 3: A = A - M, then shift right"], "changed": [0, 1, 2]}, {"cells": ["1110", "1011", 1, "round 4: no add or subtract, then shift right"], "changed": [0, 1, 2]}], "note": "Product = A Q = 11101011 = −21"} },
+    { type: "example", id: "l6-v1", level: "gate", title: "GATE CSE 1999, Q1.21 · gate delay of an array multiplier", given: "The maximum gate delay for any output to appear in an array multiplier for multiplying two n-bit numbers is\nA) O(n²)   B) O(n)   C) O(log n)   D) O(1)", find: "How the delay grows.", steps: [
+      {"say": "An array multiplier has n rows of adders in a grid; every row waits for the row above it and the final row's carry ripples across about n bits.", "result": "the longest path crosses n rows and n columns"},
+      {"say": "That path has length about 2n, so the delay is proportional to n.", "result": "O(n)"}
+    ], answer: "B", check: "A model of the critical path gave delays 23, 47, 95, 191 for n = 4, 8, 16, 32: doubling n roughly doubles it." },
+    { type: "example", id: "l6-v2", level: "gate", title: "GATE CSE 2003, Q11 · total delay of an array multiplier with unit gates", given: "An array multiplier multiplies two n-bit numbers. Each gate has a unit delay. The total delay of the multiplier is\nA) Θ(1)   B) Θ(log n)   C) Θ(n)   D) Θ(n²)", find: "How the delay grows.", steps: [
+      {"say": "The AND gates that make the partial products work in parallel: constant time.", "result": "O(1)"},
+      {"say": "The adders in the array form a chain whose depth grows by a constant for every added row and every added column.", "result": "depth about 2n"},
+      {"say": "So the delay is Θ(n), not Θ(n²): the n² is the number of gates, not the length of the longest path.", "result": "Θ(n)"}
+    ], answer: "C", check: "The same model: each doubling of n doubles the delay." },
     { type: "practice", links: [{ label: "Real GATE questions on floating point", sub: "Digital Logic", href: "/topics/digital-logic" }, { label: "Previous-year patterns", sub: "the last chapter", href: "/study/computer-arithmetic" }] },
     { type: "links", prereq: ["Number representation (L1)", "Combinational circuits (L4): adders"], usedIn: ["Computer Organisation: the ALU and floating-point unit"], cross: ["Programming in C: float and double"] },
   ],
