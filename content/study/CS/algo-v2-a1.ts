@@ -260,6 +260,10 @@ int main(void) {
     { t: "ex", id: "a1-v121" },
     { t: "ex", id: "a1-v122" },
 
+    { t: "h2", text: "More GATE questions: space used by recursion" },
+    { t: "p", text: "The one Volume 2 space-complexity question. Space is the deepest stack, not the number of calls." },
+    { t: "ex", id: "a1-v123" },
+
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["Count basic steps against the input size; GATE usually means the worst case.", "O is at most, Ω at least, Θ both; o and ω are strict; the limit of f/g decides.", "Ladder: constant, log log n, log n, powers of log, n^(1/k), n, n log n, n², 2ⁿ, n!; log(n!) = Θ(n log n) and 2^(log n) = n.", "Nested loops: sum the inner count over the outer variable (harmonic, geometric and arithmetic series).", "Divide recurrences: compare f(n) with n^(log_b a); watch the log-gaps. Unequal splits: add the fractions.", "Subtraction recurrences: unroll, or divide out an exponential. Square-root recurrences: n = 2ᵐ, or divide by the multiplier."] },
     { t: "gate" },
@@ -882,6 +886,12 @@ A) Θ(n log log n)   B) Θ(n log n)   C) Θ(n² log n)   D) Θ(n² log log n)`, 
       {"say": "Sort the points by x. Among all pairs, the steepest line joins two points that are neighbours in this sorted order (a point between them would give a steeper line with one of them).", "result": "check only adjacent pairs"},
       {"say": "Sorting costs n log n; the scan is linear. Total Theta (n log n).", "result": "Theta (n log n)"}
     ], answer: "B" },
+    { type: "example", id: "a1-v123", level: "gate", title: "GATE CSE 2005, Q81a · space used by the recursive sum", given: "double foo (int n) { int i; double sum; if (n == 0) return 1.0; else { sum = 0.0; for (i = 0; i < n; i++) sum += foo (i); return sum; } } The space complexity of the code is A) O (1)  B) O (n)  C) O (n!)  D) n^n", find: "The space.", steps: [
+      {"say": "Time and space are different questions. The calls make the running time huge, but space is only what is alive at one moment.", "result": "ask what is on the stack at once"},
+      {"say": "foo (n) calls foo (0), then foo (1), ..., then foo (n - 1), one after the other. Each call finishes and its frame is freed before the next starts.", "result": "calls are sequential, not nested together"},
+      {"say": "The deepest chain is foo (n) -> foo (n - 1) -> ... -> foo (0): n + 1 frames, each with a constant size (i and sum).", "result": "depth n + 1"},
+      {"say": "Space = depth x frame size = O (n).", "result": "O (n)"}
+    ], answer: "B", check: "A script measured the call depth for n = 0 to 5 and got 1, 2, 3, 4, 5, 6 (n + 1). The time, in contrast, doubles with each step (2^n)." },
     { type: "practice", links: [{ label: "Real GATE questions on asymptotics", sub: "Algorithms", href: "/topics/algorithms" }, { label: "Counting and growth", sub: "the gentle start, Data Structures D1", href: "/study/data-structures" }] },
     { type: "links", prereq: ["Counting and growth (D1)", "Recursion (C8)"], usedIn: ["Every later Algorithms chapter", "Compiler Design: parsing costs"], cross: ["Data Structures: the cost of operations"] },
   ],
