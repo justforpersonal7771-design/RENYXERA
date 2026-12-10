@@ -1,7 +1,7 @@
 "use client";
 
 /** Tutor: a mock interviewer (a real question from your bank, your typed answer scored against the book's model answer) and a free chat. */
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Loader2, RotateCcw, Sparkles, Target } from "lucide-react";
@@ -27,7 +27,14 @@ function Mock({ initialTrack }: { initialTrack: string }) {
   const [total, setTotal] = useState("5");                       // questions in one mock session ("1" = one at a time)
   const [misses, setMisses] = useState<{ q: string; m: string[] }[]>([]);
   const [report, setReport] = useState(false);
+  const [secs, setSecs] = useState(0);                            // time spent on the current question
+  const [times, setTimes] = useState<number[]>([]);
   const goal = Number(total);
+  const thinking = !!q && !res && !report;
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- the timer restarts with each new question
+  useEffect(() => { if (!q) return; setSecs(0); }, [q]);
+  useEffect(() => { if (!thinking) return; const id = setInterval(() => setSecs((x) => x + 1), 1000); return () => clearInterval(id); }, [thinking]);
+  const clock = (n: number) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
   const sessionDone = goal > 1 && log.length >= goal;
 
   const next = async () => {
@@ -45,7 +52,7 @@ function Mock({ initialTrack }: { initialTrack: string }) {
     try {
       const r = await fetch("/api/interview/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "mock_score", cardId: q.id, answer }) });
       const d = (await r.json()) as Res & { error?: string };
-      if (d.error) setErr(d.error); else { setRes(d); setLog((l) => [...l, d.score]); if (d.missing?.length) setMisses((x) => [...x, { q: q.question, m: d.missing }]); }
+      if (d.error) setErr(d.error); else { setRes(d); setLog((l) => [...l, d.score]); setTimes((x) => [...x, secs]); if (d.missing?.length) setMisses((x) => [...x, { q: q.question, m: d.missing }]); }
     } catch { setErr("Could not reach the server."); } finally { setBusy(false); }
   };
   const lesson = q && docs.find((d) => d.book === q.book && d.kind === "chapter" && (norm(q.ch).includes(norm(d.title).slice(0, 24)) || norm(d.title).includes(norm(q.ch).slice(0, 24))));
@@ -66,7 +73,7 @@ function Mock({ initialTrack }: { initialTrack: string }) {
               {misses.length ? <ul className="mt-3 space-y-3">{misses.map((x, i) => <li key={i} className="text-sm"><p className="font-semibold text-[var(--text-primary)]">{x.q}</p><ul className="mt-1 list-disc pl-5 text-[var(--text-secondary)]">{x.m.map((m, j) => <li key={j}>{m}</li>)}</ul></li>)}</ul> : <p className="mt-2 text-sm text-[var(--text-secondary)]">Nothing major was missing. Try a harder track next.</p>}
             </div>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => { setReport(false); setLog([]); setMisses([]); setQ(null); setRes(null); }} className="btn-main">Start another mock</button>
+              <button type="button" onClick={() => { setReport(false); setTimes([]); setLog([]); setMisses([]); setQ(null); setRes(null); }} className="btn-main">Start another mock</button>
               <Link href="/interview/progress" className="pill-soft">See all mistakes</Link>
             </div>
           </section>
@@ -115,6 +122,8 @@ function Mock({ initialTrack }: { initialTrack: string }) {
         <p className="text-sm font-semibold text-[var(--text-secondary)]">This session</p>
         <p className="mt-1 font-display text-3xl font-extrabold">{avg ?? "–"}<span className="text-base text-[var(--text-muted)]"> avg</span></p>
         <p className="text-sm text-[var(--text-secondary)]">{log.length} answered</p>
+        {thinking && <p className="mt-1 font-num text-sm font-bold text-[var(--text-secondary)]" aria-label="Time on this question">Time on this question: {clock(secs)}</p>}
+        {times.length > 0 && <p className="text-xs text-[var(--text-secondary)]">Average {clock(Math.round(times.reduce((a, c) => a + c, 0) / times.length))} per answer</p>}
         <div className="mt-3 flex flex-wrap gap-1.5">{log.map((s, i) => <span key={i} className={`grid h-8 w-8 place-items-center rounded-full text-xs font-bold ${s >= 6 ? "bg-emerald-500/20 text-emerald-700" : "bg-rose-500/20 text-rose-700"}`}>{s}</span>)}</div>
         <Link href="/interview/progress" className="pill-soft mt-4 inline-flex">See all mistakes</Link>
       </aside>

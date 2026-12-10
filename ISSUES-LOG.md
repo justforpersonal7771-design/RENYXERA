@@ -468,3 +468,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** in a grid (rows > 1) the pointer is a badge in the cell's top corner, and the value is centred, so the badge hid part of the digit.
 - **Fix:** components/study/figures/linear.tsx drops the value 4 px lower in a grid cell that has a pointer. The pill sits above it.
 - **Check:** Clock figure s6-f6 browser-checked at 390 and 1440 earlier (no overflow); re-check of this nudge pending with the next figure batch.
+
+## L-082 · 11 Dec 2026 · Owner: Interview section felt unlike Study
+- **Cause:** the interview reader was a separate layout (sticky room bar, plain outline, side cards); no tabs, rail progress, focus mode, floating dock or Mentor.
+- **Fix:** lessons now open in the Study lesson shell via lib/interview/to-study.ts (Markdown to Study nodes) and components/interview/iv-lesson.tsx. The dock swaps PYQs for Interview Qs and Calc for a Code compiler window (lesson-tools.tsx `dock`). Home rebuilt like the Study hub. New Kit room (STAR, introduce yourself, questions to ask, day-of checklist). Mock interview shows a per-question timer. Plan: docs/design/INTERVIEW-IA-V2.md.
+- **Check:** tsc and eslint pass; desktop and mobile screenshots of lesson, home and kit looked right (light only). Not yet checked: dark mode, the other Interview pages (Learn, Practise, Review) in the new style.
+- **Known gaps:** old interview highlights (DB notes) do not show in the lesson, which now uses Study highlights; Interview Qs panel is empty for chapters with no tagged cards; Mock has no saved history; Kit is device-only.

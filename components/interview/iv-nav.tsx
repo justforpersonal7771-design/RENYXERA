@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, BookOpenText, ChartNoAxesColumn, ChevronRight, ClipboardCheck, Dumbbell, House } from "lucide-react";
+import { ArrowLeft, BookOpenText, ChartNoAxesColumn, ChevronRight, ClipboardCheck, Dumbbell, House, Briefcase } from "lucide-react";
 
 /**
  * Interview navigation, built to answer three questions on every page: where am I, where can I go, and what is here.
@@ -32,6 +32,7 @@ const ROOMS: Room[] = [
       { label: "Mock interview", href: "/interview/tutor?mode=mock", match: (p, q) => p.startsWith("/interview/tutor") && q.get("mode") !== "chat" },
       { label: "Ask the tutor", href: "/interview/tutor?mode=chat", match: (p, q) => p.startsWith("/interview/tutor") && q.get("mode") === "chat" },
     ] },
+  { id: "kit", label: "Kit", href: "/interview/kit", icon: Briefcase, match: (p) => p.startsWith("/interview/kit"), subs: [] },
   { id: "review", label: "Review", href: "/interview/progress", icon: ChartNoAxesColumn, match: (p) => p.startsWith("/interview/progress") || p.startsWith("/interview/notes"),
     subs: [
       { label: "Progress and mistakes", href: "/interview/progress", match: (p) => p.startsWith("/interview/progress") },
