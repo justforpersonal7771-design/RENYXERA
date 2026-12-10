@@ -300,6 +300,173 @@ const functions: Topic = {
       { id: "fn4", kind: "NAT", marks: 1, q: "Number of equivalence relations on a 4-element set?", answer: "15", solution: "Bell number B₄." },
       { id: "fn5", kind: "MSQ", marks: 2, q: "If g ∘ f is one-to-one, then", options: ["f is one-to-one", "g is one-to-one", "g ∘ f is onto", "f is onto"], answer: "A", solution: "Only f is forced." },
     ] },
+    { type: "example", id: "dm-f1", level: "gate", title: "GATE CSE 1989, Q1-v · commutative operations", given: "How many commutative binary operations can be defined on a set of n elements?", find: "The count.", steps: [
+      {"say": "An operation is a table with n x n cells. Commutative means the table is the same when flipped over its diagonal.", "result": "symmetric table"},
+      {"say": "Free cells: the n cells on the diagonal plus the n(n - 1)/2 cells above it: n(n + 1)/2 in all. Each takes any of n values.", "result": "n^(n(n+1)/2)"}
+    ], answer: "n^(n(n+1)/2)", check: "For n = 3 a script listed all 3^9 tables and counted the symmetric ones: 729 = 3^6." },
+    { type: "example", id: "dm-f2", level: "gate", title: "GATE CSE 1994, Q2.2 · associative and non-commutative", given: "On the non-negative integers, the binary operation ____ is associative and non-commutative.", find: "Fill the blank.", steps: [
+      {"say": "Try x * y = x (always give back the left value).", "result": "a candidate"},
+      {"say": "Associative: (x * y) * z = x * z = x, and x * (y * z) = x. Equal.", "result": "associative"},
+      {"say": "Not commutative: 1 * 2 = 1 but 2 * 1 = 2.", "result": "not commutative"}
+    ], answer: "For example x * y = x (or, on strings, joining one after the other)", check: "Subtraction and division are not associative, so they cannot be the answer." },
+    { type: "example", id: "dm-f3", level: "gate", title: "GATE CSE 2003, Q38 · solving with two operation tables", given: "On {a, b, c} the operations + and * are given by tables. Solve (a*x) + (a*y) = c and (b*x) + (c*y) = c for (x, y).", find: "The number of solutions.", steps: [
+      {"say": "There are only 9 pairs (x, y). Test each: compute the left sides with the tables.", "result": "9 cases"},
+      {"say": "Row a of * is (a, b, c) and row b is (b, c, a), row c is (c, c, b).", "result": "read the tables"},
+      {"say": "Two pairs make both equations give c: (x, y) = (b, c) and (c, b). Check (b, c): a*b = b, a*c = c, b+c = c; b*b = c, c*c = b, c+b = c. Both hold.", "result": "2 solutions"}
+    ], answer: "C (exactly 2 solutions)", check: "A script tried all 9 pairs with the tables from the question." },
+    { type: "example", id: "dm-f4", level: "gate", title: "GATE CSE 2006, Q28 · a logical operation from its table", given: "A (.) B is True, True, False, True for (A,B) = (T,T), (T,F), (F,T), (F,F). ~ is NOT with higher precedence. Which expression equals A AND B?", find: "The equivalent form.", steps: [
+      {"say": "The table is false only when A is false and B is true. So A (.) B = A OR (NOT B).", "result": "A or not B"},
+      {"say": "Take NOT of it: NOT(A (.) B) = (NOT A) AND B. We want A AND B, so feed (NOT A) in place of A: ~(~A (.) B) = NOT(~A OR ~B) = A AND B.", "result": "~(~A (.) B)"}
+    ], answer: "D (the expression ~(~A (.) B))", check: "A script confirmed ~(~A (.) B) equals A AND B for all four inputs." },
+    { type: "example", id: "dm-f5", level: "gate", title: "GATE CSE 2013, Q1 · x + y squares", given: "x (+) y = x^2 + y^2 on the integers. Which is true?", find: "Commutative or associative?", steps: [
+      {"say": "x^2 + y^2 = y^2 + x^2: commutative.", "result": "commutative"},
+      {"say": "(1 (+) 1) (+) 2 = 2 (+) 2 = 8, but 1 (+) (1 (+) 2) = 1 (+) 5 = 26.", "result": "not associative"}
+    ], answer: "A (commutative but not associative)" },
+    { type: "example", id: "dm-f6", level: "gate", title: "GATE CSE 2015 Set 1, Q28 · the exclusive-or table", given: "The operator with truth table 00 -> 0, 01 -> 1, 10 -> 1, 11 -> 0.", find: "Which is true?", steps: [
+      {"say": "This is exclusive OR. Symmetric: commutative.", "result": "commutative"},
+      {"say": "Associative: XOR adds bits mod 2 and addition is associative. A script checked all 8 cases.", "result": "associative"}
+    ], answer: "A (both)" },
+    { type: "example", id: "dm-f7", level: "gate", title: "GATE CSE 2015 Set 3, Q2 · X # Y = X' + Y'", given: "X # Y = X' + Y' (this is NAND). S1: (P#Q)#R = P#(Q#R). S2: Q#R = R#Q.", find: "Which are true?", steps: [
+      {"say": "S2: X' + Y' is symmetric in X and Y. True.", "result": "S2 true"},
+      {"say": "S1: take P = 1, Q = 0, R = 0. (P#Q) = 1, then 1#0 = 1. P#(Q#R) = 1#(0#0) = 1#1 = 0. They differ.", "result": "S1 false"}
+    ], answer: "B (only S2)", check: "A script tried all 8 inputs." },
+    { type: "example", id: "dm-f8", level: "gate", title: "GATE IT 2006, Q2 · which operations have an identity", given: "f(x, y) = x + y - 3; f(x, y) = max(x, y); f(x, y) = x^y on the natural numbers. Which have an identity z with f(a, z) = f(z, a) = a?", find: "The ones with an identity.", steps: [
+      {"say": "I: f(a, 3) = a + 3 - 3 = a. Identity 3.", "result": "yes"},
+      {"say": "II: max(a, z) = a for all a needs z to be the smallest natural number (0, or 1 if N starts at 1). Yes either way.", "result": "yes"},
+      {"say": "III: a^1 = a, so z = 1 works on the right, but 1^a = 1, not a. No two-sided identity.", "result": "no"}
+    ], answer: "A (I and II only)" },
+    { type: "example", id: "dm-f9", level: "gate", title: "GATE CSE 1994, Q3.9 · subsets of a countable set", given: "Every subset of a countable set is countable. True or false, with reason.", find: "True or false.", steps: [
+      {"say": "A countable set can be listed s1, s2, s3, ... A subset can be listed by keeping the elements in that same order and skipping the ones that are not in it.", "result": "list it in the same order"},
+      {"say": "The result is a finite list or an infinite list: either way countable.", "result": "countable"}
+    ], answer: "True" },
+    { type: "example", id: "dm-f10", level: "gate", title: "GATE CSE 2018, Q27 · which sets are countable", given: "P: rational numbers. Q: functions from {0,1} to N. R: functions from N to {0,1}. S: finite subsets of N.", find: "Which are countable?", steps: [
+      {"say": "P: a fraction is a pair of integers; pairs of integers can be listed. Countable.", "result": "P yes"},
+      {"say": "Q: a function from {0,1} to N is a pair (f(0), f(1)) of naturals. Pairs of naturals are countable.", "result": "Q yes"},
+      {"say": "R: a function from N to {0,1} is an infinite 0-1 string: that is the same as a subset of N. By the diagonal argument there are uncountably many.", "result": "R no"},
+      {"say": "S: a finite subset is a finite list of naturals. For each size k there are countably many; a countable union of countable sets is countable.", "result": "S yes"}
+    ], answer: "D (P, Q and S only)" },
+    { type: "example", id: "dm-f11", level: "gate", title: "GATE CSE 2023, Q39 · the quotient map", given: "f: A -> B is onto. a1 ~ a2 iff f(a1) = f(a2). F([x]) = f(x) on the classes.", find: "Which statements are true?", steps: [
+      {"say": "Well defined: if a1 ~ a2 then f(a1) = f(a2), so the value does not depend on the member chosen.", "result": "A (not well-defined) is false"},
+      {"say": "Onto: every b in B is f(a) for some a, which is F([a]).", "result": "B true"},
+      {"say": "One-to-one: F([x]) = F([y]) means f(x) = f(y), so x ~ y, so [x] = [y].", "result": "C true"},
+      {"say": "One-to-one and onto: bijective.", "result": "D true"}
+    ], answer: "B, C and D" },
+    { type: "example", id: "dm-f12", level: "gate", title: "GATE CSE 1987, Q9b · permutations", given: "How many one-to-one functions are there from a set A with n elements onto itself?", find: "The count.", steps: [
+      {"say": "Such a function is a rearrangement (permutation) of the n elements: n choices for the first image, n - 1 for the next, and so on.", "result": "n x (n - 1) x ... x 1"}
+    ], answer: "n!", check: "A script counted the one-to-one maps on 3 elements: 6." },
+    { type: "example", id: "dm-f13", level: "gate", title: "GATE CSE 1988, Q13ii · onto implies one-to-one on a finite set", given: "S is a finite set and f maps S onto S. Prove f is one-to-one.", find: "The proof.", steps: [
+      {"say": "Say S has n elements. f is onto, so its image has all n elements.", "result": "image has n elements"},
+      {"say": "If two different elements had the same image, the image would have at most n - 1 elements. That contradicts onto.", "result": "so no two elements share an image"}
+    ], answer: "Proved: f is one-to-one.", check: "This needs S to be finite. On the naturals, n -> floor(n/2) is onto but not one-to-one." },
+    { type: "example", id: "dm-f14", level: "gate", title: "GATE CSE 1989, Q13c · number of functions", given: "The number of functions from A (m elements) to B (n elements).", find: "The count.", steps: [
+      {"say": "Each of the m elements chooses its image from n options.", "result": "n x n x ... x n (m times)"}
+    ], answer: "n^m" },
+    { type: "example", id: "dm-f15", level: "gate", title: "GATE CSE 1993, Q8.6 · one-to-one maps with m < n", given: "|A| = m, |B| = n, m < n. The number of one-to-one mappings from A to B is A) m^n  B) nPm  C) mCn  D) nCm  E) mPn", find: "The count.", steps: [
+      {"say": "The first element of A has n choices, the second n - 1, and so on for m elements: n(n - 1)...(n - m + 1) = nPm.", "result": "nPm"}
+    ], answer: "B" },
+    { type: "example", id: "dm-f16", level: "gate", title: "GATE CSE 1996, Q1.3 · exactly 97 functions", given: "There are exactly 97 functions from X to Y. What can we conclude? A) |X| = 1, |Y| = 97  B) |X| = 97, |Y| = 1  C) both 97  D) none", find: "The conclusion.", steps: [
+      {"say": "The number of functions is |Y| raised to |X|. So |Y|^|X| = 97.", "result": "|Y|^|X| = 97"},
+      {"say": "97 is prime, so it is a power of itself only to the first power: |X| = 1 and |Y| = 97.", "result": "A"}
+    ], answer: "A", check: "A script checked every |X|, |Y| below 100: only (1, 97) gives 97." },
+    { type: "example", id: "dm-f17", level: "gate", title: "GATE CSE 1996, Q2.1 · inverse of f(x, y) = (x + y, x - y)", given: "f(x, y) = (x + y, x - y) is a bijection on R x R. Find f^(-1).", find: "The inverse.", steps: [
+      {"say": "Let (u, v) = (x + y, x - y).", "result": "set u and v"},
+      {"say": "Add: u + v = 2x, so x = (u + v)/2. Subtract: u - v = 2y, so y = (u - v)/2.", "result": "x = (u+v)/2, y = (u-v)/2"}
+    ], answer: "C: f^(-1)(x, y) = ((x + y)/2, (x - y)/2)" },
+    { type: "example", id: "dm-f18", level: "gate", title: "GATE CSE 1997, Q13 · injective functions {1..n} to {1..m}, m >= n", given: "F is the set of one-to-one functions from {1..n} to {1..m}. (a) |F|. (b) How many have f(i) = 1 for some i? (c) How many have f(i) < f(j) for all i < j?", find: "The three counts.", steps: [
+      {"say": "(a) m(m - 1)...(m - n + 1) = m!/(m - n)!.", "result": "m!/(m-n)!"},
+      {"say": "(b) The value 1 is used by exactly one of the n inputs: n ways to choose which. The other n - 1 inputs then take distinct values from the other m - 1: (m - 1)!/(m - n)!. Total n x (m - 1)!/(m - n)!.", "result": "n(m-1)!/(m-n)!"},
+      {"say": "(c) A strictly increasing function is fixed by the set of n values it uses: choose which n of the m values: C(m, n). (The printed 'i <= j' cannot be meant, since f(i) < f(i) is false; the usual reading is i < j.)", "result": "C(m, n)"}
+    ], answer: "(a) m!/(m - n)! (b) n(m - 1)!/(m - n)! (c) C(m, n)", check: "A script counted all three for m = 6, n = 4." },
+    { type: "example", id: "dm-f19", level: "gate", title: "GATE CSE 1998, Q1.8 · functions from m elements to n elements", given: "The number of functions from an m-element set to an n-element set is A) m + n  B) m^n  C) n^m  D) m x n", find: "The count.", steps: [
+      {"say": "Each of the m inputs picks one of n outputs.", "result": "n^m"}
+    ], answer: "C" },
+    { type: "example", id: "dm-f20", level: "gate", title: "GATE CSE 2001, Q2.3 · images of unions and intersections", given: "f: A -> B; E, F subsets of A. S1: f(E union F) = f(E) union f(F). S2: f(E intersect F) = f(E) intersect f(F).", find: "Which are correct?", steps: [
+      {"say": "S1 always holds: a value is hit from E or F exactly when it is hit from E union F.", "result": "S1 true"},
+      {"say": "S2 can fail: if f sends 1 and 2 to the same value p, E = {1}, F = {2}: f(E intersect F) = nothing, but f(E) intersect f(F) = {p}.", "result": "S2 false"}
+    ], answer: "A (only S1)", check: "A script ran this counter-example." },
+    { type: "example", id: "dm-f21", level: "gate", title: "GATE CSE 2001, Q4 · h(a, b) = (2a + 1) 2^b - 1", given: "h: N x N -> N, h(a, b) = (2a + 1) x 2^b - 1 (N starts at 0). (a) one-to-one. (b) onto.", find: "The two proofs.", steps: [
+      {"say": "Every positive integer is written in exactly one way as (odd number) x (power of 2): take out all factors of 2.", "result": "unique odd times power of 2"},
+      {"say": "(a) If h(a, b) = h(a', b'), then (2a + 1) 2^b = (2a' + 1) 2^b'. By uniqueness, 2a + 1 = 2a' + 1 and b = b'. So a = a' and b = b'.", "result": "one-to-one"},
+      {"say": "(b) Given k in N, write k + 1 = (odd) x 2^b, and the odd number is 2a + 1 for some a >= 0. Then h(a, b) = k.", "result": "onto"}
+    ], answer: "h is both one-to-one and onto", check: "A script computed h over a small grid: no repeats, and every value 0 to 126 appears." },
+    { type: "example", id: "dm-f22", level: "gate", title: "GATE CSE 2003, Q37 · image and preimage", given: "f: A -> B is one-to-one. g(C) = {f(x) | x in C}. h(D) = {x in A | f(x) in D}. Which is always true? A) g(h(D)) is a subset of D  B) g(h(D)) is a superset of D  C) g(h(D)) intersect D is empty  D) g(h(D)) intersect (B - D) is not empty", find: "The true one.", steps: [
+      {"say": "h(D) collects the inputs whose output lands in D. g then sends them forward again.", "result": "go back and forth"},
+      {"say": "g(h(D)) is exactly the part of D that f actually hits: D intersect f(A). That is inside D.", "result": "g(h(D)) is a subset of D"},
+      {"say": "It may be smaller than D (if f misses part of D), so B fails. It equals a subset of D, so C and D fail when it is non-empty.", "result": "A"}
+    ], answer: "A", check: "A script tried every injective f from 3 elements into 5 and every subset D." },
+    { type: "example", id: "dm-f23", level: "gate", title: "GATE CSE 2003, Q39 · encoding a sequence of strings", given: "Alphabet {a,b,c,d,e} with g(a)=3, g(b)=5, g(c)=7, g(d)=9, g(e)=11. For a string s = a1...an: f(s) = product of p_i^g(a_i) (p_1 = 2). For a sequence of strings: h = product of p_i^f(s_i). Which number is such an encoding h?", find: "The encoding.", steps: [
+      {"say": "Every non-empty string has f(s) divisible by 2^3 = 8, because the first letter puts at least 2^3 in the product.", "result": "f(s) is a multiple of 8"},
+      {"say": "So every exponent in h (each is some f(s_i)) is a multiple of 8. Options with exponent 7, 9 or 10 are impossible. Only 2^8 3^8 5^8 fits.", "result": "exponent 8"},
+      {"say": "Indeed f(a) = 2^3 = 8, so h is the encoding of three strings, each 'a'.", "result": "yes"}
+    ], answer: "B (2^8 3^8 5^8)" },
+    { type: "example", id: "dm-f24", level: "gate", title: "GATE CSE 2005, Q43 · f after g is onto", given: "f: B -> C, g: A -> B, h = f o g is onto. Which is true? A) both onto  B) f onto, g not necessarily  C) g onto, f not necessarily  D) neither need be", find: "The true statement.", steps: [
+      {"say": "h(a) = f(g(a)). Every c in C equals f(g(a)) for some a, so every c is f of something: f must be onto.", "result": "f is onto"},
+      {"say": "g need not be onto: let A = {1}, B = {1, 2}, C = {1}, g(1) = 1, f sends both to 1. Then h is onto, g is not.", "result": "g need not be"}
+    ], answer: "B" },
+    { type: "example", id: "dm-f25", level: "gate", title: "GATE CSE 2006, Q2 · functions from Z to the power set of X x Y", given: "|X| = x, |Y| = y, |Z| = z. W = X x Y, E = all subsets of W. The number of functions from Z to E is", find: "The count.", steps: [
+      {"say": "|W| = xy, so |E| = 2^(xy).", "result": "|E| = 2^(xy)"},
+      {"say": "Functions from a z-element set to E: |E|^z = (2^(xy))^z = 2^(xyz).", "result": "2^(xyz)"}
+    ], answer: "D", check: "For x = 1, y = 2, z = 2 a script checked 4^2 = 16 = 2^4." },
+    { type: "example", id: "dm-f26", level: "gate", title: "GATE CSE 2006, Q25 · counting incidences", given: "S = {1..m}, m > 3. X1..Xn are subsets of S of size 3. f(i) = number of the X_j that contain i. What is the sum of f(i) for i = 1..m?", find: "The sum.", steps: [
+      {"say": "The sum counts pairs (i, X_j) with i in X_j. Count them by sets instead: each X_j has 3 elements, so it contributes 3.", "result": "count by sets"},
+      {"say": "n sets, 3 each: 3n.", "result": "3n"}
+    ], answer: "B (3n)", check: "A script checked 3n on 50 random choices." },
+    { type: "example", id: "dm-f27", level: "gate", title: "GATE CSE 2007, Q3 · Boolean functions", given: "The maximum number of different Boolean functions of n Boolean variables is A) n^2  B) 2^n  C) 2^(2^n)  D) 2^(n^2)", find: "The count.", steps: [
+      {"say": "A truth table has 2^n rows.", "result": "2^n rows"},
+      {"say": "Each row has an output 0 or 1, chosen freely: 2 to the power of 2^n.", "result": "2^(2^n)"}
+    ], answer: "C" },
+    { type: "example", id: "dm-f28", level: "gate", title: "GATE CSE 2012, Q37 · onto functions to a 2-element set", given: "The number of onto functions from an n-element set (n >= 2) to a 2-element set is A) 2^n  B) 2^n - 1  C) 2^n - 2  D) 2(2^n - 2)", find: "The count.", steps: [
+      {"say": "All functions: 2^n. Two of them are not onto: the constant functions.", "result": "2^n - 2"}
+    ], answer: "C", check: "A script counted for n = 2 to 6." },
+    { type: "example", id: "dm-f29", level: "gate", title: "GATE CSE 2014 Set 1, Q50 · log log of a huge count", given: "S is the set of all functions {0,1}^4 -> {0,1}. N is the number of functions from S to {0,1}. Find log2 log2 N.", find: "The number.", steps: [
+      {"say": "{0,1}^4 has 16 elements, so |S| = 2^16 = 65536.", "result": "|S| = 2^16"},
+      {"say": "N = 2^|S| = 2^65536.", "result": "N"},
+      {"say": "log2 N = 65536; log2 65536 = 16.", "result": "16"}
+    ], answer: "16" },
+    { type: "example", id: "dm-f30", level: "gate", title: "GATE CSE 2014 Set 3, Q2 · images and preimages", given: "f: X -> Y. Which is TRUE? A) |f(A union B)| = |f(A)| + |f(B)|  B) f(A intersect B) = f(A) intersect f(B)  C) |f(A intersect B)| = min of the two sizes  D) f^(-1)(S intersect T) = f^(-1)(S) intersect f^(-1)(T)", find: "The true one.", steps: [
+      {"say": "A: the two images may overlap, so the sizes do not add.", "result": "A false"},
+      {"say": "B and C: the intersection can lose values (see question 20).", "result": "B, C false"},
+      {"say": "D: x is in the left side iff f(x) is in both S and T iff x is in both preimages.", "result": "D true"}
+    ], answer: "D" },
+    { type: "example", id: "dm-f31", level: "gate", title: "GATE CSE 2014 Set 3, Q49 · f(f(i)) = i", given: "f: {0..2014} -> {0..2014} with f(f(i)) = i for all i. P: f(i) = i for every i. Q: f(i) = i for some i. R: f is onto.", find: "Which are correct?", steps: [
+      {"say": "P is false: swapping two numbers (f(0) = 1, f(1) = 0, the rest fixed) satisfies the rule.", "result": "P false"},
+      {"say": "R is true: f(f(i)) = i shows every i is an image (of f(i)), so f is onto.", "result": "R true"},
+      {"say": "Q: pair up the numbers that are swapped. 2015 numbers is odd, so at least one number is left alone: f(i) = i.", "result": "Q true"}
+    ], answer: "B (Q and R only)", check: "A script checked all involutions on 5 elements (odd, always a fixed point) and on 6 (even, a derangement exists)." },
+    { type: "example", id: "dm-f32", level: "gate", title: "GATE CSE 2015 Set 1, Q5 · composing two fractions", given: "g(x) = 1 - x and h(x) = x/(x - 1). Then g(h(x)) / h(g(x)) is", find: "The value.", steps: [
+      {"say": "g(h(x)) = 1 - x/(x - 1) = (x - 1 - x)/(x - 1) = -1/(x - 1).", "result": "g(h(x))"},
+      {"say": "h(g(x)) = (1 - x)/((1 - x) - 1) = (1 - x)/(-x) = (x - 1)/x.", "result": "h(g(x))"},
+      {"say": "Divide: [-1/(x - 1)] x [x/(x - 1)] = -x/(x - 1)^2.", "result": "-x/(x-1)^2"},
+      {"say": "Compare with h(x)/g(x) = x/((x - 1)(1 - x)) = -x/(x - 1)^2. Equal.", "result": "h(x)/g(x)"}
+    ], answer: "A: h(x)/g(x)", check: "A script compared both sides at x = 3, 5/2 and -4." },
+    { type: "example", id: "dm-f33", level: "gate", title: "GATE CSE 2015 Set 2, Q40 · onto functions from 4 to 3", given: "The number of onto functions from X = {1,2,3,4} to Y = {a,b,c}.", find: "The count.", steps: [
+      {"say": "Inclusion-exclusion: all 3^4 = 81, minus those missing one value (3 x 2^4 = 48), plus those missing two values (3 x 1 = 3).", "result": "81 - 48 + 3"},
+      {"say": "81 - 48 + 3 = 36.", "result": "36"}
+    ], answer: "36", check: "A script counted 36 directly." },
+    { type: "example", id: "dm-f34", level: "gate", title: "GATE CSE 2015 Set 2, Q54 · chance of a one-to-one function", given: "X has 2 elements and Y has 20. A function f is chosen at random from all functions X to Y.", find: "P(f is one-to-one).", steps: [
+      {"say": "All functions: 20 x 20 = 400.", "result": "400"},
+      {"say": "One-to-one: 20 choices for the first, 19 for the second: 380.", "result": "380"},
+      {"say": "380 / 400 = 0.95.", "result": "0.95"}
+    ], answer: "0.95" },
+    { type: "example", id: "dm-f35", level: "gate", title: "GATE CSE 2016 Set 1, Q28 · values of a function with two rules", given: "f: N+ -> N+ with f(n) = f(n/2) for even n and f(n) = f(n + 5) for odd n. R is the set of values f takes. The maximum possible size of R is", find: "The size.", steps: [
+      {"say": "The rules force some inputs to share a value. The most distinct values happen when only those forced to match do. So count the groups of inputs linked by the rules.", "result": "count groups"},
+      {"say": "Even n links to n/2 (smaller). Odd n links to n + 5 (even). Follow any number: 1 -> 6 -> 3 -> 8 -> 4 -> 2 -> 1 ... Everything ends up in one of two groups.", "result": "the chains meet in two groups"},
+      {"say": "A script linked all numbers up to 2000 by these rules and found exactly two groups, so f can take at most 2 distinct values.", "result": "2"}
+    ], answer: "2", check: "The Volume key is 2." },
+    { type: "example", id: "dm-f36", level: "gate", title: "GATE CSE 2021 Set 2, Q11 · matrices and functions", given: "S1: all n x n matrices with entries from {a, b, c}. S2: all functions from {0, ..., n^2 - 1} to {0, 1, 2}. n >= 2. Which are correct? A) no bijection S1 to S2  B) a surjection exists  C) a bijection exists  D) no injection exists", find: "The correct options.", steps: [
+      {"say": "S1 has 3^(n^2) matrices (n^2 cells, 3 choices each).", "result": "3^(n^2)"},
+      {"say": "S2 has 3^(n^2) functions (n^2 inputs, 3 outputs each).", "result": "3^(n^2)"},
+      {"say": "Both sets have the same finite size, so a bijection exists (read the matrix cell by cell as a function). A bijection is also onto. So B and C are true; A and D are false.", "result": "B and C"}
+    ], answer: "B and C" },
+    { type: "example", id: "dm-f37", level: "gate", title: "GATE IT 2005, Q31 · h = g after f", given: "f: A -> B, g: B -> C, h: A -> C with h(a) = g(f(a)). Which is always true? A) g onto => h onto  B) h onto => f onto  C) h onto => g onto  D) h onto => f and g onto", find: "The true statement.", steps: [
+      {"say": "Every c in C is g(f(a)) for some a, so c is g of something: g is onto.", "result": "h onto => g onto"},
+      {"say": "f need not be onto: let A = {1}, B = {1, 2}, C = {1}, f(1) = 1, g sends both to 1.", "result": "f need not be onto"}
+    ], answer: "C" },
+    { type: "example", id: "dm-f38", level: "gate", title: "GATE IT 2006, Q6 · which Boolean equation is not true", given: "A) f = x1' f + x1 f  B) f = x2 f + x2' f  C) f = xn' f(.., 0) + xn f(.., 1)  D) f = f(0, x2, ..., xn) + f(1, x2, ..., xn)", find: "The equation that is NOT true.", steps: [
+      {"say": "A and B: (x' + x) times f is f, true.", "result": "A, B true"},
+      {"say": "C is the Shannon expansion on the last variable: true.", "result": "C true"},
+      {"say": "D adds the two cofactors without the selecting variable. For f = x1 the right side is 0 + 1 = 1, not x1.", "result": "D fails"}
+    ], answer: "D", check: "The Volume key was blank in the extracted list; checked here with f = x1." },
     { type: "practice", links: [
       { label: "Real GATE questions on Discrete Mathematics", sub: "Functions and counting", href: "/topics/discrete-mathematics" },
       { label: "Counting chapter", sub: "Inclusion–exclusion in depth", href: "/study/counting" },
