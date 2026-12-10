@@ -22,3 +22,12 @@ def patch(path, items, heading, intro, before_heading):
     a = '    { type: "practice"'; assert s.count(a) == 1
     s = s.replace(a, blocks + a)
     open(path, "wb").write(s.encode("utf-8")); return "ok"
+
+def patch_topic(path, items, topic_const, fig_blocks=()):
+    """Appends example blocks (and optional figure blocks, as ready TypeScript strings) before the `practice` block of one old-format topic. Idempotent."""
+    raw = open(path, "rb").read(); nl = "\r\n" if b"\r\n" in raw else "\n"; s = raw.decode("utf-8")
+    if items[0]["id"] in s: return "skip"
+    t = s.index("const %s: Topic = {" % topic_const); a = s.index('    { type: "practice"', t)
+    blocks = nl.join(ts(d).replace("\n", nl) for d in items) + nl + "".join(f + nl for f in fig_blocks)
+    s = s[:a] + blocks + s[a:]
+    open(path, "wb").write(s.encode("utf-8")); return "ok"

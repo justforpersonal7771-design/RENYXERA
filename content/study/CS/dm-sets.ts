@@ -65,6 +65,177 @@ const relations: Topic = {
       { id: "rl4", kind: "MCQ", marks: 1, q: "Divisibility on the positive integers is", options: ["An equivalence relation", "A partial order", "Symmetric", "Not transitive"], answer: "B", solution: "Reflexive, antisymmetric, transitive." },
       { id: "rl5", kind: "MCQ", marks: 2, q: "Which property can no closure operation create?", options: ["Reflexive", "Symmetric", "Transitive", "Antisymmetric"], answer: "D", solution: "Adding pairs cannot remove a violation." },
     ] },
+    { type: "example", id: "dm-r1", level: "gate", title: "GATE CSE 1987, Q2d · union of two equivalence relations", given: "True or false: the union of two equivalence relations is also an equivalence relation.", find: "True or false.", steps: [
+      {"say": "Reflexive and symmetric survive a union. Transitive may not.", "result": "look for a broken chain"},
+      {"say": "On {1, 2, 3} let R1 join 1 with 2, and R2 join 2 with 3 (each also has the pairs (1,1), (2,2), (3,3)).", "result": "R1 and R2 are equivalence relations"},
+      {"say": "In the union we have (1,2) and (2,3), but (1,3) is in neither relation. So it is not transitive.", "result": "not an equivalence relation"}
+    ], answer: "False", check: "A script checked all 512 relations on 3 elements: the union breaks transitivity for some pairs of equivalence relations, while the intersection never does." },
+    { type: "example", id: "dm-r2", level: "gate", title: "GATE CSE 1987, Q9a · how many binary relations", given: "How many binary relations are there on a set A with n elements?", find: "The count.", steps: [
+      {"say": "A relation is a subset of A x A, which has n x n = n^2 pairs.", "result": "n^2 pairs"},
+      {"say": "Each pair is in or out: 2 choices, n^2 times.", "result": "2^(n^2)"}
+    ], answer: "2^(n^2)", check: "For n = 3 a script listed all 512 = 2^9 relations." },
+    { type: "example", id: "dm-r3", level: "gate", title: "GATE CSE 1987, Q9e · inclusion pairs A ⊆ B", given: "How many pairs (A, B) of subsets of a set S with n elements satisfy A ⊆ B?", find: "The count.", steps: [
+      {"say": "Look at one element of S. It can be in neither set, in B only, or in both. It cannot be in A only.", "result": "3 choices"},
+      {"say": "The n elements choose independently.", "result": "3 x 3 x ... x 3"}
+    ], answer: "3^n", check: "For n = 2, S = {1, 2}: the pairs are 9 = 3^2 (for example (empty, empty), (empty, {1}), ({1}, {1}), ...)." },
+    { type: "example", id: "dm-r4", level: "gate", title: "GATE CSE 1989, Q1-iv · transitive closure", given: "The relation {(1,2), (2,3), (3,4), (5,4)} on the set {1, 2, 3, 4, 5}.", find: "Its transitive closure.", steps: [
+      {"say": "Follow chains: 1 to 2 to 3 gives (1,3). 1 to 2 to 3 to 4 gives (1,4). 2 to 3 to 4 gives (2,4).", "result": "(1,3), (1,4), (2,4) are new"},
+      {"say": "5 to 4 is a dead end: 4 has no arrow out.", "result": "no new pair from 5"},
+      {"say": "Add them to the four given pairs.", "result": "{(1,2), (2,3), (3,4), (5,4), (1,3), (1,4), (2,4)}"}
+    ], answer: "{(1,2), (1,3), (1,4), (2,3), (2,4), (3,4), (5,4)}", check: "Warshall's algorithm (figure above) gives the same seven pairs; a script also closed the relation by repeated composition." },
+    { type: "example", id: "dm-r5", level: "gate", title: "GATE CSE 1992, Q15b · congruence mod n", given: "S is the set of integers, n > 1 is fixed. a R b iff a - b is a multiple of n.", find: "Show R is an equivalence relation; find its classes for n = 5.", steps: [
+      {"say": "Reflexive: a - a = 0 = 0 x n.", "result": "reflexive"},
+      {"say": "Symmetric: if a - b = kn then b - a = (-k)n.", "result": "symmetric"},
+      {"say": "Transitive: a - b = kn and b - c = mn give a - c = (k + m)n.", "result": "transitive"},
+      {"say": "For n = 5, two integers are related when they leave the same remainder after division by 5. So there are five classes: the integers with remainder 0, 1, 2, 3 and 4.", "result": "[0], [1], [2], [3], [4]"}
+    ], answer: "Equivalence relation; 5 classes: {..., -5, 0, 5, 10, ...}, {..., -4, 1, 6, ...}, {..., -3, 2, 7, ...}, {..., -2, 3, 8, ...}, {..., -1, 4, 9, ...}" },
+    { type: "example", id: "dm-r6", level: "gate", title: "GATE CSE 1994, Q2.3 · the 'not equal' relation", given: "R = {(x, y) in N^2 | x is not equal to y}. Which of reflexivity, symmetry, anti-symmetry, transitivity does R satisfy?", find: "The properties.", steps: [
+      {"say": "Reflexive needs (x,x) in R. But x = x, so (x,x) is not in R. Not reflexive (it is irreflexive).", "result": "no"},
+      {"say": "If x is not y then y is not x: symmetric.", "result": "yes"},
+      {"say": "(1,2) and (2,1) are both in R with 1 not equal to 2. Not anti-symmetric.", "result": "no"},
+      {"say": "(1,2) and (2,1) are in R but (1,1) is not. Not transitive.", "result": "no"}
+    ], answer: "Only symmetry", check: "The Volume prints no option key for this fill-in-the-blank; a script confirmed the four answers on 1 to 39." },
+    { type: "example", id: "dm-r7", level: "gate", title: "GATE CSE 1995, Q1.19 · symmetric and transitive", given: "R is a symmetric and transitive relation on a set A. Then A) R is reflexive and hence an equivalence relation  B) R is reflexive and hence a partial order  C) R is reflexive and hence not an equivalence relation  D) none of the above", find: "The true statement.", steps: [
+      {"say": "The 'proof' that it is reflexive: x R y gives y R x, then x R y and y R x give x R x. This only works for an x that is related to something.", "result": "the flaw"},
+      {"say": "Take A = {1, 2} and R = {(1,1)}. It is symmetric and transitive, but (2,2) is missing.", "result": "a counter-example"},
+      {"say": "So R need not be reflexive; none of A, B, C holds in general.", "result": "D"}
+    ], answer: "D", check: "A script found symmetric, transitive, non-reflexive relations among the 512 relations on 3 elements." },
+    { type: "example", id: "dm-r8", level: "gate", title: "GATE CSE 1996, Q2.2 · disjoint sets", given: "R is a relation on a non-empty collection of sets: A R B iff A and B are disjoint. Which is true? A) R is reflexive and transitive  B) R is symmetric and not transitive  C) R is an equivalence relation  D) R is not reflexive and not symmetric", find: "The true statement.", steps: [
+      {"say": "Symmetric: A and B disjoint means B and A disjoint. So D is false.", "result": "symmetric"},
+      {"say": "Reflexive would need A and A disjoint, which is false for a non-empty A. So A and C are false.", "result": "not reflexive"},
+      {"say": "Not transitive: A = {1}, B = {2}, C = {1}. A R B and B R C, but A and C share 1.", "result": "not transitive"}
+    ], answer: "B" },
+    { type: "example", id: "dm-r9", level: "gate", title: "GATE CSE 1996, Q8 · functions that agree at 3", given: "F is the set of all functions from {1,2,3} to {1,2,3}. For f, g in F, f ~ g iff f(3) = g(3).", find: "(a) The number of equivalence classes. (b) The size of each class.", steps: [
+      {"say": "There are 3 x 3 x 3 = 27 functions in all.", "result": "27"},
+      {"say": "Two functions are in one class when f(3) is the same. f(3) can be 1, 2 or 3. So there are three classes.", "result": "(a) 3"},
+      {"say": "In a class f(3) is fixed. f(1) and f(2) are free: 3 x 3 = 9 choices.", "result": "(b) 9 each (3 x 9 = 27)"}
+    ], answer: "(a) 3 classes (b) 9 functions in each class", check: "A script listed the 27 functions and grouped them by f(3)." },
+    { type: "example", id: "dm-r10", level: "gate", title: "GATE CSE 1997, Q14 · a relation turned into an equivalence", given: "R is reflexive and transitive on A. E = {(a,b) : (a,b) in R and (b,a) in R}. On the classes of E, E1 <= E2 iff some a in E1, b in E2 have (a,b) in R.", find: "Prove E is an equivalence relation, and that <= is a partial order.", steps: [
+      {"say": "E reflexive: R is reflexive, so (a,a) is in R both ways: (a,a) is in E.", "result": "reflexive"},
+      {"say": "E symmetric: the definition is symmetric in a and b.", "result": "symmetric"},
+      {"say": "E transitive: (a,b), (b,a), (b,c), (c,b) in R. R is transitive, so (a,c) and (c,a) are in R.", "result": "transitive"},
+      {"say": "<= reflexive: take a = b in the same class: (a,a) is in R.", "result": "reflexive"},
+      {"say": "<= does not depend on which members we pick: if a E a' and b E b' and (a,b) in R, then (a',a), (a,b), (b,b') chain to (a',b') in R.", "result": "well defined"},
+      {"say": "<= transitive: (a,b) in R with a in E1, b in E2; (c,d) in R with c in E2, d in E3. b and c are in the same class, so (b,c) in R. Chain (a,b), (b,c), (c,d): (a,d) in R. So E1 <= E3.", "result": "transitive"},
+      {"say": "<= anti-symmetric: E1 <= E2 and E2 <= E1 gives pairs in R in both directions between members of E1 and E2. Any member of E1 then reaches any member of E2 and back, so they are in E together, and E1 = E2.", "result": "anti-symmetric"}
+    ], answer: "E is an equivalence relation and <= is a partial order on its classes." },
+    { type: "example", id: "dm-r11", level: "gate", title: "GATE CSE 1997, Q6.3 · equivalence relations on 4 elements", given: "The number of equivalence relations of the set {1, 2, 3, 4} is A) 15  B) 16  C) 24  D) 4", find: "The count.", steps: [
+      {"say": "An equivalence relation is the same as a partition of the set into groups.", "result": "count partitions"},
+      {"say": "Partitions of 4 elements by shape: 4 together (1); 3 + 1 (4); 2 + 2 (3); 2 + 1 + 1 (6); 1 + 1 + 1 + 1 (1).", "result": "1 + 4 + 3 + 6 + 1"},
+      {"say": "Total: 15, which is the Bell number B4.", "result": "15"}
+    ], answer: "A", check: "A script listed all partitions of {1,2,3,4}: 15." },
+    { type: "example", id: "dm-r12", level: "gate", title: "GATE CSE 1998, Q1.6 · the largest equivalence relation", given: "A has n elements. The number of elements in the largest equivalence relation on A is A) n  B) n^2  C) 1  D) n + 1", find: "The size.", steps: [
+      {"say": "The largest relation of all is A x A, with n^2 pairs. It is reflexive, symmetric and transitive, so it is itself an equivalence relation (everything in one class).", "result": "A x A"}
+    ], answer: "B" },
+    { type: "example", id: "dm-r13", level: "gate", title: "GATE CSE 1998, Q1.7 · union and intersection", given: "R1 and R2 are equivalence relations. (i) R1 union R2 is an equivalence relation. (ii) R1 intersection R2 is an equivalence relation. Which is correct?", find: "The correct choice.", steps: [
+      {"say": "(i) fails: see question 1 (the union need not be transitive).", "result": "(i) false"},
+      {"say": "(ii) holds: if (a,b) and (b,c) are in both, then (a,c) is in both by transitivity of each. Reflexive and symmetric are also kept.", "result": "(ii) true"}
+    ], answer: "C (only (ii) is true)" },
+    { type: "example", id: "dm-r14", level: "gate", title: "GATE CSE 1998, Q10a · diagonals of a polygon, by induction", given: "Prove by induction that a polygon with n sides has n(n - 3)/2 diagonals.", find: "The proof.", steps: [
+      {"say": "Base: a triangle (n = 3) has 3 x 0 / 2 = 0 diagonals. True.", "result": "base"},
+      {"say": "Step: assume an n-gon has n(n - 3)/2. Add one new vertex between two neighbours v and w. Now the side vw becomes a diagonal (+1).", "result": "+1"},
+      {"say": "The new vertex joins every old vertex except v and w: n - 2 new diagonals.", "result": "+ (n - 2)"},
+      {"say": "Total: n(n - 3)/2 + (n - 1) = (n^2 - 3n + 2n - 2)/2 = (n^2 - n - 2)/2 = (n + 1)(n - 2)/2. That is the formula for n + 1.", "result": "(n+1)((n+1) - 3)/2"}
+    ], answer: "n(n - 3)/2 for all n >= 3" },
+    { type: "example", id: "dm-r15", level: "gate", title: "GATE CSE 1998, Q10b · when R^m = R^n", given: "R is a relation on {a,...,h} drawn as two separate cycles: a triangle on a, b, c and a pentagon on d, e, f, g, h (arrows go round each cycle one way).", find: "The smallest m < n with R^m = R^n.", steps: [
+      {"say": "R^k moves each point k steps round its own cycle.", "result": "k steps"},
+      {"say": "On the triangle R^k repeats every 3 steps; on the pentagon every 5 steps. Both repeat together every lcm(3, 5) = 15 steps.", "result": "period 15"},
+      {"say": "Every power R^1 ... R^15 is different, and R^16 equals R^1. So the smallest pair is m = 1, n = 16.", "result": "m = 1, n = 16"}
+    ], answer: "m = 1 and n = 16", check: "A script computed the powers on 8 points: no two of R^1 ... R^15 are equal, and R^16 = R^1." },
+    { type: "example", id: "dm-r16", level: "gate", title: "GATE CSE 1998, Q2.3 · classify a relation on {1,2,3,4}", given: "R = {(1,1), (2,1), (2,2), (2,3), (2,4), (3,1), (3,2), (3,3), (3,4)} on {1,2,3,4}. A) reflexive, symmetric and transitive  B) neither reflexive nor irreflexive but transitive  C) irreflexive, symmetric and transitive  D) irreflexive and anti-symmetric", find: "Pick the description.", steps: [
+      {"say": "(1,1), (2,2), (3,3) are in R but (4,4) is not. So R is not reflexive and not irreflexive.", "result": "neither"},
+      {"say": "Not symmetric: (2,4) is in R but (4,2) is not.", "result": "not symmetric"},
+      {"say": "Transitive: a script checked every chain and each pair is present.", "result": "transitive"}
+    ], answer: "B" },
+    { type: "example", id: "dm-r17", level: "gate", title: "GATE CSE 1999, Q1.2 · binary relations on n elements", given: "The number of binary relations on a set with n elements is A) n^2  B) 2^n  C) 2^(n^2)  D) none of the above", find: "The count.", steps: [
+      {"say": "Subsets of the n^2 pairs of A x A: 2^(n^2).", "result": "2^(n^2)"}
+    ], answer: "C" },
+    { type: "example", id: "dm-r18", level: "gate", title: "GATE CSE 1999, Q2.3 · transitive, anti-symmetric, reflexive, with lub and glb", given: "L has a relation that is transitive, anti-symmetric and reflexive, and any two elements have a lub and a glb. Which is/are true? A) L is a poset  B) L is a Boolean algebra  C) L is a lattice  D) none", find: "The true statements.", steps: [
+      {"say": "Reflexive + anti-symmetric + transitive is exactly a partial order: a poset.", "result": "A true"},
+      {"say": "A poset in which every pair has a least upper bound and a greatest lower bound is a lattice.", "result": "C true"},
+      {"say": "A Boolean algebra also needs distribution and complements. A chain of 3 elements is a lattice but not Boolean.", "result": "B false"}
+    ], answer: "A and C" },
+    { type: "example", id: "dm-r19", level: "gate", title: "GATE CSE 1999, Q3 · a false proof", given: "Mr X: if R is symmetric and transitive then R is reflexive. Proof: from xRy, symmetry gives yRx; transitivity gives xRx. (a) What is wrong? (b) Give a symmetric, transitive, non-reflexive relation.", find: "The mistake and an example.", steps: [
+      {"say": "The proof starts from 'x R y'. But an element x may not be related to anything. For such an x there is no y to start from.", "result": "(a) the proof assumes x is related to some y"},
+      {"say": "Take A = {1, 2} and R = {(1,1)}. Symmetric: yes. Transitive: yes. Reflexive: no, (2,2) is missing. The empty relation on a non-empty set also works.", "result": "(b) {(1,1)} on {1,2}"}
+    ], answer: "(a) the proof only covers elements that have a partner; (b) {(1,1)} on {1, 2}" },
+    { type: "example", id: "dm-r20", level: "gate", title: "GATE CSE 2000, Q2.5 · sum is even", given: "x R y iff (x + y) is even, on the integers.", find: "Which statement is true?", steps: [
+      {"say": "Reflexive: x + x = 2x is even. Symmetric: x + y = y + x. Transitive: x + y and y + z even means x and y have the same parity, y and z have the same parity, so x and z do too.", "result": "an equivalence relation"},
+      {"say": "Classes: all even integers (any two even numbers add to an even number) and all odd integers. Odd and even give an odd sum.", "result": "2 classes"}
+    ], answer: "C (an equivalence relation with 2 classes)" },
+    { type: "example", id: "dm-r21", level: "gate", title: "GATE CSE 2001, Q1.2 · four relations", given: "R1: (a+b) even on integers. R2: (a+b) odd on integers. R3: a x b > 0 on non-zero rationals. R4: |a - b| <= 2 on naturals. Which are equivalence relations?", find: "The correct statement.", steps: [
+      {"say": "R1: yes (same parity).", "result": "R1 yes"},
+      {"say": "R2: a + a is even, never odd, so not reflexive.", "result": "R2 no"},
+      {"say": "R3: a x a > 0 always; a x b > 0 means same sign; chains keep the sign. Yes.", "result": "R3 yes"},
+      {"say": "R4: 0 is within 2 of 2, and 2 is within 2 of 4, but 0 and 4 differ by 4. Not transitive.", "result": "R4 no"}
+    ], answer: "B (R1 and R3 are, R2 and R4 are not)", check: "A script tested each on a small range." },
+    { type: "example", id: "dm-r22", level: "gate", title: "GATE CSE 2002, Q2.17 · the empty relation", given: "The binary relation S = empty set on A = {1, 2, 3} is A) neither reflexive nor symmetric  B) symmetric and reflexive  C) transitive and reflexive  D) transitive and symmetric", find: "Pick the true description.", steps: [
+      {"say": "Reflexive needs (1,1), (2,2), (3,3): the empty relation has none. So not reflexive: B and C are out.", "result": "not reflexive"},
+      {"say": "Symmetric: there is no pair to violate it. True. Transitive: no pair, true.", "result": "vacuously symmetric and transitive"}
+    ], answer: "D" },
+    { type: "example", id: "dm-r23", level: "gate", title: "GATE CSE 2002, Q3 · relations against functions", given: "A has n > 0 elements. N_r is the number of binary relations on A and N_f the number of functions from A to A. Give N_r, N_f and say which is larger.", find: "N_r, N_f and the larger.", steps: [
+      {"say": "N_r = 2^(n^2) (subsets of A x A).", "result": "N_r"},
+      {"say": "A function picks one output for each of n inputs, with n choices each: N_f = n^n.", "result": "N_f"},
+      {"say": "Compare exponents of 2: n^n = 2^(n log2 n) and n^2 > n log2 n for every n >= 1 (n > log2 n). So 2^(n^2) is larger.", "result": "N_r is larger"}
+    ], answer: "N_r = 2^(n^2), N_f = n^n, and N_r is larger for every n > 0", check: "For n = 1, 2, 3, 4: N_r = 2, 16, 512, 65536; N_f = 1, 4, 27, 256." },
+    { type: "example", id: "dm-r24", level: "gate", title: "GATE CSE 2004, Q24 · reflexive transitive closure", given: "S = {(x, y) | y = x + 1 and x, y in {0, 1, 2}}. The reflexive transitive closure of S is A) y > x  B) y >= x  C) y < x  D) y <= x (all with x, y in {0,1,2})", find: "The closure.", steps: [
+      {"say": "S = {(0,1), (1,2)}.", "result": "S"},
+      {"say": "Transitive: 0 to 1 to 2 gives (0,2).", "result": "add (0,2)"},
+      {"say": "Reflexive: add (0,0), (1,1), (2,2).", "result": "add the diagonal"},
+      {"say": "Now every pair with y >= x is present.", "result": "y >= x"}
+    ], answer: "B", check: "A script built the closure and compared it with y >= x." },
+    { type: "example", id: "dm-r25", level: "gate", title: "GATE CSE 2005, Q42 · two equivalence relations", given: "R and S are equivalence relations on a non-empty A. A) R union S and R intersection S are both equivalence relations  B) R union S is  C) R intersection S is  D) neither is", find: "True statement.", steps: [
+      {"say": "The union can fail transitivity (question 1). The intersection is always an equivalence relation.", "result": "only the intersection"}
+    ], answer: "C" },
+    { type: "example", id: "dm-r26", level: "gate", title: "GATE CSE 2005, Q7 · cost of a transitive closure", given: "The time complexity of computing the transitive closure of a binary relation on n elements is known to be A) O(n)  B) O(n log n)  C) O(n^(3/2))  D) O(n^3)", find: "The known bound.", steps: [
+      {"say": "Warshall's algorithm has three nested loops over n elements: n x n x n steps.", "result": "O(n^3)"},
+      {"say": "None of the faster options is known for a general relation, so D is the intended answer.", "result": "D"}
+    ], answer: "D", check: "The Volume key is D." },
+    { type: "example", id: "dm-r27", level: "gate", title: "GATE CSE 2006, Q4 · (x,y) R (u,v) iff x < u and y > v", given: "A relation on pairs of integers: (x,y) R (u,v) if x < u and y > v. Then R is A) neither a partial order nor an equivalence relation  B) a partial order but not a total order  C) a total order  D) an equivalence relation", find: "What R is.", steps: [
+      {"say": "Reflexive would need x < x. False. So R is not reflexive.", "result": "not reflexive"},
+      {"say": "A partial order and an equivalence relation both need reflexivity. So it is neither.", "result": "A"}
+    ], answer: "A" },
+    { type: "example", id: "dm-r28", level: "gate", title: "GATE CSE 2007, Q2 · largest and smallest equivalence relation", given: "S has n elements. The number of ordered pairs in the largest and the smallest equivalence relations on S are A) n and n  B) n^2 and n  C) n^2 and 0  D) n and 1", find: "The two numbers.", steps: [
+      {"say": "Largest: all pairs, n^2.", "result": "n^2"},
+      {"say": "Smallest: every equivalence relation is reflexive, so it has all n pairs (a,a). The identity relation has just these: n.", "result": "n"}
+    ], answer: "B" },
+    { type: "example", id: "dm-r29", level: "gate", title: "GATE CSE 2009, Q4 · symmetric or anti-symmetric", given: "R = {(x,x), (x,z), (z,x), (z,y)} on {x, y, z}. A) symmetric but not anti-symmetric  B) not symmetric but anti-symmetric  C) both  D) neither", find: "True statement.", steps: [
+      {"say": "(z,y) is in R but (y,z) is not: not symmetric.", "result": "not symmetric"},
+      {"say": "(x,z) and (z,x) are both in R with x not equal to z: not anti-symmetric.", "result": "not anti-symmetric"}
+    ], answer: "D" },
+    { type: "example", id: "dm-r30", level: "gate", title: "GATE CSE 2010, Q3 · reflexive relations on 5 elements", given: "The number of reflexive relations on a set of 5 elements is A) 2^10  B) 2^15  C) 2^20  D) 2^25", find: "The count.", steps: [
+      {"say": "There are 25 pairs. The 5 pairs (a,a) must be in. The other 25 - 5 = 20 pairs are free: 2 choices each.", "result": "2^20"}
+    ], answer: "C", check: "For 3 elements the formula gives 2^6 = 64, which a script confirmed." },
+    { type: "example", id: "dm-r31", level: "gate", title: "GATE CSE 2015 Set 2, Q16 · common divisor other than 1", given: "a R b iff a and b are distinct and have a common divisor other than 1, on the positive integers.", find: "True statement.", steps: [
+      {"say": "Not reflexive: a is not distinct from itself.", "result": "not reflexive"},
+      {"say": "Symmetric: the condition is the same both ways.", "result": "symmetric"},
+      {"say": "Not transitive: 2 R 6 and 6 R 3, but 2 and 3 have no common divisor above 1.", "result": "not transitive"}
+    ], answer: "D (symmetric but not reflexive and not transitive)" },
+    { type: "example", id: "dm-r32", level: "gate", title: "GATE CSE 2015 Set 3, Q41 · p - s = q - r", given: "On pairs of positive integers: ((p,q), (r,s)) is in R iff p - s = q - r.", find: "True statement.", steps: [
+      {"say": "Reflexive would need p - q = q - p for every pair, which holds only when p = q. Not reflexive.", "result": "not reflexive"},
+      {"say": "Symmetric: p - s = q - r says p + r = q + s. Swapping the two pairs gives r + p = s + q: the same. Symmetric.", "result": "symmetric"}
+    ], answer: "C (not reflexive but symmetric)" },
+    { type: "example", id: "dm-r33", level: "gate", title: "GATE CSE 2016 Set 2, Q26 · a or b", given: "(a,b) R (c,d) iff a <= c or b <= d, on N x N. P: R is reflexive. Q: R is transitive.", find: "True statement.", steps: [
+      {"say": "Reflexive: a <= a, so P is true.", "result": "P true"},
+      {"say": "Transitive fails: (1,5) R (2,1) because 1 <= 2. (2,1) R (0,3) because 1 <= 3. But (1,5) R (0,3) needs 1 <= 0 or 5 <= 3: both false.", "result": "Q false"}
+    ], answer: "B (P true, Q false)" },
+    { type: "example", id: "dm-r34", level: "gate", title: "GATE CSE 2020, Q17 · a random relation that is reflexive", given: "A relation is chosen at random from all binary relations on {1, 2, 3}.", find: "The probability it is reflexive (3 decimals).", steps: [
+      {"say": "All relations: 2^9 = 512.", "result": "512"},
+      {"say": "Reflexive: the 3 diagonal pairs are in, 6 other pairs are free: 2^6 = 64.", "result": "64"},
+      {"say": "64 / 512 = 1/8.", "result": "0.125"}
+    ], answer: "0.125", check: "A script counted 64 reflexive relations among the 512." },
+    { type: "example", id: "dm-r35", level: "gate", title: "GATE CSE 2021 Set 1, Q43 · circular relations", given: "R is circular if aRb and bRc together imply cRa. Which options are correct? A) reflexive and symmetric implies equivalence  B) circular and symmetric implies equivalence  C) reflexive and circular implies equivalence  D) transitive and circular implies equivalence", find: "The correct options.", steps: [
+      {"say": "A: reflexive and symmetric need not be transitive: {(1,1),(2,2),(3,3),(1,2),(2,1),(2,3),(3,2)} is a counter-example (no (1,3)). False.", "result": "A false"},
+      {"say": "B: the empty relation is circular and symmetric but not reflexive. False.", "result": "B false"},
+      {"say": "C: from aRb and bRb (reflexive) circular gives bRa: symmetric. From aRb, bRc circular gives cRa, and symmetry gives aRc: transitive. With reflexive, it is an equivalence. True.", "result": "C true"},
+      {"say": "D: the empty relation is transitive and circular but not reflexive. False.", "result": "D false"}
+    ], answer: "C only", check: "A script tried all 512 relations on 3 elements for each option; only C had no counter-example." },
+    { type: "example", id: "dm-r36", level: "gate", title: "GATE IT 2004, Q4 · composition of two relations", given: "R1 from A = {1,3,5,7} to B = {2,4,6,8}: x R1 y iff x + y is divisible by 3. R2 from B to C = {1,2,3,4}: x R2 y iff x + y is even but not divisible by 3.", find: "The composite R1R2 from A to C.", steps: [
+      {"say": "R1: 1 pairs with 2 and 8; 3 with 6; 5 with 4; 7 with 2 and 8.", "result": "R1 = {(1,2),(1,8),(3,6),(5,4),(7,2),(7,8)}"},
+      {"say": "R2: 2 with 2; 4 with 4; 6 with 2 and 4; 8 with 2. (For example 4 + 2 = 6 is even but divisible by 3, so it is left out.)", "result": "R2 = {(2,2),(4,4),(6,2),(6,4),(8,2)}"},
+      {"say": "Join: (1,2) then (2,2): (1,2). (1,8) then (8,2): (1,2). (3,6) then (6,2) and (6,4): (3,2), (3,4). (5,4) then (4,4): (5,4). (7,2) and (7,8): (7,2).", "result": "{(1,2), (3,2), (3,4), (5,4), (7,2)}"}
+    ], answer: "C", check: "A script formed both relations and composed them." },
+    { type: "figure", id: "rx-f1", caption: "Warshall's algorithm on the relation {(1,2), (2,3), (3,4), (5,4)}. Each frame allows one more element as a stop; shaded cells are the pairs that frame adds.", alt: "Six frames of a five by five matrix of ones and zeros, new ones shaded.", fig: {"kind": "frames", "title": "Warshall: transitive closure one stop at a time", "frames": [{"caption": "The matrix of the relation: a 1 in row i, column j means (i, j) is in R. Warshall's algorithm lets one element at a time be a stop on the way: for k = 1 to 5, if i reaches k and k reaches j, then i reaches j.", "fig": {"kind": "array", "title": "Start: R itself", "data": [["0", "1", "0", "0", "0"], ["0", "0", "1", "0", "0"], ["0", "0", "0", "1", "0"], ["0", "0", "0", "0", "0"], ["0", "0", "0", "1", "0"]], "rowLabels": ["1", "2", "3", "4", "5"], "colLabels": ["1", "2", "3", "4", "5"], "tones": {"0,1": "ok", "1,2": "ok", "2,3": "ok", "4,3": "ok"}}}, {"caption": "k = 1: nothing new.", "fig": {"kind": "array", "title": "After stop k = 1", "data": [["0", "1", "0", "0", "0"], ["0", "0", "1", "0", "0"], ["0", "0", "0", "1", "0"], ["0", "0", "0", "0", "0"], ["0", "0", "0", "1", "0"]], "rowLabels": ["1", "2", "3", "4", "5"], "colLabels": ["1", "2", "3", "4", "5"], "tones": {"0,1": "ok", "1,2": "ok", "2,3": "ok", "4,3": "ok"}}}, {"caption": "k = 2: new pairs (1,3) (shaded).", "fig": {"kind": "array", "title": "After stop k = 2", "data": [["0", "1", "1", "0", "0"], ["0", "0", "1", "0", "0"], ["0", "0", "0", "1", "0"], ["0", "0", "0", "0", "0"], ["0", "0", "0", "1", "0"]], "rowLabels": ["1", "2", "3", "4", "5"], "colLabels": ["1", "2", "3", "4", "5"], "tones": {"0,1": "ok", "0,2": "hl", "1,2": "ok", "2,3": "ok", "4,3": "ok"}}}, {"caption": "k = 3: new pairs (1,4), (2,4) (shaded).", "fig": {"kind": "array", "title": "After stop k = 3", "data": [["0", "1", "1", "1", "0"], ["0", "0", "1", "1", "0"], ["0", "0", "0", "1", "0"], ["0", "0", "0", "0", "0"], ["0", "0", "0", "1", "0"]], "rowLabels": ["1", "2", "3", "4", "5"], "colLabels": ["1", "2", "3", "4", "5"], "tones": {"0,1": "ok", "0,2": "ok", "0,3": "hl", "1,2": "ok", "1,3": "hl", "2,3": "ok", "4,3": "ok"}}}, {"caption": "k = 4: nothing new. Element 4 has no way out, so it adds nothing as a stop.", "fig": {"kind": "array", "title": "After stop k = 4", "data": [["0", "1", "1", "1", "0"], ["0", "0", "1", "1", "0"], ["0", "0", "0", "1", "0"], ["0", "0", "0", "0", "0"], ["0", "0", "0", "1", "0"]], "rowLabels": ["1", "2", "3", "4", "5"], "colLabels": ["1", "2", "3", "4", "5"], "tones": {"0,1": "ok", "0,2": "ok", "0,3": "ok", "1,2": "ok", "1,3": "ok", "2,3": "ok", "4,3": "ok"}}}, {"caption": "k = 5: nothing new. Final closure has 7 pairs: the 4 given and (1,3), (1,4), (2,4).", "fig": {"kind": "array", "title": "After stop k = 5", "data": [["0", "1", "1", "1", "0"], ["0", "0", "1", "1", "0"], ["0", "0", "0", "1", "0"], ["0", "0", "0", "0", "0"], ["0", "0", "0", "1", "0"]], "rowLabels": ["1", "2", "3", "4", "5"], "colLabels": ["1", "2", "3", "4", "5"], "tones": {"0,1": "ok", "0,2": "ok", "0,3": "ok", "1,2": "ok", "1,3": "ok", "2,3": "ok", "4,3": "ok"}}}]} },
     { type: "practice", links: [
       { label: "Real GATE questions on Discrete Mathematics", sub: "Relations", href: "/topics/discrete-mathematics" },
       { label: "Topic 2: functions and counting", sub: "How many relations of each kind", href: "/study/sets-relations" },
