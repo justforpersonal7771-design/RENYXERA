@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createPortal } from "react-dom";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
-import { ArrowLeft, ArrowRight, BookOpenText, Check, Clock, Lightbulb, MessageSquarePlus, NotebookPen, Sparkles, Star, Trash2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenText, Search, Check, Clock, Lightbulb, MessageSquarePlus, NotebookPen, Sparkles, Star, Trash2, X } from "lucide-react";
 import { ivPost, type IvDoc } from "@/components/interview/interview-gate";
 import { useIvLibrary } from "@/components/interview/use-iv-library";
 import { IvMarkdown, extractToc } from "@/components/interview/iv-markdown";
@@ -30,6 +30,8 @@ const SWATCH: Record<HlColor, string> = { yellow: "#facc15", green: "#4ade80", p
 function Library({ track }: { track?: string }) {
   const { ready, docs, done } = useIvLibrary();
   const byBook = useMemo(() => { const m = new Map<string, IvDoc[]>(); for (const d of docs) m.set(d.book, [...(m.get(d.book) ?? []), d]); return m; }, [docs]);
+  const [q, setQ] = useState("");
+  const hits = useMemo(() => { const n = q.trim().toLowerCase(); return n.length < 2 ? [] : docs.filter((d) => (d.title + " " + d.book_title).toLowerCase().includes(n)).slice(0, 12); }, [q, docs]);
   if (!ready) return <div className="skeleton-shimmer h-64 rounded-3xl" aria-hidden />;
   const known = new Set(TRACKS.flatMap((t) => t.books));
   const extra = [...byBook.keys()].filter((b) => !known.has(b));
@@ -52,9 +54,16 @@ function Library({ track }: { track?: string }) {
       <section className="card-pastel p-6 sm:p-8" data-tint="butter" aria-label="Books">
         <span className="section-label"><BookOpenText className="h-3.5 w-3.5" /> Books</span>
         <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.1] text-[var(--text-primary)] sm:text-4xl">{byBook.size} books, {docs.length} lessons,<br />one path to the interview.</h1>
-        <p className="mt-2 max-w-2xl text-[var(--text-secondary)]">Pick a track. Every lesson ends with a check-yourself, and anything you select can be highlighted, noted or sent to the tutor.</p>
+        <p className="mt-2 max-w-2xl text-[var(--text-secondary)]">Pick a track. Every lesson has an Interview Qs window, a code compiler and the Mentor beside it, and anything you select can be highlighted or noted.</p>
       </section>
       )}
+      <section className="card-well p-4 sm:p-5" aria-label="Find a lesson">
+        <label className="flex items-center gap-3 rounded-2xl bg-[var(--surface-secondary)] px-4 py-3"><Search className="h-4 w-4 shrink-0 text-[var(--text-muted)]" aria-hidden />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search every lesson and book, for example: indexes, closures, CAP theorem" aria-label="Search lessons" className="w-full bg-transparent text-[15px] outline-none" /></label>
+        {q.trim().length >= 2 && (hits.length === 0 ? <p className="mt-3 text-sm text-[var(--text-secondary)]">No lesson matches &quot;{q}&quot;.</p> : (
+          <ul className="mt-3 grid gap-2 md:grid-cols-2">{hits.map((d) => (
+            <li key={d.id}><Link href={`/interview/read?doc=${encodeURIComponent(d.id)}`} className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3"><span className="min-w-0 flex-1"><span className="block truncate text-[11px] font-extrabold uppercase tracking-wide text-[var(--text-secondary)]">{d.book_title}</span><span className="block truncate font-bold text-[var(--text-primary)]">{d.title}</span></span><ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" /></Link></li>))}</ul>))}
+      </section>
       {groups.map((t) => {
         const books = t.books.filter((b) => byBook.has(b));
         if (!books.length) return null;

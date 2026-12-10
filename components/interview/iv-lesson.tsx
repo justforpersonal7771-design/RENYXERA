@@ -45,6 +45,8 @@ export function IvLesson({ id }: { id: string }) {
   const prev = siblings[idx - 1], next = siblings[idx + 1];
   const termCount = useMemo(() => (doc ? cards.filter((c) => norm(c.ch).includes(norm(doc.title).slice(0, 24))).length : 0), [cards, doc]);
   const checks = useMemo(() => (doc ? cards.filter((c) => c.type !== "Term" && (norm(c.ch).includes(norm(doc.title).slice(0, 24)) || norm(doc.title).includes(norm(c.ch).slice(0, 24)))).slice(0, 40) : []), [cards, doc]);
+  const bookQs = useMemo(() => cards.filter((c) => c.type !== "Term").slice(0, 15), [cards]);
+  const list = checks.length ? checks : bookQs;
   const chapter = useMemo(() => (doc ? docToChapter({ ...doc, ord: Math.max(idx, 0) }, { before: [{ t: "x", kind: "tools" }], after: [{ t: "x", kind: "done" }] }) : null), [doc, idx]);
 
   const askMentor = useCallback((text: string) => { window.dispatchEvent(new CustomEvent(LESSON_SELECTION_EVENT, { detail: text.slice(0, 600) })); window.dispatchEvent(new Event("iv:open-mentor")); }, []);
@@ -74,7 +76,8 @@ export function IvLesson({ id }: { id: string }) {
 
   const questions = (
     <div className="space-y-2">
-      {checks.length === 0 ? <p className="p-2 text-sm text-[var(--text-secondary)]">No question cards are tagged to this chapter yet. Use Flashcards for the whole book.</p> : checks.map((c) => (
+      {list.length === 0 ? <p className="p-2 text-sm text-[var(--text-secondary)]">No question cards exist for this book yet.</p> : <p className="px-1 text-xs font-semibold text-[var(--text-secondary)]">{checks.length ? "Questions from this chapter" : "No cards are tagged to this chapter, so these come from the whole book"}</p>}
+      {list.map((c) => (
         <div key={c.id} className="rounded-xl border border-[var(--border)] p-3">
           <p className="text-sm font-bold text-[var(--text-primary)]">{c.front}</p>
           {shown[c.id] ? <div className="mt-2 rounded-lg bg-[var(--surface-secondary)] p-2.5 text-sm"><IvMarkdown body={c.back + (c.more ? `\n\n${c.more}` : "")} /></div>
@@ -97,7 +100,7 @@ export function IvLesson({ id }: { id: string }) {
   if (!chapter) return <div className="skeleton-shimmer h-96 rounded-3xl" aria-hidden />;
   return (
     <div style={{ ["--lesson-chrome" as string]: "15.5rem" }}>
-      <LessonRenderer chapter={chapter} href={linkOf(id)} backHref={`/interview/read?book=${encodeURIComponent(book)}`} backLabel="Book" tint={t.tint} nav={nav} renderX={renderX} dock={{ questions, count: checks.length, code: <IvCodePanel seed={seed} /> }} />
+      <LessonRenderer chapter={chapter} href={linkOf(id)} backHref={`/interview/read?book=${encodeURIComponent(book)}`} backLabel="Book" tint={t.tint} nav={nav} renderX={renderX} dock={{ questions, count: list.length, code: <IvCodePanel seed={seed} /> }} />
     </div>
   );
 }

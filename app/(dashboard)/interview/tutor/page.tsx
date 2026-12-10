@@ -13,6 +13,9 @@ import { TRACKS, bookIdOf } from "@/lib/interview/tracks";
 
 type Q = { id: string; book: string; bookTitle: string; ch: string; question: string };
 type Res = { score: number; verdict: string; good: string[]; missing: string[]; better: string };
+const HIST_KEY = "renyxera_iv_mock_history";
+type Past = { at: string; track: string; n: number; avg: number; pass: number; secs: number };
+const readPast = (): Past[] => { try { return JSON.parse(localStorage.getItem(HIST_KEY) ?? "[]") as Past[]; } catch { return []; } };
 const norm = (s: string) => s.toLowerCase().replace(/^\d+[_\s-]*/, "").replace(/[^a-z0-9]+/g, "");
 
 function Mock({ initialTrack }: { initialTrack: string }) {
@@ -27,6 +30,13 @@ function Mock({ initialTrack }: { initialTrack: string }) {
   const [total, setTotal] = useState("5");                       // questions in one mock session ("1" = one at a time)
   const [misses, setMisses] = useState<{ q: string; m: string[] }[]>([]);
   const [report, setReport] = useState(false);
+  const [past, setPast] = useState<Past[]>([]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- past sessions are kept on this device and read once after mount
+  useEffect(() => { setPast(readPast()); }, []);
+  const finishSession = () => {
+    if (log.length) { const row: Past = { at: new Date().toISOString(), track, n: log.length, avg: Math.round((log.reduce((a, c) => a + c, 0) / log.length) * 10) / 10, pass: log.filter((x) => x >= 6).length, secs: times.length ? Math.round(times.reduce((a, c) => a + c, 0) / times.length) : 0 }; const all = [row, ...readPast()].slice(0, 20); try { localStorage.setItem(HIST_KEY, JSON.stringify(all)); } catch { /* private mode */ } setPast(all); }
+    setReport(true);
+  };
   const [secs, setSecs] = useState(0);                            // time spent on the current question
   const [times, setTimes] = useState<number[]>([]);
   const goal = Number(total);
@@ -88,6 +98,10 @@ function Mock({ initialTrack }: { initialTrack: string }) {
               <button type="button" onClick={() => void next()} disabled={busy} className="btn-main">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}Ask me a question</button>
             </div>
             {err && <p className="mt-3 text-sm font-bold text-rose-600">{err}</p>}
+            {past.length > 0 && (
+              <div className="mt-6"><p className="text-xs font-extrabold uppercase tracking-[.14em] text-[var(--text-secondary)]">Your last mocks</p>
+                <ul className="mt-2 grid gap-2 sm:grid-cols-2">{past.slice(0, 6).map((p) => <li key={p.at} className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--surface)] p-3 text-sm"><span><b className="font-num">{p.avg}</b>/10 · {p.pass} of {p.n} passed</span><span className="text-xs text-[var(--text-secondary)]">{new Date(p.at).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" })}</span></li>)}</ul></div>
+            )}
           </section>
         ) : (
           <>
@@ -112,7 +126,7 @@ function Mock({ initialTrack }: { initialTrack: string }) {
                   <div className="card-pastel p-5" data-tint="rose"><p className="font-bold">What was missing</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{res.missing.length ? res.missing.map((g, i) => <li key={i}>{g}</li>) : <li>Nothing. Well answered.</li>}</ul></div>
                 </div>
                 <div className="card-pastel p-5" data-tint="butter"><p className="font-bold">A stronger answer</p><div className="mt-2 text-sm"><IvMarkdown body={res.better} /></div></div>
-                <div className="flex flex-wrap gap-2">{sessionDone ? <button type="button" onClick={() => setReport(true)} className="btn-main">See your report<ArrowRight className="h-4 w-4" /></button> : <button type="button" onClick={() => void next()} className="btn-main">{goal > 1 ? `Question ${log.length + 1} of ${goal}` : "Next question"}<ArrowRight className="h-4 w-4" /></button>}<button type="button" onClick={() => { setRes(null); setAnswer(""); }} className="btn-soft"><RotateCcw className="h-4 w-4" />Try again</button>{lesson && <Link href={`/interview/read?doc=${encodeURIComponent(lesson.id)}`} className="pill-soft">Read the lesson</Link>}<button type="button" onClick={() => { setQ(null); setRes(null); }} className="pill-soft">Change track</button></div>
+                <div className="flex flex-wrap gap-2">{sessionDone ? <button type="button" onClick={finishSession} className="btn-main">See your report<ArrowRight className="h-4 w-4" /></button> : <button type="button" onClick={() => void next()} className="btn-main">{goal > 1 ? `Question ${log.length + 1} of ${goal}` : "Next question"}<ArrowRight className="h-4 w-4" /></button>}<button type="button" onClick={() => { setRes(null); setAnswer(""); }} className="btn-soft"><RotateCcw className="h-4 w-4" />Try again</button>{lesson && <Link href={`/interview/read?doc=${encodeURIComponent(lesson.id)}`} className="pill-soft">Read the lesson</Link>}<button type="button" onClick={() => { setQ(null); setRes(null); }} className="pill-soft">Change track</button></div>
               </section>
             )}
           </>
