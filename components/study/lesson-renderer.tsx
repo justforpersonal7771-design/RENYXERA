@@ -234,7 +234,7 @@ const TlbLab = dynamic(() => import("@/components/study/memory-labs").then((m) =
 const ReplaceLab = dynamic(() => import("@/components/study/vm-labs").then((m) => m.ReplaceLab), { ssr: false, loading: labLoading });
 const AllocLab = dynamic(() => import("@/components/study/fs-labs").then((m) => m.AllocLab), { ssr: false, loading: labLoading });
 const DiskLab = dynamic(() => import("@/components/study/fs-labs").then((m) => m.DiskLab), { ssr: false, loading: labLoading });
-import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, memo, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { markSeen } from "@/lib/study/progress";
 import { bestBundleFor, chapterInfo, rupees } from "@/lib/study/packs";
 import { openStudyShop } from "@/store/use-study-shop-store";
@@ -255,7 +255,7 @@ import { useToastStore } from "@/store/use-toast-store";
 import { Lock, ArrowLeft, ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, ListTree, BookOpenText, ChevronsLeft, ChevronsRight, ExternalLink, X as XIcon, CircleCheck, CircleX, Lightbulb, Link2, Repeat, RotateCcw, Target, TriangleAlert, Zap, Sparkles } from "lucide-react";
 import type { Block, Chapter, CheckQ, Topic, BookNode } from "@/lib/study/schema";
 import { Diagram } from "@/components/study/diagram";
-import { LessonTools } from "@/components/study/lesson-tools";
+import { LessonTools, type InterviewDock } from "@/components/study/lesson-tools";
 import { useLessonHighlights } from "@/components/study/lesson-highlights";
 import Link from "next/link";
 import { chapterTagKey, taggedQuestionIds } from "@/lib/study/pyq-tags";
@@ -483,7 +483,7 @@ const LazyTopic = memo(function LazyTopic({ t, index, topics, href }: { t: Topic
   }, [shown, t.deferred]);
   // Reading progress (device only): a topic counts as read once it has been on screen for a moment.
   useEffect(() => {
-    if (!shown || locked || !href) return;
+    if (!shown || locked || !href || href.startsWith("/interview")) return; // the interview library keeps its own read marks
     const el = document.getElementById(t.id); if (!el) return;
     let timer: ReturnType<typeof setTimeout> | null = null;
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { timer ??= setTimeout(() => markSeen(t.id, href), 4000); } else if (timer) { clearTimeout(timer); timer = null; } }, { threshold: 0.25 });
@@ -630,14 +630,18 @@ function headNumbers(nodes: BookNode[], no: string): Map<number, string> {
   return out;
 }
 /** Outline for a textbook topic: every h2 and h3 (the heading elements carry the anchors), then the exercises. */
+/** Lets a host page (the interview library) draw its own nodes (`{ t: "x" }`) inside a textbook topic. */
+export type XNode = { kind: string; text?: string };
+const XContext = createContext<((n: XNode) => ReactNode) | null>(null);
 function bookSections(t: Topic): Sec[] {
   const nodes = t.book ?? []; const nums = headNumbers(nodes, t.no ?? "");
   const out: Sec[] = [];
   nodes.forEach((n, i) => { if (n.t === "h2" || n.t === "h3") out.push({ key: `s${i}`, label: `${nums.get(i)} ${n.text}`, lvl: n.t === "h2" ? 1 : 2 }); });
-  out.push({ key: "check", label: "Exercises" });
+  if (t.blocks.some((b) => b.type === "check" || b.type === "recall")) out.push({ key: "check", label: "Exercises" });
   return out;
 }
 function BookTopicView({ t, index, topics, href }: { t: Topic; index: number; topics: Topic[]; href?: string }) {
+  const renderX = useContext(XContext);
   const recallMeta = { subject: CS_SHELF.find((bk) => bk.chapters.some((c) => c.href === href))?.title ?? "Study", topic: t.title };
   const no = t.no ?? String(index + 1);
   const nodes = t.book ?? [];
@@ -667,6 +671,7 @@ function BookTopicView({ t, index, topics, href }: { t: Topic; index: number; to
     if (n.t === "ul" && i > 0 && nodes[i - 1].t === "p" && (nodes[i - 1] as Extract<BookNode, { t: "p" }>).text.startsWith("By the end of this chapter")) return null;
     if (n.t === "p") return <p key={i} className={i === leadAt && (firstHead < 0 || i < firstHead) ? "mt-4 border-l-4 pl-4 text-justify text-[1.12rem] font-medium leading-8 text-[var(--text-primary)] hyphens-auto" : "mt-4 text-justify text-[1.05rem] leading-8 text-[var(--text-primary)] hyphens-auto [text-wrap:pretty]"} style={i === leadAt && (firstHead < 0 || i < firstHead) ? { borderColor: "color-mix(in srgb, var(--st-accent) 55%, transparent)" } : undefined}><Inline s={n.text} /></p>;
     if (n.t === "ul" || n.t === "ol") { const L = n.t === "ul" ? "ul" : "ol"; return <L key={i} className={`mt-4 space-y-1.5 pl-7 text-justify text-[1.05rem] leading-8 text-[var(--text-primary)] hyphens-auto ${n.t === "ul" ? "list-disc" : "list-decimal"}`}>{n.items.map((x, k) => <li key={k}><Inline s={x} /></li>)}</L>; }
+    if (n.t === "x") return <div key={i} className="clear-both my-4">{renderX?.(n)}</div>;
     if (n.t === "code") return <CodeEditor key={i} text={n.text} out={n.out} name={n.file} />;
     if (n.t === "table") return <div key={i} className="clear-both my-5 overflow-x-auto"><table className="w-full border-collapse text-[0.98rem]"><thead><tr>{n.head.map((h, k) => <th key={k} className="border-b-2 border-[var(--text-primary)] px-3 py-2 text-left font-bold text-[var(--text-primary)]">{h}</th>)}</tr></thead><tbody>{n.rows.map((r, k) => <tr key={k}>{r.map((c, m) => <td key={m} className="border-b border-[var(--border)] px-3 py-2 align-top text-[var(--text-primary)]"><Inline s={c} /></td>)}</tr>)}</tbody></table>{n.caption && <p className="mt-1 text-sm text-[var(--text-secondary)]">{n.caption}</p>}</div>;
     if (n.t === "callout") { const c = CALLOUT[n.kind]; return <aside key={i} {...card(c.tint, "clear-both my-5")}><Label icon={c.icon}>{n.title ?? c.label}</Label><p className="lesson-p mt-1.5"><Inline s={n.text} /></p></aside>; }
@@ -797,7 +802,7 @@ function SplitPane({ href, onClose }: { href: string; onClose: () => void }) {
 }
 
 /* ------------------------------------------------------------------ chapter */
-export function LessonRenderer({ chapter, backHref = "/study", chapterHref }: { chapter: Chapter; backHref?: string; chapterHref?: string }) {
+export function LessonRenderer({ chapter, backHref = "/study", chapterHref, href: hrefProp, tint, nav, renderX, backLabel = "Books", dock }: { dock?: InterviewDock; chapter: Chapter; backHref?: string; chapterHref?: string; href?: string; tint?: string; nav?: ReactNode; renderX?: (n: XNode) => ReactNode; backLabel?: string }) {
   const { attach, toolbar, list, listBar, count, items } = useLessonHighlights(chapter.id);
   // the rail lists every written topic (not the chapter's summary map, which can lag behind new topics); map subtitles are kept where they line up
   const mapItems = chapter.map.kind === "strip" ? chapter.map.items : [];
@@ -836,8 +841,9 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref }: { 
     if (r.top < b.top + 40 || r.bottom > b.bottom - 40) rail.scrollTo({ top: rail.scrollTop + (r.top - b.top) - b.height / 2 + r.height / 2, behavior: Math.abs(r.top - b.top - b.height / 2) > b.height ? "auto" : "smooth" });
   }, [current]);
   const bind = (el: HTMLDivElement | null) => { pane.current = el; attach(el); };
-  const href = usePathname() ?? "/study";
-  const tab = useMemo(() => ({ href, title: chapter.title, subject: chapter.subject, tint: CS_SHELF.find((b) => b.chapters.some((c) => c.href === href))?.tint }), [href, chapter.title, chapter.subject]);
+  const pathname = usePathname();
+  const href = hrefProp ?? pathname ?? "/study";
+  const tab = useMemo(() => ({ href, title: chapter.title, subject: chapter.subject, tint: tint ?? CS_SHELF.find((b) => b.chapters.some((c) => c.href === href))?.tint }), [href, chapter.title, chapter.subject, tint]);
   // the page panel and navbar take the book colour from the URL (lib/study/catalog bookTintFor), so nothing flashes
   // each tab returns to where you were reading
   useEffect(() => {
@@ -909,7 +915,7 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref }: { 
         {sheet && <button type="button" onClick={() => setSheet(false)} className="float-right grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] lg:hidden" aria-label="Close contents"><ChevronDown className="h-4 w-4" /></button>}
         <p className="text-[11px] font-extrabold uppercase tracking-[.14em] text-[var(--st-accent)]">{chapter.subject}</p>
         <p className="font-display text-2xl font-extrabold text-[var(--text-primary)]">{chapter.title}</p>
-        <ChapterNav href={href} chapter={chapter} />
+        {nav ?? <ChapterNav href={href} chapter={chapter} />}
         <div className="mt-3 flex items-center gap-2">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-secondary)]"><div className="h-full rounded-full transition-all duration-500" style={{ width: `${((topicIdx + 1) / Math.max(1, written)) * 100}%`, background: "var(--st-accent)" }} /></div>
           <span className="font-num text-[11px] font-bold text-[var(--st-accent)]">Topic {topicIdx + 1}/{written}</span>
@@ -972,8 +978,9 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref }: { 
     </>
   );
   return (
+    <XContext.Provider value={renderX ?? null}>
     <div data-subject={chapter.subject} className={`study-lesson grid grid-cols-[minmax(0,1fr)] gap-6 lg:h-[calc(100dvh-var(--lesson-chrome,10.5rem))] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-y-2 ${folded ? "lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-4" : "lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-x-8"}`} style={{ ["--st-accent" as string]: tab.tint ? `var(--tint-${tab.tint}-ink)` : "#c2410c", ...(focus ? { ["--lesson-chrome" as string]: "1.5rem" } : {}) }}>
-      {!focus && <div className="flex min-w-0 items-end gap-2 lg:col-span-2"><Link href={backHref} aria-label="Back to all books" title="Back to all books" className="pill-ink mb-1 inline-flex !h-9 shrink-0 items-center gap-1.5 !px-2.5 sm:!h-10 sm:!px-4" style={{ ["--btn" as string]: "var(--st-accent)" }}><ArrowLeft className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">Books</span></Link><div className="min-w-0 flex-1"><StudyTabs current={tab} /></div></div>}
+      {!focus && <div className="flex min-w-0 items-end gap-2 lg:col-span-2"><Link href={backHref} aria-label="Back to all books" title="Back to all books" className="pill-ink mb-1 inline-flex !h-9 shrink-0 items-center gap-1.5 !px-2.5 sm:!h-10 sm:!px-4" style={{ ["--btn" as string]: "var(--st-accent)" }}><ArrowLeft className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">{backLabel}</span></Link><div className="min-w-0 flex-1"><StudyTabs current={tab} home={backHref} /></div></div>}
       {/* phones: a sticky bar shows where you are; the outline opens as a bottom sheet */}
       <div className="sticky top-0 z-30 -mx-1 flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 shadow-[0_8px_20px_-14px_rgba(0,0,0,.4)] lg:hidden">
         <span className="min-w-0 flex-1"><span className="block text-[10px] font-extrabold uppercase tracking-[.14em] text-[var(--st-accent)]">{chapter.subject} · {chapter.title}</span><span className="block truncate text-sm font-bold text-[var(--text-primary)]">{(() => { const t = chapter.topics.find((x) => current.startsWith(`${x.id}--`)) ?? chapter.topics[0]; const sec = t ? sectionsOf(t).find((x) => secId(t, x.key) === current) : null; return sec ? sec.label : t?.title; })()}</span></span>
@@ -1012,8 +1019,9 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref }: { 
         <SplitPane href={splitHref} onClose={() => setSplit(null)} />
       </>}
       </div>
-      <LessonTools lesson={`${chapter.subject}: ${chapter.title}`} section={chapter.topics.find((t) => current.startsWith(`${t.id}--`))?.title ?? chapter.topics[0]?.title ?? chapter.title} pyqTopic={chapter.pyqTopic} pyqIds={taggedQuestionIds(chapterHref)} forgeKey={chapterTagKey(chapterHref)} notes={list} notesBar={listBar} noteCount={count} noteItems={items} />
+      <LessonTools lesson={`${chapter.subject}: ${chapter.title}`} section={chapter.topics.find((t) => current.startsWith(`${t.id}--`))?.title ?? chapter.topics[0]?.title ?? chapter.title} pyqTopic={chapter.pyqTopic} pyqIds={taggedQuestionIds(chapterHref)} forgeKey={chapterTagKey(chapterHref)} notes={list} notesBar={listBar} noteCount={count} noteItems={items} dock={dock} />
       {toolbar}
     </div>
+    </XContext.Provider>
   );
 }

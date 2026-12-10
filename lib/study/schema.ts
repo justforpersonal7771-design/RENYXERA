@@ -58,7 +58,8 @@ export type BookNode =
   | { t: "ex"; id: string }
   | { t: "callout"; kind: "key" | "note" | "trap" | "remember" | "try" | "gate" | "warning" | "tip" | "shortcut" | "variation"; title?: string; text: string }
   | { t: "table"; head: string[]; rows: string[][]; caption?: string }
-  | { t: "lab"; lab: "ptr" };
+  | { t: "lab"; lab: "ptr" }
+  | { t: "x"; kind: string; text?: string }; // an extension point: the host page renders it (the interview library puts its Markdown and tools here)
 /** `no`: the chapter number used in headings and figure captions, e.g. "10" gives 10.1, 10.2 and Figure 10.1. */
 export type Topic = { id: string; title: string; words?: number; blocks: Block[]; locked?: boolean; deferred?: boolean; book?: BookNode[]; no?: string };
 export type Chapter = { id: string; subject: string; title: string; syllabus: string[]; pyqTopic: RegExp; map: Fig; topics: Topic[] };

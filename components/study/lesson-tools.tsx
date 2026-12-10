@@ -16,7 +16,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useDragControls, useReducedMotion } from "motion/react";
 import { FocusDock } from "./focus-mode";
 import { useFocusStore } from "@/store/use-focus-store";
-import { Calculator, Check, ScrollText, GripHorizontal, Highlighter, History, Loader2, Minus, Send, SquarePen, TextSelect, X } from "lucide-react";
+import { Calculator, Check, MessagesSquare, SquareTerminal, ScrollText, GripHorizontal, Highlighter, History, Loader2, Minus, Send, SquarePen, TextSelect, X } from "lucide-react";
 import { LESSON_SELECTION_EVENT } from "@/components/study/lesson-highlights";
 import { normalizeQuestion } from "@/lib/repository/transformers/question-normalizer";
 import { getCurrentBranch } from "@/lib/branch/current";
@@ -271,12 +271,14 @@ function FloatPanel({ title, icon, anchor, z, onRaise, onClose, children, tools 
 }
 
 /* ---------------------------------------------------------------- the floating dock */
-type Win = "notes" | "pyqs" | "mentor";
-export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey = null, notes, notesBar, noteCount, noteItems = [] }: { lesson: string; section: string; pyqTopic: RegExp; pyqIds?: string[] | null; forgeKey?: { book: string; chapter: string } | null; notes: ReactNode; notesBar?: ReactNode; noteCount: number; noteItems?: NoteItem[] }) {
+type Win = "notes" | "pyqs" | "mentor" | "code";
+/** The interview library swaps the PYQ window for its questions and the calculator for a code compiler window. */
+export type InterviewDock = { questions: ReactNode; count: number; code: ReactNode };
+export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey = null, notes, notesBar, noteCount, noteItems = [], dock }: { dock?: InterviewDock; lesson: string; section: string; pyqTopic: RegExp; pyqIds?: string[] | null; forgeKey?: { book: string; chapter: string } | null; notes: ReactNode; notesBar?: ReactNode; noteCount: number; noteItems?: NoteItem[] }) {
   const pyqs = useTopicPyqs(pyqTopic, pyqIds);
-  const [open, setOpen] = useState<Record<Win, boolean>>({ notes: false, pyqs: false, mentor: false });
-  const [stack, setStack] = useState<Win[]>(["notes", "pyqs", "mentor"]);
-  const [at, setAt] = useState<Record<Win, Anchor>>({ notes: null, pyqs: null, mentor: null });
+  const [open, setOpen] = useState<Record<Win, boolean>>({ notes: false, pyqs: false, mentor: false, code: false });
+  const [stack, setStack] = useState<Win[]>(["notes", "pyqs", "mentor", "code"]);
+  const [at, setAt] = useState<Record<Win, Anchor>>({ notes: null, pyqs: null, mentor: null, code: null });
   const [q, setQ] = useState<RenderableQuestion | null>(null);
   const [fq, setFq] = useState<ForgeItem | null>(null);
   const raise = (w: Win) => setStack((s) => (s[s.length - 1] === w ? s : [...s.filter((x) => x !== w), w]));
@@ -291,6 +293,8 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey
   const [calc, setCalc] = useState(false);
   // "Real GATE questions" cards in a lesson open this panel instead of leaving the lesson
   useEffect(() => { const h = () => { setOpen((o) => ({ ...o, pyqs: true })); raise("pyqs"); }; window.addEventListener("study:open-pyqs", h); return () => window.removeEventListener("study:open-pyqs", h); });
+  // the interview library opens its compiler and the Mentor from code blocks and buttons inside the lesson
+  useEffect(() => { const a = () => { setOpen((o) => ({ ...o, code: true })); raise("code"); }, b = () => { setOpen((o) => ({ ...o, mentor: true })); raise("mentor"); }; window.addEventListener("iv:open-code", a); window.addEventListener("iv:open-mentor", b); return () => { window.removeEventListener("iv:open-code", a); window.removeEventListener("iv:open-mentor", b); }; });
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -310,7 +314,9 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey
         {open.notes && (
           <FloatPanel key="notes" title="Highlights and notes" icon={<Highlighter className="h-4 w-4" aria-hidden />} anchor={at.notes} z={z("notes")} onRaise={() => raise("notes")} onClose={() => close("notes")} tools={notesBar}>{notes}</FloatPanel>
         )}
-        {open.pyqs && (
+        {dock && open.pyqs && <FloatPanel key="iq" title="Interview questions" icon={<MessagesSquare className="h-4 w-4" aria-hidden />} anchor={at.pyqs} z={z("pyqs")} onRaise={() => raise("pyqs")} onClose={() => close("pyqs")}>{dock.questions}</FloatPanel>}
+        {dock && open.code && <FloatPanel key="code" title="Code compiler" icon={<SquareTerminal className="h-4 w-4" aria-hidden />} anchor={at.code} z={z("code")} onRaise={() => raise("code")} onClose={() => close("code")}>{dock.code}</FloatPanel>}
+        {!dock && open.pyqs && (
           <FloatPanel key="pyqs" title="Real GATE questions" icon={<ScrollText className="h-4 w-4" aria-hidden />} anchor={at.pyqs} z={z("pyqs")} onRaise={() => raise("pyqs")} onClose={() => close("pyqs")}
             tools={pyqs && pyqs.length > 0 ? <p className="shrink-0 border-b border-[var(--border)] px-4 py-2 text-sm text-[var(--text-secondary)]"><b className="text-[var(--text-primary)]">{pyqs.length}</b> official GATE questions ({pyqs.filter((x) => !foreignBranch(x, "CSE")).length} from CS papers{pyqs.some((x) => foreignBranch(x, "CSE")) ? `, ${pyqs.filter((x) => foreignBranch(x, "CSE")).length} from other branches' papers on the same topics` : ""}), {twoMark} of them 2-mark. Tap one to try it here.</p> : null}>
             <div className="px-1 pb-2"><OtherBranchToggle compact /></div>
@@ -331,8 +337,8 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey
       <div className={"lesson-dock fixed " + (focusOn ? "bottom-[calc(1rem+env(safe-area-inset-bottom))]" : "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]") + " right-3 z-[280] flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-end gap-2 sm:right-6 lg:bottom-6"}>
         <FocusDock label={lesson.split(":")[0]} />
         <button type="button" onClick={(e) => toggle("notes", e.currentTarget)} aria-pressed={open.notes} aria-label="Notes" className={`${btn} hl-btn`}><Highlighter className="h-4 w-4" aria-hidden /> <span className="hl-ink hidden sm:inline">Notes</span>{noteCount > 0 && <span className="rounded-full bg-white/70 px-1.5 text-xs text-[#3a2a00]">{noteCount}</span>}</button>
-        <button type="button" onClick={() => setCalc((c) => !c)} aria-pressed={calc} aria-label="Calculator" title="Calculator" className={btn}><Calculator className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">Calc</span></button>
-        <button type="button" onClick={(e) => toggle("pyqs", e.currentTarget)} aria-pressed={open.pyqs} aria-label="PYQs" className={`${btn} !border-transparent !bg-[var(--tint-peri)] !text-[var(--tint-peri-ink)]`}><ScrollText className="h-4 w-4" aria-hidden /> <span>PYQs</span>{pyqs && pyqs.length > 0 && <span className="rounded-full bg-white/60 px-1.5 text-xs dark:bg-black/25">{pyqs.length}</span>}</button>
+        {dock ? <button type="button" onClick={(e) => toggle("code", e.currentTarget)} aria-pressed={open.code} aria-label="Code compiler" title="Code compiler" className={btn}><SquareTerminal className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">Code</span></button> : <button type="button" onClick={() => setCalc((c) => !c)} aria-pressed={calc} aria-label="Calculator" title="Calculator" className={btn}><Calculator className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">Calc</span></button>}
+        {dock ? <button type="button" onClick={(e) => toggle("pyqs", e.currentTarget)} aria-pressed={open.pyqs} aria-label="Interview questions" className={`${btn} !border-transparent !bg-[var(--tint-peri)] !text-[var(--tint-peri-ink)]`}><MessagesSquare className="h-4 w-4" aria-hidden /> <span>Interview Qs</span>{dock.count > 0 && <span className="rounded-full bg-white/60 px-1.5 text-xs dark:bg-black/25">{dock.count}</span>}</button> : <button type="button" onClick={(e) => toggle("pyqs", e.currentTarget)} aria-pressed={open.pyqs} aria-label="PYQs" className={`${btn} !border-transparent !bg-[var(--tint-peri)] !text-[var(--tint-peri-ink)]`}><ScrollText className="h-4 w-4" aria-hidden /> <span>PYQs</span>{pyqs && pyqs.length > 0 && <span className="rounded-full bg-white/60 px-1.5 text-xs dark:bg-black/25">{pyqs.length}</span>}</button>}
         <button type="button" onClick={(e) => toggle("mentor", e.currentTarget)} aria-pressed={open.mentor} aria-label="Ask Mentor" className={`${btn} mentor-btn !py-1.5 !pl-2`}><MentorLogo className="h-7" mode="blink" /> <span className="hidden sm:inline">Ask Mentor</span></button>
       </div>
       <VirtualCalculator open={calc} onClose={() => setCalc(false)} anchor="bottom" />

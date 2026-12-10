@@ -17,9 +17,9 @@ import { GROUP_COLORS, MAX_TABS, useStudyTabs, type StudyTab } from "@/lib/study
 export const NEW_TAB = "/study/new";
 
 const READY = CS_SHELF.flatMap((b) => b.chapters.filter((c) => c.href).map((c) => ({ href: c.href!, title: c.title, subject: b.title, tint: b.tint })));
-const isKnown = (href: string) => READY.some((r) => r.href === href);
+const isKnown = (href: string) => href.startsWith("/interview/read") || READY.some((r) => r.href === href);
 
-export function StudyTabs({ current }: { current: StudyTab }) {
+export function StudyTabs({ current, home = "/study" }: { current: StudyTab; home?: string }) {
   const router = useRouter();
   const { tabs, open, close, closeOthers, pin, reorder, prune, hydrate, reopen, groups, newGroup, addToGroup, renameGroup, toggleGroup, ungroup, split, setSplit, recolorGroup, closeGroup } = useStudyTabs();
   const [note, setNote] = useState<string | null>(null);
@@ -41,9 +41,9 @@ export function StudyTabs({ current }: { current: StudyTab }) {
   useEffect(() => { if (!note) return; const t = setTimeout(() => setNote(null), 4000); return () => clearTimeout(t); }, [note]);
 
   const shut = (href: string) => {
-    if (href === NEW_TAB) { const last = useStudyTabs.getState().tabs.at(-1); router.push(last ? last.href : "/study"); return; }
+    if (href === NEW_TAB) { const last = useStudyTabs.getState().tabs.at(-1); router.push(last ? last.href : home); return; }
     const next = close(href);
-    if (href === current.href) router.push(next ?? "/study");
+    if (href === current.href) router.push(next ?? home);
   };  // keyboard (Alt, because Ctrl+number belongs to the browser); ignored while typing
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
@@ -114,7 +114,7 @@ export function StudyTabs({ current }: { current: StudyTab }) {
                             <span className="max-w-[150px]">{label(byHref(pair[1]), on)}</span>
                           </Link>
                           <button type="button" onClick={(e) => showMenu(t.href, e.currentTarget)} aria-label="Split view options" className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[var(--text-secondary)] hover:bg-[color-mix(in_srgb,var(--tc)_14%,transparent)] transition-opacity duration-150"><MoreHorizontal className="h-3.5 w-3.5" /></button>
-                          <button type="button" onClick={() => { const viewing = pair.includes(current.href); close(pair[1]); const next = close(pair[0]); if (viewing) router.push(next ?? "/study"); }} aria-label={`Close split view: ${byHref(pair[0]).title} and ${byHref(pair[1]).title}`} className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[var(--text-secondary)] hover:bg-[color-mix(in_srgb,var(--tc)_14%,transparent)] transition-opacity duration-150"><X className="h-3.5 w-3.5" /></button>
+                          <button type="button" onClick={() => { const viewing = pair.includes(current.href); close(pair[1]); const next = close(pair[0]); if (viewing) router.push(next ?? home); }} aria-label={`Close split view: ${byHref(pair[0]).title} and ${byHref(pair[1]).title}`} className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[var(--text-secondary)] hover:bg-[color-mix(in_srgb,var(--tc)_14%,transparent)] transition-opacity duration-150"><X className="h-3.5 w-3.5" /></button>
                         </div>
                       ) : (
                         <div role="presentation" style={tcOf(t)} className={`${tabBox(on)} max-w-[170px] sm:max-w-[240px]`} onDoubleClick={() => pin(t.href)} onContextMenu={(e) => { e.preventDefault(); showMenu(t.href, e.currentTarget); }}>
@@ -165,7 +165,7 @@ export function StudyTabs({ current }: { current: StudyTab }) {
             <div className="mt-3 space-y-0.5 border-t border-[var(--border)] pt-2">
               <button type="button" onClick={() => { toggleGroup(editing.id); setGroupEdit(null); }} className={item}>{editing.collapsed ? "Expand group" : "Collapse group"}</button>
               <button type="button" onClick={() => { ungroup(editing.id); setGroupEdit(null); }} className={item}>Ungroup</button>
-              <button type="button" onClick={() => { const gone = closeGroup(editing.id); setGroupEdit(null); if (gone.includes(current.href)) { const last = useStudyTabs.getState().tabs.at(-1); router.push(last ? last.href : "/study"); } }} className={`${item} text-rose-700 dark:text-rose-300`}>Close group</button>
+              <button type="button" onClick={() => { const gone = closeGroup(editing.id); setGroupEdit(null); if (gone.includes(current.href)) { const last = useStudyTabs.getState().tabs.at(-1); router.push(last ? last.href : home); } }} className={`${item} text-rose-700 dark:text-rose-300`}>Close group</button>
             </div>
           </div>
         </div>
