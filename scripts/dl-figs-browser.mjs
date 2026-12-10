@@ -1,6 +1,6 @@
 // Browser check of the new Digital Logic figures at desktop and mobile, light and dark, via a temporary /figtest page (study chapters are behind the pack paywall). Needs the dev server on :3111.
 import { chromium } from "playwright";
-const ids = ["l3-f3", "l5-f3", "l6-f3"];
+const ids = ["l4-fcla"];
 const b = await chromium.launch(); const out = [];
 for (const theme of ["light", "dark"]) for (const [vw, vh, tag] of [[1440, 900, "d"], [390, 844, "m"]]) {
   const ctx = await b.newContext({ viewport: { width: vw, height: vh }, colorScheme: theme });
