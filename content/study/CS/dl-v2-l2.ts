@@ -147,6 +147,13 @@ int main(void) {
     { t: "ex", id: "l2-e8" },
     { t: "trap", i: 1 },
 
+    { t: "h2", text: "More GATE questions: Boolean identities" },
+    { t: "p", text: "Four more identity and equivalence questions from the topic-wise volumes. When options look alike, test the inputs where they could differ." },
+    { t: "ex", id: "l2-v1" },
+    { t: "ex", id: "l2-v2" },
+    { t: "ex", id: "l2-v3" },
+    { t: "ex", id: "l2-v4" },
+
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["Gates: AND, OR, NOT, NAND, NOR, XOR (0 1 1 0), XNOR (1 0 0 1). Equivalence = same truth table.", "Complement law: a · a′ = 0 and a + a′ = 1; null law: a + 1 = 1, a · 0 = 0; idempotent: a · a = a.", "De Morgan: complement every variable and swap AND with OR. Absorption: a + ab = a. Consensus: ab + āc + bc = ab + āc.", "XOR: associative; a ⊕ b̄ = (a ⊕ b)′; ā ⊕ b̄ = a ⊕ b; x + y = x ⊕ y only when xy = 0.", "Σ and Π lists are complementary within 0..2ⁿ − 1; the complement of Σ is the missing minterms; Σ(3, 5, 6, 7) = XY + YZ + XZ (majority) = Π(0, 1, 2, 4).", "NAND alone or NOR alone can build any function.", "When unsure, write the truth table: at most 8 rows for 3 variables, 16 for 4."] },
     { t: "gate" },
@@ -241,6 +248,28 @@ C) X(a, b, X(a, c, d)) = X(a, b, a) AND X(c, d, c)   D) X(a, b, c) = X(a, X(a, b
       { id: "l2c7", kind: "MCQ", marks: 2, q: "Which expression equals (A + B)(A + C)?", options: ["A + BC", "AB + AC", "A + B + C", "ABC"], answer: "A", solution: "The OR form of distribution." },
       { id: "l2c8", kind: "MSQ", marks: 2, q: "Which gate sets are universal?", options: ["NAND only", "NOR only", "AND and OR only", "XOR and NOT only"], answer: "A, B", solution: "AND and OR (no NOT) cannot make a complement; XOR and NOT cannot make AND." },
     ] },
+    { type: "example", id: "l2-v1", level: "gate", title: "GATE CSE 2019, Q6 · the identity that is not valid", given: "Which one of the following is NOT a valid identity?\nA) (x ⊕ y) ⊕ z = x ⊕ (y ⊕ z)   B) (x + y) ⊕ z = x ⊕ (y + z)\nC) x ⊕ y = x + y, if xy = 0   D) x ⊕ y = (xy + x′y′)′", find: "The false identity.", steps: [
+      {"say": "A is the associative law of XOR: true.", "result": "true"},
+      {"say": "C: if x and y are never both 1, then XOR and OR agree (they differ only when both are 1).", "result": "true"},
+      {"say": "D: xy + x′y′ is 1 when x = y, which is XNOR; its complement is XOR.", "result": "true"},
+      {"say": "B: take x = 1, y = 1, z = 0. Left: (1 + 1) ⊕ 0 = 1. Right: 1 ⊕ (1 + 0) = 0. They differ.", "result": "false"}
+    ], answer: "B", check: "A program tried all 8 inputs for each identity; only B fails." },
+    { type: "example", id: "l2-v2", level: "gate", title: "GATE CSE 2021 Set 1, Q42 · expressions equivalent to the complement of F", given: "F = (X + Y + Z)(X̄ + Y)(Ȳ + Z). Which of the following is/are equivalent to F̄?\nA) (X̄ + Ȳ + Z̄)(X + Ȳ)(Y + Z̄)   B) XȲ + Z̄   C) (X + Z̄)(Ȳ + Z̄)   D) XȲ + YZ̄ + X̄ȲZ̄", find: "All equivalent expressions.", steps: [
+      {"say": "Complement of a product of sums: by De Morgan the complement of each factor is a product, and they are added: F̄ = X̄ȲZ̄ + XȲ + YZ̄.", "result": "F̄ = X̄ȲZ̄ + XȲ + YZ̄ (this is D)"},
+      {"say": "C: multiply out (X + Z̄)(Ȳ + Z̄) = XȲ + XZ̄ + ȲZ̄ + Z̄ = XȲ + Z̄ (the Z̄ terms are absorbed by Z̄).", "result": "= XȲ + Z̄ (this is B)"},
+      {"say": "B and D agree. Where Z = 0, D is 1 for Y = 1 (the term YZ̄) and for Y = 0 (the terms X̄ȲZ̄ and XȲ together cover both values of X), so every row with Z = 0 is 1, which is what Z̄ says. Where Z = 1, only XȲ is left in both.", "result": "B = D"},
+      {"say": "A is not equivalent: try X = 0, Y = 1, Z = 0. F = (0 + 1 + 0)(1 + 1)(0 + 0) = 0, so F̄ = 1. But A = (1 + 0 + 1)(0 + 0)(1 + 1) = 0.", "result": "A fails at 010"}
+    ], answer: "B, C, D", check: "F is 1 only at XYZ = 001, 011 and 111 (found by a program). So F̄ is 1 at 000, 010, 100, 101, 110; B, C and D match these five, A does not." },
+    { type: "example", id: "l2-v3", level: "gate", title: "GATE IT 2004, Q44 · a five-term function simplified", given: "The function AB̄C + ĀBC + ABC̄ + ĀB̄C + AB̄C̄ is equivalent to\nA) AC̄ + AB + ĀC   B) AB̄ + AC̄ + ĀC   C) ĀB + AC̄ + AB̄   D) ĀB + AC + AB̄", find: "The simpler form.", steps: [
+      {"say": "List the minterms (A is the top bit): AB̄C = 101 = 5; ĀBC = 011 = 3; ABC̄ = 110 = 6; ĀB̄C = 001 = 1; AB̄C̄ = 100 = 4. So f = Σ(1, 3, 4, 5, 6).", "result": "Σ(1, 3, 4, 5, 6)"},
+      {"say": "Group on the K-map: 4 and 5 and 6 and the pair with A: 4, 5 give AB̄; 4, 6 give AC̄; 1, 3 give ĀC (A = 0, C = 1).", "result": "AB̄ + AC̄ + ĀC"},
+      {"say": "Check option B has exactly these minterms: AB̄ = {4, 5}, AC̄ = {4, 6}, ĀC = {1, 3}. Union {1, 3, 4, 5, 6}.", "result": "B"}
+    ], answer: "B", check: "A program compared all four options with the five-term function; only B matches." },
+    { type: "example", id: "l2-v4", level: "gate", title: "GATE IT 2005, Q7 · what (A ⊕ B) ⊕ C equals", given: "Which of the following expressions is equivalent to (A ⊕ B) ⊕ C?\nA) (A + B + C)(Ā + B̄ + C̄)   B) (A + B + C)(Ā + B̄ + C)\nC) ABC + Ā(B ⊕ C) + B̄(A ⊕ C)   D) None of these", find: "The equivalent expression.", steps: [
+      {"say": "A ⊕ B ⊕ C is 1 when an odd number of the three inputs are 1: minterms 1, 2, 4, 7.", "result": "Σ(1, 2, 4, 7)"},
+      {"say": "A is 0 only for 000 and 111, so it is 1 for 011, which has two ones: not parity. B has the same kind of mismatch.", "result": "A and B are wrong"},
+      {"say": "C: ABC gives 111. Ā(B ⊕ C) gives 001 and 010. B̄(A ⊕ C) gives 100 and 001; with 001 counted twice the union is 001, 010, 100, 111.", "result": "{1, 2, 4, 7}"}
+    ], answer: "C", check: "A program tested all eight inputs; only C matches the parity function." },
     { type: "practice", links: [{ label: "Real GATE questions on Boolean algebra", sub: "Digital Logic", href: "/topics/digital-logic" }, { label: "Minimisation: K-maps", sub: "the next chapter", href: "/study/minimisation" }] },
     { type: "links", prereq: ["Number representation (L1)"], usedIn: ["Minimisation (L3)", "Combinational circuits (L4)", "Sequential circuits (L5)"], cross: ["Discrete Mathematics: propositional logic"] },
   ],

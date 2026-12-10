@@ -177,6 +177,15 @@ int main(void) {
     { t: "ex", id: "l6-v1" },
     { t: "ex", id: "l6-v2" },
 
+    { t: "h2", text: "More GATE questions: Booth's algorithm" },
+    { t: "p", text: "Six questions on Booth's algorithm from the topic-wise volumes: the algorithm itself, recoding a number, counting operations and bit-pair recoding." },
+    { t: "ex", id: "l6-v3" },
+    { t: "ex", id: "l6-v4" },
+    { t: "ex", id: "l6-v5" },
+    { t: "ex", id: "l6-v6" },
+    { t: "ex", id: "l6-v7" },
+    { t: "ex", id: "l6-v8" },
+
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["Single precision: 1 sign, 8 exponent (bias 127), 23 fraction; value = (−1)ˢ × 1.F × 2^(E − 127) for E = 1..254.", "Decode by splitting the binary 1 + 8 + 23; encode by normalising to 1.F × 2ᵉ and storing e + 127.", "E = 0: zero or denormal (no hidden 1); E = 255: infinity (F = 0) or NaN (F ≠ 0).", "Smallest normalised positive: E = 1, F = 0 (0x00800000). Largest finite: E = 254, F all ones (0x7F7FFFFF).", "Addition: align exponents, add significands, normalise, round. Multiplication: add exponents (minus bias), multiply significands. Division: subtract exponents.", "Floating-point addition is not associative; most decimals like 0.1 are inexact.", "Double precision: 1 + 11 + 52, bias 1023, about 16 digits."] },
     { t: "gate" },
@@ -278,6 +287,39 @@ A) 1.45 × 10¹   B) 1.45 × 10⁻¹   C) 2.27 × 10⁻¹   D) 2.27 × 10¹`, fi
       {"say": "The adders in the array form a chain whose depth grows by a constant for every added row and every added column.", "result": "depth about 2n"},
       {"say": "So the delay is Θ(n), not Θ(n²): the n² is the number of gates, not the length of the longest path.", "result": "Θ(n)"}
     ], answer: "C", check: "The same model: each doubling of n doubles the delay." },
+    { type: "example", id: "l6-v3", level: "gate", title: "GATE CSE 1990, Q8(b) · Booth's algorithm and its block diagram", given: "State Booth's algorithm for multiplication of two numbers. Draw a block diagram for the implementation of Booth's algorithm for determining the product of two 8-bit signed numbers.", find: "The algorithm and the hardware.", steps: [
+      {"say": "Registers: M (8 bits, the multiplicand), Q (8 bits, the multiplier), A (8 bits, starts at 0), one extra bit Q₋₁ (starts at 0) and a counter set to 8.", "result": "M, A, Q, Q₋₁, counter"},
+      {"say": "Look at Q₀ Q₋₁: 01 means A ← A + M; 10 means A ← A − M; 00 and 11 mean do nothing. The adder/subtractor takes A and M (M inverted and carry-in 1 for subtraction).", "result": "control by the pair Q₀ Q₋₁"},
+      {"say": "Arithmetic shift right the combined register A Q Q₋₁ by one place: the sign bit of A is copied into itself, A₀ moves into Q₇, and Q₀ moves into Q₋₁. Decrement the counter.", "result": "shift A Q Q₋₁"},
+      {"say": "Repeat until the counter is 0. The 16-bit product is A followed by Q.", "result": "product = A Q"},
+      {"say": "The block diagram is: M register and A register into an adder/subtractor whose output goes back to A; A, Q and Q₋₁ chained as one shift register; a small control unit reading Q₀ Q₋₁ and the counter.", "result": "diagram"}
+    ], answer: "the register scheme above; the product is the 16 bits A Q", check: "The worked trace of 7 × (−3) earlier in this chapter follows exactly these steps." },
+    { type: "example", id: "l6-v4", level: "gate", title: "GATE CSE 1996, Q1.23 · the multiplier pattern that is worst for Booth's algorithm", given: "Booth's algorithm for integer multiplication gives the worst performance when the multiplier pattern is\nA) 101010…1010   B) 100000…0001   C) 111111…1111   D) 011111…1110", find: "The worst pattern.", steps: [
+      {"say": "Booth does one add or subtract at every place where a bit differs from the bit to its right (with an extra 0 to the right of the last bit), and nothing inside a block of equal bits.", "result": "ops = number of bit changes"},
+      {"say": "101010…10 changes at every place: about n operations, the maximum.", "result": "A: about n"},
+      {"say": "100000…01 changes 3 times; 111…1 changes once (a single subtraction at the start); 011…10 changes twice.", "result": "B: 3, C: 1, D: 2"}
+    ], answer: "A", check: "A count for 16-bit patterns gave 15, 3, 1 and 2 operations." },
+    { type: "example", id: "l6-v5", level: "gate", title: "GATE CSE 1999, Q1.20 · Booth's coding of −57 in 8 bits", given: "Booth's coding in 8 bits for the decimal number −57 is\nA) 0 −1 0 0 +1 0 0 0   B) 0 −1 0 0 +1 0 0 −1   (options C and D are garbled in the volume's print and are not needed to decide)", find: "The recoded digits.", steps: [
+      {"say": "−57 in 8 bits: 57 = 00111001, flip to 11000110 and add 1: 11000111.", "result": "11000111"},
+      {"say": "For each place the digit is (bit to the right) − (this bit), with 0 to the right of the last bit. The bits d₇ … d₀ of 11000111 are 1 1 0 0 0 1 1 1. Working from the right: d₀ = 0 − 1 = −1; d₁ = 1 − 1 = 0; d₂ = 1 − 1 = 0; d₃ = 1 − 0 = +1; d₄ = 0 − 0 = 0; d₅ = 0 − 0 = 0; d₆ = 0 − 1 = −1; d₇ = 1 − 1 = 0.", "result": "digits found"},
+      {"say": "Digits d₇ … d₀ are 0, −1, 0, 0, +1, 0, 0, −1.", "result": "0 −1 0 0 +1 0 0 −1"},
+      {"say": "Check the value: −64 + 8 − 1 = −57.", "result": "−57"}
+    ], answer: "B", check: "The recoding of the same number appears in the next question with the options written differently." },
+    { type: "example", id: "l6-v6", level: "gate", title: "GATE IT 2005, Q8 · the multiplier −57 recoded by Booth's algorithm", given: "Using Booth's algorithm for multiplication, the multiplier −57 will be recoded as\nA) 0 −1 0 0 1 0 0 −1   B) 1 1 0 0 0 1 1 1   C) 0 −1 0 0 1 0 0 0   D) 0 1 0 0 −1 0 0 1", find: "The recoded multiplier.", steps: [
+      {"say": "−57 = 11000111 in 8 bits (the same pattern as the question before).", "result": "11000111"},
+      {"say": "Digits d₇ … d₀ = 0, −1, 0, 0, +1, 0, 0, −1.", "result": "0 −1 0 0 1 0 0 −1"},
+      {"say": "Option B is the ordinary binary pattern, not a Booth recoding.", "result": "A"}
+    ], answer: "A", check: "A program recoded −57 and summed the digits times powers of two to get −57." },
+    { type: "example", id: "l6-v7", level: "gate", title: "GATE IT 2006, Q38 · partial products of bit-pair recoding", given: "Multiplying Y by X = xₙ₋₁ … x₀ with bit-pair recoding, the partial product for each row of (xᵢ₊₁, xᵢ, xᵢ₋₁) is: row 1 (000) 0, row 2 (001) Y, row 3 (010) Y, row 4 (011) 2Y, row 5 (100) ?, row 6 (101) −Y, row 7 (110) −Y, row 8 (111) ?. The partial products for rows 5 and 8 are\nA) 2Y and Y   B) −2Y and 2Y   C) −2Y and 0   D) 0 and Y", find: "Rows 5 and 8.", steps: [
+      {"say": "The multiple of Y is −2·xᵢ₊₁ + xᵢ + xᵢ₋₁: the top bit counts with weight −2, the other two with weight +1 each.", "result": "−2 a + b + c"},
+      {"say": "Row 5: 1, 0, 0 gives −2. Row 8: 1, 1, 1 gives −2 + 1 + 1 = 0.", "result": "−2Y and 0"},
+      {"say": "Check the rows the table gives: row 4 (0, 1, 1) gives 2, row 6 (1, 0, 1) gives −1, row 7 (1, 1, 0) gives −1. All agree.", "result": "consistent"}
+    ], answer: "C", check: "A program computed all eight multiples from the rule and matched the table." },
+    { type: "example", id: "l6-v8", level: "gate", title: "GATE IT 2008, Q42 · counting Booth operations on a long multiplier", given: "The multiplicand is 0101 1010 1110 1110 and the multiplier is 0111 0111 1011 1101 (16 bits each). How many additions and subtractions are required by Booth's algorithm?\nA) 6   B) 8   C) 10   D) 12", find: "The number of operations.", steps: [
+      {"say": "Only the multiplier matters. Write it with a 0 to its right: 0111 0111 1011 1101 0.", "result": "0111011110111101|0"},
+      {"say": "Count the places where a bit differs from the bit on its right. Reading left to right: 0|1 (change 1), 1|0 (2), 0|1 (3), 1|0 (4), 0|1 (5), 1|0 (6), 0|1 (7), 1|0 (the last 1 and the extra 0: 8).", "result": "8 changes"},
+      {"say": "Each change is one add or subtract.", "result": "8"}
+    ], answer: "B", check: "A program counted the changes and printed 8." },
     { type: "practice", links: [{ label: "Real GATE questions on floating point", sub: "Digital Logic", href: "/topics/digital-logic" }, { label: "Previous-year patterns", sub: "the last chapter", href: "/study/computer-arithmetic" }] },
     { type: "links", prereq: ["Number representation (L1)", "Combinational circuits (L4): adders"], usedIn: ["Computer Organisation: the ALU and floating-point unit"], cross: ["Programming in C: float and double"] },
   ],
