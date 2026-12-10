@@ -4,7 +4,7 @@
  * Interview kit: the things every candidate needs that are not a chapter. Your own answers are kept on this device:
  * a "tell me about yourself" builder, STAR stories, smart questions to ask the interviewer, and the day-of checklist.
  */
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Check, Plus, Trash2 } from "lucide-react";
@@ -37,9 +37,15 @@ function Kit() {
   const sp = useSearchParams(), router = useRouter();
   const tab = (TABS.find((t) => t.id === sp.get("tab"))?.id ?? "intro") as Tab;
   const [st, setSt] = useState<Store>(EMPTY);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- the kit is kept on this device and read once after mount
-  useEffect(() => { setSt(load()); }, []);
-  const save = (n: Store) => { setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* private mode */ } };
+  useEffect(() => {
+    const local = load();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the kit is kept on this device and read once after mount
+    setSt(local);
+    // the account copy wins when it exists; until migration 0074 is applied the kit stays on this device
+    void fetch("/api/interview/kit", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d: { data: Partial<Store> | null } | null) => { if (d?.data) { const m = { ...EMPTY, ...d.data }; setSt(m); try { localStorage.setItem(KEY, JSON.stringify(m)); } catch { /* private mode */ } } else if (d && Object.keys(local.intro).length + local.stories.length > 0) void fetch("/api/interview/kit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: local }) }); });
+  }, []);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const save = (n: Store) => { setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* private mode */ } clearTimeout(timer.current); timer.current = setTimeout(() => { void fetch("/api/interview/kit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: n }) }).catch(() => {}); }, 900); };
   const intro = INTRO.map((i) => st.intro[i.k]?.trim()).filter(Boolean).join(" ");
   const box = "w-full resize-y rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] p-3 text-[15px] leading-relaxed outline-none focus:border-[var(--ink)]";
   return (
@@ -47,7 +53,7 @@ function Kit() {
       <section className="card-pastel p-6 sm:p-8" data-tint="lilac" aria-label="Interview kit">
         <span className="section-label">Interview kit</span>
         <h1 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl">The parts of an interview that are not in a book.</h1>
-        <p className="mt-2 max-w-2xl text-[var(--text-secondary)]">Write your answers once, here. They stay on this device and are ready for the day.</p>
+        <p className="mt-2 max-w-2xl text-[var(--text-secondary)]">Write your answers once, here. They are saved on this device, and in your account once account sync is switched on.</p>
         <ul className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Kit pages">{TABS.map((t) => <li key={t.id}><button type="button" role="tab" aria-selected={tab === t.id} onClick={() => router.replace(`/interview/kit?tab=${t.id}`)} className={`rounded-full border px-4 py-1.5 text-sm font-bold ${tab === t.id ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--background)]" : "border-[var(--border)] bg-[var(--surface)]"}`}>{t.label}</button></li>)}</ul>
       </section>
 

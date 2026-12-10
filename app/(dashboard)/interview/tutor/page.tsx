@@ -13,6 +13,18 @@ import { TRACKS, bookIdOf } from "@/lib/interview/tracks";
 
 type Q = { id: string; book: string; bookTitle: string; ch: string; question: string };
 type Res = { score: number; verdict: string; good: string[]; missing: string[]; better: string };
+const BEHAVIOURAL = [
+  "Tell me about a time you fixed a bug that nobody else could find.", "Describe a disagreement with a teammate and how it ended.", "Tell me about a deadline you almost missed. What did you do?",
+  "Describe something you learned very fast to finish a task.", "Tell me about a mistake you made at work or in a project and what you changed afterwards.", "Describe a time you took the lead without being asked.",
+  "Tell me about feedback that was hard to hear. What did you do with it?", "Describe a time you had to explain something technical to a non-technical person.", "Tell me about a project you are proud of and your exact part in it.",
+  "Describe a time you had too much to do. How did you choose what to do first?",
+];
+const HR = [
+  "Tell me about yourself.", "Why do you want to join this company?", "Why are you leaving your current job, or why are you looking now?", "What are your strengths and one weakness?",
+  "Where do you see yourself in five years?", "Why should we hire you over other candidates?", "What salary do you expect, and how did you decide that number?", "Do you have any questions for us?",
+  "How do you handle pressure or a very tight deadline?", "Are you willing to relocate or work in shifts?",
+];
+const ROUNDS = [{ label: "Technical: questions from your books", value: "tech" }, { label: "Behavioural: STAR answers", value: "behavioural" }, { label: "HR round", value: "hr" }];
 const HIST_KEY = "renyxera_iv_mock_history";
 type Past = { at: string; track: string; n: number; avg: number; pass: number; secs: number };
 const readPast = (): Past[] => { try { return JSON.parse(localStorage.getItem(HIST_KEY) ?? "[]") as Past[]; } catch { return []; } };
@@ -21,6 +33,8 @@ const norm = (s: string) => s.toLowerCase().replace(/^\d+[_\s-]*/, "").replace(/
 function Mock({ initialTrack }: { initialTrack: string }) {
   const { docs } = useIvLibrary();
   const [track, setTrack] = useState(initialTrack);
+  const [round, setRound] = useState("tech");
+  const [usedOpen, setUsedOpen] = useState<string[]>([]);
   const [q, setQ] = useState<Q | null>(null);
   const [answer, setAnswer] = useState("");
   const [res, setRes] = useState<Res | null>(null);
@@ -49,6 +63,10 @@ function Mock({ initialTrack }: { initialTrack: string }) {
 
   const next = async () => {
     setBusy(true); setRes(null); setAnswer(""); setErr("");
+    if (round !== "tech") {
+      const pool = (round === "hr" ? HR : BEHAVIOURAL); const fresh = pool.filter((x) => !usedOpen.includes(x)); const pick = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length ? fresh.length : pool.length))];
+      setUsedOpen((u) => [...u, pick]); setQ({ id: `open-${round}`, book: "", bookTitle: round === "hr" ? "HR round" : "Behavioural round", ch: "", question: pick }); setBusy(false); return;
+    }
     const books = track === "all" ? undefined : TRACKS.find((t) => t.id === track)?.books.join(",");
     try {
       const r = await fetch("/api/interview/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "mock_next", track: books }) });
@@ -60,7 +78,7 @@ function Mock({ initialTrack }: { initialTrack: string }) {
     if (!q || !answer.trim()) return;
     setBusy(true); setErr("");
     try {
-      const r = await fetch("/api/interview/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "mock_score", cardId: q.id, answer }) });
+      const r = await fetch("/api/interview/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(round === "tech" ? { mode: "mock_score", cardId: q.id, answer } : { mode: "mock_open", track: round, text: q.question, answer }) });
       const d = (await r.json()) as Res & { error?: string };
       if (d.error) setErr(d.error); else { setRes(d); setLog((l) => [...l, d.score]); setTimes((x) => [...x, secs]); if (d.missing?.length) setMisses((x) => [...x, { q: q.question, m: d.missing }]); }
     } catch { setErr("Could not reach the server."); } finally { setBusy(false); }
@@ -91,10 +109,11 @@ function Mock({ initialTrack }: { initialTrack: string }) {
           <section className="card-pastel p-6 sm:p-8" data-tint="mint">
             <span className="section-label"><Target className="h-3.5 w-3.5" /> Mock interview</span>
             <h2 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-primary)]">Answer like it is the real thing.</h2>
-            <p className="mt-2 max-w-xl text-[var(--text-secondary)]">You get a real interview question from your books. Type the answer you would say. The tutor scores it from 0 to 10 against the book&apos;s model answer, tells you what you missed, and adds misses to your fix list.</p>
+            <p className="mt-2 max-w-xl text-[var(--text-secondary)]">Pick a round: technical questions from your books, behavioural (STAR) or HR. Type the answer you would say. The tutor scores it from 0 to 10, tells you what you missed, and adds misses to your fix list.</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <CustomDropdown className="w-56" value={total} onChange={setTotal} options={[{ label: "5-question mock", value: "5" }, { label: "10-question mock", value: "10" }, { label: "One at a time", value: "1" }]} />
-              <CustomDropdown className="w-72" value={track} onChange={setTrack} options={[{ label: "All tracks", value: "all" }, ...TRACKS.map((t) => ({ label: t.title, value: t.id }))]} />
+              <CustomDropdown className="w-72" value={round} onChange={(v) => { setRound(v); setUsedOpen([]); }} options={ROUNDS} />
+              {round === "tech" && <CustomDropdown className="w-72" value={track} onChange={setTrack} options={[{ label: "All tracks", value: "all" }, ...TRACKS.map((t) => ({ label: t.title, value: t.id }))]} />}
               <button type="button" onClick={() => void next()} disabled={busy} className="btn-main">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}Ask me a question</button>
             </div>
             {err && <p className="mt-3 text-sm font-bold text-rose-600">{err}</p>}
