@@ -657,3 +657,5 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] Compiler, Linear Algebra, Calculus, Probability, 4 aptitude books deep passes + PYQ indexes
 - [x] Short Notes feature strategy and design doc (no UI yet)
 - [ ] Review first-pass chapter tags; textbook OCR pass
+- [ ] Flagship chapter per book (plan: docs/study-materials/v3/FLAGSHIP-PLAN-2026-12-10.md); Digital Logic flagship largely done
+- [ ] Flagships in order: OS virtual memory, Algorithms 1, Discrete 2, Compiler 2, Databases 4, COA 5, Networks 2, TOC 6, Probability 1, Linear Algebra 3, Calculus 1, 4 aptitude
