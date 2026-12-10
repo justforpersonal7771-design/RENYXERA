@@ -36,3 +36,12 @@ The owner's call: one highest-weight chapter per book first, at full depth, with
 ## Work order
 
 OS virtual memory, Algorithms 1, Discrete Maths 2, Compiler 2, Databases 4, COA 5, Networks 2, TOC 6, Probability 1, Linear Algebra 3, Calculus 1, then the four aptitude books.
+
+## Progress (10 Dec 2026)
+
+| Flagship | Done | Still open |
+|---|---|---|
+| OS virtual memory (s6) | Frame sequences for FIFO, LRU, OPT, Clock and Belady (verified, five browser-checked: FIFO, LRU, OPT; Clock and Belady not yet). 63 Volume questions worked (page replacement 29, virtual memory 34) on top of 7 already in the chapter. | Browser check of Clock and Belady; EAT and working-set frames; six Volume questions left out on purpose (1994-1.21 and 1999-2.11 keys conflict with the analysis; 1989-2-iv, 1990-1-v blanks; 2020-53 is s6-e2; 1990-7-b kept). |
+| Algorithms ch1 (a1) | Three recursion-tree frame sequences (master theorem cases). Asymptotic notations 20, recurrences 33 plus recursion 4, identify-function 40, time complexity 28 worked (all checked by script; Volume answer keys read from the key pages and compared). | Browser check of a1-f4 to a1-f6; the textbook-depth rewrite of the prose. |
+
+Notes: the Volume PDFs DO carry answer keys on their last pages (text layer), parsed into a lookup for cross-checks. Where the printed key disagreed with recomputation the example says so (2003-78 EAT model, 2007-15 comparisons, 2008-78/79 x5, 1999-2.21 P-V, 2000-1.15 print garbled).
