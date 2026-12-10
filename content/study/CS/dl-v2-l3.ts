@@ -170,6 +170,11 @@ int main(void) {
     { t: "ex", id: "l3-e9" },
     { t: "trap", i: 1 },
 
+    { t: "h2", text: "More GATE questions: prime implicants and NOR gates" },
+    { t: "p", text: "Two counting questions from the topic-wise volumes: how many prime implicants, and the fewest NOR gates." },
+    { t: "ex", id: "l3-v1" },
+    { t: "ex", id: "l3-v2" },
+
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["K-map: Gray-code order 00 01 11 10; neighbours differ in one variable; edges wrap; a group of 2ᵏ cells drops k variables.", "Cover all 1s with the fewest, largest groups. Prime implicant = a group that cannot grow; essential = covers some 1 that nothing else covers.", "Don't cares may be used as 1 or 0 to enlarge groups; they need not be covered.", "To test options: find the minimal cover, then check each option for a missed 1, a covered 0, and the term and literal count.", "Minimal POS: group the 0s, read F′ as a sum of products, complement by De Morgan.", "Tabular method: group by number of ones, combine pairs differing in one bit, unticked terms are primes, then a prime chart.", "SOP = two levels of NAND, POS = two levels of NOR; XNOR(b, d) takes 3 NOR gates when complements are free."] },
     { t: "gate" },
@@ -254,6 +259,17 @@ A) A' + B' + C' + D'   B) B'   C) A'B' + AB   D) A'`, find: "The minimal SOP.", 
       { id: "l3c7", kind: "MCQ", marks: 2, q: "The minimal product-of-sums form of a function is read from its K-map by grouping", options: ["the 1s", "the 0s", "the don't cares", "all cells"], answer: "B", solution: "A POS is read from the zeros." },
       { id: "l3c8", kind: "NAT", marks: 2, q: "How many 2-input NAND gates does a two-level NAND implementation of f = ab + cd need (complements not needed)?", answer: "3", solution: "A NAND for ab, a NAND for cd, and a final NAND of the two." },
     ] },
+    { type: "example", id: "l3-v1", level: "gate", title: "GATE CSE 2015 Set 3, Q43 · the number of prime implicants", given: "The total number of prime implicants of f(w, x, y, z) = Σ(0, 2, 4, 5, 6, 10) is ______.", find: "The count.", steps: [
+      {"say": "Place the six ones on a 4 × 4 map. 0, 2, 4, 6 are the four cells with w = 0 and z = 0 (a column of four, using wrap-around): the group w̄z̄.", "result": "w̄z̄"},
+      {"say": "4 and 5 differ only in z, and both have w = 0, x = 1, y = 0: the pair w̄xȳ.", "result": "w̄xȳ"},
+      {"say": "2 and 10 differ only in w, and both have x = 0, y = 1, z = 0: the pair x̄yz̄.", "result": "x̄yz̄"},
+      {"say": "None of these three can be enlarged: each next step would need a cell that is zero. So there are three prime implicants.", "result": "3"}
+    ], answer: "3", check: "A program listed every group of ones that cannot be enlarged and found exactly these three." },
+    { type: "example", id: "l3-v2", level: "gate", title: "GATE CSE 2019, Q50 · the fewest NOR gates for a four-variable function", given: "What is the minimum number of 2-input NOR gates required to implement the 4-variable function f = Σ(0, 2, 5, 7, 8, 10, 13, 15)? Assume all inputs and their complements are available.", find: "The number of gates.", steps: [
+      {"say": "Write the ones as bits abcd: 0000, 0010, 1000, 1010 have b = 0 and d = 0; 0101, 0111, 1101, 1111 have b = 1 and d = 1. So f is 1 exactly when b = d.", "result": "f = b d + b′d′ = XNOR(b, d)"},
+      {"say": "XNOR = (b + d′)(b′ + d). A NOR complements a sum, so g₁ = NOR(b, d′) = (b + d′)′ and g₂ = NOR(b′, d) = (b′ + d)′. A third NOR gives (g₁ + g₂)′ = (b + d′)(b′ + d).", "result": "f = NOR( NOR(b, d′), NOR(b′, d) )"},
+      {"say": "Two gates are not enough: a program tried every one-gate circuit and every two-gate circuit (one gate feeding another) on the eight literals, and none gives f.", "result": "minimum is 3"}
+    ], answer: "3", check: "The three-gate circuit was checked on all 16 inputs." },
     { type: "practice", links: [{ label: "Real GATE questions on minimisation", sub: "Digital Logic", href: "/topics/digital-logic" }, { label: "Combinational circuits", sub: "the next chapter", href: "/study/combinational" }] },
     { type: "links", prereq: ["Gates and Boolean algebra (L2)"], usedIn: ["Combinational circuits (L4)", "Sequential circuits (L5): flip-flop inputs"], cross: ["Computer Organisation: control unit design"] },
   ],

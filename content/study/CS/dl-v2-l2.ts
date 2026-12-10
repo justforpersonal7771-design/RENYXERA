@@ -154,6 +154,13 @@ int main(void) {
     { t: "ex", id: "l2-v3" },
     { t: "ex", id: "l2-v4" },
 
+    { t: "h2", text: "More GATE questions: canonical forms and gate circuits" },
+    { t: "p", text: "Four questions that mix minterm lists with gates and with product-of-maxterms form. Work in minterm sets: AND is the common part, OR is the union." },
+    { t: "ex", id: "l2-v5" },
+    { t: "ex", id: "l2-v6" },
+    { t: "ex", id: "l2-v7" },
+    { t: "ex", id: "l2-v8" },
+
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["Gates: AND, OR, NOT, NAND, NOR, XOR (0 1 1 0), XNOR (1 0 0 1). Equivalence = same truth table.", "Complement law: a · a′ = 0 and a + a′ = 1; null law: a + 1 = 1, a · 0 = 0; idempotent: a · a = a.", "De Morgan: complement every variable and swap AND with OR. Absorption: a + ab = a. Consensus: ab + āc + bc = ab + āc.", "XOR: associative; a ⊕ b̄ = (a ⊕ b)′; ā ⊕ b̄ = a ⊕ b; x + y = x ⊕ y only when xy = 0.", "Σ and Π lists are complementary within 0..2ⁿ − 1; the complement of Σ is the missing minterms; Σ(3, 5, 6, 7) = XY + YZ + XZ (majority) = Π(0, 1, 2, 4).", "NAND alone or NOR alone can build any function.", "When unsure, write the truth table: at most 8 rows for 3 variables, 16 for 4."] },
     { t: "gate" },
@@ -270,6 +277,27 @@ C) X(a, b, X(a, c, d)) = X(a, b, a) AND X(c, d, c)   D) X(a, b, c) = X(a, X(a, b
       {"say": "A is 0 only for 000 and 111, so it is 1 for 011, which has two ones: not parity. B has the same kind of mismatch.", "result": "A and B are wrong"},
       {"say": "C: ABC gives 111. Ā(B ⊕ C) gives 001 and 010. B̄(A ⊕ C) gives 100 and 001; with 001 counted twice the union is 001, 010, 100, 111.", "result": "{1, 2, 4, 7}"}
     ], answer: "C", check: "A program tested all eight inputs; only C matches the parity function." },
+    { type: "example", id: "l2-v5", level: "gate", title: "GATE CSE 2002, Q2-1 · find the third function in a NAND circuit", given: "Two NAND gates: the first takes f₁ and f₂; its output and the complement of f₃ go into the second, whose output is f. Given f₁ = Σ(0, 1, 3, 5), f₂ = Σ(6, 7) and f = Σ(1, 4, 5), f₃ is\nA) Σ(1, 4, 5)   B) Σ(6, 7)   C) Σ(0, 1, 3, 5)   D) none of the above", find: "The minterms of f₃.", steps: [
+      {"say": "The second NAND gives f = (g · f̄₃)′ where g = (f₁f₂)′. By De Morgan f = g′ + f₃ = f₁f₂ + f₃.", "result": "f = f₁ f₂ + f₃"},
+      {"say": "f₁ and f₂ have no minterm in common (Σ(0, 1, 3, 5) and Σ(6, 7)), so f₁f₂ = 0.", "result": "f₁ f₂ = ∅"},
+      {"say": "So f = f₃ and f₃ = Σ(1, 4, 5).", "result": "A"}
+    ], answer: "A", check: "A program rebuilt f from f₁, f₂ and the answer: Σ(1, 4, 5)." },
+    { type: "example", id: "l2-v6", level: "gate", title: "GATE CSE 2008, Q8 · find f₂ from an AND-OR circuit", given: "f = f₁f₂ + f₃ (an AND gate on f₁ and f₂, then an OR with f₃). Given f₁ = Σm(4, 5, 6, 7, 8), f₃ = Σm(1, 6, 15) and f = Σm(1, 6, 8, 15), f₂ is\nA) Σm(4, 6)   B) Σm(4, 8)   C) Σm(6, 8)   D) Σm(4, 6, 8)", find: "The minterms of f₂.", steps: [
+      {"say": "f has 8, but f₃ does not. So 8 must come from f₁f₂: 8 is in f₁, so f₂ must contain 8.", "result": "8 ∈ f₂"},
+      {"say": "f has no 4, and 4 is in f₁. If f₂ contained 4, f₁f₂ would put 4 into f. So 4 ∉ f₂. The same argument for 5 and 7 (in f₁, not in f) says they are not in f₂ either.", "result": "4 ∉ f₂"},
+      {"say": "6 may be in f₂ or not: it is in f anyway through f₃. Of the options only Σm(6, 8) contains 8 and not 4.", "result": "C"}
+    ], answer: "C", check: "A program tried all four options in f₁f₂ + f₃: only C gives Σm(1, 6, 8, 15)." },
+    { type: "example", id: "l2-v7", level: "gate", title: "GATE CSE 2010, Q6 · minterm expansion of a sum of products", given: "The minterm expansion of f(P, Q, R) = PQ + QR̄ + PR̄ is\nA) m₂ + m₄ + m₆ + m₇   B) m₀ + m₁ + m₃ + m₅\nC) m₀ + m₁ + m₆ + m₇   D) m₂ + m₃ + m₄ + m₅", find: "The list of minterms.", steps: [
+      {"say": "With P as the top bit: PQ covers 110 and 111 (minterms 6, 7).", "result": "6, 7"},
+      {"say": "QR̄ covers 010 and 110 (2, 6).", "result": "2, 6"},
+      {"say": "PR̄ covers 100 and 110 (4, 6).", "result": "4, 6"},
+      {"say": "The union is {2, 4, 6, 7}.", "result": "m₂ + m₄ + m₆ + m₇"}
+    ], answer: "A", check: "Counting by hand: 6 is covered three times, which is fine in a sum." },
+    { type: "example", id: "l2-v8", level: "gate", title: "GATE CSE 2015 Set 3, Q44 · four statements about F = P′ + QR", given: "F = P′ + QR, with P′ the complement of P. (S1) F = Σ(4, 5, 6)  (S2) F = Σ(0, 1, 2, 3, 7)  (S3) F = Π(4, 5, 6)  (S4) F = Π(0, 1, 2, 3, 7). Which is true?\nA) S1 false, S2 true, S3 true, S4 false   B) S1 true, S2 false, S3 false, S4 true\nC) S1 false, S2 false, S3 true, S4 true   D) S1 true, S2 true, S3 false, S4 false", find: "The truth of each statement.", steps: [
+      {"say": "P′ is 1 when P = 0: minterms 0, 1, 2, 3. QR is 1 when Q = R = 1: minterms 3, 7. So F = Σ(0, 1, 2, 3, 7).", "result": "S2 true, S1 false"},
+      {"say": "The zeros of F are the other minterms: 4, 5, 6. A product of maxterms lists the zeros, so F = Π(4, 5, 6).", "result": "S3 true"},
+      {"say": "S4 would list the ones as maxterms, which is the complement of F.", "result": "S4 false"}
+    ], answer: "A", check: "A program listed the ones and zeros of F: ones 0, 1, 2, 3, 7; zeros 4, 5, 6." },
     { type: "practice", links: [{ label: "Real GATE questions on Boolean algebra", sub: "Digital Logic", href: "/topics/digital-logic" }, { label: "Minimisation: K-maps", sub: "the next chapter", href: "/study/minimisation" }] },
     { type: "links", prereq: ["Number representation (L1)"], usedIn: ["Minimisation (L3)", "Combinational circuits (L4)", "Sequential circuits (L5)"], cross: ["Discrete Mathematics: propositional logic"] },
   ],
