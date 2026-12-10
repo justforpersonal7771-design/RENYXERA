@@ -161,6 +161,25 @@ int main(void) {
     { t: "ex", id: "l2-v7" },
     { t: "ex", id: "l2-v8" },
 
+    { t: "h2", text: "More GATE questions: Boolean algebra, part one" },
+    { t: "p", text: "Sixteen questions from the topic-wise volumes, from counting functions to solving systems of Boolean equations. Where an option is a long expression, test it on a few inputs before simplifying." },
+    { t: "ex", id: "l2-v9" },
+    { t: "ex", id: "l2-v10" },
+    { t: "ex", id: "l2-v11" },
+    { t: "ex", id: "l2-v12" },
+    { t: "ex", id: "l2-v13" },
+    { t: "ex", id: "l2-v14" },
+    { t: "ex", id: "l2-v15" },
+    { t: "ex", id: "l2-v16" },
+    { t: "ex", id: "l2-v17" },
+    { t: "ex", id: "l2-v18" },
+    { t: "ex", id: "l2-v19" },
+    { t: "ex", id: "l2-v20" },
+    { t: "ex", id: "l2-v21" },
+    { t: "ex", id: "l2-v22" },
+    { t: "ex", id: "l2-v23" },
+    { t: "ex", id: "l2-v24" },
+
     { t: "h2", text: "Chapter summary" },
     { t: "ul", items: ["Gates: AND, OR, NOT, NAND, NOR, XOR (0 1 1 0), XNOR (1 0 0 1). Equivalence = same truth table.", "Complement law: a · a′ = 0 and a + a′ = 1; null law: a + 1 = 1, a · 0 = 0; idempotent: a · a = a.", "De Morgan: complement every variable and swap AND with OR. Absorption: a + ab = a. Consensus: ab + āc + bc = ab + āc.", "XOR: associative; a ⊕ b̄ = (a ⊕ b)′; ā ⊕ b̄ = a ⊕ b; x + y = x ⊕ y only when xy = 0.", "Σ and Π lists are complementary within 0..2ⁿ − 1; the complement of Σ is the missing minterms; Σ(3, 5, 6, 7) = XY + YZ + XZ (majority) = Π(0, 1, 2, 4).", "NAND alone or NOR alone can build any function.", "When unsure, write the truth table: at most 8 rows for 3 variables, 16 for 4."] },
     { t: "gate" },
@@ -298,6 +317,78 @@ C) X(a, b, X(a, c, d)) = X(a, b, a) AND X(c, d, c)   D) X(a, b, c) = X(a, X(a, b
       {"say": "The zeros of F are the other minterms: 4, 5, 6. A product of maxterms lists the zeros, so F = Π(4, 5, 6).", "result": "S3 true"},
       {"say": "S4 would list the ones as maxterms, which is the complement of F.", "result": "S4 false"}
     ], answer: "A", check: "A program listed the ones and zeros of F: ones 0, 1, 2, 3, 7; zeros 4, 5, 6." },
+    { type: "example", id: "l2-v9", level: "gate", title: "GATE CSE 1987, Q1-II · how many Boolean functions of four variables", given: "The total number of Boolean functions which can be realised with four variables is\nA) 4   B) 17   C) 256   D) 65,536", find: "The count.", steps: [
+      {"say": "Four variables give 2⁴ = 16 input rows.", "result": "16 rows"},
+      {"say": "A function chooses 0 or 1 for each row independently: 2¹⁶ = 65,536.", "result": "65,536"}
+    ], answer: "D", check: "For n variables the count is 2 to the power 2ⁿ: 4, 16, 256, 65,536 for n = 1, 2, 3, 4." },
+    { type: "example", id: "l2-v10", level: "gate", title: "GATE CSE 1987, Q12-a · A ⊕ B ⊕ A", given: "The Boolean expression A ⊕ B ⊕ A is equivalent to\nA) AB + ĀB̄   B) ĀB + AB̄   C) B   D) Ā", find: "The simpler form.", steps: [
+      {"say": "XOR is commutative and associative, so A ⊕ B ⊕ A = (A ⊕ A) ⊕ B.", "result": "regroup"},
+      {"say": "A ⊕ A = 0, and 0 ⊕ B = B.", "result": "B"}
+    ], answer: "C", check: "All four input rows give B." },
+    { type: "example", id: "l2-v11", level: "gate", title: "GATE CSE 1988, Q2-iii · if A ∗ B = 1 then A = B", given: "Let x ∗ y = x̄ȳ + xy and C = A ∗ B. If C = 1, prove that A = B.", find: "The proof.", steps: [
+      {"say": "x̄ȳ + xy is 1 only when x and y are equal: either both 0 (x̄ȳ = 1) or both 1 (xy = 1). When x and y differ, both terms are 0.", "result": "∗ is XNOR"},
+      {"say": "So C = 1 means A and B are both 0 or both 1, which is A = B.", "result": "A = B"}
+    ], answer: "A = B (the operation ∗ is equality, XNOR)" },
+    { type: "example", id: "l2-v12", level: "gate", title: "GATE CSE 1989, Q4-x · counting neutral switching functions", given: "A switching function is neutral if the number of input combinations for which it is 1 equals the number for which it is 0. Count the neutral functions of n variables.", find: "The count in terms of n.", steps: [
+      {"say": "There are 2ⁿ input rows, so a neutral function has exactly 2ⁿ / 2 = 2ⁿ⁻¹ ones.", "result": "2ⁿ⁻¹ ones among 2ⁿ rows"},
+      {"say": "Choose which of the 2ⁿ rows are the ones: C(2ⁿ, 2ⁿ⁻¹) ways.", "result": "C(2ⁿ, 2ⁿ⁻¹)"}
+    ], answer: "C(2ⁿ, 2ⁿ⁻¹) = (2ⁿ)! / ((2ⁿ⁻¹)!)²", check: "For n = 1, 2, 3 this is 2, 6, 70; a program counted the functions directly and got the same numbers." },
+    { type: "example", id: "l2-v13", level: "gate", title: "GATE CSE 1989, Q5-a · solve four Boolean equations", given: "Find the Boolean values A, B, C that satisfy A + B = 1, AC = BC, A + C = 1 and AB = 0.", find: "A, B and C.", steps: [
+      {"say": "AB = 0 together with A + B = 1 means exactly one of A and B is 1.", "result": "A ≠ B"},
+      {"say": "Try A = 0, B = 1. Then A + C = 1 forces C = 1, and AC = 0 but BC = 1: the equation AC = BC fails.", "result": "A = 0 does not work"},
+      {"say": "Try A = 1, B = 0. A + C = 1 holds for any C. AC = C and BC = 0, so C must be 0.", "result": "A = 1, B = 0, C = 0"}
+    ], answer: "A = 1, B = 0, C = 0", check: "A program tried all 8 inputs: this is the only solution." },
+    { type: "example", id: "l2-v14", level: "gate", title: "GATE CSE 1992, Q02-i · commutative but not associative", given: "The operation which is commutative but not associative is\nA) AND   B) OR   C) EX-OR   D) NAND", find: "The operation.", steps: [
+      {"say": "AND, OR and EX-OR are all commutative and associative.", "result": "A, B, C are both"},
+      {"say": "NAND is commutative, but (x NAND y) NAND z differs from x NAND (y NAND z): for x = 0, y = 0, z = 1 the left side is 1 NAND 1 = 0 and the right side is 0 NAND 1 = 1.", "result": "D"}
+    ], answer: "D", check: "A program tested all inputs: only NAND is commutative and not associative. The same question appears as GATE 1998 Q2.8." },
+    { type: "example", id: "l2-v15", level: "gate", title: "GATE CSE 1994, Q4 · a ∗ operation and two equations", given: "A ∗ B = AB + ĀB̄ and C = A ∗ B. (A) Fill in: (i) A ∗ A = ____ (ii) C ∗ A = ____. (B) Solve AB + ĀC = 1 and AC + B = 0 for A, B and C.", find: "The blanks and the solution.", steps: [
+      {"say": "A ∗ B is 1 when A = B (XNOR). (i) A ∗ A = 1 always.", "result": "(i) 1"},
+      {"say": "(ii) C = A ∗ B. Then C ∗ A = (A ∗ B) ∗ A. XNOR is associative and commutative, and A ∗ A = 1 is the identity element, so this is B.", "result": "(ii) B"},
+      {"say": "(B) AC + B = 0 forces B = 0 and AC = 0. Then AB + ĀC = ĀC = 1 forces A = 0 and C = 1. AC = 0 holds.", "result": "A = 0, B = 0, C = 1"}
+    ], answer: "(i) 1, (ii) B; A = 0, B = 0, C = 1", check: "Checked by a program over all inputs." },
+    { type: "example", id: "l2-v16", level: "gate", title: "GATE CSE 1995, Q2.5 · four simultaneous equations", given: "Which values of A, B, C, D satisfy Ā + AB = 0, AB = AC and AB + AC̄ + CD = C̄D?\nA) A = 1, B = 0, C = 0, D = 1   B) A = 1, B = 1, C = 0, D = 0\nC) A = 1, B = 0, C = 1, D = 1   D) A = 1, B = 0, C = 0, D = 0", find: "The values.", steps: [
+      {"say": "Ā + AB = 0 means both terms are 0: Ā = 0 gives A = 1, and then AB = B = 0.", "result": "A = 1, B = 0"},
+      {"say": "AB = AC becomes 0 = C, so C = 0.", "result": "C = 0"},
+      {"say": "The third equation with A = 1, B = 0, C = 0 reads 0 + 1 + 0 = D, so D = 1.", "result": "D = 1"}
+    ], answer: "A", check: "A program found this to be the only solution." },
+    { type: "example", id: "l2-v17", level: "gate", title: "GATE CSE 1997, Q2-1 · a value built from x̄ + y", given: "Let x ∗ y = x̄ + y and z = x ∗ y. The value of z ∗ x is\nA) x̄ + y   B) x   C) 0   D) 1", find: "The value.", steps: [
+      {"say": "z = x̄ + y. Then z ∗ x = z̄ + x.", "result": "z̄ + x"},
+      {"say": "z̄ = x ȳ, so z ∗ x = xȳ + x = x(ȳ + 1) = x.", "result": "x"}
+    ], answer: "B", check: "All four input rows of z ∗ x equal x." },
+    { type: "example", id: "l2-v18", level: "gate", title: "GATE CSE 1998, Q1.13 · XOR a bit string with itself n times", given: "What happens when a bit-string is XORed with itself n times, as in B ⊕ (B ⊕ (B ⊕ …))?\nA) complements when n is even   B) complements when n is odd   C) divides by 2ⁿ always   D) remains unchanged when n is even", find: "The effect.", steps: [
+      {"say": "Read n as the number of XOR operations, so there are n + 1 copies of B.", "result": "n + 1 copies"},
+      {"say": "A copy XORed with another copy gives 0, so pairs cancel. With n + 1 copies and n even, one copy is left over: the result is B again.", "result": "n even: B unchanged"},
+      {"say": "With n odd there are an even number of copies, so everything cancels to 0, which is not a complement either.", "result": "n odd: all zeros"}
+    ], answer: "D", check: "A program applied n XORs for n = 1 to 8: the bit returned unchanged for even n and became 0 for odd n." },
+    { type: "example", id: "l2-v19", level: "gate", title: "GATE CSE 1999, Q1.7 · which expression is not equal to x̄", given: "Which of the following expressions is not equivalent to x̄?\nA) x NAND x   B) x NOR x   C) x NAND 1   D) x NOR 1", find: "The odd one.", steps: [
+      {"say": "x NAND x = (xx)′ = x̄. x NOR x = (x + x)′ = x̄. x NAND 1 = (x · 1)′ = x̄.", "result": "A, B, C all give x̄"},
+      {"say": "x NOR 1 = (x + 1)′ = 1′ = 0 for every x.", "result": "D = 0, not x̄"}
+    ], answer: "D", check: "Joining the two inputs of a NAND or a NOR makes a NOT gate." },
+    { type: "example", id: "l2-v20", level: "gate", title: "GATE CSE 2000, Q2.10 · four equations in x, y, z, w", given: "The simultaneous equations x + y + z = 1, xy = 0, xz + w = 1 and xy + zw̄ = 0 have the following solution for x, y, z, w respectively:\nA) 0 1 0 0   B) 1 1 0 1   C) 1 0 1 1   D) 1 0 0 0", find: "The solution among the options.", steps: [
+      {"say": "Test each option in xy = 0 and xz + w = 1. Option A: xz + w = 0 + 0 = 0, fails. Option B: xy = 1, fails. Option D: xz + w = 0 + 0 = 0, fails.", "result": "A, B, D fail"},
+      {"say": "Option C: x + y + z = 1 + 0 + 1 = 1; xy = 0; xz + w = 1 + 1 = 1; xy + zw̄ = 0 + 1·0 = 0. All four hold.", "result": "C"}
+    ], answer: "C", check: "A program tried all 16 inputs: other solutions exist, but only option C appears among the choices." },
+    { type: "example", id: "l2-v21", level: "gate", title: "GATE CSE 2002, Q2-3 · f applied to x + y and z", given: "Let f(A, B) = A′ + B. The simplified expression for f(x + y, z) is\nA) x′ + z   B) xyz   C) xy′ + z   D) none of the above", find: "The simplified form.", steps: [
+      {"say": "Put A = x + y and B = z: f = (x + y)′ + z.", "result": "(x + y)′ + z"},
+      {"say": "By De Morgan (x + y)′ = x′y′, so f = x′y′ + z.", "result": "x′y′ + z"},
+      {"say": "This is not x′ + z (try x = 0, y = 1, z = 0: ours is 0, A gives 1), not xyz, and not xy′ + z.", "result": "none of A, B, C"}
+    ], answer: "D", check: "A program compared the three options with x′y′ + z on all inputs: none matches." },
+    { type: "example", id: "l2-v22", level: "gate", title: "GATE CSE 2004, Q17 · simplify x′y′ + xy + x′y", given: "A Boolean function x′y′ + xy + x′y is equivalent to\nA) x′ + y′   B) x + y   C) x + y′   D) x′ + y", find: "The simpler form.", steps: [
+      {"say": "Combine the first and third terms: x′y′ + x′y = x′(y′ + y) = x′.", "result": "x′"},
+      {"say": "Now x′ + xy. The absorption identity x′ + xy = x′ + y.", "result": "x′ + y"}
+    ], answer: "D", check: "Check x = 1, y = 0: the original is 0 + 0 + 0 = 0 and x′ + y = 0." },
+    { type: "example", id: "l2-v23", level: "gate", title: "GATE CSE 2007, Q32 · which expressions are not equal to f", given: "f(w, x, y, z) = Σ(0, 4, 5, 7, 8, 9, 13, 15). Which of P: x′y′z′ + w′xy′ + wy′z + xz, Q: w′y′z′ + wx′y′ + xz, R: w′y′z′ + wx′y′ + xyz + x′y′z, S: x′y′z′ + wx′y′ + w′y′ are NOT equivalent to f?\nA) P only   B) Q and S   C) R and S   D) S only", find: "The expressions that are not equal to f.", steps: [
+      {"say": "List the minterms of f in a K-map: 0, 4 (w′y′z′ column), 5, 7, 13, 15 (xz), 8, 9 (wx′y′).", "result": "f = w′y′z′ + wx′y′ + xz"},
+      {"say": "Q is exactly this form, so Q = f. P also gives f: its terms cover {0, 8}, {4, 5}, {9, 13} and {5, 7, 13, 15}, which together are exactly the eight minterms of f.", "result": "P, Q equal f"},
+      {"say": "R: x′y′z (0001 and 1001) puts minterm 1 into R; f has no 1. So R ≠ f. S: w′y′ covers 0, 1, 4, 5, and minterm 1 is not in f. So S ≠ f.", "result": "R and S are not equal"}
+    ], answer: "C", check: "A program built the minterm sets of P, Q, R, S: P and Q equal f; R and S do not." },
+    { type: "example", id: "l2-v24", level: "gate", title: "GATE CSE 2007, Q33 · three claims about X ∗ Y = XY + X′Y′", given: "X ∗ Y = XY + X′Y′ and Z = X ∗ Y. P: X = Y ∗ Z, Q: Y = X ∗ Z, R: X ∗ Y ∗ Z = 1. Which is true?\nA) Only P and Q are valid   B) Only Q and R are valid   C) Only P and R are valid   D) All of P, Q, R are valid", find: "Which claims hold.", steps: [
+      {"say": "X ∗ Y is 1 when X = Y (XNOR). So Z = 1 when X = Y and Z = 0 when X ≠ Y.", "result": "Z = XNOR(X, Y)"},
+      {"say": "P: Y ∗ Z = Y ∗ (X ∗ Y) = X ∗ (Y ∗ Y) = X ∗ 1 = X, using that ∗ is associative and commutative and that Y ∗ Y = 1. Valid.", "result": "P valid"},
+      {"say": "Q: by symmetry X ∗ Z = Y. Valid.", "result": "Q valid"},
+      {"say": "R: X ∗ Y ∗ Z = Z ∗ Z = 1. Valid.", "result": "R valid"}
+    ], answer: "D", check: "A program checked all four rows of X and Y: P, Q and R all hold." },
     { type: "practice", links: [{ label: "Real GATE questions on Boolean algebra", sub: "Digital Logic", href: "/topics/digital-logic" }, { label: "Minimisation: K-maps", sub: "the next chapter", href: "/study/minimisation" }] },
     { type: "links", prereq: ["Number representation (L1)"], usedIn: ["Minimisation (L3)", "Combinational circuits (L4)", "Sequential circuits (L5)"], cross: ["Discrete Mathematics: propositional logic"] },
   ],

@@ -64,6 +64,18 @@ for (const d of readdirSync(root).sort()) {
     }
   }
 }
-async function put(table, rows) { for (let i = 0; i < rows.length; i += 100) { const { error } = await db.from(table).upsert(rows.slice(i, i + 100)); if (error) { console.error(table, error.message); process.exit(1); } } console.log(table, rows.length); }
+// Docs are large (whole chapters), so they go in small batches; a timeout is retried twice.
+async function put(table, rows, size = table === "interview_docs" ? 15 : 100) {
+  for (let i = 0; i < rows.length; i += size) {
+    let error;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      ({ error } = await db.from(table).upsert(rows.slice(i, i + size)));
+      if (!error) break;
+      await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
+    }
+    if (error) { console.error(table, `rows ${i}-${i + size}:`, error.message); process.exit(1); }
+  }
+  console.log(table, rows.length);
+}
 await put("interview_docs", docs);
 await put("interview_cards", cards);
