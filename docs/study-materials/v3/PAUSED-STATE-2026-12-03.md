@@ -38,3 +38,6 @@ TOC, Networks, COA, Databases, Algorithms and Discrete Maths deep-pass docs are 
 - Digital Logic L4: carry-lookahead worked trace added (`l4-fcla`, 1011 + 0110; formula verified against addition for all 4-bit inputs and both carry-ins by `scripts/dl-cla-frames.py`); browser-checked (desktop and mobile, light and dark) through the temporary /figtest route. Remaining Digital Logic: flip-flop conversion, circuit-reading chapter, 281 worked exercises.
 
 - Digital Logic L5: flip-flop conversion section and table added (`l5-f4`, JK as T, D as T; verified by simulation in `scripts/dl-ffconv-frames.py`; browser-checked). Remaining Digital Logic: circuit-reading chapter and the 281 worked exercises.
+
+- `check:figures` now passes: added gantt and diagram samples to `lib/study/figure-samples.ts` (they were the only kinds without one). The samples are used only by the check, not rendered on a page. `chapter-check` still fails 11 C compile checks because gcc is not installed on this machine.
+- Digital Logic status: done = L3 K-map frames, L4 carry-lookahead trace, L5 Johnson counter and flip-flop conversion, L6 Booth trace. Not done = circuit-reading chapter (L4 already has a worked 'Reading a circuit of gates' section), the 281 worked exercises, a signed-in browser check. Other 13 books: not started beyond the deep-pass docs.
