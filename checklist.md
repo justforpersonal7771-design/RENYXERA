@@ -684,3 +684,9 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] Owner shares logged-in Outlyn screenshots for reference
 - [ ] Rebuild Today, Study hub, Test Centre, Mentor, Review, Analytics, Profile, Pricing screens in the new system
 - [ ] Push to main after the owner reviews
+
+## Redesign decisions (12 Dec 2026)
+- [x] Base design chosen: Swiss Poster; Hand-drawn Notebook for Study and Interview reading and tabs
+- [ ] FIRST: colour variety (several researched palettes, light and dark) for Swiss base and Notebook; owner picks
+- [ ] Then build the shell and screens in the app from docs/design/prototype4, one screen at a time
+- [ ] Push to main after the owner reviews
