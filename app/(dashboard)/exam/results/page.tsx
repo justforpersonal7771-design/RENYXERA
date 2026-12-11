@@ -427,13 +427,7 @@ export default function ResultSummaryPage() {
           <span className="hidden sm:inline">{flipped ? "Scoreboard" : "Question grid & breakdown"}</span>
         </button>
 
-        <div className="relative h-full flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] shadow-[0_20px_60px_-30px_rgba(91,33,182,0.45)] bg-gradient-to-br from-indigo-50 via-[var(--surface)] to-fuchsia-50 dark:from-indigo-950/50 dark:via-[var(--surface)] dark:to-fuchsia-950/40">
-          {/* living background shared by both faces */}
-          <motion.div aria-hidden="true" animate={{ x: [0, 60, 0], y: [0, 40, 0], scale: [1, 1.15, 1] }} transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-[radial-gradient(circle,rgb(99_102_241/0.16),transparent_65%)] pointer-events-none" />
-          <motion.div aria-hidden="true" animate={{ x: [0, -50, 0], y: [0, -30, 0], scale: [1, 1.2, 1] }} transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-48 -right-24 w-[38rem] h-[38rem] rounded-full bg-[radial-gradient(circle,rgb(217_70_239/0.13),transparent_65%)] pointer-events-none" />
-          <div aria-hidden="true" className="absolute inset-0 opacity-[0.35] dark:opacity-[0.12] pointer-events-none [background-image:radial-gradient(rgb(139_92_246/0.25)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+        <div className="relative h-full flex flex-col overflow-hidden rounded-[2px] border border-[var(--border)] border-t-4 border-t-[var(--text-primary)] bg-[var(--surface)]">
 
           <div className="relative flex-none h-[max(520px,calc(100dvh-14rem))] lg:flex-1 lg:min-h-0 lg:h-auto [perspective:2200px]">
             <div
@@ -551,7 +545,7 @@ export default function ResultSummaryPage() {
                     <div className="grid grid-cols-2 gap-3">
                       {[
                         { icon: Target, label: `of ${maxPossibleMarks} marks`, node: <CountUp value={marks} decimals={2} />, tint: "from-indigo-500 to-violet-600" },
-                        { icon: Clock, label: "time taken", node: <>{m}m {s}s</>, tint: "from-fuchsia-500 to-pink-600" },
+                        { icon: Clock, label: "time taken", node: <>{m}m {s}s</>, tint: "from-emerald-700 to-emerald-800" },
                       ].map((t, i) => (
                         <motion.div key={t.label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.08 }}
                           className="group flex items-center gap-3 rounded-2xl bg-[var(--surface)]/70 ring-1 ring-[var(--border)] px-3 py-2.5 lg:px-5 lg:py-3 transition-all duration-300 hover:ring-violet-500/40 hover:shadow-lg hover:shadow-violet-500/10 hover:-translate-y-0.5">

@@ -24,6 +24,7 @@ html:not([data-look]) {
   --accent: var(--rx-ink); --accent-hover: color-mix(in srgb, var(--rx-ink) 85%, var(--rx-bg)); --accent-foreground: var(--rx-bg);
   --success: #12803f; --danger: #c93b3b; --warning: #9a5a0a;
   --card-radius: 2px;
+  --btn: var(--rx-acc); --btn-fg: var(--rx-acc-ink); /* selected pills and toggles: forest on every card, whatever the card tint */
 
   /* the brand ramp (was logo blue) now runs through Forest */
   --brand-blue: #0f6b4a; --brand-cyan: #3fa07a; --brand-violet: #0b563c; --brand-magenta: #7fb99a;
@@ -79,6 +80,7 @@ html:not([data-look]) :is(a, button, input, select, textarea, [tabindex]):focus-
 
 /* ---------- cards: paper sheets with a hairline and a coloured top strip (the notebook strip colours) ---------- */
 html:not([data-look]) :is(.card-pastel, .card-well, .card-band, .card-glass) { background: var(--surface) !important; border: 1px solid var(--border) !important; border-top: 4px solid var(--tint-ink, var(--rx-ink)) !important; border-radius: var(--card-radius) !important; box-shadow: none !important; backdrop-filter: none !important; transform: none; }
+html:not([data-look]) :is(.card-pastel, .card-glass, .card-well, .card-band, .folder-panel) { --btn: var(--rx-acc); --btn-fg: var(--rx-acc-ink); }
 html:not([data-look]) .card-pastel:not([data-tint]), html:not([data-look]) .card-pastel[data-tint="plain"] { border-top-color: var(--rx-ink) !important; }
 @media (hover: hover) { html:not([data-look]) .card-pastel:hover { box-shadow: none !important; transform: none !important; border-color: var(--border-strong) !important; } }
 html:not([data-look]) :is(.card-pastel, .card-well)::after, html:not([data-look]) :is(.card-pastel, .card-well) > .tile-mark, html:not([data-look]) .tile-mark { display: none !important; }
@@ -90,7 +92,23 @@ html:not([data-look]) :is(.btn-main, .pill-ink),
 html:not([data-look]) main :is(button, a):is([class*="bg-indigo-600"], [class*="bg-violet-600"], [class*="bg-blue-600"], [class*="bg-emerald-600"], .grad-brand):not([role="tab"]):not([role="radio"]) {
   border: 1px solid transparent !important; box-shadow: none !important; border-radius: 2px !important; text-transform: uppercase; letter-spacing: .05em; font-size: 12.5px; transition: transform .12s cubic-bezier(.23, 1, .32, 1), filter .15s;
 }
-html:not([data-look]) .btn-main { background: var(--rx-acc) !important; color: var(--rx-acc-ink) !important; }
+html:not([data-look]) .btn-main,
+html:not([data-look]) main :is(button, a):is([class*="bg-indigo-600"], [class*="bg-violet-600"], [class*="bg-blue-600"], [class*="bg-emerald-600"], [class*="from-indigo-6"], [class*="from-violet-6"], .grad-brand):not([role="tab"]):not([role="radio"]):not(:disabled) { background: var(--rx-acc) !important; background-image: none !important; color: var(--rx-acc-ink) !important; }
+html:not([data-look]) main :is(button, a):is([class*="bg-indigo-600"], [class*="bg-violet-600"], [class*="bg-blue-600"], [class*="from-indigo-6"], .grad-brand):disabled { background: var(--surface-secondary) !important; background-image: none !important; color: var(--text-muted) !important; }
+html:not([data-look]) main :is(button, a):is([class*="bg-indigo-600"], [class*="bg-violet-600"], [class*="from-indigo-6"], .grad-brand):is([role="tab"], [role="radio"], [aria-pressed="true"], [aria-checked="true"]) { background: var(--rx-acc) !important; background-image: none !important; color: var(--rx-acc-ink) !important; }
+
+/* a highlight pill (the active tab) takes the accent's ink; globals.css forces the lilac ink for the old pale pill */
+html:not([data-look]) :has(> .nav-active-pill) { color: var(--rx-acc-ink) !important; }
+
+/* hero bands that used the blue/violet gradient (profile header and similar): paper sheet with an ink rule; the blurred glow blobs go */
+html:not([data-look]) .grad-brand:not(button):not(a):not(span) { background: var(--surface) !important; background-image: none !important; border: 1px solid var(--border) !important; border-top: 4px solid var(--rx-ink) !important; border-radius: 2px !important; box-shadow: none !important; }
+html:not([data-look]) .grad-brand:not(button):not(a):not(span) [class*="blur-3xl"], html:not([data-look]) .grad-brand:not(button):not(a):not(span)::before, html:not([data-look]) .grad-brand:not(button):not(a):not(span)::after { display: none !important; }
+
+/* study-pack plan card ("Every book is unlocked") ran in lavender; it runs in forest now */
+html:not([data-look]) .plan-peri { --m1: #d7eadf; --m2: #3f9a73; --m3: #0f6b4a; --wash: #3f9a73; --glow: rgba(15, 107, 74, .28); --ink: #0f6b4a; --t1: #0b563c; --cta-bg: var(--rx-acc); --cta-ink: var(--rx-acc-ink); --cta-line: transparent; }
+html.dark:not([data-look]) .plan-peri { --ink: #6fe0b4; --t1: #9ee8c6; --cta-bg: var(--rx-acc); --cta-ink: var(--rx-acc-ink); }
+html:not([data-look]) .plan-cta { border-radius: 2px !important; text-transform: uppercase; letter-spacing: .05em; font-size: 12.5px; }
+html:not([data-look]) .plan-card { border-radius: 2px !important; }
 html:not([data-look]) .pill-ink { background: var(--rx-ink) !important; color: var(--rx-bg) !important; }
 html:not([data-look]) :is(.btn-main, .pill-ink):hover { transform: none !important; box-shadow: none !important; filter: brightness(1.1); }
 html:not([data-look]) :is(.btn-main, .pill-ink):active { transform: scale(.97) !important; }
@@ -104,6 +122,9 @@ html:not([data-look]) .topbar-island :is(.logo-halo, .logo-ripple, .logo-sweep) 
 html:not([data-look]) .topbar-island .logo-spin { filter: none !important; }
 html:not([data-look]) .nav-active-pill { background: var(--rx-acc) !important; border-radius: 2px !important; box-shadow: none !important; }
 html:not([data-look]) .topbar-island nav a[aria-current="page"] { color: var(--rx-acc-ink) !important; }
+html:not([data-look]) .topbar-island .main-dock [data-tint] svg { color: currentColor; }
+html:not([data-look]) .topbar-island .main-dock [data-tint]:hover:not([aria-current="page"]) { background: var(--surface-secondary); }
+html:not([data-look]) .topbar-island .main-dock { border-radius: 2px !important; box-shadow: none !important; border: 1px solid var(--rx-ink) !important; background: var(--surface) !important; }
 html:not([data-look]) .topbar-island nav a { border-radius: 2px; text-transform: uppercase; letter-spacing: .05em; font-size: 11.5px; }
 
 /* ---------- phone tab bar: flat bar, forest pill on the active tab ---------- */
@@ -138,6 +159,15 @@ html.dark:not([data-look]) .study-lesson [data-tint="butter"] { background: #4a3
 html:not([data-look]) .iv-studio { --iv-paper: var(--nb-paper); --iv-stage: var(--nb-paper); --iv-rail: var(--nb-paper); --iv-well: color-mix(in srgb, var(--nb-line) 40%, var(--nb-paper)); --iv-rule: var(--nb-line); --iv-ink: var(--rx-ink); --iv-ink-2: var(--text-secondary); --iv-ink-3: var(--text-muted); background-color: var(--nb-paper); border-color: var(--nb-line); border-radius: 4px 14px 14px 4px; }
 html:not([data-look]) .iv-studio :is(h1, h2) { font-family: var(--font-hand), var(--font-display), sans-serif; font-weight: 700; letter-spacing: 0; }
 html:not([data-look]) .iv-studio :is(.ph-title, h1) { font-size: 1.5em; }
+
+/* ---------- exam engine: paper header with an ink rule, square sheets; the palette keeps the official answered / not answered / marked colours ---------- */
+html:not([data-look]) #exam-root .exam-head { background: var(--surface) !important; border-bottom: 2px solid var(--rx-ink) !important; }
+html:not([data-look]) #exam-root[data-mode="review"] .exam-head { background: var(--surface) !important; border-bottom-color: var(--rx-acc) !important; }
+html:not([data-look]) #exam-root .exam-side { background: var(--background) !important; border-radius: 2px !important; border: 1px solid var(--border); border-top: 4px solid var(--rx-ink); }
+html:not([data-look]) #exam-root .exam-stage > * { border-radius: 2px !important; box-shadow: none !important; border: 1px solid var(--border); border-top: 4px solid var(--rx-ink); }
+html:not([data-look]) #exam-root .exam-stage > :not(:first-child) { border-top-width: 1px !important; border-top-color: var(--border) !important; }
+html:not([data-look]) #exam-root .q-palette-info { background: var(--surface-secondary) !important; }
+html:not([data-look]) #exam-root .q-cell { border-radius: 2px !important; }
 
 /* ---------- phones: the page itself scrolls, so the browser address bar can hide as you scroll ---------- */
 @media (max-width: 1023px) {

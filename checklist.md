@@ -697,6 +697,8 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] Notebook look on Study lessons and the Interview frame (Caveat for handwriting headings; confirm with owner)
 - [x] Phones: the page scrolls with the browser so the address bar can hide (check on a real phone)
 - [x] Today rebuilt in Swiss style
-- [ ] Restyle the remaining screens one by one (Test Centre, Mentor, Review, Analytics, Profile, Pricing, exam, results)
+- [x] Restyled one by one in Swiss + Forest: Test Centre, Mentor, Review, Analytics (locked view), Profile, Pricing, exam session, submit dialog, results (desktop + phone, light + dark checked)
+- [ ] Small leftovers: accuracy figure on results is still a blue gradient; revision bar chart keeps blue/magenta tints; Interview inner pages not yet reorganised
+- [ ] Owner to check on a real phone: Chrome address bar hides on scroll; tab strips scroll sideways inside themselves
 - [ ] Design Studio later: Sticker Bento, Liquid Glass, Acid Mono, Tactile Console, Terminal, Manuscript (docs/design/DESIGN-STUDIO-FUTURE-LOOKS.md)
 - [ ] Push to main after the owner reviews

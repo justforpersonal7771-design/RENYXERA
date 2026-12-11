@@ -38,12 +38,12 @@ export function ReviewTabs() {
     <>
     <div className="shrink-0 mb-3 flex items-center justify-between gap-3 flex-wrap">
       <h1 className="hidden sm:block text-xl md:text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">Review</h1>
-      <nav aria-label="Review" className="relative flex w-full sm:w-auto p-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+      <nav aria-label="Review" className="no-scrollbar relative flex w-full min-w-0 overflow-x-auto sm:w-auto sm:shrink-0 p-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
         {REVIEW_TABS.map((t) => {
           const on = t.href === current;
           return (
             <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined}
-              className={`relative flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 h-9 rounded-xl text-sm font-bold transition-colors ${on ? "text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
+              className={`relative flex-1 shrink-0 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 h-9 rounded-xl text-sm font-bold transition-colors ${on ? "text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
               {on && <motion.span layoutId="review-tab-pill" className="absolute inset-0 rounded-xl nav-active-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
               <t.icon className="relative w-4 h-4" />
               <span className="relative">{t.label}</span>

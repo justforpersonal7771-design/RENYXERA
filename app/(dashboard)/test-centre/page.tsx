@@ -24,7 +24,7 @@ const ink = "text-[var(--text-primary)]";
 const Arrow = () => <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />;
 /** Watermark icon: scales down with the tile (never larger than 70% of its height), so a short tile shows a smaller mark instead of a cut one. */
 const Mark = ({ I, max = "7rem" }: { I: typeof Timer; max?: string }) => <I aria-hidden style={{ height: `min(${max}, 70%)`, width: "auto" }} className={`tile-mark pointer-events-none absolute bottom-3 right-3 aspect-square -rotate-12 text-[var(--text-primary)] opacity-[0.07] transition-transform duration-300 group-hover:rotate-0 group-hover:scale-110`} />;
-const Sticker = ({ children, tilt = "-rotate-2" }: { children: React.ReactNode; tilt?: string }) => <span className={`inline-block self-start ${tilt} rounded-full border-2 border-[var(--text-primary)]/70 bg-[var(--surface)] px-2.5 py-0.5 text-xs font-extrabold ${ink}`}>{children}</span>;
+const Sticker = ({ children, tilt = "-rotate-2" }: { children: React.ReactNode; tilt?: string }) => <span className={`inline-block self-start ${tilt} rounded-[2px] border-2 border-[var(--text-primary)]/70 bg-[var(--surface)] px-2.5 py-0.5 text-xs font-extrabold ${ink}`}>{children}</span>;
 
 export default function TestCentrePage() {
   const { mistakes, loadStudyData } = useStudyStore();
@@ -63,7 +63,6 @@ export default function TestCentrePage() {
       {/* Phone order: mission, then the doors (the actions), then mock info. From lg the two blocks sit side by side again. */}
       <div className="hub-top contents lg:grid lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-4">
         <section className="card-well relative order-1 flex flex-col overflow-hidden p-4 sm:p-5 lg:order-none" data-tint="mint" aria-label="Today's mission">
-          <div aria-hidden className="pointer-events-none absolute -right-10 -top-12 h-48 w-48 rounded-full bg-[var(--tint-mint-ink)] opacity-10" />
           <Sticker>{TEST_CENTRE} · today&apos;s mission</Sticker>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
             <h1 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">{current === 0 && open ? `Clear ${Math.min(open, 10)} mistakes first` : current === 1 ? "Now take a timed test" : "See how you did"}</h1>
@@ -73,7 +72,7 @@ export default function TestCentrePage() {
             {steps.map((s, i) => (
               <li key={s.n} className="flex items-center gap-2">
                 <Link href={s.href} aria-current={i === current ? "step" : undefined}
-                  className={`flex items-center gap-2 rounded-full border-2 py-1 pl-1 pr-3 text-sm font-bold transition-transform hover:-translate-y-0.5 ${i === current ? "border-[var(--text-primary)] bg-[var(--btn)] text-[var(--btn-fg)] shadow-[3px_3px_0_var(--text-primary)]" : "border-[var(--text-primary)]/30 bg-[var(--surface)] text-[var(--text-primary)]"}`}>
+                  className={`flex items-center gap-2 rounded-[2px] border-2 py-1 pl-1 pr-3 text-sm font-bold transition-transform hover:-translate-y-0.5 ${i === current ? "border-[var(--text-primary)] bg-[var(--btn)] text-[var(--btn-fg)] shadow-[3px_3px_0_var(--text-primary)]" : "border-[var(--text-primary)]/30 bg-[var(--surface)] text-[var(--text-primary)]"}`}>
                   <span className={`grid h-6 w-6 place-items-center rounded-full text-xs font-extrabold ${i === current ? "bg-[var(--btn-fg)] text-[var(--btn)]" : "bg-[var(--surface-secondary)]"}`}>{s.done ? <Check className="h-3.5 w-3.5" /> : s.n}</span>
                   {s.label}
                 </Link>
