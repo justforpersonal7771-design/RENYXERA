@@ -659,3 +659,15 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] Review first-pass chapter tags; textbook OCR pass
 - [ ] Flagship chapter per book (plan: docs/study-materials/v3/FLAGSHIP-PLAN-2026-12-10.md); Digital Logic flagship largely done
 - [ ] Flagships in order: OS virtual memory, Algorithms 1, Discrete 2, Compiler 2, Databases 4, COA 5, Networks 2, TOC 6, Probability 1, Linear Algebra 3, Calculus 1, 4 aptitude
+
+## Interview Studio v3 (11 Dec 2026)
+- [x] Interview has its own world: no Study tabs, no Book button, no pastel tiles (paper/soot, hairlines, IBM Plex)
+- [x] Rail with seven places and a countdown; icon rail inside lessons; phone strip
+- [x] Today command centre: countdown ruler, next step by chance of being asked, three steps, weak spots, readiness by role
+- [x] Library: roles, books, lessons ranked by how often asked, search, sort, short path
+- [x] Mock Room: round picker, timer, scorecard (content, coverage, delivery), past rounds
+- [x] Drill ledger; Stories header; Kit saved to the account (0074 applied)
+- [ ] Dock windows still use the app look (portalled outside the Studio)
+- [ ] Rebuild Review, Notebook, Last night, Code lab and SQL bodies (re-skin only today)
+- [ ] Spoken answers in the Mock Room (browser speech, typed fallback)
+- [ ] Push to main after owner confirms
