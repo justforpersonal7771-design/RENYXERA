@@ -514,3 +514,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Navbar icons:** now use the text colour (no multicolour tints); the icon group has an ink hairline box.
 - **Hydration warning:** "Hydration failed" seen in dev during scripted runs; not reproduced in two clean reruns. The script flips `html.dark` right after load, which can land mid-hydration on a slow dev compile, so treated as a test-script artefact. Re-check if it appears in normal use.
 - **Not done:** results accuracy figure still blue gradient; revision chart tints; Interview inner pages. Commit: see git log (local, not pushed).
+
+## L-089 · 12 Dec 2026 · CI failed after the redesign push: results screen scrolled on phones
+- **Cause:** the phone page-scroll rule (L-087) made the document scroll below 1024px; the results page is designed to fit one 390x664 screen with no page scroll, so e2e-smoke "results 390px fits one screen" failed (light and dark) and blocked the deploy. Lint failure is informational (continue-on-error).
+- **Fix:** results container has `.results-fit`; the phone scroll block in app/rx-desk.css skips any page containing it. Full scripts/e2e-smoke.mjs run against dev: all checks passed.
+- **Lesson:** run scripts/e2e-smoke.mjs before pushing UI changes.

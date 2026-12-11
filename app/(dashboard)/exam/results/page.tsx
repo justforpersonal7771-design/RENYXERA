@@ -427,7 +427,7 @@ export default function ResultSummaryPage() {
           <span className="hidden sm:inline">{flipped ? "Scoreboard" : "Question grid & breakdown"}</span>
         </button>
 
-        <div className="relative h-full flex flex-col overflow-hidden rounded-[2px] border border-[var(--border)] border-t-4 border-t-[var(--text-primary)] bg-[var(--surface)]">
+        <div className="results-fit relative h-full flex flex-col overflow-hidden rounded-[2px] border border-[var(--border)] border-t-4 border-t-[var(--text-primary)] bg-[var(--surface)]">
 
           <div className="relative flex-none h-[max(520px,calc(100dvh-14rem))] lg:flex-1 lg:min-h-0 lg:h-auto [perspective:2200px]">
             <div

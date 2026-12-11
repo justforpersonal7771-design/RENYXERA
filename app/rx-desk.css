@@ -178,10 +178,10 @@ html:not([data-look]) :is(.iv-studio, .iv-tokens) .ivs-seg > [aria-selected="tru
 
 /* ---------- phones: the page itself scrolls, so the browser address bar can hide as you scroll ---------- */
 @media (max-width: 1023px) {
-  html:not([data-look]), html:not([data-look]) body { height: auto !important; min-height: 100dvh; overflow: visible !important; }
-  html:not([data-look]) .ambient-gradient { height: auto !important; min-height: 100dvh; overflow: visible !important; width: 100% !important; }
-  html:not([data-look]) .ambient-gradient > main { height: auto !important; overflow: visible !important; }
-  html:not([data-look]) #app-scroll { position: static !important; overflow: visible !important; padding-top: 72px !important; }
+  html:not([data-look]):not(:has(.results-fit)), html:not([data-look]):not(:has(.results-fit)) body { height: auto !important; min-height: 100dvh; overflow: visible !important; }
+  html:not([data-look]):not(:has(.results-fit)) .ambient-gradient { height: auto !important; min-height: 100dvh; overflow: visible !important; width: 100% !important; }
+  html:not([data-look]):not(:has(.results-fit)) .ambient-gradient > main { height: auto !important; overflow: visible !important; }
+  html:not([data-look]):not(:has(.results-fit)) #app-scroll { position: static !important; overflow: visible !important; padding-top: 72px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) { .today-hall__main { transition: none; } }
