@@ -24,7 +24,7 @@ for (const d of readdirSync(root).sort()) {
   const ch = join(dir, "chapters");
   if (existsSync(ch)) for (const f of readdirSync(ch).filter((x) => x.endsWith(".md")).sort()) {
     const { head, body } = fm(readFileSync(join(ch, f), "utf8"));
-    add(f.replace(/\.md$/, ""), "chapter", Number(val(head, "chapter")) || Number(f.slice(0, 2)) || 1, val(head, "title") || f, body, { star: val(head, "star") === "true", level: Number(val(head, "level")) || 1, minutes: Number(val(head, "minutes")) || 0, likelihood: val(head, "likelihood") });
+    add(f.replace(/\.md$/, ""), "chapter", Number(val(head, "chapter")) || Number(f.slice(0, 2)) || 1, val(head, "title") || f, body, { star: val(head, "star") === "true", level: Number(val(head, "level")) || 1, minutes: Number(val(head, "minutes")) || 0, likelihood: val(head, "likelihood"), part: val(head, "part") || undefined, subject: val(head, "subject") || undefined });
   }
   const one = (rel, id, kind, title, ord) => { const p = join(dir, rel); if (existsSync(p)) add(id, kind, ord, title, fm(readFileSync(p, "utf8")).body); };
   one("final-revision-sheet.md", "revision", "revision", "Final revision sheet", 900);
