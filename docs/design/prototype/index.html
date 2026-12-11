@@ -79,9 +79,6 @@ body[data-style="6"] .mark{border-radius:50% 50% 50% 8px}
 .placetabs{display:none;gap:2px;height:100%;margin-left:8px}
 .placetabs a{display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:600;color:var(--ink2);position:relative}
 .placetabs a.on{color:var(--ink)}.placetabs a.on:after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--ink)}
-.rail{display:none;position:fixed;top:0;bottom:0;left:0;width:78px;background:var(--paper);border-right:var(--bw) solid var(--rule);flex-direction:column;align-items:center;padding:14px 0;gap:6px;z-index:35}
-.rail a{width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0;border-radius:12px;font-size:11px;font-weight:700;color:var(--ink3)}
-.rail a.on{background:var(--recess);color:var(--ink)}.rail a.on svg{color:var(--accInk)}
 .switcher{display:none;padding:14px 24px 0}
 .sw{display:inline-flex;gap:4px;padding:4px;border-radius:calc(var(--r) + 2px);background:var(--paper);border:var(--bw) solid var(--rule)}
 .sw a{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:calc(var(--r) - 2px);font-weight:700;color:var(--ink2)}.sw a.on{background:var(--ink);color:var(--bg)}
@@ -93,17 +90,15 @@ body[data-style="1"] .dock{border:2.5px solid #111;box-shadow:5px 5px 0 #111}
 .dock .srch{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:calc(var(--r) - 2px);background:color-mix(in srgb,var(--hallInk) 12%,transparent);color:color-mix(in srgb,var(--hallInk) 80%,transparent);min-width:180px;cursor:pointer}
 .subs{display:flex;gap:20px;padding:0 24px;border-bottom:var(--bw) solid var(--rule);overflow-x:auto;scrollbar-width:none}
 .subs a{padding:12px 0;font-weight:700;color:var(--ink3);border-bottom:2px solid transparent;white-space:nowrap}.subs a.on{color:var(--ink);border-color:var(--acc)}
-body[data-nav=dock] .dock,body[data-nav=tabs] .placetabs,body[data-nav=rail] .rail,body[data-nav=switch] .switcher{display:flex}
+body[data-nav=dock] .dock,body[data-nav=tabs] .placetabs,body[data-nav=switch] .switcher{display:flex}
 body[data-nav=switch] .switcher{display:block}
-body[data-nav=rail] .shell{margin-left:78px}
-body[data-nav=rail] .topbar .brand{display:none}
 body[data-nav=switch] .placetabs,body[data-nav=switch] .dock{display:none}
 .main{padding:20px 24px 120px;max-width:1500px}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:var(--gap)}
 .ph h1{font-size:30px}
 .sub{color:var(--ink3);font-size:13.5px;margin-top:2px}
 /* mobile bar replaces dock/rail on phones */
-@media(max-width:820px){.topbar{padding:0 14px;gap:8px}.search,.placetabs,.rail{display:none!important}body[data-nav=rail] .shell{margin-left:0}body[data-nav=rail] .topbar .brand{display:flex}.main{padding:14px 14px 120px}.subs{padding:0 14px}.switcher{padding:10px 14px 0}.sw{overflow-x:auto;max-width:100%}.sw a{padding:0 10px}.sw a span{display:none}.sw a.on span{display:inline}.dock{display:flex!important;left:8px;right:8px;transform:none;justify-content:space-between}.dock a{padding:0 11px}.dock a span,.dock .srch,.dock .sepv{display:none}.dock a.on span{display:inline}.r1,.r3,.cols2,.cols3{grid-template-columns:1fr!important}.metrics{grid-template-columns:1fr 1fr!important}.ph h1{font-size:24px}.reader{grid-template-columns:1fr!important}.reader aside{display:none}}
+@media(max-width:820px){.topbar{padding:0 14px;gap:8px}.search,.placetabs{display:none!important}.main{padding:14px 14px 120px}.subs{padding:0 14px}.switcher{padding:10px 14px 0}.sw{overflow-x:auto;max-width:100%}.sw a{padding:0 10px}.sw a span{display:none}.sw a.on span{display:inline}.dock{display:flex!important;left:8px;right:8px;transform:none;justify-content:space-between}.dock a{padding:0 11px}.dock a span,.dock .srch,.dock .sepv{display:none}.dock a.on span{display:inline}.r1,.r3,.cols2,.cols3{grid-template-columns:1fr!important}.metrics{grid-template-columns:1fr 1fr!important}.ph h1{font-size:24px}.reader{grid-template-columns:1fr!important}.reader aside{display:none}}
 /* ============ screens ============ */
 .r1{display:grid;grid-template-columns:1.7fr 1fr;gap:var(--gap)}
 .r3{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--gap);margin-top:var(--gap)}
@@ -177,7 +172,6 @@ textarea.ans{width:100%;min-height:150px;padding:14px;border:var(--bw) solid var
 </style>
 </head>
 <body data-style="5" data-nav="dock" data-density="comfortable">
-<aside class="rail" id="rail"></aside>
 <div class="shell">
   <header class="topbar" id="topbar"></header>
   <div class="switcher" id="switcher"></div>
@@ -205,7 +199,6 @@ function shell(){
   document.body.dataset.style=S.style;document.body.dataset.nav=S.nav;document.body.dataset.density=S.density;document.body.classList.toggle('dark',S.dark);
   const tabs=PLACES.map(([id,l,i])=>`<a class="${S.route===id?'on':''}" data-go="${id}">${ic(i)}<span>${l}</span></a>`).join('');
   $('#topbar').innerHTML=`<div class="brand" data-go="today"><span class="mark">R</span><span class="word">RENYX<b>ERA</b></span></div><nav class="placetabs">${tabs}</nav><div class="sp"></div><div class="search" data-cmd>${ic('search',16)} Search lessons, PYQs, pages <kbd>Ctrl K</kbd></div><button class="ico" data-mentor title="Ask Mentor">${ic('chat')}</button><button class="ico" data-dark title="Light or dark">${ic(S.dark?'sun':'moon')}</button><span class="chip">GATE CS</span><span class="avatar"></span>`;
-  $('#rail').innerHTML=`<span class="mark" style="margin-bottom:10px">R</span>`+PLACES.map(([id,l,i])=>`<a class="${S.route===id?'on':''}" data-go="${id}">${ic(i,20)}${l}</a>`).join('')+`<span class="sp"></span><a data-mentor>${ic('chat',20)}Mentor</a>`;
   $('#switcher').innerHTML=`<nav class="sw">${tabs}</nav>`;
   $('#dock').innerHTML=PLACES.map(([id,l,i])=>`<a class="${S.route===id?'on':''}" data-go="${id}">${ic(i)}<span>${l}</span></a>`).join('')+`<span class="sepv"></span><span class="srch" data-cmd>${ic('search',16)} Search or ask</span><a data-mentor>${ic('chat')}<span>Mentor</span></a>`;
   const subs=SUBSOF[S.route]||[];
@@ -327,7 +320,7 @@ function cmdOpen(o){$('#cmd').classList.toggle('open',o);if(o){$('#cmdin').value
 function cmdGo(i){const [,r,s]=CMDS[i];cmdOpen(false);if(s==='lesson'){S.subject=0;S.sec=0;go('study','library');S.subject=0;render()}else go(r,s||undefined)}
 function controls(){
   const o=(k,arr)=>`<div class="opts">${arr.map(([v,l])=>`<button class="${S[k]===v?'on':''}" data-set="${k}|${v}">${l}</button>`).join('')}</div>`;
-  $('#ctl').innerHTML=`<h4>Style</h4>${o('style',[['1','1 Neubrutalism'],['2','2 Type-first'],['3','3 Pro dark'],['4','4 Clay'],['5','5 Quiet luxury'],['6','6 Biophilic']])}<h4>Mode</h4><div class="opts"><button class="${!S.dark?'on':''}" data-set="dark|false">Light</button><button class="${S.dark?'on':''}" data-set="dark|true">Dark</button></div><h4>Navigation</h4>${o('nav',[['dock','Floating dock'],['tabs','Top tabs'],['rail','Slim rail'],['switch','Pill switcher']])}<h4>Density</h4>${o('density',[['comfortable','Comfortable'],['compact','Compact']])}<h4>Try</h4><div class="opts"><button data-mentor>Mentor drawer</button><button data-cmd>Command palette</button><button data-go="tests" data-sub="build">Take a test</button></div><div class="lbl" style="margin-top:14px;line-height:1.5">Everything here is clickable. Resize the window to see the phone layout.</div>`;
+  $('#ctl').innerHTML=`<h4>Style</h4>${o('style',[['1','1 Neubrutalism'],['2','2 Type-first'],['3','3 Pro dark'],['4','4 Clay'],['5','5 Quiet luxury'],['6','6 Biophilic']])}<h4>Mode</h4><div class="opts"><button class="${!S.dark?'on':''}" data-set="dark|false">Light</button><button class="${S.dark?'on':''}" data-set="dark|true">Dark</button></div><h4>Navigation</h4>${o('nav',[['dock','Floating dock'],['tabs','Top tabs'],['switch','Pill switcher']])}<h4>Density</h4>${o('density',[['comfortable','Comfortable'],['compact','Compact']])}<h4>Try</h4><div class="opts"><button data-mentor>Mentor drawer</button><button data-cmd>Command palette</button><button data-go="tests" data-sub="build">Take a test</button></div><div class="lbl" style="margin-top:14px;line-height:1.5">Everything here is clickable. Resize the window to see the phone layout.</div>`;
 }
 /* ============ events ============ */
 let examTimer=null,battleTimer=null,mockTimer=null;
@@ -386,7 +379,7 @@ document.addEventListener('keydown',e=>{
 $('#cmd').addEventListener('click',e=>{if(e.target.id==='cmd')cmdOpen(false)});
 $('#fab').addEventListener('click',()=>{controls();$('#ctl').classList.toggle('open')});
 setInterval(()=>{if(S.route==='interview'&&S.sub==='mock'){S.mock.t=(S.mock.t||0)+1;const c=$('#mclock');if(c)c.textContent=fmt(S.mock.t)}},1000);
-document.head.insertAdjacentHTML('beforeend','<style>body.focus .topbar,body.focus .dock,body.focus .rail,body.focus .switcher,body.focus .subs{display:none!important}body.focus .shell{margin-left:0!important}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>body.focus .topbar,body.focus .dock,body.focus .switcher,body.focus .subs{display:none!important}body.focus .shell{margin-left:0!important}</style>');
 render();controls();drawer();
 </script>
 </body>
