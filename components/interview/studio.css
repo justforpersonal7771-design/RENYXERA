@@ -1,0 +1,123 @@
+/*
+ * Interview Studio world (docs/design/INTERVIEW-STUDIO-V3.md).
+ * A rehearsal room, not a classroom: warm cue-card paper by day, matte soot by night, graphite ink, hairline rules instead of
+ * floating pastel cards, IBM Plex for type, Plex Mono for every number. Everything inside .iv-studio re-reads the app's own
+ * variables, so old pages, the lesson shell and the dock windows all change world without one-off overrides.
+ */
+.iv-studio {
+  --iv-paper: #f7f6f2; --iv-stage: #ffffff; --iv-rail: #f1efe8; --iv-well: #ebe8df;
+  --iv-rule: rgba(24, 24, 22, .12); --iv-rule-strong: rgba(24, 24, 22, .30);
+  --iv-ink: #181816; --iv-ink-2: #4e4b45; --iv-ink-3: #635e56;
+  --iv-ready: #1f6e3c; --iv-caution: #8f5400; --iv-critical: #b52323;
+  --iv-r-sm: 6px; --iv-r-md: 10px; --iv-r-lg: 14px;
+  --iv-ease: cubic-bezier(.23, 1, .32, 1);
+
+  /* the app's own tokens, re-read in this world */
+  --background: var(--iv-paper); --surface: var(--iv-stage); --surface-secondary: var(--iv-well);
+  --text-primary: var(--iv-ink); --text-secondary: var(--iv-ink-2); --text-muted: var(--iv-ink-3);
+  --border: var(--iv-rule); --ink: var(--iv-ink); --card-radius: 12px;
+  --tint-mint: #e8f3eb;   --tint-mint-ink: #1f6e3c;
+  --tint-sky: #e3f1ef;    --tint-sky-ink: #0e6f64;
+  --tint-lilac: #f7e9ee;  --tint-lilac-ink: #9e2b4b;
+  --tint-peach: #fbeae3;  --tint-peach-ink: #b53d1b;
+  --tint-butter: #f8f0dc; --tint-butter-ink: #8f5400;
+  --tint-rose: #f9e8ea;   --tint-rose-ink: #a3283f;
+  --tint-peri: #e8eef2;   --tint-peri-ink: #2f5d73;
+
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  color: var(--iv-ink);
+  background: var(--iv-paper);
+  border: 1px solid var(--iv-rule);
+  border-radius: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+.dark .iv-studio {
+  --iv-paper: #111210; --iv-stage: #191a17; --iv-rail: #151613; --iv-well: #23251f;
+  --iv-rule: rgba(241, 239, 232, .10); --iv-rule-strong: rgba(241, 239, 232, .26);
+  --iv-ink: #f1efe8; --iv-ink-2: #c5c2b8; --iv-ink-3: #9d9a90;
+  --iv-ready: #62c785; --iv-caution: #e4a842; --iv-critical: #f27b75;
+  --tint-mint: #16261a;   --tint-mint-ink: #68c77d;
+  --tint-sky: #132a27;    --tint-sky-ink: #4ac2b2;
+  --tint-lilac: #2c1820;  --tint-lilac-ink: #ee839e;
+  --tint-peach: #301c15;  --tint-peach-ink: #f08a6b;
+  --tint-butter: #2a2212; --tint-butter-ink: #e4a842;
+  --tint-rose: #2e161b;   --tint-rose-ink: #f27b8e;
+  --tint-peri: #16222a;   --tint-peri-ink: #7fb3cc;
+}
+
+/* type: Plex Sans for words, Plex Mono for numbers and timers */
+.iv-studio :is(.font-display, h1, h2, h3) { font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.012em; text-wrap: balance; }
+.iv-studio .font-num, .iv-studio .iv-num { font-family: var(--font-plex-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.iv-studio p { text-wrap: pretty; }
+
+/* depth: borders only. Old pastel cards become quiet sheets with a hairline. */
+.iv-studio .card-pastel { box-shadow: none; border: 1px solid var(--iv-rule); border-radius: var(--iv-r-lg); }
+@media (hover: hover) { .iv-studio .card-pastel:hover { box-shadow: none; border-color: var(--iv-rule-strong); } }
+.iv-studio .card-pastel .tile-mark { display: none; }
+.iv-studio .card-well { border-radius: var(--iv-r-lg); }
+.iv-studio .card-inset { box-shadow: none; border-radius: var(--iv-r-md); }
+.iv-studio .skeleton-shimmer { border-radius: var(--iv-r-lg); }
+
+/* controls: graphite primary, hairline secondary; no offset shadows in this world */
+.iv-studio :is(.btn-main, .pill-ink) { background: var(--iv-ink) !important; color: var(--iv-paper) !important; border-radius: var(--iv-r-md) !important; box-shadow: none !important; transition: transform .12s var(--iv-ease), opacity .15s; }
+.iv-studio :is(.btn-main, .pill-ink):hover { transform: none !important; box-shadow: none !important; opacity: .88; filter: none !important; }
+.iv-studio :is(.btn-main, .pill-ink):active { transform: scale(.97) !important; }
+.iv-studio .pill-soft, .iv-studio .btn-soft { background: var(--iv-stage) !important; color: var(--iv-ink) !important; border: 1px solid var(--iv-rule-strong) !important; border-radius: var(--iv-r-md) !important; box-shadow: none !important; }
+.iv-studio :is(.pill-soft, .btn-soft):hover { background: var(--iv-well) !important; transform: none !important; box-shadow: none !important; }
+.iv-studio :is(.pill-soft, .btn-soft):active { transform: scale(.97) !important; }
+.iv-studio .section-label { border-radius: var(--iv-r-sm); }
+.iv-studio :is(a, button, input, textarea, [tabindex]):focus-visible { outline: 2px solid var(--iv-ink); outline-offset: 2px; }
+
+/* ---------- studio components ---------- */
+.ivs-rail-link { display: flex; align-items: center; gap: .7rem; border-radius: var(--iv-r-md); padding: .55rem .7rem; color: var(--iv-ink-2); font-size: 14px; font-weight: 500; transition: background .15s, color .15s; }
+.ivs-rail-link:hover { background: var(--iv-well); color: var(--iv-ink); }
+.ivs-rail-link[aria-current="page"] { background: var(--iv-ink); color: var(--iv-paper); font-weight: 600; }
+.ivs-rail-link[aria-current="page"] .ivs-rail-key { color: var(--iv-paper); opacity: .6; }
+.ivs-rail-key { margin-left: auto; font-family: var(--font-plex-mono), monospace; font-size: 11px; color: var(--iv-ink-3); }
+
+.ivs-sheet { background: var(--iv-stage); border: 1px solid var(--iv-rule); border-radius: var(--iv-r-lg); }
+.ivs-label { font-size: 13px; font-weight: 500; color: var(--iv-ink-3); }
+.ivs-h { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--iv-ink); }
+.ivs-rule-row + .ivs-rule-row { border-top: 1px solid var(--iv-rule); }
+.ivs-row { transition: background .15s; }
+.ivs-row:hover { background: color-mix(in srgb, var(--iv-well) 60%, transparent); }
+
+/* the countdown ruler: one tick per day between today and the interview */
+.ivs-ruler { position: relative; display: flex; align-items: flex-end; justify-content: space-between; height: 30px; }
+.ivs-ruler::before { content: ""; position: absolute; inset: auto 0 0 0; height: 1px; background: var(--iv-rule-strong); }
+.ivs-tick { width: 2px; height: 10px; border-radius: 1px; background: var(--iv-rule-strong); }
+.ivs-tick[data-on="today"] { width: 4px; height: 30px; background: var(--iv-ink); }
+.ivs-tick[data-on="day"] { width: 4px; height: 30px; background: var(--iv-critical); }
+
+/* chance meter: three bars plus a word, never colour alone */
+.ivs-chance { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--iv-ink-2); white-space: nowrap; }
+.ivs-chance i { display: inline-block; width: 4px; border-radius: 1px; background: var(--iv-rule-strong); }
+.ivs-chance i:nth-child(1) { height: 7px; } .ivs-chance i:nth-child(2) { height: 10px; } .ivs-chance i:nth-child(3) { height: 13px; }
+.ivs-chance[data-level="1"] i:nth-child(1),
+.ivs-chance[data-level="2"] i:nth-child(-n+2),
+.ivs-chance[data-level="3"] i { background: var(--track-accent, var(--iv-ink)); }
+.ivs-chance > span:first-child { display: inline-flex; align-items: end; gap: 2px; height: 13px; }
+
+.ivs-bar { height: 6px; border-radius: 3px; background: var(--iv-well); overflow: hidden; }
+.ivs-bar > span { display: block; height: 100%; border-radius: 3px; background: var(--track-accent, var(--iv-ink)); transform-origin: left; animation: ivs-fill .42s var(--iv-ease) both; }
+@keyframes ivs-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.ivs-chip { display: inline-flex; align-items: center; gap: .35rem; height: 26px; padding: 0 .55rem; border-radius: var(--iv-r-sm); border: 1px solid var(--iv-rule); font-size: 12.5px; font-weight: 500; color: var(--iv-ink-2); background: var(--iv-stage); white-space: nowrap; }
+
+.ivs-seg { gap: 2px; padding: 3px; border-radius: var(--iv-r-md); background: var(--iv-well); }
+.ivs-seg > * { border-radius: 7px; padding: .4rem .75rem; font-size: 13.5px; font-weight: 500; color: var(--iv-ink-2); white-space: nowrap; }
+.ivs-seg > [aria-current="page"], .ivs-seg > [aria-pressed="true"], .ivs-seg > li > [aria-current="page"], .ivs-seg > li > [aria-pressed="true"], .ivs-seg > li > [aria-selected="true"] { background: var(--iv-stage); color: var(--iv-ink); font-weight: 600; box-shadow: 0 0 0 1px var(--iv-rule); }
+
+.ivs-stamp { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--iv-r-sm); border: 1px solid var(--iv-rule-strong); font-family: var(--font-plex-mono), monospace; font-size: 12px; color: var(--iv-ink-2); }
+.ivs-stamp[data-done="true"] { background: var(--iv-ready); border-color: var(--iv-ready); color: var(--iv-paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-studio *, .iv-studio *::before, .iv-studio *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+/* old screens inside the Studio: neutral sheets, quiet labels, no decorative shapes. Lesson callouts keep their tints (they mean trap, key idea...). */
+.iv-studio .card-pastel::after, .iv-studio .card-well::after, .iv-studio .card-pastel::before { display: none !important; }
+.iv-studio .card-pastel:not(.study-lesson *), .dark .iv-studio .card-pastel:not(.study-lesson *) { background: var(--iv-stage) !important; background-image: none !important; border-color: var(--iv-rule) !important; box-shadow: none !important; }
+.iv-studio .card-well:not(.study-lesson *) { background: var(--iv-rail); }
+.iv-studio .section-label:not(.study-lesson *) { background: transparent; color: var(--iv-ink-3); padding: 0; font-weight: 500; font-size: 13px; }
+.iv-studio :is(.font-extrabold, .font-black):not(.study-lesson *) { font-weight: 600; }

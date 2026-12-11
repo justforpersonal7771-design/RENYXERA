@@ -1,10 +1,15 @@
 "use client";
 
-/** Tutor: a mock interviewer (a real question from your bank, your typed answer scored against the book's model answer) and a free chat. */
+/**
+ * Mock Room: pick a round, answer against the clock, get a scorecard. Content is the score against the model answer;
+ * Coverage is how many of the expected points you hit; Delivery is measured from your own words (length when spoken, filler words).
+ * Also the free tutor chat (?mode=chat).
+ */
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, Loader2, RotateCcw, Sparkles, Target } from "lucide-react";
+import { ArrowRight, Check, Loader2, RotateCcw, X } from "lucide-react";
+import { Bar } from "@/components/interview/studio-ui";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
 import { IvTutorPanel, type TutorSeed } from "@/components/interview/iv-tutor-panel";
 import { IvMarkdown } from "@/components/interview/iv-markdown";
@@ -28,6 +33,19 @@ const ROUNDS = [{ label: "Technical: questions from your books", value: "tech" }
 const HIST_KEY = "renyxera_iv_mock_history";
 type Past = { at: string; track: string; n: number; avg: number; pass: number; secs: number };
 const readPast = (): Past[] => { try { return JSON.parse(localStorage.getItem(HIST_KEY) ?? "[]") as Past[]; } catch { return []; } };
+const FILLERS = /\b(um+|uh+|basically|actually|literally|you know|kind of|sort of|like)\b/gi;
+/** Delivery from the answer text itself: words, seconds when spoken at about 150 words a minute, filler words. */
+const delivery = (text: string) => {
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0, spoken = Math.round(words / 2.5), fillers = (text.match(FILLERS) ?? []).length;
+  const lenScore = spoken < 20 ? 3 : spoken < 45 ? 6 : spoken <= 120 ? 10 : spoken <= 180 ? 7 : 5;
+  return { words, spoken, fillers, score: Math.max(0, Math.min(10, lenScore - Math.min(4, fillers))) };
+};
+const ROUND_INFO: Record<string, { title: string; text: string; mins: string }> = {
+  tech: { title: "Technical", text: "Questions from your books, scored against the model answer.", mins: "about 3 min a question" },
+  behavioural: { title: "Behavioural", text: "Tell-me-about-a-time questions. Answer in STAR: situation, task, action, result.", mins: "60 to 90 seconds an answer" },
+  hr: { title: "HR", text: "Why this company, strengths, salary, five years from now.", mins: "about a minute an answer" },
+};
+const dateIst = (iso: string) => new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 const norm = (s: string) => s.toLowerCase().replace(/^\d+[_\s-]*/, "").replace(/[^a-z0-9]+/g, "");
 
 function Mock({ initialTrack }: { initialTrack: string }) {
@@ -86,79 +104,142 @@ function Mock({ initialTrack }: { initialTrack: string }) {
   const lesson = q && docs.find((d) => d.book === q.book && d.kind === "chapter" && (norm(q.ch).includes(norm(d.title).slice(0, 24)) || norm(d.title).includes(norm(q.ch).slice(0, 24))));
   const avg = log.length ? Math.round((log.reduce((a, b) => a + b, 0) / log.length) * 10) / 10 : null;
 
+  const d = delivery(answer);
+  const coverage = res ? (res.good.length + res.missing.length ? Math.round((res.good.length / (res.good.length + res.missing.length)) * 10) : res.score) : 0;
+  const timerTone = secs >= 180 ? "text-[var(--iv-critical)]" : secs >= 120 ? "text-[var(--iv-caution)]" : "text-[var(--iv-ink)]";
+  const cell = (label: string, value: number, note: string, extra?: string) => (
+    <div className="px-5 py-4">
+      <p className="ivs-label">{label}</p>
+      <p className="mt-1 flex items-baseline gap-1"><span className="iv-num text-[28px] font-semibold leading-none">{value}</span><span className="text-sm text-[var(--iv-ink-3)]">/10</span></p>
+      <span className="mt-2 block"><Bar pct={value * 10} label={`${label} ${value} out of 10`} /></span>
+      <p className="mt-2 text-sm text-[var(--iv-ink-2)]">{note}</p>
+      {extra && <p className="mt-0.5 text-xs text-[var(--iv-ink-3)]">{extra}</p>}
+    </div>
+  );
+
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
-      <div className="space-y-4">
+    <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="min-w-0 space-y-3">
         {report ? (
-          <section className="space-y-4" aria-live="polite">
-            <div className="card-pastel p-6 sm:p-8" data-tint={avg != null && avg >= 6 ? "mint" : "rose"}>
-              <span className="section-label"><Target className="h-3.5 w-3.5" /> Mock report</span>
-              <p className="mt-3 font-display text-5xl font-extrabold text-[var(--text-primary)]">{avg}<span className="text-xl text-[var(--text-muted)]"> / 10 average</span></p>
-              <p className="mt-2 text-[var(--text-secondary)]">{log.length} questions · best {Math.max(...log)} · lowest {Math.min(...log)} · {log.filter((x) => x >= 6).length} you would pass</p>
+          <section className="space-y-3" aria-live="polite">
+            <div className="ivs-sheet px-5 py-5 sm:px-7">
+              <p className="ivs-label">Round report · {ROUND_INFO[round]?.title}</p>
+              <p className="mt-1 flex items-baseline gap-2"><span className="iv-num text-[44px] font-semibold leading-none">{avg}</span><span className="text-lg text-[var(--iv-ink-2)]">out of 10 on average</span></p>
+              <p className="mt-2 text-[15px] text-[var(--iv-ink-2)]">{log.length} answers · best <span className="iv-num">{Math.max(...log)}</span> · lowest <span className="iv-num">{Math.min(...log)}</span> · {log.filter((x) => x >= 6).length} you would pass</p>
             </div>
-            <div className="card-pastel p-6" data-tint="butter">
-              <p className="font-bold text-[var(--text-primary)]">What to work on before the real one</p>
-              {misses.length ? <ul className="mt-3 space-y-3">{misses.map((x, i) => <li key={i} className="text-sm"><p className="font-semibold text-[var(--text-primary)]">{x.q}</p><ul className="mt-1 list-disc pl-5 text-[var(--text-secondary)]">{x.m.map((m, j) => <li key={j}>{m}</li>)}</ul></li>)}</ul> : <p className="mt-2 text-sm text-[var(--text-secondary)]">Nothing major was missing. Try a harder track next.</p>}
+            <div className="ivs-sheet">
+              <div className="px-5 pb-2 pt-4"><h2 className="ivs-h !text-[17px]">Fix these before the real one</h2></div>
+              {misses.length ? <ul>{misses.map((x, i) => <li key={i} className="border-t border-[var(--iv-rule)] px-5 py-3.5"><p className="text-[15px] font-medium">{x.q}</p><ul className="mt-1.5 space-y-1 text-sm text-[var(--iv-ink-2)]">{x.m.map((m, j) => <li key={j} className="flex gap-2"><X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--iv-critical)]" aria-hidden />{m}</li>)}</ul></li>)}</ul>
+                : <p className="border-t border-[var(--iv-rule)] px-5 py-4 text-sm text-[var(--iv-ink-2)]">Nothing major was missing. Try a harder round next.</p>}
             </div>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => { setReport(false); setTimes([]); setLog([]); setMisses([]); setQ(null); setRes(null); }} className="btn-main">Start another mock</button>
-              <Link href="/interview/progress" className="pill-soft">See all mistakes</Link>
+              <button type="button" onClick={() => { setReport(false); setTimes([]); setLog([]); setMisses([]); setQ(null); setRes(null); }} className="btn-main !h-11">Start another round</button>
+              <Link href="/interview/progress" className="pill-soft !h-11">See every mistake</Link>
             </div>
           </section>
         ) : !q ? (
-          <section className="card-pastel p-6 sm:p-8" data-tint="mint">
-            <span className="section-label"><Target className="h-3.5 w-3.5" /> Mock interview</span>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-primary)]">Answer like it is the real thing.</h2>
-            <p className="mt-2 max-w-xl text-[var(--text-secondary)]">Pick a round: technical questions from your books, behavioural (STAR) or HR. Type the answer you would say. The tutor scores it from 0 to 10, tells you what you missed, and adds misses to your fix list.</p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <CustomDropdown className="w-56" value={total} onChange={setTotal} options={[{ label: "5-question mock", value: "5" }, { label: "10-question mock", value: "10" }, { label: "One at a time", value: "1" }]} />
-              <CustomDropdown className="w-72" value={round} onChange={(v) => { setRound(v); setUsedOpen([]); }} options={ROUNDS} />
-              {round === "tech" && <CustomDropdown className="w-72" value={track} onChange={setTrack} options={[{ label: "All tracks", value: "all" }, ...TRACKS.map((t) => ({ label: t.title, value: t.id }))]} />}
-              <button type="button" onClick={() => void next()} disabled={busy} className="btn-main">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}Ask me a question</button>
-            </div>
-            {err && <p className="mt-3 text-sm font-bold text-rose-600">{err}</p>}
-            {past.length > 0 && (
-              <div className="mt-6"><p className="text-xs font-extrabold uppercase tracking-[.14em] text-[var(--text-secondary)]">Your last mocks</p>
-                <ul className="mt-2 grid gap-2 sm:grid-cols-2">{past.slice(0, 6).map((p) => <li key={p.at} className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--surface)] p-3 text-sm"><span><b className="font-num">{p.avg}</b>/10 · {p.pass} of {p.n} passed</span><span className="text-xs text-[var(--text-secondary)]">{new Date(p.at).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" })}</span></li>)}</ul></div>
-            )}
-          </section>
+          <>
+            <section className="ivs-sheet">
+              <div className="px-5 pb-4 pt-5 sm:px-7">
+                <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.018em]">Mock Room</h1>
+                <p className="mt-1 max-w-3xl text-[15px] text-[var(--iv-ink-2)]">Pick a round and answer as if the panel is listening. Type what you would say. Each answer gets a scorecard: content, coverage of the key points, and delivery.</p>
+              </div>
+              <div role="radiogroup" aria-label="Round" className="grid border-t border-[var(--iv-rule)] md:grid-cols-3">
+                {Object.entries(ROUND_INFO).map(([k, r], i) => {
+                  const on = round === k;
+                  return (
+                    <button key={k} type="button" role="radio" aria-checked={on} onClick={() => { setRound(k); setUsedOpen([]); }} className={`relative flex flex-col items-start justify-start px-5 py-4 text-left transition-colors ${i ? "border-t border-[var(--iv-rule)] md:border-l md:border-t-0" : ""} ${on ? "bg-[var(--iv-well)]" : "hover:bg-[color-mix(in_srgb,var(--iv-well)_50%,transparent)]"}`}>
+                      {on && <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-[var(--iv-ink)]" />}
+                      <span className="flex items-center gap-2"><span aria-hidden className={`grid h-4 w-4 place-items-center rounded-full border ${on ? "border-[var(--iv-ink)]" : "border-[var(--iv-rule-strong)]"}`}>{on && <span className="h-2 w-2 rounded-full bg-[var(--iv-ink)]" />}</span><span className="text-[15px] font-semibold">{r.title}</span></span>
+                      <span className="mt-1.5 block text-sm text-[var(--iv-ink-2)]">{r.text}</span>
+                      <span className="mt-1 block text-xs text-[var(--iv-ink-3)]">{r.mins}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex flex-wrap items-center gap-2 border-t border-[var(--iv-rule)] bg-[var(--iv-rail)] px-5 py-3">
+                <CustomDropdown className="w-52" value={total} onChange={setTotal} options={[{ label: "5 questions", value: "5" }, { label: "10 questions", value: "10" }, { label: "One at a time", value: "1" }]} />
+                {round === "tech" && <CustomDropdown className="w-72" value={track} onChange={setTrack} options={[{ label: "Every role", value: "all" }, ...TRACKS.map((t) => ({ label: t.title, value: t.id }))]} />}
+                <button type="button" onClick={() => void next()} disabled={busy} className="btn-main !h-10 sm:ml-auto">{busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}Start the round<ArrowRight className="h-4 w-4" aria-hidden /></button>
+              </div>
+              {err && <p className="border-t border-[var(--iv-rule)] px-5 py-3 text-sm font-medium text-[var(--iv-critical)]">{err}</p>}
+            </section>
+            <section className="ivs-sheet" aria-label="Your past rounds">
+              <div className="px-5 pb-2 pt-4"><h2 className="ivs-h !text-[17px]">Your past rounds</h2></div>
+              {past.length === 0 ? <p className="border-t border-[var(--iv-rule)] px-5 py-4 text-sm text-[var(--iv-ink-2)]">No rounds yet. Your first one appears here with its score, so you can see the trend before the real interview.</p> : (
+                <table className="w-full text-sm">
+                  <thead><tr className="border-t border-[var(--iv-rule)] text-left text-xs text-[var(--iv-ink-3)]"><th className="px-5 py-2 font-medium">When (IST)</th><th className="px-3 py-2 font-medium">Role</th><th className="px-3 py-2 text-right font-medium">Score</th><th className="hidden px-3 py-2 text-right font-medium sm:table-cell">Passed</th><th className="hidden px-5 py-2 text-right font-medium sm:table-cell">Time an answer</th></tr></thead>
+                  <tbody>{past.slice(0, 8).map((p, i) => {
+                    const prev = past[i + 1], delta = prev ? Math.round((p.avg - prev.avg) * 10) / 10 : null;
+                    return (
+                      <tr key={p.at} className="border-t border-[var(--iv-rule)]">
+                        <td className="px-5 py-2.5 text-[var(--iv-ink-2)]">{dateIst(p.at)}</td>
+                        <td className="px-3 py-2.5">{TRACKS.find((t) => t.id === p.track)?.title ?? (p.track === "all" ? "Every role" : p.track)}</td>
+                        <td className="iv-num px-3 py-2.5 text-right"><b className="font-semibold">{p.avg}</b>{delta != null && delta !== 0 && <span className={`ml-1.5 text-xs ${delta > 0 ? "text-[var(--iv-ready)]" : "text-[var(--iv-critical)]"}`}>{delta > 0 ? "+" : ""}{delta}</span>}</td>
+                        <td className="iv-num hidden px-3 py-2.5 text-right text-[var(--iv-ink-2)] sm:table-cell">{p.pass}/{p.n}</td>
+                        <td className="iv-num hidden px-5 py-2.5 text-right text-[var(--iv-ink-2)] sm:table-cell">{p.secs ? clock(p.secs) : "–"}</td>
+                      </tr>
+                    );
+                  })}</tbody>
+                </table>
+              )}
+            </section>
+          </>
         ) : (
           <>
-            <section className="card-pastel p-6" data-tint="mint">
-              <p className="text-xs font-bold text-[var(--text-muted)]">{q.bookTitle}</p>
-              <h2 className="mt-1 font-display text-2xl font-extrabold leading-snug text-[var(--text-primary)]">{q.question}</h2>
+            <section className="ivs-sheet" aria-label="The question">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--iv-rule)] bg-[var(--iv-rail)] px-5 py-2.5 text-sm">
+                <span className="font-medium">{ROUND_INFO[round]?.title} round</span>
+                <span className="text-[var(--iv-ink-3)]">{goal > 1 ? `Question ${Math.min(log.length + (res ? 0 : 1), goal)} of ${goal}` : "One at a time"}</span>
+                {q.bookTitle && round === "tech" && <span className="truncate text-[var(--iv-ink-3)]">{q.bookTitle}</span>}
+                <span className={`iv-num ml-auto text-base font-semibold ${thinking ? timerTone : "text-[var(--iv-ink-3)]"}`} aria-label={`Time on this question ${clock(secs)}`}>{clock(secs)}</span>
+              </div>
+              <h2 className="px-5 py-5 text-[22px] font-semibold leading-snug tracking-[-0.012em] sm:px-7 sm:text-[25px]">{q.question}</h2>
             </section>
             {!res ? (
-              <section className="space-y-3">
-                <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={7} placeholder="Type your answer the way you would say it…" aria-label="Your answer" className="card-pastel w-full resize-y p-4 text-[15px] leading-relaxed outline-none" data-tint="sky" />
-                <div className="flex flex-wrap gap-2"><button type="button" onClick={() => void score()} disabled={busy || !answer.trim()} className="btn-main">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}Score my answer</button><button type="button" onClick={() => void next()} disabled={busy} className="btn-soft">Skip</button></div>
-                {err && <p className="text-sm font-bold text-rose-600">{err}</p>}
+              <section className="ivs-sheet overflow-hidden">
+                <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={8} placeholder="Type your answer the way you would say it out loud…" aria-label="Your answer" className="block w-full resize-y bg-transparent px-5 py-4 text-[15px] leading-relaxed outline-none placeholder:text-[var(--iv-ink-3)] sm:px-7" />
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--iv-rule)] bg-[var(--iv-rail)] px-5 py-2.5">
+                  <span className="iv-num text-xs text-[var(--iv-ink-3)]">{d.words} words · about {clock(d.spoken)} spoken{d.fillers ? ` · ${d.fillers} filler ${d.fillers === 1 ? "word" : "words"}` : ""}</span>
+                  <span className="ml-auto flex flex-wrap gap-2"><button type="button" onClick={() => void next()} disabled={busy} className="pill-soft !h-10">Skip</button><button type="button" onClick={() => void score()} disabled={busy || !answer.trim()} className="btn-main !h-10">{busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}Score my answer</button></span>
+                </div>
+                {err && <p className="border-t border-[var(--iv-rule)] px-5 py-3 text-sm font-medium text-[var(--iv-critical)]">{err}</p>}
               </section>
             ) : (
               <section className="space-y-3" aria-live="polite">
-                <div className="card-pastel flex items-center gap-5 p-5" data-tint={res.score >= 6 ? "mint" : "rose"}>
-                  <span className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-[var(--surface)] font-display text-3xl font-extrabold">{res.score}<span className="text-base text-[var(--text-muted)]">/10</span></span>
-                  <p className="font-display text-xl font-extrabold text-[var(--text-primary)]">{res.verdict}</p>
+                <div className="ivs-sheet">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-5 pb-1 pt-4"><h2 className="ivs-h !text-[17px]">Scorecard</h2><span className="text-[15px] text-[var(--iv-ink-2)]">{res.verdict}</span></div>
+                  <div className="grid divide-y divide-[var(--iv-rule)] md:grid-cols-3 md:divide-x md:divide-y-0">
+                    {cell("Content", res.score, res.score >= 6 ? "You would pass this one." : "Not enough to pass yet.")}
+                    {cell("Coverage", coverage, `${res.good.length} of ${res.good.length + res.missing.length || "the"} key points`)}
+                    {cell("Delivery", d.score, d.spoken < 45 ? "Too short. Aim for 60 to 90 seconds." : d.spoken > 120 ? "Long. Cut to the main point." : "Good length.", `${d.words} words, about ${clock(d.spoken)} spoken, ${d.fillers} filler words`)}
+                  </div>
                 </div>
-                <div className="grid gap-3 md:grid-cols-2">
-                  <div className="card-pastel p-5" data-tint="mint"><p className="font-bold">What you got right</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{res.good.length ? res.good.map((g, i) => <li key={i}>{g}</li>) : <li>Nothing yet. Read the model answer below.</li>}</ul></div>
-                  <div className="card-pastel p-5" data-tint="rose"><p className="font-bold">What was missing</p><ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{res.missing.length ? res.missing.map((g, i) => <li key={i}>{g}</li>) : <li>Nothing. Well answered.</li>}</ul></div>
+                <div className="ivs-sheet grid md:grid-cols-2 md:divide-x md:divide-[var(--iv-rule)]">
+                  <div className="px-5 py-4"><p className="text-sm font-semibold">What you got right</p><ul className="mt-2 space-y-1.5 text-sm text-[var(--iv-ink-2)]">{res.good.length ? res.good.map((g, i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--iv-ready)]" aria-hidden />{g}</li>) : <li>Nothing yet. Read the stronger answer below.</li>}</ul></div>
+                  <div className="border-t border-[var(--iv-rule)] px-5 py-4 md:border-t-0"><p className="text-sm font-semibold">What was missing</p><ul className="mt-2 space-y-1.5 text-sm text-[var(--iv-ink-2)]">{res.missing.length ? res.missing.map((g, i) => <li key={i} className="flex gap-2"><X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--iv-critical)]" aria-hidden />{g}</li>) : <li>Nothing. Well answered.</li>}</ul></div>
                 </div>
-                <div className="card-pastel p-5" data-tint="butter"><p className="font-bold">A stronger answer</p><div className="mt-2 text-sm"><IvMarkdown body={res.better} /></div></div>
-                <div className="flex flex-wrap gap-2">{sessionDone ? <button type="button" onClick={finishSession} className="btn-main">See your report<ArrowRight className="h-4 w-4" /></button> : <button type="button" onClick={() => void next()} className="btn-main">{goal > 1 ? `Question ${log.length + 1} of ${goal}` : "Next question"}<ArrowRight className="h-4 w-4" /></button>}<button type="button" onClick={() => { setRes(null); setAnswer(""); }} className="btn-soft"><RotateCcw className="h-4 w-4" />Try again</button>{lesson && <Link href={`/interview/read?doc=${encodeURIComponent(lesson.id)}`} className="pill-soft">Read the lesson</Link>}<button type="button" onClick={() => { setQ(null); setRes(null); }} className="pill-soft">Change track</button></div>
+                <div className="ivs-sheet px-5 py-4 sm:px-7"><p className="text-sm font-semibold">A stronger answer</p><div className="mt-2 text-[15px]"><IvMarkdown body={res.better} /></div></div>
+                <div className="flex flex-wrap gap-2">
+                  {sessionDone ? <button type="button" onClick={finishSession} className="btn-main !h-11">See the round report<ArrowRight className="h-4 w-4" aria-hidden /></button> : <button type="button" onClick={() => void next()} className="btn-main !h-11">{goal > 1 ? `Question ${log.length + 1} of ${goal}` : "Next question"}<ArrowRight className="h-4 w-4" aria-hidden /></button>}
+                  <button type="button" onClick={() => { setRes(null); setAnswer(""); }} className="pill-soft !h-11"><RotateCcw className="h-4 w-4" aria-hidden />Try again</button>
+                  {lesson && <Link href={`/interview/read?doc=${encodeURIComponent(lesson.id)}`} className="pill-soft !h-11">Read the lesson</Link>}
+                  <button type="button" onClick={() => { setQ(null); setRes(null); }} className="pill-soft !h-11">Change round</button>
+                </div>
               </section>
             )}
           </>
         )}
       </div>
-      <aside className="card-pastel h-fit p-5 lg:sticky lg:top-24" data-tint="butter" aria-label="This session">
-        <p className="text-sm font-semibold text-[var(--text-secondary)]">This session</p>
-        <p className="mt-1 font-display text-3xl font-extrabold">{avg ?? "–"}<span className="text-base text-[var(--text-muted)]"> avg</span></p>
-        <p className="text-sm text-[var(--text-secondary)]">{log.length} answered</p>
-        {thinking && <p className="mt-1 font-num text-sm font-bold text-[var(--text-secondary)]" aria-label="Time on this question">Time on this question: {clock(secs)}</p>}
-        {times.length > 0 && <p className="text-xs text-[var(--text-secondary)]">Average {clock(Math.round(times.reduce((a, c) => a + c, 0) / times.length))} per answer</p>}
-        <div className="mt-3 flex flex-wrap gap-1.5">{log.map((s, i) => <span key={i} className={`grid h-8 w-8 place-items-center rounded-full text-xs font-bold ${s >= 6 ? "bg-emerald-500/20 text-emerald-700" : "bg-rose-500/20 text-rose-700"}`}>{s}</span>)}</div>
-        <Link href="/interview/progress" className="pill-soft mt-4 inline-flex">See all mistakes</Link>
+      <aside className="ivs-sheet h-fit xl:sticky xl:top-[var(--sticky-top,0px)]" aria-label="This round">
+        <div className="px-5 pb-3 pt-4">
+          <p className="ivs-label">This round</p>
+          <p className="mt-1 flex items-baseline gap-1.5"><span className="iv-num text-[32px] font-semibold leading-none">{avg ?? "–"}</span><span className="text-sm text-[var(--iv-ink-3)]">average</span></p>
+          <p className="mt-1 text-sm text-[var(--iv-ink-2)]">{log.length} answered{goal > 1 ? ` of ${goal}` : ""}{times.length ? ` · ${clock(Math.round(times.reduce((a, c) => a + c, 0) / times.length))} an answer` : ""}</p>
+        </div>
+        {log.length > 0 && <ol className="flex flex-wrap gap-1.5 border-t border-[var(--iv-rule)] px-5 py-3" aria-label="Scores so far">{log.map((sc, i) => <li key={i} className="ivs-stamp !h-8 !min-w-8" style={sc >= 6 ? { borderColor: "var(--iv-ready)", color: "var(--iv-ready)" } : { borderColor: "var(--iv-critical)", color: "var(--iv-critical)" }} aria-label={`Answer ${i + 1}: ${sc} out of 10`}>{sc}</li>)}</ol>}
+        <p className="border-t border-[var(--iv-rule)] px-5 py-3 text-xs text-[var(--iv-ink-3)]">The timer turns amber at 2 minutes and red at 3. Real panels move on around then.</p>
+        <div className="border-t border-[var(--iv-rule)] px-5 py-3"><Link href="/interview/tutor?mode=chat" className="text-sm font-medium underline underline-offset-4">Ask the tutor instead</Link></div>
       </aside>
     </div>
   );
@@ -171,7 +252,7 @@ function Tutor() {
   return (
     <div className="space-y-4">
       {tab === "mock" ? <Mock initialTrack={TRACKS.some((t) => t.id === sp.get("track")) ? sp.get("track")! : "all"} />
-        : <section className="card-pastel h-[calc(100vh-260px)] min-h-[420px] p-5" data-tint="sky"><IvTutorPanel seed={seed} className="h-full" /></section>}
+        : <section className="ivs-sheet h-[calc(100vh-260px)] min-h-[420px] p-4"><IvTutorPanel seed={seed} className="h-full" /></section>}
     </div>
   );
 }

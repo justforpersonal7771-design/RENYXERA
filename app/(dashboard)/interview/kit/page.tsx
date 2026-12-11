@@ -47,14 +47,17 @@ function Kit() {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const save = (n: Store) => { setSt(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* private mode */ } clearTimeout(timer.current); timer.current = setTimeout(() => { void fetch("/api/interview/kit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: n }) }).catch(() => {}); }, 900); };
   const intro = INTRO.map((i) => st.intro[i.k]?.trim()).filter(Boolean).join(" ");
-  const box = "w-full resize-y rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] p-3 text-[15px] leading-relaxed outline-none focus:border-[var(--ink)]";
+  const box = "w-full resize-y rounded-[10px] border border-[var(--iv-rule-strong)] bg-[var(--surface)] p-3 text-[15px] leading-relaxed outline-none focus:border-[var(--ink)]";
   return (
     <div className="space-y-5">
-      <section className="card-pastel p-6 sm:p-8" data-tint="lilac" aria-label="Interview kit">
-        <span className="section-label">Interview kit</span>
-        <h1 className="mt-3 font-display text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl">The parts of an interview that are not in a book.</h1>
-        <p className="mt-2 max-w-2xl text-[var(--text-secondary)]">Write your answers once, here. They are saved on this device, and in your account once account sync is switched on.</p>
-        <ul className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Kit pages">{TABS.map((t) => <li key={t.id}><button type="button" role="tab" aria-selected={tab === t.id} onClick={() => router.replace(`/interview/kit?tab=${t.id}`)} className={`rounded-full border px-4 py-1.5 text-sm font-bold ${tab === t.id ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--background)]" : "border-[var(--border)] bg-[var(--surface)]"}`}>{t.label}</button></li>)}</ul>
+      <section className="ivs-sheet overflow-hidden" aria-label="Stories">
+        <div className="px-5 pb-4 pt-5 sm:px-7">
+          <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.018em]">Stories</h1>
+          <p className="mt-1 max-w-3xl text-[15px] text-[var(--iv-ink-2)]">The parts of an interview that are not in a book: how you introduce yourself, your STAR stories, what you ask them, and the morning checklist. Written once, saved to your account.</p>
+        </div>
+        <div className="border-t border-[var(--iv-rule)] bg-[var(--iv-rail)] px-4 py-2.5 sm:px-6">
+          <ul className="ivs-seg flex w-full overflow-x-auto sm:inline-flex sm:w-auto" role="tablist" aria-label="Stories pages">{TABS.map((t) => <li key={t.id} className="shrink-0 !p-0"><button type="button" role="tab" aria-selected={tab === t.id} onClick={() => router.replace(`/interview/kit?tab=${t.id}`)} className="rounded-[7px] px-3 py-1.5">{t.label}</button></li>)}</ul>
+        </div>
       </section>
 
       {tab === "intro" && (

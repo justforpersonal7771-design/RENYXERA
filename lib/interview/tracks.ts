@@ -16,3 +16,13 @@ export const KIND_GROUP: Record<string, { label: string; order: number }> = {
   chapter: { label: "Chapters", order: 0 }, revision: { label: "Back matter", order: 1 }, traps: { label: "Back matter", order: 1 },
   glossary: { label: "Back matter", order: 1 }, snippets: { label: "Back matter", order: 1 },
 };
+
+/** How likely a lesson is to come up in an interview: 3 very likely, 2 likely, 1 sometimes, 0 unknown. From the book's front matter. */
+export const chanceOf = (d: { meta?: { star?: boolean; likelihood?: string } }): 0 | 1 | 2 | 3 => {
+  const l = (d.meta?.likelihood ?? "").toLowerCase();
+  if (l.startsWith("very") || l === "high" || l.startsWith("high")) return 3;
+  if (l.startsWith("med") || l === "likely") return 2;
+  if (l.startsWith("low") || l.startsWith("some") || l.startsWith("rare")) return 1;
+  return d.meta?.star ? 3 : 0;
+};
+export const CHANCE_WORD = ["Not rated", "Sometimes asked", "Often asked", "Very often asked"] as const;
