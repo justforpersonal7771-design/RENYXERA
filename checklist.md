@@ -678,3 +678,9 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] Owner runs it in Gemini and shares the response
 - [ ] Interview Studio redesign on hold until the new system is chosen
 - [ ] Build phase 1 (shell and tokens) from the chosen direction
+
+## Redesign build (12 Dec 2026)
+- [x] Navigation concept C chosen (floating dock + page tabs) and built
+- [ ] Owner shares logged-in Outlyn screenshots for reference
+- [ ] Rebuild Today, Study hub, Test Centre, Mentor, Review, Analytics, Profile, Pricing screens in the new system
+- [ ] Push to main after the owner reviews

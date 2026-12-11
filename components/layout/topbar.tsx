@@ -195,7 +195,7 @@ export function Topbar() {
     <header
       data-scrolled={scrolled ? "" : undefined}
       // R18: a floating island (8px from the top, 56px tall, so content still starts at 64px).
-      className={`topbar-island h-14 fixed top-2 left-2 right-2 sm:left-4 sm:right-4 lg:left-[calc(var(--rail-w)+1rem)] lg:right-2 z-40 rounded-[20px] transition-shadow duration-300 ${
+      className={`topbar-island h-14 fixed top-2 left-2 right-2 sm:left-4 sm:right-4 z-40 rounded-[20px] transition-shadow duration-300 ${
         scrolled ? "shadow-[0_14px_36px_-18px_rgba(12,34,75,0.35)]" : "shadow-[0_4px_16px_-10px_rgba(12,34,75,0.18)]"
       }`}
     >
@@ -211,7 +211,7 @@ export function Topbar() {
         {/* Logo hover (.logo-fx): the mark spins once in 3D inside a glowing halo with an
             expanding ripple, and a light sweeps across the wordmark while its "ERA"
             gradient starts flowing. */}
-        <Link href="/" aria-label="RENYXERA, Today" className="logo-fx brand-chip shrink-0 flex items-center gap-2.5 lg:hidden">
+        <Link href="/" aria-label="RENYXERA, Today" className="logo-fx brand-chip shrink-0 flex items-center gap-2.5">
           <span className="logo-mark relative flex items-center justify-center">
             <span className="logo-halo" aria-hidden="true" />
             <span className="logo-ripple" aria-hidden="true" />
@@ -225,14 +225,7 @@ export function Topbar() {
           </span>
         </Link>
 
-        {/* Desktop: search is the first thing in the bar (places are in the rail, components/layout/app-rail.tsx). */}
-        <div className="hidden min-w-0 flex-1 lg:flex">
-          <button type="button" onClick={openPalette} className="topbar-search" aria-label="Search lessons, questions and pages (Ctrl+K)">
-            <Search className="h-4 w-4 shrink-0" aria-hidden />
-            <span className="truncate">Search lessons, PYQs, pages…</span>
-            <kbd className="ml-auto hidden xl:inline">Ctrl K</kbd>
-          </button>
-        </div>
+        <div className="flex-1" />
 
         {/* Right Actions */}
         <div className="flex items-center gap-3">
@@ -258,14 +251,6 @@ export function Topbar() {
                 )}
              </AnimatePresence>
              <MentorNavButton />
-             <button
-                onClick={openPalette}
-                className="nav-act relative z-10 hidden md:flex lg:hidden items-center gap-2 p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-                aria-label="Search and commands (Ctrl+K)"
-                title="Search & commands (Ctrl+K)"
-             >
-                <Search className="w-4 h-4" />
-             </button>
              <div className="relative" ref={calendarRef}>
                 <button
                    onClick={() => setIsCalendarOpen(prev => !prev)}
