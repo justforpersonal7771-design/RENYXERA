@@ -1,10 +1,13 @@
 "use client";
 
-/** Code lab: a plain editor that runs C#, C++, Python, JavaScript and TypeScript on a free hosted compiler. Load a lab from the books and it is checked against the book's own output. */
+/**
+ * Code lab: an editor that runs C#, C++, Python, JavaScript and TypeScript on a free hosted compiler. Load a lab from the books and
+ * it is checked against the book's own expected output. Editor on the left, output and input on the right, one sheet.
+ */
 import { useEffect, useState } from "react";
-import { Loader2, Play } from "lucide-react";
+import { Check, Loader2, Play, X } from "lucide-react";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
-import { InterviewGate, ivPost, type IvDoc } from "@/components/interview/interview-gate";
+import { ivPost, type IvDoc } from "@/components/interview/interview-gate";
 
 const LANGS = { cpp: "C++17", csharp: "C#", python: "Python", javascript: "JavaScript", typescript: "TypeScript" } as const;
 type Lang = keyof typeof LANGS;
@@ -23,7 +26,7 @@ const needsLocal = (lang: string, code: string) => lang === "javascript" && /_ru
 /** Node on the hosted runner loads the file as CommonJS; ES-module labs are wrapped in a dynamic import so their `import` lines work. */
 const forRunner = (lang: string, code: string) => (lang === "javascript" && /^\s*(import|export)\s/m.test(code) ? `import("data:text/javascript;base64,${btoa(unescape(encodeURIComponent(code)))}").catch((e) => { console.error(e); process.exit(1); });` : code);
 
-function Lab() {
+export default function LabPage() {
   const [lang, setLang] = useState<Lang>("cpp");
   const [code, setCode] = useState(STARTER.cpp);
   const [stdin, setStdin] = useState("");
@@ -40,7 +43,7 @@ function Lab() {
 
   const pickLang = (l: Lang) => { setLang(l); setLoaded(null); setVerdict(null); setOut(null); setCode(STARTER[l]); };
   const loadLab = async (id: string) => {
-    if (!id) return;
+    if (!id) { setLoaded(null); setVerdict(null); setOut(null); setCode(STARTER[lang]); return; }
     const r = await fetch(`/api/interview/docs?id=${encodeURIComponent(id)}`, { cache: "no-store" }); if (!r.ok) return;
     const d = (await r.json()) as IvDoc & { body: string };
     setLoaded(d); setLang((d.meta.lang as Lang) ?? "python"); setCode(d.body); setOut(null); setVerdict(null);
@@ -62,38 +65,48 @@ function Lab() {
     if (e.key === "Tab") { e.preventDefault(); const t = e.currentTarget, s = t.selectionStart; setCode(code.slice(0, s) + "  " + code.slice(t.selectionEnd)); requestAnimationFrame(() => { t.selectionStart = t.selectionEnd = s + 2; }); }
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); void run(); }
   };
+  const local = needsLocal(lang, code);
 
   return (
-    <div className="w-full space-y-4">
-      <section className="card-well flex flex-wrap items-center gap-3 p-4" data-tint="mint" aria-label="Code lab controls">
-        <h1 className="mr-auto font-display text-xl font-extrabold">Code lab</h1>
-        <div className="flex items-center gap-2 text-sm font-bold">Language
-          <CustomDropdown className="w-44" value={lang} onChange={(v) => pickLang(v as Lang)} options={(Object.keys(LANGS) as Lang[]).map((l) => ({ label: LANGS[l], value: l }))} /></div>
-        <div className="flex items-center gap-2 text-sm font-bold">Book lab
-          <CustomDropdown listWidth={420} className="w-72" value={loaded?.id ?? ""} onChange={(v) => void loadLab(v)} options={[{ label: "Free editor", value: "" }, ...labs.map((l) => ({ label: l.title, value: l.id, subLabel: l.book_title }))]} /></div>
-        <button type="button" onClick={() => void run()} disabled={busy || needsLocal(lang, code)} className="btn-main !h-10 text-sm">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}Run <span className="hidden text-xs opacity-70 sm:inline">Ctrl+Enter</span></button>
-      </section>
-      <div className="grid gap-4 lg:grid-cols-2">
-        <textarea value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={onTab} spellCheck={false} aria-label="Code editor" className="card-pastel h-[60vh] w-full resize-none p-4 font-mono text-[13px] leading-relaxed outline-none" data-tint="sky" />
-        <div className="space-y-3">
-          <div className="card-pastel h-[calc(60vh-72px)] overflow-auto p-4 font-mono text-[13px]" data-tint="lilac" aria-live="polite">
-            {busy && <p>Running…</p>}
-            {out && "error" in out && <p className="text-rose-600">{out.error}</p>}
-            {out && "exit" in out && (<>
-              {out.compileError && <pre className="whitespace-pre-wrap text-rose-600">{out.compileError}</pre>}
-              {out.stdout && <pre className="whitespace-pre-wrap">{out.stdout}</pre>}
-              {out.stderr && <pre className="whitespace-pre-wrap text-rose-600">{out.stderr}</pre>}
-              {!out.compileError && !out.stdout && !out.stderr && <p className="text-[var(--text-secondary)]">No output.</p>}
-            </>)}
-            {!busy && !out && <p className="text-[var(--text-secondary)]">Output appears here.</p>}
+    <div className="space-y-3">
+      <section className="ivs-sheet overflow-hidden" aria-label="Code lab">
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-3 px-5 pb-4 pt-5 sm:px-7">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.018em]">Code lab</h1>
+            <p className="mt-1 max-w-3xl text-[15px] text-[var(--iv-ink-2)]">Write and run code, or load a lab from the books and check it against the book&apos;s own output. Every run is saved to Review.</p>
           </div>
-          <input value={stdin} onChange={(e) => setStdin(e.target.value)} placeholder="Optional input (stdin)" aria-label="Standard input" className="h-11 w-full rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-3 text-sm" />
-          {needsLocal(lang, code) && <p role="status" className="rounded-xl bg-amber-500/15 px-3 py-2 text-sm font-bold text-amber-800">This lab needs its own project (it imports packages such as React or jsdom), so it cannot run here. Read it, then run it locally with <code>node --test</code>.</p>}
-          {verdict && <p role="status" className={`rounded-xl px-3 py-2 text-sm font-extrabold ${verdict === "pass" ? "bg-emerald-500/15 text-emerald-700" : "bg-rose-500/15 text-rose-700"}`}>{verdict === "pass" ? "Matches the book's expected result." : "Does not match the book's expected result yet."}</p>}
         </div>
-      </div>
-      <p className="text-xs text-[var(--text-secondary)]">Runs on the free wandbox.org compiler: no files, no network, about 25 seconds, 20 runs a minute. Every run is saved to your progress.</p>
+        <div className="flex flex-wrap items-center gap-2 border-t border-[var(--iv-rule)] bg-[var(--iv-rail)] px-4 py-2.5 sm:px-5">
+          <CustomDropdown className="w-40" value={lang} onChange={(v) => pickLang(v as Lang)} options={(Object.keys(LANGS) as Lang[]).map((l) => ({ label: LANGS[l], value: l }))} />
+          <CustomDropdown listWidth={420} className="w-full sm:w-80" value={loaded?.id ?? ""} onChange={(v) => void loadLab(v)} options={[{ label: "Free editor", value: "" }, ...labs.map((l) => ({ label: l.title, value: l.id, subLabel: l.book_title }))]} />
+          <button type="button" onClick={() => void run()} disabled={busy || local} className="btn-main !h-10 text-sm sm:ml-auto">{busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Play className="h-4 w-4" aria-hidden />}Run<span className="iv-num hidden text-xs opacity-70 sm:inline">Ctrl+Enter</span></button>
+        </div>
+      </section>
+
+      <section className="ivs-sheet grid overflow-hidden lg:grid-cols-2 lg:divide-x lg:divide-[var(--iv-rule)]" aria-label="Editor and output">
+        <div className="flex min-w-0 flex-col">
+          <p className="flex items-center justify-between border-b border-[var(--iv-rule)] px-5 py-2 text-xs text-[var(--iv-ink-3)]"><span>{loaded ? loaded.title : `Free editor · ${LANGS[lang]}`}</span>{loaded && <span>{loaded.book_title}</span>}</p>
+          <textarea value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={onTab} spellCheck={false} aria-label="Code editor" className="font-mono h-[58vh] w-full resize-none bg-transparent px-5 py-4 text-[13px] leading-relaxed outline-none focus-visible:!outline-none" />
+        </div>
+        <div className="flex min-w-0 flex-col border-t border-[var(--iv-rule)] lg:border-t-0">
+          <p className="border-b border-[var(--iv-rule)] px-5 py-2 text-xs text-[var(--iv-ink-3)]">Output{out && "exit" in out ? ` · exit ${out.exit}` : ""}</p>
+          <div className="font-mono min-h-48 flex-1 overflow-auto bg-[color-mix(in_srgb,var(--iv-rail)_60%,transparent)] px-5 py-4 text-[13px] lg:h-0" aria-live="polite">
+            {busy && <p className="text-[var(--iv-ink-2)]">Running…</p>}
+            {out && "error" in out && <p className="text-[var(--iv-critical)]">{out.error}</p>}
+            {out && "exit" in out && (<>
+              {out.compileError && <pre className="whitespace-pre-wrap text-[var(--iv-critical)]">{out.compileError}</pre>}
+              {out.stdout && <pre className="whitespace-pre-wrap">{out.stdout}</pre>}
+              {out.stderr && <pre className="whitespace-pre-wrap text-[var(--iv-critical)]">{out.stderr}</pre>}
+              {!out.compileError && !out.stdout && !out.stderr && <p className="text-[var(--iv-ink-2)]">No output.</p>}
+            </>)}
+            {!busy && !out && <p className="text-[var(--iv-ink-3)]">Output appears here.</p>}
+          </div>
+          {verdict && <p role="status" className={`flex items-center gap-2 border-t border-[var(--iv-rule)] px-5 py-2.5 text-sm font-medium ${verdict === "pass" ? "text-[var(--iv-ready)]" : "text-[var(--iv-critical)]"}`}>{verdict === "pass" ? <Check className="h-4 w-4" aria-hidden /> : <X className="h-4 w-4" aria-hidden />}{verdict === "pass" ? "Matches the book's expected result." : "Does not match the book's expected result yet."}</p>}
+          {local && <p role="status" className="border-t border-[var(--iv-rule)] px-5 py-2.5 text-sm text-[var(--iv-caution)]">This lab imports packages such as React or jsdom, so it cannot run here. Read it, then run it in its own project with <code className="font-mono">node --test</code>.</p>}
+          <label className="flex items-center gap-3 border-t border-[var(--iv-rule)] px-5 py-2"><span className="shrink-0 text-xs text-[var(--iv-ink-3)]">Input</span><input value={stdin} onChange={(e) => setStdin(e.target.value)} placeholder="Optional input for the program (stdin)" aria-label="Standard input" className="font-mono h-9 w-full bg-transparent text-[13px] outline-none placeholder:text-[var(--iv-ink-3)]" /></label>
+        </div>
+      </section>
+      <p className="px-1 text-xs text-[var(--iv-ink-3)]">Runs on the free wandbox.org compiler: no files, no network, about 25 seconds a run, 20 runs a minute.</p>
     </div>
   );
 }
-export default function LabPage() { return <InterviewGate><Lab /></InterviewGate>; }

@@ -15,7 +15,6 @@ import { ivPost, type IvDoc } from "@/components/interview/interview-gate";
 import { useIvLibrary } from "@/components/interview/use-iv-library";
 import { IvMarkdown } from "@/components/interview/iv-markdown";
 import { IvCodePanel } from "@/components/interview/iv-code-panel";
-import { studioFonts } from "@/components/interview/studio-fonts";
 import { LESSON_SELECTION_EVENT } from "@/components/study/lesson-highlights";
 import { docToChapter } from "@/lib/interview/to-study";
 import { trackOf, bookIdOf, KIND_GROUP } from "@/lib/interview/tracks";
@@ -110,7 +109,7 @@ export function IvLesson({ id }: { id: string }) {
   if (!chapter) return <div className="skeleton-shimmer h-96 rounded-3xl" aria-hidden />;
   return (
     <div style={{ ["--lesson-chrome" as string]: "15.5rem" }}>
-      <LessonRenderer chapter={chapter} href={linkOf(id)} backHref={`/interview/read?book=${encodeURIComponent(book)}`} header={header} tint={t.tint} nav={nav} renderX={renderX} dock={{ questions, count: list.length, code: <IvCodePanel seed={seed} />, className: `iv-tokens ${studioFonts}` }} />
+      <LessonRenderer chapter={chapter} href={linkOf(id)} backHref={`/interview/read?book=${encodeURIComponent(book)}`} header={header} tint={t.tint} nav={nav} renderX={renderX} dock={{ questions, count: list.length, code: <IvCodePanel seed={seed} />, className: "iv-tokens" }} />
     </div>
   );
 }

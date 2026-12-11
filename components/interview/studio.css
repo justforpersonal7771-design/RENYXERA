@@ -1,7 +1,7 @@
 /*
  * Interview Studio world (docs/design/INTERVIEW-STUDIO-V3.md).
  * A rehearsal room, not a classroom: warm cue-card paper by day, matte soot by night, graphite ink, hairline rules instead of
- * floating pastel cards, IBM Plex for type, Plex Mono for every number. Everything inside :is(.iv-studio, .iv-tokens) re-reads the app's own
+ * floating pastel cards, the app's own fonts. Everything inside :is(.iv-studio, .iv-tokens) re-reads the app's own
  * variables, so old pages, the lesson shell and the dock windows all change world without one-off overrides.
  */
 :is(.iv-studio, .iv-tokens) {
@@ -25,7 +25,7 @@
   --tint-peri: #e8eef2;   --tint-peri-ink: #2f5d73;
 
 }
-:is(.iv-studio, .iv-tokens) { font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+:is(.iv-studio, .iv-tokens) { -webkit-font-smoothing: antialiased; }
 .iv-tokens { display: contents; }
 .iv-studio { color: var(--iv-ink); background: var(--iv-paper); border: 1px solid var(--iv-rule); border-radius: 18px; }
 .dark :is(.iv-studio, .iv-tokens) {
@@ -42,9 +42,9 @@
   --tint-peri: #16222a;   --tint-peri-ink: #7fb3cc;
 }
 
-/* type: Plex Sans for words, Plex Mono for numbers and timers */
-:is(.iv-studio, .iv-tokens) :is(.font-display, h1, h2, h3) { font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.012em; text-wrap: balance; }
-:is(.iv-studio, .iv-tokens) .font-num, :is(.iv-studio, .iv-tokens) .iv-num { font-family: var(--font-plex-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+/* type: the app's own fonts; numbers use the app's number face */
+:is(.iv-studio, .iv-tokens) :is(h1, h2, h3) { text-wrap: balance; }
+:is(.iv-studio, .iv-tokens) .iv-num { font-family: var(--font-num, var(--font-display)), var(--font-sans), sans-serif; font-variant-numeric: tabular-nums; }
 :is(.iv-studio, .iv-tokens) p { text-wrap: pretty; }
 
 /* depth: borders only. Old pastel cards become quiet sheets with a hairline. */
@@ -70,7 +70,7 @@
 .ivs-rail-link:hover { background: var(--iv-well); color: var(--iv-ink); }
 .ivs-rail-link[aria-current="page"] { background: var(--iv-ink); color: var(--iv-paper); font-weight: 600; }
 .ivs-rail-link[aria-current="page"] .ivs-rail-key { color: var(--iv-paper); opacity: .6; }
-.ivs-rail-key { margin-left: auto; font-family: var(--font-plex-mono), monospace; font-size: 11px; color: var(--iv-ink-3); }
+.ivs-rail-key { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 11px; color: var(--iv-ink-3); }
 
 .ivs-sheet { background: var(--iv-stage); border: 1px solid var(--iv-rule); border-radius: var(--iv-r-lg); }
 .ivs-label { font-size: 13px; font-weight: 500; color: var(--iv-ink-3); }
@@ -105,7 +105,7 @@
 .ivs-seg > * { border-radius: 7px; padding: .4rem .75rem; font-size: 13.5px; font-weight: 500; color: var(--iv-ink-2); white-space: nowrap; }
 .ivs-seg > [aria-current="page"], .ivs-seg > [aria-pressed="true"], .ivs-seg > li > [aria-current="page"], .ivs-seg > li > [aria-pressed="true"], .ivs-seg > li > [aria-selected="true"] { background: var(--iv-stage); color: var(--iv-ink); font-weight: 600; box-shadow: 0 0 0 1px var(--iv-rule); }
 
-.ivs-stamp { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--iv-r-sm); border: 1px solid var(--iv-rule-strong); font-family: var(--font-plex-mono), monospace; font-size: 12px; color: var(--iv-ink-2); }
+.ivs-stamp { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--iv-r-sm); border: 1px solid var(--iv-rule-strong); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--iv-ink-2); }
 .ivs-stamp[data-done="true"] { background: var(--iv-ready); border-color: var(--iv-ready); color: var(--iv-paper); }
 
 @media (prefers-reduced-motion: reduce) {
