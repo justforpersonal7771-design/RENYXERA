@@ -44,7 +44,7 @@ export function IvLibraryView({ track: trackParam, book: bookParam }: { track?: 
   const router = useRouter();
   const { ready, docs, done, progress } = useIvLibrary();
   const [q, setQ] = useState("");
-  const [sort, setSort] = useState<Sort>("chance");
+  const [sortPick, setSort] = useState<Sort | null>(null);
   const [short, setShort] = useState(false);
   const reading = useMemo(() => new Set(progress.filter((p) => p.status === "reading").map((p) => p.doc_id)), [progress]);
   const status = (id: string): "done" | "reading" | "" => (done.has(id) ? "done" : reading.has(id) ? "reading" : "");
@@ -63,6 +63,9 @@ export function IvLibraryView({ track: trackParam, book: bookParam }: { track?: 
 
   const scope = book ? byBook.get(book)! : t.books.flatMap((b) => byBook.get(b)!);
   const lessons = scope.filter((d) => d.kind === "chapter" && (!short || d.meta?.star));
+  // Books with parts (Placement Ready) open in book order, grouped by part and subject.
+  const grouped = !!book && lessons.some((d) => d.meta?.part);
+  const sort: Sort = sortPick ?? (grouped ? "order" : "chance");
   const ranked = sort === "chance" ? [...lessons].sort((a, b) => chanceOf(b) - chanceOf(a) || a.book.localeCompare(b.book) || a.ord - b.ord) : [...lessons].sort((a, b) => a.book.localeCompare(b.book) || a.ord - b.ord);
   const back = book ? scope.filter((d) => d.kind !== "chapter") : [];
   const readN = scope.filter((d) => d.kind === "chapter" && done.has(d.id)).length, chN = scope.filter((d) => d.kind === "chapter").length;
@@ -138,7 +141,16 @@ export function IvLibraryView({ track: trackParam, book: bookParam }: { track?: 
           ) : (
             <>
               <div className="hidden grid-cols-[2.25rem_minmax(0,1fr)_9.5rem_3.5rem_5.5rem] gap-x-4 border-t border-[var(--iv-rule)] px-5 py-2 text-xs font-medium text-[var(--iv-ink-3)] sm:grid"><span>#</span><span>Lesson</span><span>How often asked</span><span className="text-right">Time</span><span className="text-right">You</span></div>
-              {ranked.length === 0 ? <p className="border-t border-[var(--iv-rule)] px-5 py-6 text-sm text-[var(--iv-ink-2)]">No lessons on the short path here. Switch off Short path only to see every lesson.</p> : <ol>{ranked.map((d, i) => <Row key={d.id} d={d} n={i + 1} status={status(d.id)} />)}</ol>}
+              {ranked.length === 0 ? <p className="border-t border-[var(--iv-rule)] px-5 py-6 text-sm text-[var(--iv-ink-2)]">No lessons on the short path here. Switch off Short path only to see every lesson.</p> : <ol>{ranked.map((d, i) => {
+                const prev = ranked[i - 1], show = grouped && sort === "order";
+                const newPart = show && d.meta?.part && d.meta.part !== prev?.meta?.part;
+                const newSub = show && d.meta?.subject && (newPart || d.meta.subject !== prev?.meta?.subject);
+                return [
+                  newPart && <li key={d.id + ":p"} className="border-t border-[var(--iv-rule)] bg-[var(--iv-rail)] px-5 pb-2 pt-4 text-[15px] font-semibold text-[var(--iv-ink)]">{d.meta!.part}</li>,
+                  newSub && <li key={d.id + ":s"} className="border-t border-[var(--iv-rule)] px-5 pb-1 pt-3 text-xs font-medium uppercase tracking-wide text-[var(--iv-ink-3)]">{d.meta!.subject}</li>,
+                  <Row key={d.id} d={d} n={i + 1} status={status(d.id)} />,
+                ];
+              })}</ol>}
               {back.length > 0 && <>
                 <p className="border-t border-[var(--iv-rule)] bg-[var(--iv-rail)] px-5 py-2 text-xs font-medium text-[var(--iv-ink-3)]">Revision pages: summary, traps, snippets and glossary</p>
                 <ol>{back.map((d, i) => <Row key={d.id} d={d} n={ranked.length + i + 1} status={status(d.id)} />)}</ol>

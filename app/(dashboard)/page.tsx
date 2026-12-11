@@ -34,7 +34,8 @@ import { FeatureDeck } from "@/components/dashboard/feature-deck";
 import { QuestionRepository } from "@/lib/repository/question-repository";
 import { usePaperLabel } from "@/lib/branch/use-paper-label";
 import { MarksLeakCard, RevisionDueCard, SubjectTilesCard, YearDotsCard, useSolvedIds } from "@/components/dashboard/bento";
-import { DashboardHero, readinessOf } from "@/components/dashboard/dashboard-hero";
+import { TodayView } from "@/components/today/today-view";
+import { toLocalDateStr } from "@/lib/utils";
 import { ChallengeBanner } from "@/components/dashboard/challenge-banner";
 import { KpiStrip } from "@/components/dashboard/kpi-strip";
 import { SubjectRadarCard } from "@/components/analytics/subject-radar-card";
@@ -143,147 +144,36 @@ export default function Home() {
   const daysToGate = useDaysToGate();
   void bookmarksCount; void bestStreak; void weakTopicsCount; void strongTopicsCount;
 
-  return (
-    <div className="w-full space-y-8">
-      
-      <SignedOutWelcome />
+  const last7 = Array.from({ length: 7 }, (_, k) => { const d = new Date(); d.setDate(d.getDate() - (6 - k)); const id = toLocalDateStr(d); return snapshots.find((x) => x.id === id)?.totalQuestionsAttempted ?? 0; });
 
-      {/* 1. Hero: the one sentence that matters today, the one action, and the readiness tracker against your goal. */}
+  return (
+    <div className="w-full space-y-3">
+      <SignedOutWelcome />
       <ChallengeBanner />
-      <DashboardHero
-        solved={solvedCount} accuracy={accuracyValue} streak={streakDays} pendingMistakes={pendingMistakesCount}
-        weakest={weakest} hasActiveSession={!!activeSession && activeSession.status !== "SUBMITTED"} onResume={handleResume}
-        loading={isLoading}
+      <TodayView
+        solved={solvedCount} accuracy={accuracyValue} streak={streakDays} studyMs={overview?.totalTimeSpentMs ?? 0} pendingMistakes={pendingMistakesCount}
+        weakest={weakest} hasActiveSession={!!activeSession && activeSession.status !== "SUBMITTED"} onResume={handleResume} loading={isLoading} last7={last7}
       />
 
-      {/* 2. Headline numbers (hidden for a brand-new student: no strip of zeros). */}
-      {(isLoading || solvedCount > 0) && (
-        <KpiStrip
-          readiness={readinessOf(solvedCount, accuracyValue)} accuracy={accuracyValue} solved={solvedCount} streak={streakDays} bestStreak={bestStreak}
-          studyMs={overview?.totalTimeSpentMs ?? 0} pendingMistakes={pendingMistakesCount} masteredMistakes={masteredMistakesCount} snapshots={snapshots} loading={isLoading}
-        />
-      )}
+      {!isLoading && (
+        <>
+          {/* Needs attention: each card appears only when there is something to act on. */}
+          <MissedBlocksCard />
+          <IncompleteTests />
+          <WeakTopicsSync topics={dashboardMetrics?.topicPerformance ?? []} />
+          <div id="diagnostic" className="scroll-mt-24"><DiagnosticCard solved={solvedCount} /></div>
+          <TodayBlocksCard />
+          <StudyOffer moment="dashboard" subjects={(dashboardMetrics?.subjectPerformance ?? []).filter((s) => s.attempted >= 5 && s.correct / s.attempted < 0.6).sort((a, b) => a.correct / a.attempted - b.correct / b.attempted).map((s) => ({ name: s.subject, pct: (s.correct / s.attempted) * 100 }))} />
 
-      {isLoading ? (
-        // Same shape as the real content below, so the swap is a fill-in, not a jump.
-        <div className="space-y-8" aria-busy="true" aria-label="Loading your dashboard">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="skeleton-shimmer h-[150px] rounded-2xl" />
-            <div className="skeleton-shimmer h-[150px] rounded-2xl" />
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-8 space-y-8">
-              <div className="skeleton-shimmer h-[300px] rounded-2xl" />
-              <div className="skeleton-shimmer h-[220px] rounded-2xl" />
-            </div>
-            <div className="lg:col-span-4 space-y-8">
-              <div className="skeleton-shimmer h-[220px] rounded-2xl" />
-              <div className="skeleton-shimmer h-[180px] rounded-2xl" />
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+            <Reveal><RecentExams recentSessions={dashboardMetrics?.recentSessions || []} /></Reveal>
+            <div className="flex min-w-0 flex-col gap-3">
+              <Reveal><MockStatusCard /></Reveal>
+              <Reveal><GithubHeatmap snapshots={snapshots} /></Reveal>
             </div>
           </div>
-        </div>
-      ) : (
-      <>
-
-      {/* 2. Active Session Banner Alert */}
-      <AnimatePresence>
-      {isHydrated && activeSession && activeSession.status !== "SUBMITTED" && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          exit={{ opacity: 0, height: 0 }}
-          transition={{ duration: 0.3 }}
-          className="p-5 bg-indigo-50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/30 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6 backdrop-blur shadow-sm relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
-          <div className="flex gap-4 items-center relative z-10">
-            <div className="p-3 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 rounded-xl">
-              <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
-            </div>
-            <div>
-              <h2 className="text-sm font-bold text-indigo-950 dark:text-indigo-300 mb-0.5">Mock session is paused in background</h2>
-              <p className="text-[var(--text-muted)] text-xs font-semibold">You paused an active exam. You can resume your test now.</p>
-            </div>
-          </div>
-          <div className="flex gap-3 shrink-0 w-full sm:w-auto relative z-10">
-            <button
-              onClick={handleResume}
-              className="flex-1 sm:flex-none px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold shadow transition-colors flex items-center justify-center gap-2 cursor-pointer text-xs"
-            >
-              Resume Exam
-            </button>
-            <button
-              onClick={async () => {
-                if (await confirmDialog({ title: "Discard this exam?", message: "All progress in this paused session will be lost.", confirmLabel: "Discard", tone: "danger" })) {
-                  await clearSession();
-                }
-              }}
-              className="flex-1 sm:flex-none px-5 py-2.5 bg-[var(--surface-secondary)] border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-elevated)] rounded-xl font-bold transition cursor-pointer text-xs"
-            >
-              Discard
-            </button>
-          </div>
-        </motion.div>
-      )}
-      </AnimatePresence>
-
-      {/* 3. Needs attention: each card appears only when there is something to act on. */}
-      <MissedBlocksCard />
-      <IncompleteTests />
-      <WeakTopicsSync topics={dashboardMetrics?.topicPerformance ?? []} />
-      <div id="diagnostic" className="scroll-mt-24"><DiagnosticCard solved={solvedCount} /></div>
-
-      {/* 4. Today: planner blocks, the day's missions, the study timer. */}
-      <StudyLoopCard subjects={dashboardMetrics?.subjectPerformance ?? []} pendingMistakes={pendingMistakesCount} />
-      <StudyOffer moment="dashboard" subjects={(dashboardMetrics?.subjectPerformance ?? []).filter((s) => s.attempted >= 5 && s.correct / s.attempted < 0.6).sort((a, b) => a.correct / a.attempted - b.correct / b.attempted).map((s) => ({ name: s.subject, pct: (s.correct / s.attempted) * 100 }))} />
-      <TodayBlocksCard />
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2"><TodayCard pendingMistakes={pendingMistakesCount} streak={streakDays} sessions={dashboardMetrics?.recentSessions ?? []} /></div>
-        <div className="flex flex-col gap-4"><StudyTimer /><InstallPrompt /></div>
-      </div>
-
-      {/* 5. Where your marks are: what to fix first, what to revise, how often GATE asks your weakest topic. */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <MarksLeakCard topics={dashboardMetrics?.topicPerformance ?? []} />
-        <RevisionDueCard pending={pendingMistakesCount} mastered={masteredMistakesCount} />
-        {weakest && <YearDotsCard topic={weakest} solvedIds={solvedIds} />}
-      </div>
-
-      {/* 6. Your subject shape, across the whole width. */}
-      <Reveal><SubjectRadarCard subjects={dashboardMetrics?.subjectPerformance ?? []} /></Reveal>
-
-      {/* 7. Subjects, and how consistent you have been. */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2"><SubjectTilesCard subjects={dashboardMetrics?.subjectPerformance ?? []} /></div>
-        <Reveal className="h-full"><GithubHeatmap snapshots={snapshots} /></Reveal>
-      </div>
-
-      {/* 8. The All-India mock, the countdown and the weekly benchmark. */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Reveal className="h-full"><MockStatusCard /></Reveal>
-        <Reveal className="h-full"><ExamCountdownCard /></Reveal>
-      </div>
-      <WeeklyBenchmarkCard />
-
-      {/* R18 B1: Swaseekh-style sticky stacking deck, with the student's own numbers. */}
-      <ComingUp />
-      <FeatureDeck solved={solvedCount} totalBank={totalBank} paper={paper} accuracy={accuracyValue} pendingMistakes={pendingMistakesCount}
-        subjects={dashboardMetrics?.subjectPerformance ?? []} topics={dashboardMetrics?.topicPerformance ?? []}
-        studyHours={studyHours} streak={streakDays} daysToGate={daysToGate} />
-
-      <Reveal><ReferralCard /></Reveal>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-8 flex flex-col gap-4">
-          <Reveal><RecentExams recentSessions={dashboardMetrics?.recentSessions || []} /></Reveal>
-          <Reveal><ActivityTimeline recentSessions={dashboardMetrics?.recentSessions || []} bookmarks={bookmarks} mistakes={mistakes} /></Reveal>
-        </div>
-        <div className="lg:col-span-4 flex flex-col gap-4">
-          <Reveal><TelegramJoinCard /></Reveal>
-        </div>
-      </div>
-
-      <Footer />
-      </>
+          <InstallPrompt />
+        </>
       )}
     </div>
   );
