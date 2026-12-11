@@ -1,5 +1,4 @@
 "use client";
-import { IconWatermarks } from "@/components/layout/icon-watermarks";
 import { bookTintFor } from "@/lib/study/catalog";
 import "@/lib/time/install-ist";
 
@@ -34,7 +33,7 @@ import { useState } from "react";
 import { useFocusStore } from "@/store/use-focus-store";
 import { FocusSession } from "@/components/study/focus-mode";
 import dynamic from "next/dynamic";
-import { TestCentreBar } from "@/components/layout/test-centre-bar";
+import { AppRail, SectionStrip } from "@/components/layout/app-rail";
 import { DeskSync } from "@/components/desk/desk-sync";
 import { testCentreTint } from "@/lib/test-centre/brand";
 import { useAuthStore } from "@/store/use-auth-store";
@@ -261,8 +260,8 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
           shows through its glass/blur regardless of how the content below is
           structured. */}
       {!focus && <Topbar />}
+      {!focus && <AppRail />}
       <SmoothScroll />
-      <IconWatermarks />
       <FocusSession />
       {/* <main> itself no longer owns the scroll — it's a full-height,
           non-scrolling passthrough. The actual scrolling element is the inner
@@ -277,7 +276,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
           topbar is the only way to keep the scrollbar from ever reaching that
           region. */}
       <main className="relative z-10 w-full h-full overflow-hidden">
-        <div id="app-scroll" data-section={sectionTint(pathname)} className={`absolute inset-x-0 bottom-0 ${focus ? "top-0 lg:overflow-y-hidden" : "top-[72px] overflow-y-auto"} overflow-y-auto overflow-x-hidden overscroll-x-none [scrollbar-gutter:stable_both-edges] custom-scrollbar px-[max(0px,calc(0.5rem-var(--sb-gutter,0px)))] sm:px-[max(0px,calc(1rem-var(--sb-gutter,0px)))] ${focus ? "pt-3 lg:!pb-3" : "pt-3 sm:pt-4"} ${pathname?.startsWith("/exam/results") ? "pb-6" : "pb-[calc(10rem+env(safe-area-inset-bottom))]"} lg:pb-8`}>
+        <div id="app-scroll" data-section={sectionTint(pathname)} className={`absolute inset-x-0 bottom-0 ${focus ? "top-0 lg:overflow-y-hidden" : "top-[72px] overflow-y-auto lg:left-[calc(var(--rail-w)+0.5rem)]"} overflow-y-auto overflow-x-hidden overscroll-x-none [scrollbar-gutter:stable_both-edges] custom-scrollbar px-[max(0px,calc(0.5rem-var(--sb-gutter,0px)))] sm:px-[max(0px,calc(1rem-var(--sb-gutter,0px)))] ${focus ? "pt-3 lg:!pb-3" : "pt-3 sm:pt-4"} ${pathname?.startsWith("/exam/results") ? "pb-6" : "pb-[calc(6.5rem+env(safe-area-inset-bottom))]"} lg:pb-8`}>
           <motion.div
             key={frameKey(pathname)}
             initial={{ opacity: 0, y: 8 }}
@@ -287,7 +286,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
             data-section={sectionTint(pathname)}
           >
             {!focus && <PlanExpiryNotice />}
-            {!focus && <TestCentreBar />}
+            {!focus && <SectionStrip />}
             {children}
           </motion.div>
         </div>

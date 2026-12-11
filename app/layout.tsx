@@ -2,6 +2,7 @@ import "@/lib/time/install-ist";
 import type {Metadata} from 'next';
 import { Manrope, Sora, Fraunces, JetBrains_Mono, Playball, Cinzel, Bruno_Ace_SC, Jersey_15, Plus_Jakarta_Sans, Urbanist, DM_Sans, Inter, Bowlby_One, Lilita_One, Rubik, Work_Sans, Orbitron, Rajdhani, Audiowide, Exo_2, Share_Tech_Mono, Space_Mono, Playfair_Display, Lora, Silkscreen, DotGothic16, VT323, Chakra_Petch, Space_Grotesk, Archivo_Black, Outfit, Bricolage_Grotesque } from 'next/font/google';
 import './globals.css'; // Global styles
+import './rx-desk.css'; // redesign v4: paper and soot tokens, rail, tab bar (Classic look)
 import './looks.css';
 import './looks-pro2.css'; // Design Studio Looks, batch 2
 import './looks-clay.css'; // Design Studio Look: Clay (claymorphism)
