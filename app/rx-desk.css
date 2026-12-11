@@ -169,6 +169,9 @@ html:not([data-look]) #exam-root .exam-stage > :not(:first-child) { border-top-w
 html:not([data-look]) #exam-root .q-palette-info { background: var(--surface-secondary) !important; }
 html:not([data-look]) #exam-root .q-cell { border-radius: 2px !important; }
 
+/* gradient-clipped figures (results accuracy) become solid ink */
+html:not([data-look]) span.grad-brand { background: none !important; background-image: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: currentColor !important; color: var(--rx-ink) !important; }
+
 /* ---------- phones: the page itself scrolls, so the browser address bar can hide as you scroll ---------- */
 @media (max-width: 1023px) {
   html:not([data-look]), html:not([data-look]) body { height: auto !important; min-height: 100dvh; overflow: visible !important; }
