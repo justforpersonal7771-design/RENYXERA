@@ -669,6 +669,12 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] Drill ledger; Stories header; Kit saved to the account (0074 applied)
 - [x] Dock windows (Notes, Code, Interview Qs, Mentor) use the Studio look
 - [x] Review rebuilt: fix list (five at a time), weak skills, practice by kind; Notebook view
-- [ ] Rebuild Last night, Code lab and SQL bodies (re-skin only today)
+- [x] Last night, Code lab and SQL rebuilt; app fonts kept (Plex removed)
 - [x] Spoken answers in the Mock Room (browser speech, typed fallback, real words a minute)
-- [ ] Push to main after owner confirms
+- [x] Pushed to main (11 Dec 2026, d452c99..17155fc)
+
+## Whole-app redesign (owner, 11 Dec 2026)
+- [x] Master prompt written: docs/design/APP-REDESIGN-MASTER-PROMPT.md (every module, screen and component; keeps app fonts and brand)
+- [ ] Owner runs it in Gemini and shares the response
+- [ ] Interview Studio redesign on hold until the new system is chosen
+- [ ] Build phase 1 (shell and tokens) from the chosen direction
