@@ -1,96 +1,113 @@
 "use client";
 
 /**
- * Your progress and your mistakes on ONE screen (no page scroll on desktop): reading per book on the left, practice success and the
- * mistakes list on the right. The long lists scroll inside their own cards.
+ * Review, fix list: what you got wrong and have not yet got right, five at a time so it never feels like a backlog;
+ * then weak skills (share answered right per book, lowest first), practice by kind, and reading by role.
  */
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { InterviewGate, type IvDoc } from "@/components/interview/interview-gate";
-import { TRACKS, trackOf } from "@/lib/interview/tracks";
+import { ArrowRight, Check } from "lucide-react";
+import { useIvLibrary } from "@/components/interview/use-iv-library";
+import { TRACKS, bookIdOf, trackOf } from "@/lib/interview/tracks";
+import { ReviewHead } from "@/components/interview/review-head";
+import { accent, Bar } from "@/components/interview/studio-ui";
 
-type Att = { item_kind: string; item_id: string; ok: boolean; detail: { err?: string; note?: string }; created_at: string };
-const KIND = { lab: "Book labs", sql: "SQL", code: "Free code runs", card: "Flashcards", mock: "Mock interview" } as Record<string, string>;
+type Att = { item_kind: string; item_id: string; ok: boolean; detail: { err?: string; note?: string; q?: string } | null; created_at: string };
+type Mistake = { kind: string; id: string; fails: number; tries: number; why: string; q: string; solved: boolean; last: string };
+const KIND: Record<string, string> = { lab: "Book labs", sql: "SQL", code: "Code runs", card: "Flashcards", mock: "Mock answers" };
+const KIND_ONE: Record<string, string> = { lab: "Book lab", sql: "SQL", code: "Code run", card: "Flashcard", mock: "Mock answer" };
 const KIND_ORDER = ["card", "mock", "sql", "lab", "code"];
-const HREF = (a: { kind: string; id: string }) => (a.kind === "sql" ? "/interview/sql" : a.kind === "card" ? `/interview-cards?book=${encodeURIComponent(a.id.split(":")[0])}` : a.kind === "mock" ? "/interview/tutor?mode=mock" : "/interview/lab");
-const GREEN = "#16a34a";
+const retryHref = (m: { kind: string; id: string }) => (m.kind === "sql" ? "/interview/sql" : m.kind === "card" ? `/interview-cards?book=${encodeURIComponent(bookIdOf(m.id))}` : m.kind === "mock" ? "/interview/tutor?mode=mock" : "/interview/lab");
+const when = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" });
+const label = (m: Mistake, bookTitle: (b: string) => string | undefined) => {
+  if (m.q) return m.q;
+  if (m.id.startsWith("open:")) return m.id.split(":").slice(2).join(":") || "Open question";
+  const b = bookTitle(bookIdOf(m.id));
+  return b ? `A question from ${b}` : m.id.replace(/^[^:]+:/, "");
+};
 
-function Progress() {
-  const [docs, setDocs] = useState<IvDoc[]>([]);
-  const [done, setDone] = useState<Set<string>>(new Set());
+export default function ReviewFixPage() {
+  const { docs, done } = useIvLibrary();
   const [att, setAtt] = useState<Att[] | null>(null);
-  useEffect(() => {
-    void fetch("/api/interview/docs", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d: { docs: IvDoc[]; progress: { doc_id: string; status: string }[] } | null) => { if (d) { setDocs(d.docs.filter((x) => x.kind !== "lab")); setDone(new Set(d.progress.filter((p) => p.status === "done").map((p) => p.doc_id))); } });
-    void fetch("/api/interview/progress", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d: { attempts: Att[] } | null) => setAtt(d?.attempts ?? []));
-  }, []);
+  const [all, setAll] = useState(false);
+  useEffect(() => { void fetch("/api/interview/progress", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d: { attempts: Att[] } | null) => setAtt(d?.attempts ?? [])); }, []);
+  const bookTitle = useMemo(() => { const m = new Map(docs.map((d) => [d.book, d.book_title])); return (b: string) => m.get(b); }, [docs]);
 
-  // reading, grouped by track so 27 books stay readable
-  const byTrack = useMemo(() => {
-    const m = new Map<string, { id: string; title: string; books: Map<string, { t: string; n: number; d: number }> }>();
-    for (const x of docs) {
-      const tr = trackOf(x.book), g = m.get(tr.id) ?? { id: tr.id, title: tr.title, books: new Map() };
-      const e = g.books.get(x.book) ?? { t: x.book_title, n: 0, d: 0 }; e.n++; if (done.has(x.id)) e.d++; g.books.set(x.book, e); m.set(tr.id, g);
-    }
-    return [...TRACKS.map((t) => m.get(t.id)).filter(Boolean), ...(m.has("more") ? [m.get("more")] : [])] as { id: string; title: string; books: Map<string, { t: string; n: number; d: number }> }[];
-  }, [docs, done]);
-  const total = docs.length, read = docs.filter((d) => done.has(d.id)).length;
-
-  const kinds = useMemo(() => {
-    const m = new Map<string, { n: number; ok: number }>(KIND_ORDER.map((k) => [k, { n: 0, ok: 0 }]));
-    for (const a of att ?? []) { const e = m.get(a.item_kind) ?? { n: 0, ok: 0 }; e.n++; if (a.ok) e.ok++; m.set(a.item_kind, e); }
-    return [...m.entries()];
-  }, [att]);
-  const tries = (att ?? []).length, passed = (att ?? []).filter((a) => a.ok).length;
   const mistakes = useMemo(() => {
-    const m = new Map<string, { kind: string; id: string; fails: number; tries: number; why: string; solved: boolean }>();
-    for (const a of [...(att ?? [])].reverse()) { const k = a.item_kind + ":" + a.item_id; const e = m.get(k) ?? { kind: a.item_kind, id: a.item_id, fails: 0, tries: 0, why: "", solved: false }; e.tries++; if (!a.ok) { e.fails++; e.why = a.detail?.err || a.detail?.note || e.why; } e.solved = a.ok; m.set(k, e); }
-    return [...m.values()].filter((e) => e.fails > 0 && !e.id.startsWith("free:")).sort((a, b) => Number(a.solved) - Number(b.solved) || b.fails - a.fails);
+    const m = new Map<string, Mistake>();
+    for (const a of [...(att ?? [])].reverse()) {
+      const k = a.item_kind + ":" + a.item_id;
+      const e = m.get(k) ?? { kind: a.item_kind, id: a.item_id, fails: 0, tries: 0, why: "", q: "", solved: false, last: a.created_at };
+      e.tries++; e.last = a.created_at; if (a.detail?.q) e.q = a.detail.q;
+      if (!a.ok) { e.fails++; e.why = a.detail?.err || a.detail?.note || e.why; }
+      e.solved = a.ok; m.set(k, e);
+    }
+    return [...m.values()].filter((e) => e.fails > 0 && !e.id.startsWith("free:"));
   }, [att]);
+  const open = mistakes.filter((m) => !m.solved).sort((a, b) => b.fails - a.fails || b.last.localeCompare(a.last));
+  const fixed = mistakes.filter((m) => m.solved);
+  const weak = useMemo(() => {
+    const m = new Map<string, { n: number; ok: number }>();
+    for (const a of att ?? []) { if (!["card", "mock", "lab"].includes(a.item_kind) || a.item_id.startsWith("open:")) continue; const b = bookIdOf(a.item_id); const e = m.get(b) ?? { n: 0, ok: 0 }; e.n++; if (a.ok) e.ok++; m.set(b, e); }
+    return [...m.entries()].map(([b, e]) => ({ b, title: bookTitle(b) ?? b, n: e.n, pct: Math.round((e.ok / e.n) * 100) })).sort((a, b) => a.pct - b.pct).slice(0, 6);
+  }, [att, bookTitle]);
+  const kinds = useMemo(() => { const m = new Map<string, { n: number; ok: number }>(KIND_ORDER.map((k) => [k, { n: 0, ok: 0 }])); for (const a of att ?? []) { const e = m.get(a.item_kind) ?? { n: 0, ok: 0 }; e.n++; if (a.ok) e.ok++; m.set(a.item_kind, e); } return [...m.entries()]; }, [att]);
+  const roles = useMemo(() => TRACKS.map((t) => { const ds = docs.filter((d) => d.kind === "chapter" && t.books.includes(d.book)); const n = ds.filter((d) => done.has(d.id)).length; return { t, n, total: ds.length }; }).filter((r) => r.total), [docs, done]);
+  const shown = all ? open : open.slice(0, 5);
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-4 lg:h-[calc(100dvh-21.5rem)] lg:min-h-[380px]">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">Progress and mistakes</h1>
-        <p className="text-sm font-bold text-[var(--text-secondary)]"><span className="font-num">{read}</span> of {total} lessons read · <span className="font-num">{tries}</span> tries · <span className="font-num">{mistakes.filter((m) => !m.solved).length}</span> to fix</p>
-      </div>
-      <div className="grid min-h-0 min-w-0 flex-1 gap-4 lg:grid-cols-2 [&>*]:min-h-0 [&>*]:min-w-0">
-        <section className="card-pastel flex flex-col p-5" data-tint="sky" aria-label="Reading">
-          <h2 className="mb-3 shrink-0 text-sm font-extrabold">Reading by book</h2>
-          <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain pr-2">
-            {byTrack.length === 0 ? <p className="text-sm text-[var(--text-secondary)]">Loading…</p> : byTrack.map((g) => (
-              <div key={g.id}>
-                <Link href={`/interview/read?track=${g.id}`} className="text-xs font-extrabold text-[var(--text-secondary)] hover:underline">{g.title}</Link>
-                <div className="mt-1.5 space-y-2.5">{[...g.books.entries()].map(([b, e]) => (
-                  <Link key={b} href={`/interview/read?book=${encodeURIComponent(b)}`} className="block">
-                    <div className="flex justify-between gap-3 text-sm"><span className="min-w-0 truncate font-semibold">{e.t}</span><span className="font-num shrink-0 text-[var(--text-secondary)]">{e.d}/{e.n}</span></div>
-                    <div className="mt-1 h-2 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--text-primary)_8%,transparent)]"><div className="h-full rounded-full bg-[var(--ink)]" style={{ width: `${(e.d / e.n) * 100}%` }} /></div>
-                  </Link>))}</div>
-              </div>))}
-          </div>
+    <div className="space-y-3">
+      <ReviewHead on="fix" mistakes={open.length} summary={att === null ? "Loading your answers…" : open.length ? `${open.length} ${open.length === 1 ? "answer is" : "answers are"} still wrong. Fix five today; the rest can wait.` : mistakes.length ? "Everything you got wrong, you have since got right." : "Nothing to fix yet. Wrong flashcards, mock answers and code runs collect here."} />
+
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <section className="ivs-sheet min-w-0 self-start" aria-label="Fix these first">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 pb-3 pt-4"><h2 className="ivs-h !text-[17px]">Fix these first</h2>{open.length > 5 && <button type="button" onClick={() => setAll((x) => !x)} className="text-sm font-medium underline underline-offset-4">{all ? "Show five" : `Show all ${open.length}`}</button>}</div>
+          {open.length === 0 ? <p className="border-t border-[var(--iv-rule)] px-5 py-4 text-sm text-[var(--iv-ink-2)]">{att === null ? "Loading…" : "Nothing open. Take a mock round or a deck of flashcards to find the next gap."}</p> : (
+            <ol>{shown.map((m, i) => (
+              <li key={m.kind + m.id} className="border-t border-[var(--iv-rule)]" style={accent(trackOf(bookIdOf(m.id)).tint)}>
+                <div className="grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-start gap-x-4 px-5 py-3.5">
+                  <span className="ivs-stamp mt-0.5">{i + 1}</span>
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-medium leading-snug">{label(m, bookTitle)}</span>
+                    {m.why && <span className="mt-0.5 block text-sm text-[var(--iv-ink-2)] [overflow-wrap:anywhere]">{m.why.length > 160 ? m.why.slice(0, 160) + "…" : m.why}</span>}
+                    <span className="mt-1 block text-xs text-[var(--iv-ink-3)]">{KIND_ONE[m.kind] ?? m.kind} · wrong <span className="iv-num">{m.fails}</span> of <span className="iv-num">{m.tries}</span> · last {when(m.last)}</span>
+                  </span>
+                  <Link href={retryHref(m)} className="pill-soft !h-9 !px-3 text-sm">Retry</Link>
+                </div>
+              </li>))}</ol>
+          )}
+          {fixed.length > 0 && <p className="flex items-center gap-2 border-t border-[var(--iv-rule)] bg-[var(--iv-rail)] px-5 py-2.5 text-sm text-[var(--iv-ink-2)]"><Check className="h-4 w-4 text-[var(--iv-ready)]" aria-hidden /><span className="iv-num">{fixed.length}</span> you got wrong earlier and have since got right.</p>}
         </section>
 
-        <div className="flex min-h-0 min-w-0 flex-col gap-4">
-          <section className="card-pastel shrink-0 p-5" data-tint="mint" aria-label="Practice">
-            <div className="flex items-baseline justify-between"><h2 className="text-sm font-extrabold">Practice success</h2><span className="font-num text-sm font-bold text-[var(--text-secondary)]">{tries ? `${Math.round((passed / tries) * 100)}% passed` : "no tries yet"}</span></div>
-            <div className="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">{att === null ? <p className="text-sm">Loading…</p> : kinds.map(([k, e]) => (
-              <div key={k}><div className="flex justify-between text-sm"><span className="font-semibold">{KIND[k] ?? k}</span><span className="font-num text-[var(--text-secondary)]">{e.n ? `${e.ok}/${e.n} passed` : "not tried"}</span></div>
-                <div className="mt-1 h-2 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--text-primary)_8%,transparent)]"><div className="h-full rounded-full" style={{ width: `${e.n ? (e.ok / e.n) * 100 : 0}%`, background: GREEN }} /></div></div>))}</div>
+        <div className="min-w-0 space-y-3">
+          <section className="ivs-sheet" aria-label="Weak skills">
+            <div className="flex items-baseline justify-between gap-2 px-5 pb-3 pt-4"><h2 className="ivs-h !text-[17px]">Weak skills</h2><span className="ivs-label">answered right</span></div>
+            {weak.length === 0 ? <p className="border-t border-[var(--iv-rule)] px-5 py-4 text-sm text-[var(--iv-ink-2)]">Shows once you have answered a few flashcards or mock questions.</p> : (
+              <ul>{weak.map((w) => (
+                <li key={w.b} className="border-t border-[var(--iv-rule)]" style={accent(trackOf(w.b).tint)}>
+                  <Link href={`/interview/read?book=${encodeURIComponent(w.b)}`} className="ivs-row block px-5 py-2.5">
+                    <span className="flex items-baseline justify-between gap-3"><span className="truncate text-sm font-medium">{w.title}</span><span className="iv-num shrink-0 text-xs text-[var(--iv-ink-3)]">{w.pct}% of {w.n}</span></span>
+                    <span className="mt-1.5 block"><Bar pct={w.pct} label={`${w.title}: ${w.pct}% right`} /></span>
+                  </Link>
+                </li>))}</ul>
+            )}
           </section>
 
-          <section className="card-pastel flex min-h-0 flex-1 flex-col p-5" data-tint="peach" aria-label="Mistakes">
-            <h2 className="mb-2 shrink-0 text-sm font-extrabold">Mistakes to fix</h2>
-            {mistakes.length === 0 ? <p className="text-sm text-[var(--text-secondary)]">No failed tries yet. Run a lab, a SQL exercise or a mock interview and anything you miss lands here.</p> : (
-              <ul className="min-h-0 flex-1 divide-y divide-[var(--border)] overflow-y-auto overscroll-contain pr-2">{mistakes.slice(0, 60).map((m) => (
-                <li key={m.kind + m.id} className="flex flex-wrap items-center gap-3 py-2.5">
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${m.solved ? "bg-emerald-500/15 text-emerald-700" : "bg-rose-500/15 text-rose-700"}`}>{m.solved ? "fixed since" : "still failing"}</span>
-                  <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold">{KIND[m.kind] ?? m.kind}: {m.id.replace(/^[^:]+:/, "")}</span>{m.why && <span className="block truncate text-xs text-[var(--text-secondary)]">{m.why}</span>}</span>
-                  <span className="font-num text-xs text-[var(--text-secondary)]">{m.fails} failed of {m.tries}</span>
-                  <Link href={HREF(m)} className="pill-soft text-xs">Retry</Link>
-                </li>))}</ul>)}
+          <section className="ivs-sheet" aria-label="Practice by kind">
+            <div className="px-5 pb-2 pt-4"><h2 className="ivs-h !text-[17px]">Practice by kind</h2></div>
+            <table className="w-full text-sm"><tbody>{kinds.map(([k, e]) => (
+              <tr key={k} className="border-t border-[var(--iv-rule)]"><td className="px-5 py-2.5">{KIND[k] ?? k}</td><td className="iv-num px-5 py-2.5 text-right text-[var(--iv-ink-2)]">{e.n ? `${e.ok} of ${e.n} right` : "not tried"}</td></tr>
+            ))}</tbody></table>
+          </section>
+
+          <section className="ivs-sheet" aria-label="Reading by role">
+            <div className="flex items-baseline justify-between gap-2 px-5 pb-2 pt-4"><h2 className="ivs-h !text-[17px]">Reading by role</h2><Link href="/interview/read" className="text-sm font-medium underline underline-offset-4">Library</Link></div>
+            <ul className="pb-2">{roles.map(({ t, n, total }) => (
+              <li key={t.id} style={accent(t.tint)}><Link href={`/interview/read?track=${t.id}`} className="ivs-row flex items-center gap-3 px-5 py-2 text-sm"><span className="min-w-0 flex-1 truncate">{t.title}</span><span className="w-20"><Bar pct={(n / total) * 100} label={`${t.title}: ${n} of ${total} read`} /></span><span className="iv-num w-14 text-right text-xs text-[var(--iv-ink-3)]">{n}/{total}</span><ArrowRight className="h-3.5 w-3.5 text-[var(--iv-ink-3)]" aria-hidden /></Link></li>
+            ))}</ul>
           </section>
         </div>
       </div>
     </div>
   );
 }
-export default function ProgressPage() { return <InterviewGate><Progress /></InterviewGate>; }

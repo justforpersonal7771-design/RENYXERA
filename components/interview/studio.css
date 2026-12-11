@@ -1,10 +1,10 @@
 /*
  * Interview Studio world (docs/design/INTERVIEW-STUDIO-V3.md).
  * A rehearsal room, not a classroom: warm cue-card paper by day, matte soot by night, graphite ink, hairline rules instead of
- * floating pastel cards, IBM Plex for type, Plex Mono for every number. Everything inside .iv-studio re-reads the app's own
+ * floating pastel cards, IBM Plex for type, Plex Mono for every number. Everything inside :is(.iv-studio, .iv-tokens) re-reads the app's own
  * variables, so old pages, the lesson shell and the dock windows all change world without one-off overrides.
  */
-.iv-studio {
+:is(.iv-studio, .iv-tokens) {
   --iv-paper: #f7f6f2; --iv-stage: #ffffff; --iv-rail: #f1efe8; --iv-well: #ebe8df;
   --iv-rule: rgba(24, 24, 22, .12); --iv-rule-strong: rgba(24, 24, 22, .30);
   --iv-ink: #181816; --iv-ink-2: #4e4b45; --iv-ink-3: #635e56;
@@ -24,14 +24,11 @@
   --tint-rose: #f9e8ea;   --tint-rose-ink: #a3283f;
   --tint-peri: #e8eef2;   --tint-peri-ink: #2f5d73;
 
-  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  color: var(--iv-ink);
-  background: var(--iv-paper);
-  border: 1px solid var(--iv-rule);
-  border-radius: 18px;
-  -webkit-font-smoothing: antialiased;
 }
-.dark .iv-studio {
+:is(.iv-studio, .iv-tokens) { font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.iv-tokens { display: contents; }
+.iv-studio { color: var(--iv-ink); background: var(--iv-paper); border: 1px solid var(--iv-rule); border-radius: 18px; }
+.dark :is(.iv-studio, .iv-tokens) {
   --iv-paper: #111210; --iv-stage: #191a17; --iv-rail: #151613; --iv-well: #23251f;
   --iv-rule: rgba(241, 239, 232, .10); --iv-rule-strong: rgba(241, 239, 232, .26);
   --iv-ink: #f1efe8; --iv-ink-2: #c5c2b8; --iv-ink-3: #9d9a90;
@@ -46,27 +43,27 @@
 }
 
 /* type: Plex Sans for words, Plex Mono for numbers and timers */
-.iv-studio :is(.font-display, h1, h2, h3) { font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.012em; text-wrap: balance; }
-.iv-studio .font-num, .iv-studio .iv-num { font-family: var(--font-plex-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: 0; }
-.iv-studio p { text-wrap: pretty; }
+:is(.iv-studio, .iv-tokens) :is(.font-display, h1, h2, h3) { font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.012em; text-wrap: balance; }
+:is(.iv-studio, .iv-tokens) .font-num, :is(.iv-studio, .iv-tokens) .iv-num { font-family: var(--font-plex-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+:is(.iv-studio, .iv-tokens) p { text-wrap: pretty; }
 
 /* depth: borders only. Old pastel cards become quiet sheets with a hairline. */
-.iv-studio .card-pastel { box-shadow: none; border: 1px solid var(--iv-rule); border-radius: var(--iv-r-lg); }
-@media (hover: hover) { .iv-studio .card-pastel:hover { box-shadow: none; border-color: var(--iv-rule-strong); } }
-.iv-studio .card-pastel .tile-mark { display: none; }
-.iv-studio .card-well { border-radius: var(--iv-r-lg); }
-.iv-studio .card-inset { box-shadow: none; border-radius: var(--iv-r-md); }
-.iv-studio .skeleton-shimmer { border-radius: var(--iv-r-lg); }
+:is(.iv-studio, .iv-tokens) .card-pastel { box-shadow: none; border: 1px solid var(--iv-rule); border-radius: var(--iv-r-lg); }
+@media (hover: hover) { :is(.iv-studio, .iv-tokens) .card-pastel:hover { box-shadow: none; border-color: var(--iv-rule-strong); } }
+:is(.iv-studio, .iv-tokens) .card-pastel .tile-mark { display: none; }
+:is(.iv-studio, .iv-tokens) .card-well { border-radius: var(--iv-r-lg); }
+:is(.iv-studio, .iv-tokens) .card-inset { box-shadow: none; border-radius: var(--iv-r-md); }
+:is(.iv-studio, .iv-tokens) .skeleton-shimmer { border-radius: var(--iv-r-lg); }
 
 /* controls: graphite primary, hairline secondary; no offset shadows in this world */
-.iv-studio :is(.btn-main, .pill-ink) { background: var(--iv-ink) !important; color: var(--iv-paper) !important; border-radius: var(--iv-r-md) !important; box-shadow: none !important; transition: transform .12s var(--iv-ease), opacity .15s; }
-.iv-studio :is(.btn-main, .pill-ink):hover { transform: none !important; box-shadow: none !important; opacity: .88; filter: none !important; }
-.iv-studio :is(.btn-main, .pill-ink):active { transform: scale(.97) !important; }
-.iv-studio .pill-soft, .iv-studio .btn-soft { background: var(--iv-stage) !important; color: var(--iv-ink) !important; border: 1px solid var(--iv-rule-strong) !important; border-radius: var(--iv-r-md) !important; box-shadow: none !important; }
-.iv-studio :is(.pill-soft, .btn-soft):hover { background: var(--iv-well) !important; transform: none !important; box-shadow: none !important; }
-.iv-studio :is(.pill-soft, .btn-soft):active { transform: scale(.97) !important; }
-.iv-studio .section-label { border-radius: var(--iv-r-sm); }
-.iv-studio :is(a, button, input, textarea, [tabindex]):focus-visible { outline: 2px solid var(--iv-ink); outline-offset: 2px; }
+:is(.iv-studio, .iv-tokens) :is(.btn-main, .pill-ink) { background: var(--iv-ink) !important; color: var(--iv-paper) !important; border-radius: var(--iv-r-md) !important; box-shadow: none !important; transition: transform .12s var(--iv-ease), opacity .15s; }
+:is(.iv-studio, .iv-tokens) :is(.btn-main, .pill-ink):hover { transform: none !important; box-shadow: none !important; opacity: .88; filter: none !important; }
+:is(.iv-studio, .iv-tokens) :is(.btn-main, .pill-ink):active { transform: scale(.97) !important; }
+:is(.iv-studio, .iv-tokens) .pill-soft, :is(.iv-studio, .iv-tokens) .btn-soft { background: var(--iv-stage) !important; color: var(--iv-ink) !important; border: 1px solid var(--iv-rule-strong) !important; border-radius: var(--iv-r-md) !important; box-shadow: none !important; }
+:is(.iv-studio, .iv-tokens) :is(.pill-soft, .btn-soft):hover { background: var(--iv-well) !important; transform: none !important; box-shadow: none !important; }
+:is(.iv-studio, .iv-tokens) :is(.pill-soft, .btn-soft):active { transform: scale(.97) !important; }
+:is(.iv-studio, .iv-tokens) .section-label { border-radius: var(--iv-r-sm); }
+:is(.iv-studio, .iv-tokens) :is(a, button, input, textarea, [tabindex]):focus-visible { outline: 2px solid var(--iv-ink); outline-offset: 2px; }
 
 /* ---------- studio components ---------- */
 .ivs-rail-link { display: flex; align-items: center; gap: .7rem; border-radius: var(--iv-r-md); padding: .55rem .7rem; color: var(--iv-ink-2); font-size: 14px; font-weight: 500; transition: background .15s, color .15s; }
@@ -112,12 +109,16 @@
 .ivs-stamp[data-done="true"] { background: var(--iv-ready); border-color: var(--iv-ready); color: var(--iv-paper); }
 
 @media (prefers-reduced-motion: reduce) {
-  .iv-studio *, .iv-studio *::before, .iv-studio *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  :is(.iv-studio, .iv-tokens) *, :is(.iv-studio, .iv-tokens) *::before, :is(.iv-studio, .iv-tokens) *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
 
 /* old screens inside the Studio: neutral sheets, quiet labels, no decorative shapes. Lesson callouts keep their tints (they mean trap, key idea...). */
-.iv-studio .card-pastel::after, .iv-studio .card-well::after, .iv-studio .card-pastel::before { display: none !important; }
-.iv-studio .card-pastel:not(.study-lesson *), .dark .iv-studio .card-pastel:not(.study-lesson *) { background: var(--iv-stage) !important; background-image: none !important; border-color: var(--iv-rule) !important; box-shadow: none !important; }
-.iv-studio .card-well:not(.study-lesson *) { background: var(--iv-rail); }
-.iv-studio .section-label:not(.study-lesson *) { background: transparent; color: var(--iv-ink-3); padding: 0; font-weight: 500; font-size: 13px; }
-.iv-studio :is(.font-extrabold, .font-black):not(.study-lesson *) { font-weight: 600; }
+:is(.iv-studio, .iv-tokens) .card-pastel::after, :is(.iv-studio, .iv-tokens) .card-well::after, :is(.iv-studio, .iv-tokens) .card-pastel::before { display: none !important; }
+:is(.iv-studio, .iv-tokens) .card-pastel:not(.study-lesson *), .dark :is(.iv-studio, .iv-tokens) .card-pastel:not(.study-lesson *) { background: var(--iv-stage) !important; background-image: none !important; border-color: var(--iv-rule) !important; box-shadow: none !important; }
+:is(.iv-studio, .iv-tokens) .card-well:not(.study-lesson *) { background: var(--iv-rail); }
+:is(.iv-studio, .iv-tokens) .section-label:not(.study-lesson *) { background: transparent; color: var(--iv-ink-3); padding: 0; font-weight: 500; font-size: 13px; }
+:is(.iv-studio, .iv-tokens) :is(.font-extrabold, .font-black):not(.study-lesson *) { font-weight: 600; }
+
+/* the lesson dock inside the Studio: hairline buttons, no lift */
+.iv-tokens .lesson-dock > button:not(.mentor-btn) { border-radius: var(--iv-r-md); box-shadow: none; border-color: var(--iv-rule-strong); }
+.iv-tokens .lesson-dock > button:not(.mentor-btn):hover { transform: none; background: var(--iv-well); }

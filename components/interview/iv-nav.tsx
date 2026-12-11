@@ -2,14 +2,12 @@
 
 import "./studio.css";
 import Link from "next/link";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { studioFonts } from "./studio-fonts";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { BookOpenText, ChartNoAxesColumn, Dumbbell, House, Mic, Moon, NotebookPen, type LucideIcon } from "lucide-react";
 import { useIvDate, ivDateLabel } from "@/lib/interview/date";
 
-const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-plex-sans", display: "swap" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
 
 /**
  * Interview Studio shell: its own world (components/interview/studio.css), not Study's.
@@ -44,7 +42,7 @@ function Shell({ children }: { children: ReactNode }) {
   const reading = path.startsWith("/interview/read") && !!q.get("doc");
   const cur = PLACES.find((r) => r.id !== "today" && r.match(path)) ?? PLACES[0];
   return (
-    <div className={`iv-studio ${plexSans.variable} ${plexMono.variable} mb-6 w-full p-2 sm:p-3 lg:grid lg:items-start lg:gap-3 ${reading ? "lg:grid-cols-[3.25rem_minmax(0,1fr)]" : "lg:grid-cols-[13.5rem_minmax(0,1fr)]"}`}>
+    <div className={`iv-studio ${studioFonts} mb-6 w-full p-2 sm:p-3 lg:grid lg:items-start lg:gap-3 ${reading ? "lg:grid-cols-[3.25rem_minmax(0,1fr)]" : "lg:grid-cols-[13.5rem_minmax(0,1fr)]"}`}>
       <nav aria-label="Interview Studio" style={{ top: "var(--sticky-top, 0px)" }} className="z-30 mb-3 lg:sticky lg:mb-0">
         <ul className="ivs-seg flex w-full overflow-x-auto lg:hidden">
           {PLACES.map((r) => (

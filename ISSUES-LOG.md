@@ -487,3 +487,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Still open:** dock windows (Notes, Code, Interview Qs, Mentor) are portalled outside .iv-studio, so they keep the app look; Review, Notebook, Last night, Code lab and SQL bodies use the re-skin only, not a rebuild; no spoken (microphone) answers yet.
 - **Dev note:** a Turbopack Google-font fetch error (DotGothic16 in app/layout.tsx) appeared once in dev and cleared on restart; not caused by this change.
 - **Commit:** see git log, 'Interview Studio v3'.
+
+## L-085 · 11 Dec 2026, night IST · Interview Studio follow-ups to L-084
+- **Dock windows:** Notes, Code, Interview Qs and the Mentor are portalled to <body>, outside .iv-studio, so they kept the app look. Fix: InterviewDock takes a className; the Portal wraps its windows in a display:contents element with `iv-tokens` and the Plex font classes (components/interview/studio-fonts.ts); studio.css now applies its tokens and component rules to `:is(.iv-studio, .iv-tokens)`. The dock buttons lose their lift inside the Studio.
+- **Review rebuilt:** one place with two views (Fix list, Notebook) under a shared header (components/interview/review-head.tsx). Fix list shows five open mistakes at a time with the real question text (from attempt detail.q), why it was wrong, wrong n of m, last date (IST) and Retry; then weak skills by share answered right, practice by kind, reading by role. Notebook: search, colour filter, copy as Markdown, lessons as sheets in two columns, inline note editing.
+- **Spoken answers:** Mock Room has Speak it (browser speech recognition, en-IN, continuous); text lands in the answer box; the button is hidden where the browser has none. With speech, Delivery shows real spoken time and words a minute (fast over 170, slow under 110).
+- **Checked:** 1440 and 390, light and dark: Review, Notebook, a lesson with Code and Interview Qs open, a live Mock question. tsc and eslint clean.
+- **Still open:** Last night, Code lab and SQL bodies use the re-skin only; speech recognition was not tested with a real microphone in headless runs.

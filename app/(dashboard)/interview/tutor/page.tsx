@@ -5,10 +5,10 @@
  * Coverage is how many of the expected points you hit; Delivery is measured from your own words (length when spoken, filler words).
  * Also the free tutor chat (?mode=chat).
  */
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, Check, Loader2, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Check, Loader2, Mic, Square, RotateCcw, X } from "lucide-react";
 import { Bar } from "@/components/interview/studio-ui";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
 import { IvTutorPanel, type TutorSeed } from "@/components/interview/iv-tutor-panel";
@@ -46,6 +46,31 @@ const ROUND_INFO: Record<string, { title: string; text: string; mins: string }> 
   hr: { title: "HR", text: "Why this company, strengths, salary, five years from now.", mins: "about a minute an answer" },
 };
 const dateIst = (iso: string) => new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+/* Speaking an answer: the browser's own speech recognition (Chrome, Edge, Safari), Indian English. Nothing is recorded or uploaded
+   by us; the text lands in the answer box and you can edit it. Where the browser has no speech recognition the button is hidden. */
+type Rec = { lang: string; continuous: boolean; interimResults: boolean; start: () => void; stop: () => void; onresult: ((e: { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }> }) => void) | null; onend: (() => void) | null; onerror: (() => void) | null };
+type RecCtor = new () => Rec;
+const recCtor = (): RecCtor | null => { if (typeof window === "undefined") return null; const w = window as unknown as { SpeechRecognition?: RecCtor; webkitSpeechRecognition?: RecCtor }; return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null; };
+function useSpeech(onText: (t: string) => void) {
+  const [can, setCan] = useState(false);
+  const [on, setOn] = useState(false);
+  const [secs, setSecs] = useState(0);
+  const rec = useRef<Rec | null>(null), started = useRef(0), cb = useRef(onText);
+  useEffect(() => { cb.current = onText; });
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- feature detection needs the browser
+  useEffect(() => { setCan(!!recCtor()); }, []);
+  const stop = () => { rec.current?.stop(); };
+  const start = () => {
+    const C = recCtor(); if (!C || on) return;
+    const r = new C(); r.lang = "en-IN"; r.continuous = true; r.interimResults = false;
+    r.onresult = (e) => { let t = ""; for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript; if (t.trim()) cb.current(t.trim()); };
+    r.onend = () => { setOn(false); setSecs((x) => x + Math.round((Date.now() - started.current) / 1000)); rec.current = null; };
+    r.onerror = () => { setOn(false); };
+    rec.current = r; started.current = Date.now(); setOn(true); r.start();
+  };
+  const reset = () => { stop(); setSecs(0); };
+  return { can, on, secs, start, stop, reset };
+}
 const norm = (s: string) => s.toLowerCase().replace(/^\d+[_\s-]*/, "").replace(/[^a-z0-9]+/g, "");
 
 function Mock({ initialTrack }: { initialTrack: string }) {
@@ -104,7 +129,11 @@ function Mock({ initialTrack }: { initialTrack: string }) {
   const lesson = q && docs.find((d) => d.book === q.book && d.kind === "chapter" && (norm(q.ch).includes(norm(d.title).slice(0, 24)) || norm(d.title).includes(norm(q.ch).slice(0, 24))));
   const avg = log.length ? Math.round((log.reduce((a, b) => a + b, 0) / log.length) * 10) / 10 : null;
 
+  const speech = useSpeech((t) => setAnswer((x) => (x.trim() ? `${x.trim()} ${t}` : t)));
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- a new question clears the spoken time
+  useEffect(() => { speech.reset(); }, [q]);
   const d = delivery(answer);
+  const wpm = speech.secs >= 10 && d.words ? Math.round(d.words / (speech.secs / 60)) : null;
   const coverage = res ? (res.good.length + res.missing.length ? Math.round((res.good.length / (res.good.length + res.missing.length)) * 10) : res.score) : 0;
   const timerTone = secs >= 180 ? "text-[var(--iv-critical)]" : secs >= 120 ? "text-[var(--iv-caution)]" : "text-[var(--iv-ink)]";
   const cell = (label: string, value: number, note: string, extra?: string) => (
@@ -197,11 +226,11 @@ function Mock({ initialTrack }: { initialTrack: string }) {
               <h2 className="px-5 py-5 text-[22px] font-semibold leading-snug tracking-[-0.012em] sm:px-7 sm:text-[25px]">{q.question}</h2>
             </section>
             {!res ? (
-              <section className="ivs-sheet overflow-hidden">
-                <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={8} placeholder="Type your answer the way you would say it out loud…" aria-label="Your answer" className="block w-full resize-y bg-transparent px-5 py-4 text-[15px] leading-relaxed outline-none placeholder:text-[var(--iv-ink-3)] sm:px-7" />
+              <section className="ivs-sheet overflow-hidden focus-within:border-[var(--iv-rule-strong)]">
+                <textarea value={answer} onChange={(e) => setAnswer(e.target.value)} rows={8} placeholder={speech.can ? "Type your answer, or press Speak it and say it out loud…" : "Type your answer the way you would say it out loud…"} aria-label="Your answer" className="block w-full resize-y bg-transparent px-5 py-4 text-[15px] leading-relaxed outline-none focus-visible:!outline-none placeholder:text-[var(--iv-ink-3)] sm:px-7" />
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--iv-rule)] bg-[var(--iv-rail)] px-5 py-2.5">
-                  <span className="iv-num text-xs text-[var(--iv-ink-3)]">{d.words} words · about {clock(d.spoken)} spoken{d.fillers ? ` · ${d.fillers} filler ${d.fillers === 1 ? "word" : "words"}` : ""}</span>
-                  <span className="ml-auto flex flex-wrap gap-2"><button type="button" onClick={() => void next()} disabled={busy} className="pill-soft !h-10">Skip</button><button type="button" onClick={() => void score()} disabled={busy || !answer.trim()} className="btn-main !h-10">{busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}Score my answer</button></span>
+                  <span className="iv-num text-xs text-[var(--iv-ink-3)]" aria-live="polite">{speech.on ? "Listening… speak, then press Stop. " : ""}{d.words} words · {speech.secs ? `${clock(speech.secs)} spoken` : `about ${clock(d.spoken)} spoken`}{d.fillers ? ` · ${d.fillers} filler ${d.fillers === 1 ? "word" : "words"}` : ""}</span>
+                  <span className="ml-auto flex flex-wrap gap-2">{speech.can && <button type="button" onClick={() => (speech.on ? speech.stop() : speech.start())} aria-pressed={speech.on} className={`pill-soft !h-10 ${speech.on ? "!border-[var(--iv-critical)] !text-[var(--iv-critical)]" : ""}`}>{speech.on ? <><Square className="h-3.5 w-3.5" aria-hidden />Stop</> : <><Mic className="h-4 w-4" aria-hidden />Speak it</>}</button>}<button type="button" onClick={() => void next()} disabled={busy} className="pill-soft !h-10">Skip</button><button type="button" onClick={() => void score()} disabled={busy || !answer.trim()} className="btn-main !h-10">{busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}Score my answer</button></span>
                 </div>
                 {err && <p className="border-t border-[var(--iv-rule)] px-5 py-3 text-sm font-medium text-[var(--iv-critical)]">{err}</p>}
               </section>
@@ -212,7 +241,7 @@ function Mock({ initialTrack }: { initialTrack: string }) {
                   <div className="grid divide-y divide-[var(--iv-rule)] md:grid-cols-3 md:divide-x md:divide-y-0">
                     {cell("Content", res.score, res.score >= 6 ? "You would pass this one." : "Not enough to pass yet.")}
                     {cell("Coverage", coverage, `${res.good.length} of ${res.good.length + res.missing.length || "the"} key points`)}
-                    {cell("Delivery", d.score, d.spoken < 45 ? "Too short. Aim for 60 to 90 seconds." : d.spoken > 120 ? "Long. Cut to the main point." : "Good length.", `${d.words} words, about ${clock(d.spoken)} spoken, ${d.fillers} filler words`)}
+                    {cell("Delivery", d.score, d.spoken < 45 ? "Too short. Aim for 60 to 90 seconds." : d.spoken > 120 ? "Long. Cut to the main point." : "Good length.", `${d.words} words, ${speech.secs ? `${clock(speech.secs)} spoken${wpm ? `, ${wpm} words a minute${wpm > 170 ? " (fast)" : wpm < 110 ? " (slow)" : ""}` : ""}` : `about ${clock(d.spoken)} spoken`}, ${d.fillers} filler words`)}
                   </div>
                 </div>
                 <div className="ivs-sheet grid md:grid-cols-2 md:divide-x md:divide-[var(--iv-rule)]">

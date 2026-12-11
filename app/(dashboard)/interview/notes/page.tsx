@@ -1,9 +1,10 @@
 "use client";
 
-/** Notebook: every highlight and note you made across all books, grouped by book and lesson, searchable, editable, exportable. */
+/** Review, notebook: every highlight and note you made across all books, grouped by lesson, searchable, editable, copyable as Markdown. */
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Copy, NotebookPen, Search, Trash2 } from "lucide-react";
+import { Copy, Search, Trash2 } from "lucide-react";
+import { ReviewHead } from "@/components/interview/review-head";
 import { useIvLibrary } from "@/components/interview/use-iv-library";
 import { HL_COLORS, type HlColor } from "@/components/interview/iv-highlights";
 
@@ -40,26 +41,30 @@ export default function NotebookPage() {
   };
 
   return (
-    <div className="space-y-5">
-      <section className="card-pastel flex flex-wrap items-center gap-3 p-5" data-tint="butter" aria-label="Notebook">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[var(--surface)]"><NotebookPen className="h-5 w-5" /></span>
-        <div className="mr-auto"><h1 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">Notebook</h1><p className="text-sm text-[var(--text-secondary)]">{notes ? `${notes.length} highlights and notes` : "Loading…"}</p></div>
-        <label className="relative"><Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search your notes" aria-label="Search your notes" className="h-10 w-56 rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] pl-9 pr-3 text-sm outline-none" /></label>
-        <div className="flex gap-1.5" role="group" aria-label="Colour">{(["all", ...HL_COLORS] as const).map((c) => <button key={c} type="button" onClick={() => setColor(c)} aria-pressed={color === c} aria-label={c === "all" ? "All colours" : c} className={`h-8 min-w-8 rounded-full border-2 px-2 text-xs font-bold ${color === c ? "border-[var(--ink)]" : "border-transparent"}`} style={c === "all" ? undefined : { background: SWATCH[c] }}>{c === "all" ? "All" : ""}</button>)}</div>
-        <button type="button" onClick={() => void exportMd()} className="pill-soft"><Copy className="h-4 w-4" />{copied ? "Copied" : "Copy as Markdown"}</button>
-      </section>
-      {notes && groups.length === 0 && <p className="text-[var(--text-secondary)]">{notes.length ? "No notes match." : "Nothing yet. Open a lesson, select some text and choose a colour."}</p>}
-      {groups.map(([id, ns]) => (
-        <section key={id} className="card-pastel p-5" data-tint="sky" aria-label={title(id)?.title}>
-          <Link href={`/interview/read?doc=${encodeURIComponent(id)}`} className="block"><p className="text-xs font-bold text-[var(--text-muted)]">{title(id)?.book_title ?? id.split(":")[0]}</p><h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">{title(id)?.title ?? "Lesson"}</h2></Link>
-          <ul className="mt-3 space-y-3">{ns.map((n) => (
-            <li key={`${n.study ? "s" : "i"}${n.id}`} className="rounded-2xl bg-[var(--surface)] p-4">
-              <p className="text-[15px] leading-relaxed" style={{ borderLeft: `5px solid ${SWATCH[n.color]}`, paddingLeft: 10 }}>{n.quote}</p>
-              <textarea defaultValue={n.note} onBlur={(e) => { if (e.target.value !== n.note) save(n, e.target.value); }} rows={2} placeholder="Add a note…" aria-label="Note" className="mt-3 w-full resize-y rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 text-sm outline-none" />
-              <div className="mt-2 flex items-center justify-between text-xs text-[var(--text-muted)]"><span>{new Date(n.created_at).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" })}</span><span className="flex gap-3"><Link href={`/interview/read?doc=${encodeURIComponent(id)}`} className="font-bold text-[var(--text-secondary)]">Open lesson</Link><button type="button" onClick={() => del(n)} aria-label="Delete" className="-m-2 grid h-10 w-10 place-items-center rounded-full hover:bg-[var(--surface-secondary)]"><Trash2 className="h-4 w-4" /></button></span></div>
-            </li>))}</ul>
-        </section>
-      ))}
+    <div className="space-y-3">
+      <ReviewHead on="notes" notes={notes?.length} summary={notes === null ? "Loading your notes…" : notes.length ? "Everything you highlighted or wrote in a lesson, grouped by lesson. Edit a note in place; it saves when you click away." : "Nothing yet. In any lesson, select text and pick a colour; it appears here."}
+        tools={<>
+          <label className="flex items-center gap-2 rounded-[8px] border border-[var(--iv-rule)] bg-[var(--iv-stage)] px-3 py-1.5"><Search aria-hidden className="h-4 w-4 text-[var(--iv-ink-3)]" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search your notes" aria-label="Search your notes" className="w-44 bg-transparent text-sm outline-none placeholder:text-[var(--iv-ink-3)]" /></label>
+          <div className="flex items-center gap-1" role="group" aria-label="Filter by colour">{(["all", ...HL_COLORS] as const).map((c) => <button key={c} type="button" onClick={() => setColor(c)} aria-pressed={color === c} aria-label={c === "all" ? "All colours" : c} className={`grid h-8 min-w-8 place-items-center rounded-[7px] border px-1.5 text-xs font-medium ${color === c ? "border-[var(--iv-ink)] bg-[var(--iv-stage)]" : "border-transparent"}`}>{c === "all" ? "All" : <span className="h-3.5 w-3.5 rounded-[3px]" style={{ background: SWATCH[c] }} />}</button>)}</div>
+          <button type="button" onClick={() => void exportMd()} className="pill-soft !h-9 text-sm"><Copy className="h-4 w-4" aria-hidden />{copied ? "Copied" : "Copy as Markdown"}</button>
+        </>} />
+      {notes && notes.length > 0 && groups.length === 0 && <p className="ivs-sheet px-5 py-4 text-sm text-[var(--iv-ink-2)]">No notes match. Clear the search or the colour filter.</p>}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-2">
+        {groups.map(([id, ns]) => (
+          <section key={id} className="ivs-sheet self-start overflow-hidden" aria-label={title(id)?.title}>
+            <Link href={`/interview/read?doc=${encodeURIComponent(id)}`} className="ivs-row flex items-baseline justify-between gap-3 px-5 pb-3 pt-4">
+              <span className="min-w-0"><span className="block text-xs text-[var(--iv-ink-3)]">{title(id)?.book_title ?? id.split(":")[0]}</span><span className="block truncate text-[16px] font-semibold">{title(id)?.title ?? "Lesson"}</span></span>
+              <span className="iv-num shrink-0 text-xs text-[var(--iv-ink-3)]">{ns.length}</span>
+            </Link>
+            <ul>{ns.map((n) => (
+              <li key={`${n.study ? "s" : "i"}${n.id}`} className="border-t border-[var(--iv-rule)] px-5 py-3.5">
+                <blockquote className="text-[15px] leading-relaxed" style={{ boxShadow: `inset 3px 0 0 ${SWATCH[n.color]}`, paddingLeft: 12 }}>{n.quote}</blockquote>
+                <textarea defaultValue={n.note} onBlur={(e) => { if (e.target.value !== n.note) save(n, e.target.value); }} rows={2} placeholder="Add a note…" aria-label="Note" className="mt-2.5 w-full resize-y rounded-[8px] border border-[var(--iv-rule)] bg-[var(--iv-rail)] px-3 py-2 text-sm outline-none placeholder:text-[var(--iv-ink-3)] focus:border-[var(--iv-rule-strong)]" />
+                <div className="mt-1.5 flex items-center justify-between text-xs text-[var(--iv-ink-3)]"><span>{new Date(n.created_at).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" })}</span><button type="button" onClick={() => del(n)} aria-label="Delete this note" className="-mr-2 grid h-9 w-9 place-items-center rounded-[8px] hover:bg-[var(--iv-well)]"><Trash2 className="h-4 w-4" aria-hidden /></button></div>
+              </li>))}</ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

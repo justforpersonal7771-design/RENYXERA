@@ -667,7 +667,8 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] Library: roles, books, lessons ranked by how often asked, search, sort, short path
 - [x] Mock Room: round picker, timer, scorecard (content, coverage, delivery), past rounds
 - [x] Drill ledger; Stories header; Kit saved to the account (0074 applied)
-- [ ] Dock windows still use the app look (portalled outside the Studio)
-- [ ] Rebuild Review, Notebook, Last night, Code lab and SQL bodies (re-skin only today)
-- [ ] Spoken answers in the Mock Room (browser speech, typed fallback)
+- [x] Dock windows (Notes, Code, Interview Qs, Mentor) use the Studio look
+- [x] Review rebuilt: fix list (five at a time), weak skills, practice by kind; Notebook view
+- [ ] Rebuild Last night, Code lab and SQL bodies (re-skin only today)
+- [x] Spoken answers in the Mock Room (browser speech, typed fallback, real words a minute)
 - [ ] Push to main after owner confirms

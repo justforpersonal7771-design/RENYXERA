@@ -47,11 +47,11 @@ const anchorOf = (el: HTMLElement): Anchor => {
   return { right: Math.max(8, Math.round(window.innerWidth - r.right)), bottom: Math.round(window.innerHeight - r.top + 10) };
 };
 
-function Portal({ children }: { children: ReactNode }) {
+function Portal({ children, className }: { children: ReactNode; className?: string }) {
   const [ok, setOk] = useState(false);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- document exists only after mount
   useEffect(() => setOk(true), []);
-  return ok ? createPortal(children, document.body) : null;
+  return ok ? createPortal(className ? <div className={className}>{children}</div> : children, document.body) : null;
 }
 
 const paperName = (ys: string) => ys.replace(/-/g, " ").replace(/\b(fn|an)\b/gi, (m) => m.toUpperCase());
@@ -273,7 +273,7 @@ function FloatPanel({ title, icon, anchor, z, onRaise, onClose, children, tools 
 /* ---------------------------------------------------------------- the floating dock */
 type Win = "notes" | "pyqs" | "mentor" | "code";
 /** The interview library swaps the PYQ window for its questions and the calculator for a code compiler window. */
-export type InterviewDock = { questions: ReactNode; count: number; code: ReactNode };
+export type InterviewDock = { questions: ReactNode; count: number; code: ReactNode; className?: string };
 export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey = null, notes, notesBar, noteCount, noteItems = [], dock }: { dock?: InterviewDock; lesson: string; section: string; pyqTopic: RegExp; pyqIds?: string[] | null; forgeKey?: { book: string; chapter: string } | null; notes: ReactNode; notesBar?: ReactNode; noteCount: number; noteItems?: NoteItem[] }) {
   const pyqs = useTopicPyqs(pyqTopic, pyqIds);
   const [open, setOpen] = useState<Record<Win, boolean>>({ notes: false, pyqs: false, mentor: false, code: false });
@@ -309,7 +309,7 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey
   const focusOn = useFocusStore((s) => s.on);
   const btn = "flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-bold text-[var(--text-primary)] shadow-[0_10px_30px_-12px_rgba(0,0,0,.35)] transition-transform hover:-translate-y-0.5 active:translate-y-0";
   return (
-    <Portal>
+    <Portal className={dock?.className}>
       <AnimatePresence>
         {open.notes && (
           <FloatPanel key="notes" title="Highlights and notes" icon={<Highlighter className="h-4 w-4" aria-hidden />} anchor={at.notes} z={z("notes")} onRaise={() => raise("notes")} onClose={() => close("notes")} tools={notesBar}>{notes}</FloatPanel>
