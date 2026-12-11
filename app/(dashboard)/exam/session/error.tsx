@@ -53,7 +53,7 @@ export default function ErrorExamSession({
           onClick={() => router.push("/")}
           className="px-6 py-2.5 bg-[var(--surface)] border border-[var(--border)] hover:bg-gray-50 dark:hover:bg-gray-800 text-[var(--text-secondary)] rounded-lg font-bold shadow-sm transition-colors"
         >
-          Return to Dashboard
+          Return to Home
         </button>
       </div>
     </div>

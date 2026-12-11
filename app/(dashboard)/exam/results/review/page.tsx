@@ -181,8 +181,8 @@ export default function ReviewPage() {
               <button
                 onClick={() => router.push("/")}
                 className="logo-fx w-7 h-7 shrink-0 inline-flex items-center justify-center cursor-pointer"
-                title="Back to Dashboard"
-                aria-label="Back to Dashboard"
+                title="Back to Home"
+                aria-label="Back to Home"
               >
                 <LogoMarkFx className="h-7 w-7" />
               </button>

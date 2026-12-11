@@ -84,7 +84,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
   const staticActions = useMemo<CommandItem[]>(() => [
     {
       id: "action-dashboard",
-      title: "Go to Dashboard",
+      title: "Go to Home",
       category: "Actions",
       icon: Sparkles,
       action: () => { router.push("/"); onClose(); }

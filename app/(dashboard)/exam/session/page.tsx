@@ -211,7 +211,7 @@ export default function ExamSessionPage() {
             onClick={() => router.push("/")}
             className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold transition shadow-sm text-sm"
           >
-             Go to Dashboard
+             Go to Home
           </button>
         </div>
       </div>

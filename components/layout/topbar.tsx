@@ -47,10 +47,43 @@ import { TEST_CENTRE, TEST_CENTRE_HREF, isTestCentrePath, testCentreTint } from 
 import { CITADEL, CITADEL_HREF, isCitadelPath } from "@/lib/citadel/brand";
 import { Castle } from "lucide-react";
 
+const NAV_ITEMS = [
+  { label: "Home", href: "/", icon: LayoutDashboard },
+  { label: TEST_CENTRE, href: TEST_CENTRE_HREF, icon: ClipboardCheck },
+  // Forge lives inside Exam Setup (question source); Tools moved to the icon group.
+  { label: "Study", href: "/study", icon: BookOpenText },
+  { label: HUB_NAME, href: MENTOR_HOME, icon: BrainCircuit },
+  // Mistakes, Bookmarks and Revision are one section with tabs (components/layout/review-tabs).
+  { label: "Review", href: "/mistakes", icon: Library },
+  { label: "Analytics", href: "/analytics", icon: PieChart },
+];
 
+// The navbar always takes the primary card colour of the screen: a navbar section, or the active tool
+// (same order and colours as the tools dock in components/seo/sub-nav.tsx).
+const TOOL_TINTS = ["mint", "sky", "butter", "peri", "peach", "lilac", "rose", "mint", "sky"];
+function screenTint(path: string): string {
+  // a study chapter takes its book's colour, so navbar, panel and tab agree from the first paint
+  { const bt = path ? bookTintFor(path) : null; if (bt) return bt; }
+  const ti = TOOLS.findIndex((t) => path === t.href || (t.also ?? []).some((a) => path.startsWith(a)));
+  if (ti >= 0) return TOOL_TINTS[ti % TOOL_TINTS.length];
+  if (path === TOOLS_HOME) return "lilac";
+  const tc = testCentreTint(path);
+  if (tc) return tc;
+  const item = NAV_ITEMS.find((n) => (n.label === TEST_CENTRE ? isTestCentrePath(path) : n.href !== "/" ? path.startsWith(n.href.split("?")[0]) : path === "/"));
+  return NAV_TINTS[item?.label ?? ""] ?? "sky";
+}
 
+// Each section keeps its own pastel when it is the current page (navbar highlight).
+const NAV_TINTS: Record<string, string> = {
+  Home: "lilac", [TEST_CENTRE]: "mint", Forge: "peach", Study: "butter",
+  [HUB_NAME]: "sky", Review: "rose", Analytics: "mint", Tools: "peach", Interview: "butter",
+};
 
 export function Topbar() {
+  // The private Interview section shows only for the accounts the server lists (see lib/server/interview.ts).
+  const interviewAccess = useInterviewAccess();
+  // Citadel Clash is the last item, with a look of its own (the game section)
+  const navItems = [...NAV_ITEMS, ...(interviewAccess ? [{ label: "Interview", href: "/interview", icon: Briefcase }] : []), { label: CITADEL, href: CITADEL_HREF, icon: Castle }];
   useEffect(() => {
     // The goal panel carries the chart library (about 340 KB). Fetch it ahead of time only on a fast, unmetered connection; elsewhere it loads
     // when the student points at or touches the goal button (see onPointerEnter below), which is still before the click lands.
@@ -66,6 +99,20 @@ export function Topbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const signedIn = useAuthStore((st) => !!st.user);
+  const pendingChallenges = usePendingChallenges(signedIn);
+  const tier = useEntitlements().tier;
+  const [hovered, setHovered] = useState<string | null>(null);
+  // Tooltips on the main items appear only when the names are hidden (below 1280px); at full width the name is already on screen.
+  const [compactNav, setCompactNav] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1339px)");
+    const f = () => setCompactNav(mq.matches);
+    f(); mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
+  }, []);
+  // "Review" reopens the tab used last; read after mount so SSR and hydration agree.
+  const [reviewHref, setReviewHref] = useState("/mistakes");
+  useEffect(() => { const id = requestAnimationFrame(() => setReviewHref(lastReviewHref())); return () => cancelAnimationFrame(id); }, [pathname]);
   const [scrolled, setScrolled] = useState(false);
   // Scroll progress of the page's own scroller (<main>'s inner div — html/body never
   // scroll in this app), shown as a thin brand-gradient line under the bar.
@@ -195,6 +242,7 @@ export function Topbar() {
     <header
       data-scrolled={scrolled ? "" : undefined}
       // R18: a floating island (8px from the top, 56px tall, so content still starts at 64px).
+      style={{ ["--nav-sec" as string]: `var(--tint-${screenTint(pathname ?? "/")})` }}
       className={`topbar-island h-14 fixed top-2 left-2 right-2 sm:left-4 sm:right-4 z-40 rounded-[20px] transition-shadow duration-300 ${
         scrolled ? "shadow-[0_14px_36px_-18px_rgba(12,34,75,0.35)]" : "shadow-[0_4px_16px_-10px_rgba(12,34,75,0.18)]"
       }`}
@@ -211,7 +259,7 @@ export function Topbar() {
         {/* Logo hover (.logo-fx): the mark spins once in 3D inside a glowing halo with an
             expanding ripple, and a light sweeps across the wordmark while its "ERA"
             gradient starts flowing. */}
-        <Link href="/" aria-label="RENYXERA, Today" className="logo-fx brand-chip shrink-0 flex items-center gap-2.5">
+        <Link href="/" aria-label="RENYXERA, Home" className="logo-fx brand-chip shrink-0 flex items-center gap-2.5">
           <span className="logo-mark relative flex items-center justify-center">
             <span className="logo-halo" aria-hidden="true" />
             <span className="logo-ripple" aria-hidden="true" />
@@ -225,7 +273,55 @@ export function Topbar() {
           </span>
         </Link>
 
-        <div className="flex-1" />
+        {/* Desktop nav — a floating glass dock with a hover highlight that glides
+            between items and a gradient pill on the active page. */}
+        <div className="topbar-nav hidden lg:flex flex-1 justify-center min-w-0 lg:pl-3">
+          <nav
+            onMouseLeave={() => setHovered(null)}
+            className="main-dock flex items-center gap-0.5"
+          >
+            {navItems.map((item) => {
+              const isActive = item.label === "Review" ? isReviewPath(pathname) : item.label === TEST_CENTRE ? isTestCentrePath(pathname) : item.label === "Tools" ? isToolPath(pathname) : item.label === "AI Mentor" ? pathname.startsWith("/ai-mentor") : item.label === "Interview" ? pathname.startsWith("/interview") : item.label === CITADEL ? isCitadelPath(pathname) : pathname === item.href;
+              const link = (
+                <Link
+                  key={item.href}
+                  href={item.label === "Review" ? reviewHref : item.href}
+                  aria-label={item.label}
+                  aria-current={isActive ? "page" : undefined}
+                  onMouseEnter={() => setHovered(item.href)}
+                  onFocus={() => setHovered(item.href)}
+                  data-tint={NAV_TINTS[item.label]}
+                  title={compactNav ? item.label : undefined}
+                  className={`group relative flex items-center px-1.5 min-[1700px]:px-3 py-2 rounded-xl font-semibold text-[12px] min-[1700px]:text-[13px] gap-1.5 min-[1700px]:gap-2 whitespace-nowrap transition-colors z-10 ${
+                    item.label === CITADEL ? `citadel-nav ml-1.5 ${isActive ? "is-on" : ""}` : isActive ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {item.label !== CITADEL && hovered === item.href && !isActive && (
+                    <motion.span
+                      layoutId="topbar-hover-pill"
+                      className="absolute inset-0 rounded-xl bg-[var(--surface-secondary)] -z-10"
+                      transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                    />
+                  )}
+                  {item.label !== CITADEL && isActive && (
+                    <motion.span
+                      layoutId="topbar-active-pill"
+                      className="absolute inset-0 rounded-xl -z-10 nav-active-pill"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative">
+                    <item.icon className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
+                    {item.label === CITADEL && pendingChallenges > 0 ? <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-extrabold leading-none text-white" aria-label={`${pendingChallenges} challenges waiting`}>{pendingChallenges}</span> : null}
+                  </span>
+                  {/* Seven items: names shown from 1340px (at 1280 they ran into the wordmark and clipped Analytics); below that icons, name on hover. */}
+                  <span className={interviewAccess ? "hidden min-[1660px]:inline" : "hidden min-[1340px]:inline"}>{item.label}</span>
+                </Link>
+              );
+              return item.label === TEST_CENTRE && pathname !== TEST_CENTRE_HREF ? <div key={item.href} className="group/tc relative">{link}<TestCentreMenu /></div> : link;
+            })}
+          </nav>
+        </div>
 
         {/* Right Actions */}
         <div className="flex items-center gap-3">
@@ -251,6 +347,14 @@ export function Topbar() {
                 )}
              </AnimatePresence>
              <MentorNavButton />
+             <button
+                onClick={openPalette}
+                className="nav-act relative z-10 hidden md:flex items-center gap-2 p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                aria-label="Search and commands (Ctrl+K)"
+                title="Search & commands (Ctrl+K)"
+             >
+                <Search className="w-4 h-4" />
+             </button>
              <div className="relative" ref={calendarRef}>
                 <button
                    onClick={() => setIsCalendarOpen(prev => !prev)}
@@ -325,6 +429,17 @@ export function Topbar() {
              </button>
 
              <LeaderboardButton />
+             {/* Tools (Downloads is one of the tools on the Tools page). */}
+             <Link
+                href={TOOLS_HOME}
+                className={`nav-act z-10 hidden sm:flex relative p-2 rounded-lg transition-colors ${
+                  isToolPath(pathname ?? "") || pathname === TOOLS_HOME || pathname?.startsWith("/downloads") ? "nav-active-pill text-[var(--text-primary)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+                aria-label="Tools"
+                title="Tools"
+             >
+                <Wrench className="w-4 h-4" />
+             </Link>
 
              <div className="relative z-10 hidden sm:block w-px h-5 bg-[var(--border)] mx-0.5" />
 

@@ -332,7 +332,7 @@ export default function ResultSummaryPage() {
                 className="btn-soft group flex-1 !h-11 justify-center text-sm"
               >
                 <Home className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
-                <span>Dashboard</span>
+                <span>Home</span>
               </motion.button>
               <motion.button
                 whileTap={{ scale: 0.97 }}

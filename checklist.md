@@ -687,6 +687,16 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 
 ## Redesign decisions (12 Dec 2026)
 - [x] Base design chosen: Swiss Poster; Hand-drawn Notebook for Study and Interview reading and tabs
-- [ ] FIRST: colour variety (several researched palettes, light and dark) for Swiss base and Notebook; owner picks
+- [x] Colours chosen: Swiss Poster in Forest; Notebook keeps its paper, margin and bookmark-strip colours with the Forest accent inside
 - [ ] Then build the shell and screens in the app from docs/design/prototype4, one screen at a time
+- [ ] Push to main after the owner reviews
+
+## Redesign build started (12 Dec 2026)
+- [x] Navbar kept as before; Dashboard renamed Home (navbar, phone tab bar, exit buttons, palette)
+- [x] Swiss Poster + Forest tokens, flat cards with strip-colour top rule, flat buttons, restyled navbar and tab bar (app/rx-desk.css)
+- [x] Notebook look on Study lessons and the Interview frame (Caveat for handwriting headings; confirm with owner)
+- [x] Phones: the page scrolls with the browser so the address bar can hide (check on a real phone)
+- [x] Today rebuilt in Swiss style
+- [ ] Restyle the remaining screens one by one (Test Centre, Mentor, Review, Analytics, Profile, Pricing, exam, results)
+- [ ] Design Studio later: Sticker Bento, Liquid Glass, Acid Mono, Tactile Console, Terminal, Manuscript (docs/design/DESIGN-STUDIO-FUTURE-LOOKS.md)
 - [ ] Push to main after the owner reviews

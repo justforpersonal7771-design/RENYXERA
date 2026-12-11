@@ -1,8 +1,8 @@
 import "@/lib/time/install-ist";
 import type {Metadata} from 'next';
-import { Manrope, Sora, Fraunces, JetBrains_Mono, Playball, Cinzel, Bruno_Ace_SC, Jersey_15, Plus_Jakarta_Sans, Urbanist, DM_Sans, Inter, Bowlby_One, Lilita_One, Rubik, Work_Sans, Orbitron, Rajdhani, Audiowide, Exo_2, Share_Tech_Mono, Space_Mono, Playfair_Display, Lora, Silkscreen, DotGothic16, VT323, Chakra_Petch, Space_Grotesk, Archivo_Black, Outfit, Bricolage_Grotesque } from 'next/font/google';
+import { Caveat, Manrope, Sora, Fraunces, JetBrains_Mono, Playball, Cinzel, Bruno_Ace_SC, Jersey_15, Plus_Jakarta_Sans, Urbanist, DM_Sans, Inter, Bowlby_One, Lilita_One, Rubik, Work_Sans, Orbitron, Rajdhani, Audiowide, Exo_2, Share_Tech_Mono, Space_Mono, Playfair_Display, Lora, Silkscreen, DotGothic16, VT323, Chakra_Petch, Space_Grotesk, Archivo_Black, Outfit, Bricolage_Grotesque } from 'next/font/google';
 import './globals.css'; // Global styles
-import './rx-desk.css'; // redesign v4: paper and soot tokens, rail, tab bar (Classic look)
+import './rx-desk.css'; // redesign v5: Swiss Poster base in Forest, Notebook reading areas (Classic look)
 import './looks.css';
 import './looks-pro2.css'; // Design Studio Looks, batch 2
 import './looks-clay.css'; // Design Studio Look: Clay (claymorphism)
@@ -31,6 +31,8 @@ const bodySans = Manrope({ subsets: ['latin'], variable: '--font-sans', display:
 const displaySans = Sora({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 const accentSerif = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['SOFT', 'opsz'], variable: '--font-serif', display: 'swap', preload: false });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
+// Notebook look (Study and Interview reading areas, owner 12 Dec 2026): handwriting for lesson headings only.
+const hand = Caveat({ subsets: ['latin'], weight: ['500', '700'], variable: '--font-hand', display: 'swap', preload: false });
 const script = Playball({ subsets: ['latin'], weight: '400', variable: '--font-script', display: 'swap', preload: false });
 const luxe = Cinzel({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-luxe', display: 'swap', preload: false });
 // Look and override fonts (Design Studio): loaded only when a page uses them (preload off). The two -opt- ones are copies of Manrope and Sora under their own
@@ -123,7 +125,7 @@ const STALE_GUARD = `(function(){function r(){try{var k="renyxera_stale_reload_a
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${bodySans.variable} ${displaySans.variable} ${accentSerif.variable} ${mono.variable} ${script.variable} ${luxe.variable} ${brand.variable} ${fTile.variable} ${fPixel.variable} ${fGrotesk.variable} ${fArchivo.variable} ${fOutfit.variable} ${fManropeOpt.variable} ${fSoraOpt.variable} ${fx0.variable} ${fx1.variable} ${fx2.variable} ${fx3.variable} ${fx4.variable} ${fx5.variable} ${fx6.variable} ${fx7.variable} ${fx8.variable} ${fx9.variable} ${fx10.variable} ${fx11.variable} ${fx12.variable} ${fx13.variable} ${fx14.variable} ${fx15.variable} ${fx16.variable} ${fx17.variable} ${fx18.variable} ${fx19.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${bodySans.variable} ${displaySans.variable} ${accentSerif.variable} ${mono.variable} ${script.variable} ${hand.variable} ${luxe.variable} ${brand.variable} ${fTile.variable} ${fPixel.variable} ${fGrotesk.variable} ${fArchivo.variable} ${fOutfit.variable} ${fManropeOpt.variable} ${fSoraOpt.variable} ${fx0.variable} ${fx1.variable} ${fx2.variable} ${fx3.variable} ${fx4.variable} ${fx5.variable} ${fx6.variable} ${fx7.variable} ${fx8.variable} ${fx9.variable} ${fx10.variable} ${fx11.variable} ${fx12.variable} ${fx13.variable} ${fx14.variable} ${fx15.variable} ${fx16.variable} ${fx17.variable} ${fx18.variable} ${fx19.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <script dangerouslySetInnerHTML={{ __html: LOOK_BOOTSTRAP }} />
