@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C · Acid Mono, ask-first</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@200;300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f1ee;--ink:#0c0c0c;--ink2:#4a4a46;--rule:#0c0c0c;--acid:#c8ff00;--acidInk:#0c0c0c;--card:#fff;--sx-bg:#f1f1ee;--sx-ink:#0c0c0c;--sx-r:4px;--sx-bd:2px solid #0c0c0c}
+.dark{--bg:#0b0b0a;--ink:#f1f1ee;--ink2:#a5a59d;--rule:#f1f1ee;--acid:#c8ff00;--card:#141413;--sx-bg:#141413;--sx-ink:#f1f1ee;--sx-bd:2px solid #f1f1ee}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Manrope,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+.mono{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 28px;border-bottom:2px solid var(--rule)}.bar b{font:800 15px Sora;letter-spacing:.12em}.sp{flex:1}
+.tag{display:inline-block;padding:3px 8px;border:2px solid var(--rule);font:500 11px 'JetBrains Mono';text-transform:uppercase}.tag.a{background:var(--acid);color:#0c0c0c;border-color:#0c0c0c}
+.hero{padding:7vh 28px 3vh;max-width:1100px;margin:0 auto}
+.type{font:200 clamp(44px,9vw,128px)/.92 Sora;letter-spacing:-.07em}.type b{font-weight:800;background:var(--acid);color:#0c0c0c;padding:0 .08em}
+.ask{display:flex;margin-top:34px;border:2px solid var(--rule);background:var(--card)}.ask input{flex:1;height:64px;padding:0 20px;background:none;border:0;color:inherit;font:500 20px Manrope;outline:0}.ask button{padding:0 28px;background:var(--acid);color:#0c0c0c;font:800 15px Sora;border-left:2px solid var(--rule)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chips button{padding:8px 14px;border:2px solid var(--rule);font-weight:700;font-size:13px;background:var(--card)}.chips button:hover{background:var(--acid);color:#0c0c0c}
+.res{max-width:1100px;margin:0 auto;padding:10px 28px 120px;display:grid;grid-template-columns:repeat(12,1fr);gap:0;border-top:0}
+.cell{border:2px solid var(--rule);margin:-1px 0 0 -1px;padding:20px;background:var(--card);position:relative}.cell h3{font:600 22px Sora;letter-spacing:-.04em;margin:6px 0}.cell .n{font:200 72px/1 Sora;letter-spacing:-.07em}
+.s4{grid-column:span 4}.s6{grid-column:span 6}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.cell.hot{background:var(--acid);color:#0c0c0c}.cell.hot .mono{color:#0c0c0c}
+.row{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--rule);cursor:pointer}.row:first-of-type{border-top:0}.row .bx{width:20px;height:20px;border:2px solid var(--rule);display:grid;place-items:center;font-size:12px}.row.done .bx{background:var(--acid);color:#0c0c0c}.row.done span{text-decoration:line-through;opacity:.5}
+.pane{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:2px solid var(--rule);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);height:62vh;display:grid;grid-template-columns:1fr 1fr}.pane.open{transform:none}
+.pane>div{padding:22px 28px;overflow:auto}.pane>div+div{border-left:2px solid var(--rule)}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;border:2px solid var(--rule);margin-top:9px;font-weight:700;background:var(--card)}.opt:hover{background:var(--acid);color:#0c0c0c}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;border-top:2px solid var(--rule);background:var(--bg)}.nav a{flex:1;text-align:center;padding:14px 4px;font:700 12px 'JetBrains Mono';text-transform:uppercase;border-left:2px solid var(--rule);cursor:pointer}.nav a:first-child{border:0}.nav a.on{background:var(--acid);color:#0c0c0c}
+@media(max-width:820px){.s4,.s6,.s8{grid-column:span 12}.pane{grid-template-columns:1fr;height:78vh}.pane>div+div{border:0;border-top:2px solid var(--rule)}}
+</style></head><body>
+<div class="bar"><b>RENYXERA</b><span class="tag a">57 days</span><span class="sp"></span><span class="mono" id="clock"></span><button class="tag" data-theme>Dark</button></div>
+<section class="hero"><div class="mono" style="margin-bottom:14px">Good evening, Adil · you are at 64 of 100</div><h1 class="type">What do you want to <b>do</b>?</h1>
+<form class="ask" id="f"><input id="q" placeholder="Ask anything, or type an action: flashcards, mock, TCP, interview…" autocomplete="off"><button>RUN ↵</button></form>
+<div class="chips"><button data-q="Continue Virtual memory">Continue Virtual memory</button><button data-q="Clear 18 due cards">Clear 18 due cards</button><button data-q="Weakest topic drill">Weakest topic drill</button><button data-q="Sunday mock">Sunday mock</button><button data-q="Mock interview">Mock interview</button></div></section>
+<section class="res" id="res"></section>
+<aside class="pane" id="pane"><div id="pl"></div><div id="pr"></div></aside>
+<nav class="nav"><a class="on">Ask</a><a data-toast="Library: subjects, reader">Library</a><a data-toast="Tests: mocks, PYQs">Tests</a><a data-toast="Interview">Interview</a><a data-toast="Clash">Clash</a></nav>
+<script src="shared.js"></script>
+<script>
+document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'})+' IST';
+const done=new Set([0]);
+function home(){document.getElementById('res').innerHTML=`
+<div class="cell hot s8"><div class="mono">Suggested</div><h3 style="font-size:38px">Finish OS: Virtual memory</h3><div>Section 3 of 5 · 25 min</div><button class="tag" style="margin-top:14px;background:#0c0c0c;color:#fff" data-open="Virtual memory">OPEN IN SPLIT VIEW →</button></div>
+<div class="cell s4"><div class="mono">Readiness</div><div class="n">64</div><div class="mono">goal 70</div></div>
+<div class="cell s6"><div class="mono">Today</div>${['OS · Virtual memory','DBMS · B+ trees','Clear 18 due cards','PYQ 2023 to 2025'].map((t,i)=>`<div class="row ${done.has(i)?'done':''}" data-r="${i}"><span class="bx">${done.has(i)?'✓':''}</span><span>${t}</span></div>`).join('')}</div>
+<div class="cell s6"><div class="mono">Numbers</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px"><div><div class="n" style="font-size:48px">18</div><div class="mono">due</div></div><div><div class="n" style="font-size:48px">142</div><div class="mono">solved / wk</div></div><div><div class="n" style="font-size:48px">34.5</div><div class="mono">hours</div></div><div><div class="n" style="font-size:48px">54.3</div><div class="mono">mock avg</div></div></div></div>`}
+home();
+function open(topic){const p=document.getElementById('pane');p.classList.add('open');document.getElementById('pl').innerHTML=`<div class="mono">Lesson · split view</div><h3 style="font:600 28px Sora;letter-spacing:-.04em;margin:8px 0">${topic}</h3><p style="line-height:1.7;color:var(--ink2)">Virtual memory lets a program use more memory than the machine has. Only the pages in use stay in RAM. When a page is missing, a page fault occurs; if every frame is full, one page must go.</p><button class="tag" style="margin-top:16px" id="close">CLOSE ✕</button>`;
+ document.getElementById('pr').innerHTML=`<div class="mono">Check yourself</div><h3 style="font:600 20px Sora;letter-spacing:-.03em;margin:8px 0">Which policy can show Belady's anomaly?</h3>${['LRU','FIFO','Optimal'].map((t,k)=>`<button class="opt" data-a="${k}">${'ABC'[k]} · ${t}</button>`).join('')}<p id="fb" style="margin-top:12px;font-weight:700"></p>`;
+ document.getElementById('close').onclick=()=>p.classList.remove('open');
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{document.getElementById('fb').textContent=+b.dataset.a===1?'Correct: FIFO. More frames can cause more faults.':'Not quite. Try again.';if(+b.dataset.a===1){done.add(0);home()}})}
+function run(v){v=v.toLowerCase();if(!v)return;if(v.includes('virtual')||v.includes('continue')||v.includes('tcp')||v.includes('weak')){open(v.includes('tcp')||v.includes('weak')?'TCP congestion control':'Virtual memory');return}
+ const m={cards:'Opening 18 due flashcards…',flash:'Opening 18 due flashcards…',mock:'Sunday 10:00 IST: All-India mock. Reminder set.',interview:'Opening the Mock Room: technical round.'};const k=Object.keys(m).find(x=>v.includes(x));
+ if(k)sxToast(m[k]);else sxAsk(v)}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();run(document.getElementById('q').value)};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-q]');if(c){document.getElementById('q').value=c.dataset.q;run(c.dataset.q)}const o=e.target.closest('[data-open]');if(o)open(o.dataset.open);const r=e.target.closest('[data-r]');if(r){const i=+r.dataset.r;done.has(i)?done.delete(i):done.add(i);home()}});
+document.addEventListener('sx-theme',()=>{document.querySelector('[data-theme]').textContent=document.body.classList.contains('dark')?'Light':'Dark'});
+</script></body></html>

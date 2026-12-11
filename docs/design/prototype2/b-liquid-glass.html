@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B · Liquid Glass Atmosphere</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10243a;--ink2:#3d556e;--g:rgba(255,255,255,.55);--gb:rgba(255,255,255,.75);--hl:rgba(255,255,255,.9);--acc:#2f6bff;--sx-bg:rgba(255,255,255,.9);--sx-ink:#10243a;--sx-r:28px}
+.dark{--ink:#eef4ff;--ink2:#b7c6dc;--g:rgba(24,34,60,.5);--gb:rgba(255,255,255,.14);--hl:rgba(255,255,255,.28);--acc:#7aa2ff;--sx-bg:rgba(22,30,54,.95);--sx-ink:#eef4ff}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Manrope,sans-serif;color:var(--ink);min-height:100vh;background:#dfe9ff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.dark body,body.dark{background:#0a1226}
+/* atmosphere: three soft colour fields, fixed behind the glass */
+.atm{position:fixed;inset:0;z-index:-1;overflow:hidden}.atm i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.75}
+.atm i:nth-child(1){width:46vw;height:46vw;left:-8vw;top:-10vw;background:#8fb8ff}.atm i:nth-child(2){width:40vw;height:40vw;right:-6vw;top:10vh;background:#ffc6a8}.atm i:nth-child(3){width:44vw;height:44vw;left:30vw;bottom:-18vw;background:#b9f0d6}
+body.dark .atm i:nth-child(1){background:#2a4fd6}body.dark .atm i:nth-child(2){background:#7b3a9e}body.dark .atm i:nth-child(3){background:#0e7d73}body.dark .atm i{opacity:.55}
+h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.04em;font-weight:400}.num{font-family:Sora;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.glass{background:var(--g);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--gb);border-radius:28px;box-shadow:inset 0 1px 0 var(--hl),inset 0 -1px 0 rgba(255,255,255,.12),0 18px 40px -22px rgba(20,40,90,.35)}
+.read{background:color-mix(in srgb,var(--g) 40%,#fff);}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 140px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{font:700 18px Sora;letter-spacing:.16em}.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px}
+.pill.glass{border-radius:999px}.pill.acc{background:var(--acc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 22px -10px var(--acc)}
+h1.hello{font-size:46px;margin-bottom:4px}.sub{color:var(--ink2)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:92px;gap:14px;margin-top:22px}
+.c{padding:22px;position:relative;overflow:hidden}.c h3{font-size:19px;margin-bottom:4px}.lbl{font-size:12.5px;font-weight:700;color:var(--ink2);letter-spacing:.02em}
+.next{grid-column:span 7;grid-row:span 3}.next h2{font-size:42px;line-height:1.05;margin:10px 0}
+.ready{grid-column:span 5;grid-row:span 3;display:flex;flex-direction:column;justify-content:space-between}.ready .big{font-size:96px;line-height:.9}
+.ring{width:150px;height:150px}
+.m{grid-column:span 3;grid-row:span 2}.m .n{font-size:44px;margin-top:8px}
+.plan{grid-column:span 6;grid-row:span 4}.week{grid-column:span 6;grid-row:span 4}
+.row{display:flex;align-items:center;gap:12px;padding:12px 6px;border-top:1px solid var(--gb);cursor:pointer}.row .cb{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink2);display:grid;place-items:center;font-size:13px;color:transparent}.row.done .cb{background:var(--acc);border-color:var(--acc);color:#fff}.row.done b{opacity:.5;text-decoration:line-through}.row small{display:block;color:var(--ink2)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:14px}.bars i{flex:1;border-radius:14px 14px 6px 6px;background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 40%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.dockw{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;display:flex;gap:6px;padding:8px;border-radius:999px;max-width:calc(100vw - 14px)}
+.dockw a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:66px;height:54px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer;transition:all .2s}.dockw a.on{background:var(--hl);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 14px -6px rgba(20,40,90,.4)}
+.dockw a b{font:700 16px Sora}
+@media(max-width:900px){.bento{grid-template-columns:repeat(6,1fr);grid-auto-rows:auto}.next,.ready,.plan,.week{grid-column:span 6;grid-row:auto}.m{grid-column:span 3;grid-row:auto}h1.hello{font-size:32px}.dockw a{min-width:54px}}
+</style></head><body>
+<div class="atm"><i></i><i></i><i></i></div>
+<div class="wrap">
+ <div class="top"><span class="logo">RENYXERA</span><span class="sp"></span><button class="pill glass" data-mentor>Ask Mentor</button><button class="pill glass" data-theme>Dark</button></div>
+ <h1 class="hello">Good evening, Adil</h1><div class="sub">Friday, 12 December · 57 days to GATE CS 2027</div>
+ <div class="bento">
+  <section class="glass c next"><div class="lbl">NEXT STEP</div><h2>Finish OS: Virtual memory</h2><div class="sub">Section 3 of 5 · 25 min · 4 past questions inside</div><div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><button class="pill acc" data-quiz="0">Continue lesson →</button><button class="pill glass" data-quiz="1">5-minute drill</button></div></section>
+  <section class="glass c ready"><div class="lbl">READINESS · GOAL 70</div><div style="display:flex;align-items:center;gap:18px"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="113" transform="rotate(-90 60 60)"/></svg><div class="num big">64</div></div><div class="sub">+3.2 this week · six points to go</div></section>
+  <section class="glass c m"><div class="lbl">DUE REVIEWS</div><div class="num n">18</div></section>
+  <section class="glass c m"><div class="lbl">SOLVED THIS WEEK</div><div class="num n">142</div></section>
+  <section class="glass c m"><div class="lbl">STUDY HOURS</div><div class="num n">34.5</div></section>
+  <section class="glass c m"><div class="lbl">MOCK AVERAGE</div><div class="num n">54.3</div></section>
+  <section class="glass c plan"><h3>Today's plan</h3><div id="plan"></div></section>
+  <section class="glass c week"><h3>This week</h3><div class="sub">Questions a day</div><div class="bars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:30%"></i><i style="height:95%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:65%"></i></div></section>
+ </div>
+</div>
+<nav class="glass dockw"><a class="on"><b>◐</b>Today</a><a data-toast="Study: library, reader, review"><b>▤</b>Study</a><a data-toast="Tests: mocks, PYQs, builder"><b>✓</b>Tests</a><a data-toast="Interview: mock room, stories"><b>◈</b>Interview</a><a data-toast="Clash: live 1v1"><b>⚔</b>Clash</a></nav>
+<script src="shared.js"></script>
+<script>
+const P=[['09:00','OS · Virtual memory, part 1','Read 2 sections, 12 PYQs',1],['14:00','DBMS · B+ trees','Lesson and a drill',0],['19:00','Clear 18 due cards','Spaced review',0],['21:00','PYQ set 2023 to 2025','25 questions, timed',0]];
+document.getElementById('plan').innerHTML=P.map(p=>`<div class="row ${p[3]?'done':''}" data-tick><span class="cb">✓</span><div><b>${p[1]}</b><small>${p[0]} IST · ${p[2]}</small></div></div>`).join('');
+document.addEventListener('sx-theme',()=>{document.querySelector('[data-theme]').textContent=document.body.classList.contains('dark')?'Light':'Dark'});
+</script></body></html>

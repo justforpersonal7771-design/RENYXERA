@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E · Sticker Bento</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--ink:#17171c;--card:#fff;--blue:#4f6bff;--pink:#ff8fb8;--mint:#59e0b0;--sun:#ffd23f;--sx-bg:#fff;--sx-ink:#17171c;--sx-r:22px;--sx-bd:3px solid #17171c}
+.dark{--bg:#16151a;--ink:#f6f3ec;--card:#222126;--sx-bg:#222126;--sx-ink:#f6f3ec;--sx-bd:3px solid #f6f3ec}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Manrope,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.04em}
+.st{border:3px solid var(--ink);border-radius:24px;background:var(--card);box-shadow:6px 6px 0 var(--ink);padding:20px;position:relative}
+.top{display:flex;align-items:center;gap:12px;padding:18px 28px}.logo{font:800 20px Sora;letter-spacing:.1em;background:var(--sun);color:#17171c;border:3px solid var(--ink);border-radius:14px;padding:4px 12px;transform:rotate(-2deg)}.sp{flex:1}
+.pill{display:inline-flex;align-items:center;height:42px;padding:0 18px;border:3px solid var(--ink);border-radius:999px;font-weight:800;background:var(--card);box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}.pill:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.pill.b{background:var(--blue);color:#fff}.pill.m{background:var(--mint);color:#17171c}.pill.p{background:var(--pink);color:#17171c}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px 120px}
+.hi{font:800 clamp(34px,6vw,64px)/1 Sora;letter-spacing:-.05em;margin:6px 0 22px}.hi span{background:var(--pink);border:3px solid var(--ink);border-radius:14px;padding:0 .15em;display:inline-block;transform:rotate(-1.5deg);color:#17171c}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.big{grid-column:span 7;background:var(--blue);color:#fff;transform:rotate(-.4deg)}.big h2{font-size:38px;line-height:1.05;margin:6px 0 12px}.big .pill{color:#17171c}
+.score{grid-column:span 5;background:var(--sun);color:#17171c;transform:rotate(.6deg)}.score .n{font:800 110px/.9 Sora;letter-spacing:-.07em}
+.s3{grid-column:span 3}.s3 .n{font:800 46px Sora;letter-spacing:-.05em}.s3:nth-of-type(3){background:var(--mint);color:#17171c}.s3:nth-of-type(4){background:var(--pink);color:#17171c}
+.plan{grid-column:span 7}.cheer{grid-column:span 5;background:var(--mint);color:#17171c;transform:rotate(-.5deg)}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:3px dashed color-mix(in srgb,var(--ink) 25%,transparent);cursor:pointer}.row:first-of-type{border:0}
+.bx{width:30px;height:30px;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--card);color:transparent}.row.done .bx{background:var(--mint);color:#17171c}.row.done b{text-decoration:line-through;opacity:.5}
+.tape{position:absolute;top:-14px;left:50%;width:90px;height:26px;background:rgba(255,210,63,.85);border:2px solid var(--ink);transform:translateX(-50%) rotate(-3deg)}
+.nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;gap:8px;padding:8px;background:var(--card);border:3px solid var(--ink);border-radius:999px;box-shadow:5px 5px 0 var(--ink);max-width:calc(100vw - 12px)}
+.nav a{padding:10px 16px;border-radius:999px;font-weight:800;cursor:pointer}.nav a.on{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){.big,.score,.s3,.plan,.cheer{grid-column:span 12}.s3{grid-column:span 6}.wrap{padding:0 14px 110px}.nav a{padding:10px 10px;font-size:13px}.top{padding:14px}}
+</style></head><body>
+<div class="top"><span class="logo">RENYXERA</span><span class="sp"></span><button class="pill" data-mentor>Mentor</button><button class="pill" data-theme>Dark</button></div>
+<div class="wrap"><h1 class="hi">Hey Adil, <span>57 days</span> to go.</h1>
+<div class="g">
+ <section class="st big"><span class="tape"></span><div style="font-weight:800;opacity:.8">NEXT UP</div><h2>Finish OS: Virtual memory</h2><div style="opacity:.9">Section 3 of 5 · 25 min · 4 past questions inside</div><div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap"><button class="pill" data-quiz="0">Continue →</button><button class="pill p" data-quiz="1">Quick drill</button></div></section>
+ <section class="st score"><div style="font-weight:800">READINESS</div><div class="n">64</div><div style="font-weight:800">+3.2 this week · goal 70</div></section>
+ <section class="st s3"><div style="font-weight:800">Due</div><div class="n">18</div><div>cards</div></section>
+ <section class="st s3"><div style="font-weight:800">Solved</div><div class="n">142</div><div>this week</div></section>
+ <section class="st s3"><div style="font-weight:800">Hours</div><div class="n">34.5</div><div>studied</div></section>
+ <section class="st s3"><div style="font-weight:800">Mock avg</div><div class="n">54.3</div><div>+2.1</div></section>
+ <section class="st plan"><h3 style="font-size:22px;margin-bottom:6px">Today's plan</h3><div id="plan"></div></section>
+ <section class="st cheer"><h3 style="font-size:22px">Weak spot</h3><p style="margin:8px 0 14px;font-weight:700;line-height:1.5">TCP congestion control is at 38%. Eight past questions come from it.</p><button class="pill" data-quiz="2">Fix it in 15 min</button></section>
+</div></div>
+<nav class="nav"><a class="on">Today</a><a data-toast="Study">Study</a><a data-toast="Tests">Tests</a><a data-toast="Interview">Interview</a><a data-toast="Clash">Clash</a></nav>
+<script src="shared.js"></script>
+<script>
+const P=[['OS · Virtual memory',1],['DBMS · B+ trees',0],['Clear 18 due cards',0],['PYQ 2023 to 2025',0]];
+document.getElementById('plan').innerHTML=P.map(p=>`<div class="row ${p[1]?'done':''}" data-tick><span class="bx">✓</span><b>${p[0]}</b></div>`).join('');
+document.addEventListener('sx-theme',()=>{document.querySelector('[data-theme]').textContent=document.body.classList.contains('dark')?'Light':'Dark'});
+</script></body></html>

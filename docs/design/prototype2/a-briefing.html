@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A · The Briefing</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@300;400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbf8;--paper:#fff;--ink:#14212b;--ink2:#46525c;--ink3:#6b7680;--rule:#e2e5e2;--hot:#ff4b2b;--teal:#0b4a4d;--tealS:#d9ecea;--sun:#ffd23f;--ok:#177a4b}
+.dark{--bg:#0f1719;--paper:#162124;--ink:#eaf2f1;--ink2:#b5c5c4;--ink3:#8aa09f;--rule:#243336;--hot:#ff6a4d;--teal:#8fd6d0;--tealS:#1b3a3b;--sun:#ffd23f;--ok:#5fd7a0}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Manrope,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,sans-serif;letter-spacing:-.035em}.mono{font:500 12px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{cursor:pointer}
+.mast{display:flex;align-items:center;gap:16px;padding:14px 32px;border-bottom:3px double var(--ink)}
+.mast .logo{font:700 20px Sora;letter-spacing:.18em}.mast .logo b{color:var(--hot)}
+.mast .date{font:500 12px 'JetBrains Mono';color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.sp{flex:1}.pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:13px;background:var(--paper)}
+.pill.hot{background:var(--hot);border-color:var(--hot);color:#fff}.pill.on{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1280px;margin:0 auto;padding:26px 32px 80px}
+.kick{font:700 12px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)}
+.lead{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;border-bottom:1px solid var(--rule);padding-bottom:30px}
+.lead h1{font-size:58px;line-height:1.02;font-weight:600;margin:10px 0 14px}.lead p{font-size:17px;color:var(--ink2);line-height:1.55;max-width:560px}
+.cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.score{border-left:1px solid var(--rule);padding-left:34px}.score .big{font:300 150px/0.9 Sora;letter-spacing:-.07em;color:var(--teal)}
+.bars{display:flex;gap:4px;margin-top:14px}.bars i{flex:1;height:10px;background:var(--rule);border-radius:2px}.bars i.on{background:var(--teal)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:26px}
+.col{padding:0 26px;border-left:1px solid var(--rule)}.col:first-child{padding-left:0;border:0}
+.story{display:block;padding:16px 0;border-bottom:1px solid var(--rule);transition:padding .15s}.story:hover{padding-left:6px}
+.story h3{font-size:19px;font-weight:600;margin:4px 0 4px}.story small{color:var(--ink3);font-size:13px}
+.story .tick{float:right;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:12px}.story.done .tick{background:var(--ok);border-color:var(--ok);color:#fff}.story.done h3{text-decoration:line-through;color:var(--ink3)}
+.strip{display:flex;gap:30px;margin-top:30px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow-x:auto}
+.strip div{min-width:130px}.strip .n{font:600 34px Sora;letter-spacing:-.05em}.strip .l{font-size:12.5px;color:var(--ink3);font-weight:600}
+/* overlays */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;display:none}.sheet.open{display:block}
+.read{max-width:720px;margin:0 auto;padding:40px 24px 120px}.read h1{font-size:44px;line-height:1.05;margin:10px 0 18px;font-weight:600}
+.read p{font-size:18px;line-height:1.7;color:var(--ink2);margin-bottom:14px}.read .callout{background:var(--tealS);border-radius:10px;padding:14px 18px;font-size:16px;margin:18px 0}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 16px;border:1.5px solid var(--ink);border-radius:12px;margin-top:10px;font-weight:700;background:var(--paper)}
+.opt:hover{background:var(--tealS)}.opt.right{background:#d9f3e4;border-color:var(--ok)}.opt.wrong{background:#fde1db;border-color:var(--hot)}
+.menu{position:fixed;inset:0;z-index:60;background:var(--teal);color:#fff;display:none;flex-direction:column;justify-content:center;padding:6vw}.menu.open{display:flex}
+.menu a{font:300 clamp(38px,7vw,84px)/1.1 Sora;letter-spacing:-.04em;opacity:.8;display:block}.menu a:hover{opacity:1;color:var(--sun)}
+.cmd{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;display:flex;gap:8px;align-items:center;background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:999px;width:min(560px,92vw);box-shadow:0 14px 34px -14px rgba(0,0,0,.5)}
+.cmd input{flex:1;background:none;border:0;color:inherit;font-size:15px;outline:0}.cmd input::placeholder{color:color-mix(in srgb,var(--bg) 60%,transparent)}.cmd button{background:var(--hot);color:#fff;height:38px;padding:0 16px;border-radius:999px;font-weight:800}
+.chat{position:fixed;right:20px;bottom:84px;width:340px;max-width:92vw;z-index:45;background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;padding:14px;display:none}.chat.open{display:block}
+.chat p{background:var(--tealS);padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5;margin-top:8px}
+@media(max-width:860px){.lead,.cols{grid-template-columns:1fr}.score{border:0;padding:0}.col{border:0;padding:0}.lead h1{font-size:38px}.score .big{font-size:96px}.wrap{padding:18px 18px 90px}.mast{padding:12px 18px}}
+</style></head><body>
+<header class="mast"><span class="logo">RENYX<b>ERA</b></span><span class="date" id="date"></span><span class="sp"></span><button class="pill" id="theme">Dark</button><button class="pill on" id="mb">Sections ☰</button></header>
+<main class="wrap">
+ <section class="lead"><div><div class="kick">Today's briefing · 57 days to GATE</div><h1 id="lh">Finish Virtual Memory, then clear 18 cards.</h1><p>You are at 64 out of 100. Memory management is where the next six points are. Two sessions today get you there.</p><div class="cta"><button class="pill hot" data-read="0">Read the lesson ▸</button><button class="pill" data-read="1">5-minute drill</button></div></div>
+ <div class="score"><div class="kick" style="color:var(--ink3)">Readiness</div><div class="big">64</div><div class="bars">${B}</div><div class="mono" style="margin-top:8px;color:var(--ink3)">GOAL 70 · +3.2 THIS WEEK</div></div></section>
+ <section class="cols" id="cols"></section>
+ <section class="strip" id="strip"></section>
+</main>
+<div class="cmd"><input id="ask" placeholder="Ask, search or jump (try: flashcards, mock, interview)"><button id="go">Go</button></div>
+<div class="chat" id="chat"><b>Mentor</b><p id="reply">Ask a doubt about the lesson you are reading.</p></div>
+<div class="sheet" id="sheet"></div>
+<nav class="menu" id="menu"><a data-sec="Briefing">Briefing</a><a data-sec="Learn">Learn</a><a data-sec="Practise">Practise</a><a data-sec="Compete">Compete</a><a data-sec="You">You</a><span class="mono" style="margin-top:30px;opacity:.7">PRESS ESC TO CLOSE · PREVIOUSLY 8 SECTIONS, NOW 5</span></nav>
+<script>
+document.querySelector('.bars').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<13?'on':''}"></i>`).join('');
+document.getElementById('date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Kolkata'})+' · IST';
+const COLS=[['Now',[['Virtual memory','Section 3 of 5 · 25 min'],['TCP congestion','Weakest topic · 38% right']]],['Later today',[['Clear 18 due cards','Spaced review · 12 min'],['PYQ set 2023 to 2025','25 questions · timed']]],['This week',[['Full mock · Sunday','All-India, ranked, free'],['Mock interview round','Technical · 10 min']]]];
+const done=new Set();
+function cols(){document.getElementById('cols').innerHTML=COLS.map(([h,s],c)=>`<div class="col"><div class="kick" style="color:var(--ink3)">${h}</div>${s.map(([t,m],i)=>`<a class="story ${done.has(c+'-'+i)?'done':''}" data-tick="${c}-${i}"><span class="tick">${done.has(c+'-'+i)?'✓':''}</span><h3>${t}</h3><small>${m}</small></a>`).join('')}</div>`).join('')}
+function strip(){document.getElementById('strip').innerHTML=[['18','Due reviews'],['142','Solved this week'],['34.5h','Study hours'],['54.3','Mock average'],['6','Day streak']].map(([n,l])=>`<div><div class="n">${n}</div><div class="l">${l}</div></div>`).join('')}
+cols();strip();
+const Q=[['Which policy can show Belady\'s anomaly?',['LRU','FIFO','Optimal'],1],['A TLB miss is the same as a page fault.',['True','False'],1]];
+function read(i){const q=Q[i];const sh=document.getElementById('sheet');sh.classList.add('open');sh.innerHTML=`<div class="wrap"><button class="pill" id="back">← Back to the briefing</button><div class="read"><div class="kick">${i?'Drill':'Lesson'} · Operating Systems</div><h1>${i?'Quick check':'Virtual memory'}</h1>${i?'':'<p>Virtual memory lets a program use more memory than the machine has. Only the pages in use stay in RAM; the rest wait on disk.</p><div class="callout"><b>Key idea.</b> The program sees one large address space. The operating system maps pieces of it to real frames.</div><p>When a page is missing, a page fault occurs. If every frame is full, one page must go.</p>'}<h3 style="font-size:22px;margin:26px 0 4px">${q[0]}</h3>${q[1].map((t,k)=>`<button class="opt" data-a="${k}">${'ABC'[k]} · ${t}</button>`).join('')}<p id="fb" style="margin-top:14px;font-weight:700"></p></div></div>`;
+ sh.querySelector('#back').onclick=()=>sh.classList.remove('open');
+ sh.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.a;sh.querySelectorAll('.opt').forEach((o,j)=>{o.classList.toggle('right',j===q[2]);if(j===k&&k!==q[2])o.classList.add('wrong')});sh.querySelector('#fb').textContent=k===q[2]?'Correct. Marked as done in your briefing.':'Not quite. The right answer is highlighted.';if(k===q[2])done.add('0-0'),cols()})}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-read]');if(r)read(+r.dataset.read);const t=e.target.closest('[data-tick]');if(t){const k=t.dataset.tick;done.has(k)?done.delete(k):done.add(k);cols()}
+ if(e.target.id==='mb'||e.target.closest('#mb'))document.getElementById('menu').classList.add('open');
+ const s=e.target.closest('[data-sec]');if(s){document.getElementById('menu').classList.remove('open');document.getElementById('lh').textContent=s.dataset.sec==='Briefing'?'Finish Virtual Memory, then clear 18 cards.':s.dataset.sec+' opens here: a short front page of its own, like this one.'}
+ if(e.target.id==='theme'){document.body.classList.toggle('dark');e.target.textContent=document.body.classList.contains('dark')?'Light':'Dark'}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('menu').classList.remove('open');document.getElementById('sheet').classList.remove('open');document.getElementById('chat').classList.remove('open')}});
+function ask(){const v=document.getElementById('ask').value.toLowerCase();const c=document.getElementById('chat');c.classList.add('open');const m={flash:'Opening 18 due flashcards. (In the app this jumps straight there.)',mock:'Sunday 10:00 IST, All-India mock. Want a reminder?',interview:'Interview place: your next step is the 4-day crash plan.'};const k=Object.keys(m).find(x=>v.includes(x));document.getElementById('reply').textContent=k?m[k]:v?'Good question. Start from the definition, then test it on a small example.':'Type a question first.'}
+document.getElementById('go').onclick=ask;document.getElementById('ask').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+</script></body></html>
