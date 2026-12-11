@@ -172,6 +172,10 @@ html:not([data-look]) #exam-root .q-cell { border-radius: 2px !important; }
 /* gradient-clipped figures (results accuracy) become solid ink */
 html:not([data-look]) span.grad-brand { background: none !important; background-image: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: currentColor !important; color: var(--rx-ink) !important; }
 
+/* Interview Studio inner pages: squarer corners, tabs in the notebook strip colours */
+html:not([data-look]) :is(.iv-studio, .iv-tokens) { --iv-r-sm: 2px; --iv-r-md: 3px; --iv-r-lg: 4px; }
+html:not([data-look]) :is(.iv-studio, .iv-tokens) .ivs-seg > [aria-selected="true"], html:not([data-look]) :is(.iv-studio, .iv-tokens) .ivs-seg > [aria-current], html:not([data-look]) :is(.iv-studio, .iv-tokens) .ivs-seg > [data-on="true"] { background: var(--tint-mint) !important; color: var(--tint-mint-ink) !important; border-radius: 3px 3px 0 0; }
+
 /* ---------- phones: the page itself scrolls, so the browser address bar can hide as you scroll ---------- */
 @media (max-width: 1023px) {
   html:not([data-look]), html:not([data-look]) body { height: auto !important; min-height: 100dvh; overflow: visible !important; }
