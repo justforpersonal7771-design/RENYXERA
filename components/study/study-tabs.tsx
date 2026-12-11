@@ -17,7 +17,7 @@ import { GROUP_COLORS, MAX_TABS, useStudyTabs, type StudyTab } from "@/lib/study
 export const NEW_TAB = "/study/new";
 
 const READY = CS_SHELF.flatMap((b) => b.chapters.filter((c) => c.href).map((c) => ({ href: c.href!, title: c.title, subject: b.title, tint: b.tint })));
-const isKnown = (href: string) => href.startsWith("/interview/read") || READY.some((r) => r.href === href);
+const isKnown = (href: string) => READY.some((r) => r.href === href);
 
 export function StudyTabs({ current, home = "/study" }: { current: StudyTab; home?: string }) {
   const router = useRouter();

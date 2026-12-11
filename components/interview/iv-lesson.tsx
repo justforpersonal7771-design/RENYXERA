@@ -97,10 +97,19 @@ export function IvLesson({ id }: { id: string }) {
     </div>
   );
 
+  const header = (
+    <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 pb-1 text-sm font-bold">
+      <Link href={`/interview/read?track=${t.id}`} className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-[var(--text-primary)]"><ChevronLeft className="h-4 w-4" aria-hidden />Library</Link>
+      <span className="text-[var(--text-secondary)]">{t.title}</span>
+      <span aria-hidden className="text-[var(--text-muted)]">/</span>
+      <Link href={`/interview/read?book=${encodeURIComponent(book)}`} className="min-w-0 truncate text-[var(--text-secondary)] hover:underline">{doc?.book_title ?? book}</Link>
+      {idx >= 0 && <span className="ml-auto rounded-full bg-[var(--surface)] px-3 py-1 font-num text-xs text-[var(--text-secondary)]">Lesson {idx + 1} of {siblings.length}</span>}
+    </div>
+  );
   if (!chapter) return <div className="skeleton-shimmer h-96 rounded-3xl" aria-hidden />;
   return (
     <div style={{ ["--lesson-chrome" as string]: "15.5rem" }}>
-      <LessonRenderer chapter={chapter} href={linkOf(id)} backHref={`/interview/read?book=${encodeURIComponent(book)}`} backLabel="Book" tint={t.tint} nav={nav} renderX={renderX} dock={{ questions, count: list.length, code: <IvCodePanel seed={seed} /> }} />
+      <LessonRenderer chapter={chapter} href={linkOf(id)} backHref={`/interview/read?book=${encodeURIComponent(book)}`} header={header} tint={t.tint} nav={nav} renderX={renderX} dock={{ questions, count: list.length, code: <IvCodePanel seed={seed} /> }} />
     </div>
   );
 }
