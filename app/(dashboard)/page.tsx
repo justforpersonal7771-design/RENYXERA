@@ -20,7 +20,8 @@ import { Footer } from "@/components/layout/footer";
 // The hero is a normal (server-rendered) import: it's the first thing on screen, and it
 // stays mounted from the very first paint through data loading (it shows placeholder
 // values while loading), so there's no separate loading page that gets swapped out.
-import { SignedOutWelcome } from "@/components/dashboard/signed-out-welcome";
+import { Landing } from "@/components/landing/landing";
+import { useAuthStore } from "@/store/use-auth-store";
 import { DiagnosticCard } from "@/components/dashboard/diagnostic-card";
 import { WeakTopicsSync } from "@/components/planner/weak-topics-sync";
 import { WeeklyBenchmarkCard } from "@/components/dashboard/weekly-benchmark-card";
@@ -73,6 +74,8 @@ const ExamCountdownCard = dynamic(() => import("@/components/dashboard/exam-coun
 });
 
 export default function Home() {
+  const authUser = useAuthStore((s) => s.user);
+  const authLoading = useAuthStore((s) => s.loading);
   const router = useRouter();
   const { loadRepository, isInitialized } = useDataStore();
   const { activeSession, isHydrated, initializeStore, clearSession } = useExamRuntimeStore();
@@ -146,9 +149,11 @@ export default function Home() {
 
   const last7 = Array.from({ length: 7 }, (_, k) => { const d = new Date(); d.setDate(d.getDate() - (6 - k)); const id = toLocalDateStr(d); return snapshots.find((x) => x.id === id)?.totalQuestionsAttempted ?? 0; });
 
+  if (authLoading) return <div className="min-h-[60vh]" aria-busy />;
+  if (!authUser) return <Landing />;
+
   return (
     <div className="w-full space-y-3">
-      <SignedOutWelcome />
       <ChallengeBanner />
       <TodayView
         solved={solvedCount} accuracy={accuracyValue} streak={streakDays} studyMs={overview?.totalTimeSpentMs ?? 0} pendingMistakes={pendingMistakesCount}

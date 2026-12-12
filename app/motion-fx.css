@@ -5,17 +5,18 @@
 
 /* ---------- Slide-up text: a one-line window, the label rolls up and its copy rolls in from below ---------- */
 .roll { display: inline-block; overflow: hidden; vertical-align: bottom; height: 1.3em; line-height: 1.3; }
-.roll-in { display: block; position: relative; transition: transform 260ms var(--fx-ease); }
-.roll-in::after { content: attr(data-t) / ""; position: absolute; left: 0; top: 100%; white-space: nowrap; }
+.roll-in { display: block; white-space: nowrap; }
+.roll-in .c { display: inline-block; position: relative; transition: transform 300ms var(--fx-ease); transition-delay: calc(var(--i, 0) * 24ms); }
+.roll-in .c::after { content: attr(data-c) / ""; position: absolute; left: 0; top: 100%; }
 @media (hover: hover) and (pointer: fine) {
-  :is(a, button):hover .roll-in, :is(a, button):focus-visible .roll-in { transform: translateY(-100%); }
+  :is(a, button):hover .roll-in .c, :is(a, button):focus-visible .roll-in .c { transform: translateY(-100%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .roll-in { transition: none; }
-  :is(a, button):hover .roll-in, :is(a, button):focus-visible .roll-in { transform: none; }
+  .roll-in .c { transition: none; }
+  :is(a, button):hover .roll-in .c, :is(a, button):focus-visible .roll-in .c { transform: none; }
 }
-html[data-in-exam] .roll-in { transition: none; }
-html[data-in-exam] :is(a, button):hover .roll-in { transform: none; }
+html[data-in-exam] .roll-in .c { transition: none; }
+html[data-in-exam] :is(a, button):hover .roll-in .c { transform: none; }
 
 /* ---------- Classic: slide-up fill on buttons (a colour wipes up from the bottom edge) ---------- */
 html:not([data-look]) :is(.btn-main, .pill-ink, .btn-study, .btn-soft, .pill-soft):not(.absolute):not(.fixed):not(:disabled) { position: relative; overflow: hidden; isolation: isolate; }

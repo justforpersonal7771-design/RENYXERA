@@ -538,3 +538,11 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Mocks hero:** lavender gradient card. **Fix:** a rule flattens large coloured-gradient heroes to paper with an ink top rule and hides glow blobs; the time-split bar uses accent-scale tones.
 - **Flashcards page:** the "Other branches' questions" toggle showed twice (header plus the Flashcards view). **Fix:** header toggle hidden when the view is Flashcards.
 - **Design Studio preview:** scrollbars and clipped content in the 176px iframe (phone-width page-scroll rule applied inside it). **Fix:** iframe `scrolling="no"` and overflow hidden. Classic now named Classic / Swiss Poster with a matching blurb and swatch.
+
+## L-092 · 12 Dec 2026 · Premium Home (signed-out landing), per-letter nav hover
+- **Why:** owner chose mockup K (editorial Swiss, kinetic) and asked to start from Home. The old pastel welcome card above a guest dashboard did not feel premium.
+- **Built:** `components/landing/landing.tsx` + `app/landing.css`. Signed-out Home is now hero, marquee, scrub statement, pinned 4-step story with rolling counter, pinned horizontal toolkit gallery, stacking week cards and a full-screen curtain footer (real legal and social links, real stats from `BANK_SUMMARY`). Progress bar and a 64px ring cursor (fine pointers only). Phones and narrow screens: pinning and curtain are off, sections stack, the toolkit becomes a swipe row.
+- **Per-letter hover:** `RollText` now rolls each letter with a 24ms stagger (navbar, footer links, buttons); plain text copy for screen readers; off for reduced motion and in exams.
+- **Bug found while building:** the sticky curtain footer showed as a dark strip above the hero and below the page (scroller padding) and had no scroll room. **Fix:** wrap gets `margin-bottom: var(--H)`, footer hidden until the wrap's bottom reaches it, `bottom: -2rem` and `.ld` margin cancel the desktop padding. On phones the page scrolls, not `#app-scroll`, so the scroll code detects that.
+- **Open:** signed-in Home restyle (mockup V), plan names Start/Rank/Topper in the real app (needs owner scope), dark-mode visual pass of the landing.
+- **Verified:** tsc, eslint, production build, Classic e2e smoke all pass.
