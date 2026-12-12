@@ -532,3 +532,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Testing lesson:** run one smoke at a time and let it finish (parallel runs and killing at a short timeout produce fake "Page crashed" failures); use a production build for stable runs.
 - **Motion layer (app/motion-fx.css, components/ui/roll-text.tsx):** slide-up text hover on navbar and footer labels, Classic button slide-up fill, scroll-driven card reveal, link-card lift; hover-only, reduced-motion safe, off in exams.
 - **Verified:** tsc clean; production build; e2e-smoke 118/118 for Classic and all six looks.
+
+## L-091 · 12 Dec 2026 · Classic navbar, Mocks hero, Flashcards chips, Design Studio preview
+- **Navbar:** boxed pill dock with a filled active pill and a red-gradient Citadel button looked off against Swiss Poster. **Fix:** text-only uppercase items on the hairline bar, a 4px forest rule that glides under the active page, Citadel as a plain item with a red icon; tighter spacing from 1024 to 1699px so the dock never touches the wordmark or the action cluster (it overlapped at 1440).
+- **Mocks hero:** lavender gradient card. **Fix:** a rule flattens large coloured-gradient heroes to paper with an ink top rule and hides glow blobs; the time-split bar uses accent-scale tones.
+- **Flashcards page:** the "Other branches' questions" toggle showed twice (header plus the Flashcards view). **Fix:** header toggle hidden when the view is Flashcards.
+- **Design Studio preview:** scrollbars and clipped content in the 176px iframe (phone-width page-scroll rule applied inside it). **Fix:** iframe `scrolling="no"` and overflow hidden. Classic now named Classic / Swiss Poster with a matching blurb and swatch.

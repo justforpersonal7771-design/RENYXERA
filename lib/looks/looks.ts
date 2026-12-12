@@ -1,7 +1,7 @@
 /**
  * Looks: complete designs of the app (cards, backgrounds, corners, type weight, buttons, motion), chosen in the Design Studio.
  * A Look is a block of CSS under `[data-look="<id>"]` in app/looks.css, applied by putting that attribute on <html>
- * (the Studio previews put it on a wrapper, so the same CSS draws the live preview). No attribute means Classic pastel.
+ * (the Studio previews put it on a wrapper, so the same CSS draws the live preview). No attribute means Classic (Swiss Poster in forest green).
  * Plan and tiers: docs/roadmap/R26-DESIGN-STUDIO.md.
  */
 export type LookTier = "free" | "plus" | "pro";
@@ -23,7 +23,7 @@ const F = {
 };
 
 export const LOOKS: Look[] = [
-  { id: "classic", name: "Classic pastel", tier: "free", family: "Soft UI", blurb: "Soft pastels, ink buttons. The look you know.", swatch: ["#dcf5e5", "#e1e7ff", "#17151f"], ready: true, modes: "both", fonts: F.base },
+  { id: "classic", name: "Classic", tier: "free", family: "Swiss Poster", blurb: "Swiss poster in forest green: flat paper, ink rules, square corners. The look you know.", swatch: ["#f0eee3", "#0f6b4a", "#0e1a14"], ready: true, modes: "both", fonts: F.base },
   { id: "paper", name: "Paper", tier: "free", family: "Paper, Swiss", blurb: "Calm exam-hall reading: warm paper, thin rules, serif headings.", swatch: ["#f6f1e7", "#e9e2d2", "#2a2118"], ready: false, modes: "both", fonts: F.base },
   { id: "minimal", name: "Minimal Mono", tier: "plus", family: "Minimalism", blurb: "Black and white with one accent, hairlines, no shadows.", swatch: ["#ffffff", "#eeeeee", "#111111"], ready: false, modes: "both", fonts: F.base },
   { id: "midnight", name: "Midnight", tier: "plus", family: "Dark (OLED)", blurb: "True black with an indigo glow, for night study.", swatch: ["#05050a", "#14152b", "#818cf8"], ready: false, modes: "both", fonts: F.base },

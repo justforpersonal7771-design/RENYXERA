@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup C · Soft premium, glass and depth</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ee;--ink:#10231a;--acc:#0f6b4a;--mut:rgba(16,35,26,.62);--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;opacity:.7;animation:float 14s ease-in-out infinite alternate}
+.b1{width:520px;height:520px;background:#a8e6c5;left:-100px;top:-80px}.b2{width:460px;height:460px;background:#cfe0ff;right:-80px;top:120px;animation-delay:-5s}.b3{width:420px;height:420px;background:#ffe3b8;left:40%;bottom:-160px;animation-delay:-9s}
+@keyframes float{to{transform:translate(60px,40px) scale(1.12)}}
+nav{position:fixed;top:16px;left:16px;right:16px;z-index:30;height:60px;border-radius:20px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);backdrop-filter:blur(22px) saturate(1.6);display:flex;align-items:center;justify-content:space-between;padding:0 22px;box-shadow:0 10px 40px -18px rgba(16,35,26,.3)}
+nav b{font:800 19px Sora;letter-spacing:.1em}nav ul{display:flex;gap:6px;list-style:none}
+nav li a{display:block;padding:9px 16px;border-radius:12px;font:600 14px Manrope;color:var(--mut);transition:.3s var(--ease)}nav li a:hover,nav li a.on{background:rgba(255,255,255,.9);color:var(--ink);box-shadow:0 4px 14px -6px rgba(0,0,0,.2)}
+.cta{background:var(--ink);color:#fff;padding:11px 20px;border-radius:12px;font:700 14px Manrope;transition:.4s var(--ease)}.cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(16,35,26,.6)}
+header{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:130px 6vw 60px}
+.tag{display:inline-block;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.7);border:1px solid #fff;font:700 12px Manrope;letter-spacing:.06em;text-transform:uppercase}
+h1{font:800 clamp(48px,6.6vw,104px)/.98 Sora;letter-spacing:-.04em;margin:24px 0}h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),#38b887);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{font-size:19px;line-height:1.6;color:var(--mut);max-width:50ch;margin-bottom:34px}
+.row{display:flex;gap:14px}.btn{padding:18px 32px;border-radius:16px;font:700 15px Manrope;transition:.45s var(--ease)}.btn.p{background:var(--acc);color:#fff;box-shadow:0 18px 40px -16px rgba(15,107,74,.8)}.btn.p:hover{transform:translateY(-4px) scale(1.02)}.btn.s{background:rgba(255,255,255,.7);border:1px solid #fff}.btn.s:hover{background:#fff}
+.stack{position:relative;height:520px;perspective:1200px}
+.gc{position:absolute;border-radius:24px;border:1px solid rgba(255,255,255,.8);background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,255,255,.4));backdrop-filter:blur(20px);box-shadow:0 40px 80px -30px rgba(16,35,26,.4);padding:26px;transition:transform .6s var(--ease)}
+.gc small{font:700 11px Manrope;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.gc b{display:block;font:800 42px Sora;letter-spacing:-.03em;margin-top:8px}
+.g1{width:340px;left:0;top:30px;transform:rotateY(8deg) rotateZ(-3deg)}.g2{width:300px;right:10px;top:150px;transform:rotateY(-8deg) rotateZ(3deg)}.g3{width:320px;left:60px;bottom:10px;transform:rotateZ(-1deg)}
+.stack:hover .g1{transform:translate(-14px,-10px) rotateZ(-5deg)}.stack:hover .g2{transform:translate(14px,-6px) rotateZ(5deg)}.stack:hover .g3{transform:translateY(12px)}
+.ring{width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--acc) 0 68%,rgba(16,35,26,.1) 0);display:grid;place-items:center;margin-top:14px}.ring::after{content:"68%";width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 18px Sora}
+section{position:relative;z-index:2;padding:100px 6vw;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}section h2{grid-column:1/-1;font:800 clamp(36px,5vw,76px)/1 Sora;letter-spacing:-.04em;margin-bottom:34px}
+.card{border-radius:26px;padding:34px;background:rgba(255,255,255,.65);border:1px solid #fff;backdrop-filter:blur(18px);transition:.5s var(--ease);transform-style:preserve-3d}.card:hover{transform:translateY(-10px);box-shadow:0 40px 70px -30px rgba(16,35,26,.45)}
+.card h3{font:800 28px Sora;margin:70px 0 10px;letter-spacing:-.02em}.card p{color:var(--mut);line-height:1.55}
+footer{position:relative;z-index:2;margin:0 16px 16px;border-radius:32px;background:var(--ink);color:#eaf5ee;padding:70px 5vw 40px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}footer h2{font:800 54px/1 Sora;letter-spacing:-.04em}footer a{display:block;opacity:.7;margin-bottom:10px;transition:.3s}footer a:hover{opacity:1;transform:translateX(6px)}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<nav><b>RENYXERA</b><ul><li><a class="on" href="#">Home</a></li><li><a href="#">Test centre</a></li><li><a href="#">Study</a></li><li><a href="#">AI desk</a></li></ul><a class="cta" href="#">Start free</a></nav>
+<header><div><span class="tag">GATE CS 2027</span><h1>The calmest way to <em>crack GATE.</em></h1><p class="sub">PYQs, textbook-depth notes, real exam-hall mocks and an AI mentor, in one place that feels good to use every day.</p><div class="row"><a class="btn p" href="#">Start free</a><a class="btn s" href="#">See how it works</a></div></div>
+<div class="stack"><div class="gc g1"><small>Predicted rank</small><b>AIR 412</b></div><div class="gc g2"><small>Weekly accuracy</small><div class="ring"></div></div><div class="gc g3"><small>Next up</small><b style="font-size:26px">Pointers, strings, memory</b></div></div></header>
+<section><h2>Made to feel effortless.</h2><a class="card" href="#"><h3>Test centre</h3><p>Real exam-hall mocks, review, rank.</p></a><a class="card" href="#"><h3>Study</h3><p>Syllabus-complete notes with labs.</p></a><a class="card" href="#"><h3>AI desk</h3><p>A tutor that plans your week.</p></a></section>
+<footer><h2>Study well.<br>Sleep well.</h2><div><a href="#">Pricing</a><a href="#">Support</a><a href="#">Privacy</a></div><div><a href="#">Instagram</a><a href="#">Telegram</a></div></footer>
+</body></html>

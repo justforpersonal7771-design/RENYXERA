@@ -28,11 +28,11 @@ export function LookPreview({ id, className = "" }: { id: string; className?: st
     const page = document.documentElement.classList.contains("dark");
     const dark = look.modes === "dark" ? true : look.modes === "light" ? false : page;
     const attr = id === "classic" ? "" : ` data-look="${id}"`;
-    setDoc(`<!doctype html><html class="${document.documentElement.className.replace(/\bdark\b|\blight\b/g, "")} ${dark ? "dark" : "light"}"${attr}><head><meta charset="utf-8">${links}<style>html,body{margin:0;height:100%;overflow:hidden;background:var(--background)}</style></head><body>${BODY}</body></html>`);
+    setDoc(`<!doctype html><html class="${document.documentElement.className.replace(/\bdark\b|\blight\b/g, "")} ${dark ? "dark" : "light"}"${attr}><head><meta charset="utf-8">${links}<style>html:root:root:root,html:root:root:root body{overflow:hidden!important}html,body{margin:0;height:100%;overflow:hidden;background:var(--background)}</style></head><body>${BODY}</body></html>`);
   }, [id]);
   return (
     <div ref={wrap} aria-hidden className={`pointer-events-none relative overflow-hidden rounded-2xl ${className}`}>
-      {doc && <iframe title="" tabIndex={-1} srcDoc={doc} className="absolute left-0 top-0 h-full w-full border-0" />}
+      {doc && <iframe title="" tabIndex={-1} srcDoc={doc} scrolling="no" className="absolute left-0 top-0 h-full w-full border-0" />}
     </div>
   );
 }

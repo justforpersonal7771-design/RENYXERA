@@ -675,7 +675,7 @@ export default function ExamSetupPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-3"><OtherBranchToggle compact /></div>
+          {view !== "flash" && <div className="flex flex-wrap items-center justify-end gap-3"><OtherBranchToggle compact /></div>}
 
           {/* Source toggle: comet border, a gradient pill that springs between the
               options with a recurring light sweep, a ripple on click, and icons that

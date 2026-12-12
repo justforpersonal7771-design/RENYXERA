@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup B · Cinematic dark</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;800&family=Manrope:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050b08;--ink:#e9f3ec;--mut:rgba(233,243,236,.58);--g:#3ddc97;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.glow{position:fixed;width:620px;height:620px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(61,220,151,.28),transparent 62%);transform:translate(-50%,-50%);z-index:0;left:60%;top:30%;transition:opacity .4s}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:6px;padding:6px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(10,20,15,.55);backdrop-filter:blur(18px)}
+nav a{padding:10px 18px;border-radius:999px;font:600 13px Manrope;color:var(--mut);transition:.3s var(--ease)}
+nav a.on,nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a.cta{background:var(--g);color:#04210f}
+header{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 24px 60px;overflow:hidden}
+.in{position:relative;z-index:2}
+.pill{display:inline-flex;gap:10px;align-items:center;font:500 12px 'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:var(--mut);animation:fade 1s var(--ease) both}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g)}
+h1{font:300 clamp(54px,9vw,150px)/.95 Sora;letter-spacing:-.045em;margin:34px 0 28px}
+h1 b{font-weight:800;background:linear-gradient(100deg,#fff 10%,var(--g) 60%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+h1 span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(30px);animation:in 1.2s var(--ease) forwards}
+@keyframes in{to{opacity:1;filter:none;transform:none}}@keyframes fade{from{opacity:0;transform:translateY(10px)}}@keyframes sheen{to{background-position:-220% 0}}
+p.sub{max-width:54ch;margin:0 auto 40px;font-size:19px;line-height:1.55;color:var(--mut);animation:fade 1.2s .5s var(--ease) both}
+.btns{display:flex;gap:14px;justify-content:center;animation:fade 1.2s .7s var(--ease) both}
+.b{padding:18px 34px;border-radius:999px;font:700 15px Manrope;transition:.4s var(--ease);position:relative;overflow:hidden}
+.b.p{background:var(--g);color:#04210f;box-shadow:0 0 0 0 rgba(61,220,151,.5)}.b.p:hover{box-shadow:0 0 0 10px rgba(61,220,151,.16),0 20px 60px -10px rgba(61,220,151,.6);transform:translateY(-3px)}
+.b.s{border:1px solid rgba(255,255,255,.2)}.b.s:hover{background:rgba(255,255,255,.08)}
+.dash{position:relative;z-index:2;width:min(1100px,92%);margin:80px auto 0;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));padding:26px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;text-align:left;transform:perspective(1400px) rotateX(8deg);transform-origin:top;box-shadow:0 60px 120px -40px rgba(61,220,151,.25)}
+.dash div{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px;background:rgba(255,255,255,.03)}
+.dash small{font:500 11px 'JetBrains Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.dash b{display:block;font:800 44px Sora;margin-top:12px;letter-spacing:-.03em}
+.dash .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:18px;overflow:hidden}.dash .bar i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--g),#b6ffd9);border-radius:99px}
+section{position:relative;z-index:2;padding:140px 8vw;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+section h2{grid-column:1/-1;font:300 clamp(40px,6vw,92px)/1 Sora;letter-spacing:-.04em;margin-bottom:50px}section h2 b{font-weight:800}
+.c{padding:34px;border:1px solid rgba(255,255,255,.1);border-radius:22px;background:rgba(255,255,255,.03);position:relative;overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
+.c::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgba(61,220,151,.18),transparent 60%);opacity:0;transition:opacity .4s}
+.c:hover{transform:translateY(-8px);border-color:rgba(61,220,151,.5)}.c:hover::before{opacity:1}
+.c *{position:relative}.c h3{font:700 28px Sora;margin:80px 0 12px;letter-spacing:-.02em}.c p{color:var(--mut);line-height:1.55}
+footer{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.1);padding:70px 8vw 40px;display:flex;justify-content:space-between;align-items:end;gap:40px}
+footer h2{font:800 clamp(48px,8vw,130px)/.9 Sora;letter-spacing:-.05em;background:linear-gradient(180deg,#fff,rgba(255,255,255,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer nav2 a{display:block;color:var(--mut);margin-bottom:8px}
+</style></head><body>
+<div class="glow" id="g"></div>
+<nav><a class="on" href="#">Home</a><a href="#">Test centre</a><a href="#">Study</a><a href="#">AI desk</a><a class="cta" href="#">Start free</a></nav>
+<header><canvas id="cv"></canvas><div class="in">
+<span class="pill">GATE CS 2027 · live mock this Sunday</span>
+<h1><span>Prepare</span> <span>with</span> <b><span>unfair</span></b><br><span>clarity.</span></h1>
+<p class="sub">PYQs, textbook-depth notes, real exam-hall mocks and an AI mentor that reads your mistakes. All in one calm place.</p>
+<div class="btns"><a class="b p" href="#">Start free</a><a class="b s" href="#">Watch the 60s tour</a></div></div></header>
+<div class="dash"><div><small>Predicted rank</small><b>AIR 412</b><div class="bar"><i></i></div></div><div><small>Topics done</small><b>51/74</b></div><div><small>Streak</small><b>23 days</b></div></div>
+<section><h2>Everything you need,<br><b>nothing you don't.</b></h2>
+<a class="c" href="#"><h3>Test centre</h3><p>Timed mocks with the real calculator, review and national rank.</p></a>
+<a class="c" href="#"><h3>Study</h3><p>Syllabus-complete notes with labs and every PYQ worked.</p></a>
+<a class="c" href="#"><h3>AI desk</h3><p>A tutor that plans your next seven days from your mistakes.</p></a></section>
+<footer><h2>Ready<br>when you are.</h2><div class="nav2"><a href="#">Pricing</a><a href="#">Support</a><a href="#">Privacy</a><a href="#">Instagram</a></div></footer>
+<script>
+const g=document.getElementById('g');addEventListener('pointermove',e=>{g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+document.querySelectorAll('.c').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+// particle field
+const cv=document.getElementById('cv'),x=cv.getContext('2d');let W,H,P=[];function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;P=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,v:.1+Math.random()*.35,r:Math.random()*1.6+.4}))}rs();addEventListener('resize',rs);
+(function f(){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;if(p.y<0)p.y=H;x.fillStyle='rgba(61,220,151,.55)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(f)})();
+</script></body></html>
