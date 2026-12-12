@@ -7,6 +7,7 @@ import './looks.css';
 import './looks-pro2.css'; // Design Studio Looks, batch 2
 import './looks-clay.css'; // Design Studio Look: Clay (claymorphism)
 import './looks-details.css'; // fonts, motion, full Pixel treatment
+import './motion-fx.css'; // slide-up text hover, button fills, scroll reveals, link-card lift
 import './looks-studio.css'; // Design Studio Looks: Sticker Bento, Liquid Glass, Acid Mono, Tactile Console, Terminal, Manuscript
 import { ScrollbarActivity } from '@/components/system/scrollbar-activity';
 import { CardHover } from '@/components/system/card-hover';

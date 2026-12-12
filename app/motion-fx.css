@@ -1,0 +1,48 @@
+/* Motion layer (12 Dec 2026): slide-up text hover, slide-up fill on buttons, scroll-driven reveals, link-card lift, arrow nudge.
+   Research: Chrome and WebKit scroll-driven animations (animation-timeline: view()), @starting-style, Josh Comeau and Emil Kowalski motion guidance.
+   Rules: transform and opacity only; hover effects only on real hover pointers; reduced motion gets no movement; nothing runs on exam pages. */
+:root { --fx-ease: cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* ---------- Slide-up text: a one-line window, the label rolls up and its copy rolls in from below ---------- */
+.roll { display: inline-block; overflow: hidden; vertical-align: bottom; height: 1.3em; line-height: 1.3; }
+.roll-in { display: block; position: relative; transition: transform 260ms var(--fx-ease); }
+.roll-in::after { content: attr(data-t) / ""; position: absolute; left: 0; top: 100%; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button):hover .roll-in, :is(a, button):focus-visible .roll-in { transform: translateY(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-in { transition: none; }
+  :is(a, button):hover .roll-in, :is(a, button):focus-visible .roll-in { transform: none; }
+}
+html[data-in-exam] .roll-in { transition: none; }
+html[data-in-exam] :is(a, button):hover .roll-in { transform: none; }
+
+/* ---------- Classic: slide-up fill on buttons (a colour wipes up from the bottom edge) ---------- */
+html:not([data-look]) :is(.btn-main, .pill-ink, .btn-study, .btn-soft, .pill-soft):not(.absolute):not(.fixed):not(:disabled) { position: relative; overflow: hidden; isolation: isolate; }
+html:not([data-look]) :is(.btn-main, .pill-ink, .btn-study, .btn-soft, .pill-soft):not(:disabled)::before { content: "" / ""; position: absolute; inset: 0; z-index: -1; background: var(--rx-ink); transform: translateY(101%); transition: transform 280ms var(--fx-ease); pointer-events: none; }
+html:not([data-look]) .pill-ink:not(:disabled)::before { background: var(--rx-acc); }
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-look]) :is(.btn-main, .pill-ink, .btn-study, .btn-soft, .pill-soft):not(:disabled):hover::before { transform: translateY(0); }
+  html:not([data-look]) :is(.btn-main, .btn-study):not(:disabled):hover { background: var(--rx-acc) !important; filter: none !important; color: var(--rx-bg) !important; }
+  html:not([data-look]) .pill-ink:not(:disabled):hover { background: var(--rx-ink) !important; filter: none !important; color: var(--rx-acc-ink) !important; }
+  html:not([data-look]) :is(.btn-soft, .pill-soft):not(:disabled):hover { background: transparent !important; color: var(--rx-bg) !important; }
+  /* arrow nudge: the trailing icon leans toward where the button goes */
+  html:not([data-look]) :is(.btn-main, .pill-ink, .btn-study) > svg:last-child { transition: transform 240ms var(--fx-ease); }
+  html:not([data-look]) :is(.btn-main, .pill-ink, .btn-study):hover > svg:last-child { transform: translateX(3px); }
+  /* link cards lift a little */
+  html:not([data-look]) main a:is(.card-pastel, .card-well, .card-band, .tool-pastel) { transition: transform 220ms var(--fx-ease), border-color 200ms; }
+  html:not([data-look]) main a:is(.card-pastel, .card-well, .card-band, .tool-pastel):hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-look]) :is(.btn-main, .pill-ink, .btn-study, .btn-soft, .pill-soft)::before { transition: none; }
+  html:not([data-look]) main a:is(.card-pastel, .card-well, .card-band, .tool-pastel):hover { transform: none; }
+}
+html[data-in-exam]:not([data-look]) :is(.btn-main, .pill-ink, .btn-study, .btn-soft, .pill-soft)::before { display: none; }
+
+/* ---------- Scroll-driven reveal: cards rise and fade in as they enter the viewport (native CSS, no JS) ---------- */
+@keyframes fx-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-look]):not([data-in-exam]) main :is(.card-pastel, .card-well, .card-band, .tool-pastel) { animation: fx-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 32%; }
+  }
+}

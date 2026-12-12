@@ -36,9 +36,9 @@ export function ReviewTabs() {
   if (!current) return null;
   return (
     <>
-    <div className="shrink-0 mb-3 flex items-center justify-between gap-3 flex-wrap">
-      <h1 className="hidden sm:block text-xl md:text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">Review</h1>
-      <nav aria-label="Review" className="no-scrollbar relative flex w-full min-w-0 overflow-x-auto sm:w-auto sm:shrink-0 p-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+    <div className="review-head shrink-0 mb-3 flex items-center justify-between gap-3 flex-wrap">
+      <h1 className="review-title hidden sm:block text-xl md:text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">Review</h1>
+      <nav aria-label="Review" className="review-tabs no-scrollbar relative flex w-full min-w-0 overflow-x-auto sm:w-auto sm:shrink-0 p-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
         {REVIEW_TABS.map((t) => {
           const on = t.href === current;
           return (

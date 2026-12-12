@@ -519,3 +519,16 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** the phone page-scroll rule (L-087) made the document scroll below 1024px; the results page is designed to fit one 390x664 screen with no page scroll, so e2e-smoke "results 390px fits one screen" failed (light and dark) and blocked the deploy. Lint failure is informational (continue-on-error).
 - **Fix:** results container has `.results-fit`; the phone scroll block in app/rx-desk.css skips any page containing it. Full scripts/e2e-smoke.mjs run against dev: all checks passed.
 - **Lesson:** run scripts/e2e-smoke.mjs before pushing UI changes.
+
+
+## L-090 · 12 Dec 2026 · Six new Looks recomposed; calculator, Terminal and motion fixes found while testing
+- **Scope:** Sticker Bento, Liquid Glass, Acid Mono, Tactile Console, Terminal, Manuscript now recompose navigation, Home, Test Centre, Results and the Review header per look (generator `scripts/gen-looks-studio.py` is the single source of `app/looks-studio.css`).
+- **Cause 1:** Sticker's `main .grid { gap: 1.1rem }` also hit the exam calculator (inside `main`), making it taller than a phone screen so the "tap outside closes it" smoke checks failed. **Fix:** rule excludes exam pages and `.calc-root`.
+- **Cause 2:** Terminal's `[ ]` bracket pseudo-content was read as part of each button's accessible name (broke `getByRole` and screen readers). **Fix:** every decorative `content:` in the generator now has empty alt text (`/ ""`).
+- **Cause 3:** Terminal scanlines animated `background-position` on a full-screen fixed layer with a blend mode (full repaint each frame; headless Chrome crashed). **Fix:** compositor-only `transform` animation, no blend mode.
+- **Cause 4:** Classic calculator and many pages still carried the old pastel/pill/offset-shadow style. **Fix:** Forest calculator, plus a Classic normaliser in `app/rx-desk.css` (squared and flattened legacy buttons, tabs, inputs, gradient cards, arbitrary-radius classes). Old `.fixed`/dialog button rules in globals.css have ID-level specificity, so calculator rules use `:is(#exam-root, .fixed).calc-root` and a repeated class.
+- **Cause 5:** Liquid dark muted text 4.33:1 and Tactile light results text 4.23:1. **Fix:** token tweaks.
+- **Intermittent:** React hydration error #418 seen once on /revision (Sticker) and once on /analytics phone dark (Terminal); not reproduced in 12 further loads across Sticker, Clay and Classic, so not look-specific. Needs a time-dependent text audit later.
+- **Testing lesson:** run one smoke at a time and let it finish (parallel runs and killing at a short timeout produce fake "Page crashed" failures); use a production build for stable runs.
+- **Motion layer (app/motion-fx.css, components/ui/roll-text.tsx):** slide-up text hover on navbar and footer labels, Classic button slide-up fill, scroll-driven card reveal, link-card lift; hover-only, reduced-motion safe, off in exams.
+- **Verified:** tsc clean; production build; e2e-smoke 118/118 for Classic and all six looks.

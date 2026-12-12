@@ -46,6 +46,7 @@ import { HUB_NAME } from "@/lib/mentor/brand";
 import { TEST_CENTRE, TEST_CENTRE_HREF, isTestCentrePath, testCentreTint } from "@/lib/test-centre/brand";
 import { CITADEL, CITADEL_HREF, isCitadelPath } from "@/lib/citadel/brand";
 import { Castle } from "lucide-react";
+import { RollText } from "@/components/ui/roll-text";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/", icon: LayoutDashboard },
@@ -315,7 +316,7 @@ export function Topbar() {
                     {item.label === CITADEL && pendingChallenges > 0 ? <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-extrabold leading-none text-white" aria-label={`${pendingChallenges} challenges waiting`}>{pendingChallenges}</span> : null}
                   </span>
                   {/* Seven items: names shown from 1340px (at 1280 they ran into the wordmark and clipped Analytics); below that icons, name on hover. */}
-                  <span className={interviewAccess ? "hidden min-[1660px]:inline" : "hidden min-[1340px]:inline"}>{item.label}</span>
+                  <span className={interviewAccess ? "hidden min-[1660px]:inline" : "hidden min-[1340px]:inline"}><RollText>{item.label}</RollText></span>
                 </Link>
               );
               return item.label === TEST_CENTRE && pathname !== TEST_CENTRE_HREF ? <div key={item.href} className="group/tc relative">{link}<TestCentreMenu /></div> : link;

@@ -185,3 +185,59 @@ html:not([data-look]) :is(.iv-studio, .iv-tokens) .ivs-seg > [aria-selected="tru
 }
 
 @media (prefers-reduced-motion: reduce) { .today-hall__main { transition: none; } }
+
+/* Calculator (exam): flat Forest panel, square hairline keys; numbers on paper, functions on a soft tint, operators in ink, = in forest */
+html:not([data-look]) .calc-root { background: var(--rx-paper) !important; border: 2px solid var(--rx-ink) !important; box-shadow: none !important; border-radius: 2px !important; }
+html:not([data-look]) .calc-root > div:first-child { border-color: color-mix(in srgb, var(--rx-ink) 20%, transparent) !important; }
+html:not([data-look]) .calc-root [role="status"] { background: var(--rx-hall) !important; border-radius: 2px !important; }
+html:not([data-look]) .calc-root [role="status"] * { color: var(--rx-hall-ink) !important; }
+html:not([data-look]) .calc-key { background: color-mix(in srgb, var(--rx-ink) 7%, var(--rx-bg)) !important; color: var(--rx-ink) !important; border: 1px solid color-mix(in srgb, var(--rx-ink) 28%, transparent) !important; box-shadow: none !important; border-radius: 2px !important; font-weight: 700 !important; }
+html:not([data-look]) .calc-key:hover { background: color-mix(in srgb, var(--rx-acc) 14%, var(--rx-bg)) !important; }
+html:not([data-look]) .calc-key:active { transform: scale(.96); background: var(--rx-acc) !important; color: var(--rx-acc-ink) !important; }
+html:not([data-look]) .calc-key:is([class*="font-bold"]) { background: #fff !important; border-color: var(--rx-ink) !important; }
+html:not([data-look]) .calc-key:is([class*="violet-500/12"]) { background: color-mix(in srgb, var(--rx-ink) 12%, var(--rx-bg)) !important; border-color: var(--rx-ink) !important; }
+html:not([data-look]) .calc-key:is([class*="rose"]) { background: var(--rx-bg) !important; color: #b3261e !important; border-color: #b3261e !important; }
+html:not([data-look]) .calc-key:is([class*="from-indigo"], [class*="emerald"]) { background: var(--rx-acc) !important; color: var(--rx-acc-ink) !important; border-color: var(--rx-acc) !important; }
+html.dark:not([data-look]) .calc-root, html.dark:not([data-look]) .calc-key { box-shadow: none !important; }
+html.dark:not([data-look]) .calc-key:is([class*="font-bold"]) { background: color-mix(in srgb, var(--rx-ink) 14%, var(--rx-bg)) !important; }
+
+/* ===== Swiss + Forest normaliser (12 Dec): legacy pastel/pill/offset-shadow leftovers become flat, square, hairline ===== */
+/* shapes: pages only (navbar and dialogs keep their own forms) */
+html:not([data-look]) main :is(a, button, input, select, textarea, summary):not([role="switch"]):not([role="checkbox"]):not([role="radio"]):is([class*="rounded-full"], [class*="rounded-3xl"], [class*="rounded-2xl"], [class*="rounded-xl"], [class*="rounded-lg"], [class*="rounded-["]:not([class*="rounded-[2px]"])) { border-radius: 2px !important; }
+html:not([data-look]) main :is(div, nav, section, aside, ul, li, article, label):is([class*="rounded-3xl"], [class*="rounded-2xl"], [class*="rounded-xl"], [class*="rounded-lg"], [class*="rounded-["]:not([class*="rounded-[2px]"])):not([role="dialog"]):not([class*="aspect-"]):not([class*="size-"]):not(.q-cell) { border-radius: 2px !important; }
+html:not([data-look]) main :is(a, button, input, select, textarea):not([role="switch"]) { box-shadow: none !important; }
+html:not([data-look]) main :is(a, button):active { transform: none; }
+/* legacy buttons */
+html:not([data-look]) :is(.btn-study, .btn-go, .btn-peri, .btn-champagne, .btn-on) { background: var(--rx-acc) !important; color: var(--rx-acc-ink) !important; border: 1px solid var(--rx-acc) !important; border-radius: 2px !important; box-shadow: none !important; background-image: none !important; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; font-weight: 800; }
+html:not([data-look]) :is(.btn-go-soft, .btn-rose, .btn-icon) { background: transparent !important; color: var(--text-primary) !important; border: 1px solid var(--rx-ink) !important; border-radius: 2px !important; box-shadow: none !important; background-image: none !important; }
+html:not([data-look]) :is(.btn-study, .btn-go, .btn-peri, .btn-champagne, .btn-on):hover { background: var(--rx-ink) !important; border-color: var(--rx-ink) !important; color: var(--rx-bg) !important; }
+html:not([data-look]) :is(.btn-go-soft, .btn-rose, .btn-icon):hover { background: var(--rx-ink) !important; color: var(--rx-bg) !important; }
+/* tabs and segmented controls: square, hairline, the chosen one is solid ink */
+html:not([data-look]) .segmented, html:not([data-look]) .folder-tabs { border-radius: 2px !important; background: transparent !important; border: 1px solid var(--rx-ink) !important; box-shadow: none !important; padding: 2px; gap: 0; }
+html:not([data-look]) :is(.segmented, .folder-tabs) > * { border-radius: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--text-primary) !important; border: 0 !important; }
+html:not([data-look]) :is(.segmented, .folder-tabs) > :is([aria-selected="true"], [aria-pressed="true"], [aria-current], [data-on="true"], .is-active, .active) { background: var(--rx-ink) !important; color: var(--rx-bg) !important; }
+html:not([data-look]) .folder-tab { border-radius: 0 !important; box-shadow: none !important; }
+html:not([data-look]) :is(.folder-wrap, .folder-scroll) { border-radius: 2px !important; box-shadow: none !important; }
+html:not([data-look]) :is(.folder-tab-stitch, .folder-kids)::before, html:not([data-look]) :is(.folder-tab-stitch, .folder-kids)::after { border-style: solid !important; }
+/* tool tiles and gradient heroes: flat paper with the tint as a top rule, no gradient or watermark wash */
+html:not([data-look]) .tool-pastel { background: var(--surface) !important; background-image: none !important; border: 1px solid var(--border) !important; border-top: 4px solid var(--tint-ink, var(--rx-ink)) !important; border-radius: 2px !important; box-shadow: none !important; }
+html:not([data-look]) main :is([class*="bg-gradient-to"], [class*="from-"][class*="to-"]):is(div, section, article, a):not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):not([class*="w-1"]):not([role="progressbar"]) { background-image: none !important; }
+html:not([data-look]) main [class*="backdrop-blur"] { backdrop-filter: none !important; }
+/* inputs: square hairline fields */
+html:not([data-look]) main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [class*="bg-transparent"], [class*="border-0"], [class*="border-none"]), select, textarea):not([class*="bg-transparent"]):not([class*="border-0"]) { border-radius: 2px !important; border: 1px solid color-mix(in srgb, var(--rx-ink) 45%, transparent) !important; background: var(--surface) !important; box-shadow: none !important; }
+html:not([data-look]) main :is(input, select, textarea):focus-visible { outline: 2px solid var(--rx-acc) !important; outline-offset: 1px; }
+/* chips and pills (topic chips, filters, tags) */
+html:not([data-look]) main :is(a, button, span, div)[class*="rounded-full"][class*="px-"]:not([class^="w-"]):not([class*=" w-"]):not([role="switch"]):not([role="progressbar"]) { border-radius: 2px !important; }
+html:not([data-look]) main :is(span, div, a)[class*="shadow-["], html:not([data-look]) main :is(span, div, a)[class*="shadow-lg"], html:not([data-look]) main :is(span, div, a)[class*="shadow-xl"] { box-shadow: none !important; }
+html:not([data-look]) main :is(div, section, a, article)[style*="linear-gradient"]:not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):not([role="progressbar"]) { background-image: none !important; }
+html:not([data-look]) .calc-root .calc-key, html:not([data-look]) .calc-root button { border-radius: 2px !important; box-shadow: none !important; }
+html:not([data-look]) .calc-root > div:first-child button { background: transparent !important; border: 1px solid color-mix(in srgb, var(--rx-ink) 35%, transparent) !important; color: var(--rx-ink) !important; }
+html:not([data-look]) :is(#exam-root, .fixed).calc-root button { border-radius: 2px !important; box-shadow: none !important; border-width: 1px !important; background-image: none !important; }
+html:not([data-look]) :is(#exam-root, .fixed).calc-root .calc-key { background: color-mix(in srgb, var(--rx-ink) 7%, var(--rx-bg)) !important; color: var(--rx-ink) !important; border-color: color-mix(in srgb, var(--rx-ink) 28%, transparent) !important; }
+html:not([data-look]) :is(#exam-root, .fixed).calc-root .calc-key[class*="font-bold"] { background: #fff !important; border-color: var(--rx-ink) !important; }
+html:not([data-look]) :is(#exam-root, .fixed).calc-root .calc-key[class*="violet-500/12"] { background: color-mix(in srgb, var(--rx-ink) 12%, var(--rx-bg)) !important; border-color: var(--rx-ink) !important; }
+html:not([data-look]) :is(#exam-root, .fixed).calc-root .calc-key[class*="rose"] { background: var(--rx-bg) !important; color: #b3261e !important; border-color: #b3261e !important; }
+html:not([data-look]) :is(#exam-root, .fixed).calc-root .calc-key[class*="from-indigo"] { background: var(--rx-acc) !important; color: var(--rx-acc-ink) !important; border-color: var(--rx-acc) !important; }
+html.dark:not([data-look]) :is(#exam-root, .fixed).calc-root .calc-key[class*="font-bold"] { background: color-mix(in srgb, var(--rx-ink) 14%, var(--rx-bg)) !important; }
+html:not([data-look]) :is(#exam-root, .fixed).calc-root .calc-key.calc-key.calc-key.calc-key { border-radius: 2px !important; box-shadow: none !important; border-width: 1px !important; }
+html:not([data-look]) :is(#exam-root, .fixed).calc-root > div:first-child button { height: 28px !important; min-height: 0 !important; }

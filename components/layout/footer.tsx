@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RollText } from "@/components/ui/roll-text";
 import { INSTAGRAM_URL, TELEGRAM_FOLDER, YOUTUBE_URL } from "@/lib/social";
 
 /**
@@ -26,12 +27,12 @@ export function Footer() {
           ["/contact", "Contact"],
         ].map(([href, label]) => (
           <Link key={href} href={href} className="hover:text-[var(--text-secondary)] transition-colors">
-            {label}
+            <RollText>{label}</RollText>
           </Link>
         ))}
-        <a href={TELEGRAM_FOLDER} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-secondary)] transition-colors">Telegram</a>
-        <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-secondary)] transition-colors">YouTube</a>
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-secondary)] transition-colors">Instagram</a>
+        <a href={TELEGRAM_FOLDER} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-secondary)] transition-colors"><RollText>Telegram</RollText></a>
+        <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-secondary)] transition-colors"><RollText>YouTube</RollText></a>
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-secondary)] transition-colors"><RollText>Instagram</RollText></a>
       </nav>
     </footer>
   );
