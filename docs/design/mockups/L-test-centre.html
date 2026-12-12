@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L · Test centre (A system)</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;800&family=Manrope:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"><link rel="stylesheet" href="a-system.css">
+<style>
+.hub{display:grid;grid-template-columns:1.5fr 1fr;border-bottom:1px solid var(--ink)}
+.mock{padding:44px 28px;border-right:1px solid var(--ink);background:var(--ink);color:var(--bg);position:relative;overflow:hidden}
+.mock .lbl{color:#9fe3c2}.mock h2{font:800 clamp(44px,5.6vw,92px)/.92 Sora;letter-spacing:-.05em;margin:22px 0}.mock p{opacity:.7;max-width:44ch;line-height:1.55}
+.cd{display:flex;gap:0;margin:34px 0}.cd div{border:1px solid rgba(240,238,227,.4);margin-right:-1px;padding:16px 26px;min-width:110px}.cd b{font:800 52px Sora;letter-spacing:-.05em;display:block}.cd small{font:500 10px 'JetBrains Mono';letter-spacing:.12em;opacity:.6}
+.mock .btn{background:var(--acc)}.mock .btn::before{background:var(--bg)}.mock .btn:hover{color:var(--ink)}
+.stripe{position:absolute;right:-40px;top:-40px;width:260px;height:260px;border-radius:50%;border:44px solid rgba(15,107,74,.55);animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.side{display:grid;grid-template-rows:1fr 1fr}.side .cell{border-width:0 0 1px 0;margin:0}
+.modes{grid-template-columns:repeat(4,1fr)}.modes .cell{min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+.chips{display:flex;gap:0;margin-top:14px;flex-wrap:wrap}.chips span{border:1px solid var(--ink);margin-right:-1px;padding:8px 14px;font:700 11px Manrope;letter-spacing:.08em;text-transform:uppercase;transition:.3s var(--ease)}.chips span:hover,.chips span.s{background:var(--ink);color:var(--bg)}
+.hist{padding:0 28px 20px}.hist table{width:100%;border-collapse:collapse}.hist td{padding:18px 0;border-bottom:1px solid rgba(14,26,20,.2);font-size:15px;transition:padding .4s var(--ease),background .3s}.hist tr:hover td{padding-left:16px;background:rgba(15,107,74,.08)}.hist td:last-child{text-align:right;font:800 18px Sora}.hist td:nth-child(2){font:500 12px 'JetBrains Mono';color:var(--mut)}
+</style></head><body>
+<nav class="top"><b>RENYXERA</b><ul><li><a href="#">Home</a></li><li><a class="on" href="#">Test centre</a></li><li><a href="#">Study</a></li><li><a href="#">AI desk</a></li><li><a href="#">Analytics</a></li></ul><a class="pill" href="#">GATE CS</a></nav>
+<div class="page"><div class="head"><div class="meta"><span>Test centre</span><span>Exam hall · real calculator · real clock</span></div><h1><span class="ln"><span>Sit the paper.</span></span><span class="ln"><span><em>Then</em> own it.</span></span></h1></div>
+<section class="hub"><div class="mock"><div class="stripe"></div><span class="lbl">All-India mock · every Sunday</span><h2>Sunday<br>10:00 IST</h2><p>65 questions · 100 marks · 180 minutes, no pause. One attempt, ranked nationally.</p>
+<div class="cd"><div><b id="d">02</b><small>DAYS</small></div><div><b>14</b><small>HOURS</small></div><div><b>36</b><small>MINS</small></div></div><a class="btn" href="#"><span>Register</span><span>→</span></a></div>
+<div class="side"><div class="cell hov" data-cur><small>Weekly challenge</small><div class="mid" style="margin:14px 0 8px">2026-W50</div><p style="color:inherit;opacity:.7;font-size:14px">10 PYQs, same for everyone.</p></div><div class="cell hov" data-cur><small>Build a test</small><div class="chips"><span class="s">Topic</span><span>Easy</span><span>Medium</span><span>Hard</span></div></div></div></section>
+<div class="eyebrow"><span>(01) Modes</span><span>Choose how to practise</span></div>
+<section class="grid modes"><a class="cell hov rv" href="#" data-cur><small>01</small><div><div class="mid">GATE PYQs</div><p style="margin-top:10px;font-size:14px;opacity:.7">4,200 questions tagged by topic.</p></div></a><a class="cell hov rv" href="#" data-cur><small>02</small><div><div class="mid">Flashcards</div><p style="margin-top:10px;font-size:14px;opacity:.7">Quick recall, spaced.</p></div></a><a class="cell hov rv" href="#" data-cur><small>03</small><div><div class="mid">Sectionals</div><p style="margin-top:10px;font-size:14px;opacity:.7">One subject, timed.</p></div></a><a class="cell hov rv" href="#" data-cur><small>04</small><div><div class="mid">Full mocks</div><p style="margin-top:10px;font-size:14px;opacity:.7">Paper-length, ranked.</p></div></a></section>
+<div class="eyebrow"><span>(02) Recent attempts</span><span>See all →</span></div>
+<div class="hist"><table><tr><td>Algorithms · sectional</td><td>12 DEC</td><td>38 / 50</td></tr><tr><td>Weekly challenge W49</td><td>08 DEC</td><td>7 / 10</td></tr><tr><td>All-India mock #31</td><td>07 DEC</td><td>AIR 412</td></tr></table></div>
+<footer class="f"><div class="r"><span>RENYXERA</span><span>Calm, serious, ranked.</span></div><div class="w">RENYXERA</div></footer></div>
+<script src="a-system.js"></script></body></html>
