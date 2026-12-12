@@ -706,3 +706,10 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] **(me)** 12 Dec 2026, Looks recomposition round 1: navigation, Home, Test Centre, Results, Review header per look; exam edge cases tested in 24 views; Classic calculator and legacy-style normaliser; motion layer (slide-up text hover, button fill, scroll reveal). Plan and screen/component checklist: docs/design/LOOKS-RECOMPOSE-PLAN-AND-CHECKLIST.md. Log L-090.
 - [ ] **(me)** Looks recomposition next, screen by screen with research, design skills and a signed-off test pass each: Study, AI Mentor/Tutor, Interview, Profile, Tools, Analytics, Pricing, auth, remaining Review tabs (Citadel Clash excluded).
 - [x] **(me)** 12 Dec 2026, Classic navbar redesign (Swiss text bar, forest active rule, plain Citadel), Mocks hero, Flashcards chip and duplicate toggle, Design Studio preview scrollbars. Log L-091.
+
+### Premium redesign (mockup K direction), 12 Dec 2026
+- [x] Per-letter slide-up hover (RollText)
+- [x] Signed-out Home landing: hero, scrub, pinned story, pinned gallery, stacking cards, curtain footer
+- [ ] Signed-out Home: dark-mode visual pass
+- [ ] Signed-in Home restyle (mockup V)
+- [ ] Test centre, Study (read filter), AI desk, Pricing (pinned plans, Start/Rank/Topper), Analytics, Profile v2, Review, Results, Tools, Interview
