@@ -60,7 +60,7 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
   const max = Math.max(1, ...last7);
 
   return (
-    <div className="space-y-3">
+    <div className="today-root space-y-3">
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
           <h1 className="font-display text-[28px] font-medium leading-tight tracking-[-0.03em] sm:text-[32px]">{greet}{first ? `, ${first}` : ""}</h1>
@@ -72,7 +72,7 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
         </div>
       </header>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="today-top grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <section aria-label="Your next step" className="today-hall">
           {days !== null && <span className="font-num absolute right-6 top-5 text-xs tracking-wide opacity-60">{days} DAYS TO GO</span>}
           <p className="text-sm font-semibold opacity-70">{next.why}</p>
@@ -108,7 +108,7 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
         ))}
       </section>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="today-bottom grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <section aria-label="Today's plan" className="today-sheet">
           <div className="flex items-baseline justify-between px-5 pb-2 pt-4"><h2 className="font-display text-[17px] font-medium tracking-[-0.02em]">Today in three steps</h2><span className="text-sm text-[var(--text-muted)]">{steps.filter((s) => s.done).length} of 3 done</span></div>
           <ol>

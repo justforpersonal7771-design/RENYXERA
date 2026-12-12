@@ -59,7 +59,7 @@ export default function TestCentrePage() {
   ];
 
   return (
-    <div className="flex w-full flex-col gap-4 lg:h-[calc(100dvh-10.5rem)]">
+    <div className="hub-root flex w-full flex-col gap-4 lg:h-[calc(100dvh-10.5rem)]">
       {/* Phone order: mission, then the doors (the actions), then mock info. From lg the two blocks sit side by side again. */}
       <div className="hub-top contents lg:grid lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-4">
         <section className="card-well relative order-1 flex flex-col overflow-hidden p-4 sm:p-5 lg:order-none" data-tint="mint" aria-label="Today's mission">
