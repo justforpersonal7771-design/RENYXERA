@@ -50,14 +50,14 @@ h1 em{font-style:normal;color:var(--acc)}
 /* stacking cards */
 .stack{padding:120px 28px 40px;border-bottom:1px solid var(--ink)}.stack .eyebrow{font:500 12px 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:34px}
 .sc{position:sticky;top:90px;height:62vh;border:1px solid var(--ink);padding:38px;margin-bottom:34px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;transform-origin:top;will-change:transform}
-.sc:nth-child(2){background:var(--paper)}.sc:nth-child(3){background:var(--acc);color:#fff}.sc:nth-child(4){background:var(--ink);color:var(--bg)}
+.sc.c1{background:var(--paper)}.sc.c2{background:var(--acc);color:#fff}.sc.c3{background:var(--ink);color:var(--bg)}.sc.c4{background:#e4efe7}
 .sc h3{font:800 clamp(40px,5vw,84px)/.95 Sora;letter-spacing:-.045em}.sc p{font-size:18px;line-height:1.6;opacity:.75;max-width:40ch}.sc .tag{font:500 12px 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:18px;display:block}
 /* cta + curtain footer */
 .cta{height:90vh;display:grid;place-items:center;text-align:center;border-bottom:1px solid var(--ink)}.cta h2{font:800 clamp(56px,10vw,170px)/.88 Sora;letter-spacing:-.05em}.cta .btn{margin-top:44px}
 footer{background:var(--ink);color:var(--bg);padding:80px 28px 0;position:relative;overflow:hidden}.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:70px}
 .fcols h4{font:500 11px 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:18px}.fcols a{display:block;font:600 18px Manrope;margin-bottom:10px;opacity:.9;width:fit-content;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}.fcols a:hover{background-size:100% 1px}
 .fcols .bg{font:800 36px/1.05 Sora;letter-spacing:-.03em;max-width:14ch}
-.word{font:800 clamp(80px,21.6vw,380px)/.78 Sora;letter-spacing:-.06em;margin:0 0 -.1em -.03em;white-space:nowrap;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--bg) 70%,transparent);background:linear-gradient(var(--bg),var(--bg)) 0 100%/100% var(--fill,0%) no-repeat;-webkit-background-clip:text;background-clip:text}
+.word{font:800 16vw/.8 Sora;letter-spacing:-.05em;margin:0 0 -.12em 0;white-space:nowrap;color:transparent;background:linear-gradient(to top,var(--bg) var(--fill,0%),rgba(240,238,227,.16) var(--fill,0%));-webkit-background-clip:text;background-clip:text;padding-bottom:.04em}
 </style></head><body>
 <div class="cur" id="cur"><span>OPEN</span></div><div class="prog" id="prog"></div>
 <nav><b>RENYXERA</b><ul><li><a class="on" href="#"><span class="roll"><i data-t="Home">Home</i></span></a></li><li><a href="#"><span class="roll"><i data-t="Test centre">Test centre</i></span></a></li><li><a href="#"><span class="roll"><i data-t="Study">Study</i></span></a></li><li><a href="#"><span class="roll"><i data-t="AI desk">AI desk</i></span></a></li><li><a href="#"><span class="roll"><i data-t="Analytics">Analytics</i></span></a></li></ul><a class="signin" href="#">Sign in</a></nav>
@@ -85,10 +85,10 @@ footer{background:var(--ink);color:var(--bg);padding:80px 28px 0;position:relati
 </div></div></section>
 
 <section class="stack"><div class="eyebrow">(03) How a week goes</div>
-<div class="sc"><div><span class="tag">Mon–Tue</span><h3>Learn</h3></div><p>Two topics, read at textbook depth, each with a lab you run yourself.</p></div>
-<div class="sc"><div><span class="tag">Wed–Thu</span><h3>Solve</h3></div><p>Every PYQ in those topics, worked line by line until the pattern is obvious.</p></div>
-<div class="sc"><div><span class="tag">Fri–Sat</span><h3>Rehearse</h3></div><p>A timed sectional in the real hall, with the calculator and the clock.</p></div>
-<div class="sc"><div><span class="tag">Sun</span><h3>Rank</h3></div><p>The All-India mock, your rank, and a mentor plan for next week.</p></div></section>
+<div class="sc c1"><div><span class="tag">Mon–Tue</span><h3>Learn</h3></div><p>Two topics, read at textbook depth, each with a lab you run yourself.</p></div>
+<div class="sc c2"><div><span class="tag">Wed–Thu</span><h3>Solve</h3></div><p>Every PYQ in those topics, worked line by line until the pattern is obvious.</p></div>
+<div class="sc c3"><div><span class="tag">Fri–Sat</span><h3>Rehearse</h3></div><p>A timed sectional in the real hall, with the calculator and the clock.</p></div>
+<div class="sc c4"><div><span class="tag">Sun</span><h3>Rank</h3></div><p>The All-India mock, your rank, and a mentor plan for next week.</p></div></section>
 
 <section class="cta"><div><h2>Start at<br>step one.</h2><a class="btn" href="#"><span>Start free</span><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></div></section>
 
@@ -127,4 +127,5 @@ function tick(){const H=innerHeight,y=scrollY;
  const fr=$('#ft').getBoundingClientRect();$('#word').style.setProperty('--fill',clamp((H-fr.top)/(fr.height*.9))*100+'%');
 }
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+const MAP={'Home':'K-home-full-A-plus-story.html','Test centre':'L-test-centre.html','Study':'M-study-hub.html','AI desk':'N-ai-desk.html','Analytics':'P-analytics.html','Sign in':'Q-profile.html'};document.querySelectorAll('nav a').forEach(a=>{const t=a.textContent.trim();if(MAP[t])a.setAttribute('href',MAP[t])});
 </script></body></html>
