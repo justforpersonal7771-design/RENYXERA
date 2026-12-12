@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H · Spatial depth, 3D tilt</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;800&family=Manrope:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9efe9;--ink:#0e1a14;--acc:#0f6b4a;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}body{background:radial-gradient(ellipse at 50% 0,#fff,var(--bg) 70%);color:var(--ink);font-family:Manrope,sans-serif;overflow-x:hidden;min-height:100vh}a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 44px}nav b{font:800 19px Sora;letter-spacing:.14em}nav ul{display:flex;gap:30px;list-style:none;font:600 14px Manrope}
+.stage{height:calc(100vh - 80px);display:grid;place-items:center;perspective:1400px;position:relative}
+.layer{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.bgword{font:800 clamp(160px,30vw,520px)/.8 Sora;letter-spacing:-.07em;color:rgba(15,107,74,.1);white-space:nowrap}
+h1{font:800 clamp(52px,8.4vw,140px)/.92 Sora;letter-spacing:-.05em;text-align:center}h1 em{font-style:normal;color:var(--acc)}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:18px 22px;box-shadow:0 30px 60px -24px rgba(14,26,20,.4),0 2px 0 #fff inset;font:800 24px Sora;letter-spacing:-.03em}.chip small{display:block;font:500 10px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-bottom:4px}
+.c1{left:14%;top:26%}.c2{right:13%;top:34%}.c3{left:20%;bottom:20%}.c4{right:20%;bottom:16%}
+.sub{position:absolute;bottom:7%;text-align:center;font-size:18px;color:rgba(14,26,20,.7)}
+.btn{display:inline-block;margin-top:22px;background:var(--ink);color:#fff;padding:18px 34px;border-radius:99px;font:700 15px Manrope;transition:.4s var(--ease);opacity:1}.btn:hover{background:var(--acc);transform:translateY(-3px) scale(1.04)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:80px 44px 120px;perspective:1200px}
+.card{height:360px;border-radius:26px;background:#fff;padding:32px;position:relative;transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .4s;box-shadow:0 30px 60px -30px rgba(14,26,20,.35)}.card h3{font:800 34px Sora;letter-spacing:-.04em;position:absolute;left:32px;bottom:34px;transform:translateZ(50px)}.card small{font:500 11px 'JetBrains Mono';letter-spacing:.1em;opacity:.5}
+.card::after{content:"";position:absolute;inset:0;border-radius:26px;background:radial-gradient(300px circle at var(--x,50%) var(--y,0),rgba(255,255,255,.8),transparent 60%);mix-blend-mode:overlay;pointer-events:none}
+.card .ico{position:absolute;right:30px;top:30px;width:90px;height:90px;border-radius:24px;background:var(--acc);transform:translateZ(80px);box-shadow:0 24px 40px -16px rgba(15,107,74,.6)}
+</style></head><body>
+<nav><b>RENYXERA</b><ul><li>Mocks</li><li>Study</li><li>Mentor</li></ul><a class="btn" style="margin:0;padding:12px 22px;font-size:13px" href="#">Sign in</a></nav>
+<div class="stage" id="stage">
+<div class="layer" data-d="8"><div class="bgword">GATE</div></div>
+<div class="layer" data-d="22"><h1>Rank higher.<br><em>Feel calmer.</em></h1></div>
+<div class="layer" data-d="46"><div class="chip c1"><small>Rank</small>AIR 412</div><div class="chip c2"><small>Streak</small>23 days</div><div class="chip c3"><small>Accuracy</small>72%</div><div class="chip c4"><small>Mock</small>Sun 10:00</div></div>
+<div class="sub">One calm place for PYQs, notes, mocks and an AI mentor.<br><a class="btn" href="#">Start free →</a></div></div>
+<div class="cards"><a class="card" href="#"><small>01</small><div class="ico"></div><h3>Test centre</h3></a><a class="card" href="#"><small>02</small><div class="ico"></div><h3>Study</h3></a><a class="card" href="#"><small>03</small><div class="ico"></div><h3>AI desk</h3></a></div>
+<script>
+const L=[...document.querySelectorAll('.layer')];addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);for(const l of L){const d=+l.dataset.d;l.style.transform=`translate(${-x*d*2}px,${-y*d*1.4}px) rotateY(${x*d*.3}deg) rotateX(${-y*d*.3}deg)`}});
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg) translateY(-6px)`;c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});c.addEventListener('pointerleave',()=>c.style.transform='')});
+</script></body></html>

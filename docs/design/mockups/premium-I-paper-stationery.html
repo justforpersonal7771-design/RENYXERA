@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I · Paper and stationery</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Caveat:wght@600&family=Manrope:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f1e1;--ink:#1d2a22;--acc:#0f6b4a;--hl:#ffe36e;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}body{background:#e6dfcb;color:var(--ink);font-family:Manrope,sans-serif;overflow-x:hidden;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:22px 22px}a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 44px}nav b{font:600 24px Fraunces;letter-spacing:.02em}nav ul{display:flex;gap:8px;list-style:none}nav a{display:block;padding:9px 18px;font:700 13px Manrope;background:var(--paper);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:.25s var(--ease)}nav a:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:5px 5px 0 var(--ink)}
+.sheet{position:relative;margin:30px auto 0;width:min(1180px,92%);background:var(--paper);border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:70px 70px 60px;background-image:repeating-linear-gradient(transparent 0 35px,rgba(15,107,74,.18) 35px 36px);transform:rotate(-.4deg)}
+.sheet::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:1.5px;background:rgba(179,38,30,.5)}
+.tape{position:absolute;top:-16px;left:50%;width:140px;height:34px;background:rgba(255,227,110,.7);transform:translateX(-50%) rotate(-3deg);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+h1{font:600 clamp(48px,7vw,116px)/1.02 Fraunces;letter-spacing:-.03em;margin-left:20px}h1 mark{background:linear-gradient(transparent 58%,var(--hl) 58% 92%,transparent 92%);color:inherit;background-size:0 100%;background-repeat:no-repeat;animation:hl 1s var(--ease) .6s forwards}@keyframes hl{to{background-size:100% 100%}}
+h1 i{font-style:italic;color:var(--acc)}
+.note{font:600 30px Caveat;color:#b3261e;transform:rotate(-4deg);display:inline-block;margin:10px 0 0 24px}
+p.lead{margin:26px 0 0 20px;font-size:19px;line-height:36px;max-width:52ch}
+.row{display:flex;gap:16px;margin:34px 0 0 20px}.b{padding:18px 28px;font:700 14px Manrope;border:1.5px solid var(--ink);transition:.25s var(--ease)}.b.p{background:var(--acc);color:#fff;box-shadow:4px 4px 0 var(--ink)}.b.p:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}.b.p:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}.b.s{background:var(--paper)}.b.s:hover{background:var(--hl)}
+.stick{position:absolute;right:50px;top:330px;width:210px;background:#ffe36e;padding:26px 22px;font:600 26px/1.15 Caveat;transform:rotate(5deg);box-shadow:6px 8px 0 rgba(0,0,0,.18);transition:.4s var(--ease)}.stick:hover{transform:rotate(-2deg) scale(1.05)}.stick small{display:block;font:500 10px 'JetBrains Mono';letter-spacing:.1em;margin-top:12px}
+.grid{width:min(1180px,92%);margin:60px auto 100px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.t{background:var(--paper);border:1.5px solid var(--ink);padding:28px;min-height:230px;position:relative;box-shadow:6px 6px 0 var(--ink);transition:.4s var(--ease)}.t:nth-child(1){transform:rotate(-1.2deg)}.t:nth-child(2){transform:rotate(.8deg)}.t:nth-child(3){transform:rotate(-.5deg)}.t:hover{transform:rotate(0) translateY(-8px);box-shadow:6px 14px 0 var(--ink)}
+.t small{font:500 11px 'JetBrains Mono';letter-spacing:.1em;opacity:.6}.t h3{font:600 36px Fraunces;margin:50px 0 8px;letter-spacing:-.02em}.t p{opacity:.75;line-height:1.5}
+</style></head><body>
+<nav><b>RENYXERA</b><ul><li><a href="#">Mocks</a></li><li><a href="#">Study</a></li><li><a href="#">Mentor</a></li></ul></nav>
+<div class="sheet"><span class="tape"></span><div class="stick">“Fix pointers first!”<small>YOUR MENTOR · TODAY</small></div>
+<h1>Study the way <mark>toppers</mark><br>actually <i>take notes.</i></h1><span class="note">↑ no fluff, just marks</span>
+<p class="lead">Syllabus-complete notes, every previous question worked, and a mentor that reads your mistakes.</p>
+<div class="row"><a class="b p" href="#">Start free →</a><a class="b s" href="#">See a sample page</a></div></div>
+<div class="grid"><a class="t" href="#"><small>01</small><h3>Test centre</h3><p>Real exam-hall mocks with a review that finds the leaks.</p></a><a class="t" href="#"><small>02</small><h3>Study</h3><p>Textbook depth, a lab in every topic.</p></a><a class="t" href="#"><small>03</small><h3>AI desk</h3><p>A plan for your next seven days.</p></a></div></body></html>

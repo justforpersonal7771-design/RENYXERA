@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>G · Pinned scroll story</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;800&family=Manrope:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0eee3;--ink:#0e1a14;--acc:#0f6b4a;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}
+.prog{position:fixed;left:0;top:0;height:4px;background:var(--acc);width:100%;transform-origin:left;transform:scaleX(0);z-index:60;animation:pg linear both;animation-timeline:scroll()}@keyframes pg{to{transform:scaleX(1)}}
+nav{position:fixed;inset:4px 0 auto;display:flex;justify-content:space-between;padding:20px 32px;z-index:50;mix-blend-mode:difference;color:#fff}nav b{font:800 18px Sora;letter-spacing:.14em}nav a{font:500 12px 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase}
+.hero{height:100vh;display:grid;place-items:center;text-align:center;padding:0 24px}
+.hero h1{font:800 clamp(56px,11vw,190px)/.88 Sora;letter-spacing:-.05em}.hero h1 span{display:inline-block;animation:drop 1.2s var(--ease) both}.hero h1 span:nth-child(2){animation-delay:.1s}.hero h1 span:nth-child(3){animation-delay:.2s}@keyframes drop{from{transform:translateY(60%) rotate(4deg);opacity:0}}
+.hero small{display:block;margin-top:32px;font:500 12px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.pin{height:400vh;position:relative}.pin .st{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 5vw;gap:5vw;overflow:hidden}
+.big{font:800 clamp(140px,26vw,420px)/.8 Sora;letter-spacing:-.07em;color:var(--acc);position:relative;height:1em;overflow:hidden}
+.big div{position:absolute;inset:0;display:grid;align-items:center;transform:translateY(100%);animation:sw linear both;animation-timeline:view(block);}
+.steps{position:relative;height:300px}.steps div{position:absolute;inset:0;opacity:0}.steps h3{font:800 clamp(32px,4vw,60px)/1 Sora;letter-spacing:-.035em}.steps p{margin-top:18px;font-size:19px;line-height:1.6;opacity:.7;max-width:40ch}
+.st{--p:0}
+.steps div:nth-child(1){opacity:calc(1 - var(--p)*5)}.steps div:nth-child(2){opacity:calc(1 - abs(var(--p) - .4)*7)}.steps div:nth-child(3){opacity:calc(1 - abs(var(--p) - .75)*7)}.steps div:nth-child(4){opacity:calc((var(--p) - .9)*10)}
+.counter{font:800 clamp(140px,26vw,420px)/.8 Sora;letter-spacing:-.07em;color:var(--acc)}
+.dots{position:absolute;right:5vw;top:50%;translate:0 -50%;display:grid;gap:12px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.2}
+.outro{height:100vh;background:var(--ink);color:var(--bg);display:grid;place-items:center;text-align:center}.outro h2{font:800 clamp(48px,9vw,150px)/.9 Sora;letter-spacing:-.05em}.outro a{display:inline-block;margin-top:40px;background:var(--acc);padding:20px 38px;font:700 13px Manrope;letter-spacing:.12em;text-transform:uppercase;transition:.4s var(--ease)}.outro a:hover{letter-spacing:.2em}
+</style></head><body><div class="prog"></div>
+<nav><b>RENYXERA</b><a href="#">Menu</a></nav>
+<section class="hero"><div><h1><span>Four</span> <span>steps.</span><br><span>One</span> <span>rank.</span></h1><small>Scroll ↓ the way GATE prep actually goes</small></div></section>
+<section class="pin" id="pin"><div class="st" id="st"><div class="counter" id="ct">01</div><div class="steps"><div><h3>Learn it properly.</h3><p>Syllabus-complete notes at textbook depth, with a lab in every topic.</p></div><div><h3>Solve every PYQ.</h3><p>Each previous question worked step by step, tagged by topic.</p></div><div><h3>Sit the real hall.</h3><p>Timed mocks with the real calculator, then a review that finds your leaks.</p></div><div><h3>Rank with proof.</h3><p>A national leaderboard and a mentor that plans your final month.</p></div></div><div class="dots"><i></i><i></i><i></i><i></i></div></div></section>
+<section class="outro"><div><h2>Start at step one.</h2><a href="#">Start free →</a></div></section>
+<script>const pin=document.getElementById('pin'),st=document.getElementById('st'),ct=document.getElementById('ct'),dots=[...st.querySelectorAll('.dots i')];
+function u(){const r=pin.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));st.style.setProperty('--p',p);const n=p<.2?1:p<.55?2:p<.85?3:4;ct.textContent='0'+n;dots.forEach((d,i)=>d.style.opacity=i+1===n?1:.2)}addEventListener('scroll',u,{passive:true});u()</script></body></html>

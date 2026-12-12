@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J · Aurora and variable-weight type</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Manrope:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07100c;--ink:#f2f7f3;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}
+.aur{position:fixed;inset:-20%;z-index:0;filter:blur(70px) saturate(1.4);opacity:.85}.aur i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.aur i:nth-child(1){width:60vw;height:60vw;left:-8%;top:-10%;background:#0f6b4a;animation:a1 16s ease-in-out infinite alternate}
+.aur i:nth-child(2){width:48vw;height:48vw;right:-6%;top:4%;background:#2a5cff;opacity:.55;animation:a2 19s ease-in-out infinite alternate}
+.aur i:nth-child(3){width:40vw;height:40vw;left:30%;bottom:-18%;background:#c04dff;opacity:.4;animation:a3 22s ease-in-out infinite alternate}
+@keyframes a1{to{transform:translate(18vw,12vh) scale(1.2)}}@keyframes a2{to{transform:translate(-16vw,20vh) scale(.85)}}@keyframes a3{to{transform:translate(-20vw,-14vh) scale(1.25)}}
+nav{position:fixed;top:20px;left:50%;translate:-50% 0;z-index:30;display:flex;gap:2px;padding:5px;border-radius:99px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.16)}nav a{padding:10px 20px;border-radius:99px;font:600 13px Manrope;opacity:.75;transition:.3s}nav a:hover,nav a.on{background:rgba(255,255,255,.16);opacity:1}
+header{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 24px 60px}
+h1{font:200 clamp(60px,12vw,200px)/.9 Sora;letter-spacing:-.05em}h1 .w{display:inline-block;font-variation-settings:'wght' 200;transition:font-variation-settings .6s var(--ease),transform .6s var(--ease)}h1 .w:hover{font-variation-settings:'wght' 800;transform:translateY(-6px)}
+h1 .w{font-weight:200;transition:font-weight .5s var(--ease),transform .5s var(--ease)}h1 .w:hover{font-weight:800}
+h1 .brk{display:block}h1 .grad{background:linear-gradient(90deg,#7dffc6,#9bb6ff,#e0a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{max-width:50ch;margin:34px auto 40px;font-size:19px;line-height:1.6;opacity:.75}
+.btn{display:inline-flex;padding:18px 38px;border-radius:99px;background:#fff;color:#06130c;font:700 15px Manrope;transition:.5s var(--ease);position:relative}.btn::after{content:"";position:absolute;inset:-6px;border-radius:99px;border:1px solid rgba(255,255,255,.4);opacity:0;transform:scale(.9);transition:.5s var(--ease)}.btn:hover{transform:scale(1.05)}.btn:hover::after{opacity:1;transform:none}
+.hint{position:absolute;bottom:30px;left:50%;translate:-50% 0;font:500 11px 'JetBrains Mono';letter-spacing:.2em;text-transform:uppercase;opacity:.5}
+.strip{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);margin:0 5vw 100px;border:1px solid rgba(255,255,255,.14);border-radius:24px;overflow:hidden;backdrop-filter:blur(16px)}.strip div{background:rgba(8,16,12,.55);padding:44px 32px;transition:background .4s}.strip div:hover{background:rgba(255,255,255,.07)}.strip b{font:200 64px Sora;letter-spacing:-.04em;display:block}.strip span{font:500 11px 'JetBrains Mono';letter-spacing:.15em;text-transform:uppercase;opacity:.6}
+</style></head><body><div class="aur"><i></i><i></i><i></i></div>
+<nav><a class="on" href="#">Home</a><a href="#">Mocks</a><a href="#">Study</a><a href="#">Mentor</a></nav>
+<header><div><h1><span class="brk"><span class="w">Make</span> <span class="w">GATE</span></span><span class="brk grad"><span class="w">feel</span> <span class="w">small.</span></span></h1><p>Hover the words. The calmest, most complete GATE CS workspace, lit like something you want to open every morning.</p><a class="btn" href="#">Start free</a></div><span class="hint">scroll</span></header>
+<div class="strip"><div><b>4,200+</b><span>Questions worked</span></div><div><b>74</b><span>Topics, textbook depth</span></div><div><b>1:1</b><span>AI mentor</span></div></div></body></html>
