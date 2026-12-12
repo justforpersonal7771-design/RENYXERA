@@ -44,6 +44,26 @@ export function LookApplier() {
     if (id === "classic") root.removeAttribute("data-look"); else root.setAttribute("data-look", id);
   }, [id, hydrated]);
 
+  // Liquid Glass and Tactile Console: a light that follows the pointer over a card (sets --mx / --my in percent on the card under the pointer). Off on touch, in exams and with reduced motion.
+  useEffect(() => {
+    if (!hydrated || (id !== "liquid" && id !== "tactile")) return;
+    if (window.matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const move = (e: PointerEvent) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const card = (e.target as Element | null)?.closest?.(".card-pastel, .card-well, .card-band, .card-glass") as HTMLElement | null;
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+        card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+      });
+    };
+    document.addEventListener("pointermove", move, { passive: true });
+    return () => { document.removeEventListener("pointermove", move); if (raf) cancelAnimationFrame(raf); };
+  }, [id, hydrated]);
+
   // Exams run on a still page: ambient animations (the Aurora drift, glows) are frozen there so timing and taps stay crisp.
   useEffect(() => { const r = document.documentElement; if (path.startsWith("/exam")) r.setAttribute("data-in-exam", ""); else r.removeAttribute("data-in-exam"); }, [path]);
   // Fonts: the Look brings its own (CSS in looks*.css); an override from the Fonts section wins.

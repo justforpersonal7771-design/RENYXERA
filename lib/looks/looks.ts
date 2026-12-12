@@ -19,7 +19,7 @@ export interface Look {
 
 const F = {
   base: { display: "Sora", body: "Manrope" }, outfit: { display: "Outfit", body: "Outfit" }, arcade: { display: "Archivo Black", body: "Space Grotesk" },
-  clay: { display: "Lilita One", body: "Rubik" }, neon: { display: "Orbitron", body: "Space Grotesk" }, pixel: { display: "Silkscreen", body: "DotGothic16" },
+  clay: { display: "Lilita One", body: "Rubik" }, mono: { display: "JetBrains Mono", body: "JetBrains Mono" }, serif: { display: "Fraunces", body: "Manrope" }, neon: { display: "Orbitron", body: "Space Grotesk" }, pixel: { display: "Silkscreen", body: "DotGothic16" },
 };
 
 export const LOOKS: Look[] = [
@@ -34,7 +34,12 @@ export const LOOKS: Look[] = [
   { id: "neon", name: "Neon Nights", tier: "pro", family: "Cyberpunk, synthwave", blurb: "Near-black with magenta and cyan glow.", swatch: ["#0b0820", "#ff2bd6", "#22e5ff"], ready: true, modes: "dark", fonts: F.neon },
   { id: "pixel", name: "Pixel Quest", tier: "pro", family: "Pixel art", blurb: "Stepped borders, pixel headings, a limited palette.", swatch: ["#2b2d42", "#ffb703", "#8ecae6"], ready: true, modes: "both", fonts: F.pixel },
   { id: "aurora", name: "Aurora", tier: "pro", family: "Aurora UI", blurb: "A slow animated gradient glow behind clean cards.", swatch: ["#7c3aed", "#06b6d4", "#f0abfc"], ready: true, modes: "both", fonts: F.outfit },
-  { id: "liquid", name: "Liquid Glass", tier: "pro", family: "Liquid glass", blurb: "Glass with shimmering, iridescent edges.", swatch: ["#bde0fe", "#ffc8dd", "#cdb4db"], ready: false, modes: "both", fonts: F.base },
+  { id: "sticker", name: "Sticker Bento", tier: "plus", family: "Sticker, bento", blurb: "Chunky outlined tiles with a hard bottom edge, like stickers on a board.", swatch: ["#fff3d6", "#ffd23f", "#1b1530"], ready: true, modes: "both", fonts: F.arcade },
+  { id: "acid", name: "Acid Mono", tier: "plus", family: "Mono, acid", blurb: "Black and white with one acid-lime accent, hairlines and monospace headings.", swatch: ["#0a0a0a", "#c6ff00", "#f3f3ee"], ready: true, modes: "both", fonts: F.mono },
+  { id: "tactile", name: "Tactile Console", tier: "pro", family: "Hardware, tactile", blurb: "Warm grey panels with bevelled keys and an orange indicator, like studio gear.", swatch: ["#d6d3cb", "#ebe8e0", "#c2410c"], ready: true, modes: "both", fonts: F.arcade },
+  { id: "terminal", name: "Terminal", tier: "pro", family: "Terminal", blurb: "Green phosphor on near-black (paper and green by day), all in monospace.", swatch: ["#050b07", "#3ddc84", "#eef1e6"], ready: true, modes: "both", fonts: F.mono },
+  { id: "manuscript", name: "Manuscript", tier: "plus", family: "Manuscript, serif", blurb: "Parchment, double rules, serif headings and an oxblood accent.", swatch: ["#efe5cf", "#7a1f2b", "#2a1c10"], ready: true, modes: "both", fonts: F.serif },
+  { id: "liquid", name: "Liquid Glass", tier: "pro", family: "Liquid glass", blurb: "Glass with shimmering, iridescent edges.", swatch: ["#bde0fe", "#ffc8dd", "#cdb4db"], ready: true, modes: "both", fonts: F.outfit },
   { id: "hud", name: "HUD Terminal", tier: "pro", family: "Sci-fi HUD", blurb: "Green and amber on black, monospace numbers.", swatch: ["#04110a", "#3ddc84", "#ffb000"], ready: false, modes: "both", fonts: F.base },
   { id: "blueprint", name: "Blueprint", tier: "pro", family: "Engineering drawing", blurb: "Blue grid paper and white line art.", swatch: ["#0b3d91", "#1d5fd1", "#ffffff"], ready: false, modes: "both", fonts: F.base },
   { id: "editorial", name: "Editorial", tier: "pro", family: "Magazine", blurb: "Large serif headlines, hairline rules, generous space.", swatch: ["#faf7f2", "#e8e1d6", "#1c1917"], ready: false, modes: "both", fonts: F.base },
@@ -71,6 +76,12 @@ export const FONT_SETS: Record<string, FontSet> = {
   neon: { headings: [FC.orbitron, FC.audiowide, FC.rajdhani, FC.chakra, FC.grotesk], numbers: [FC.orbitron, FC.sharetech, FC.spacemono, FC.rajdhani], text: [FC.grotesk, FC.exo2, FC.rajdhani, FC.chakra, FC.inter] },
   pixel: { headings: [FC.silkscreen, FC.jersey, FC.vt323, FC.dotgothic], numbers: [FC.silkscreen, FC.jersey, FC.vt323, FC.sharetech], text: [FC.dotgothic, FC.vt323, FC.jersey, FC.sharetech] },
   clay: { headings: [FC.lilita, FC.bowlby, FC.outfit, FC.urbanist, FC.jakarta], numbers: [FC.lilita, FC.rubik, FC.outfit, FC.dmsans], text: [FC.rubik, FC.urbanist, FC.jakarta, FC.dmsans, FC.outfit] },
+  sticker: { headings: [FC.archivo, FC.bowlby, FC.lilita, FC.rubik], numbers: [FC.archivo, FC.grotesk, FC.rubik, FC.dmsans], text: [FC.grotesk, FC.rubik, FC.manrope, FC.dmsans] },
+  liquid: { headings: [FC.outfit, FC.jakarta, FC.urbanist, FC.sora], numbers: [FC.outfit, FC.grotesk, FC.dmsans], text: [FC.outfit, FC.jakarta, FC.inter, FC.manrope] },
+  acid: { headings: [FC.mono, FC.spacemono, FC.grotesk, FC.sora], numbers: [FC.mono, FC.spacemono, FC.sharetech], text: [FC.mono, FC.inter, FC.grotesk, FC.manrope] },
+  tactile: { headings: [FC.grotesk, FC.rajdhani, FC.chakra, FC.sora], numbers: [FC.grotesk, FC.spacemono, FC.sharetech, FC.mono], text: [FC.inter, FC.manrope, FC.dmsans, FC.worksans] },
+  terminal: { headings: [FC.mono, FC.spacemono, FC.sharetech], numbers: [FC.mono, FC.spacemono, FC.sharetech], text: [FC.mono, FC.spacemono, FC.sharetech] },
+  manuscript: { headings: [FC.fraunces, FC.playfair, FC.lora], numbers: [FC.fraunces, FC.playfair, FC.dmsans], text: [FC.lora, FC.manrope, FC.inter] },
   aurora: { headings: [FC.outfit, FC.fraunces, FC.playfair, FC.sora, FC.urbanist], numbers: [FC.outfit, FC.grotesk, FC.sora, FC.dmsans], text: [FC.outfit, FC.manrope, FC.inter, FC.jakarta, FC.lora] },
 };
 export const fontSetFor = (lookId: string): FontSet => FONT_SETS[lookId] ?? FONT_SETS.classic;
