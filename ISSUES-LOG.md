@@ -610,3 +610,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Change (Test Centre):** hub and menu keep only Build a test, Mocks, History (Practice, Flashcards, Citadel Clash removed; /test-centre/practice redirects to Build). Build a test rebuilt as four numbered steps: 01 Source (four cards), 02 Test type (five cards, replaces the dropdown), 03 Scope, 04 deploy bar; blueprint panel stays. Research: UWorld create-test flow, design-system guidance (cards for 5 or fewer choices, live summary, progressive disclosure).
 - **Code:** app/globals.css, app/(dashboard)/setup/page.tsx, test-centre/page.tsx, practice/page.tsx, components/layout/test-centre-menu.tsx, test-centre-bar.tsx.
 - **Not done:** Mocks and History screens not yet redesigned; Forge/Spark/Blend and custom builder flows not yet checked end to end.
+
+## L-103 · 13 Dec 2026 · Google result: globe icon and "Did you mean rexera"
+- **Symptom:** Google search for "renyxera" showed a grey globe instead of the logo and suggested "rexera".
+- **Cause:** only 16px and 32px favicons and no /favicon.ico (Google needs a square icon of at least 48px, ideally also /favicon.ico). "Did you mean" is Google's spelling correction for a brand it does not know yet.
+- **Fix:** added favicon.ico (16-64px), 48px and 192px icon links, and `alternateName` in the WebSite JSON-LD. Wordmark in the navbar reduced from 40px to 30px; new leaf-thumb switch and button press/hover effects (globals.css).
+- **Owner steps (Google, cannot be done in code):** in Search Console request indexing for the home page; the globe stays until Google re-crawls the icon (days to weeks). The "did you mean" fades as more pages and links use the exact name RENYXERA.
+- **Code:** app/layout.tsx, app/favicon.ico, public/brand/favicon-48.png, app/globals.css.

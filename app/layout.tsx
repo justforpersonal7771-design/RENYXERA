@@ -83,6 +83,9 @@ export const metadata: Metadata = {
     icon: [
       { url: '/brand/favicon-16.png', sizes: '16x16', type: 'image/png' },
       { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/brand/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon.ico', sizes: 'any' },
     ],
     apple: '/brand/apple-touch-icon.png',
   },
@@ -98,7 +101,7 @@ const ORG_JSON_LD = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'RENYXERA', url: SITE_URL, logo: `${SITE_URL}/brand/apple-touch-icon.png`, sameAs: SAME_AS },
-    { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: SITE_URL, name: 'RENYXERA', publisher: { '@id': `${SITE_URL}/#org` } },
+    { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: SITE_URL, name: 'RENYXERA', alternateName: ['Renyxera', 'RENYXERA GATE'], publisher: { '@id': `${SITE_URL}/#org` } },
   ],
 });
 
