@@ -5,7 +5,7 @@ import { switchTheme } from "@/lib/theme/switch-theme";
 import { LeaderboardButton } from "@/components/layout/leaderboard-panel";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "motion/react";
 import { confirmDialog } from "@/components/ui/confirm-dialog";
-import { Moon, Sun, LayoutDashboard, ClipboardCheck, PieChart, Menu, X, BrainCircuit, Briefcase, Calendar as CalendarIcon, ListTodo, Target, Search, Library, Wrench, BookOpenText, Swords } from "lucide-react";
+import { Moon, Sun, LayoutDashboard, ClipboardCheck, PieChart, Menu, X, BrainCircuit, Briefcase, Calendar as CalendarIcon, ListTodo, Target, Search, Library, Wrench, BookOpenText, Swords, ChevronDown } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -39,6 +39,7 @@ import { BranchChip } from "./branch-chip";
 import { TestCentreMenu } from "@/components/layout/test-centre-menu";
 import { useInterviewAccess } from "@/components/interview/interview-gate";
 import { MentorNavButton } from "@/components/layout/mentor-nav-button";
+import { MentorLogo } from "@/components/brand/mentor-logo";
 import { effectiveLookId, useLookStore } from "@/store/use-look-store";
 import { lookById } from "@/lib/looks/looks";
 import { MENTOR_HOME } from "@/lib/mentor/links";
@@ -169,6 +170,9 @@ export function Topbar() {
   const calendarRef = useRef<HTMLDivElement>(null);
   const [isTodoOpen, setIsTodoOpen] = useState(false);
   const todoRef = useRef<HTMLDivElement>(null);
+  // Desktop Workspace menu: Planner, To-do, Focus Target, AI chat and Tools live under one labelled button.
+  const wsRef = useRef<HTMLDivElement>(null);
+  const [wsOpen, setWsOpen] = useState(false);
   const [isGoalSliderOpen, setIsGoalSliderOpen] = useState(false);
   const { targetPercent, load: loadGoalSlider } = useGoalSliderStore();
   const isFocusTargetActive = targetPercent < GOAL_SLIDER_DEFAULT_PERCENT;
@@ -186,7 +190,7 @@ export function Topbar() {
     if (!isCalendarOpen) return;
     const handleClickOutside = (event: MouseEvent) => {
       if (isInsidePortalPopover(event.target)) return;
-      if (calendarRef.current && !calendarRef.current.contains(event.target as Node)) {
+      if (calendarRef.current && !calendarRef.current.contains(event.target as Node) && !wsRef.current?.contains(event.target as Node)) {
         setIsCalendarOpen(false);
       }
     };
@@ -215,13 +219,22 @@ export function Topbar() {
     if (!isTodoOpen) return;
     const handleClickOutside = (event: MouseEvent) => {
       if (isInsidePortalPopover(event.target)) return;
-      if (todoRef.current && !todoRef.current.contains(event.target as Node)) {
+      if (todoRef.current && !todoRef.current.contains(event.target as Node) && !wsRef.current?.contains(event.target as Node)) {
         setIsTodoOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isTodoOpen]);
+
+  useEffect(() => {
+    if (!wsOpen) return;
+    const down = (e: MouseEvent) => { if (!wsRef.current?.contains(e.target as Node)) setWsOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setWsOpen(false); };
+    document.addEventListener("mousedown", down); document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("mousedown", down); document.removeEventListener("keydown", key); };
+  }, [wsOpen]);
+  useEffect(() => { const id = requestAnimationFrame(() => setWsOpen(false)); return () => cancelAnimationFrame(id); }, [pathname]);
 
   const toggleTheme = (e?: React.MouseEvent) => {
     if (!mounted) return;
@@ -260,18 +273,9 @@ export function Topbar() {
         {/* Logo hover (.logo-fx): the mark spins once in 3D inside a glowing halo with an
             expanding ripple, and a light sweeps across the wordmark while its "ERA"
             gradient starts flowing. */}
-        <Link href="/" aria-label="RENYXERA, Home" className="logo-fx brand-chip shrink-0 flex items-center gap-2.5">
-          <span className="logo-mark relative flex items-center justify-center">
-            <span className="logo-halo" aria-hidden="true" />
-            <span className="logo-ripple" aria-hidden="true" />
-            <span className="logo-spin relative drop-shadow-[0_4px_14px_rgba(79,70,229,0.35)]">
-              <BrandMark className="h-8 w-8" />
-            </span>
-          </span>
-          <span className="logo-word relative hidden sm:inline-block overflow-hidden">
-            <Wordmark />
-            <span className="logo-sweep" aria-hidden="true" />
-          </span>
+        <Link href="/" aria-label="RENYXERA, Home" className="brand-chip shrink-0 flex items-center gap-2.5">
+          <span className="sm:hidden"><BrandMark className="h-8 w-8" /></span>
+          <span aria-hidden="true" className="nav-wordmark hidden sm:inline">RENYXERA</span>
         </Link>
 
         {/* Desktop nav — a floating glass dock with a hover highlight that glides
@@ -312,11 +316,9 @@ export function Topbar() {
                     />
                   )}
                   <span className="relative">
-                    <item.icon className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
                     {item.label === CITADEL && pendingChallenges > 0 ? <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-extrabold leading-none text-white" aria-label={`${pendingChallenges} challenges waiting`}>{pendingChallenges}</span> : null}
+                    <RollText>{item.label}</RollText>
                   </span>
-                  {/* Seven items: names shown from 1340px (at 1280 they ran into the wordmark and clipped Analytics); below that icons, name on hover. */}
-                  <span className={interviewAccess ? "hidden min-[1660px]:inline" : "hidden min-[1340px]:inline"}><RollText>{item.label}</RollText></span>
                 </Link>
               );
               return item.label === TEST_CENTRE && pathname !== TEST_CENTRE_HREF ? <div key={item.href} className="group/tc relative">{link}<TestCentreMenu /></div> : link;
@@ -329,11 +331,38 @@ export function Topbar() {
           {/* Action cluster: brand comet circling the border (.nav-cluster), a highlight
               that glides to whichever icon is hovered, and icons that re-draw their
               strokes on hover (.nav-act). */}
+          {/* Desktop (lg and up): a labelled, ordered set. Search, Results, Theme, Workspace menu, branch, account. */}
+          <div className="nav-desk hidden lg:flex items-center gap-1">
+            <button type="button" onClick={openPalette} className="nav-text-btn" aria-label="Search and commands (Ctrl+K)"><Search className="h-3.5 w-3.5" aria-hidden /><RollText>Search</RollText><kbd>Ctrl K</kbd></button>
+            <LeaderboardButton />
+            {lookModes === "both" && <button type="button" onClick={(e) => toggleTheme(e)} className="nav-text-btn" aria-label="Toggle theme" suppressHydrationWarning><Sun className="hidden h-3.5 w-3.5 dark:block" aria-hidden /><Moon className="block h-3.5 w-3.5 dark:hidden" aria-hidden /></button>}
+            <div className="relative" ref={wsRef}>
+              <button type="button" onClick={() => setWsOpen((o) => !o)} aria-haspopup="menu" aria-expanded={wsOpen} className={`nav-text-btn ${wsOpen || isCalendarOpen || isTodoOpen ? "is-on" : ""}`}>
+                <RollText>Workspace</RollText><ChevronDown className={`h-3.5 w-3.5 transition-transform ${wsOpen ? "rotate-180" : ""}`} aria-hidden />
+              </button>
+              <AnimatePresence>
+                {wsOpen && (
+                  <motion.div role="menu" aria-label="Workspace" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }} className="ws-menu">
+                    <Link role="menuitem" href="/ai-mentor/chat?new=1&from=bar" className="ws-item"><MentorLogo className="h-6" mode="blink" /><span><b>AI Mentor chat</b><small>Ask about any question or topic</small></span></Link>
+                    <button role="menuitem" type="button" onClick={() => { setWsOpen(false); setIsCalendarOpen(true); }} className="ws-item"><CalendarIcon className="h-5 w-5" aria-hidden /><span><b>Study planner</b><small>Today&apos;s blocks and your calendar</small></span></button>
+                    <button role="menuitem" type="button" onClick={() => { setWsOpen(false); setIsTodoOpen(true); }} className="ws-item"><ListTodo className="h-5 w-5" aria-hidden /><span><b>To-do list</b><small>Quick tasks beside your plan</small></span></button>
+                    <button role="menuitem" type="button" onPointerEnter={() => { loadGoalPanel().catch(() => {}); }} onClick={() => { setWsOpen(false); setIsGoalSliderOpen(true); }} className="ws-item"><Target className="h-5 w-5" aria-hidden /><span><b>Focus target{isFocusTargetActive ? ` · ${targetPercent}%` : ""}</b><small>Study only what carries marks</small></span></button>
+                    <Link role="menuitem" href={TOOLS_HOME} className="ws-item"><Wrench className="h-5 w-5" aria-hidden /><span><b>Tools</b><small>Calculators, planners and downloads</small></span></Link>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              <AnimatePresence>{isCalendarOpen && <CalendarQuickPanel onClose={() => setIsCalendarOpen(false)} />}</AnimatePresence>
+              <AnimatePresence>{isTodoOpen && <TodoQuickPanel />}</AnimatePresence>
+            </div>
+            <div className="mx-1 h-5 w-px bg-[var(--border)]" />
+            <BranchChip />
+            <AccountButton />
+          </div>
           <div
             ref={clusterRef}
             onMouseOver={onClusterOver}
             onMouseLeave={() => setActPill(null)}
-            className="tools-cluster relative flex min-w-0 items-center gap-0.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1 shadow-[0_2px_8px_-4px_rgba(12,34,75,0.15)]"
+            className="tools-cluster relative flex lg:hidden min-w-0 items-center gap-0.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1 shadow-[0_2px_8px_-4px_rgba(12,34,75,0.15)]"
           >
              <AnimatePresence>
                 {actPill && (

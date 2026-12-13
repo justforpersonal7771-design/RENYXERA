@@ -1,17 +1,18 @@
+import { Fragment } from "react";
 import { Check, Minus } from "lucide-react";
 import { FORGE, FREE_AI_TEASER, PLUS_AI_DAILY, PLUS_PRACTICE_SETS_DAILY, PRO_AI_DAILY } from "@/lib/billing/plans";
 
 type Cell = string | boolean;
-const ROWS: { label: string; free: Cell; plus: Cell; pro: Cell }[] = [
-  { label: "Official PYQs for your paper", free: true, plus: true, pro: true },
+const ROWS: { group?: string; label: string; free: Cell; plus: Cell; pro: Cell }[] = [
+  { group: "Practice", label: "Official PYQs for your paper", free: true, plus: true, pro: true },
   { label: "Exam simulator, custom tests, mocks", free: true, plus: true, pro: true },
   { label: "Forge Mocks: results and ranks", free: true, plus: true, pro: true },
-  { label: "Forge Mock solutions", free: false, plus: true, pro: true },
+  { group: "Forge", label: "Forge Mock solutions", free: false, plus: true, pro: true },
   { label: "Forge questions (original, GATE-level)", free: `${FORGE.free.teaser} to try`, plus: `${FORGE.plus.dailyLimit} a day`, pro: "Unlimited" },
   { label: "Forge X tier and mock archive", free: false, plus: false, pro: true },
-  { label: "AI Mentor and Tutor requests a day", free: `${FREE_AI_TEASER} to try`, plus: String(PLUS_AI_DAILY), pro: String(PRO_AI_DAILY) },
+  { group: "AI Mentor", label: "AI Mentor and Tutor requests a day", free: `${FREE_AI_TEASER} to try`, plus: String(PLUS_AI_DAILY), pro: String(PRO_AI_DAILY) },
   { label: "AI-made practice sets", free: false, plus: `${PLUS_PRACTICE_SETS_DAILY} a day`, pro: "No set limit" },
-  { label: "Analytics", free: "Basic", plus: "Trends and insights", pro: "Deep analytics" },
+  { group: "Planning and extras", label: "Analytics", free: "Basic", plus: "Trends and insights", pro: "Deep analytics" },
   { label: "Study Planner automation", free: false, plus: true, pro: true },
   { label: "AI re-plan", free: false, plus: false, pro: true },
   { label: "Telegram reminders and alarms", free: "Daily question and timer", plus: "Reminders, 3 alarms", pro: "Smart, 10 alarms" },
@@ -36,24 +37,27 @@ export function PlansCompare() {
     <section aria-labelledby="compare-h" className="space-y-6">
       <div>
         <h2 id="compare-h" className="text-xl font-extrabold text-[var(--text-primary)]">Compare plans</h2>
-        <div className="mt-3 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-          <table className="w-full min-w-[34rem] text-left text-sm">
+        <div className="mt-3 overflow-x-auto border border-[var(--rx-ink,var(--border))] bg-[var(--surface)] lg:overflow-visible">
+          <table className="cmp w-full min-w-[34rem] text-left text-sm">
             <thead>
-              <tr className="border-b border-[var(--border)] text-xs font-black text-[var(--text-muted)]">
-                <th scope="col" className="px-4 py-3">What you get</th>
-                <th scope="col" className="px-3 py-3 text-center">Start</th>
-                <th scope="col" className="px-3 py-3 text-center">Rank</th>
-                <th scope="col" className="px-3 py-3 text-center">Topper</th>
+              <tr>
+                <th scope="col" className="px-4 py-4 text-xs font-black uppercase tracking-wider text-[var(--text-muted)]">What you get</th>
+                <th scope="col" className="px-3 py-4 text-center text-sm font-black">Start</th>
+                <th scope="col" data-c="2" className="px-3 py-4 text-center text-sm font-black">Rank</th>
+                <th scope="col" className="px-3 py-4 text-center text-sm font-black">Topper</th>
               </tr>
             </thead>
             <tbody>
               {ROWS.map((r) => (
-                <tr key={r.label} className="border-b border-[var(--border-subtle)] last:border-0">
-                  <th scope="row" className="px-4 py-2.5 font-semibold text-[var(--text-primary)]">{r.label}</th>
-                  <td className="px-3 py-2.5 text-center text-xs text-[var(--text-secondary)]">{show(r.free)}</td>
-                  <td className="px-3 py-2.5 text-center text-xs text-[var(--text-secondary)]">{show(r.plus)}</td>
-                  <td className="px-3 py-2.5 text-center text-xs text-[var(--text-secondary)]">{show(r.pro)}</td>
-                </tr>
+                <Fragment key={r.label}>
+                  {r.group && <tr className="cmp-group"><th scope="colgroup" colSpan={4} className="px-4 pb-2 pt-6 text-xs font-black uppercase tracking-wider text-[var(--text-muted)]">{r.group}</th></tr>}
+                  <tr className="cmp-row">
+                    <th scope="row" className="px-4 py-3 font-semibold text-[var(--text-primary)]">{r.label}</th>
+                    <td className="px-3 py-3 text-center text-xs text-[var(--text-secondary)]">{show(r.free)}</td>
+                    <td data-c="2" className="px-3 py-3 text-center text-xs text-[var(--text-secondary)]">{show(r.plus)}</td>
+                    <td className="px-3 py-3 text-center text-xs text-[var(--text-secondary)]">{show(r.pro)}</td>
+                  </tr>
+                </Fragment>
               ))}
             </tbody>
           </table>

@@ -63,11 +63,11 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
     <div className="today-root space-y-3">
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
-          <h1 className="font-display text-[28px] font-medium leading-tight tracking-[-0.03em] sm:text-[32px]">{greet}{first ? `, ${first}` : ""}</h1>
+          <h1 className="today-greet font-display text-[28px] font-medium leading-tight tracking-[-0.03em] sm:text-[32px]">{greet}{first ? <>, <em>{first}</em></> : ""}</h1>
           <p className="mt-0.5 text-sm text-[var(--text-muted)]">{date} · IST</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {days !== null && <span className="today-chip"><CalendarClock className="h-3.5 w-3.5" aria-hidden /><span className="font-num">{days}</span> days to GATE {year}</span>}
+          {days !== null && <span className="today-chip today-count"><CalendarClock className="h-3.5 w-3.5" aria-hidden /><span className="font-num today-count__n">{days}</span> days to GATE {year}</span>}
           {streak > 0 && <span className="today-chip"><Flame className="h-3.5 w-3.5" aria-hidden /><span className="font-num">{streak}</span>-day streak</span>}
         </div>
       </header>

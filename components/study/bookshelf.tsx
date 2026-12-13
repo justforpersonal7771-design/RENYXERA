@@ -17,6 +17,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BookOpen, Feather, Plus, Search, X } from "lucide-react";
 import { loadBank } from "@/lib/study/bank";
+import { readSeen } from "@/lib/study/progress";
 import { CS_SHELF, type ShelfBook } from "@/lib/study/catalog";
 import { getCurrentBranch } from "@/lib/branch/current";
 import { useLibraryFocus, type Focus } from "@/lib/study/use-focus";
@@ -193,6 +194,16 @@ export function Bookshelf({ aside }: { aside?: React.ReactNode }) {
   const [onlyReady, setOnlyReady] = useState(false);
   const [paper, setPaper] = useState<string | null>(null);
   const [last, setLast] = useState<{ href: string; title: string } | null>(null);
+  const [hideRead, setHideRead] = useState(true);
+  const [readIds, setReadIds] = useState<string[]>([]);
+  useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect -- device-only reading progress, read once after mount */
+    const seen = Object.values(readSeen());
+    setReadIds(CS_SHELF.filter((b) => { const hrefs = b.chapters.filter((c) => c.href); return hrefs.length > 0 && hrefs.every((c) => { const n = Number(/(\d+)\s+topics?/.exec(c.ready ?? "")?.[1] ?? 0); return n > 0 && seen.filter((v) => v.ch === c.href).length >= n; }); }).map((b) => b.id));
+    try { if (localStorage.getItem("renyxera.study.hideRead") === "0") setHideRead(false); } catch { /* storage off */ }
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+  const toggleRead = () => setHideRead((v) => { try { localStorage.setItem("renyxera.study.hideRead", v ? "0" : "1"); } catch { /* storage off */ } return !v; });
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- device-only values, read once after mount
     setPaper(branchByCode(getCurrentBranch())?.paper ?? null);
@@ -206,8 +217,9 @@ export function Bookshelf({ aside }: { aside?: React.ReactNode }) {
   const rm = useRoadmap();
   const [showAll, setShowAll] = useState(false);
   const weightOf = (bs: ShelfBook[]) => bs.reduce((t, b) => t + focus.topicsOf(b).reduce((x, tp) => x + tp.marksShare, 0), 0);
-  const visible = (b: ShelfBook) => !rm.off.includes(b.id) && (showAll || focus.bookIn(b));
-  const hidden = CS_SHELF.filter((b) => !visible(b)).length;
+  const readHidden = (b: ShelfBook) => hideRead && readIds.includes(b.id);
+  const visible = (b: ShelfBook) => !rm.off.includes(b.id) && !readHidden(b) && (showAll || focus.bookIn(b));
+  const hidden = CS_SHELF.filter((b) => !visible(b) && !readHidden(b)).length;
   const hits = CS_SHELF.filter((b) => visible(b) && match(b)).length;
   const isPhone = () => typeof window !== "undefined" && !window.matchMedia("(min-width: 1024px)").matches;
 
@@ -242,6 +254,15 @@ export function Bookshelf({ aside }: { aside?: React.ReactNode }) {
         <div className="card-pastel flex flex-wrap items-center gap-3 p-4" data-tint="mint">
           <p className="min-w-0 flex-1 text-sm text-[var(--text-primary)]"><b>Focus target {focus.target}%.</b> {hidden ? `${hidden} subject${hidden === 1 ? " is" : "s are"} outside your target and hidden. ` : "Every subject has topics inside your target. "}Inside each book, the most important topics come first.</p>
           {hidden > 0 && <button type="button" onClick={() => setShowAll((x) => !x)} className="pill-soft">{showAll ? "Hide them again" : "Show all subjects"}</button>}
+        </div>
+      )}
+      {readIds.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3 border-y border-[var(--rx-ink,var(--border))] py-3">
+          <button type="button" role="switch" aria-checked={hideRead} onClick={toggleRead} className="inline-flex items-center gap-2.5 text-sm font-bold text-[var(--text-primary)]">
+            <span aria-hidden className={`relative h-5 w-9 rounded-full border border-[var(--text-primary)] transition-colors ${hideRead ? "bg-[var(--text-primary)]" : "bg-transparent"}`}><span className={`absolute top-[2px] h-3 w-3 rounded-full transition-all ${hideRead ? "left-[18px] bg-[var(--surface)]" : "left-[2px] bg-[var(--text-primary)]"}`} /></span>
+            Hide books I&apos;ve read
+          </button>
+          <span className="text-sm text-[var(--text-secondary)]">{hideRead ? `${readIds.length} finished ${readIds.length === 1 ? "book is" : "books are"} hidden.` : `${readIds.length} finished ${readIds.length === 1 ? "book" : "books"} shown.`}</span>
         </div>
       )}
       <RoadmapPath />

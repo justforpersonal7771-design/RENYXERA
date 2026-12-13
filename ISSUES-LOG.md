@@ -546,3 +546,12 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Bug found while building:** the sticky curtain footer showed as a dark strip above the hero and below the page (scroller padding) and had no scroll room. **Fix:** wrap gets `margin-bottom: var(--H)`, footer hidden until the wrap's bottom reaches it, `bottom: -2rem` and `.ld` margin cancel the desktop padding. On phones the page scrolls, not `#app-scroll`, so the scroll code detects that.
 - **Open:** signed-in Home restyle (mockup V), plan names Start/Rank/Topper in the real app (needs owner scope), dark-mode visual pass of the landing.
 - **Verified:** tsc, eslint, production build, Classic e2e smoke all pass.
+
+## L-093 · 13 Dec 2026 · Navbar, full-bleed landing, mobile effects, plan names
+- **Plan names:** display labels now Start / Rank / Topper (ids free/plus/pro unchanged).
+- **Navbar:** text-only items (no icons), RENYXERA text wordmark, desktop actions reorganised: Search, Results, Theme, a Workspace menu (AI chat, planner, to-do, focus target, tools), branch, account. Phones keep the old icon cluster. Scrollbar thumb is forest green in Classic.
+- **Cursor:** dot that inverts what is under it (visible on dark), OPEN disc over cards, native cursor hidden on Home.
+- **Landing:** hero fits one screen at any size (sized from the scroller height); full bleed (scroller and page-shell padding removed on Home); pinned story shortened to 2.5 screens; on phones pinning, gallery, stacking and the curtain footer all work, using the measured top bar and dock heights (--T, --B, --O).
+- **Other:** Today restyle, Study hide-read toggle and readable stamps, pinned plans and grouped comparison table on Pricing. Logo prompts: docs/brand/LOGO-MASTER-PROMPT.md.
+- **Not visually checked:** signed-in Today, Study toggle, Pricing on phone, dark mode of the landing.
+- **Verified:** tsc, production build, Classic smoke pass.

@@ -50,6 +50,7 @@ export function Landing() {
 
   useEffect(() => {
     const el = root.current;
+    document.documentElement.classList.add("ld-page");
     const sc = document.getElementById("app-scroll");
     if (!el || !sc) return;
     const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s);
@@ -82,13 +83,22 @@ export function Landing() {
 
     const tick = () => {
       raf = 0;
-      // On phones the page itself scrolls (the app shell is not a fixed scroller there).
+      // On phones the page itself scrolls, under a fixed top bar and above a fixed bottom dock.
       const doc = !wide() && sc.scrollHeight - sc.clientHeight < 2;
-      const H = doc ? window.innerHeight : sc.clientHeight;
-      if (!doc) el.style.setProperty("--H", `${H}px`);
-      const top = doc ? 0 : sc.getBoundingClientRect().top;
+      let T = 0, B = 0;
+      if (doc) {
+        T = Math.max(0, document.querySelector(".topbar-island")?.getBoundingClientRect().bottom ?? 64);
+        const dock = document.querySelector(".bottom-dock");
+        B = dock ? Math.max(0, window.innerHeight - dock.getBoundingClientRect().top) : 0;
+      }
+      const H = doc ? window.innerHeight - T - B : sc.clientHeight;
+      el.style.setProperty("--H", `${H}px`);
+      el.style.setProperty("--T", `${T}px`);
+      el.style.setProperty("--B", `${B}px`);
+      const top = doc ? T : sc.getBoundingClientRect().top;
       const rel = (n: HTMLElement) => n.getBoundingClientRect().top - top;
       const y = doc ? window.scrollY : sc.scrollTop;
+      el.style.setProperty("--O", `${Math.max(0, Math.round(el.getBoundingClientRect().top - top + y))}px`);
       const max = (doc ? document.documentElement.scrollHeight : sc.scrollHeight) - H;
       if (prog) prog.style.transform = `scaleX(${max > 0 ? clamp(y / max) : 0})`;
 
@@ -96,12 +106,6 @@ export function Landing() {
         const r = scr.getBoundingClientRect();
         const p = reduce ? 1 : clamp((H * 0.85 - (r.top - top)) / (H * 0.55 + r.height * 0.6));
         words.forEach((w, i) => w.classList.toggle("on", i / words.length < p));
-      }
-      if (!wide()) {
-        if (h1) { h1.style.transform = ""; h1.style.opacity = ""; }
-        if (ft) ft.style.visibility = "";
-        if (word) word.style.setProperty("--fill", "100%");
-        return;
       }
       if (h1 && !reduce) {
         const hk = clamp(y / H);
@@ -144,9 +148,10 @@ export function Landing() {
         c.style.filter = `brightness(${1 - d * 0.12})`;
       });
       if (ft && wrap && ftop && fcols && word) {
+        const FH = H + B;
         const wb = rel(wrap) + wrap.offsetHeight;
-        const fp = clamp((H - wb) / H);
-        ft.style.visibility = wb < H + 40 ? "visible" : "hidden";
+        const fp = clamp((FH - wb) / FH);
+        ft.style.visibility = wb < FH + 40 ? "visible" : "hidden";
         word.style.setProperty("--fill", `${clamp(fp * 1.25) * 100}%`);
         if (!reduce) {
           ftop.style.transform = `translateY(${(1 - fp) * -10}vh)`;
@@ -180,19 +185,25 @@ export function Landing() {
 
     // cursor ring over cards
     const ring = q<HTMLElement>("[data-ring]");
-    const move = (e: PointerEvent) => { if (ring) { ring.style.left = `${e.clientX}px`; ring.style.top = `${e.clientY}px`; } };
+    const move = (e: PointerEvent) => { if (ring) { ring.style.left = `${e.clientX}px`; ring.style.top = `${e.clientY}px`; ring.classList.add("vis"); } };
+    const gone = () => ring?.classList.remove("vis");
     const on = () => ring?.classList.add("big");
     const off = () => ring?.classList.remove("big");
     const targets = qa("[data-cur]");
     if (fine && !reduce) {
+      document.documentElement.classList.add("ld-on");
       window.addEventListener("pointermove", move);
+      document.addEventListener("pointerleave", gone);
       targets.forEach((t) => { t.addEventListener("pointerenter", on); t.addEventListener("pointerleave", off); });
     }
     return () => {
+      document.documentElement.classList.remove("ld-page");
       sc.removeEventListener("scroll", onScroll);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      document.documentElement.classList.remove("ld-on");
       window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", gone);
       targets.forEach((t) => { t.removeEventListener("pointerenter", on); t.removeEventListener("pointerleave", off); });
       io.disconnect();
       cancelAnimationFrame(raf);
@@ -206,10 +217,9 @@ export function Landing() {
   return (
     <div ref={root} className="ld">
       <div className="ld-prog" data-prog />
-      <div className="ld-cur" data-ring aria-hidden />
+      <div className="ld-cur" data-ring aria-hidden><span>OPEN</span></div>
       <div className="ld-wrap" data-wrap>
         <header className="ld-hero">
-          <div className="ld-meta mono"><span>Built for GATE</span><span>PYQs · Notes · Mocks · AI Mentor</span><span>Free to start</span></div>
           <h1 className="ld-h1" data-h1>
             <span className="ln"><span>Study like</span></span>
             <span className="ln"><span>the exam<i className="ld-chip" aria-hidden /></span></span>

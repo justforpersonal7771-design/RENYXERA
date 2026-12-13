@@ -2668,3 +2668,18 @@ select:not([multiple]):not([size]):disabled { opacity: .6; }
 }
 .dd-count { margin-left: 0; font-size: 11px; }
 .dd-count.is-zero { opacity: .45; }
+
+/* Study: book info stamps stay readable on every tint (12 Dec 2026) */
+.sp3-slab .sp3-stamp { background: var(--surface); color: var(--text-primary); border-color: var(--text-primary); font-size: 11.5px; padding: 6px 11px; }
+.sp3-slab .sp3-stamp.\!bg-\[var\(--tint-ink\)\] { background: var(--tint-ink) !important; color: var(--surface) !important; }
+
+/* Pinned plans (Pricing): sticky stage, cards wiped in by scroll (components/billing/pinned-plans.tsx) */
+.pp-stage[data-pinned="1"] .pp-sticky { position: sticky; top: 12px; }
+.pp-stage[data-pinned="1"] > .pp-sticky > div > section { will-change: clip-path, transform; }
+
+/* Plans comparison: sticky header, grouped sections, Rank column tinted, row highlight (12 Dec 2026) */
+.cmp thead th { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 2px solid var(--text-primary); }
+.cmp [data-c="2"] { background: color-mix(in srgb, var(--rx-acc, #0f6b4a) 9%, transparent); }
+.cmp thead [data-c="2"] { background: color-mix(in srgb, var(--rx-acc, #0f6b4a) 14%, var(--surface)); box-shadow: inset 0 3px 0 var(--rx-acc, #0f6b4a); }
+.cmp .cmp-row > * { border-bottom: 1px solid var(--border-subtle); transition: background-color .2s; }
+@media (hover: hover) and (pointer: fine) { .cmp .cmp-row:hover > * { background: color-mix(in srgb, var(--text-primary) 7%, var(--surface)); } }

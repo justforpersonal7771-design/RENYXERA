@@ -9,6 +9,7 @@ import { branchByCode } from "@/lib/branches";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Crown, Loader2, Sparkles, X } from "lucide-react";
+import { PinnedPlans } from "@/components/billing/pinned-plans";
 import { PlansCompare } from "@/components/billing/plans-compare";
 import { startPurchaseTour } from "@/components/billing/post-purchase-tour";
 import { MentorRecharges } from "@/components/billing/mentor-recharges";
@@ -146,7 +147,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
         </div>
       </header>
 
-      <div className="grid grid-cols-1 items-stretch gap-4 pt-4 lg:grid-cols-3">
+      <PinnedPlans enabled={!inModal} className="grid grid-cols-1 items-stretch gap-4 pt-4 lg:grid-cols-3">
         <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6">
           <p className="text-sm font-black tracking-normal text-[var(--text-muted)]">Start · free forever</p>
           <p className="mt-2 text-3xl font-extrabold text-[var(--text-primary)]">₹0</p>
@@ -192,7 +193,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
             </motion.section>
           );
         })}
-      </div>
+      </PinnedPlans>
 
       {period === "season" && <p className="text-center text-xs text-[var(--text-muted)]">Covers you until 31 March {seasonYear}, after results. The longer the runway, the lower the monthly cost.</p>}
 
