@@ -1808,6 +1808,7 @@ main :is(button, a):is([class*="bg-indigo-600"], [class*="bg-violet-600"], [clas
 
 /* Phones: the floating bar must fit 360-390px with its right margin (owner, 29 Oct: avatar was cut off). Quick icons shrink from 32px to 28px. */
 @media (max-width: 639px) { .topbar-island .nav-act { padding: 6px !important; } .topbar-island .nav-act svg { width: 16px; height: 16px; } }
+.topbar-island .nav-act .mentor-logo svg { width: 100%; height: 100%; }
 
 /* display lives in the components layer so Tailwind's hidden / lg:hidden / sm:inline-flex can override it. In an unlayered rule it always won, which kept the
    exam header's Question Grid button on desktop and its bookmark/theme buttons on phones (pushing Submit off screen). */

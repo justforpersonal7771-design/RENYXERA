@@ -2,7 +2,7 @@
 
 import { bookTintFor } from "@/lib/study/catalog";
 import { switchTheme } from "@/lib/theme/switch-theme";
-import { LeaderboardButton } from "@/components/layout/leaderboard-panel";
+import { LeaderboardButton, openLeaderboard } from "@/components/layout/leaderboard-panel";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "motion/react";
 import { confirmDialog } from "@/components/ui/confirm-dialog";
 import { Moon, Sun, LayoutDashboard, ClipboardCheck, PieChart, Menu, X, BrainCircuit, Briefcase, Calendar as CalendarIcon, ListTodo, Target, Search, Library, Wrench, BookOpenText, Swords } from "lucide-react";
@@ -39,6 +39,7 @@ import { BranchChip } from "./branch-chip";
 import { TestCentreMenu } from "@/components/layout/test-centre-menu";
 import { useInterviewAccess } from "@/components/interview/interview-gate";
 import { MentorNavButton } from "@/components/layout/mentor-nav-button";
+import { FocusNavButton } from "@/components/layout/focus-nav-button";
 import { MentorLogo } from "@/components/brand/mentor-logo";
 import { effectiveLookId, useLookStore } from "@/store/use-look-store";
 import { lookById } from "@/lib/looks/looks";
@@ -344,7 +345,9 @@ export function Topbar() {
           {/* Desktop (lg and up): a labelled, ordered set. Search, Results, Theme, Workspace menu, branch, account. */}
           <div className="nav-desk hidden lg:flex items-center gap-1">
             <button type="button" onClick={openPalette} className="nav-text-btn" aria-label="Search and commands (Ctrl+K)"><Search className="h-3.5 w-3.5" aria-hidden /><RollText>Search</RollText><kbd>Ctrl K</kbd></button>
-            <LeaderboardButton />
+            <MentorNavButton />
+            <FocusNavButton active={isFocusTargetActive} open={isGoalSliderOpen} percent={targetPercent} onOpen={() => setIsGoalSliderOpen(true)} onWarm={() => { loadGoalPanel().catch(() => {}); }} />
+            <LeaderboardButton bare />
             {lookModes === "both" && <button type="button" onClick={(e) => toggleTheme(e)} className="nav-text-btn" aria-label="Toggle theme" suppressHydrationWarning><Sun className="hidden h-3.5 w-3.5 dark:block" aria-hidden /><Moon className="block h-3.5 w-3.5 dark:hidden" aria-hidden /></button>}
             <div className="relative" ref={wsRef}>
               <button type="button" onClick={() => setWsOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={wsOpen} className={`nav-menu-btn ${wsOpen || isCalendarOpen || isTodoOpen ? "is-on" : ""}`}>
@@ -358,7 +361,8 @@ export function Topbar() {
                       <button type="button" onClick={() => { setWsOpen(false); setIsCalendarOpen(true); }} className="desk-tile"><small>02</small><b>Study planner</b><span>Today&apos;s blocks and your calendar</span></button>
                       <button type="button" onClick={() => { setWsOpen(false); setIsTodoOpen(true); }} className="desk-tile"><small>03</small><b>To-do list</b><span>Quick tasks beside your plan</span></button>
                       <button type="button" onPointerEnter={() => { loadGoalPanel().catch(() => {}); }} onClick={() => { setWsOpen(false); setIsGoalSliderOpen(true); }} className="desk-tile"><small>04</small><b>{`Focus target${isFocusTargetActive ? ` · ${targetPercent}%` : ""}`}</b><span>Study only what carries marks</span></button>
-                      <Link href={TOOLS_HOME} className="desk-tile"><small>05</small><b>Tools</b><span>Calculators, planners and downloads</span></Link>
+                      <button type="button" onClick={() => { setWsOpen(false); openLeaderboard(); }} className="desk-tile"><small>05</small><b>Leaderboard</b><span>Ranks for mocks and practice</span></button>
+                      <Link href={TOOLS_HOME} className="desk-tile"><small>06</small><b>Tools</b><span>Calculators, planners and downloads</span></Link>
                     </div>
                     <div className="desk-foot"><span>Your paper</span><BranchChip variant="row" /></div>
                   </motion.div>
@@ -388,10 +392,11 @@ export function Topbar() {
                    />
                 )}
              </AnimatePresence>
-             <MentorNavButton />
              <button type="button" data-mobile-menu-toggle onClick={() => window.dispatchEvent(new Event("renyxera:open-more-menu"))} aria-label="Workspace and menu" aria-haspopup="dialog" className="nav-menu-btn nm-mobile">
                 <span className="nm-bars" aria-hidden><i /><i /></span><span>Workspace</span>
              </button>
+             <MentorNavButton />
+             <FocusNavButton active={isFocusTargetActive} open={isGoalSliderOpen} percent={targetPercent} onOpen={() => setIsGoalSliderOpen(true)} onWarm={() => { loadGoalPanel().catch(() => {}); }} />
              <button
                 onClick={openPalette}
                 className="nav-act relative z-10 hidden items-center gap-2 p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
@@ -441,39 +446,6 @@ export function Topbar() {
                 </AnimatePresence>
              </div>
 
-             {/* Focus Target and Dev Reset move into the mobile menu below sm:/lg: —
-                 with Calendar + Todo already taking two slots, keeping all five
-                 (plus theme toggle, account, hamburger) in one row left every icon
-                 nearly untappable on a phone, and Sign In specifically label-less
-                 (its text is hidden below sm: — see AccountButton). GoalSliderPanel
-                 itself renders as a centered fixed modal outside this row (not
-                 anchored to this button), so triggering it from the mobile menu
-                 instead needs no extra plumbing. */}
-             <button
-                onPointerEnter={() => { loadGoalPanel().catch(() => {}); }}
-                onFocus={() => { loadGoalPanel().catch(() => {}); }}
-                onClick={() => setIsGoalSliderOpen(true)}
-                className={`nav-act z-10 flex relative p-2 rounded-lg transition-colors cursor-pointer max-lg:hidden ${
-                  isGoalSliderOpen
-                    ? "nav-active-pill text-[var(--text-primary)]"
-                    : isFocusTargetActive
-                      ? "text-amber-600 dark:text-amber-400 bg-amber-500/15 ring-1 ring-amber-500/40 hover:bg-amber-500/25"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-                aria-label="Focus Target"
-                title={isFocusTargetActive ? `Focus Target active — ${targetPercent}% syllabus` : "Focus Target"}
-             >
-                <Target className="w-4 h-4" />
-                {/* "A goal is configured" is a persistent state, so it gets its own amber
-                    treatment (tinted fill + ring + dot) rather than reusing the indigo fill
-                    that means "this panel is currently open" on the Calendar/To-Do buttons.
-                    The dot alone was too easy to miss. */}
-                {isFocusTargetActive && (
-                   <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-400 border border-[var(--surface)]" />
-                )}
-             </button>
-
-             <LeaderboardButton />
              {/* Tools (Downloads is one of the tools on the Tools page). */}
              <Link
                 href={TOOLS_HOME}

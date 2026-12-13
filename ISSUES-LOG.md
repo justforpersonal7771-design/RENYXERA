@@ -623,3 +623,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** the classic-look rule in rx-desk.css styled the selected state for `aria-selected`/`aria-pressed` only; Segmented uses `aria-checked`, so the thumb kept the old navy fill under dark text.
 - **Fix:** added `[aria-checked="true"]` to the selected rule and hid the thumb in the classic look. History rebuilt (summary strip, table rows, score bars, empty states).
 - **Code:** app/rx-desk.css, app/(dashboard)/test-centre/history/page.tsx.
+
+## L-105 · 13 Dec 2026 · Navbar: Mentor + Focus target up front, Leaderboard moved into Workspace
+- **Change:** top bar (desktop and phone) now shows AI Mentor and a new Focus target button where the trophy was; Leaderboard is a tile in the Workspace menu (desktop sheet has six tiles, phone menu too). Focus target button: leaf-cornered tile, outlined / mint with % when a target is set / solid when open. Mentor logo enlarged (38px desktop, 34px phone). Desktop "Ctrl K" hint hidden below 1600px to make room.
+- **Cause (logo looked tiny on phones):** `.topbar-island .nav-act svg { 16px }` forced every navbar SVG to 16px, including the Mentor logo; exempted `.mentor-logo svg`.
+- **Code:** components/layout/topbar.tsx, focus-nav-button.tsx (new), mentor-nav-button.tsx, mobile-menu.tsx, leaderboard-panel.tsx (`bare` prop: the panel stays mounted, the trophy button is hidden), app/globals.css, app/rx-desk.css.

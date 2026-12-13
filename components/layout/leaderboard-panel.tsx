@@ -32,7 +32,7 @@ const writeSeen = (v: string) => { try { localStorage.setItem(SEEN_KEY, v); } ca
  * Mocks — where rows start in last period's order and then slide to their new places, with
  * ▲/▼ badges for who moved.
  */
-export function LeaderboardButton() {
+export function LeaderboardButton({ bare = false }: { bare?: boolean } = {}) {
   const user = useAuthStore((s) => s.user);
   const toast = useToastStore((s) => s.show);
   const [open, setOpen] = useState(false);
@@ -89,7 +89,7 @@ export function LeaderboardButton() {
         onClick={openPanel}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
-        className={`nav-act z-10 relative p-2 rounded-lg transition-colors cursor-pointer group ${
+        className={`${bare ? "hidden " : ""}nav-act z-10 relative p-2 rounded-lg transition-colors cursor-pointer group ${
           open ? "nav-active-pill text-[var(--text-primary)]" : fresh ? "text-[#07120d] bg-[#3fcf95]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         }`}
         aria-label={fresh ? "Leaderboard — new results published" : "Leaderboard"}

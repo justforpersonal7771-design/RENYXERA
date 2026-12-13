@@ -336,7 +336,7 @@ html:not([data-look]) .topbar-island .main-dock a { padding-inline: 14px; }
 @media (hover: hover) and (pointer: fine) { .nav-menu-btn:hover, .nav-menu-btn.is-on { background: var(--rx-ink); color: #3fcf95; } }
 html.dark .nav-menu-btn:hover, html.dark .nav-menu-btn.is-on { background: var(--rx-acc); color: #07120d; }
 .desk-sheet { position: fixed; left: 16px; right: 16px; top: 72px; z-index: 60; background: var(--surface); border: 1px solid var(--text-primary); box-shadow: 0 24px 0 -14px color-mix(in srgb, var(--text-primary) 16%, transparent); }
-.desk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.desk-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .desk-tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; min-height: 168px; padding: 20px 22px; text-align: left; border: 0; border-right: 1px solid var(--text-primary); background: transparent; color: var(--text-primary); cursor: pointer; overflow: hidden; isolation: isolate; }
 .desk-tile:last-child { border-right: 0; }
 .desk-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--rx-ink); transform: translateY(101%); transition: transform .5s cubic-bezier(.23,1,.32,1); }
@@ -406,3 +406,14 @@ html[data-look] .app-sb, html[data-in-exam] .app-sb { display: none !important; 
   html:not([data-look]):not([data-in-exam]) .app-cur span { font-size: 15px; font-weight: 800; letter-spacing: .12em; }
 }
 html:not([data-look]) .segmented .thumb { display: none; }
+/* Focus target button (top bar). */
+.focus-nav { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 36px; min-width: 36px; padding: 0 8px; border: 1.5px solid var(--text-primary); border-radius: 0 50% 50% 50%; background: transparent; color: var(--text-primary); cursor: pointer; transition: background-color .2s ease, color .2s ease, border-radius .3s cubic-bezier(.23,1,.32,1); }
+.focus-nav-icon { transition: transform .5s cubic-bezier(.23,1,.32,1); }
+.focus-nav[data-state="set"] { background: #4af5bf; color: #04170f; border-color: #04170f; border-radius: 0 18px 18px 18px; }
+.focus-nav[data-state="open"] { background: var(--text-primary); color: var(--background); }
+.focus-nav-pct { font-size: 11px; font-weight: 800; letter-spacing: -.02em; }
+.focus-nav:focus-visible { outline: 2px solid #067f58; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .focus-nav:hover { border-radius: 0 18px 18px 18px; } .focus-nav:hover .focus-nav-icon { transform: rotate(90deg) scale(1.1); } }
+@media (max-width: 639px) { .focus-nav { height: 34px; min-width: 34px; } }
+@media (prefers-reduced-motion: reduce) { .focus-nav, .focus-nav-icon { transition: none; } }
+@media (max-width: 1599px) { .nav-desk .nav-text-btn kbd { display: none; } }

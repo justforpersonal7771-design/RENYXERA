@@ -758,3 +758,5 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] (owner) History: submit a custom test and a mock, then open each from the list; filter chips; empty state.
 - [x] (me) Navbar wordmark 30px, leaf switch, button press/hover effects, favicon + alternate name (L-103).
 - [ ] (owner) After sign-off: performance pass per screen, then end-to-end edge cases.
+- [x] (me) Navbar: Mentor (bigger) + Focus target button in the trophy spot; Leaderboard now a Workspace tile on desktop and phone.
+- [ ] (owner) Navbar: open Leaderboard from Workspace (desktop + phone); Focus target button opens the panel, shows the % once a target is set; Mentor logo size OK.

@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { BrainCircuit, CalendarDays, ListTodo, Target, Wrench, X, type LucideIcon } from "lucide-react";
+import { openLeaderboard } from "@/components/layout/leaderboard-panel";
+import { BrainCircuit, CalendarDays, ListTodo, Target, Trophy, Wrench, X, type LucideIcon } from "lucide-react";
 import { SocialDot } from "@/components/friends/social-dot";
 import { TOOLS_HOME } from "@/lib/seo/tools";
 
@@ -29,6 +30,7 @@ export function MobileMenu({ open, onClose, rest }: { open: boolean; onClose: ()
     { k: "planner", label: "Study planner", hint: "Today's blocks and your calendar", icon: CalendarDays, tint: "sky", onClick: ws("planner") },
     { k: "todo", label: "To-do list", hint: "Quick tasks beside your plan", icon: ListTodo, tint: "butter", onClick: ws("todo") },
     { k: "focus", label: "Focus target", hint: "Study only part of the syllabus", icon: Target, tint: "rose", onClick: ws("focus") },
+    { k: "board", label: "Leaderboard", hint: "Ranks for mocks and practice", icon: Trophy, tint: "rose", onClick: () => { onClose(); window.setTimeout(openLeaderboard, 380); } },
     { k: "tools", label: "Tools", hint: "Calculators, planners and downloads", icon: Wrench, tint: "butter", href: TOOLS_HOME },
   ];
   let n = 0;
