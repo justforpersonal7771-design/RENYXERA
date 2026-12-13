@@ -27,10 +27,11 @@ export function Wordmark({ className = "", size = "md" }: { className?: string; 
 }
 
 /** The RENYXERA mark (owner's art, redrawn as vector, 13 Dec 2026): an R made of two leaves, forest green above and mint below, on a deep ink body whose right
- *  side is cut by the open notch of the R. Public copies: /brand/renyxera-mark.svg and a 1920px PNG. In dark mode the ink body lifts a step so it stays visible. */
-export function BrandMark({ className = "h-8 w-8" }: { className?: string }) {
+ *  side is cut by the open notch of the R. Public copies: /brand/renyxera-mark.svg and a 1920px PNG. In dark mode the ink body lifts a step so it stays visible.
+ *  Animation-ready: mode "hover" (leaves slide apart on hover; also happens inside .brand-chip / .logo-fx), mode "load" (leaves breathe while loading). */
+export function BrandMark({ className = "h-8 w-8", mode = "still" }: { className?: string; mode?: "still" | "hover" | "load" }) {
   return (
-    <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" className={`shrink-0 ${className}`}>
+    <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" data-mode={mode} className={`brand-mark shrink-0 ${className}`}>
       <path className="brand-body fill-[#04170f] dark:fill-[#0f2c20]" d="M0 0H100V17C100 33 87 48 70 48H75C90 49 100 62 100 76V100H0Z" />
       <path className="brand-leaf-top" fill="#067f58" d="M75 0H100V17C100 33 87 48 70 48H30C22 48 16 51 12 55L54 11C61 4 68 0 75 0Z" />
       <path className="brand-leaf-low" fill="#4af5bf" d="M0 100V75C0 60 12 48 28 48H75L24 100Z" />

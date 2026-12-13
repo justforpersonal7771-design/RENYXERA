@@ -575,3 +575,7 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Change:** owner's R mark and tree (Mentor) mark redrawn as vector (`scripts/make-brand-svgs.py` → `public/brand/renyxera-mark.svg`, `mentor-mark.svg`, 1920px PNGs); the gaps beside the tree's stem carry a faceted fill stepping from #3FCF95 to #0F6B4A. Favicons, PWA, maskable, apple-touch, OAuth icons regenerated from the R. `BrandMark`, `MentorLogo`, auth modal and navbar use them; wordmark gradient is now green. New splash (leaves assemble, letters rise, line fills, upward wipe).
 - **Code:** components/brand/*, components/layout/launch-intro.tsx, topbar.tsx, auth-modal.tsx, app/globals.css.
 - **Not done:** OG/promo images and the `video/` assets still show the old art.
+
+## L-097 · 13 Dec 2026 · Mentor logo redesigned (no sparkle, no bubble)
+- **Change:** owner rejected the Gemini-like sparkle and the chat bubble. After research (AI marks converge on gradient circles/sparkles; 2026 branding moves to flat, layered, motion-ready marks; named states and honest motion for assistants) the Mentor mark is a four-petal leaf pinwheel from the R's greens. States: still, blink, think (petals open like an aperture and turn), speak (opens once and settles); hover turns it a quarter; static under reduced motion. The R mark got hover (leaves slide apart) and load (leaves breathe) modes.
+- **Code:** components/brand/mentor-logo.tsx, wordmark.tsx, app/globals.css, scripts/make-brand-svgs.py, public/brand/mentor-mark*.

@@ -1,31 +1,26 @@
 /**
- * The AI Mentor's logo (owner's art, redrawn as vector, 13 Dec 2026): a mint arrow-head rising from a stem between two forest leaves; the gaps beside the stem
- * are the same mint as the arrow-head, with fine chevron lines (rising ripples, echoing the R's diagonals) running through it. Public copies: /brand/mentor-mark.svg and a 1920px PNG.
+ * The AI Mentor's logo (13 Dec 2026, redesigned after research: AI marks have converged on gradient circles and sparkles, and 2026 branding is moving to flat,
+ * layered, motion-ready marks). A four-petal leaf pinwheel drawn from the R mark's two greens: two mint petals, two forest petals, a small open centre, on the
+ * deep ink tile. No sparkle, no speech bubble, no gradient. Public copies: /brand/mentor-mark.svg and a 1920px PNG (scripts/make-brand-svgs.py).
  * Size it by height (for example "h-6"): it is square.
- *   mode "still"  nothing moves
- *   mode "blink"  the arrow-head glints every few seconds (top bar, empty state)
- *   mode "think"  the leaves breathe and the arrow-head glints fast (while the Mentor is working)
- * Motion is CSS only (see .mentor-logo in globals.css) and is switched off for "reduce motion".
+ *
+ * Every motion is one real state (named states, honest motion, transform only, static under reduced motion):
+ *   "still"  idle, nothing moves
+ *   "blink"  idle but alive: the two mint petals glow softly now and then (top bar, history, empty states)
+ *   "think"  a request is waiting: the petals open outward like an aperture and the pinwheel turns a quarter, then closes; repeats until the answer arrives
+ *   "speak"  an answer has arrived: the petals open once and settle with a quarter turn (plays one time when the logo appears)
+ * Hover on the Mentor button also turns it a quarter. Motion is CSS only; see the .mentor-logo rules at the end of app/globals.css.
  */
-const LEAF = "M0 58C4 50 12 44 24 43.5C34 43 40 48 40 54C40 76 28 92 6 100H0Z";
-export function MentorLogo({ className = "h-6", mode = "still" }: { className?: string; mode?: "still" | "blink" | "think" }) {
-  const side = (k: string, mirror: boolean) => (
-    <g key={k} transform={mirror ? "translate(100 0) scale(-1 1)" : undefined}>
-      <g clipPath="url(#ml-gap)"><rect x="0" y="50" width="46" height="50" fill="#4af5bf" /></g>
-    </g>
-  );
+const PET = "M52 48C52 28 66 16 84 16V48Z";
+const PETALS: [number, string, string, number, number][] = [[0, "#4af5bf", "p1", 1, -1], [90, "#067f58", "p2", 1, 1], [180, "#4af5bf", "p3", -1, 1], [270, "#067f58", "p4", -1, -1]];
+export type MentorMode = "still" | "blink" | "think" | "speak";
+export function MentorLogo({ className = "h-6", mode = "still" }: { className?: string; mode?: MentorMode }) {
   return (
     <span aria-hidden className={`mentor-logo relative block shrink-0 aspect-square ${className}`} data-mode={mode}>
       <svg viewBox="0 0 100 100" className="h-full w-full" focusable="false">
-        <defs><clipPath id="ml-gap"><path d="M40 50V54C40 76 28 92 6 100H46V50Z" /></clipPath><clipPath id="ml-mint"><path d="M50 9L100 59V100H0V59Z" /></clipPath></defs>
         <rect width="100" height="100" fill="#03241a" />
-        <g className="mentor-logo-star"><path d="M50 9L100 59H0Z" fill="#4af5bf" /></g>
-        <g className="mentor-logo-body">
-          {side("l", false)}{side("r", true)}
-          <path d="M36 50C41 50 45 53 45 60V100H55V60C55 53 59 50 64 50Z" fill="#4af5bf" />
-          <g className="mentor-logo-lines" clipPath="url(#ml-mint)" fill="none" stroke="#067f58" strokeWidth="1.3" opacity=".55"><path d="M0 70L50 20L100 70 M0 81L50 31L100 81 M0 92L50 42L100 92 M0 103L50 53L100 103 M0 114L50 64L100 114 M0 125L50 75L100 125" /></g>
-          <path d={LEAF} fill="#067f58" />
-          <path d={LEAF} transform="translate(100 0) scale(-1 1)" fill="#067f58" />
+        <g className="mentor-logo-turn">
+          {PETALS.map(([r, f, c, dx, dy]) => <path key={c} className={`mentor-logo-petal ${c}`} style={{ ["--dx" as string]: dx, ["--dy" as string]: dy }} transform={`rotate(${r} 50 50)`} d={PET} fill={f} />)}
         </g>
       </svg>
     </span>

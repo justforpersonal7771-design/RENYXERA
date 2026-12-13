@@ -380,7 +380,7 @@ function ChatScreen() {
                   </div>
                 ) : (
                   <div className="flex max-w-[92%] items-start gap-3 lg:max-w-[78%]">
-                    <MentorLogo className="mt-1 h-8" />
+                    <MentorLogo className="mt-1 h-8" mode="speak" />
                     <div className="min-w-0 flex-1 text-sm text-[var(--text-primary)]">
                       <div className="rounded-2xl bg-[var(--surface)] px-4 py-3">
                         <MentorText text={m.text} active={c.typingId === m.id && !typedDone.has(m.id)} onDone={() => setTypedDone((s) => new Set(s).add(m.id))} />

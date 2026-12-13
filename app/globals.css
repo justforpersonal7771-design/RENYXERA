@@ -2686,3 +2686,35 @@ select:not([multiple]):not([size]):disabled { opacity: .6; }
 .intro-splash .brand-body { fill: #0f2c20 !important; }
 .mentor-logo[data-mode="think"] svg .mentor-logo-lines { animation: mentor-glint 1.1s ease-in-out infinite; }
 .mentor-logo[data-mode="blink"] svg .mentor-logo-lines { animation: mentor-glint 4.2s ease-in-out .15s infinite; }
+
+/* Mentor mark states (see components/brand/mentor-logo.tsx): a leaf pinwheel. Only transform and opacity move.
+   Each petal rotates with the group; its own opening shift is along its diagonal (--dx, --dy are +1 or -1, in the petal's rotated frame so the shift is applied outside it). */
+.mentor-logo svg .mentor-logo-turn { transform-box: view-box; transform-origin: 50px 50px; }
+.mentor-logo svg .mentor-logo-petal { transition: opacity .3s; }
+.mentor-logo[data-mode="blink"] svg .mentor-logo-petal.p1, .mentor-logo[data-mode="blink"] svg .mentor-logo-petal.p3 { animation: mentor-glow 4.2s ease-in-out infinite; }
+.ai-nav-btn .mentor-logo svg .mentor-logo-turn { transition: transform .7s cubic-bezier(.23,1,.32,1); }
+.ai-nav-btn:hover .mentor-logo svg .mentor-logo-turn, .ai-nav-btn:focus-visible .mentor-logo svg .mentor-logo-turn { transform: rotate(90deg); }
+.mentor-logo[data-mode="think"] svg .mentor-logo-turn { animation: mentor-aperture-turn 2.2s cubic-bezier(.65,0,.35,1) infinite; }
+.mentor-logo[data-mode="think"] svg .mentor-logo-petal { animation: mentor-aperture-open 2.2s cubic-bezier(.65,0,.35,1) infinite; }
+.mentor-logo[data-mode="speak"] svg .mentor-logo-turn { animation: mentor-settle-turn .9s cubic-bezier(.23,1,.32,1) both; }
+.mentor-logo[data-mode="speak"] svg .mentor-logo-petal { animation: mentor-settle-open .9s cubic-bezier(.23,1,.32,1) both; }
+@keyframes mentor-aperture-turn { 0%, 10% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+@keyframes mentor-aperture-open { 0%, 100% { translate: 0 0; } 30% { translate: calc(var(--dx) * 3.5px) calc(var(--dy) * 3.5px); } 55% { translate: calc(var(--dx) * 3.5px) calc(var(--dy) * 3.5px); } 80% { translate: 0 0; } }
+@keyframes mentor-settle-turn { from { transform: rotate(-90deg); } to { transform: rotate(0); } }
+@keyframes mentor-settle-open { 0% { translate: 0 0; } 40% { translate: calc(var(--dx) * 4px) calc(var(--dy) * 4px); } 100% { translate: 0 0; } }
+@keyframes mentor-glow { 0%, 60%, 100% { opacity: 1; } 72% { opacity: .55; } 84% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mentor-logo svg *, .ai-nav-btn .mentor-logo svg .mentor-logo-turn { animation: none !important; transition: none !important; } .ai-nav-btn:hover .mentor-logo svg .mentor-logo-turn { transform: none !important; } }
+
+/* RENYXERA mark, animation-ready (components/brand/wordmark.tsx BrandMark). Two leaves: forest above, mint below.
+   hover (also when the mark sits in .brand-chip or .logo-fx): the leaves slide apart along the diagonal and settle back.
+   mode "load": the leaves breathe apart and together for as long as something is loading. */
+.brand-mark .brand-leaf-top, .brand-mark .brand-leaf-low { transition: transform .55s cubic-bezier(.23,1,.32,1); }
+@media (hover: hover) and (pointer: fine) {
+  .brand-chip:hover .brand-mark .brand-leaf-top, .logo-fx:hover .brand-mark .brand-leaf-top, .brand-mark[data-mode="hover"]:hover .brand-leaf-top { transform: translate(5px, -5px); }
+  .brand-chip:hover .brand-mark .brand-leaf-low, .logo-fx:hover .brand-mark .brand-leaf-low, .brand-mark[data-mode="hover"]:hover .brand-leaf-low { transform: translate(-5px, 5px); }
+}
+.brand-mark[data-mode="load"] .brand-leaf-top { animation: brand-apart-a 1.4s cubic-bezier(.65,0,.35,1) infinite alternate; }
+.brand-mark[data-mode="load"] .brand-leaf-low { animation: brand-apart-b 1.4s cubic-bezier(.65,0,.35,1) .12s infinite alternate; }
+@keyframes brand-apart-a { from { transform: none; } to { transform: translate(7px, -7px); } }
+@keyframes brand-apart-b { from { transform: none; } to { transform: translate(-7px, 7px); } }
+@media (prefers-reduced-motion: reduce) { .brand-mark * { animation: none !important; transition: none !important; transform: none !important; } }

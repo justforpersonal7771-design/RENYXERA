@@ -927,7 +927,7 @@ export default function AITutorWorkspace() {
                     if (data.practice) {
                       return (
                         <motion.div key={msgIdx} id={`reply-${msgIdx}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex scroll-mt-4 items-start gap-3">
-                          <MentorLogo className="mt-1 h-9" />
+                          <MentorLogo className="mt-1 h-9" mode="speak" />
                           <div className="min-w-0 flex-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-xs leading-relaxed shadow-sm">
                             <p className="font-semibold text-[var(--text-primary)]">{data.concept}</p>
                             <button type="button" onClick={() => { setOpenQ(`q${msgIdx}`); document.getElementById(`pq-${msgIdx}`)?.scrollIntoView({ behavior: "smooth", block: "center" }); }} className="pill-soft mt-2 cursor-pointer text-[11px]">{data.attempt ? (data.attempt.right ? "You got it right: view the question" : "View the question") : "Go to the question"}</button>
@@ -1363,7 +1363,7 @@ function TutorReply({ data, anchorId }: { data: AIExplanation; anchorId: string 
   const formulas = (data.formulas ?? []).filter(Boolean);
   return (
     <motion.div id={anchorId} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }} className="flex scroll-mt-4 items-start gap-3">
-      <MentorLogo className="mt-1 h-9" />
+      <MentorLogo className="mt-1 h-9" mode="speak" />
       <div className="min-w-0 flex-1 space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-xs leading-relaxed text-[var(--text-primary)] shadow-sm">
         {data.concept && <div className="text-sm font-semibold"><AstNodeRenderer nodes={AIResponseParser.parse(data.concept)} /></div>}
         {steps.length > 0 && (

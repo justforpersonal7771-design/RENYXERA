@@ -10,22 +10,12 @@ R_BODY = f'''<path d="M0 0H100V17C100 33 87 48 70 48H75C90 49 100 62 100 76V100H
 <path d="M0 100V75C0 60 12 48 28 48H75L24 100Z" fill="{MINT}"/>'''
 r_svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="RENYXERA">{R_BODY}</svg>\n'
 
-# the gaps beside the stem are one the same mint as the arrow-head (owner, 13 Dec 2026: one flat colour)
-facets = '<rect x="0" y="50" width="46" height="50" fill="#4af5bf"/>'
-GAP = "M40 50V54C40 76 28 92 6 100H46V50Z"
-LEAF = "M0 58C4 50 12 44 24 43.5C34 43 40 48 40 54C40 76 28 92 6 100H0Z"
+# Mentor mark (13 Dec 2026): a four-petal leaf pinwheel, drawn from the R's two greens (no sparkle, no speech bubble, no gradient). Two mint petals and two forest
+# petals turn around a small open centre on the deep ink tile; in the app the petals open and turn like an aperture while the Mentor works.
+PET = "M52 48C52 28 66 16 84 16V48Z"
 tree_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="RENYXERA Mentor">
-<defs><clipPath id="g"><path d="{GAP}"/></clipPath><clipPath id="m"><path d="M50 9L100 59V100H0V59Z"/></clipPath></defs>
 <rect width="100" height="100" fill="#03241a"/>
-<g class="mentor-logo-star"><path d="M50 9L100 59H0Z" fill="{MINT}"/></g>
-<g class="mentor-logo-body">
-<g clip-path="url(#g)">{facets}</g>
-<g transform="translate(100 0) scale(-1 1)"><g clip-path="url(#g)">{facets}</g></g>
-<path d="M36 50C41 50 45 53 45 60V100H55V60C55 53 59 50 64 50Z" fill="{MINT}"/>
-<g class="mentor-logo-lines" clip-path="url(#m)" fill="none" stroke="#067f58" stroke-width="1.3" stroke-linejoin="miter" opacity=".55"><path d="M0 70L50 20L100 70 M0 81L50 31L100 81 M0 92L50 42L100 92 M0 103L50 53L100 103 M0 114L50 64L100 114 M0 125L50 75L100 125"/></g>
-<path d="{LEAF}" fill="{FOREST}"/>
-<path d="{LEAF}" transform="translate(100 0) scale(-1 1)" fill="{FOREST}"/>
-</g>
+<path class="mentor-logo-petal p1" style="--dx:1;--dy:-1" transform="rotate(0 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#4af5bf"/><path class="mentor-logo-petal p2" style="--dx:1;--dy:1" transform="rotate(90 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#067f58"/><path class="mentor-logo-petal p3" style="--dx:-1;--dy:1" transform="rotate(180 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#4af5bf"/><path class="mentor-logo-petal p4" style="--dx:-1;--dy:-1" transform="rotate(270 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#067f58"/>
 </svg>
 '''
 open(os.path.join(OUT, "renyxera-mark.svg"), "w", encoding="utf-8").write(r_svg)
