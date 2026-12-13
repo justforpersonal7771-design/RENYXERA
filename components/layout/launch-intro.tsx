@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { BrandMark } from "@/components/brand/wordmark";
 
 /**
@@ -14,11 +15,14 @@ import { BrandMark } from "@/components/brand/wordmark";
  */
 const NAME = "RENYXERA".split("");
 export function LaunchIntro() {
+  const [gone, setGone] = useState(false);
+  // Once the exit has played the splash is removed from the page (its letters are not real content and must not be found by text search or screen readers).
+  if (gone) return null;
   return (
     <div
       aria-hidden="true"
       onAnimationEnd={(e) => {
-        if (e.target === e.currentTarget) document.documentElement.setAttribute("data-intro-seen", "");
+        if (e.target === e.currentTarget) { document.documentElement.setAttribute("data-intro-seen", ""); setGone(true); }
       }}
       className="intro-splash fixed inset-0 z-[100] flex flex-col items-center justify-center gap-7"
     >

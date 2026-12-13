@@ -579,3 +579,15 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 ## L-097 · 13 Dec 2026 · Mentor logo redesigned (no sparkle, no bubble)
 - **Change:** owner rejected the Gemini-like sparkle and the chat bubble. After research (AI marks converge on gradient circles/sparkles; 2026 branding moves to flat, layered, motion-ready marks; named states and honest motion for assistants) the Mentor mark is a four-petal leaf pinwheel from the R's greens. States: still, blink, think (petals open like an aperture and turn), speak (opens once and settles); hover turns it a quarter; static under reduced motion. The R mark got hover (leaves slide apart) and load (leaves breathe) modes.
 - **Code:** components/brand/mentor-logo.tsx, wordmark.tsx, app/globals.css, scripts/make-brand-svgs.py, public/brand/mentor-mark*.
+
+## L-098 · 13 Dec 2026 · CI smoke crashed after the new intro (check job)
+- **Symptom:** GitHub Actions `check` failed in the end-to-end smoke: `smoke run crashed: locator.click: Timeout 30000ms exceeded` right after "calculator closes on a quick tap outside" (the guest exam flow).
+- **Cause:** the new splash is built from one span per letter and stayed in the page, hidden, after it finished. The smoke step picks answer option A with `getByText(/^A$/).first()`, and the first match was the hidden "A" of the splash, so the click waited 30 s for an element that never shows.
+- **Fix:** the splash now removes itself once its exit animation ends (`useState`, returns null), so its letters are never found by text search or read by screen readers; the smoke test now picks only visible matches (`text=/^A$/ >> visible=true`).
+- **Code:** components/layout/launch-intro.tsx, scripts/e2e-smoke.mjs.
+
+## L-099 · 13 Dec 2026 · Mentor and R mark motion reworked; RENYXERA nameplate
+- **Change:** Mentor "think": each leaf turns four quarter turns on its own centre changing colour (leaf after leaf), then the four leaves close into a circle with a hairline gap, hold, open, repeat; "speak" and hover are one quarter turn. R mark hover and load: the two leaves trade colours, shapes do not move. New `BrandPlate` nameplate (owner's pick of 10): logo first, the ink plate opens from behind it so the logo moves right and the name (Unbounded 700, new `--font-wordmark`) is revealed; then cream, light green and dark green colour waves, no glow; phone shows the logo only. Used in the navbar and on login/signup.
+- **Code:** components/brand/wordmark.tsx, mentor-logo.tsx, app/globals.css, app/layout.tsx, components/layout/topbar.tsx, app/(auth)/layout.tsx.
+- **Not done:** the footer big word and the splash still use the old type; owner still to choose among the other wordmark styles for those.
+

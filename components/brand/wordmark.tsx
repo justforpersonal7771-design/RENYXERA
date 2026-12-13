@@ -39,6 +39,25 @@ export function BrandMark({ className = "h-8 w-8", mode = "still" }: { className
   );
 }
 
+/** The RENYXERA nameplate (13 Dec 2026, owner's pick): an ink plate carrying the name in Unbounded, ending in the logo so the logo's body and the plate are one piece.
+ *  On load the logo is alone; the plate then opens out from behind it, so the logo slides right and the name is revealed. After that only colour moves (cream,
+ *  light green, dark green), one letter after another, and the two leaves swap with them. No glow. Below 640px only the logo shows. Server-safe, CSS only
+ *  (.brand-plate in app/globals.css). */
+export function BrandPlate({ className = "", size = "md" }: { className?: string; size?: "md" | "lg" }) {
+  return (
+    <span aria-label="RENYXERA" className={`brand-plate ${size === "lg" ? "lg" : ""} ${className}`}>
+      <span aria-hidden="true" className="bp-slab">
+        <span className="bp-clip">
+          <span className="bp-text">
+            {"RENYXERA".split("").map((c, i) => <i key={i} style={{ ["--i" as string]: i }}>{c}</i>)}
+          </span>
+        </span>
+      </span>
+      <BrandMark className="bp-mark" />
+    </span>
+  );
+}
+
 /** The product name inside running text ("RENYXERA is your study engine…"), set in the
  *  brand face like the logo so it stands out from the sentence around it. `onDark`
  *  keeps "RENYX" white on dark surfaces such as the dashboard hero. */

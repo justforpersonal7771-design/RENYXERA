@@ -67,7 +67,7 @@ try {
   ok((await opacity()) === "1", "calculator returns when released");
   await p.mouse.click(195, 150); await p.waitForTimeout(300);
   ok(await calc.isHidden(), "calculator closes on a quick tap outside");
-  const firstOption = p.getByText(/^A$/).first();
+  const firstOption = p.locator("text=/^A$/ >> visible=true").first();
   if (await firstOption.count()) await firstOption.click();
   await p.getByRole("button", { name: /save & next/i }).first().click();
   await p.getByRole("button", { name: /^submit/i }).first().click();

@@ -2728,3 +2728,22 @@ select:not([multiple]):not([size]):disabled { opacity: .6; }
 @keyframes brand-swap-a { 0%, 25% { fill: #067f58; } 50%, 75% { fill: #4af5bf; } 100% { fill: #067f58; } }
 @keyframes brand-swap-b { 0%, 25% { fill: #4af5bf; } 50%, 75% { fill: #067f58; } 100% { fill: #4af5bf; } }
 @media (prefers-reduced-motion: reduce) { .brand-mark * { animation: none !important; transition: none !important; } }
+
+/* RENYXERA nameplate (components/brand/wordmark.tsx BrandPlate). The logo is alone first; the ink plate opens out from behind it (grid 0fr to 1fr) so the logo
+   moves right and the name is revealed. Then only colour moves: cream, light green, dark green, letter after letter, with the two leaves swapping. No glow. */
+.brand-plate { --bp-h: 40px; --bp-bg: #04170f; display: inline-flex; align-items: stretch; height: var(--bp-h); flex: none; }
+.brand-plate.lg { --bp-h: 56px; }
+.dark .brand-plate { --bp-bg: #0f2c20; }
+.brand-plate .bp-slab { display: grid; grid-template-columns: 0fr; background: var(--bp-bg); animation: bp-open .95s cubic-bezier(.65,0,.35,1) .3s forwards; }
+.brand-plate .bp-clip { overflow: hidden; min-width: 0; }
+.brand-plate .bp-text { display: flex; align-items: center; height: 100%; padding: 0 calc(var(--bp-h) * .45) 0 calc(var(--bp-h) * .6); font-family: var(--font-wordmark), var(--font-display), sans-serif; font-weight: 700; font-size: calc(var(--bp-h) * .34); letter-spacing: .14em; white-space: nowrap; color: #f0eee3; }
+.brand-plate .bp-text i { font-style: normal; animation: bp-c 9s cubic-bezier(.65,0,.35,1) infinite; animation-delay: calc(1.6s + var(--i) * .09s); }
+.brand-plate .bp-mark { width: var(--bp-h); height: var(--bp-h); margin-left: -1px; }
+.brand-plate .brand-leaf-top { animation: bp-lt 9s cubic-bezier(.65,0,.35,1) 1.6s infinite; }
+.brand-plate .brand-leaf-low { animation: bp-ll 9s cubic-bezier(.65,0,.35,1) 1.6s infinite; }
+@keyframes bp-open { to { grid-template-columns: 1fr; } }
+@keyframes bp-c { 0%, 16% { color: #f0eee3; } 26% { color: #4af5bf; } 36% { color: #067f58; } 48%, 100% { color: #f0eee3; } }
+@keyframes bp-lt { 0%, 16% { fill: #067f58; } 28%, 36% { fill: #4af5bf; } 48%, 100% { fill: #067f58; } }
+@keyframes bp-ll { 0%, 16% { fill: #4af5bf; } 28%, 36% { fill: #067f58; } 48%, 100% { fill: #4af5bf; } }
+@media (max-width: 639px) { .brand-plate .bp-slab { display: none; } }
+@media (prefers-reduced-motion: reduce) { .brand-plate .bp-slab { animation: none; grid-template-columns: 1fr; } .brand-plate .bp-text i, .brand-plate .brand-leaf-top, .brand-plate .brand-leaf-low { animation: none; } }

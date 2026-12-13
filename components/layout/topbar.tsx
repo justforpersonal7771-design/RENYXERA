@@ -29,7 +29,7 @@ import { useToastStore } from "@/store/use-toast-store";
 import { useGoalSliderStore, GOAL_SLIDER_DEFAULT_PERCENT } from "@/store/use-goal-slider-store";
 import { isInsidePortalPopover } from "@/lib/utils";
 import { AccountButton } from "./account-button";
-import { BrandMark, Wordmark } from "@/components/brand/wordmark";
+import { BrandPlate } from "@/components/brand/wordmark";
 import { useAuthStore } from "@/store/use-auth-store";
 import { usePendingChallenges } from "@/lib/battles/pending";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
@@ -274,8 +274,7 @@ export function Topbar() {
             expanding ripple, and a light sweeps across the wordmark while its "ERA"
             gradient starts flowing. */}
         <Link href="/" aria-label="RENYXERA, Home" className="brand-chip shrink-0 flex items-center gap-2.5">
-          <BrandMark className="h-8 w-8" />
-          <span aria-hidden="true" className="nav-wordmark hidden sm:inline">RENYXERA</span>
+          <BrandPlate />
         </Link>
 
         {/* Desktop nav — a floating glass dock with a hover highlight that glides

@@ -733,3 +733,10 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] Dark + phone passes for Study/AI desk/Review; run production smoke before push
 - [x] Brand marks (R + tree) as vector, icons regenerated, navbar/auth/Mentor use them; new splash intro
 - [ ] OG images, promo poster and video assets still use the old logo
+- [x] Mentor logo: leaves turn on their own centre one after another, then close into a gapped circle (think); one quarter turn for speak and hover
+- [x] R mark hover and load: leaves trade colours (no movement)
+- [x] RENYXERA nameplate (Unbounded) in the navbar and auth pages: logo first, plate opens to reveal the name, colour-only waves
+- [x] Fixed CI smoke crash (hidden splash "A" matched by the option locator); splash now unmounts after its exit
+- [ ] Production build + smoke run on the new nameplate before pushing the 3 local commits
+- [ ] Footer big word, splash and OG images to follow the chosen wordmark; owner picking from the 20 concepts in `.tmp-c/wordmark-10.html` and `wordmark-flowy.html`
+
