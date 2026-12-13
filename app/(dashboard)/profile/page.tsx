@@ -589,7 +589,7 @@ export default function ProfilePage() {
 
   return (
     // Desktop: fixed header + fixed section menu; only the right-hand details scroll.
-    <div data-fill-height data-savebar={dirty || saving || saved || !!error ? "true" : undefined} className="w-full flex flex-col gap-4 lg:h-full lg:min-h-0">
+    <div data-fill-height data-savebar={dirty || saving || saved || !!error ? "true" : undefined} className="ed ed-legacy w-full flex flex-col gap-4 lg:h-full lg:min-h-0">
       {!profile && (
         <div role="alert" className="shrink-0 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-200">
           <span className="flex-1 min-w-0">We couldn&apos;t load your saved profile, so changes can&apos;t be saved right now. Your data is safe.</span>

@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function ToolsIndex() {
-  return <><EdHead meta={["Tools", "Small things that save marks"]} line1="Sharpen the" line2={<><em>small edges.</em></>} /><ToolsHub /></>;
+  return <><EdHead meta={["Tools", "Small things that save marks"]} line1="Sharpen the" line2={<><em>small edges.</em></>} /><div className="ed ed-legacy"><ToolsHub /></div></>;
 }

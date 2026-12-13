@@ -190,6 +190,7 @@ export default function AnalyticsDashboardPage() {
       feature="Advanced Analytics"
       description="See your mastery score, readiness index, and weak-topic insights — sign in to track them across every attempt."
     >
+      <div className="ed ed-legacy">
       {/* The dashboard that used to be Home: today, what needs attention, recent tests. Free for everyone. */}
       <div className="my-8 w-full"><DashboardSections /></div>
       <PaidScreen feature="Analytics" perk="Your mastery, trends, insights and weak-topic analysis — computed from every attempt.">
@@ -554,6 +555,7 @@ export default function AnalyticsDashboardPage() {
         </section>
       </div>
       </PaidScreen>
+      </div>
     </GuestLock>
     </>
   );
