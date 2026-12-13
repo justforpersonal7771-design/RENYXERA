@@ -19,23 +19,21 @@ export function Wordmark({ className = "", size = "md" }: { className?: string; 
       className={`font-brand font-normal tracking-[0.04em] leading-none select-none whitespace-nowrap ${sizes[size]} ${className}`}
     >
       <span aria-hidden="true" className="text-[var(--text-primary)]">RENYX</span>
-      <span aria-hidden="true" className="wordmark-era bg-gradient-to-r from-[#06c2fb] via-[#5b21e0] to-[#dd42fb] bg-clip-text text-transparent dark:from-[#5edcff] dark:via-[#8b5cf6] dark:to-[#e879f9]">
+      <span aria-hidden="true" className="wordmark-era bg-gradient-to-r from-[#0f6b4a] to-[#3fcf95] bg-clip-text text-transparent">
         ERA
       </span>
     </span>
   );
 }
 
-/** The RENYXERA mark: an R cut from blocks that together fill an invisible square (the square is never drawn).
- *  Ink stem, forest bowl, bright leg; colours follow the theme tokens, so no light/dark image swap. */
+/** The RENYXERA mark (owner's art, redrawn as vector, 13 Dec 2026): an R made of two leaves, forest green above and mint below, on a deep ink body whose right
+ *  side is cut by the open notch of the R. Public copies: /brand/renyxera-mark.svg and a 1920px PNG. In dark mode the ink body lifts a step so it stays visible. */
 export function BrandMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" className={`shrink-0 ${className}`}>
-      <rect x="0" y="0" width="13" height="40" fill="var(--rx-ink, #0e1a14)" />
-      <path d="M15 0H29a11 11 0 0 1 0 22H15Z" fill="var(--rx-acc, #0f6b4a)" />
-      <path d="M17 24H27L40 40H30Z" fill="var(--rx-ink, #0e1a14)" />
-      <path d="M32 24H40V34Z" fill="#3fcf95" />
-      <rect x="15" y="24" width="0" height="0" />
+    <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" className={`shrink-0 ${className}`}>
+      <path className="brand-body fill-[#04170f] dark:fill-[#0f2c20]" d="M0 0H100V17C100 33 87 48 70 48H75C90 49 100 62 100 76V100H0Z" />
+      <path className="brand-leaf-top" fill="#067f58" d="M75 0H100V17C100 33 87 48 70 48H30C22 48 16 51 12 55L54 11C61 4 68 0 75 0Z" />
+      <path className="brand-leaf-low" fill="#4af5bf" d="M0 100V75C0 60 12 48 28 48H75L24 100Z" />
     </svg>
   );
 }
@@ -47,7 +45,7 @@ export function BrandName({ onDark = false, className = "" }: { onDark?: boolean
   return (
     <span aria-label="RENYXERA" className={`font-brand font-normal tracking-[0.04em] text-[0.95em] whitespace-nowrap ${className}`}>
       <span aria-hidden="true" className={onDark ? "text-white" : "text-[var(--text-primary)]"}>RENYX</span>
-      <span aria-hidden="true" className="bg-gradient-to-r from-[#5edcff] via-[#a78bfa] to-[#f0abfc] bg-clip-text text-transparent">ERA</span>
+      <span aria-hidden="true" className="bg-gradient-to-r from-[#3fcf95] to-[#7ff0c0] bg-clip-text text-transparent">ERA</span>
     </span>
   );
 }
@@ -60,7 +58,7 @@ export function LogoMarkFx({ className = "h-8 w-8", standalone = false }: { clas
     <span className={`${standalone ? "logo-fx " : ""}logo-mark relative inline-flex items-center justify-center shrink-0`}>
       <span className="logo-halo" aria-hidden="true" />
       <span className="logo-ripple" aria-hidden="true" />
-      <span className="logo-spin relative drop-shadow-[0_4px_14px_rgba(79,70,229,0.35)]">
+      <span className="logo-spin relative drop-shadow-[0_4px_14px_rgba(15,107,74,0.35)]">
         <BrandMark className={className} />
       </span>
     </span>

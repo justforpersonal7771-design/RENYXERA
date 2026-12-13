@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandMark } from "@/components/brand/wordmark";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
@@ -69,10 +70,7 @@ export function AuthModal() {
         </button>
 
         <div className="relative z-10">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/mark-light.webp" alt="" className="h-9 w-auto mb-4 dark:hidden drop-shadow-[0_4px_14px_rgba(79,70,229,0.35)]" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/mark-dark.webp" alt="" className="h-9 w-auto mb-4 hidden dark:block drop-shadow-[0_4px_14px_rgba(79,70,229,0.35)]" />
+          <BrandMark className="mb-4 h-10 w-10" />
 
           {mode === "login" && (
             <LoginForm

@@ -274,7 +274,7 @@ export function Topbar() {
             expanding ripple, and a light sweeps across the wordmark while its "ERA"
             gradient starts flowing. */}
         <Link href="/" aria-label="RENYXERA, Home" className="brand-chip shrink-0 flex items-center gap-2.5">
-          <span className="sm:hidden"><BrandMark className="h-8 w-8" /></span>
+          <BrandMark className="h-8 w-8" />
           <span aria-hidden="true" className="nav-wordmark hidden sm:inline">RENYXERA</span>
         </Link>
 

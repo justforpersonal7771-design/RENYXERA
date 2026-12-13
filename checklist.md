@@ -731,3 +731,5 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] App scrollbar inside the page, colour follows surface; cursor ring
 - [ ] Review master-detail bodies (Mistakes, Bookmarks) full re-layout; Notes, Revision
 - [ ] Dark + phone passes for Study/AI desk/Review; run production smoke before push
+- [x] Brand marks (R + tree) as vector, icons regenerated, navbar/auth/Mentor use them; new splash intro
+- [ ] OG images, promo poster and video assets still use the old logo

@@ -570,3 +570,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** `.ld-ft` height is the viewport height but its type sizes were width-based only; the dot colour followed the background, not the text on it; native bar reserves a gutter; pointer events stop over a native bar.
 - **Fix:** footer sizes use `vh` caps and a flex gap; dot has an opposite-colour ring; new `AppScrollbar` (native bar hidden in Classic desktop, thumb inside the page, colour follows the surface); cursor listens in capture phase and hides on mouseout.
 - **Code:** app/landing.css, app/rx-desk.css, components/ui/app-scrollbar.tsx, components/ui/app-cursor.tsx.
+
+## L-096 · 13 Dec 2026 · Brand marks and intro replaced
+- **Change:** owner's R mark and tree (Mentor) mark redrawn as vector (`scripts/make-brand-svgs.py` → `public/brand/renyxera-mark.svg`, `mentor-mark.svg`, 1920px PNGs); the gaps beside the tree's stem carry a faceted fill stepping from #3FCF95 to #0F6B4A. Favicons, PWA, maskable, apple-touch, OAuth icons regenerated from the R. `BrandMark`, `MentorLogo`, auth modal and navbar use them; wordmark gradient is now green. New splash (leaves assemble, letters rise, line fills, upward wipe).
+- **Code:** components/brand/*, components/layout/launch-intro.tsx, topbar.tsx, auth-modal.tsx, app/globals.css.
+- **Not done:** OG/promo images and the `video/` assets still show the old art.
