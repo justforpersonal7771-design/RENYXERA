@@ -198,6 +198,17 @@ export function Topbar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isCalendarOpen]);
 
+  // The full-screen mobile menu (components/layout/bottom-tab-bar.tsx) opens the Workspace panels from here.
+  useEffect(() => {
+    const onWs = (e: Event) => {
+      const w = (e as CustomEvent<string>).detail;
+      if (w === "planner") setIsCalendarOpen(true);
+      else if (w === "todo") setIsTodoOpen(true);
+      else if (w === "focus") { loadGoalPanel().catch(() => {}); setIsGoalSliderOpen(true); }
+    };
+    window.addEventListener("renyxera:ws", onWs);
+    return () => window.removeEventListener("renyxera:ws", onWs);
+  }, []);
   // Mobile menu: tapping anywhere outside it (or its toggle) closes it.
   useEffect(() => {
     const toggle = () => setMobileMenuOpen((o) => !o);
@@ -378,9 +389,12 @@ export function Topbar() {
                 )}
              </AnimatePresence>
              <MentorNavButton />
+             <button type="button" data-mobile-menu-toggle onClick={() => window.dispatchEvent(new Event("renyxera:open-more-menu"))} aria-label="Workspace and menu" aria-haspopup="dialog" className="nav-menu-btn nm-mobile">
+                <span className="nm-bars" aria-hidden><i /><i /></span><span>Workspace</span>
+             </button>
              <button
                 onClick={openPalette}
-                className="nav-act relative z-10 hidden md:flex items-center gap-2 p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                className="nav-act relative z-10 hidden items-center gap-2 p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                 aria-label="Search and commands (Ctrl+K)"
                 title="Search & commands (Ctrl+K)"
              >
@@ -389,7 +403,7 @@ export function Topbar() {
              <div className="relative" ref={calendarRef}>
                 <button
                    onClick={() => setIsCalendarOpen(prev => !prev)}
-                   className={`nav-act relative z-10 p-2 rounded-lg transition-colors cursor-pointer ${
+                   className={`nav-act relative z-10 p-2 rounded-lg transition-colors cursor-pointer max-lg:hidden ${
                      isCalendarOpen
                        ? "nav-active-pill text-[var(--text-primary)]"
                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -412,7 +426,7 @@ export function Topbar() {
              <div className="relative" ref={todoRef}>
                 <button
                    onClick={() => setIsTodoOpen(prev => !prev)}
-                   className={`nav-act relative z-10 p-2 rounded-lg transition-colors cursor-pointer ${
+                   className={`nav-act relative z-10 p-2 rounded-lg transition-colors cursor-pointer max-lg:hidden ${
                      isTodoOpen
                        ? "nav-active-pill text-[var(--text-primary)]"
                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -439,7 +453,7 @@ export function Topbar() {
                 onPointerEnter={() => { loadGoalPanel().catch(() => {}); }}
                 onFocus={() => { loadGoalPanel().catch(() => {}); }}
                 onClick={() => setIsGoalSliderOpen(true)}
-                className={`nav-act z-10 flex relative p-2 rounded-lg transition-colors cursor-pointer ${
+                className={`nav-act z-10 flex relative p-2 rounded-lg transition-colors cursor-pointer max-lg:hidden ${
                   isGoalSliderOpen
                     ? "nav-active-pill text-[var(--text-primary)]"
                     : isFocusTargetActive
@@ -463,7 +477,7 @@ export function Topbar() {
              {/* Tools (Downloads is one of the tools on the Tools page). */}
              <Link
                 href={TOOLS_HOME}
-                className={`nav-act z-10 hidden sm:flex relative p-2 rounded-lg transition-colors ${
+                className={`nav-act z-10 hidden relative p-2 rounded-lg transition-colors ${
                   isToolPath(pathname ?? "") || pathname === TOOLS_HOME || pathname?.startsWith("/downloads") ? "nav-active-pill text-[var(--text-primary)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
                 aria-label="Tools"

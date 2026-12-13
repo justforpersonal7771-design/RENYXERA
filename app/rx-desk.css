@@ -311,6 +311,7 @@ html:not([data-look]) .topbar-island .main-dock a { padding-inline: 14px; }
 
 /* ---------- App cursor (13 Dec 2026): black on light and green, green on black; OPEN disc over [data-cur] ---------- */
 .app-cur { display: none; }
+.app-cur[popover] { margin: 0; right: auto; bottom: auto; border: 0; padding: 0; overflow: visible; }
 @media (hover: hover) and (pointer: fine) {
   html:not([data-look]):not([data-in-exam]) .app-cur { position: fixed; left: 0; top: 0; z-index: 2147483000; display: grid; place-items: center; width: 12px; height: 12px; border-radius: 50%; pointer-events: none; opacity: 0; background: var(--rx-ink); color: var(--rx-acc); transition: width .35s cubic-bezier(.23,1,.32,1), height .35s cubic-bezier(.23,1,.32,1), opacity .2s, background-color .15s; }
   html:not([data-look]):not([data-in-exam]) .app-cur.vis { opacity: 1; }
@@ -390,4 +391,17 @@ html[data-look] .app-sb, html[data-in-exam] .app-sb { display: none !important; 
   html:not([data-look]):not([data-in-exam]) .app-cur[data-tone="dark"], html.dark:not([data-look]) .app-cur[data-tone="light"] { box-shadow: 0 0 0 2px #07120d, 0 0 0 3px rgba(232,241,234,.5); }
   html:not([data-look]):not([data-in-exam]) .app-cur.big { box-shadow: 0 0 0 2px #07120d; }
   html.dark:not([data-look]) .app-cur.big { box-shadow: 0 0 0 2px #3fcf95; outline: 0; }
+}
+
+/* ---------- Leaf cursor (13 Dec 2026, owner's pick "Leaf + smooth tail"): three rounded corners and one square corner at the top left (the tip), thick ring,
+   a short three-colour tail at the back. Large links and cards show the OPEN tile: the same shape grown from its top-left tip toward the bottom right (the pointer stays on the square corner), bigger text, a slightly thicker ring; every ring is doubled: light green outside, dark green inside, same width ---------- */
+.app-cur-tail { display: none; }
+.app-cur-tail[popover] { margin: 0; border: 0; padding: 0; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; background: transparent; overflow: visible; }
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-look]):not([data-in-exam]) .app-cur-tail { display: block; position: fixed; left: 0; top: 0; z-index: 2147482999; pointer-events: none; }
+  html:not([data-look]):not([data-in-exam]) .app-cur { width: 22px; height: 22px; border-radius: 0 50% 50% 50%; translate: 0 0; box-shadow: 0 0 0 3px #3fcf95, inset 0 0 0 3px #067f58 !important; transition: width .35s cubic-bezier(.23,1,.32,1), height .35s cubic-bezier(.23,1,.32,1), translate .35s cubic-bezier(.23,1,.32,1), border-radius .3s, opacity .2s, background-color .15s; }
+  html:not([data-look]):not([data-in-exam]) .app-cur[data-tone="dark"], html.dark:not([data-look]) .app-cur[data-tone="light"] { box-shadow: 0 0 0 3px #07120d, inset 0 0 0 3px #067f58 !important; }
+  html:not([data-look]):not([data-in-exam]) .app-cur.big { width: 104px; height: 104px; border-radius: 0 30px 30px 30px; translate: 0 0; box-shadow: 0 0 0 4px #07120d, inset 0 0 0 4px #067f58 !important; }
+  html.dark:not([data-look]) .app-cur.big { box-shadow: 0 0 0 4px #3fcf95, inset 0 0 0 4px #067f58 !important; }
+  html:not([data-look]):not([data-in-exam]) .app-cur span { font-size: 15px; font-weight: 800; letter-spacing: .12em; }
 }

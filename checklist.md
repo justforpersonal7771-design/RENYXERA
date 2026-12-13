@@ -740,3 +740,5 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] Production build + smoke run on the new nameplate before pushing the 3 local commits
 - [ ] Footer big word, splash and OG images to follow the chosen wordmark; owner picking from the 20 concepts in `.tmp-c/wordmark-10.html` and `wordmark-flowy.html`
 
+
+- [x] Nameplate (reel open, colour-band close) + splash wired 13 Dec: production build + smoke passed, pushed

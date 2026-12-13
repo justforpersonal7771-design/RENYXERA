@@ -1,3 +1,5 @@
+import { WORDMARK_H, WORDMARK_LETTERS, WORDMARK_VIEWBOX, WORDMARK_W } from "./wordmark-paths";
+
 /**
  * The RENYXERA wordmark as live text instead of the old raster PNG. The PNG was a
  * low-res, slightly jagged export in a blocky display face that matched nothing else in
@@ -39,17 +41,42 @@ export function BrandMark({ className = "h-8 w-8", mode = "still" }: { className
   );
 }
 
-/** The RENYXERA nameplate (13 Dec 2026, owner's pick): an ink plate carrying the name in Unbounded, ending in the logo so the logo's body and the plate are one piece.
- *  On load the logo is alone; the plate then opens out from behind it, so the logo slides right and the name is revealed. After that only colour moves (cream,
- *  light green, dark green), one letter after another, and the two leaves swap with them. No glow. Below 640px only the logo shows. Server-safe, CSS only
- *  (.brand-plate in app/globals.css). */
-export function BrandPlate({ className = "", size = "md" }: { className?: string; size?: "md" | "lg" }) {
+/** The RENYXERA nameplate (13 Dec 2026, owner's picks): the owner's own lettering with no background, full height of the logo, ending in the logo.
+ *  On load the logo is alone; the plate then opens from behind it, so the logo slides right while each letter rolls up (dark green, light green, text colour: the
+ *  "reel"). With `closing` (the first-load splash) two flat colour bands then sweep across the word and erase it, and the plate slides back left. The two leaves
+ *  swap colours with the roll. No glow, no blur. Below 640px only the logo shows. Server-safe, CSS only (.brand-plate in app/globals.css). */
+export function BrandPlate({ className = "", size = "md", closing = false }: { className?: string; size?: "md" | "lg" | "xl"; closing?: boolean }) {
+  const G = Math.ceil(WORDMARK_H) + 4;
+  const W = Math.ceil(WORDMARK_W);
   return (
-    <span aria-label="RENYXERA" className={`brand-plate ${size === "lg" ? "lg" : ""} ${className}`}>
+    <span aria-label="RENYXERA" className={`brand-plate ${size} ${closing ? "closing" : ""} ${className}`}>
       <span aria-hidden="true" className="bp-slab">
         <span className="bp-clip">
           <span className="bp-text">
-            {"RENYXERA".split("").map((c, i) => <i key={i} style={{ ["--i" as string]: i }}>{c}</i>)}
+            <svg viewBox={WORDMARK_VIEWBOX} focusable="false" className="bp-svg">
+              {closing && (
+                <defs>
+                  <clipPath id="rx-bp-letters">
+                    {WORDMARK_LETTERS.map((d, i) => <path key={i} clipRule="evenodd" d={d} />)}
+                  </clipPath>
+                </defs>
+              )}
+              <g className="bp-er">
+                {WORDMARK_LETTERS.map((d, i) => (
+                  <g key={i} className="bp-rl" style={{ ["--i" as string]: i }}>
+                    {[[-2, "#067f58"], [-1, "#4af5bf"], [0, "var(--bp-tx)"]].map(([k, c]) => (
+                      <g key={String(k)} transform={`translate(0 ${(k as number) * G})`}><path fillRule="evenodd" style={{ fill: c as string }} d={d} /></g>
+                    ))}
+                  </g>
+                ))}
+              </g>
+              {closing && (
+                <g clipPath="url(#rx-bp-letters)">
+                  <rect className="bp-sw s1" x={W} y={-4} width={W + 80} height={Math.ceil(WORDMARK_H) + 8} fill="#4af5bf" />
+                  <rect className="bp-sw s2" x={W} y={-4} width={W + 80} height={Math.ceil(WORDMARK_H) + 8} fill="#067f58" />
+                </g>
+              )}
+            </svg>
           </span>
         </span>
       </span>

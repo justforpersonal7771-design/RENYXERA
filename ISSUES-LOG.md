@@ -591,3 +591,14 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Code:** components/brand/wordmark.tsx, mentor-logo.tsx, app/globals.css, app/layout.tsx, components/layout/topbar.tsx, app/(auth)/layout.tsx.
 - **Not done:** the footer big word and the splash still use the old type; owner still to choose among the other wordmark styles for those.
 
+
+## L-100 · 13 Dec 2026 · Nameplate redone with the owner's lettering; splash updated
+- **Change:** BrandPlate now uses the owner's traced lettering (components/brand/wordmark-paths.ts), no background, full logo height. Opening: plate slides out from behind the logo (logo moves right) while each letter rolls up (dark green, light green, text colour). Splash (`closing`): two flat colour bands sweep right to left and erase the name while the plate slides back left and the logo follows. Leaves swap once after opening and once after closing. Unbounded font removed.
+- **Code:** components/brand/wordmark.tsx, wordmark-paths.ts, app/globals.css (.brand-plate), components/layout/launch-intro.tsx, app/layout.tsx.
+- **Not done:** footer big word, OG/promo images still on old lettering; production build + smoke not yet run for this change; not pushed.
+
+## L-101 · 13 Dec 2026 · Mobile full-screen menu, dock hide on scroll, leaf cursor
+- **Change:** Mentor "think" is only the turn-on-own-centre (circle removed); the navbar Mentor button has no animation. Phone: one Workspace button in the navbar and the dock's More open a full-screen menu (Workspace + More) that sweeps three colour layers on open and close; the dock hides on scroll down and returns on scroll up, and its active pill flashes the three colours on page switch. Cursor: leaf shape (square top-left), thick ring, short smooth three-colour tail at the back, bigger OPEN text, OPEN over any large internal link; the cursor now lives in the top layer so it no longer hides behind full-screen views (AI Mentor full mode, book contents).
+- **Cause (cursor hidden):** it sat in a normal stacking context, so dialogs and full-screen portals drew above it.
+- **Incident:** the D: drive filled up (ENOSPC) during a production build; freed 10 GB by deleting the generated .next folder.
+- **Code:** components/layout/mobile-menu.tsx, bottom-tab-bar.tsx, topbar.tsx, mentor-nav-button.tsx, components/ui/app-cursor.tsx, app/rx-desk.css, app/globals.css.
