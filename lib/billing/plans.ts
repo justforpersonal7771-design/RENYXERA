@@ -63,8 +63,19 @@ export function seasonPlan(tier: "plus" | "pro", year: number, nowMs: number): P
 }
 
 /** Looks up a fixed plan, or builds a season pass (price and length depend on `nowMs`, so pass the server clock). */
-export function planById(id: string, nowMs: number = Date.now()): Plan | null {
-  const fixed = PLANS.find((p) => p.id === id);
+/** Stored tier and plan-id spellings. The display names are Start / Rank / Topper; the stored ids are still free / plus / pro.
+ *  Both spellings are accepted when READING, so the database can be renamed later (owner-run migration) without breaking anyone.
+ *  Writing stays on the old ids until that migration has run. */
+export function normTier(v: unknown): Tier | null {
+  if (v === "free" || v === "start") return "free";
+  if (v === "plus" || v === "rank") return "plus";
+  if (v === "pro" || v === "topper") return "pro";
+  return null;
+}
+export const normPlanId = (id: string) => id.replace(/^rank_/, "plus_").replace(/^topper_/, "pro_");
+
+export function planById(rawId: string, nowMs: number = Date.now()): Plan | null {
+  const id = normPlanId(rawId);  const fixed = PLANS.find((p) => p.id === id);
   if (fixed) return fixed;
   const m = /^(plus|pro)_season_(\d{4})$/.exec(id);
   return m ? seasonPlan(m[1] as "plus" | "pro", Number(m[2]), nowMs) : null;

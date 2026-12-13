@@ -1,6 +1,6 @@
 import "server-only";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
-import { BILLING_MODE, type Tier } from "@/lib/billing/plans";
+import { BILLING_MODE, normTier, type Tier } from "@/lib/billing/plans";
 
 export type Entitlement = { tier: Tier; plan: Tier; pro: boolean; paid: boolean; validUntil: string | null };
 
@@ -24,7 +24,8 @@ export async function getEntitlement(userId: string | null, afterQueue = false):
       const { data: prof } = await db.from("profiles").select("target_branch").eq("id", userId).maybeSingle();
       if (prof?.target_branch && prof.target_branch !== data.branch_code) active = false;
     }
-    const tier: Tier = active && (data?.plan === "pro" || data?.plan === "plus") ? data.plan : "free";
+    const stored = normTier(data?.plan);
+    const tier: Tier = active && (stored === "pro" || stored === "plus") ? stored : "free";
     // Referral days that waited behind a Pro plan start as soon as nothing is running (supabase 0065, apply_queued_plan_days).
     if (tier === "free" && queueReady && !afterQueue) {
       const { data: started, error } = await db.rpc("apply_queued_plan_days", { p_user: userId });
