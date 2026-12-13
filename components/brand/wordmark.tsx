@@ -28,7 +28,7 @@ export function Wordmark({ className = "", size = "md" }: { className?: string; 
 
 /** The RENYXERA mark (owner's art, redrawn as vector, 13 Dec 2026): an R made of two leaves, forest green above and mint below, on a deep ink body whose right
  *  side is cut by the open notch of the R. Public copies: /brand/renyxera-mark.svg and a 1920px PNG. In dark mode the ink body lifts a step so it stays visible.
- *  Animation-ready: mode "hover" (leaves slide apart on hover; also happens inside .brand-chip / .logo-fx), mode "load" (leaves breathe while loading). */
+ *  Animation-ready: mode "hover" (the two leaves trade colours on hover; also happens inside .brand-chip / .logo-fx), mode "load" (the leaves keep trading colours while loading). */
 export function BrandMark({ className = "h-8 w-8", mode = "still" }: { className?: string; mode?: "still" | "hover" | "load" }) {
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" data-mode={mode} className={`brand-mark shrink-0 ${className}`}>

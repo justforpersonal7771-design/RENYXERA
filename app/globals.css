@@ -2689,14 +2689,14 @@ select:not([multiple]):not([size]):disabled { opacity: .6; }
 
 /* Mentor mark states (see components/brand/mentor-logo.tsx): a leaf pinwheel.
    think / speak / hover: every leaf turns 90 degrees smoothly on its own centre and changes colour (mint to forest, forest to mint); the leaves start one after another.
-   think: each leaf makes one full smooth turn (mint to forest), one after the other; then the four leaves, which are quarter discs, slide together into a circle, hold, open, and turn back.
+   think: each leaf turns four smooth quarter turns on its own centre, changing colour each time, one after the other; then the four leaves (quarter discs) close up into a circle with a hairline gap between them, hold for a beat, open again and start turning.
    speak and hover play one quarter turn. */
 .mentor-logo svg .mentor-logo-petal { transform-box: fill-box; transform-origin: 50% 50%; }
 .mentor-logo svg .p1 { --i: 0; } .mentor-logo svg .p2 { --i: 1; } .mentor-logo svg .p3 { --i: 2; } .mentor-logo svg .p4 { --i: 3; }
 .mentor-logo[data-mode="blink"] svg .p1 .mentor-logo-petal, .mentor-logo[data-mode="blink"] svg .p3 .mentor-logo-petal { animation: mentor-glow 4.2s ease-in-out infinite; }
 .mentor-logo svg .p1 { --s: #4af5bf; --t: #067f58; } .mentor-logo svg .p2 { --s: #067f58; --t: #4af5bf; } .mentor-logo svg .p3 { --s: #4af5bf; --t: #067f58; } .mentor-logo svg .p4 { --s: #067f58; --t: #4af5bf; }
-.mentor-logo[data-mode="think"] svg .mentor-logo-arm { animation: mentor-circle-close 6s infinite; animation-delay: calc(var(--i) * .2s); }
-.mentor-logo[data-mode="think"] svg .mentor-logo-petal { animation: mentor-circle-turn 6s infinite; animation-delay: calc(var(--i) * .2s); }
+.mentor-logo[data-mode="think"] svg .mentor-logo-arm { animation: mentor-circle-close 6.4s infinite; animation-delay: calc(var(--i) * .1s); }
+.mentor-logo[data-mode="think"] svg .mentor-logo-petal { animation: mentor-circle-turn 6.4s infinite, mentor-circle-gap 6.4s infinite; animation-delay: calc(var(--i) * .1s); }
 .mentor-logo[data-mode="speak"] svg .p1 .mentor-logo-petal, .mentor-logo[data-mode="speak"] svg .p3 .mentor-logo-petal { animation: mentor-turn-a .9s cubic-bezier(.65,0,.35,1) both; animation-delay: calc(var(--i) * .1s); }
 .mentor-logo[data-mode="speak"] svg .p2 .mentor-logo-petal, .mentor-logo[data-mode="speak"] svg .p4 .mentor-logo-petal { animation: mentor-turn-b .9s cubic-bezier(.65,0,.35,1) both; animation-delay: calc(var(--i) * .1s); }
 @media (hover: hover) and (pointer: fine) {
@@ -2706,24 +2706,25 @@ select:not([multiple]):not([size]):disabled { opacity: .6; }
 @keyframes mentor-turn-a { from { rotate: 0deg; fill: #4af5bf; } to { rotate: 90deg; fill: #067f58; } }
 @keyframes mentor-turn-b { from { rotate: 0deg; fill: #067f58; } to { rotate: 90deg; fill: #4af5bf; } }
 @keyframes mentor-circle-turn {
-  0% { rotate: 0deg; fill: var(--s); animation-timing-function: cubic-bezier(.65,0,.35,1); } 28% { rotate: 360deg; fill: var(--t); } 66% { rotate: 360deg; fill: var(--t); animation-timing-function: cubic-bezier(.65,0,.35,1); } 94%, 100% { rotate: 720deg; fill: var(--s); }
+  0% { rotate: 0deg; fill: var(--s); animation-timing-function: cubic-bezier(.65,0,.35,1); } 14% { rotate: 90deg; fill: var(--t); } 18% { rotate: 90deg; fill: var(--t); animation-timing-function: cubic-bezier(.65,0,.35,1); } 32% { rotate: 180deg; fill: var(--s); } 36% { rotate: 180deg; fill: var(--s); animation-timing-function: cubic-bezier(.65,0,.35,1); } 50% { rotate: 270deg; fill: var(--t); } 54% { rotate: 270deg; fill: var(--t); animation-timing-function: cubic-bezier(.65,0,.35,1); } 68% { rotate: 360deg; fill: var(--s); } 100% { rotate: 360deg; fill: var(--s); }
 }
 @keyframes mentor-circle-close {
-  0%, 22% { translate: 0 0; animation-timing-function: cubic-bezier(.23,1,.32,1); } 38%, 52% { translate: -34px 2px; animation-timing-function: cubic-bezier(.65,0,.35,1); } 66%, 100% { translate: 0 0; }
+  0%, 70% { translate: 0 0; animation-timing-function: cubic-bezier(.23,1,.32,1); } 78%, 86% { translate: -34px 2px; animation-timing-function: cubic-bezier(.23,1,.32,1); } 94%, 100% { translate: 0 0; }
 }
+@keyframes mentor-circle-gap { 0%, 72% { scale: 1; animation-timing-function: cubic-bezier(.23,1,.32,1); } 80%, 86% { scale: .88; animation-timing-function: cubic-bezier(.23,1,.32,1); } 94%, 100% { scale: 1; } }
 @keyframes mentor-glow { 0%, 60%, 100% { opacity: 1; } 72% { opacity: .55; } 84% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mentor-logo svg * { animation: none !important; } }
 
 /* RENYXERA mark, animation-ready (components/brand/wordmark.tsx BrandMark). Two leaves: forest above, mint below.
-   hover (also when the mark sits in .brand-chip or .logo-fx): the leaves slide apart along the diagonal and settle back.
-   mode "load": the leaves breathe apart and together for as long as something is loading. */
-.brand-mark .brand-leaf-top, .brand-mark .brand-leaf-low { transition: transform .55s cubic-bezier(.23,1,.32,1); }
+   hover (also when the mark sits in .brand-chip or .logo-fx): the two leaves trade colours (forest to mint, mint to forest) with a soft ease, and trade back on leave.
+   mode "load": the leaves keep trading colours for as long as something is loading. Shapes never move. */
+.brand-mark .brand-leaf-top, .brand-mark .brand-leaf-low { transition: fill .6s cubic-bezier(.65,0,.35,1); }
 @media (hover: hover) and (pointer: fine) {
-  .brand-chip:hover .brand-mark .brand-leaf-top, .logo-fx:hover .brand-mark .brand-leaf-top, .brand-mark[data-mode="hover"]:hover .brand-leaf-top { transform: translate(5px, -5px); }
-  .brand-chip:hover .brand-mark .brand-leaf-low, .logo-fx:hover .brand-mark .brand-leaf-low, .brand-mark[data-mode="hover"]:hover .brand-leaf-low { transform: translate(-5px, 5px); }
+  .brand-chip:hover .brand-mark .brand-leaf-top, .logo-fx:hover .brand-mark .brand-leaf-top, .brand-mark[data-mode="hover"]:hover .brand-leaf-top { fill: #4af5bf; }
+  .brand-chip:hover .brand-mark .brand-leaf-low, .logo-fx:hover .brand-mark .brand-leaf-low, .brand-mark[data-mode="hover"]:hover .brand-leaf-low { fill: #067f58; }
 }
-.brand-mark[data-mode="load"] .brand-leaf-top { animation: brand-apart-a 1.4s cubic-bezier(.65,0,.35,1) infinite alternate; }
-.brand-mark[data-mode="load"] .brand-leaf-low { animation: brand-apart-b 1.4s cubic-bezier(.65,0,.35,1) .12s infinite alternate; }
-@keyframes brand-apart-a { from { transform: none; } to { transform: translate(7px, -7px); } }
-@keyframes brand-apart-b { from { transform: none; } to { transform: translate(-7px, 7px); } }
-@media (prefers-reduced-motion: reduce) { .brand-mark * { animation: none !important; transition: none !important; transform: none !important; } }
+.brand-mark[data-mode="load"] .brand-leaf-top { animation: brand-swap-a 3s cubic-bezier(.65,0,.35,1) infinite; }
+.brand-mark[data-mode="load"] .brand-leaf-low { animation: brand-swap-b 3s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes brand-swap-a { 0%, 25% { fill: #067f58; } 50%, 75% { fill: #4af5bf; } 100% { fill: #067f58; } }
+@keyframes brand-swap-b { 0%, 25% { fill: #4af5bf; } 50%, 75% { fill: #067f58; } 100% { fill: #4af5bf; } }
+@media (prefers-reduced-motion: reduce) { .brand-mark * { animation: none !important; transition: none !important; } }

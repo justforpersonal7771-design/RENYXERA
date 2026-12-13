@@ -7,7 +7,7 @@
  * Every motion is one real state (named states, honest motion, transform only, static under reduced motion):
  *   "still"  idle, nothing moves
  *   "blink"  idle but alive: the two mint petals glow softly now and then (top bar, history, empty states)
- *   "think"  a request is waiting: each leaf makes one smooth full turn on its own centre and changes colour, one after the other; then the four leaves (quarter discs) slide together into a circle, hold, open and turn back; repeats until the answer arrives
+ *   "think"  a request is waiting: each leaf turns four smooth quarter turns on its own centre, changing colour each time, one after the other; then the four leaves (quarter discs) close into a circle with a hairline gap between them, hold a beat, open and start turning again; repeats until the answer arrives
  *   "speak"  an answer has arrived: one quarter turn with the colour change, once (when the logo appears)
  * Hover on the Mentor button plays one quarter turn. Motion is CSS only; see the .mentor-logo rules at the end of app/globals.css.
  */
