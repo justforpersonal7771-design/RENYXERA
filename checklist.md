@@ -754,3 +754,7 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] (me) Mocks screen redesign (next).
 - [ ] (me) History screen redesign (next).
 - [ ] (me) Exam hall and results review (next).
+- [x] (me) History redesigned: summary strip (tests taken, best, average), kind tag, score bar, empty state; selected filter chip contrast fixed for every segmented control; seen at 1440 and 390 light/dark.
+- [ ] (owner) History: submit a custom test and a mock, then open each from the list; filter chips; empty state.
+- [x] (me) Navbar wordmark 30px, leaf switch, button press/hover effects, favicon + alternate name (L-103).
+- [ ] (owner) After sign-off: performance pass per screen, then end-to-end edge cases.

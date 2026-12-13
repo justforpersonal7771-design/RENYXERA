@@ -617,3 +617,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** added favicon.ico (16-64px), 48px and 192px icon links, and `alternateName` in the WebSite JSON-LD. Wordmark in the navbar reduced from 40px to 30px; new leaf-thumb switch and button press/hover effects (globals.css).
 - **Owner steps (Google, cannot be done in code):** in Search Console request indexing for the home page; the globe stays until Google re-crawls the icon (days to weeks). The "did you mean" fades as more pages and links use the exact name RENYXERA.
 - **Code:** app/layout.tsx, app/favicon.ico, public/brand/favicon-48.png, app/globals.css.
+
+## L-104 · 13 Dec 2026 · Selected filter chip unreadable (all Segmented controls, classic look)
+- **Symptom:** in History the selected "All" chip was a dark navy blob with invisible text.
+- **Cause:** the classic-look rule in rx-desk.css styled the selected state for `aria-selected`/`aria-pressed` only; Segmented uses `aria-checked`, so the thumb kept the old navy fill under dark text.
+- **Fix:** added `[aria-checked="true"]` to the selected rule and hid the thumb in the classic look. History rebuilt (summary strip, table rows, score bars, empty states).
+- **Code:** app/rx-desk.css, app/(dashboard)/test-centre/history/page.tsx.

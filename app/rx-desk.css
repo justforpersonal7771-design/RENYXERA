@@ -215,7 +215,7 @@ html:not([data-look]) :is(.btn-go-soft, .btn-rose, .btn-icon):hover { background
 /* tabs and segmented controls: square, hairline, the chosen one is solid ink */
 html:not([data-look]) .segmented, html:not([data-look]) .folder-tabs { border-radius: 2px !important; background: transparent !important; border: 1px solid var(--rx-ink) !important; box-shadow: none !important; padding: 2px; gap: 0; }
 html:not([data-look]) :is(.segmented, .folder-tabs) > * { border-radius: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--text-primary) !important; border: 0 !important; }
-html:not([data-look]) :is(.segmented, .folder-tabs) > :is([aria-selected="true"], [aria-pressed="true"], [aria-current], [data-on="true"], .is-active, .active) { background: var(--rx-ink) !important; color: var(--rx-bg) !important; }
+html:not([data-look]) :is(.segmented, .folder-tabs) > :is([aria-selected="true"], [aria-checked="true"], [aria-pressed="true"], [aria-current], [data-on="true"], .is-active, .active) { background: var(--rx-ink) !important; color: var(--rx-bg) !important; }
 html:not([data-look]) .folder-tab { border-radius: 0 !important; box-shadow: none !important; }
 html:not([data-look]) :is(.folder-wrap, .folder-scroll) { border-radius: 2px !important; box-shadow: none !important; }
 html:not([data-look]) :is(.folder-tab-stitch, .folder-kids)::before, html:not([data-look]) :is(.folder-tab-stitch, .folder-kids)::after { border-style: solid !important; }
@@ -405,3 +405,4 @@ html[data-look] .app-sb, html[data-in-exam] .app-sb { display: none !important; 
   html.dark:not([data-look]) .app-cur.big { box-shadow: 0 0 0 4px #3fcf95, inset 0 0 0 4px #067f58 !important; }
   html:not([data-look]):not([data-in-exam]) .app-cur span { font-size: 15px; font-weight: 800; letter-spacing: .12em; }
 }
+html:not([data-look]) .segmented .thumb { display: none; }
