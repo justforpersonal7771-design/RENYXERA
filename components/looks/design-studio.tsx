@@ -101,7 +101,7 @@ export function DesignStudio() {
                   : owned ? <button type="button" onClick={() => act(l)} disabled={current} className="btn-main !h-9 !px-4 !text-sm disabled:opacity-60">{current ? "On now" : "Apply"}</button>
                   : (<>
                     <button type="button" onClick={() => act(l)} disabled={wasTried || limit || !!trial} className="btn-soft !h-9 !px-3 !text-sm disabled:opacity-60"><Sparkles className="h-4 w-4" /> {wasTried ? "Tried" : limit ? "No trials left" : "Try 5 min"}</button>
-                    <Link href="/pro" className="pill-ink inline-flex items-center gap-1 text-xs"><Lock className="h-3 w-3" /> {l.tier === "pro" ? "Get Topper" : "Get Rank"}</Link>
+                    <Link href="/plans" className="pill-ink inline-flex items-center gap-1 text-xs"><Lock className="h-3 w-3" /> {l.tier === "pro" ? "Get Topper" : "Get Rank"}</Link>
                   </>)}
               </div>
             </li>

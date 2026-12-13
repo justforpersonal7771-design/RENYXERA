@@ -54,7 +54,7 @@ export function ForgeSection({ data, onOpen }: { data: ReturnType<typeof useForg
         ))}
       </ul>
       {data.locked > 0 && (
-        <Link href="/pro" className="mt-2 flex items-center gap-2 rounded-xl border border-dashed border-[var(--border)] px-3 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]">
+        <Link href="/plans" className="mt-2 flex items-center gap-2 rounded-xl border border-dashed border-[var(--border)] px-3 py-2.5 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]">
           <Lock className="h-4 w-4 shrink-0" aria-hidden /> {data.locked} more Forge question{data.locked > 1 ? "s" : ""} for this chapter with Rank
         </Link>
       )}

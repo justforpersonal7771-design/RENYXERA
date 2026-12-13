@@ -39,7 +39,7 @@ export async function todayMessage(db: Db, userId: string, tier: Tier, limits: T
   } else {
     lines.push("", "With <b>Rank</b> or <b>Topper</b> you also get today's Study Planner blocks here, a reminder before each one, and a morning digest.");
   }
-  return { text: lines.join("\n"), buttons: [[{ text: "Open Study Planner", url: appLink("/calendar") }, ...(tier === "free" ? [{ text: "See plans", url: appLink("/pro") }] : [])]] };
+  return { text: lines.join("\n"), buttons: [[{ text: "Open Study Planner", url: appLink("/calendar") }, ...(tier === "free" ? [{ text: "See plans", url: appLink("/plans") }] : [])]] };
 }
 
 export function helpMessage(tier: Tier, limits: TgLimits): string {

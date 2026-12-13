@@ -56,6 +56,8 @@ const nextConfig: NextConfig = {
   // Test Centre (R22): the old Exam Setup and Mocks URLs keep working (links, bookmarks, Telegram messages); query strings are kept.
   async redirects() {
     return [
+      // The plans page moved from /pro to /plans (13 Dec 2026); old links, bookmarks and Telegram messages keep working.
+      { source: '/pro', destination: '/plans', permanent: true },
       { source: '/setup', destination: '/test-centre/build', permanent: false },
       { source: '/mocks', destination: '/test-centre/mocks', permanent: false },
       { source: '/mocks/results', destination: '/test-centre/mocks/results', permanent: false },

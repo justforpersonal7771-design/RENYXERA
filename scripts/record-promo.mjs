@@ -183,7 +183,7 @@ if (run("tools")) await scene(browser, "tools", async (p, mark) => {
 });
 
 if (run("plans")) await scene(browser, "plans", async (p, mark) => {
-  await p.goto(BASE + "/pro", { waitUntil: "load" });
+  await p.goto(BASE + "/plans", { waitUntil: "load" });
   await p.waitForTimeout(2200);
   const monthly = p.getByText("Monthly", { exact: true });
   if (await monthly.count()) await tap(p, monthly.first());

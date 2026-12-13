@@ -88,7 +88,7 @@ for (const v of ["45", "60", "76.56"]) { await marks.fill(v); await p.waitForTim
 await box("slider", p.getByLabel("Marks slider"));
 
 // Plans, from the live site so the prices are the real ones
-await p.goto(PLANS_BASE + "/pro", { waitUntil: "load" }); await p.waitForTimeout(2500);
+await p.goto(PLANS_BASE + "/plans", { waitUntil: "load" }); await p.waitForTimeout(2500);
 const monthly = p.getByText("Monthly", { exact: true }); if (await monthly.count()) await monthly.first().click();
 await p.waitForTimeout(800); await p.mouse.wheel(0, 260); await shot("plans_monthly");
 await box("get_plus", p.getByRole("button", { name: /get plus/i }).first());

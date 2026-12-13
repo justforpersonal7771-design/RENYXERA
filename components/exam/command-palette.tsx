@@ -206,7 +206,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
       title: "Plans and pricing",
       category: "Actions",
       icon: Crown,
-      action: () => { router.push("/pro"); onClose(); }
+      action: () => { router.push("/plans"); onClose(); }
     },
     {
       id: "action-dark-mode",

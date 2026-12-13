@@ -500,7 +500,7 @@ if (want("tools")) {
 // ---------- plans: the live site, so the prices are the real ones ----------
 if (want("plans")) {
   const page = await newPage(browser, true, new URL(PLANS_BASE).hostname);
-  await go(page, PLANS_BASE + "/pro", has(page, "Plus"));
+  await go(page, PLANS_BASE + "/plans", has(page, "Plus"));
   await page.mouse.wheel(0, 250); await settle(page);
   const t = new Take(page, "plans");
   t.pos = { x: 1000, y: 120 };
