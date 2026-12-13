@@ -113,10 +113,10 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
             </div>
 
             <div className="mt-4">
-              <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)]">Start from a template <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-black uppercase text-amber-700 dark:text-amber-300">Pro</span></p>
+              <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)]">Start from a template <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-black uppercase text-amber-700 dark:text-amber-300">Topper</span></p>
               <div className="flex flex-wrap gap-2">
                 {TEMPLATES.map((t) => (
-                  <button key={t.label} type="button" onClick={() => { if (ent.tier !== "pro") return openUpgrade("Plan templates are a Pro feature"); const r = t.apply(examDate); setAvailability({ weekly: r.weekly, overrides: {} }); if (r.start) setStart(r.start); }}
+                  <button key={t.label} type="button" onClick={() => { if (ent.tier !== "pro") return openUpgrade("Plan templates are a Topper feature"); const r = t.apply(examDate); setAvailability({ weekly: r.weekly, overrides: {} }); if (r.start) setStart(r.start); }}
                     className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">{ent.tier !== "pro" && <Lock className="h-3 w-3 text-amber-500" aria-hidden />}{t.label}</button>
                 ))}
               </div>
@@ -151,7 +151,7 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
             {!paid && (
               <div className="mt-4 flex items-start gap-3 rounded-2xl border border-amber-400/50 bg-amber-500/10 p-4 text-sm">
                 <Crown className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden />
-                <p className="text-[var(--text-primary)]"><b>Automatic scheduling is a Plus &amp; Pro feature.</b> Your plan above is free to read and follow; upgrade to have it placed in your calendar with reminders and progress tracking.</p>
+                <p className="text-[var(--text-primary)]"><b>Automatic scheduling is a Rank &amp; Topper feature.</b> Your plan above is free to read and follow; upgrade to have it placed in your calendar with reminders and progress tracking.</p>
               </div>
             )}
             <div className="mt-5 flex flex-wrap justify-end gap-2">
@@ -161,7 +161,7 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
                   {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Adding…</> : <>Add {result.events.length} blocks to my calendar</>}
                 </button>
               ) : (
-                <button type="button" onClick={() => openUpgrade("Automatic scheduling is a Plus and Pro feature")} className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-[var(--tint-butter)] px-5 text-sm font-bold text-[var(--tint-butter-ink)]">See Plus &amp; Pro</button>
+                <button type="button" onClick={() => openUpgrade("Automatic scheduling is a Rank and Topper feature")} className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-[var(--tint-butter)] px-5 text-sm font-bold text-[var(--tint-butter-ink)]">See Rank &amp; Topper</button>
               )}
             </div>
           </>

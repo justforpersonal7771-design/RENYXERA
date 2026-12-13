@@ -14,12 +14,12 @@ const ROWS: { need: string; marks: Mark[]; note: string }[] = [
   { need: "Full 65-question mocks in the GATE format", marks: ["yes", "no", "no", "yes"], note: "Fresh 65-question papers; All-India ranked mocks for every plan" },
   { need: "Your weak topics, measured", marks: ["yes", "no", "no", "part"], note: "Every attempt tracked by subject and topic" },
   { need: "Mistakes come back for revision", marks: ["yes", "no", "no", "no"], note: "Automatic revision queue" },
-  { need: "AI mentor that explains your exact mistake", marks: ["yes", "no", "no", "no"], note: "Plus and Pro" },
-  { need: "Study plan with Telegram reminders", marks: ["yes", "no", "no", "part"], note: "Planner on every plan; automation on Plus/Pro" },
+  { need: "AI mentor that explains your exact mistake", marks: ["yes", "no", "no", "no"], note: "Rank and Topper" },
+  { need: "Study plan with Telegram reminders", marks: ["yes", "no", "no", "part"], note: "Planner on every plan; automation on Rank/Topper" },
   { need: "Six GATE papers in one place", marks: ["yes", "part", "part", "part"], note: "CS, ECE, EE, ME, Civil, DA" },
 ];
 const FAQ = [
-  { q: "Is RENYXERA free to start?", a: "Yes. Practise official papers, take full mocks and use the planner on the free plan. Plus and Pro add the AI mentor, deeper analytics and automation." },
+  { q: "Is RENYXERA free to start?", a: "Yes. Practise official papers, take full mocks and use the planner on the free plan. Rank and Topper add the AI mentor, deeper analytics and automation." },
   { q: "Are the questions and answers official?", a: "Yes. Every question is from an official GATE paper, checked against the official paper and the official answer key." },
   { q: "Which GATE papers are covered?", a: "Computer Science & IT, Electronics & Communication, Electrical, Mechanical, Civil and Data Science & AI, 2017–2026 where the papers exist." },
   { q: "Does it work on my phone?", a: "Yes, on any phone, tablet or laptop, and it installs like an app. Your progress syncs when you sign in." },

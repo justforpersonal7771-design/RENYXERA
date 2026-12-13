@@ -89,7 +89,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
         const r = await fetch("/api/billing/interest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ planId, source: "plans_page" }) });
         if (!r.ok) throw new Error("Couldn't save that right now.");
         setInterested((x) => [...x, planId]);
-        useToastStore.getState().show(`Thanks! ${plan.tier === "pro" ? "Pro" : "Plus"} isn't open yet — we'll let you know the day it launches.`, "success");
+        useToastStore.getState().show(`Thanks! ${plan.tier === "pro" ? "Topper" : "Rank"} isn't open yet — we'll let you know the day it launches.`, "success");
         return;
       }
       if (!signedIn) { useToastStore.getState().show("Sign in first to upgrade.", "info"); return; }
@@ -110,7 +110,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
           const toast = useToastStore.getState();
           toast.show("Payment received — activating your plan…", "success");
           const ok = await waitForTier(ent.accountKey, plan.tier);
-          toast.show(ok ? `You're on ${plan.tier === "pro" ? "Pro" : "Plus"} — enjoy!` : "Payment received. Your plan will appear within a minute — no need to pay again.", ok ? "success" : "info");
+          toast.show(ok ? `You're on ${plan.tier === "pro" ? "Topper" : "Rank"} — enjoy!` : "Payment received. Your plan will appear within a minute — no need to pay again.", ok ? "success" : "info");
           if (ok) { startPurchaseTour(plan.tier); onDone?.(); }
         },
       });
@@ -123,10 +123,10 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
     <div className={inModal ? "space-y-6 pb-2" : "space-y-8 pb-10"}>
       <header className="text-center max-w-3xl mx-auto">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-bold tracking-normal"><Crown className="w-3.5 h-3.5" /> Plans</span>
-        <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">Prepare smarter with <span className="plan-text-silver">Plus</span> <span className="text-[var(--text-primary)]">&amp;</span> <span className="plan-text-gold">Pro</span></h1>
+        <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">Prepare smarter with <span className="plan-text-silver">Rank</span> <span className="text-[var(--text-primary)]">&amp;</span> <span className="plan-text-gold">Topper</span></h1>
         <p className="mx-auto mt-3 max-w-2xl text-balance text-[var(--text-secondary)]">More AI help every day, deeper analytics, offline papers and a premium look. Pick a plan and get more out of every study hour.</p>
         <PromoVideo className="mx-auto mt-6 max-w-2xl" />
-        {ent.paid && <p className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-xl bg-emerald-500/10 px-4 py-2 text-sm font-bold text-emerald-700 dark:text-emerald-300"><Check className="w-4 h-4" /> You&apos;re on {ent.tier === "pro" ? "Pro" : "Plus"}{ent.validUntil ? ` until ${new Date(ent.validUntil).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}` : ""}</p>}
+        {ent.paid && <p className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-xl bg-emerald-500/10 px-4 py-2 text-sm font-bold text-emerald-700 dark:text-emerald-300"><Check className="w-4 h-4" /> You&apos;re on {ent.tier === "pro" ? "Topper" : "Rank"}{ent.validUntil ? ` until ${new Date(ent.validUntil).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}` : ""}</p>}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <div className="inline-flex p-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)]" role="radiogroup" aria-label="Billing period">
           {(["monthly", "yearly", "season"] as const).map((p) => (
@@ -148,7 +148,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
 
       <div className="grid grid-cols-1 items-stretch gap-4 pt-4 lg:grid-cols-3">
         <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6">
-          <p className="text-sm font-black tracking-normal text-[var(--text-muted)]">Free · forever</p>
+          <p className="text-sm font-black tracking-normal text-[var(--text-muted)]">Start · free forever</p>
           <p className="mt-2 text-3xl font-extrabold text-[var(--text-primary)]">₹0</p>
           <ul className="mt-5 space-y-2.5">{FREE_FOREVER.map((f) => <li key={f} className="flex items-start gap-2 text-sm text-[var(--text-secondary)]"><Check className="w-4 h-4 mt-0.5 text-emerald-500 shrink-0" />{f}</li>)}</ul>
         </section>
@@ -166,7 +166,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
             <motion.section key={tier} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 * (i + 1) }} className={`spot-host relative flex flex-col rounded-3xl p-6 border ${look.ring}`} onPointerMove={spot}><span aria-hidden className="spot-layer" />
               {tier === "pro" && <span className="plan-badge plan-gold absolute -top-3 right-6 z-[3] px-2.5 py-1 rounded-full text-xs font-black tracking-normal">Most loved</span>}
               <div className="flex items-center justify-between">
-                <p className={`text-sm font-black tracking-normal ${look.kicker}`}>{tier === "pro" ? "Pro" : "Plus"} · {look.label}</p>
+                <p className={`text-sm font-black tracking-normal ${look.kicker}`}>{tier === "pro" ? "Topper" : "Rank"} · {look.label}</p>
                 <ProCrown metal={look.metal} className="is-inline" />
               </div>
               <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -177,17 +177,17 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
               </div>
               {upgrading && (
                 <div className="mt-2 rounded-xl border border-amber-400/50 bg-amber-500/10 px-3 py-2 text-xs text-[var(--text-primary)]">
-                  <p className="font-extrabold">Upgrade from Plus: {credit > 0 ? <><span className="line-through text-[var(--text-muted)] mr-1">{formatPrice(plan.pricePaise)}</span>{formatPrice(plan.pricePaise! - credit)}</> : formatPrice(plan.pricePaise)}</p>
-                  <p className="text-[var(--text-secondary)]">{credit > 0 ? `Includes ${formatPrice(credit)} credit for the ${daysLeft} unused days of your Plus plan. Pro starts today for the full ${plan.periodLabel.replace("per ", "")}.` : "Pro starts today for the full period."}</p>
+                  <p className="font-extrabold">Upgrade from Rank: {credit > 0 ? <><span className="line-through text-[var(--text-muted)] mr-1">{formatPrice(plan.pricePaise)}</span>{formatPrice(plan.pricePaise! - credit)}</> : formatPrice(plan.pricePaise)}</p>
+                  <p className="text-[var(--text-secondary)]">{credit > 0 ? `Includes ${formatPrice(credit)} credit for the ${daysLeft} unused days of your Rank plan. Topper starts today for the full ${plan.periodLabel.replace("per ", "")}.` : "Topper starts today for the full period."}</p>
                 </div>
               )}
               {cmp?.perMonthPaise && <p className="text-xs font-semibold text-[var(--text-secondary)]">Just ≈ {formatPrice(Math.round(cmp.perMonthPaise / 100) * 100)}/month, billed yearly · {cmp.reason}</p>}
-              <p className="text-xs text-[var(--text-muted)]">{tier === "pro" ? "Everything in Plus, and:" : "Everything in Free, and:"}</p>
+              <p className="text-xs text-[var(--text-muted)]">{tier === "pro" ? "Everything in Rank, and:" : "Everything in Start, and:"}</p>
               <ul className="mt-4 mb-6 flex-1 space-y-2.5">{TIER_FEATURES[tier].map((f) => <li key={f.title} className="flex items-start gap-2 text-sm"><Sparkles className={`w-4 h-4 mt-0.5 shrink-0 ${look.kicker}`} /><span><b className="text-[var(--text-primary)]">{f.title}</b><span className="block text-[var(--text-secondary)] text-xs">{f.body}</span></span></li>)}</ul>
               <button type="button" onClick={() => upgrade(plan.id)} disabled={!!busy || done || have}
                 className={`mt-auto w-full h-11 rounded-xl font-bold shadow-lg disabled:opacity-60 inline-flex items-center justify-center gap-2 cursor-pointer ${look.btn}`}>
                 {busy === plan.id && <Loader2 className="w-4 h-4 animate-spin" />}
-                {current ? "Your plan" : have ? "Included in Pro" : done ? "We'll notify you" : upgrading && payments ? `Upgrade to Pro · ${formatPrice(plan.pricePaise! - credit)}` : payments && plan.pricePaise != null ? `Get ${tier === "pro" ? "Pro" : "Plus"}` : `Notify me when ${tier === "pro" ? "Pro" : "Plus"} opens`}
+                {current ? "Your plan" : have ? "Included in Topper" : done ? "We'll notify you" : upgrading && payments ? `Upgrade to Topper · ${formatPrice(plan.pricePaise! - credit)}` : payments && plan.pricePaise != null ? `Get ${tier === "pro" ? "Topper" : "Rank"}` : `Notify me when ${tier === "pro" ? "Topper" : "Rank"} opens`}
               </button>
             </motion.section>
           );
@@ -222,19 +222,19 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
               <motion.div role="dialog" aria-modal="true" aria-label={`Confirm ${cp.name}`} initial={{ scale: 0.95, y: 10 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.95, y: 10 }}
                 className={`${LOOK[cp.tier].ring} relative w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-3xl bg-[var(--surface)] shadow-2xl`}>
                 <div className="flex items-center justify-between gap-3 px-6 pt-6">
-                  <span className="plan-badge plan-kicker inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black tracking-normal"><Crown className="h-3.5 w-3.5" aria-hidden /> {gold ? "Pro · Gold" : "Plus · Silver"}</span>
+                  <span className="plan-badge plan-kicker inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black tracking-normal"><Crown className="h-3.5 w-3.5" aria-hidden /> {gold ? "Topper · Gold" : "Rank · Silver"}</span>
                   <button type="button" onClick={() => setConfirm(null)} aria-label="Close" className="group grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"><X className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" /></button>
                 </div>
                 <div className="px-6 pt-4">
                   <h2 className="text-sm font-bold text-[var(--text-secondary)]">Confirm {cp.name}</h2>
                   <p className="mt-1 flex items-baseline gap-2"><span className={`font-num text-5xl font-black tracking-tight ${gold ? "plan-text-gold" : "plan-text-silver"}`}>{formatPrice(total)}</span><span className="text-sm font-semibold text-[var(--text-secondary)]">today</span></p>
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">{cp.periodDays} days of {gold ? "Pro" : "Plus"} from today · taxes included</p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">{cp.periodDays} days of {gold ? "Topper" : "Rank"} from today · taxes included</p>
                   {(coupon || addStudy || credit > 0) && (
                     <dl className="mt-3 space-y-1.5 border-t border-[var(--border)] pt-3 text-sm">
                       <div className="flex justify-between"><dt className="text-[var(--text-secondary)]">{cp.name}</dt><dd className="font-num font-semibold text-[var(--text-primary)]">{formatPrice(cp.pricePaise)}</dd></div>
                       {coupon && <div className="flex justify-between"><dt className="text-[var(--text-secondary)]">Coupon {coupon.code} ({coupon.label})</dt><dd className="font-num font-semibold text-emerald-600 dark:text-emerald-400">− {formatPrice(coupon.discountPaise)}</dd></div>}
                       {addStudy && <div className="flex justify-between"><dt className="text-[var(--text-secondary)]">Core CS study bundle</dt><dd className="font-num font-semibold text-[var(--text-primary)]">{formatPrice(complete.pricePaise)}</dd></div>}
-                      {credit > 0 && <div className="flex justify-between"><dt className="text-[var(--text-secondary)]">Credit for unused Plus days</dt><dd className="font-num font-semibold text-emerald-600 dark:text-emerald-400">−{formatPrice(credit)}</dd></div>}
+                      {credit > 0 && <div className="flex justify-between"><dt className="text-[var(--text-secondary)]">Credit for unused Rank days</dt><dd className="font-num font-semibold text-emerald-600 dark:text-emerald-400">−{formatPrice(credit)}</dd></div>}
                     </dl>
                   )}
                 </div>
@@ -245,7 +245,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
                 </ul>
                 <label className="mx-6 mt-3 flex cursor-pointer items-start gap-3 rounded-2xl p-3.5 text-xs text-[var(--text-secondary)]" style={{ background: "linear-gradient(135deg, rgba(232,228,255,.55), rgba(154,140,240,.16))", border: "1px solid rgba(154,140,240,.4)" }}>
                   <input type="checkbox" checked={addStudy} onChange={(e) => setAddStudy(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#6d4be8]" />
-                  <span><b className="text-[var(--text-primary)]">Add Core CS study for {formatPrice(complete.pricePaise)}</b> <span className="study-chip ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold">Save {formatPrice(Math.max(0, packTotal(complete.packs) - complete.pricePaise))}</span><span className="mt-1 block">All nine core subject books until the end of your GATE season. Study is separate from {gold ? "Pro" : "Plus"}; the plan does not include it.</span></span>
+                  <span><b className="text-[var(--text-primary)]">Add Core CS study for {formatPrice(complete.pricePaise)}</b> <span className="study-chip ml-1 rounded-full px-2 py-0.5 text-[10px] font-bold">Save {formatPrice(Math.max(0, packTotal(complete.packs) - complete.pricePaise))}</span><span className="mt-1 block">All nine core subject books until the end of your GATE season. Study is separate from {gold ? "Topper" : "Rank"}; the plan does not include it.</span></span>
                 </label>
                 <div className="mx-6 mt-3">
                   <div className="flex gap-2">

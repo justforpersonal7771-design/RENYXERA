@@ -31,7 +31,7 @@ export default function StudyPlanPage() {
       <ToolHeader
         kicker="Planner"
         title="GATE study plan & countdown"
-        lead="Pick your paper and check your exam date (it is set from your target year). Choose your daily hours and weak sections. You get a live countdown, hours for every section weighted by the marks it has carried in real GATE papers, and a week-by-week plan that ends with revision and full mocks. Plus and Pro members can place the whole plan in their Study Planner in one step."
+        lead="Pick your paper and check your exam date (it is set from your target year). Choose your daily hours and weak sections. You get a live countdown, hours for every section weighted by the marks it has carried in real GATE papers, and a week-by-week plan that ends with revision and full mocks. Rank and Topper members can place the whole plan in their Study Planner in one step."
       />
       <StudyPlanTool byBranch={byBranch} />
       <SponsorSlot context="algorithms" seed={4} />

@@ -32,14 +32,14 @@ export async function POST(req: NextRequest) {
   if (!acct) return NextResponse.json({ error: "Link Telegram first.", needsLink: true }, { status: 409 });
   const { tier, limits } = await tierOf(m.userId);
 
-  if (kind === "block" && !limits.blockReminders) return NextResponse.json({ error: "Reminders for Study Planner blocks are a Plus and Pro feature.", upgrade: true }, { status: 403 });
+  if (kind === "block" && !limits.blockReminders) return NextResponse.json({ error: "Reminders for Study Planner blocks are a Rank and Topper feature.", upgrade: true }, { status: 403 });
   const now = Date.now();
   const rows = items.filter((i) => Date.parse(i.remindAt) > now - 60_000).map((i) => ({ user_id: m.userId, kind, remind_at: i.remindAt, title: i.title, body: i.body ?? null, event_id: i.eventId ?? null, event_date: i.eventDate ?? null, repeat: kind === "alarm" ? "daily" : null }));
   if (rows.length === 0) return NextResponse.json({ scheduled: 0 });
 
   if (kind === "timer" || kind === "alarm") {
     const cap = kind === "timer" ? limits.timers : limits.alarms;
-    if (cap === 0) return NextResponse.json({ error: "Alarms are a Plus and Pro feature.", upgrade: true }, { status: 403 });
+    if (cap === 0) return NextResponse.json({ error: "Alarms are a Rank and Topper feature.", upgrade: true }, { status: 403 });
     const { count } = await m.db.from("telegram_reminders").select("id", { count: "exact", head: true }).eq("user_id", m.userId).eq("kind", kind).is("sent_at", null);
     if ((count ?? 0) + rows.length > cap) return NextResponse.json({ error: `Your ${tier} plan allows ${cap} active ${kind}${cap === 1 ? "" : "s"}. Cancel one first${tier === "pro" ? "." : " or upgrade for more."}`, upgrade: tier !== "pro" }, { status: 403 });
   }

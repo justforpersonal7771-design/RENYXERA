@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
   const acct = await accountOf(m.db, m.userId);
   if (!acct) return NextResponse.json({ error: "Link Telegram first." }, { status: 409 });
   const { tier } = await tierOf(m.userId);
-  const r = await send(acct.chat_id, `✅ <b>Telegram is connected.</b>\nYour plan: <b>${tier === "pro" ? "Pro" : tier === "plus" ? "Plus" : "Free"}</b>. Send /help to see what I can do.`);
+  const r = await send(acct.chat_id, `✅ <b>Telegram is connected.</b>\nYour plan: <b>${tier === "pro" ? "Topper" : tier === "plus" ? "Rank" : "Start"}</b>. Send /help to see what I can do.`);
   if (r === "blocked") await m.db.from("telegram_accounts").update({ blocked: true }).eq("user_id", m.userId);
   return r === "ok" ? NextResponse.json({ ok: true }) : NextResponse.json({ error: r === "blocked" ? "You've blocked the bot in Telegram. Unblock it, then try again." : "Couldn't send right now." }, { status: 502 });
 }

@@ -53,10 +53,10 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">6. Plans: Free, Plus and Pro</h2>
-          <p>RENYXERA has three tiers. <strong className="text-[var(--text-primary)]">Free</strong> includes every official previous-year question, the exam simulator, All-India mocks, leaderboards, mistakes and revision tools, cloud sync, and a one-time trial of AI requests. <strong className="text-[var(--text-primary)]">Plus</strong> and <strong className="text-[var(--text-primary)]">Pro</strong> are paid plans that add a daily AI allowance, additional analytics and study tools, premium avatar styles and visual badges. The exact features, price and duration of each plan are shown on the Plans page and at checkout before you pay; that page is part of these Terms.</p>
+          <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">6. Plans: Start, Rank and Topper</h2>
+          <p>RENYXERA has three tiers. <strong className="text-[var(--text-primary)]">Start</strong> includes every official previous-year question, the exam simulator, All-India mocks, leaderboards, mistakes and revision tools, cloud sync, and a one-time trial of AI requests. <strong className="text-[var(--text-primary)]">Rank</strong> and <strong className="text-[var(--text-primary)]">Topper</strong> are paid plans that add a daily AI allowance, additional analytics and study tools, premium avatar styles and visual badges. The exact features, price and duration of each plan are shown on the Plans page and at checkout before you pay; that page is part of these Terms.</p>
           <p className="mt-2">Plans are bought for a fixed period (for example one month or one year) and <strong className="text-[var(--text-primary)]">do not renew automatically</strong>. Prices are in Indian Rupees and include applicable taxes unless stated otherwise. We may change prices for future purchases; a change never affects a plan you have already paid for.</p>
-          <p className="mt-2"><strong className="text-[var(--text-primary)]">Upgrading from Plus to Pro:</strong> the unused part of a paid Plus plan is credited against the Pro price, calculated from the days remaining, and Pro then runs for its full period from the upgrade date. Plans granted free of charge (for example by promotion or referral) carry no credit.</p>
+          <p className="mt-2"><strong className="text-[var(--text-primary)]">Upgrading from Rank to Topper:</strong> the unused part of a paid Rank plan is credited against the Topper price, calculated from the days remaining, and Topper then runs for its full period from the upgrade date. Plans granted free of charge (for example by promotion or referral) carry no credit.</p>
         </section>
 
         <section>
@@ -66,7 +66,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">8. AI requests, credits and fair use</h2>
-          <p>AI requests are limited per account: a one-time trial on Free, and a daily allowance on Plus and Pro that resets at midnight India time. You may also earn <strong className="text-[var(--text-primary)]">bonus AI credits</strong> through referrals or by watching a short sponsor message ("sponsor break"). Bonus credits have no cash value, cannot be transferred or sold, expire on the date shown, and are used only after your daily allowance. We may adjust allowances, credit amounts and daily limits to keep the service sustainable, and we may withhold or remove credits obtained through automation, fake accounts or other abuse.</p>
+          <p>AI requests are limited per account: a one-time trial on Start, and a daily allowance on Rank and Topper that resets at midnight India time. You may also earn <strong className="text-[var(--text-primary)]">bonus AI credits</strong> through referrals or by watching a short sponsor message ("sponsor break"). Bonus credits have no cash value, cannot be transferred or sold, expire on the date shown, and are used only after your daily allowance. We may adjust allowances, credit amounts and daily limits to keep the service sustainable, and we may withhold or remove credits obtained through automation, fake accounts or other abuse.</p>
         </section>
 
         <section>

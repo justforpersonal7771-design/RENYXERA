@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
         const { count: recentNew } = await db.from("device_sessions").select("id", { count: "exact", head: true })
           .eq("user_id", c.userId).gte("created_at", since);
         if ((recentNew ?? 0) >= PRO_NEW_DEVICES_PER_30D) {
-          return NextResponse.json({ revoked: false, deviceLimit: "cooldown", message: "Pro has been used on too many new devices this month. You can keep using the free plan here, or continue on your usual devices." });
+          return NextResponse.json({ revoked: false, deviceLimit: "cooldown", message: "Topper has been used on too many new devices this month. You can keep using the free plan here, or continue on your usual devices." });
         }
         if ((active ?? []).length >= PRO_DEVICE_LIMIT) {
           return NextResponse.json({ revoked: false, deviceLimit: "full", limit: PRO_DEVICE_LIMIT, devices: (active ?? []).map(({ created_at, ...d }) => d) });

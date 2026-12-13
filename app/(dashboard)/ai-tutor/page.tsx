@@ -546,8 +546,8 @@ export default function AITutorWorkspace() {
     if (!question) return;
     // GATE-level practice sets are Plus (daily limit) and Pro (full); the server enforces it too.
     if (!ent.loading && ent.tier === "free") {
-      useToastStore.getState().show("GATE-level practice sets come with Plus and Pro.", "info");
-      openUpgrade("GATE-level practice sets are part of Plus and Pro");
+      useToastStore.getState().show("GATE-level practice sets come with Rank and Topper.", "info");
+      openUpgrade("GATE-level practice sets are part of Rank and Topper");
       return;
     }
     setGeneratingPractice(true); setPracticeReady(false);
@@ -1355,7 +1355,7 @@ type Attempt = { picked: string[]; nat: string; right: boolean };
 type TutorData = AIExplanation & { practice?: PracticeAsk; attempt?: Attempt };
 
 /** AI limit messages ("You've used your free AI tries ...", daily limit): they carry an Upgrade button. */
-const LIMIT_RE = /free AI tries|daily (AI )?limit|requests a day|upgrade to (Plus|Pro)|limit reached/i;
+const LIMIT_RE = /free AI tries|daily (AI )?limit|requests a day|upgrade to (Rank|Topper)|limit reached/i;
 
 /** A follow-up answer in the thread: the Mentor's logo, the point first, then the steps, formulas and a shortcut when there are any. */
 function TutorReply({ data, anchorId }: { data: AIExplanation; anchorId: string }) {

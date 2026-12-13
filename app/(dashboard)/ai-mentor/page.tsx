@@ -89,7 +89,7 @@ export default function AIMentorPage() {
           </div>
           <div className="card-inset space-y-3 p-4">
             {locked ? (
-              <p className="text-sm text-[var(--text-secondary)]">Chat is part of Plus ({AI_DAILY.plus} requests a day) and Pro ({AI_DAILY.pro}). Free accounts get a few starter requests. <button type="button" onClick={() => openUpgrade("Plus and Pro plans")} className="cursor-pointer font-bold underline">See plans</button></p>
+              <p className="text-sm text-[var(--text-secondary)]">Chat is part of Rank ({AI_DAILY.plus} requests a day) and Topper ({AI_DAILY.pro}). Free accounts get a few starter requests. <button type="button" onClick={() => openUpgrade("Rank and Topper plans")} className="cursor-pointer font-bold underline">See plans</button></p>
             ) : (
               <p className="text-sm text-[var(--text-secondary)]">{AI_DAILY[tier]} chat requests a day on your plan. The plan, actions and notes on this page are free.</p>
             )}

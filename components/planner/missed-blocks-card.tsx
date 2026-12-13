@@ -62,7 +62,7 @@ export function MissedBlocksCard() {
           {ent.tier === "pro" ? (
             <button type="button" onClick={replan} disabled={!!busy} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--tint-butter)] px-4 text-xs font-bold text-[var(--tint-butter-ink)] disabled:opacity-60 cursor-pointer">{busy === "replan" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />} Re-plan the rest</button>
           ) : (
-            <button type="button" onClick={() => openUpgrade("Re-plan the rest is a Pro feature")} className="cursor-pointer inline-flex h-9 items-center gap-1.5 rounded-lg border border-amber-500/50 px-4 text-xs font-bold text-amber-700 dark:text-amber-300"><Sparkles className="h-3.5 w-3.5" /> Re-plan the rest · Pro</button>
+            <button type="button" onClick={() => openUpgrade("Re-plan the rest is a Topper feature")} className="cursor-pointer inline-flex h-9 items-center gap-1.5 rounded-lg border border-amber-500/50 px-4 text-xs font-bold text-amber-700 dark:text-amber-300"><Sparkles className="h-3.5 w-3.5" /> Re-plan the rest · Topper</button>
           )}
           <button type="button" onClick={skip} disabled={!!busy} className="h-9 rounded-lg border border-[var(--border)] px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">Skip them</button>
           <button type="button" onClick={dismiss} className="h-9 rounded-lg px-3 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">Ask me tomorrow</button>

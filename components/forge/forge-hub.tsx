@@ -103,7 +103,7 @@ function Forge({ tier }: { tier: Tier }) {
         {tab === "daily" && (rules.questions ? <Daily tier={tier} data={daily} /> : <Taster data={daily} />)}
         {tab === "practice" && (rules.questions ? <Practice tier={tier} /> : <Taster data={daily} />)}
         {tab === "mocks" && <Mocks />}
-        {tab === "bookmarks" && (rules.questions ? <Bookmarks /> : <Locked plan="Plus" what="Bookmark Forge questions to revise later with Plus or Pro." />)}
+        {tab === "bookmarks" && (rules.questions ? <Bookmarks /> : <Locked plan="Rank" what="Bookmark Forge questions to revise later with Rank or Topper." />)}
       </FolderTabs>
       <PlanCompare rows={[
         ["Forge Mocks (full papers, ranked)", "✓", "✓", "✓"],
@@ -131,7 +131,7 @@ function Hero({ tier, count }: { tier: Tier; count?: number }) {
           <div className="mt-5 flex flex-wrap gap-2.5">
             {FORGE[tier].questions
               ? <button type="button" className="btn-main"><Flame className="h-4 w-4" /> Continue today&apos;s Forge</button>
-              : <Link href="/pro" onClick={() => track("upgrade_clicked", null, "forge_unlock_all")} className="btn-main"><Lock className="h-4 w-4" /> Unlock all with Plus</Link>}
+              : <Link href="/pro" onClick={() => track("upgrade_clicked", null, "forge_unlock_all")} className="btn-main"><Lock className="h-4 w-4" /> Unlock all with Rank</Link>}
             {count === undefined && <span className="pill-soft"><Users className="h-4 w-4" /> {d.boardSize.toLocaleString()} students today</span>}
           </div>
         </div>
@@ -172,8 +172,8 @@ function Taster({ data }: { data: FeedData }) {
   return (
     <div className="space-y-3">
       <div className="card-pastel flex flex-wrap items-center justify-between gap-3 p-4" data-tint="butter">
-        <p className="text-sm text-[var(--text-secondary)]"><b className="text-[var(--text-primary)]">Try Forge free.</b> These questions are yours to play. Plus unlocks every question with its worked solution, shortcut and trap.</p>
-        <Link href="/pro" onClick={() => track("upgrade_clicked", null, "forge_taster_banner")} className="pill-ink shrink-0">See Plus</Link>
+        <p className="text-sm text-[var(--text-secondary)]"><b className="text-[var(--text-primary)]">Try Forge free.</b> These questions are yours to play. Rank unlocks every question with its worked solution, shortcut and trap.</p>
+        <Link href="/pro" onClick={() => track("upgrade_clicked", null, "forge_taster_banner")} className="pill-ink shrink-0">See Rank</Link>
       </div>
       <Feed data={data} empty="Forge questions are on the way.">{(q, i) => <ItemCard key={q.id} q={q} n={i + 1} taster />}</Feed>
       {locked.map((l) => (
@@ -184,7 +184,7 @@ function Taster({ data }: { data: FeedData }) {
             <span className="block text-xs text-[var(--text-muted)]">{l.subject} · {DIFF[l.difficulty]?.label} · {l.question_type} · {l.marks} {l.marks === 1 ? "mark" : "marks"}</span>
             <span aria-hidden className="mt-2 block space-y-1.5 blur-[3px]"><span className="block h-2.5 w-11/12 rounded-full bg-[var(--surface-secondary)]" /><span className="block h-2.5 w-7/12 rounded-full bg-[var(--surface-secondary)]" /></span>
           </span>
-          <span className="shrink-0 rounded-full bg-[var(--tint-butter)] px-3 py-1.5 text-xs font-bold text-[var(--tint-butter-ink)] group-hover:bg-[var(--ink)] group-hover:text-[var(--background)]">Unlock with Plus</span>
+          <span className="shrink-0 rounded-full bg-[var(--tint-butter)] px-3 py-1.5 text-xs font-bold text-[var(--tint-butter-ink)] group-hover:bg-[var(--ink)] group-hover:text-[var(--background)]">Unlock with Rank</span>
         </Link>
       ))}
     </div>
@@ -210,8 +210,8 @@ function Daily({ tier, data }: { tier: Tier; data: FeedData }) {
       <aside className="grid gap-3 md:grid-cols-2">
         <div className="card-pastel p-5" data-tint="butter">
           <p className="font-bold text-[var(--text-primary)]">Your plan</p>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">{limit === null ? "Unlimited Forge questions, every past Daily Forge and the X questions." : `${limit} Forge questions a day. Past Daily Forges and X questions come with Pro.`}</p>
-          {limit !== null && <Link href="/pro" className="mt-3 inline-flex text-sm font-bold text-[var(--tint-butter-ink)] underline underline-offset-4">See Pro</Link>}
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">{limit === null ? "Unlimited Forge questions, every past Daily Forge and the X questions." : `${limit} Forge questions a day. Past Daily Forges and X questions come with Topper.`}</p>
+          {limit !== null && <Link href="/pro" className="mt-3 inline-flex text-sm font-bold text-[var(--tint-butter-ink)] underline underline-offset-4">See Topper</Link>}
         </div>
         <div className="card-pastel p-5" data-tint="mint">
           <p className="font-bold text-[var(--text-primary)]">How Forge is made</p>
@@ -328,7 +328,7 @@ function ItemCard({ q, n, done, taster }: { q: Q; n: number; done?: boolean; tas
         {err && <span role="alert" className="font-semibold text-rose-600">{err}</span>}
         {q.solvedBy !== undefined && <span>{q.solvedBy} solved · {q.accuracy}% right</span>}
         <button type="button" onClick={reveal} disabled={busy} aria-expanded={open} className="ml-auto inline-flex items-center gap-1 rounded-full bg-[var(--surface-secondary)] px-3 py-1.5 text-sm font-semibold text-[var(--text-primary)]">
-          {open ? "Hide solution" : taster ? "Solution (Plus)" : "Show solution"} <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} />
+          {open ? "Hide solution" : taster ? "Solution (Rank)" : "Show solution"} <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} />
         </button>
       </footer>
       <AnimatePresence initial={false}>
@@ -337,7 +337,7 @@ function ItemCard({ q, n, done, taster }: { q: Q; n: number; done?: boolean; tas
             <div className="mt-4 space-y-3 rounded-2xl bg-[var(--surface-secondary)] p-4 text-sm">
               <p className="font-bold text-[var(--text-primary)]">Answer: <span className="font-num">{answer}</span></p>
               {taster && !solution && (
-                <p className="flex flex-wrap items-center gap-2 rounded-xl bg-[var(--tint-butter)] p-3 text-[var(--tint-butter-ink)]"><Lock className="h-4 w-4 shrink-0" /><span className="flex-1">The worked solution, shortcut and trap come with Plus.</span><Link href="/pro" onClick={() => track("upgrade_clicked", null, "forge_solution")} className="font-bold underline underline-offset-4">See Plus</Link></p>
+                <p className="flex flex-wrap items-center gap-2 rounded-xl bg-[var(--tint-butter)] p-3 text-[var(--tint-butter-ink)]"><Lock className="h-4 w-4 shrink-0" /><span className="flex-1">The worked solution, shortcut and trap come with Rank.</span><Link href="/pro" onClick={() => track("upgrade_clicked", null, "forge_solution")} className="font-bold underline underline-offset-4">See Rank</Link></p>
               )}
               {solution && <>
                 <ol className="space-y-1.5 text-[var(--text-secondary)]">{solution.steps.map((s, i) => <li key={i} className="flex gap-2"><span className="font-num font-bold text-[var(--text-primary)]">{i + 1}.</span><Tex>{s}</Tex></li>)}</ol>

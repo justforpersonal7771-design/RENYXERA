@@ -53,7 +53,7 @@ export function PlanInsights() {
   }, [opts, pro, today, extra, examShift]);
 
   if (!ent.paid || !loaded) return null;
-  const lock = (what: string) => openUpgrade(`${what} is a Pro feature`);
+  const lock = (what: string) => openUpgrade(`${what} is a Topper feature`);
   const hrs = (m: number) => `${Math.round((m / 60) * 10) / 10} h`;
 
   const exportIcs = () => {
@@ -145,7 +145,7 @@ export function PlanInsights() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)]"><Gauge className="h-4 w-4 text-violet-500" aria-hidden /> How your plan is going</h2>
           {pro ? <span className={`rounded-full px-2.5 py-1 text-xs font-black tracking-normal ${h.cls}`}>{h.label}</span> : (
-            <button type="button" onClick={() => lock("The on-track check")} className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-1 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300"><Lock className="h-3 w-3" aria-hidden /> Pro: on-track check</button>
+            <button type="button" onClick={() => lock("The on-track check")} className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-1 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300"><Lock className="h-3 w-3" aria-hidden /> Topper: on-track check</button>
           )}
         </div>
         {progress.total === 0 ? <p className="mt-3 text-sm text-[var(--text-secondary)]">No plan blocks yet. Make a plan in the study-plan tool and your progress shows here.</p> : (
@@ -170,7 +170,7 @@ export function PlanInsights() {
           <button type="button" onClick={printPlan} className={btn}><Download className="h-4 w-4" /> Print plan</button>
           <button type="button" onClick={addMocks} disabled={busy === "mocks"} className={btn}>{busy === "mocks" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Timer className="h-4 w-4" />} Add upcoming mocks</button>
           {pro ? <button type="button" onClick={replanWeak} disabled={busy === "weak"} className={btn}>{busy === "weak" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4 text-amber-500" />} Re-plan around my weak topics</button>
-            : <button type="button" onClick={() => lock("Re-planning around your weak topics")} className={btn}><Lock className="h-4 w-4 text-amber-500" /> Re-plan around weak topics · Pro</button>}
+            : <button type="button" onClick={() => lock("Re-planning around your weak topics")} className={btn}><Lock className="h-4 w-4 text-amber-500" /> Re-plan around weak topics · Topper</button>}
         </div>
         <label className="mt-4 flex items-center gap-2 text-sm text-[var(--text-primary)] cursor-pointer">
           <input type="checkbox" checked={reviewsOn} onChange={(e) => { setReviewsOn(e.target.checked); try { localStorage.setItem(REVIEWS_OFF_KEY, e.target.checked ? "0" : "1"); } catch { /* ignore */ } }} className="h-4 w-4 accent-violet-600" />
@@ -180,10 +180,10 @@ export function PlanInsights() {
       </section>
 
       <section className={`${card} lg:col-span-2`}>
-        <h2 className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)]"><Sparkles className="h-4 w-4 text-amber-500" aria-hidden /> What if? <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">Pro</span></h2>
+        <h2 className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)]"><Sparkles className="h-4 w-4 text-amber-500" aria-hidden /> What if? <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">Topper</span></h2>
         {!pro ? (
           <div className="mt-2"><p className="text-sm text-[var(--text-secondary)]">Try studying more or less each day, or a different exam date, and see how your plan changes before you commit.</p>
-            <button type="button" onClick={() => lock("What-if planning")} className="mt-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-[var(--tint-butter)] px-5 text-sm font-bold text-[var(--tint-butter-ink)]">Unlock with Pro</button></div>
+            <button type="button" onClick={() => lock("What-if planning")} className="mt-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-[var(--tint-butter)] px-5 text-sm font-bold text-[var(--tint-butter-ink)]">Unlock with Topper</button></div>
         ) : !opts ? <p className="mt-2 text-sm text-[var(--text-secondary)]">Make a plan first, then compare changes here.</p> : (
           <>
             <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

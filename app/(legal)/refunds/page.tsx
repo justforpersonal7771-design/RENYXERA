@@ -26,7 +26,7 @@ export default function RefundPolicyPage() {
         <section>
           <h2 className={H}>1. What we sell</h2>
           <p>
-            Paid plans (Plus and Pro, as a monthly, yearly or season pass) and, when they launch, Study materials (subject packs and bundles) are sold in
+            Paid plans (Rank and Pro, as a monthly, yearly or season pass) and, when they launch, Study materials (subject packs and bundles) are sold in
             Indian Rupees through a licensed payment gateway. The price, what&apos;s included and the access period are shown before you pay, and you accept
             these terms at checkout.
           </p>

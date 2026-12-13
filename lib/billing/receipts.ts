@@ -26,7 +26,7 @@ export function planLabel(planId: string): string {
   if (sb) return `Study · ${BUNDLES.find((b) => b.id === sb[1])?.name ?? sb[1]}`;
   if (planId === "study_custom") return "Study · Your bundle";
   const m = /^(plus|pro)_season_(\d{4})$/.exec(planId);
-  if (m) return `${m[1] === "pro" ? "Pro" : "Plus"} · GATE ${m[2]} Pass`;
+  if (m) return `${m[1] === "pro" ? "Topper" : "Rank"} · GATE ${m[2]} Pass`;
   return planId;
 }
 

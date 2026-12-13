@@ -7,7 +7,7 @@ export function PlanCompare({ rows, title = "What each plan gets" }: { rows: [st
       <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">{title}</h2>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[520px] text-sm">
-          <thead><tr>{["", "Free", "Plus", "Pro"].map((h, i) => (
+          <thead><tr>{["", "Start", "Rank", "Topper"].map((h, i) => (
             <th key={h || "feature"} scope="col" className={`px-3 py-2 font-bold ${i ? "text-center" : "text-left"}`}>
               {i ? <span className="rounded-full px-3 py-1" style={{ background: `var(--tint-${PLAN_TINT[i]})`, color: `var(--tint-${PLAN_TINT[i]}-ink)` }}>{h}</span> : <span className="sr-only">Feature</span>}
             </th>))}</tr></thead>

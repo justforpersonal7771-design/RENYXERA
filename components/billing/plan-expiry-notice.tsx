@@ -38,11 +38,11 @@ export function PlanExpiryNotice() {
     if (left > WARN_DAYS * DAY) return null;
     const days = Math.max(0, Math.ceil(left / DAY));
     urgent = days <= 2;
-    text = `Your ${ent.tier === "pro" ? "Pro" : "Plus"} plan ${days <= 1 ? "ends today or tomorrow" : `ends in ${days} days`} (${fmt(Date.parse(ent.validUntil))}). Renew to keep your AI requests, analytics and downloads.`;
+    text = `Your ${ent.tier === "pro" ? "Topper" : "Rank"} plan ${days <= 1 ? "ends today or tomorrow" : `ends in ${days} days`} (${fmt(Date.parse(ent.validUntil))}). Renew to keep your AI requests, analytics and downloads.`;
   } else if (!ent.paid) {
     const last = read<{ tier: string; until: number }>(UNTIL_KEY);
     if (!last || last.until > now || now - last.until > 30 * DAY) return null;
-    text = `Your ${last.tier === "pro" ? "Pro" : "Plus"} plan ended on ${fmt(last.until)}. Renew to get your AI requests, analytics and downloads back.`;
+    text = `Your ${last.tier === "pro" ? "Topper" : "Rank"} plan ended on ${fmt(last.until)}. Renew to get your AI requests, analytics and downloads back.`;
     urgent = true;
   }
   if (!text) return null;

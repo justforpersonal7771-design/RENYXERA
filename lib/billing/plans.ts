@@ -17,9 +17,9 @@ export const BILLING_MODE: BillingMode = ((): BillingMode => {
 export type Tier = "free" | "plus" | "pro";
 export const TIER_RANK: Record<Tier, number> = { free: 0, plus: 1, pro: 2 };
 export const TIERS: { id: Tier; name: string; metal: string }[] = [
-  { id: "free", name: "Free", metal: "" },
-  { id: "plus", name: "Plus", metal: "Silver" },
-  { id: "pro", name: "Pro", metal: "Gold" },
+  { id: "free", name: "Start", metal: "" },
+  { id: "plus", name: "Rank", metal: "Silver" },
+  { id: "pro", name: "Topper", metal: "Gold" },
 ];
 
 export type SeasonPlanId = `${"plus" | "pro"}_season_${number}`;
@@ -32,10 +32,10 @@ export type Plan = { id: PlanId; tier: Exclude<Tier, "free">; name: string; peri
 
 export const PLANS: Plan[] = [
   // Prices set by the owner 30 Sep 2026 (INR, inclusive). Payments stay off until BILLING_MODE changes.
-  { id: "plus_monthly", tier: "plus", name: "Plus · Monthly", periodDays: 30, periodLabel: "per month", pricePaise: 2900, listPricePaise: null },
-  { id: "plus_yearly", tier: "plus", name: "Plus · Yearly", periodDays: 365, periodLabel: "per year", pricePaise: 24900 },
-  { id: "pro_monthly", tier: "pro", name: "Pro · Monthly", periodDays: 30, periodLabel: "per month", pricePaise: 9900, listPricePaise: null },
-  { id: "pro_yearly", tier: "pro", name: "Pro · Yearly", periodDays: 365, periodLabel: "per year", pricePaise: 79900 },
+  { id: "plus_monthly", tier: "plus", name: "Rank · Monthly", periodDays: 30, periodLabel: "per month", pricePaise: 2900, listPricePaise: null },
+  { id: "plus_yearly", tier: "plus", name: "Rank · Yearly", periodDays: 365, periodLabel: "per year", pricePaise: 24900 },
+  { id: "pro_monthly", tier: "pro", name: "Topper · Monthly", periodDays: 30, periodLabel: "per month", pricePaise: 9900, listPricePaise: null },
+  { id: "pro_yearly", tier: "pro", name: "Topper · Yearly", periodDays: 365, periodLabel: "per year", pricePaise: 79900 },
 ];
 
 // ── GATE season pass ─────────────────────────────────────────────────────────────────────────
@@ -59,7 +59,7 @@ export function seasonPlan(tier: "plus" | "pro", year: number, nowMs: number): P
   const months = Math.max(1, Math.ceil(periodDays / 30.4375));
   const yearly = PLANS.find((p) => p.id === `${tier}_yearly`)!.pricePaise!;
   const raw = months <= 12 ? Math.min(months * SEASON_RATE[tier], yearly) : (months * yearly / 12) * (months > 24 ? 0.9 : 1);
-  return { id: `${tier}_season_${year}`, tier, name: `${tier === "pro" ? "Pro" : "Plus"} · GATE ${year} Pass`, periodDays, periodLabel: `until 31 Mar ${year}`, pricePaise: endIn9(raw) };
+  return { id: `${tier}_season_${year}`, tier, name: `${tier === "pro" ? "Topper" : "Rank"} · GATE ${year} Pass`, periodDays, periodLabel: `until 31 Mar ${year}`, pricePaise: endIn9(raw) };
 }
 
 /** Looks up a fixed plan, or builds a season pass (price and length depend on `nowMs`, so pass the server clock). */
@@ -107,7 +107,7 @@ export const TIER_FEATURES: Record<Exclude<Tier, "free">, { title: string; body:
   plus: [
     { title: `Forge: ${FORGE.plus.dailyLimit} original GATE-level questions a day`, body: "Every question with its worked solution, shortcut and trap, plus the solutions after each Forge Mock." },
     { title: `${PLUS_AI_DAILY} AI requests every day`, body: "AI Mentor & Tutor for daily doubts and revision." },
-    { title: `GATE-level practice: ${PLUS_PRACTICE_SETS_DAILY} new sets a day`, body: `Fresh AI-made questions on any topic, ${PLUS_PRACTICE_SETS_DAILY * 8} a day. Pro has no set limit.` },
+    { title: `GATE-level practice: ${PLUS_PRACTICE_SETS_DAILY} new sets a day`, body: `Fresh AI-made questions on any topic, ${PLUS_PRACTICE_SETS_DAILY * 8} a day. Topper has no set limit.` },
     { title: "Smart insights & daily adaptive path", body: "Personal insights and a focus topic chosen for you every day." },
     { title: "Exam trends & AI Insights revision", body: "Accuracy and score trend across tests; AI shortcut sheets in Revision." },
     { title: "6 Silver avatar styles", body: "Avataaar, Big Smile, Open Peeps, Persona, Pixel Art, Fun Emoji." },
@@ -117,7 +117,7 @@ export const TIER_FEATURES: Record<Exclude<Tier, "free">, { title: string; body:
   ],
   pro: [
     { title: "Unlimited Forge, including the hardest tier", body: "No daily limit, the archive of past Forge Mocks and the X tier of exam-topping questions." },
-    { title: `${PRO_AI_DAILY} AI requests every day`, body: "Twice Plus — for students who lean on the AI Mentor." },
+    { title: `${PRO_AI_DAILY} AI requests every day`, body: "Twice Rank — for students who lean on the AI Mentor." },
     { title: "Unlimited GATE-level practice", body: "New AI-made practice sets on any topic, as many as your daily AI requests allow." },
     { title: "Deep analytics", body: "Detailed mock analytics, topic ladders and difficulty analysis." },
     { title: "Offline downloads", body: "Save whole papers and practise without internet." },

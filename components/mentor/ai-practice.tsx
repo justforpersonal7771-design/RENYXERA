@@ -62,12 +62,12 @@ export function AiPracticePanel({ topics, subjects }: { topics: { topic: string;
   return (
     <section className="card-pastel p-5" data-tint="rose" aria-label="AI practice">
       <h2 className="flex items-center gap-2 font-display text-lg font-extrabold text-[var(--text-primary)]"><Sparkles className="h-5 w-5" /> Practise with AI questions</h2>
-      <p className="mt-1 text-sm text-[var(--text-secondary)]">A fresh set on a topic you pick, like Spark in Exam Setup. Plus and Pro have a daily limit on sets.</p>
+      <p className="mt-1 text-sm text-[var(--text-secondary)]">A fresh set on a topic you pick, like Spark in Exam Setup. Rank and Topper have a daily limit on sets.</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {options.length > 0 ? <CustomDropdown value={sel || options[0].value} onChange={setSel} options={options} className="w-full text-sm sm:w-80" /> : <p className="text-sm text-[var(--text-muted)]">Take a test and I will suggest topics. ({subjects.length} subjects known)</p>}
         <button type="button" onClick={gen} disabled={busy || !options.length} className="btn-main !h-11 !text-sm disabled:opacity-50">{busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Making your set</> : "Make 8 questions"}</button>
       </div>
-      {err && <p className="mt-3 rounded-xl bg-[var(--tint-butter)] px-3 py-2 text-sm text-[var(--tint-butter-ink)]">{err} <button type="button" onClick={() => openUpgrade("Plus and Pro plans")} className="cursor-pointer font-bold underline">See plans</button></p>}
+      {err && <p className="mt-3 rounded-xl bg-[var(--tint-butter)] px-3 py-2 text-sm text-[var(--tint-butter-ink)]">{err} <button type="button" onClick={() => openUpgrade("Rank and Topper plans")} className="cursor-pointer font-bold underline">See plans</button></p>}
       {set && (
         <div className="mt-4 space-y-4">
           {set.map((q, i) => {

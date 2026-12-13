@@ -39,7 +39,7 @@ export const TG_MATRIX: { label: string; info: string; free: string; plus: strin
   { label: "Reminders before a mock", info: "A day before, at 5 PM the evening before (to revise), and about 30 minutes before an All-India mock, so you don't miss it.", free: "Yes", plus: "Yes", pro: "Yes" },
   { label: "Streak reminder", info: "If you practised yesterday but not yet today, the bot nudges you at 8 pm so your streak doesn't break.", free: "—", plus: "Yes", pro: "Yes" },
   { label: "Quiet hours", info: "Pick the hours when you don't want nudges, for example 10:30 pm to 6:30 am. Reminders wait until the quiet time ends. Alarms and timers you set yourself still ring.", free: "—", plus: "Yes", pro: "Yes" },
-  { label: "Warning before your plan ends", info: "3 days and 1 day before your Plus or Pro ends, so it never runs out by surprise.", free: "—", plus: "Yes", pro: "Yes" },
+  { label: "Warning before your plan ends", info: "3 days and 1 day before your Rank or Topper ends, so it never runs out by surprise.", free: "—", plus: "Yes", pro: "Yes" },
   { label: "Evening check on unfinished tasks", info: "Each night the bot asks about tasks you didn't finish. Move them to tomorrow, or leave them. It never moves anything without your tap.", free: "—", plus: "—", pro: "Yes" },
   { label: "Verify your mobile number", info: "Share your number once through Telegram. This proves the number is yours, then it is locked to your account so nobody else can use it.", free: "Yes", plus: "Yes", pro: "Yes" },
   { label: "Ask the AI Mentor in Telegram", info: "Send /ask followed by your doubt and get a short answer in the chat. It uses the same daily AI requests as the app, so nothing extra is charged.", free: "—", plus: "—", pro: "Yes" },

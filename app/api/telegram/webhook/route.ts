@@ -134,7 +134,7 @@ async function onContact(db: Db, chatId: number, from: TgUser, c: { phone_number
 
 /** Pro: a doubt answered by the AI Mentor, from Telegram. */
 async function ask(db: Db, acct: Account, chatId: number, question: string, allowed: boolean) {
-  if (!allowed) return void (await send(chatId, "Asking the AI Mentor from Telegram is a <b>Pro</b> feature.", [[{ text: "See plans", url: appLink("/pro") }]]));
+  if (!allowed) return void (await send(chatId, "Asking the AI Mentor from Telegram is a <b>Topper</b> feature.", [[{ text: "See plans", url: appLink("/pro") }]]));
   if (question.length < 8) return void (await send(chatId, "Send your doubt after the command, for example:\n<code>/ask Why is the time complexity of building a heap O(n)?</code>"));
   if (!checkRateLimit(`tgask:${acct.user_id}`, { limit: 4, windowMs: 60_000 }).allowed) return void (await send(chatId, "One moment, you're asking quickly. Try again in a minute."));
   await send(chatId, "🤔 Thinking…");
@@ -154,7 +154,7 @@ async function timer(db: Db, acct: Account, chatId: number, arg: string, cap: nu
 }
 
 async function alarm(db: Db, acct: Account, chatId: number, arg: string, cap: number, tier: string) {
-  if (cap === 0) return void (await send(chatId, "Daily alarms are a <b>Plus</b> and <b>Pro</b> feature.", [[{ text: "See plans", url: appLink("/pro") }]]));
+  if (cap === 0) return void (await send(chatId, "Daily alarms are a <b>Rank</b> and <b>Topper</b> feature.", [[{ text: "See plans", url: appLink("/pro") }]]));
   const m = /^([01]?\d|2[0-3]):([0-5]\d)(?:\s+(.{1,80}))?$/.exec(arg);
   if (!m) return void (await send(chatId, "Use <code>/alarm 06:00</code> or <code>/alarm 21:30 Revise OS</code> (24-hour, India time). It repeats every day."));
   const { count } = await db.from("telegram_reminders").select("id", { count: "exact", head: true }).eq("user_id", acct.user_id).eq("kind", "alarm").is("sent_at", null);
@@ -182,7 +182,7 @@ async function cancel(db: Db, acct: Account, chatId: number, arg: string) {
 }
 
 async function digest(db: Db, acct: Account, chatId: number, arg: string, allowed: boolean) {
-  if (!allowed) return void (await send(chatId, "The morning digest is a <b>Plus</b> and <b>Pro</b> feature.", [[{ text: "See plans", url: appLink("/pro") }]]));
+  if (!allowed) return void (await send(chatId, "The morning digest is a <b>Rank</b> and <b>Topper</b> feature.", [[{ text: "See plans", url: appLink("/pro") }]]));
   const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(arg);
   if (!m) return void (await send(chatId, `Your digest arrives at <b>${acct.digest_time} IST</b>. Change it with <code>/digest 07:30</code>.`));
   const hhmm = `${m[1].padStart(2, "0")}:${m[2]}`;
@@ -209,7 +209,7 @@ async function onCallback(db: Db, cb: NonNullable<Update["callback_query"]>) {
       return void (await clear());
     }
     const ent = await getEntitlement(acct.user_id);
-    if (!TG_LIMITS[ent.tier].blockReminders) return void (await answerCallback(cb.id, "Snooze is a Plus feature."));
+    if (!TG_LIMITS[ent.tier].blockReminders) return void (await answerCallback(cb.id, "Snooze is a Rank feature."));
     await db.from("telegram_reminders").insert({ user_id: acct.user_id, kind: r.kind, remind_at: new Date(Date.now() + 15 * 60_000).toISOString(), title: r.title, body: r.body, event_id: r.event_id, event_date: r.event_date });
     await answerCallback(cb.id, "I'll remind you again in 15 minutes ⏰");
     return void (await clear());
@@ -217,7 +217,7 @@ async function onCallback(db: Db, cb: NonNullable<Update["callback_query"]>) {
 
   if (action === "roll") {
     const ent = await getEntitlement(acct.user_id);
-    if (!TG_LIMITS[ent.tier].rollPrompt) return void (await answerCallback(cb.id, "That's a Pro feature."));
+    if (!TG_LIMITS[ent.tier].rollPrompt) return void (await answerCallback(cb.id, "That's a Topper feature."));
     const today = istParts(Date.now()).date;
     if (arg === "yes") {
       const { data: open } = await db.from("telegram_reminders").select("id, event_id").eq("user_id", acct.user_id).eq("kind", "block").eq("event_date", today).is("done_at", null).not("event_id", "is", null);

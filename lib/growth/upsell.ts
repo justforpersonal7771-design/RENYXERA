@@ -30,12 +30,12 @@ export function pickUpsell(ctx: UpsellContext, pendingMistakes = 0, now = Date.n
   if (s.shown >= MAX_TOTAL || now < s.snoozeUntil || now - s.last < GAP) return null;
   const fresh1 = (id: string) => !s.fired.includes(id);
   if (ctx === "results") {
-    if (s.tests >= 10 && fresh1("tests_10")) return { id: "tests_10", title: "10 tests done", body: `If the AI Mentor has been useful, Plus (${formatPrice(plus?.pricePaise ?? null)}/month) keeps it available every day.` };
-    if (s.tests >= 5 && fresh1("tests_5")) return { id: "tests_5", title: "5 tests done", body: "Pro adds deep analytics: topic ladders and difficulty analysis, to see where marks leak." };
-    if (s.tests >= 2 && fresh1("tests_2")) return { id: "tests_2", title: "2 tests done", body: "Plus gives the AI Mentor 75 requests a day, enough to explain every mistake. Practice stays free." };
+    if (s.tests >= 10 && fresh1("tests_10")) return { id: "tests_10", title: "10 tests done", body: `If the AI Mentor has been useful, Rank (${formatPrice(plus?.pricePaise ?? null)}/month) keeps it available every day.` };
+    if (s.tests >= 5 && fresh1("tests_5")) return { id: "tests_5", title: "5 tests done", body: "Topper adds deep analytics: topic ladders and difficulty analysis, to see where marks leak." };
+    if (s.tests >= 2 && fresh1("tests_2")) return { id: "tests_2", title: "2 tests done", body: "Rank gives the AI Mentor 75 requests a day, enough to explain every mistake. Practice stays free." };
   }
-  if (ctx === "mistakes" && pendingMistakes >= 10 && fresh1("mistakes_10")) return { id: "mistakes_10", title: `${pendingMistakes} mistakes waiting`, body: "Plus lets the AI Mentor explain them quickly (75 requests a day). Re-solving them yourself stays free." };
-  if (ctx === "analytics" && (s.visits.analytics ?? 0) >= 3 && fresh1("analytics_3")) return { id: "analytics_3", title: "Digging into your analytics?", body: "Pro adds detailed topic ladders and difficulty analysis." };
+  if (ctx === "mistakes" && pendingMistakes >= 10 && fresh1("mistakes_10")) return { id: "mistakes_10", title: `${pendingMistakes} mistakes waiting`, body: "Rank lets the AI Mentor explain them quickly (75 requests a day). Re-solving them yourself stays free." };
+  if (ctx === "analytics" && (s.visits.analytics ?? 0) >= 3 && fresh1("analytics_3")) return { id: "analytics_3", title: "Digging into your analytics?", body: "Topper adds detailed topic ladders and difficulty analysis." };
   return null;
 }
 

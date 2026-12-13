@@ -56,7 +56,7 @@ export function PlanUpsellCard({ className = "" }: { className?: string }) {
   const ent = useEntitlements();
   if (ent.loading || TIER_RANK[ent.tier] >= TIER_RANK.pro) return null;
   const free = TIER_RANK[ent.tier] < TIER_RANK.plus;
-  return <PremiumCard skin={free ? "silver" : "gold"} compact className={className} eyebrow={free ? "Plus · Silver" : "Pro · Gold"} title={free ? "Practise without limits" : "Go further with Pro"} body={free ? "More Mentor messages and Forge questions every day." : "Unlimited Forge and the most Mentor messages."} cta="See plans" onClick={() => openUpgrade(free ? "Plus plan" : "Pro plan")} />;
+  return <PremiumCard skin={free ? "silver" : "gold"} compact className={className} eyebrow={free ? "Rank · Silver" : "Topper · Gold"} title={free ? "Practise without limits" : "Go further with Topper"} body={free ? "More Mentor messages and Forge questions every day." : "Unlimited Forge and the most Mentor messages."} cta="See plans" onClick={() => openUpgrade(free ? "Rank plan" : "Topper plan")} />;
 }
 
 /** Study packs as a buy card in the same family as the Plus/Pro card (violet foil); hidden for students who own every pack. */

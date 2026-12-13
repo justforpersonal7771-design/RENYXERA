@@ -35,7 +35,7 @@ export function DeviceLimitDialog() {
       if (!r.ok) throw new Error();
       setInfo(null);
       const again = await deviceHeartbeat();
-      if (!again?.deviceLimit) useToastStore.getState().show("Done — Pro now works on this device.", "success");
+      if (!again?.deviceLimit) useToastStore.getState().show("Done — Topper now works on this device.", "success");
     } catch {
       useToastStore.getState().show("Couldn't sign that device out. Please try again.", "error");
     } finally { setBusy(null); }
@@ -57,8 +57,8 @@ export function DeviceLimitDialog() {
               </>
             ) : (
               <>
-                <h2 className="mt-3 text-lg font-extrabold text-[var(--text-primary)]">Pro is active on {info.limit} devices</h2>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">To use Pro here, sign one of them out. That device will be signed out right away.</p>
+                <h2 className="mt-3 text-lg font-extrabold text-[var(--text-primary)]">Topper is active on {info.limit} devices</h2>
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">To use Topper here, sign one of them out. That device will be signed out right away.</p>
                 <ul className="mt-4 space-y-2">
                   {(info.devices ?? []).map((d) => (
                     <li key={d.id} className="flex items-center gap-3 rounded-2xl border border-[var(--border)] p-3">

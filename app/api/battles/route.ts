@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     const ent0 = await getEntitlement(userId);
     if (ent0.tier === "free") {
       const { count } = await db.from("battles").select("id", { count: "exact", head: true }).eq("owner_id", userId!).gt("expires_at", new Date().toISOString());
-      if ((count ?? 0) >= FREE_ACTIVE_BATTLES) return NextResponse.json({ error: `Free accounts can have ${FREE_ACTIVE_BATTLES} active challenges at a time. They expire after 7 days. Plus and Pro have no limit.`, reason: "limit" }, { status: 403 });
+      if ((count ?? 0) >= FREE_ACTIVE_BATTLES) return NextResponse.json({ error: `Free accounts can have ${FREE_ACTIVE_BATTLES} active challenges at a time. They expire after 7 days. Rank and Topper have no limit.`, reason: "limit" }, { status: 403 });
     }
     const title0 = String(data0.title ?? "New challenge").replace(/[^\p{L}\p{N} .,'&-]/gu, "").trim().slice(0, 80) || "New challenge";
     const { data: made, error: e0 } = await db.from("battles").insert({ owner_id: userId, owner_name: await nameOf(db, userId!), title: title0, question_ids: [...new Set(data0.question_ids)].slice(0, 200) }).select("id").single();
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
   if (ent.tier === "free") {
     const { count } = await db.from("battles").select("id", { count: "exact", head: true }).eq("owner_id", userId!).gt("expires_at", new Date().toISOString());
     if ((count ?? 0) >= FREE_ACTIVE_BATTLES) {
-      return NextResponse.json({ error: `Free accounts can have ${FREE_ACTIVE_BATTLES} active battles at a time. They expire after 7 days. Plus and Pro have no limit.`, reason: "limit", upgrade: true }, { status: 403 });
+      return NextResponse.json({ error: `Free accounts can have ${FREE_ACTIVE_BATTLES} active battles at a time. They expire after 7 days. Rank and Topper have no limit.`, reason: "limit", upgrade: true }, { status: 403 });
     }
   }
 

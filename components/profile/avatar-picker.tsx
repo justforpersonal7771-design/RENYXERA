@@ -77,7 +77,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
       <div className="flex-1 min-w-0 space-y-5">
         {/* Styles, grouped by tier. Premium ones can be previewed by everyone but set only by
             a qualifying account (the database enforces this too). */}
-        {([["free", "Styles", ""], ["plus", "Silver · Plus", "text-slate-500 dark:text-slate-300"], ["pro", "Gold · Pro", "text-amber-600 dark:text-amber-300"]] as const).map(([t, title, tone]) => (
+        {([["free", "Styles", ""], ["plus", "Silver · Rank", "text-slate-500 dark:text-slate-300"], ["pro", "Gold · Topper", "text-amber-600 dark:text-amber-300"]] as const).map(([t, title, tone]) => (
           <div key={t}>
             <p className={`text-xs font-black tracking-normal mb-2.5 inline-flex items-center gap-1.5 ${tone || "text-[var(--text-muted)]"}`}>{t !== "free" && <Crown className="w-3.5 h-3.5" />}{title}</p>
             <div role="radiogroup" aria-label={`${title} avatar styles`} className="grid grid-cols-4 @md:grid-cols-8 gap-2 @md:gap-2.5">
@@ -85,7 +85,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
                 const selected = p.id === value.style;
                 const locked = TIER_RANK[tier] < TIER_RANK[p.tier];
                 return (
-                  <motion.button key={p.id} type="button" role="radio" aria-checked={selected} aria-label={locked ? `${p.label} — needs ${p.tier === "pro" ? "Pro" : "Plus"}` : p.label} title={p.label}
+                  <motion.button key={p.id} type="button" role="radio" aria-checked={selected} aria-label={locked ? `${p.label} — needs ${p.tier === "pro" ? "Topper" : "Rank"}` : p.label} title={p.label}
                     onClick={() => (locked ? setOffer({ label: p.label, tier: p.tier }) : (setOffer(null), onChange({ ...value, style: p.id })))}
                     initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}
                     whileHover={{ y: -4, rotate: -2, scale: 1.04 }} whileTap={{ scale: 0.95 }}
@@ -113,8 +113,8 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
           {offer && (
             <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}
               className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-3 ${offer.tier === "pro" ? "border-transparent bg-[var(--tint-butter)]" : "border-transparent bg-[var(--tint-sky)]"}`}>
-              <p className="text-sm text-[var(--text-primary)]"><b>{offer.label}</b> is a {offer.tier === "pro" ? "Gold · Pro" : "Silver · Plus"} avatar. Unlock it{offer.tier === "plus" ? " with Plus or Pro" : " with Pro"}.</p>
-              <button type="button" onClick={() => openUpgrade(`${offer.label} is a ${offer.tier === "pro" ? "Pro" : "Plus"} style`)} className={`h-9 px-4 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 shadow ${offer.tier === "pro" ? "bg-[var(--tint-butter)] text-[var(--tint-butter-ink)] border border-[color-mix(in_srgb,var(--tint-butter-ink)_25%,transparent)]" : "bg-[var(--tint-sky)] text-[var(--tint-sky-ink)] border border-[color-mix(in_srgb,var(--tint-sky-ink)_25%,transparent)]"}`}><Crown className="w-4 h-4" /> See plans</button>
+              <p className="text-sm text-[var(--text-primary)]"><b>{offer.label}</b> is a {offer.tier === "pro" ? "Gold · Topper" : "Silver · Rank"} avatar. Unlock it{offer.tier === "plus" ? " with Rank or Topper" : " with Topper"}.</p>
+              <button type="button" onClick={() => openUpgrade(`${offer.label} is a ${offer.tier === "pro" ? "Topper" : "Rank"} style`)} className={`h-9 px-4 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 shadow ${offer.tier === "pro" ? "bg-[var(--tint-butter)] text-[var(--tint-butter-ink)] border border-[color-mix(in_srgb,var(--tint-butter-ink)_25%,transparent)]" : "bg-[var(--tint-sky)] text-[var(--tint-sky-ink)] border border-[color-mix(in_srgb,var(--tint-sky-ink)_25%,transparent)]"}`}><Crown className="w-4 h-4" /> See plans</button>
             </motion.div>
           )}
         </AnimatePresence>

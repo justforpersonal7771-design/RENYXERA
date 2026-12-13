@@ -193,7 +193,7 @@ export async function POST(req: NextRequest) {
       const band = days <= 1 ? "d1" : "d3";
       const { error } = await db.from("telegram_sent").insert({ key: `end:${e.user_id}:${String(e.valid_until).slice(0, 10)}:${band}` });
       if (error) continue;
-      if (await deliver(a, `⌛ Your <b>${e.plan === "pro" ? "Pro" : "Plus"}</b> plan ends in ${days <= 1 ? "less than a day" : `${days} days`}. Renew to keep your AI requests, analytics and planner automation.`, [[{ text: "Renew", url: appLink("/pro") }]])) out.ending++;
+      if (await deliver(a, `⌛ Your <b>${e.plan === "pro" ? "Topper" : "Rank"}</b> plan ends in ${days <= 1 ? "less than a day" : `${days} days`}. Renew to keep your AI requests, analytics and planner automation.`, [[{ text: "Renew", url: appLink("/pro") }]])) out.ending++;
     }
   }
 

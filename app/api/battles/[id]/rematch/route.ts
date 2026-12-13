@@ -23,7 +23,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   if ((await getEntitlement(me)).tier === "free") {
     const { count } = await db.from("battles").select("id", { count: "exact", head: true }).eq("owner_id", me).gt("expires_at", new Date().toISOString());
-    if ((count ?? 0) >= FREE_ACTIVE_BATTLES) return NextResponse.json({ error: `Free accounts can have ${FREE_ACTIVE_BATTLES} active challenges at a time. They expire after 7 days. Plus and Pro have no limit.`, reason: "limit" }, { status: 403 });
+    if ((count ?? 0) >= FREE_ACTIVE_BATTLES) return NextResponse.json({ error: `Free accounts can have ${FREE_ACTIVE_BATTLES} active challenges at a time. They expire after 7 days. Rank and Topper have no limit.`, reason: "limit" }, { status: 403 });
   }
 
   const title = `Rematch: ${String(b.title)}`.replace(/[^\p{L}\p{N} .,:'&-]/gu, "").trim().slice(0, 80) || "Rematch";

@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
   if (!plan || plan.pricePaise == null) return NextResponse.json({ error: "This plan isn't on sale yet." }, { status: 409 });
   // Pro members can't buy Plus (it would do nothing); Plus → Pro is prorated.
   const current = await getEntitlement(userId);
-  if (current.tier === "pro" && plan.tier === "plus") return NextResponse.json({ error: "You're already on Pro." }, { status: 409 });
+  if (current.tier === "pro" && plan.tier === "plus") return NextResponse.json({ error: "You're already on Topper." }, { status: 409 });
   const credit = current.tier === "plus" && plan.tier === "pro" ? await plusUpgradeCredit(userId) : 0;
   let amount = Math.max(100, plan.pricePaise - credit);
   // A coupon is checked again here, on the server, with the same rules as the "Apply" box.

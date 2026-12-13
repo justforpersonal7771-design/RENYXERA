@@ -14,6 +14,6 @@ export function StudyStrip() {
   const apt = PACKS.find((p) => p.id === "apt")!;
   return (
     <PremiumCard skin="peri" compact eyebrow="Study materials" title="Textbook-depth books, bought on their own" cta="Unlock books" onClick={() => openStudyShop("Study packs and bundles")}
-      body={`Not part of Plus or Pro. Every book opens with ${FREE_TOPICS} free topics. Core CS ${rupees(core.pricePaise)} (separately ${rupees(bundleSum(core))}), Maths ${rupees(maths.pricePaise)}, Aptitude ${rupees(apt.pricePaise)}, or Everything for ${rupees(all.pricePaise)}.`} />
+      body={`Not part of Rank or Topper. Every book opens with ${FREE_TOPICS} free topics. Core CS ${rupees(core.pricePaise)} (separately ${rupees(bundleSum(core))}), Maths ${rupees(maths.pricePaise)}, Aptitude ${rupees(apt.pricePaise)}, or Everything for ${rupees(all.pricePaise)}.`} />
   );
 }

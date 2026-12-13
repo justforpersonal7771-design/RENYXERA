@@ -161,7 +161,7 @@ export function BranchModalHost() {
                 <ul className="mt-4 space-y-2 rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4 text-xs text-[var(--text-secondary)]">
                   <li className="flex gap-2"><ShieldAlert className="w-4 h-4 shrink-0 text-amber-500" /><span>This is your <b className="text-[var(--text-primary)]">only</b> branch change. After it, your account stays on GATE {target.paper} for good.</span></li>
                   <li className="flex gap-2"><Check className="w-4 h-4 shrink-0 text-emerald-500" /><span>Your {from?.short} progress is <b className="text-[var(--text-primary)]">kept, not deleted</b>. It is hidden, and it stays in your data export.</span></li>
-                  <li className="flex gap-2"><Check className="w-4 h-4 shrink-0 text-emerald-500" /><span>A Plus or Pro plan moves to GATE {target.paper} with the same expiry date.</span></li>
+                  <li className="flex gap-2"><Check className="w-4 h-4 shrink-0 text-emerald-500" /><span>A Rank or Topper plan moves to GATE {target.paper} with the same expiry date.</span></li>
                   <li className="flex gap-2"><Check className="w-4 h-4 shrink-0 text-emerald-500" /><span>Questions, tests, analytics and leaderboards switch to GATE {target.paper}.</span></li>
                 </ul>
                 <label className="mt-4 block text-xs font-semibold text-[var(--text-secondary)]">

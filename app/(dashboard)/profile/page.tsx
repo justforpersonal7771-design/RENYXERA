@@ -288,7 +288,7 @@ export default function ProfilePage() {
         } else if (/profiles_username_format/.test(error.message)) {
           setError("Usernames can only use lowercase letters, numbers and underscores.");
         } else if (/premium_avatar_requires/.test(error.message)) {
-          setError(/requires_pro/.test(error.message) ? "That avatar style needs Pro — pick another or upgrade on the Plans page." : "That avatar style needs Plus — pick another or upgrade on the Plans page.");
+          setError(/requires_pro/.test(error.message) ? "That avatar style needs Topper — pick another or upgrade on the Plans page." : "That avatar style needs Rank — pick another or upgrade on the Plans page.");
         } else if (/phone_locked/.test(error.message)) {
           setError("Your verified mobile number is permanently linked to this account and can't be changed.");
         } else if (/profiles_phone_format/.test(error.message)) {
@@ -359,7 +359,7 @@ export default function ProfilePage() {
       case "design": return <Card icon={Palette} title="Design studio" subtitle="Change the whole look of the app. Tap a Look to apply it; Looks you do not have can be tried for 5 minutes." tint="bg-violet-500/10 text-violet-500"><DesignStudio /></Card>;
       case "avatar":
         return (
-          <Card icon={Smile} title="Avatar studio" subtitle="Pick a style, shuffle, or choose from fresh variations. Silver styles need Plus, Gold styles need Pro." tint="bg-pink-500/10 text-pink-500">
+          <Card icon={Smile} title="Avatar studio" subtitle="Pick a style, shuffle, or choose from fresh variations. Silver styles need Rank, Gold styles need Topper." tint="bg-pink-500/10 text-pink-500">
             <AvatarPicker value={{ style: f.avatarStyle as any, seed: f.avatarSeed }} onChange={(v) => setForm((x) => ({ ...x, avatarStyle: v.style, avatarSeed: v.seed }))} />
           </Card>
         );

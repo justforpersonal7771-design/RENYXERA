@@ -24,7 +24,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: "Can I get a refund?", a: "Purchases are final because access is delivered instantly. We refund only our own errors: a double or wrong charge, a payment that did not activate, or a fault we cannot fix. Details are on the refund page." },
   { q: "I paid but my plan has not appeared.", a: "It usually appears within a minute. If it does not, do not pay again: email us with the payment reference and we will fix it." },
   { q: "Is it for one branch only?", a: "Yes. A plan is tied to your account's branch. If you use your one branch change, the plan moves with it." },
-  { q: "Can I upgrade from Plus to Pro?", a: "Yes. The unused days of your Plus plan are credited against Pro." },
+  { q: "Can I upgrade from Rank to Topper?", a: "Yes. The unused days of your Rank plan are credited against Topper." },
   { q: "Are study materials included?", a: "No. Study materials are a separate purchase (subject packs and bundles) and are not refundable once bought." },
 ];
 
@@ -41,9 +41,9 @@ export function PlansCompare() {
             <thead>
               <tr className="border-b border-[var(--border)] text-xs font-black text-[var(--text-muted)]">
                 <th scope="col" className="px-4 py-3">What you get</th>
-                <th scope="col" className="px-3 py-3 text-center">Free</th>
-                <th scope="col" className="px-3 py-3 text-center">Plus</th>
-                <th scope="col" className="px-3 py-3 text-center">Pro</th>
+                <th scope="col" className="px-3 py-3 text-center">Start</th>
+                <th scope="col" className="px-3 py-3 text-center">Rank</th>
+                <th scope="col" className="px-3 py-3 text-center">Topper</th>
               </tr>
             </thead>
             <tbody>

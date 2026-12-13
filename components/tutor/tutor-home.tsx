@@ -167,7 +167,7 @@ export function TutorHome() {
       </div>
       <div className="mt-3 space-y-2 border-t border-[var(--border)] pt-3">
         <button type="button" disabled={locked} onClick={() => open(selQ.question_id)} className="btn-main !h-12 w-full justify-center disabled:opacity-50"><GraduationCap className="h-4 w-4" /> {taught.has(selQ.question_id) ? "Continue with the Tutor" : "Teach me this question"}</button>
-        {locked && <p className="text-center text-xs text-[var(--text-secondary)]">Tutor explanations come with Plus and Pro. <button type="button" onClick={() => openUpgrade("Plus and Pro plans")} className="cursor-pointer font-bold underline">See plans</button></p>}
+        {locked && <p className="text-center text-xs text-[var(--text-secondary)]">Tutor explanations come with Rank and Topper. <button type="button" onClick={() => openUpgrade("Rank and Topper plans")} className="cursor-pointer font-bold underline">See plans</button></p>}
         <div className="flex items-center gap-2"><button type="button" onClick={() => toggleQ(selQ.question_id)} className="btn-soft !h-10 flex-1 justify-center text-sm"><ListPlus className="h-4 w-4" /> {inQ(selQ.question_id) ? "In the queue" : "Add to queue"}</button><ItemActions questionId={selQ.question_id} subject={selQ.subject} topic={selQ.topic} source="tutor" align="right" label /></div>
       </div>
     </div>
@@ -241,7 +241,7 @@ export function TutorHome() {
         </div>
 
         <DeskModal open={peek && !xl} onClose={() => setPeek(false)} title="Question preview">{<div className="h-[70dvh]">{preview}</div>}</DeskModal>
-        <p className="sr-only">{locked ? "Tutor explanations come with Plus and Pro." : `${AI_DAILY[tier]} AI requests a day on your plan.`}</p>
+        <p className="sr-only">{locked ? "Tutor explanations come with Rank and Topper." : `${AI_DAILY[tier]} AI requests a day on your plan.`}</p>
       </div>
       </WideFrame>
     </MathJaxContext>

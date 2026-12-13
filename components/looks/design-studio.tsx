@@ -15,7 +15,7 @@ import { useLookStore } from "@/store/use-look-store";
 import { useToastStore } from "@/store/use-toast-store";
 
 type Filter = "all" | "pro" | "plus" | "free";
-const FILTERS: { id: Filter; label: string }[] = [{ id: "all", label: "All Looks" }, { id: "pro", label: "Pro" }, { id: "plus", label: "Plus" }, { id: "free", label: "Free" }];
+const FILTERS: { id: Filter; label: string }[] = [{ id: "all", label: "All Looks" }, { id: "pro", label: "Topper" }, { id: "plus", label: "Rank" }, { id: "free", label: "Start" }];
 
 /** Apply or try a Look: owned Looks switch at once, others start a trial. Shared with the navbar quick panel. */
 export function useLookActions() {
@@ -27,7 +27,7 @@ export function useLookActions() {
     if (canUseLook(l, tier)) { store.setLook(l.id); toast(`${l.name} is on`); return; }
     const r = store.startTrial(l.id);
     if (r.ok) toast(`Trying ${l.name} for ${Math.round(TRIAL_MS / 60000)} minutes`);
-    else toast(r.reason === "again" ? `You have already tried ${l.name}` : `You have used both ${l.tier === "pro" ? "Pro" : "Plus"} trials`, "error");
+    else toast(r.reason === "again" ? `You have already tried ${l.name}` : `You have used both ${l.tier === "pro" ? "Topper" : "Rank"} trials`, "error");
   };
   const triesUsed = (t: Look["tier"]) => store.tried.filter((id) => lookById(id).tier === t).length;
   return { tier, act, triesUsed, ...store };
@@ -56,7 +56,7 @@ export function DesignStudio() {
         {FILTERS.map((f) => (
           <button key={f.id} role="tab" aria-selected={filter === f.id} type="button" onClick={() => setFilter(f.id)} className={`cursor-pointer rounded-full px-4 py-1.5 text-sm font-bold transition-colors ${filter === f.id ? "bg-[var(--btn)] text-[var(--btn-fg)]" : "bg-[var(--surface-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>{f.label}</button>
         ))}
-        <span className="ml-auto text-xs text-[var(--text-muted)]">Trials: 5 minutes, once per Look. Left: Pro {Math.max(0, TRIALS_PER_TIER - triesUsed("pro"))} of {TRIALS_PER_TIER}, Plus {Math.max(0, TRIALS_PER_TIER - triesUsed("plus"))} of {TRIALS_PER_TIER}.</span>
+        <span className="ml-auto text-xs text-[var(--text-muted)]">Trials: 5 minutes, once per Look. Left: Topper {Math.max(0, TRIALS_PER_TIER - triesUsed("pro"))} of {TRIALS_PER_TIER}, Rank {Math.max(0, TRIALS_PER_TIER - triesUsed("plus"))} of {TRIALS_PER_TIER}.</span>
       </div>
 
       <section aria-label="Fonts" className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
@@ -89,7 +89,7 @@ export function DesignStudio() {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-display text-base font-extrabold text-[var(--text-primary)]">{l.name}</h3>
-                  <span className="rounded-full bg-[var(--surface-secondary)] px-2 py-0.5 text-[11px] font-bold text-[var(--text-secondary)]">{l.tier === "pro" ? "Pro" : l.tier === "plus" ? "Plus" : "Free"}</span>
+                  <span className="rounded-full bg-[var(--surface-secondary)] px-2 py-0.5 text-[11px] font-bold text-[var(--text-secondary)]">{l.tier === "pro" ? "Topper" : l.tier === "plus" ? "Rank" : "Start"}</span>
                   {current && <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--tint-mint-ink)]"><Check className="h-3 w-3" /> On now</span>}
                   {trying && <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--tint-peri-ink)]"><Timer className="h-3 w-3" /> Trying</span>}
                 </div>
@@ -101,7 +101,7 @@ export function DesignStudio() {
                   : owned ? <button type="button" onClick={() => act(l)} disabled={current} className="btn-main !h-9 !px-4 !text-sm disabled:opacity-60">{current ? "On now" : "Apply"}</button>
                   : (<>
                     <button type="button" onClick={() => act(l)} disabled={wasTried || limit || !!trial} className="btn-soft !h-9 !px-3 !text-sm disabled:opacity-60"><Sparkles className="h-4 w-4" /> {wasTried ? "Tried" : limit ? "No trials left" : "Try 5 min"}</button>
-                    <Link href="/pro" className="pill-ink inline-flex items-center gap-1 text-xs"><Lock className="h-3 w-3" /> {l.tier === "pro" ? "Get Pro" : "Get Plus"}</Link>
+                    <Link href="/pro" className="pill-ink inline-flex items-center gap-1 text-xs"><Lock className="h-3 w-3" /> {l.tier === "pro" ? "Get Topper" : "Get Rank"}</Link>
                   </>)}
               </div>
             </li>

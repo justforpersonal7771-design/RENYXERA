@@ -110,7 +110,7 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
       </div>
 
       <details className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
-        <summary className="cursor-pointer text-sm font-extrabold text-[var(--text-primary)]">Set exact hours for a section <span className="ml-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">Plus &amp; Pro</span></summary>
+        <summary className="cursor-pointer text-sm font-extrabold text-[var(--text-primary)]">Set exact hours for a section <span className="ml-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">Rank &amp; Topper</span></summary>
         <p className="mt-2 text-xs text-[var(--text-muted)]">Leave a box empty to let the weightage decide. Hours are for the learning phase when the plan goes into your Study Planner; the other sections share what is left.</p>
         <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
           {sections.map((s) => (
@@ -178,7 +178,7 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
 
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-violet-500/30 bg-gradient-to-br from-indigo-500/10 via-violet-500/10 to-fuchsia-500/10 p-5 sm:p-6">
         <div className="min-w-0">
-          <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">Plus &amp; Pro</p>
+          <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">Rank &amp; Topper</p>
           <h2 className="mt-1 font-extrabold text-[var(--text-primary)]">Put this plan in your calendar automatically</h2>
           <p className="mt-1 max-w-xl text-sm text-[var(--text-secondary)]">We&apos;ll ask how you want it first: start date, study days, daily hours and start time. Then every block goes into your Study Planner so you can tick it off and track it.</p>
         </div>

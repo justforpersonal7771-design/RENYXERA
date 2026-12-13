@@ -7,7 +7,7 @@ import type { Tier } from "@/lib/billing/plans";
 
 const APP = "https://gate.renyxera.workers.dev";
 export const appLink = (path: string) => `${APP}${path}`;
-const tierName = (t: Tier) => (t === "pro" ? "Pro" : t === "plus" ? "Plus" : "Free");
+const tierName = (t: Tier) => (t === "pro" ? "Topper" : t === "plus" ? "Rank" : "Start");
 
 /** "GATE 2027 is in 118 days (6 Feb 2027)" from the learner's target year. */
 export async function countdownLine(db: Db, userId: string, now = Date.now()): Promise<string> {
@@ -37,7 +37,7 @@ export async function todayMessage(db: Db, userId: string, tier: Tier, limits: T
     if (blocks.length) lines.push("", "<b>Today's plan</b>", ...blocks.map(blockLine), "", `${blocks.filter((b) => b.done_at).length} of ${blocks.length} done.`);
     else lines.push("", "No Study Planner blocks for today. Generate a plan in the Study Planner to get daily reminders here.");
   } else {
-    lines.push("", "With <b>Plus</b> or <b>Pro</b> you also get today's Study Planner blocks here, a reminder before each one, and a morning digest.");
+    lines.push("", "With <b>Rank</b> or <b>Topper</b> you also get today's Study Planner blocks here, a reminder before each one, and a morning digest.");
   }
   return { text: lines.join("\n"), buttons: [[{ text: "Open Study Planner", url: appLink("/calendar") }, ...(tier === "free" ? [{ text: "See plans", url: appLink("/pro") }] : [])]] };
 }
@@ -48,15 +48,15 @@ export function helpMessage(tier: Tier, limits: TgLimits): string {
     "",
     "/today — countdown" + (limits.blockReminders ? " and today's blocks" : ""),
     `/timer 25 [label] — a timer (${limits.timers} at a time)`,
-    limits.alarms ? `/alarm 06:00 [label] — a daily alarm, IST (${limits.alarms} max) · /alarms to list` : "/alarm — daily alarms (Plus and Pro)",
-    limits.digest ? "/digest 07:30 — when the morning digest arrives (IST)" : "/digest — morning digest (Plus and Pro)",
+    limits.alarms ? `/alarm 06:00 [label] — a daily alarm, IST (${limits.alarms} max) · /alarms to list` : "/alarm — daily alarms (Rank and Topper)",
+    limits.digest ? "/digest 07:30 — when the morning digest arrives (IST)" : "/digest — morning digest (Rank and Topper)",
     "/cancel timers | alarms — cancel what's waiting",
-    limits.askMentor ? "/ask your doubt — a short answer from the AI Mentor" : "/ask — ask the AI Mentor (Pro)",
+    limits.askMentor ? "/ask your doubt — a short answer from the AI Mentor" : "/ask — ask the AI Mentor (Topper)",
     "/verify — verify your mobile number",
     "/status — your link and channel membership",
     "/unlink — disconnect this chat",
   ];
-  if (!limits.rollPrompt) rows.push("", "<i>Pro adds an evening “roll unfinished blocks forward?” prompt, re-planning and a weekly review.</i>");
+  if (!limits.rollPrompt) rows.push("", "<i>Topper adds an evening “roll unfinished blocks forward?” prompt, re-planning and a weekly review.</i>");
   return rows.join("\n");
 }
 

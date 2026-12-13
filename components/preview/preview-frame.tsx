@@ -37,7 +37,7 @@ export function PreviewFrame({ state, name, when, children }: {
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-[var(--tint-lilac-ink)]/40 bg-[var(--tint-lilac)]/50 px-4 py-2.5">
         <p className="text-sm font-semibold text-[var(--tint-lilac-ink)]">Sample data: this is a preview of {name}. Numbers are not yours yet.</p>
         <Segmented label="View as plan" value={t} onChange={(v) => setViewAs(v)}
-          options={[{ id: "free", label: "Free" }, { id: "plus", label: "Plus" }, { id: "pro", label: "Pro" }]} />
+          options={[{ id: "free", label: "Start" }, { id: "plus", label: "Rank" }, { id: "pro", label: "Topper" }]} />
       </div>
       {children(t)}
     </div>

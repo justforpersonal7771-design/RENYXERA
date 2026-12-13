@@ -260,14 +260,14 @@ export async function POST(req: NextRequest) {
       const { data: tq, error: tqErr } = db ? await db.rpc("consume_taster", { p_user: userId, p_feature: "practice_set", p_limit: FREE_PRACTICE_SETS_TASTER }) : { data: null, error: new Error("no db") };
       const trow = Array.isArray(tq) ? tq[0] : tq;
       if (tqErr || !trow?.allowed) {
-        return NextResponse.json({ error: tqErr ? "GATE-level practice sets are part of Plus and Pro. See the Plans page." : `You've used your ${FREE_PRACTICE_SETS_TASTER} free GATE-level practice sets. Plus gives ${PLUS_PRACTICE_SETS_DAILY} new sets every day, Pro has no set limit.`, upgrade: true, quotaExceeded: true }, { status: 403 });
+        return NextResponse.json({ error: tqErr ? "GATE-level practice sets are part of Rank and Topper. See the Plans page." : `You've used your ${FREE_PRACTICE_SETS_TASTER} free GATE-level practice sets. Rank gives ${PLUS_PRACTICE_SETS_DAILY} new sets every day, Topper has no set limit.`, upgrade: true, quotaExceeded: true }, { status: 403 });
       }
     }
     if (tier === "plus" && db) {
       const { data: pq, error: pqErr } = await db.rpc("consume_practice_set", { p_user: userId, p_limit: PLUS_PRACTICE_SETS_DAILY });
       const prow = Array.isArray(pq) ? pq[0] : pq;
       if (!pqErr && prow && !prow.allowed) {
-        return NextResponse.json({ error: `You've made today's ${PLUS_PRACTICE_SETS_DAILY} practice sets. They reset at midnight (IST). Pro has no set limit.`, upgrade: true, quotaExceeded: true }, { status: 429 });
+        return NextResponse.json({ error: `You've made today's ${PLUS_PRACTICE_SETS_DAILY} practice sets. They reset at midnight (IST). Topper has no set limit.`, upgrade: true, quotaExceeded: true }, { status: 429 });
       }
       if (pqErr) console.warn(`[ai/generate] practice quota unavailable (${pqErr.code}); allowing`);
     }
@@ -302,7 +302,7 @@ export async function POST(req: NextRequest) {
       const pack = row && !row.allowed && !bonus ? (((await db.rpc("spend_ai_pack", { p_user: userId, p_tokens: PACK_REQUEST_TOKENS })).data as number | null) ?? -1) >= 0 : false;
       if (row && !row.allowed && !bonus && !pack) {
         return NextResponse.json(
-          { error: row.day_limit === 0 ? "You've used your free AI tries. Take a short sponsor break on the Plans page for a few more today, invite a friend, or upgrade to Plus (75 a day) or Pro (150 a day)." : `You've used today's ${row.day_limit} AI requests. They reset at midnight (IST).${row.day_limit < PRO_DAILY_LIMIT ? ` Pro gives ${PRO_DAILY_LIMIT} a day — see the Plans page.` : ""} You can also earn a few extra today with a short sponsor break on the Plans page.`, quotaExceeded: true, upgrade: row.day_limit < PRO_DAILY_LIMIT },
+          { error: row.day_limit === 0 ? "You've used your free AI tries. Take a short sponsor break on the Plans page for a few more today, invite a friend, or upgrade to Rank (75 a day) or Topper (150 a day)." : `You've used today's ${row.day_limit} AI requests. They reset at midnight (IST).${row.day_limit < PRO_DAILY_LIMIT ? ` Topper gives ${PRO_DAILY_LIMIT} a day — see the Plans page.` : ""} You can also earn a few extra today with a short sponsor break on the Plans page.`, quotaExceeded: true, upgrade: row.day_limit < PRO_DAILY_LIMIT },
           { status: 429, headers: { "X-AI-Quota-Remaining": "0" } }
         );
       }

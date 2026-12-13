@@ -68,7 +68,7 @@ export function StudyOffer({ moment, subjects, className = "" }: { moment: Offer
   return (
     <aside aria-label="Study pack suggestion" className={`card-pastel relative flex flex-wrap items-center gap-3 p-4 pr-12 ${className}`} data-tint="peach">
       <BookOpenText className="h-5 w-5 shrink-0 text-[var(--tint-peach-ink)]" aria-hidden />
-      <p className="min-w-0 flex-1 text-sm text-[var(--text-primary)]"><b>{lead}</b> {offer} Study packs are separate from Plus and Pro.</p>
+      <p className="min-w-0 flex-1 text-sm text-[var(--text-primary)]"><b>{lead}</b> {offer} Study packs are separate from Rank and Topper.</p>
       <button type="button" onClick={() => openStudyShop(top[0] ? `${top[0].name} study pack` : undefined)} className="pill-ink shrink-0">See study packs</button>
       <button type="button" onClick={close} aria-label="Dismiss suggestion" className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full hover:bg-[var(--surface)]"><X className="h-4 w-4" /></button>
     </aside>

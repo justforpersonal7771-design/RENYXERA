@@ -79,13 +79,13 @@ export function SparkGenerator({ onMade }: { onMade?: (n: number) => void }) {
           <h2 className="flex items-center gap-2 font-display text-xl font-extrabold text-[var(--text-primary)]"><Sparkles className="h-5 w-5" /> Make a fresh set</h2>
           <p className="mt-1 max-w-2xl text-sm text-[var(--text-secondary)]">New questions written by AI on the topic you pick, in GATE style. Each set has {PER_SET} questions, from easy to hard, with MCQ, MSQ and NAT.</p>
         </div>
-        <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold text-[var(--text-primary)]">{locked ? "Plus and Pro" : `${daily} AI requests a day on your plan`}</span>
+        <span className="rounded-full bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold text-[var(--text-primary)]">{locked ? "Rank and Topper" : `${daily} AI requests a day on your plan`}</span>
       </div>
       {locked ? (
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-[var(--surface)] p-4">
           <Lock className="h-5 w-5 text-[var(--tint-butter-ink)]" />
-          <p className="flex-1 text-sm text-[var(--text-secondary)]">Making AI question sets comes with Plus ({AI_DAILY.plus} AI requests a day) and Pro ({AI_DAILY.pro} a day).</p>
-          <button type="button" onClick={() => openUpgrade("Spark AI questions are part of Plus and Pro")} className="btn-main cursor-pointer">See plans</button>
+          <p className="flex-1 text-sm text-[var(--text-secondary)]">Making AI question sets comes with Rank ({AI_DAILY.plus} AI requests a day) and Topper ({AI_DAILY.pro} a day).</p>
+          <button type="button" onClick={() => openUpgrade("Spark AI questions are part of Rank and Topper")} className="btn-main cursor-pointer">See plans</button>
         </div>
       ) : (
         <div className="mt-4 grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">

@@ -296,7 +296,7 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
                       {r.rank}
                     </span>
                     <span className="flex-1 min-w-0 truncate text-sm text-[var(--text-primary)]">
-                      {r.display_name}{tiers[r.display_name] && <span title={tiers[r.display_name] === "pro" ? "Pro member" : "Plus member"} className="relative inline-block align-middle ml-1 w-7 h-[21px]"><ProCrown metal={tiers[r.display_name] === "pro" ? "gold" : "silver"} className="is-inline !w-7 !h-[21px]" /></span>}{r.is_me && <span className="ml-1.5 text-[10px] font-bold text-violet-600 dark:text-violet-300">You</span>}
+                      {r.display_name}{tiers[r.display_name] && <span title={tiers[r.display_name] === "pro" ? "Topper member" : "Rank member"} className="relative inline-block align-middle ml-1 w-7 h-[21px]"><ProCrown metal={tiers[r.display_name] === "pro" ? "gold" : "silver"} className="is-inline !w-7 !h-[21px]" /></span>}{r.is_me && <span className="ml-1.5 text-[10px] font-bold text-violet-600 dark:text-violet-300">You</span>}
                     </span>
                     <span className="w-10 text-right">{settled && <Movement rank={r.rank} prev={r.prev_rank} />}</span>
                     <span className="w-12 text-right font-num font-bold text-sm text-[var(--text-primary)]">{r.score}</span>

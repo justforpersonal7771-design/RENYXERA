@@ -30,11 +30,11 @@ export function TierGate({ tier, feature, perk, children, className = "" }: { ti
       <div className={`absolute inset-0 flex items-start justify-center p-4 pt-8 bg-gradient-to-b from-transparent ${gold ? "via-amber-50/30 to-amber-100/50 dark:via-amber-950/20 dark:to-amber-950/40" : "via-slate-50/30 to-slate-200/50 dark:via-slate-900/20 dark:to-slate-900/40"}`}>
         <div className={`plan-card sticky top-4 w-full max-w-sm rounded-2xl p-5 text-center ${gold ? "plan-gold" : "plan-silver"}`}>
           <div className="mx-auto mb-2 flex items-center justify-center"><ProCrown metal={gold ? "gold" : "silver"} className="is-inline" /></div>
-          <p className="plan-kicker text-xs font-black tracking-normal">{gold ? "Pro · Gold" : "Plus · Silver"}</p>
+          <p className="plan-kicker text-xs font-black tracking-normal">{gold ? "Topper · Gold" : "Rank · Silver"}</p>
           <h3 className="mt-1 text-base font-extrabold text-[var(--text-primary)] inline-flex items-center gap-1.5"><Lock className="w-4 h-4" /> {feature}</h3>
           <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">{perk}</p>
-          <button type="button" onClick={() => openUpgrade(`${feature} is a ${gold ? "Pro" : "Plus"} feature`)} className={`mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl px-5 text-sm font-bold ${gold ? "plan-cta plan-gold" : "plan-cta plan-silver"}`}>
-            Unlock with {gold ? "Pro" : "Plus"}{price ? ` — ${price}/month` : ""}
+          <button type="button" onClick={() => openUpgrade(`${feature} is a ${gold ? "Topper" : "Rank"} feature`)} className={`mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-xl px-5 text-sm font-bold ${gold ? "plan-cta plan-gold" : "plan-cta plan-silver"}`}>
+            Unlock with {gold ? "Topper" : "Rank"}{price ? ` — ${price}/month` : ""}
           </button>
         </div>
       </div>
@@ -57,14 +57,14 @@ export function PaidScreen({ feature, perk, children }: { feature: string; perk:
       <div className="absolute inset-0 flex items-center justify-center p-4">
         <div className="w-full max-w-2xl rounded-3xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md p-6 sm:p-8 popover-surface text-center">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 text-xs font-black tracking-normal"><Lock className="w-3.5 h-3.5" /> Members only</span>
-          <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">{feature} is part of Plus &amp; Pro</h2>
+          <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">{feature} is part of Rank &amp; Topper</h2>
           <p className="mt-2 text-sm text-[var(--text-secondary)]">{perk}</p>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
             {[{ t: "plus" as const, plan: plus, lines: ["Mastery, trends & subject explorer", "Smart insights & daily adaptive path", "75 AI requests a day"] },
-              { t: "pro" as const, plan: pro, lines: ["Everything in Plus", "Mock analytics, topic ladders, difficulty", "150 AI requests a day · offline downloads"] }].map(({ t, plan, lines }) => (
+              { t: "pro" as const, plan: pro, lines: ["Everything in Rank", "Mock analytics, topic ladders, difficulty", "150 AI requests a day · offline downloads"] }].map(({ t, plan, lines }) => (
               <div key={t} className={`plan-card rounded-2xl p-4 ${t === "pro" ? "plan-gold" : "plan-silver"}`}>
                 <div className="flex items-center justify-between">
-                  <p className="plan-kicker text-xs font-black tracking-normal">{t === "pro" ? "Pro · Gold" : "Plus · Silver"}</p>
+                  <p className="plan-kicker text-xs font-black tracking-normal">{t === "pro" ? "Topper · Gold" : "Rank · Silver"}</p>
                   <ProCrown metal={t === "pro" ? "gold" : "silver"} className="is-inline !w-8 !h-6" />
                 </div>
                 <p className="plan-price mt-1 text-xl font-extrabold">{plan?.pricePaise != null ? `${formatPrice(plan.pricePaise)}/month` : "Coming soon"}</p>

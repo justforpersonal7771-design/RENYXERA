@@ -33,7 +33,7 @@ export function PostPurchaseTour() {
     return () => document.removeEventListener("keydown", onKey);
   }, [tier]);
   if (!tier) return null;
-  const name = tier === "pro" ? "Pro" : "Plus";
+  const name = tier === "pro" ? "Topper" : "Rank";
   const steps = [
     { icon: Anvil, title: "Forge is open", body: tier === "pro" ? "Unlimited original GATE-level questions, with worked solutions, the X tier and the archive of past Forge Mocks." : `${FORGE.plus.dailyLimit} original GATE-level questions a day, each with its worked solution, shortcut and trap.`, href: "/forge", cta: "Open Forge" },
     { icon: Bot, title: "More from the AI Mentor", body: `${tier === "pro" ? PRO_AI_DAILY : PLUS_AI_DAILY} AI requests every day, plus fresh practice sets on any topic.`, href: "/ai-mentor", cta: "Ask the Mentor" },

@@ -189,15 +189,15 @@ export function TelegramCard() {
             <h3 className="text-base font-extrabold text-[var(--text-primary)]">Which messages do you want?</h3>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">Tap the <Info className="inline h-3 w-3 align-[-1px]" aria-hidden /> to see what each one does.</p>
             <div className="mt-2 divide-y divide-[var(--border-subtle)]">
-              {pref("blocks", "A nudge before each study task", "Your study plan puts tasks in the calendar. The bot messages you 10 minutes before each one, with buttons: Done, or remind me again in 15 minutes.", s.limits.blockReminders, "Plus")}
-              {pref("digest", "Morning list of today's tasks", "At the time you choose below, the bot sends everything planned for today in one message.", s.limits.digest, "Plus")}
-              {pref("alarms", "My daily alarms", "Alarms you set with /alarm 06:00. They message you at that time every day.", s.limits.alarms > 0, "Plus")}
-              {pref("mocks", "Reminders before a mock", "A day before, 5 PM the evening before, and 30 minutes before an All-India mock, so you don't miss the entry time.", s.limits.mockReminders, "Plus")}
-              {pref("streak", "Streak reminder", "If you practised yesterday but not yet today, the bot nudges you at 8 pm so your streak doesn't break.", s.limits.streakNudge, "Plus")}
-              {pref("billing", "Warning before my plan ends", "3 days and 1 day before your Plus or Pro ends, so it never runs out by surprise.", true, "")}
-              {pref("roll", "Evening check on unfinished tasks", "Each night the bot asks about tasks you didn't finish. Move them to tomorrow, or leave them. It never moves anything without your tap.", s.limits.rollPrompt, "Pro")}
-              {pref("weak", "Weekly nudge on my weakest topics", "Every Wednesday evening the bot names the 3 topics you get wrong most often, with a button to practise them.", s.limits.weakNudge, "Pro")}
-              {pref("weekly", "Weekly report", "On Sunday evening: how many tasks you finished this week, and one tip for next week.", s.limits.weeklyReview, "Pro")}
+              {pref("blocks", "A nudge before each study task", "Your study plan puts tasks in the calendar. The bot messages you 10 minutes before each one, with buttons: Done, or remind me again in 15 minutes.", s.limits.blockReminders, "Rank")}
+              {pref("digest", "Morning list of today's tasks", "At the time you choose below, the bot sends everything planned for today in one message.", s.limits.digest, "Rank")}
+              {pref("alarms", "My daily alarms", "Alarms you set with /alarm 06:00. They message you at that time every day.", s.limits.alarms > 0, "Rank")}
+              {pref("mocks", "Reminders before a mock", "A day before, 5 PM the evening before, and 30 minutes before an All-India mock, so you don't miss the entry time.", s.limits.mockReminders, "Rank")}
+              {pref("streak", "Streak reminder", "If you practised yesterday but not yet today, the bot nudges you at 8 pm so your streak doesn't break.", s.limits.streakNudge, "Rank")}
+              {pref("billing", "Warning before my plan ends", "3 days and 1 day before your Rank or Topper ends, so it never runs out by surprise.", true, "")}
+              {pref("roll", "Evening check on unfinished tasks", "Each night the bot asks about tasks you didn't finish. Move them to tomorrow, or leave them. It never moves anything without your tap.", s.limits.rollPrompt, "Topper")}
+              {pref("weak", "Weekly nudge on my weakest topics", "Every Wednesday evening the bot names the 3 topics you get wrong most often, with a button to practise them.", s.limits.weakNudge, "Topper")}
+              {pref("weekly", "Weekly report", "On Sunday evening: how many tasks you finished this week, and one tip for next week.", s.limits.weeklyReview, "Topper")}
             </div>
             {s.limits.quietHours && (() => {
               const q = a.prefs.quiet as { from: string; to: string } | null | undefined;
@@ -236,7 +236,7 @@ export function TelegramCard() {
 
         <div className="mt-4 hidden md:block">
           <div className="grid grid-cols-[minmax(0,1fr)_6rem_6rem_6rem] items-center gap-x-2 border-b border-[var(--border)] pb-2 text-xs font-black tracking-normal text-[var(--text-muted)]">
-            <span>Feature</span>{(["free", "plus", "pro"] as const).map((k) => <span key={k} className={`text-center ${col === k ? "text-violet-600 dark:text-violet-400" : ""}`}>{k === "free" ? "Free" : k === "plus" ? "Plus" : "Pro"}{col === k ? " · you" : ""}</span>)}
+            <span>Feature</span>{(["free", "plus", "pro"] as const).map((k) => <span key={k} className={`text-center ${col === k ? "text-violet-600 dark:text-violet-400" : ""}`}>{k === "free" ? "Start" : k === "plus" ? "Rank" : "Topper"}{col === k ? " · you" : ""}</span>)}
           </div>
           <ul className="divide-y divide-[var(--border-subtle)]">
             {TG_MATRIX.map((r) => (
@@ -256,14 +256,14 @@ export function TelegramCard() {
               <div className="mt-2 grid grid-cols-3 gap-2">
                 {(["free", "plus", "pro"] as const).map((k) => (
                   <span key={k} className={`flex flex-col items-center gap-1 rounded-lg py-1.5 ${col === k ? "bg-violet-500/10" : "bg-[var(--surface-secondary)]/60"}`}>
-                    <span className="text-xs font-black tracking-normal text-[var(--text-muted)]">{k === "free" ? "Free" : k === "plus" ? "Plus" : "Pro"}</span><Mark v={r[k]} />
+                    <span className="text-xs font-black tracking-normal text-[var(--text-muted)]">{k === "free" ? "Start" : k === "plus" ? "Rank" : "Topper"}</span><Mark v={r[k]} />
                   </span>
                 ))}
               </div>
             </li>
           ))}
         </ul>
-        {s.tier !== "pro" && <button type="button" onClick={() => openUpgrade("More from Telegram with a paid plan")} className="mt-4 inline-flex h-10 cursor-pointer items-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 text-sm font-bold text-white">{s.tier === "free" ? "Unlock reminders with Plus or Pro" : "Add the evening check and weekly report with Pro"}</button>}
+        {s.tier !== "pro" && <button type="button" onClick={() => openUpgrade("More from Telegram with a paid plan")} className="mt-4 inline-flex h-10 cursor-pointer items-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 text-sm font-bold text-white">{s.tier === "free" ? "Unlock reminders with Rank or Topper" : "Add the evening check and weekly report with Topper"}</button>}
       </section>
     </div>
   );

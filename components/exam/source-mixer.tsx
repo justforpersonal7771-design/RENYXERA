@@ -94,7 +94,7 @@ export function SourceMixer({ mix, onChange, total, yearPaper, available, loadin
         ))}
       </div>
       <p className="text-sm text-[var(--text-secondary)]" aria-live="polite">
-        {!FORGE[tier].questions ? <>Forge comes with Plus and Pro. <Link href="/pro" className="font-semibold underline underline-offset-2">See plans</Link>{" "}</> : null}
+        {!FORGE[tier].questions ? <>Forge comes with Rank and Topper. <Link href="/pro" className="font-semibold underline underline-offset-2">See plans</Link>{" "}</> : null}
         {UPCOMING.forge !== "live" ? "Forge is in preview, so its share is filled with PYQs for now. " : ""}
         {capped && total > capped ? `Guests get up to ${capped} questions per test; sign in for the full volume. ` : ""}
         {plan.notes.filter((x) => !(!FORGE[tier].questions && /Forge is not open/.test(x))).join(" ")}

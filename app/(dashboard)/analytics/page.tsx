@@ -523,13 +523,13 @@ export default function AnalyticsDashboardPage() {
 
 
 
-        {/* Moved here from the old Coach insights screen (Plus and Pro) */}
+        {/* Moved here from the old Coach insights screen (Rank and Topper) */}
         <CoachInsights show={["export", "health", "graph", "patterns", "timeline", "shortcuts", "notes"]} />
 
-        {/* Pro analytics — one combined upgrade for Plus members, at the end of the page */}
+        {/* Topper analytics — one combined upgrade for Rank members, at the end of the page */}
         <section className="space-y-4">
-          <h2 className="text-xs font-black tracking-normal text-amber-700 dark:text-amber-300 flex items-center gap-2">Pro analytics</h2>
-          <TierGate tier="pro" feature="Pro analytics" perk="Detailed All-India Mock history, topic ladders from strongest to weakest, and difficulty-wise accuracy — all in one upgrade." className="space-y-6">
+          <h2 className="text-xs font-black tracking-normal text-amber-700 dark:text-amber-300 flex items-center gap-2">Topper analytics</h2>
+          <TierGate tier="pro" feature="Topper analytics" perk="Detailed All-India Mock history, topic ladders from strongest to weakest, and difficulty-wise accuracy — all in one upgrade." className="space-y-6">
             <MockAnalytics />
             <TopicLadders topics={dashboardMetrics.topicPerformance ?? []} />
           <motion.div {...rise} transition={{ ...rise.transition, delay: 0.06 }} className="card-band p-6 pt-7" data-tint="mint">
