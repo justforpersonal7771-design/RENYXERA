@@ -15,13 +15,14 @@ facets = '<rect x="0" y="50" width="46" height="50" fill="#4af5bf"/>'
 GAP = "M40 50V54C40 76 28 92 6 100H46V50Z"
 LEAF = "M0 58C4 50 12 44 24 43.5C34 43 40 48 40 54C40 76 28 92 6 100H0Z"
 tree_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="RENYXERA Mentor">
-<defs><clipPath id="g"><path d="{GAP}"/></clipPath></defs>
+<defs><clipPath id="g"><path d="{GAP}"/></clipPath><clipPath id="m"><path d="M50 9L100 59V100H0V59Z"/></clipPath></defs>
 <rect width="100" height="100" fill="#03241a"/>
 <g class="mentor-logo-star"><path d="M50 9L100 59H0Z" fill="{MINT}"/></g>
 <g class="mentor-logo-body">
 <g clip-path="url(#g)">{facets}</g>
 <g transform="translate(100 0) scale(-1 1)"><g clip-path="url(#g)">{facets}</g></g>
 <path d="M36 50C41 50 45 53 45 60V100H55V60C55 53 59 50 64 50Z" fill="{MINT}"/>
+<g class="mentor-logo-lines" clip-path="url(#m)" fill="none" stroke="#067f58" stroke-width="1.3" stroke-linejoin="miter" opacity=".55"><path d="M0 70L50 20L100 70 M0 81L50 31L100 81 M0 92L50 42L100 92 M0 103L50 53L100 103 M0 114L50 64L100 114 M0 125L50 75L100 125"/></g>
 <path d="{LEAF}" fill="{FOREST}"/>
 <path d="{LEAF}" transform="translate(100 0) scale(-1 1)" fill="{FOREST}"/>
 </g>

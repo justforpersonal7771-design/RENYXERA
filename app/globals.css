@@ -2684,3 +2684,5 @@ select:not([multiple]):not([size]):disabled { opacity: .6; }
 .mentor-logo[data-mode="think"] svg .mentor-logo-body { animation: mentor-breathe 1.8s ease-in-out infinite; transform-origin: 50% 100%; }
 @keyframes mentor-glint { 0%, 62%, 100% { opacity: 1; } 72% { opacity: .55; } 82% { opacity: 1; } }
 .intro-splash .brand-body { fill: #0f2c20 !important; }
+.mentor-logo[data-mode="think"] svg .mentor-logo-lines { animation: mentor-glint 1.1s ease-in-out infinite; }
+.mentor-logo[data-mode="blink"] svg .mentor-logo-lines { animation: mentor-glint 4.2s ease-in-out .15s infinite; }
