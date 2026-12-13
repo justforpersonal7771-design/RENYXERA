@@ -742,3 +742,15 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 
 
 - [x] Nameplate (reel open, colour-band close) + splash wired 13 Dec: production build + smoke passed, pushed
+
+## Test Centre redesign sign-off (13 Dec) - owner ticks each after testing
+- [x] (me) Cursor no longer covers the page (L-102); fix verified in a headless browser.
+- [x] (me) Hub: two doors only (Build a test, Mocks); Citadel Clash, Practice, Flashcards removed from Test Centre.
+- [x] (me) Build a test: Source cards, Test-type cards, Scope, deploy bar; seen at 1440 and 390, light and dark.
+- [ ] (owner) Build a test: pick each source (GATE PYQs, Forge, Spark, Blend) and each test type; Generate blueprint; start the test.
+- [ ] (owner) Build a test: Custom builder, Official year paper, `?challenge=1` link, Other-branches toggle.
+- [ ] (owner) Hub: both doors open the right screen; Mocks card shows the next mock.
+- [ ] (owner) `/test-centre/practice` sends you to Build a test.
+- [ ] (me) Mocks screen redesign (next).
+- [ ] (me) History screen redesign (next).
+- [ ] (me) Exam hall and results review (next).

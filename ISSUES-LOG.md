@@ -602,3 +602,11 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause (cursor hidden):** it sat in a normal stacking context, so dialogs and full-screen portals drew above it.
 - **Incident:** the D: drive filled up (ENOSPC) during a production build; freed 10 GB by deleting the generated .next folder.
 - **Code:** components/layout/mobile-menu.tsx, bottom-tab-bar.tsx, topbar.tsx, mentor-nav-button.tsx, components/ui/app-cursor.tsx, app/rx-desk.css, app/globals.css.
+
+## L-102 · 13 Dec 2026 · Cursor covered the whole app (opaque ::backdrop) + Test Centre redesign
+- **Symptom:** any screenshot of a real page went solid cream while the cursor was shown; the cursor (top layer, `popover`) painted a full-screen background-coloured backdrop over the app.
+- **Cause:** two global rules `::backdrop { background: var(--background) }` (app/globals.css) also match popover backdrops; since the cursor became a top-layer popover (L-101) it painted a full-screen opaque layer. Found by disabling rules in halves until the page rendered.
+- **Fix:** the rules now apply to `:fullscreen::backdrop` only, and `.app-cur::backdrop`, `.app-cur-tail::backdrop` are transparent. Verified: page renders with both popovers open.
+- **Change (Test Centre):** hub and menu keep only Build a test, Mocks, History (Practice, Flashcards, Citadel Clash removed; /test-centre/practice redirects to Build). Build a test rebuilt as four numbered steps: 01 Source (four cards), 02 Test type (five cards, replaces the dropdown), 03 Scope, 04 deploy bar; blueprint panel stays. Research: UWorld create-test flow, design-system guidance (cards for 5 or fewer choices, live summary, progressive disclosure).
+- **Code:** app/globals.css, app/(dashboard)/setup/page.tsx, test-centre/page.tsx, practice/page.tsx, components/layout/test-centre-menu.tsx, test-centre-bar.tsx.
+- **Not done:** Mocks and History screens not yet redesigned; Forge/Spark/Blend and custom builder flows not yet checked end to end.

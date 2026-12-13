@@ -38,8 +38,7 @@ try {
   p.on("pageerror", (e) => errors.push(e.message.slice(0, 160)));
   await p.goto(BASE + "/setup", { waitUntil: "load" });
   // Guests can't take a full year paper (15-question cap) — pick Subject Mastery.
-  await p.getByText("Official Year Paper", { exact: true }).first().click({ timeout: 60_000 });
-  await p.getByText("Subject Mastery", { exact: true }).last().click();
+  await p.getByText("Subject mastery", { exact: true }).first().click({ timeout: 60_000 });
   await p.waitForTimeout(800);
   await p.getByRole("button", { name: /generate blueprint/i }).first().click({ timeout: 60_000 });
   // A guest asked to sign in for a full paper continues as a guest (capped sample test).

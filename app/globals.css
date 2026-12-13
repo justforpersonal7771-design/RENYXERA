@@ -422,7 +422,7 @@
   :where(#exam-question-container, #review-workspace-container, #bookmark-workspace-container, #mistake-workspace-container, #revision-question-container):fullscreen {
     background: var(--surface);
   }
-  ::backdrop {
+  :fullscreen::backdrop {
     background: var(--background, #09090b);
   }
 
@@ -1019,7 +1019,8 @@ html[data-motion="reduce"] *::after {
   border-radius: 0 !important;
 }
 html.has-pseudo-fullscreen, html.has-pseudo-fullscreen body { overflow: hidden; }
-::backdrop { background: var(--background); }
+:fullscreen::backdrop { background: var(--background); }
+.app-cur::backdrop, .app-cur-tail::backdrop { background: transparent !important; }
 
 /* Public-page charts (components/seo/charts.tsx): CSS-only entrance motion. */
 @keyframes chart-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }

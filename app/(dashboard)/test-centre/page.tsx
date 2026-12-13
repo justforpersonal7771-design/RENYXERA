@@ -53,14 +53,12 @@ export default function TestCentrePage() {
   const when = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "2-digit", month: "short", timeZone: "Asia/Kolkata" }).toUpperCase();
   const go = steps[Math.max(current, 0)];
   const doors = [
-    { n: "01", h: "Build a test", p: "Pick the questions, the length and the rules. Timed like the real exam.", href: "/test-centre/build", t: "Build" },
-    { n: "02", h: "Practice", p: "Topic by topic, untimed, with instant feedback.", href: "/test-centre/practice", t: "Open" },
-    { n: "03", h: "Mocks", p: "Full-length papers in the real exam hall.", href: "/test-centre/mocks", t: "Open" },
-    { n: "04", h: "Flashcards", p: "Quick recall of formulas and facts.", href: "/test-centre/build?view=flashcards", t: "Open" },
+    { n: "01", h: "Build a test", p: "Pick the source, the type and the scope. Any topic, any length, timed like the real exam.", href: "/test-centre/build", t: "Build" },
+    { n: "02", h: "Mocks", p: "Full-length papers in the real exam hall, on the real clock.", href: "/test-centre/mocks", t: "Open" },
   ];
   return (
     <div className="ed">
-      <EdHead meta={[TEST_CENTRE, "Exam hall · real calculator · real clock"]} line1="Sit the paper." line2={<>Know <em>where you stand.</em></>} />
+      <EdHead meta={[TEST_CENTRE, "Build a test · sit a mock · see your results"]} line1="Sit the paper." line2={<>Know <em>where you stand.</em></>} />
       <section className="ed-hub" aria-label="Today's mission">
         <div className="ed-dark">
           <span className="lbl">Today&apos;s mission</span>
@@ -75,14 +73,13 @@ export default function TestCentrePage() {
           </div>
           <Link href={go.href} className="ed-btn"><span>Start step {go.n}</span><span aria-hidden>→</span></Link>
         </div>
-        <div className="ed-side">
+        <div className="ed-side" style={{ gridTemplateRows: "1fr" }}>
           <div className="ed-cell" style={{ cursor: "default" }}><MockStatusCard withUpcoming /></div>
-          <Link href="/citadel-clash" className="ed-cell" data-cur><small>Game</small><div><div className="mid">Citadel Clash</div><p>Challenge a friend on the same ten questions.</p></div></Link>
         </div>
       </section>
 
-      <EdEyebrow a="(01) Modes" b="Choose how to practise" />
-      <section className="ed-grid c4" aria-label="Ways to practise">
+      <EdEyebrow a="(01) Take a test" b="Build your own, or sit a full mock" />
+      <section className="ed-grid c2" aria-label="Ways to take a test">
         {doors.map((d) => (
           <Link key={d.n} href={d.href} className="ed-cell" data-cur><small>{d.n}</small><div><div className="mid">{d.h}</div><p>{d.p}</p></div><span className="tail">{d.t} →</span></Link>
         ))}

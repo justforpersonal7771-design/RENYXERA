@@ -13,9 +13,7 @@ import { TEST_CENTRE, TEST_CENTRE_HREF, isTestCentrePath } from "@/lib/test-cent
 const ITEMS = [
   { href: "/test-centre/build", label: "Build a test", on: (p: string) => p.startsWith("/test-centre/build") || p.startsWith("/setup") || p.startsWith("/exam") },
   { href: "/test-centre/mocks", label: "Mocks", on: (p: string) => p.startsWith("/test-centre/mocks") || p.startsWith("/mocks") || p.startsWith("/fresh-mock") },
-  { href: "/test-centre/practice", label: "Practice", on: (p: string) => p.startsWith("/test-centre/practice") || p.startsWith("/checkpoint") },
   { href: "/test-centre/history", label: "History", on: (p: string) => p.startsWith("/test-centre/history") },
-  { href: "/citadel-clash", label: "Citadel Clash", on: (p: string) => p.startsWith("/citadel-clash") || p.startsWith("/challenge") },
 ];
 
 export function TestCentreBar() {

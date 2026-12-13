@@ -14,7 +14,6 @@ import { loadForgeQuestions } from "@/lib/forge/forge-question";
 import type { RenderableQuestion } from "@/types/question.types";
 import { SparkGenerator } from "@/components/exam/spark-generator";
 import { ForgeHub } from "@/components/forge/forge-hub";
-import { Flashcards } from "@/components/exam/flashcards";
 import { Segmented } from "@/components/ui/folder-tabs";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -26,7 +25,7 @@ import { useExamRuntimeStore } from "@/store/use-exam-runtime-store";
 import { QuestionRepository } from "@/lib/repository/question-repository";
 import { ExamType, TestConfig, ExamSessionDraft } from "@/types/exam.types";
 import { CustomTestBuilder, CustomTestBuilderHandle } from "@/components/exam/custom-test-builder";
-import { Settings, Play, ServerCog, Target, FileText, CheckCircle2, Sparkles, GraduationCap, Anvil, Shuffle, ChevronDown, ChevronUp, ChevronRight, Search, X, ArrowRight , ShieldCheck, Loader2 } from "lucide-react";
+import { Settings, Play, ServerCog, Target, FileText, CheckCircle2, Sparkles, GraduationCap, Anvil, Shuffle, ChevronDown, ChevronUp, ChevronRight, Search, X, ArrowRight , ShieldCheck, Loader2, Check } from "lucide-react";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
 import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
 import { motion, AnimatePresence } from "motion/react";
@@ -79,15 +78,14 @@ export default function ExamSetupPage() {
   const [examType, setExamType] = useState<ExamType>("YEAR_PAPER");
   const [sourceMix, setSourceMix] = useSourceMix(searchParams.get("source"));
   // Build a test (all sources) / Questions (Forge, Spark) / Flashcards (all sources). /forge opens Forge questions.
-  const [setupView, setSetupView] = useState<"build" | "questions" | "flash">(() => (searchParams.get("source") === "forge" ? "questions" : searchParams.get("view") === "flashcards" ? "flash" : "build"));
+  const [setupView, setSetupView] = useState<"build" | "questions">(() => (searchParams.get("source") === "forge" ? "questions" : "build"));
   // On a statically built page the query string only arrives after hydration, so apply the deep links (/forge, Flashcards door) here too.
-  const deepSource = searchParams.get("source"), deepView = searchParams.get("view");
+  const deepSource = searchParams.get("source");
   useEffect(() => {
     // Runs whenever the link changes (the menu and the hub navigate within this same screen), so Flashcards and Build a test always switch the view.
     if (deepSource === "forge") setSetupView("questions");
-    else if (deepView === "flashcards") setSetupView("flash");
     else setSetupView("build");
-  }, [deepSource, deepView]);
+  }, [deepSource]);
 
   const [availablePapers, setAvailablePapers] = useState<string[]>([]);
   const [availableSubjects, setAvailableSubjects] = useState<string[]>([]);
@@ -148,11 +146,6 @@ export default function ExamSetupPage() {
     return QuestionRepository.getAllQuestions().filter(q => (q as any).isAiGenerated === true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isInitialized, totalQuestions, sparkMade, includeOther]);
-  // Official PYQs for flashcards; the Questions view exists only for Forge and Spark.
-  const pyqList = useMemo(() => {
-    if (!isInitialized) return [];
-    return QuestionRepository.getAllQuestions().filter(q => !(q as any).isAiGenerated);
-  }, [isInitialized, totalQuestions, includeOther]);
   // Forge questions released to this account, for Blend (loaded when Blend is chosen).
   const forgeAllowed = useForgeOk();
   const [forgePool, setForgePool] = useState<RenderableQuestion[] | null>(null);
@@ -171,9 +164,8 @@ export default function ExamSetupPage() {
     return { label, value, count: bank.length, subLabel: n ? `${n} from other branches' papers (${[...from.keys()].join(", ")})` : undefined };
   };
   const canBrowse = sourceType === "ai_generated" || sourceMix.mode === "forge";
-  // Blend has no flashcards: a Blend test is built, not flipped through, so a stored "flash" view falls back to Build a test.
   const isBlend = sourceType === "standard" && sourceMix.mode === "mix";
-  const view: "build" | "questions" | "flash" = isBlend && setupView === "flash" ? "build" : setupView;
+  const view: "build" | "questions" = setupView;
   // Blend: the Forge and Spark questions that exist for the chosen subject, topic or section (so "available" is never the whole bank).
   const blendScoped = useMemo(() => {
     const inScope = (q: { subject?: string; topic?: string }) =>
@@ -660,87 +652,56 @@ export default function ExamSetupPage() {
                <Settings className="w-5 h-5" />
             </div>
             <div>
-               <h1 className="text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">{searchParams.get("challenge") === "1" ? "New challenge" : "Configuration Engine"}</h1>
-               <p className="text-sm font-medium text-[var(--text-secondary)]">{searchParams.get("challenge") === "1" ? "Build any test, take it, then send the same questions to friends as a challenge." : "Design your perfect test environment."}</p>
+               <h1 className="text-2xl font-extrabold text-[var(--text-primary)] tracking-tight">{searchParams.get("challenge") === "1" ? "New challenge" : "Build a test"}</h1>
+               <p className="text-sm font-medium text-[var(--text-secondary)]">{searchParams.get("challenge") === "1" ? "Build any test, take it, then send the same questions to friends as a challenge." : "Choose the source, the type and the scope. The blueprint updates as you go."}</p>
             </div>
-            {/* View: Build a test (all sources) / Forge or Spark questions / Flashcards (all sources). */}
+            {/* View: shown only for Forge and Spark, which also have a questions list; everything else is just Build a test. */}
+            {canBrowse && (
             <div className="mt-3 w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-0 sm:ml-2 sm:w-auto sm:shrink-0 sm:overflow-visible">
-              <Segmented label="View" value={canBrowse ? view : view === "questions" ? "build" : view}
+              <Segmented label="View" value={view}
             onChange={setSetupView}
             options={[
               { id: "build", label: "Build a test" },
               ...(canBrowse ? [{ id: "questions" as const, label: sourceType === "ai_generated" ? "Spark questions" : "Forge questions" }] : []),
-              ...(isBlend ? [] : [{ id: "flash" as const, label: "Flashcards" }]),
             ]} />
             </div>
+            )}
           </div>
 
-          {view !== "flash" && <div className="flex flex-wrap items-center justify-end gap-3"><OtherBranchToggle compact /></div>}
+          <div className="flex flex-wrap items-center justify-end gap-3"><OtherBranchToggle compact /></div>
 
-          {/* Source toggle: comet border, a gradient pill that springs between the
-              options with a recurring light sweep, a ripple on click, and icons that
-              pop when their option becomes active. */}
-          <div role="tablist" aria-label="Question source" className="relative flex flex-wrap gap-1 rounded-2xl border border-[var(--border)] bg-[var(--tint-lilac)] p-1">
-            {/* Four ways to fill a test, in this order: official PYQs, Forge, Spark (AI-made, generate here), Blend (all three by share). */}
+        </motion.div>
+
+        {/* 01 Source: four visible choices instead of a hidden toggle (radio cards suit lists of five or fewer; the pick changes every list below). */}
+        <section aria-label="Question source" className="shrink-0">
+          <p className="mb-2 flex items-baseline gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--text-muted)]"><span className="font-mono text-[var(--text-primary)]">01</span> Source <span className="font-medium normal-case tracking-normal">Where the questions come from</span></p>
+          <div role="radiogroup" aria-label="Question source" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             {([
-              { value: "standard", mode: "pyq", key: "pyq", label: "GATE PYQs", icon: GraduationCap, tint: "sky" },
-              { value: "standard", mode: "forge", key: "forge", label: "Forge", icon: Anvil, tint: "peach" },
-              { value: "ai_generated", mode: null, key: "ai", label: "Spark", icon: Sparkles, tint: "butter" },
-              { value: "standard", mode: "mix", key: "mix", label: "Blend", icon: Shuffle, tint: "mint" },
+              { value: "standard", mode: "pyq", key: "pyq", label: "GATE PYQs", hint: "Real questions from past GATE papers", icon: GraduationCap, tint: "sky" },
+              { value: "standard", mode: "forge", key: "forge", label: "Forge", hint: "Original questions with worked solutions", icon: Anvil, tint: "peach" },
+              { value: "ai_generated", mode: null, key: "ai", label: "Spark", hint: "Practice you generate on the spot", icon: Sparkles, tint: "butter" },
+              { value: "standard", mode: "mix", key: "mix", label: "Blend", hint: "All three, mixed by the share you set", icon: Shuffle, tint: "mint" },
             ] as const).map((opt) => {
               const active = opt.value === "ai_generated" ? sourceType === "ai_generated" : sourceType === "standard" && sourceMix.mode === opt.mode;
               return (
-                <motion.button
-                  key={opt.key}
-                  role="tab"
-                  aria-selected={active}
-                  whileTap={{ scale: 0.95 }}
-                  style={{ color: active ? "#fff" : undefined }}
-                  onClick={() => { setSourceType(opt.value); if (opt.mode) setSourceMix({ ...sourceMix, mode: opt.mode }); setToggleRipple((r) => ({ key: r.key + 1, value: opt.value })); }}
-                  className={`group relative z-10 flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold rounded-xl transition-colors duration-300 cursor-pointer overflow-hidden ${
-                    active ? "text-[var(--text-primary)] font-bold" : "text-[var(--text-secondary)] hover:bg-[var(--surface)]/50"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="setup-source-pill"
-                      className="absolute inset-0 rounded-[13px] -z-10 shadow-[0_6px_14px_-8px_rgba(12,34,75,.45)] overflow-hidden" style={{ background: `var(--tint-${opt.tint}-ink)` }}
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <AnimatePresence>
-                    {active && toggleRipple.value === opt.value && toggleRipple.key > 0 && (
-                      <motion.span
-                        key={toggleRipple.key}
-                        aria-hidden="true"
-                        initial={{ scale: 0, opacity: 0.5 }}
-                        animate={{ scale: 3, opacity: 0 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
-                        className="absolute left-1/2 top-1/2 -ml-6 -mt-6 w-12 h-12 rounded-full bg-white/50 pointer-events-none -z-0"
-                      />
-                    )}
-                  </AnimatePresence>
-                  <motion.span
-                    animate={active ? { rotate: [0, -14, 10, 0], scale: [1, 1.25, 1] } : { rotate: 0, scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                    className="relative flex group-hover:-translate-y-px transition-transform"
-                  >
-                    <opt.icon className="w-4 h-4" />
-                  </motion.span>
-                  <span className="relative whitespace-nowrap">{opt.label}</span>
-                </motion.button>
+                <button key={opt.key} type="button" role="radio" aria-checked={active}
+                  onClick={() => { setSourceType(opt.value); if (opt.mode) setSourceMix({ ...sourceMix, mode: opt.mode }); }}
+                  style={{ background: `var(--tint-${opt.tint})`, color: `var(--tint-${opt.tint}-ink)` }}
+                  className={`group relative flex min-w-0 cursor-pointer items-start gap-3 border p-3.5 text-left transition-[transform,box-shadow] duration-200 active:scale-[.985] ${active ? "border-[var(--text-primary)] shadow-[inset_0_0_0_2px_var(--text-primary)]" : "border-[color-mix(in_srgb,currentColor_18%,transparent)] hover:-translate-y-px"}`}>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center bg-[var(--surface)] text-[var(--text-primary)]"><opt.icon className="h-4.5 w-4.5" aria-hidden /></span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-extrabold leading-tight text-[var(--text-primary)]">{opt.label}</span>
+                    <span className="mt-0.5 block text-[11.5px] font-semibold leading-snug text-[var(--text-secondary)]">{opt.hint}</span>
+                  </span>
+                  {active && <Check className="absolute right-2.5 top-2.5 h-4 w-4 text-[var(--text-primary)]" aria-hidden />}
+                </button>
               );
             })}
           </div>
-        </motion.div>
+        </section>
 
 
-        {view === "flash" ? (
-          <div className="flash-area flex-1 min-h-0 overflow-y-auto custom-scrollbar pb-12">
-            <Flashcards source={sourceType === "ai_generated" ? "ai" : sourceMix.mode} pyq={pyqList} ai={aiQuestionsList} />
-          </div>
-        ) : sourceType === "ai_generated" && view === "questions" ? (
+        {sourceType === "ai_generated" && view === "questions" ? (
           <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar space-y-6 -mx-4 px-4 pt-1 pb-12">
             <SparkGenerator onMade={(n) => setSparkMade((x) => x + n)} />
             <div className="card-glass rounded-2xl p-5 shadow-sm space-y-4">
@@ -1137,47 +1098,27 @@ export default function ExamSetupPage() {
                   label's height+margin exactly) — items-end then aligns both controls'
                   bottom edges too, so the whole row reads as one deliberate unit instead
                   of two mismatched pieces. */}
-              <div className="shrink-0 z-10 px-5 md:px-6 pt-5 md:pt-6 pb-4 bg-[var(--surface)]/85 backdrop-blur-xl border-b border-[var(--border-subtle)] shadow-sm">
-                <div className="flex flex-col sm:flex-row sm:items-end gap-3">
-                  <div className="w-full sm:w-64 shrink-0">
-                    <label className="block text-sm font-bold text-[var(--text-secondary)] mb-2">
-                      Deployment Type
-                    </label>
-                    <CustomDropdown
-                      value={examType}
-                      onChange={(val) => setExamType(val as ExamType)}
-                      options={[
-                        ...(pyqOnly ? [{ label: "Official Year Paper", value: "YEAR_PAPER" }] : []),
-                        { label: "Section Sprint", value: "SECTION_TEST" },
-                        { label: "Subject Mastery", value: "SUBJECT_TEST" },
-                        { label: "Topic Spotlight", value: "TOPIC_TEST" },
-                        { label: "Custom Advanced Generator", value: "CUSTOM_TEST" }
-                      ]}
-                      className="w-full text-sm font-medium"
-                    />
-                  </div>
-                  {/* Sized to its label and pinned to the right of the row (full width
-                      only on phones) — stretched across the whole row it read as a
-                      banner rather than a button. */}
-                  <div className="sm:ml-auto flex flex-col">
-                    <span aria-hidden="true" className="hidden sm:block text-sm font-bold mb-2 opacity-0 select-none">·</span>
-                    <motion.button
-                      whileTap={{ scale: 0.97 }}
-                      whileHover={{ y: -1 }}
-                      onClick={() => { scrollToBlueprint.current = true; if (examType === "CUSTOM_TEST") customBuilderRef.current?.generate(); else handleGenerate(); }}
-                      className="btn-main w-full sm:w-auto justify-center flex items-center justify-center gap-2.5 cursor-pointer border-0 whitespace-nowrap"
-                    >
-                      {/* light sweep on hover */}
-                      
-                      <Sparkles className="relative w-4 h-4" />
-                      <span className="relative">
-                        {examType === "CUSTOM_TEST" ? <>Generate custom draft <span className="font-num opacity-80">· {customTotal} Qs</span></> : "Generate blueprint"}
-                      </span>
-                      <span className="relative flex items-center justify-center w-6 h-6 rounded-lg bg-white/15 transition-transform group-hover:translate-x-0.5">
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </span>
-                    </motion.button>
-                  </div>
+              {/* 02 Test type: five visible cards (plain names with what each one does) instead of a dropdown. */}
+              <div className="shrink-0 px-5 md:px-6 pt-5 pb-4 border-b border-[var(--border-subtle)]">
+                <p className="mb-2 flex items-baseline gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--text-muted)]"><span className="font-mono text-[var(--text-primary)]">02</span> Test type <span className="font-medium normal-case tracking-normal">What kind of test to build</span></p>
+                <div role="radiogroup" aria-label="Test type" className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
+                  {([
+                    ...(pyqOnly ? [{ v: "YEAR_PAPER", h: "Official year paper", p: "A full past paper, exactly as set" }] : []),
+                    { v: "SECTION_TEST", h: "Section sprint", p: "One section of the syllabus" },
+                    { v: "SUBJECT_TEST", h: "Subject mastery", p: "A whole subject, as many as you want" },
+                    { v: "TOPIC_TEST", h: "Topic spotlight", p: "One topic, drilled" },
+                    { v: "CUSTOM_TEST", h: "Custom builder", p: "Pick the exact mix yourself" },
+                  ] as const).map((o) => {
+                    const on = examType === o.v;
+                    return (
+                      <button key={o.v} type="button" role="radio" aria-checked={on} onClick={() => setExamType(o.v as ExamType)}
+                        className={`relative flex min-w-0 cursor-pointer flex-col items-start gap-0.5 border px-3.5 py-3 text-left transition-colors ${on ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--background)]" : "border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-primary)] hover:border-[var(--text-primary)]"}`}>
+                        <span className="text-sm font-extrabold leading-tight">{o.h}</span>
+                        <span className={`text-[11.5px] font-semibold leading-snug ${on ? "opacity-80" : "text-[var(--text-secondary)]"}`}>{o.p}</span>
+                        {on && <Check className="absolute right-2.5 top-2.5 h-4 w-4" aria-hidden />}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -1217,6 +1158,8 @@ export default function ExamSetupPage() {
                    />
                 </div>
               ) : (
+                <>
+                <div className="px-5 md:px-6 pt-5"><p className="flex items-baseline gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--text-muted)]"><span className="font-mono text-[var(--text-primary)]">03</span> Scope <span className="font-medium normal-case tracking-normal">Exactly what goes in</span></p></div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start px-5 md:px-6 pb-5 md:pb-6 pt-4">
 
                   {examType === "YEAR_PAPER" && (
@@ -1353,9 +1296,21 @@ export default function ExamSetupPage() {
                       the Deployment Type dropdown, for every exam type — no longer
                       duplicated down here. */}
                 </div>
+                </>
               )}
               </>)}
               </div>
+              {!(sourceType === "standard" && sourceMix.mode === "forge") && (
+                <div className="shrink-0 flex flex-col gap-2 border-t border-[var(--border-subtle)] bg-[var(--surface)] px-5 py-3.5 md:px-6 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-[12px] font-semibold text-[var(--text-secondary)]">04 · Review the blueprint on the right, then deploy it.</p>
+                  <motion.button whileTap={{ scale: 0.97 }} onClick={() => { scrollToBlueprint.current = true; if (examType === "CUSTOM_TEST") customBuilderRef.current?.generate(); else handleGenerate(); }}
+                    className="btn-main w-full sm:w-auto justify-center flex items-center gap-2.5 cursor-pointer border-0 whitespace-nowrap">
+                    <Sparkles className="relative w-4 h-4" />
+                    <span className="relative">{examType === "CUSTOM_TEST" ? <>Generate custom draft <span className="font-num opacity-80">· {customTotal} Qs</span></> : "Generate blueprint"}</span>
+                    <span className="relative flex items-center justify-center w-6 h-6 rounded-lg bg-white/15"><ArrowRight className="w-3.5 h-3.5" /></span>
+                  </motion.button>
+                </div>
+              )}
             </div>
 
             <div ref={blueprintRef} className="w-full lg:w-[420px] shrink-0 lg:h-full lg:min-h-0 scroll-mt-4">

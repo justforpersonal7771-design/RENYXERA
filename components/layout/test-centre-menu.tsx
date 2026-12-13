@@ -2,16 +2,12 @@
 
 /** Dropdown under the top bar's Test Centre item: every door, so no section bar is needed on the screens. */
 import Link from "next/link";
-import { BarChart3, Layers, Settings, Swords, Timer, Trophy, RotateCcw } from "lucide-react";
+import { BarChart3, Settings, Timer, Trophy } from "lucide-react";
 import { TEST_CENTRE_HREF } from "@/lib/test-centre/brand";
-import { SocialDot } from "@/components/friends/social-dot";
 
 const DOORS = [
   { href: "/test-centre/build", label: "Build a test", icon: Settings },
-  { href: "/test-centre/build?view=flashcards", label: "Flashcards", icon: Layers },
-  { href: "/test-centre/practice", label: "Practice", icon: RotateCcw },
   { href: "/test-centre/mocks", label: "Mocks", icon: Trophy },
-  { href: "/citadel-clash", label: "Citadel Clash", icon: Swords },
   { href: "/test-centre/history", label: "History", icon: BarChart3 },
 ];
 export function TestCentreMenu() {
@@ -24,7 +20,7 @@ export function TestCentreMenu() {
             <li key={d.href}>
               <Link href={d.href} role="menuitem" className="flex h-full items-center gap-2 rounded-2xl px-3 py-2.5 hover:bg-[var(--surface-secondary)]">
                 <d.icon className="h-4 w-4 shrink-0 text-[var(--text-primary)]" aria-hidden />
-                <span className="min-w-0 whitespace-nowrap text-sm font-bold text-[var(--text-primary)]">{d.label}</span>{d.href === "/citadel-clash" ? <SocialDot /> : null}
+                <span className="min-w-0 whitespace-nowrap text-sm font-bold text-[var(--text-primary)]">{d.label}</span>
               </Link>
             </li>
           ))}
