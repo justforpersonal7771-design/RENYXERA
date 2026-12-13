@@ -1,28 +1,47 @@
-# RENYXERA and AI Mentor logo: master prompts (13 Dec 2026)
+# RENYXERA and AI Mentor logo: master prompts (v2, 13 Dec 2026)
 
-Why these prompts look the way they do (research, 13 Dec 2026):
-- Image models default to busy scenes and photo style unless you state flat vector, plain background and a single colour; too many adjectives muddles the result; use short briefs plus a negative list.
-- Models still garble letters: ask for the symbol only, set the wordmark yourself in Sora ExtraBold (our display face).
-- Treat the output as a concept: clean it, then trace to SVG. Test it at 16px (favicon) and as an app icon before choosing.
-- 2026 trend notes: the glowing-orb "AI" look is now a cliché; marks are judged by small sizes, dark mode and app icons; one strong idea per mark beats effects.
-Sources: Vistaprint and Creative Bloq 2026 logo trends, Inkbot Design 2026 trends, Picsart / Renderforest / DesignRush logo-prompt guides, Adobe Firefly community notes.
+Direction from the owner: give the model room to use its own judgement. The one fixed idea is the **invisible square**: the mark is drawn so that its overall shape is packed into a perfect square, but no square is ever drawn. You feel the square because the letterform and its cut-outs fill it edge to edge.
 
-## Design context to paste first (both prompts)
-Product: RENYXERA, a GATE (India engineering entrance) preparation app. Look: Swiss Poster. Square corners, hairline rules, a 4px forest rule as accent, huge Sora ExtraBold type, paper background. Palette: forest green #0F6B4A (dark mode #3FCF95), ink #0E1A14, paper #F0EEE3. No gradients, no glow, no purple or cyan (the old logo used a cyan-violet ribbon; we are leaving it).
+Research notes (13 Dec 2026): image models fall back to busy or photo-like scenes unless you name flat vector and a plain background; they garble real words, so ask for the symbol and set the wordmark yourself; treat the output as a concept and trace it to SVG; 2026 logo work is judged at tiny sizes, in dark mode and as an app icon; the glowing-orb "AI" look is now a cliche. Sources: Vistaprint and Creative Bloq 2026 logo trends, Inkbot Design 2026 trends, Picsart, Renderforest and DesignRush logo-prompt guides.
 
-## 1. RENYXERA logo (symbol)
-Create a flat vector logo symbol for "RENYXERA", an exam-preparation brand. One bold geometric monogram of the letter R built from a solid square block and a single diagonal cut, so the R reads as a rising step or a ladder to a rank. Optional second idea inside the same mark: a small solid rectangle (a "chip" like an exam answer box) filling one counter of the R. Solid forest green #0F6B4A on a plain flat off-white #F0EEE3 background. Square corners, no outline, no gradient, no shadow, no 3D, no texture, no glow, no letters other than the single R, no text, no mockup. Swiss International Typographic style, generous clear space, centred. Must stay recognisable at 16 px. Make 4 variations: (a) R from two blocks, (b) R as a stair of three steps, (c) R with the exam-chip counter, (d) R inside a hairline square.
+---
 
-## 2. RENYXERA lockup (do this in a design tool, not the image model)
-Wordmark: RENYXERA in Sora ExtraBold, all capitals, letter-spacing 0.14em, colour ink #0E1A14 (paper #F0EEE3 on dark). Symbol on the left at cap height x 1.6, gap equal to one letter width. Also deliver: symbol alone (app icon, forest block with paper R), wordmark alone, one-colour black, one-colour white.
+## Prompt 1: RENYXERA symbol (paste as is)
 
-## 3. AI Mentor logo (symbol)
-Create a flat vector symbol for "AI Mentor", a friendly tutor inside an exam app, same family as the RENYXERA R mark. One idea only: a solid square speech block (a chat bubble with square corners, one corner cut off diagonally) containing a single four-point spark made of straight lines, to mean "a guide that explains". Solid forest green #0F6B4A with the spark in off-white #F0EEE3, or the reverse. Plain flat background #F0EEE3. Square geometry, no outline, no gradient, no glow, no orb, no robot, no face, no brain, no circuit lines, no purple or cyan, no text, no mockup. Must stay clear at 16 px and in a 24 px toolbar slot. Make 4 variations: bubble with spark, bubble with a cursor bar plus spark, bubble with the spark as the cut corner, hairline bubble with solid spark.
+You are a senior brand designer. Design a logo symbol for RENYXERA, a serious exam-preparation platform for India's GATE engineering entrance. Explore freely and give me your strongest ideas.
 
-## Negative list (add to every run)
-no text, no letters (except the single R), no gradient, no shadow, no glow, no 3D, no bevel, no texture, no photo, no mockup, no extra colours, no rounded corners, no thin decorative lines, no swirl, no ribbon, no cap or book clipart.
+The idea I want you to build on: the mark is **packed into an invisible square**. Its silhouette fills a perfect square edge to edge, but the square itself is never drawn: no outline, no frame, no container. The viewer should feel the square because the shapes are cut, stacked or notched to fill it, the way type is set in a Swiss poster grid. Think of the letter R (or the initials RX) built from solid blocks that together make one square, with negative space doing the work.
+
+Brand feel: calm, exact, confident, Swiss International Typographic style, a poster more than an app badge. The product uses square corners, hairline rules, a thick 4 px accent rule, huge Sora ExtraBold type, a paper background #F0EEE3, ink #0E1A14 and one accent, forest green #0F6B4A (#3FCF95 on dark). Use these colours or a close, tasteful variation. Avoid the cyan and violet gradient ribbon of the old logo.
+
+Output: a flat vector-style mark on a plain background, centred, generous space around it, no mockups. It must stay readable at 16 px and work in one colour. Show 6 different concepts in a grid so I can compare, from the safest to the boldest. Do not render the wordmark text; symbol only.
+
+---
+
+## Prompt 2: AI Mentor symbol (paste as is)
+
+You are a senior brand designer. Design a logo symbol for "AI Mentor", the tutor inside RENYXERA, an exam-preparation app. It should feel like a calm, exact guide who explains your mistakes, not a robot and not magic. Use your own judgement and explore.
+
+It must be a sibling of the RENYXERA mark: the same **invisible square** idea. The symbol is packed into a perfect square edge to edge, with no outline or frame drawn, so the square is felt through the shape. Ideas you may explore, or invent better ones: a square speech block with one corner cut away, a spark or four-point star made of straight cuts, a cursor bar, an underlined word, a pointer that marks a line of text. One clear idea only.
+
+Palette: forest green #0F6B4A, paper #F0EEE3, ink #0E1A14 (accent #3FCF95 on dark). Square corners, flat shapes, Swiss poster feel. Avoid glowing orbs, faces, robots, brains, circuit lines, gradients and purple or cyan.
+
+Output: a flat vector-style mark on a plain background, centred, no mockups, no text. Must be clear at 16 px and in a 24 px toolbar slot, and work in one colour. Show 6 different concepts in a grid, from safest to boldest.
+
+---
+
+## Prompt 3: app icon and lockup (follow-up in the same chat, after you pick a symbol)
+
+Take concept number N. Create the app icon: the mark filling an invisible square with comfortable padding on a solid forest green #0F6B4A tile, mark in paper #F0EEE3. Then a horizontal lockup: the mark on the left, the word RENYXERA to the right in Sora ExtraBold, all capitals, letter-spacing about 0.14em, ink colour, aligned to the mark's height. Also give a one-colour black version and a one-colour white version.
+
+(If the model misspells the word, set the wordmark yourself in a design tool: Sora ExtraBold, 0.14em tracking.)
+
+---
+
+## Only if the first round drifts
+Add: "no gradient, no shadow, no glow, no 3D, no extra colours, no drawn square outline".
 
 ## After generation
 1. Pick one per symbol; check at 16 px, 32 px, light and dark.
-2. Trace to SVG (Recraft vector, or Illustrator Image Trace, then clean nodes).
-3. Send the SVGs; they replace `components/brand/wordmark.tsx` BrandMark and `components/brand/mentor-logo.tsx`.
+2. Trace to SVG (Recraft vector, or Illustrator Image Trace and clean the nodes).
+3. Send the SVGs; they replace the BrandMark in `components/brand/wordmark.tsx` and `components/brand/mentor-logo.tsx`.
