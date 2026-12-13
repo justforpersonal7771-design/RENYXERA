@@ -8,13 +8,11 @@
  */
 import { useEffect, useState } from "react";
 import { EdHead } from "@/components/ui/editorial";
-import { BookOpen, FlaskConical, Highlighter, Library } from "lucide-react";
 import { Bookshelf } from "@/components/study/bookshelf";
 import { CS_SHELF } from "@/lib/study/catalog";
 import { FREE_TOPICS } from "@/lib/study/packs";
 import { highlightCount, readSeen } from "@/lib/study/progress";
 import { useStudyAccess } from "@/lib/study/use-study-access";
-import { TiltCard } from "@/components/ui/interactive";
 import { openStudyShop } from "@/store/use-study-shop-store";
 import { BranchSoon } from "@/components/branch/branch-soon";
 import { getCurrentBranch } from "@/lib/branch/current";
@@ -42,33 +40,16 @@ export default function StudyPage() {
   const pct = stats && subjectsWithBooks.length ? Math.min(100, Math.round((stats.subjects / subjectsWithBooks.length) * 100)) : 0;
   if (soon) return <div className="p-4 sm:p-6"><BranchSoon feature="study" /></div>;
   return (
-    <div className="space-y-6 pb-8">
+    <div className="space-y-0 pb-8">
       <EdHead meta={["The GATE CS library", "10 books · 69 chapters · a lab in every topic"]} line1="Read it once," line2={<><em>properly.</em></>} />
-      <Bookshelf aside={
-        <section aria-label="Your reading" className="grid grid-cols-2 gap-3">
-          <TiltCard tint="mint" className="card-pastel p-4 sm:p-5">
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)]"><BookOpen className="h-4 w-4" /> Subject progress</p>
-            <p className="mt-1 font-display text-3xl font-extrabold text-[var(--text-primary)]"><span className="font-num">{stats?.subjects ?? 0}</span><span className="text-base text-[var(--text-secondary)]"> / {subjectsWithBooks.length} subjects</span></p>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--surface)]"><div className="h-full rounded-full bg-[var(--tint-mint-ink)]" style={{ width: `${pct}%` }} /></div>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">{stats?.read ?? 0} topics read across the subjects you have opened</p>
-          </TiltCard>
-          <TiltCard tint="sky" className="card-pastel p-4 sm:p-5">
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)]"><Library className="h-4 w-4" /> Chapters started</p>
-            <p className="mt-1 font-display text-3xl font-extrabold text-[var(--text-primary)]"><span className="font-num">{stats?.chapters ?? 0}</span><span className="text-base text-[var(--text-secondary)]"> / {readyChapters.length}</span></p>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">on this device</p>
-          </TiltCard>
-          <TiltCard tint="butter" className="card-pastel p-4 sm:p-5">
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)]"><Highlighter className="h-4 w-4" /> Highlights saved</p>
-            <p className="mt-1 font-display text-3xl font-extrabold font-num text-[var(--text-primary)]">{stats?.hl ?? 0}</p>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">select text in a lesson to add one</p>
-          </TiltCard>
-          <TiltCard tint="lilac" className="card-pastel p-4 sm:p-5">
-            <p className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)]"><FlaskConical className="h-4 w-4" /> Library so far</p>
-            <p className="mt-1 font-display text-3xl font-extrabold text-[var(--text-primary)]"><span className="font-num">{totalTopics}</span><span className="text-base text-[var(--text-secondary)]"> topics</span></p>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">{readyBooks} books, {readyChapters.length} chapters, a lab in every topic</p>
-          </TiltCard>
+      <div className="ed"><Bookshelf aside={
+        <section aria-label="Your reading" className="grid grid-cols-2 border-l border-[var(--e-ink)]">
+          <div className="ed-cell !min-h-[150px] !gap-3 border-b border-[var(--e-ink)]"><small>Subject progress</small><div><div className="mid"><span className="font-num">{stats?.subjects ?? 0}</span><span className="text-[.45em] opacity-60"> / {subjectsWithBooks.length}</span></div><div className="mt-3 h-[3px] bg-[color-mix(in_srgb,currentColor_16%,transparent)]"><div className="h-full bg-[var(--e-acc)]" style={{ width: `${pct}%` }} /></div></div></div>
+          <div className="ed-cell !min-h-[150px] !gap-3 border-b border-[var(--e-ink)]"><small>Chapters started</small><div className="mid"><span className="font-num">{stats?.chapters ?? 0}</span><span className="text-[.45em] opacity-60"> / {readyChapters.length}</span></div></div>
+          <div className="ed-cell !min-h-[150px] !gap-3"><small>Highlights saved</small><div><div className="mid font-num">{stats?.hl ?? 0}</div><p className="!mt-1 text-xs">select text in a lesson</p></div></div>
+          <div className="ed-cell !min-h-[150px] !gap-3"><small>Library so far</small><div><div className="mid"><span className="font-num">{totalTopics}</span><span className="ml-2 text-[.45em] opacity-60">topics</span></div><p className="!mt-1 text-xs">{readyBooks} books · {readyChapters.length} chapters</p></div></div>
         </section>
-      } />
+      } /></div>
     </div>
   );
 }

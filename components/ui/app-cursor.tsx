@@ -14,7 +14,7 @@ function rgb(c: string): [number, number, number, number] | null {
   return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
 }
 
-function toneAt(el: Element | null): "light" | "green" | "dark" {
+export function toneAt(el: Element | null): "light" | "green" | "dark" {
   let n: Element | null = el;
   while (n) {
     const v = rgb(getComputedStyle(n).backgroundColor);
@@ -54,11 +54,15 @@ export function AppCursor() {
       if (!raf) raf = requestAnimationFrame(paint);
     };
     const gone = () => d.classList.remove("vis");
-    window.addEventListener("pointermove", move, { passive: true });
+    // while a drag is captured (the app scrollbar) or the pointer is over a native bar, keep following or hide: never freeze at the grab point
+    const out = (e: MouseEvent) => { if (!e.relatedTarget) gone(); };
+    window.addEventListener("pointermove", move, { passive: true, capture: true });
+    window.addEventListener("mouseout", out);
     document.addEventListener("pointerleave", gone);
     return () => {
       root.classList.remove("app-cur-on");
-      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointermove", move, true);
+      window.removeEventListener("mouseout", out);
       document.removeEventListener("pointerleave", gone);
       cancelAnimationFrame(raf);
     };

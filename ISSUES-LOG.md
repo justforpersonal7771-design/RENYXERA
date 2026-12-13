@@ -564,3 +564,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Test centre** rebuilt (dark mission block, modes grid, recent attempts table). **Exam results** rebuilt (dark score block, breakdown, question grid).
 - **Pinned plans:** cards were a blank gap under the taller Pricing header; reveal now starts while the stage enters.
 - **Logo:** interim BrandMark SVG (ink stem, forest bowl, bright leg); prompts v3 ask for a green and black premium mix.
+
+## L-095 · 13 Dec 2026 · Footer overflow, cursor over text, scrollbar gutter
+- **Seen:** Home footer content overflowed its fixed viewport-height curtain (heading touched link columns, wordmark overlapped Disclaimer, copyright row cut off); the cursor dot vanished over black/green words; a separate scrollbar strip sat beside the page; the dot froze at the grab point while dragging a scrollbar.
+- **Cause:** `.ld-ft` height is the viewport height but its type sizes were width-based only; the dot colour followed the background, not the text on it; native bar reserves a gutter; pointer events stop over a native bar.
+- **Fix:** footer sizes use `vh` caps and a flex gap; dot has an opposite-colour ring; new `AppScrollbar` (native bar hidden in Classic desktop, thumb inside the page, colour follows the surface); cursor listens in capture phase and hides on mouseout.
+- **Code:** app/landing.css, app/rx-desk.css, components/ui/app-scrollbar.tsx, components/ui/app-cursor.tsx.

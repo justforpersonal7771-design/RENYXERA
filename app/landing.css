@@ -100,16 +100,16 @@
 .ld-sc .tag { display: block; opacity: 0.7; margin-bottom: 16px; font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
 
 /* curtain footer: sits behind the page, the page lifts away to reveal it */
-.ld-ft { position: sticky; bottom: 0; z-index: 1; height: calc(var(--H) + var(--B, 0px)); visibility: hidden; background: var(--rx-hall); color: var(--rx-hall-ink); padding: 56px var(--px) calc(18px + var(--B, 0px)); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.ld-ft { position: sticky; bottom: 0; z-index: 1; height: calc(var(--H) + var(--B, 0px)); visibility: hidden; background: var(--rx-hall); color: var(--rx-hall-ink); padding: clamp(28px, 6vh, 56px) var(--px) calc(18px + var(--B, 0px)); gap: clamp(14px, 3vh, 36px); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 .ld-ft .ftop { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; will-change: transform, opacity; }
-.ld-ft .ftop h2 { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: clamp(44px, 7.4vw, 130px); line-height: 0.9; letter-spacing: -0.05em; margin-top: 14px; }
+.ld-ft .ftop h2 { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: clamp(40px, min(7.4vw, 11.5vh), 130px); line-height: 0.92; letter-spacing: -0.05em; margin-top: 12px; }
 .ld-ft .lbl { opacity: 0.7; }
 .ld-ft .fcols { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 28px; will-change: transform, opacity; }
 .ld-ft h4 { font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.55; margin-bottom: 12px; }
 .ld-ft .fcols a { display: block; font-size: 16px; font-weight: 600; margin-bottom: 6px; width: fit-content; opacity: 0.92; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ld-ease); }
 .ld-ft .fcols a:hover { background-size: 100% 1px; }
-.ld-word { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 15.6vw; line-height: 0.8; letter-spacing: -0.05em; white-space: nowrap; color: transparent; background: linear-gradient(to top, var(--rx-hall-ink) var(--fill, 0%), color-mix(in srgb, var(--rx-hall-ink) 16%, transparent) var(--fill, 0%)); -webkit-background-clip: text; background-clip: text; padding-bottom: 0.04em; }
-.ld-fbot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; opacity: 0.7; border-top: 1px solid color-mix(in srgb, var(--rx-hall-ink) 25%, transparent); padding-top: 12px; }
+.ld-word { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: min(15.6vw, 25vh); line-height: 0.8; flex: none; letter-spacing: -0.05em; white-space: nowrap; color: transparent; background: linear-gradient(to top, var(--rx-hall-ink) var(--fill, 0%), color-mix(in srgb, var(--rx-hall-ink) 16%, transparent) var(--fill, 0%)); -webkit-background-clip: text; background-clip: text; padding-bottom: 0.04em; }
+.ld-fbot { flex: none; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; opacity: 0.7; border-top: 1px solid color-mix(in srgb, var(--rx-hall-ink) 25%, transparent); padding-top: 12px; }
 .ld-fbot button { all: unset; cursor: pointer; }
 
 /* full bleed: the landing owns the whole scroller, no side or end gutters, one background everywhere */
@@ -143,7 +143,7 @@ html.ld-page #app-scroll { padding-bottom: 0 !important; }
   .ld-ft .fcols a { font-size: 14px; margin-bottom: 3px; }
   .ld-ft h4 { margin-bottom: 6px; }
   .ld-btn.on-ink { height: 48px; padding: 0 22px; }
-  .ld-word { font-size: 15.4vw; }
+  .ld-word { font-size: min(15.4vw, 22vh); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ld-h1 .ln > span { animation: none; transform: none; }

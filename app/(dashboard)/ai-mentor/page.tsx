@@ -13,10 +13,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { openUpgrade } from "@/store/use-upgrade-modal-store";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BookOpen, BrainCircuit, CalendarPlus, Check, Loader2, MessageSquareText, Plus, Send, Sparkles, Target, Trash2, X, Zap } from "lucide-react";
+import { BookOpen, CalendarPlus, Loader2, Plus, Send, Sparkles, Target, Trash2, X, Zap } from "lucide-react";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
 import { AI_DAILY } from "@/lib/billing/plans";
-import { Segmented } from "@/components/ui/folder-tabs";
 import { CardView, Voice, clean, useMentorChat } from "@/components/mentor/use-mentor-chat";
 import { HUB_NAME } from "@/lib/mentor/brand";
 import { RevisionStrip } from "@/components/desk/revision-due-card";
@@ -73,85 +72,91 @@ export default function AIMentorPage() {
   const quickChips = noData ? ["How should I start?"] : ["What should I study today?", "Why do I keep missing questions?"];
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-0 pb-6">
       <EdHead compact meta={["AI desk", "Your tutor, on call"]} line1="Ask once," line2={<>know <em>exactly.</em></>} />
       <StudyStripMini />
       <PlanUpsellCard />
       <RevisionStrip />
-      <section className="card-pastel p-5 sm:p-7" data-tint="sky" aria-label="Your Mentor">
-        <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <div>
-            <span className="section-label"><BrainCircuit className="h-3.5 w-3.5" /> {HUB_NAME}</span>
-            <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.1] text-[var(--text-primary)] sm:text-4xl">{greet}{d.firstName ? `, ${d.firstName}` : ""}.</h1>
-            <p className="mt-2 max-w-xl text-[var(--text-secondary)]">{d.daysToExam != null && d.daysToExam >= 0 ? `${d.daysToExam} days to GATE ${d.targetYear ?? ""}. ` : ""}{focus ? focus.line : "Getting to know your progress..."}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {focus && <Link href={focus.href} className="btn-main">{focus.cta} <ArrowRight className="h-4 w-4" /></Link>}
-              <Link href="/ai-mentor/chat" className="btn-soft !h-12 !px-5"><MessageSquareText className="h-4 w-4" /> Open chat</Link>
-            </div>
+      <div className="ed">
+      <section className="ed-hub" aria-label="Your Mentor">
+        <div className="ed-dark">
+          <span className="lbl">{HUB_NAME}</span>
+          <h2>{greet}{d.firstName ? `, ${d.firstName}` : ""}.</h2>
+          <p>{d.daysToExam != null && d.daysToExam >= 0 ? `${d.daysToExam} days to GATE ${d.targetYear ?? ""}. ` : ""}{focus ? focus.line : "Getting to know your progress..."}</p>
+          <div className="ed-counts" aria-label="What the Mentor sees">
+            <div><b>{d.daysToExam != null && d.daysToExam >= 0 ? d.daysToExam : "·"}</b><small>days to GATE</small></div>
+            <div><b>{d.open.length}</b><small>open mistakes</small></div>
+            <div><b>{d.sessions.length}</b><small>tests taken</small></div>
           </div>
-          <div className="card-inset space-y-3 p-4">
-            {locked ? (
-              <p className="text-sm text-[var(--text-secondary)]">Chat is part of Rank ({AI_DAILY.plus} requests a day) and Topper ({AI_DAILY.pro}). Free accounts get a few starter requests. <button type="button" onClick={() => openUpgrade("Rank and Topper plans")} className="cursor-pointer font-bold underline">See plans</button></p>
-            ) : (
-              <p className="text-sm text-[var(--text-secondary)]">{AI_DAILY[tier]} chat requests a day on your plan. The plan, actions and notes on this page are free.</p>
-            )}
+          <div className="flex flex-wrap items-center gap-3">
+            {focus && <Link href={focus.href} className="ed-btn" data-cur><span>{focus.cta}</span><span aria-hidden>→</span></Link>}
+            <Link href="/ai-mentor/chat" className="ed-btn !bg-transparent !text-[var(--e-bg)] border border-[color-mix(in_srgb,var(--e-bg)_50%,transparent)]" data-cur><span>Open chat</span></Link>
           </div>
         </div>
+        <section className="ed-ask border-l border-[var(--e-ink)] p-6 sm:p-8" aria-label="Quick ask">
+          <span className="ed-mono opacity-60">Quick question</span>
+          <h2 className="mt-3 font-display text-3xl font-extrabold leading-none tracking-[-0.045em]">Ask in a line.</h2>
+          <p className="mt-2 text-sm opacity-70">Short answers right here. Plans, test reviews, quizzes and longer chats open the full chat. {locked ? <>Chat is part of Rank ({AI_DAILY.plus} a day) and Topper ({AI_DAILY.pro}); Free gets a few starter requests. <button type="button" onClick={() => openUpgrade("Rank and Topper plans")} className="cursor-pointer font-bold underline">See plans</button></> : `${AI_DAILY[tier]} chat requests a day on your plan.`}</p>
+          <form className="mt-4 flex" onSubmit={(e) => { e.preventDefault(); askQuick(); }}>
+            <input value={quick} onChange={(e) => setQuick(e.target.value)} maxLength={300} placeholder="Ask in a line" aria-label="Ask your Mentor a quick question" className="ed-search search-bare" />
+            <button type="submit" disabled={c.busy || !quick.trim()} className="ed-btn green !h-[52px] !px-5 disabled:opacity-50" aria-label="Send"><Send className="h-4 w-4" /></button>
+          </form>
+          <div className="ed-chips">
+            {quickChips.map((q) => <button key={q} type="button" onClick={() => void c.send(q, "Ask", "Concise")} className="ed-chip">{q}</button>)}
+          </div>
+          {(c.busy || last) && (
+            <div className="mt-5 space-y-2 border border-[var(--e-ink)] p-4 text-sm">
+              {lastUser && <p className="ed-mono opacity-60">You asked: {clean(lastUser.text).slice(0, 120)}</p>}
+              {c.busy ? <p className="flex items-center gap-2 opacity-70"><Loader2 className="h-4 w-4 animate-spin" /> Thinking about your data...</p> : last && (
+                <>
+                  <MentorRich text={last.text} className="text-[var(--text-primary)]" />
+                  {last.warn && <p className="border border-[var(--e-ink)] px-2 py-1 text-xs">Check these numbers before relying on them: {last.warn.join(", ")}. They are not in your data.</p>}
+                  {last.cards?.map((cd, i) => <CardView key={i} c={cd} added={c.added} onAdd={(it, k) => c.addPlanItem(it, `${last.id}-${k}`)} idKey={last.id} go={(h) => router.push(h)} />)}
+                </>
+              )}
+            </div>
+          )}
+          <p className="ed-mono mt-5 opacity-60">Bigger requests open the full chat</p>
+          <div className="ed-chips">
+            {[["Plan", "Plan my week"], ["Review", "Review my last test"], ["Quiz", "Quiz me"], ["Socratic", "Guide me step by step"], ["Weekly", "Weekly review"]].map(([m, l]) => (
+              <button key={m} type="button" onClick={() => openChat(m)} className="ed-chip">{l}</button>
+            ))}
+          </div>
+        </section>
       </section>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:block lg:columns-2 lg:gap-5">
-        <div className="contents lg:[&>section]:mb-5 lg:[&>section]:break-inside-avoid">
-          {/* Quick ask: short questions only. */}
-          <section className="card-well p-4 sm:p-5" data-tint="lilac" aria-label="Quick ask">
-            <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">Quick question</h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">Short answers right here. Plans, test reviews, quizzes and longer chats open the full chat.</p>
-            <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); askQuick(); }}>
-              <input value={quick} onChange={(e) => setQuick(e.target.value)} maxLength={300} placeholder="Ask in a line" aria-label="Ask your Mentor a quick question"
-                className="h-12 min-w-0 flex-1 rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 text-[var(--text-primary)] outline-none focus:border-[var(--tint-sky-ink)]" />
-              <button type="submit" disabled={c.busy || !quick.trim()} className="btn-main !px-4 disabled:opacity-50" aria-label="Send"><Send className="h-4 w-4" /></button>
-            </form>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {quickChips.map((q) => <button key={q} type="button" onClick={() => void c.send(q, "Ask", "Concise")} className="pill-soft cursor-pointer text-xs">{q}</button>)}
-            </div>
-            {(c.busy || last) && (
-              <div className="mt-4 space-y-2 rounded-2xl bg-[var(--surface)] p-4 text-sm">
-                {lastUser && <p className="text-xs font-semibold text-[var(--text-muted)]">You asked: {clean(lastUser.text).slice(0, 120)}</p>}
-                {c.busy ? <p className="flex items-center gap-2 text-[var(--text-muted)]"><Loader2 className="h-4 w-4 animate-spin" /> Thinking about your data...</p> : last && (
-                  <>
-                    <MentorRich text={last.text} className="text-[var(--text-primary)]" />
-                    {last.warn && <p className="rounded-lg bg-[var(--tint-butter)] px-2 py-1 text-xs text-[var(--tint-butter-ink)]">Check these numbers before relying on them: {last.warn.join(", ")}. They are not in your data.</p>}
-                    {last.cards?.map((cd, i) => <CardView key={i} c={cd} added={c.added} onAdd={(it, k) => c.addPlanItem(it, `${last.id}-${k}`)} idKey={last.id} go={(h) => router.push(h)} />)}
-                  </>
-                )}
-              </div>
-            )}
-            <div className="mt-4 border-t border-[var(--border-subtle)] pt-3">
-              <p className="mb-2 text-xs font-bold text-[var(--text-secondary)]">Bigger requests open the full chat</p>
-              <div className="flex flex-wrap gap-2">
-                {[["Plan", "Plan my week"], ["Review", "Review my last test"], ["Quiz", "Quiz me"], ["Socratic", "Guide me step by step"], ["Weekly", "Weekly review"]].map(([m, l]) => (
-                  <button key={m} type="button" onClick={() => openChat(m)} className="pill-ink cursor-pointer !px-3 !py-1.5 text-xs">{l}</button>
-                ))}
-              </div>
-            </div>
-          </section>
+      <div className="ed-eyebrow"><span>(01) Next best actions</span><Link href="/analytics">Open your analytics</Link></div>
+      <section className="ed-grid c5" aria-label="Next best actions">
+        {actions.map((a, i) => (
+          <button key={a.t} type="button" data-cur onClick={() => (a.href ? router.push(a.href) : openChat(a.chat))} className="ed-cell !min-h-[190px]">
+            <small>{String(i + 1).padStart(2, "0")}</small>
+            <div><div className="mid !text-[clamp(20px,1.7vw,28px)]">{a.t}</div><p>{a.s}</p></div>
+            <span className="tail"><a.icon className="h-4 w-4" aria-hidden /> Go →</span>
+          </button>
+        ))}
+      </section>
 
+      <div className="ed-eyebrow"><span>(02) Today&apos;s plan</span><Link href="/calendar">Open calendar</Link></div>
+      <section aria-label="Today's plan" className="border-b border-[var(--e-ink)]">
+        {d.suggestions.length === 0 ? <p className="py-5 text-sm opacity-70">{noData ? "Take a test and I will build your plan." : "Nothing new to suggest. Your calendar already covers your weak topics."}</p> : (
+          <ul className="m-0 list-none p-0">
+            {d.suggestions.slice(0, 3).map((s, i) => (
+              <li key={s.id} className="ed-row !cursor-default">
+                <span className="ed-row-n font-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="min-w-0 flex-1"><span className="block truncate font-display text-lg font-extrabold tracking-[-0.02em]">{s.title}</span><span className="block truncate text-xs opacity-70">{s.reason}</span></span>
+                <button type="button" disabled={c.added.has(s.id)} onClick={() => c.addPlanItem({ title: s.title, reason: s.reason, subject: s.subject, topic: s.topic, studyType: s.studyType }, s.id)} className="ed-chips !mt-0 disabled:opacity-60"><span className="ed-chip">{c.added.has(s.id) ? "Added" : "Add"}</span></button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <div className="ed-eyebrow"><span>(03) What I know, and your practice</span><span>Free</span></div>
+      <div className="ed-legacy mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:block lg:columns-2 lg:gap-5">
+        <div className="contents lg:[&>section]:mb-5 lg:[&>section]:break-inside-avoid">
           <AiPracticePanel topics={d.weakTopics.map((t) => ({ topic: t.topic, subject: t.subject }))} subjects={d.subjects.map((s) => s.subject)} />
           <RoadmapPanel daysToExam={d.daysToExam} goals={d.goals} />
 
-          <section className="card-pastel p-5" data-tint="peach" aria-label="Today's plan">
-            <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">Today&apos;s plan</h2>
-            {d.suggestions.length === 0 ? <p className="mt-2 text-sm text-[var(--text-secondary)]">{noData ? "Take a test and I will build your plan." : "Nothing new to suggest. Your calendar already covers your weak topics."}</p> : (
-              <ul className="mt-2 space-y-2">
-                {d.suggestions.slice(0, 3).map((s) => (
-                  <li key={s.id} className="flex items-center gap-3 rounded-2xl bg-[var(--surface)] p-3">
-                    <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-[var(--text-primary)]">{s.title}</span><span className="block truncate text-xs text-[var(--text-muted)]">{s.reason}</span></span>
-                    <button type="button" disabled={c.added.has(s.id)} onClick={() => c.addPlanItem({ title: s.title, reason: s.reason, subject: s.subject, topic: s.topic, studyType: s.studyType }, s.id)} className="pill-ink shrink-0 cursor-pointer !px-3 !py-1 text-xs disabled:opacity-60">{c.added.has(s.id) ? <Check className="h-3.5 w-3.5" /> : "Add"}</button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Link href="/calendar" className="pill-soft mt-3 inline-flex">Open calendar</Link>
-          </section>
         </div>
 
         <div className="contents lg:[&>section]:mb-5 lg:[&>section]:break-inside-avoid">
@@ -186,22 +191,8 @@ export default function AIMentorPage() {
           <CheckInPanel checkins={d.checkins} setCheckins={d.setCheckins} />
           <FocusTimer focus={d.focus} setFocus={d.setFocus} />
 
-          <section className="card-pastel p-5" data-tint="rose" aria-label="Next best actions">
-            <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">Next best actions</h2>
-            <ul className="mt-2 space-y-2">
-              {actions.map((a) => (
-                <li key={a.t}>
-                  <button type="button" onClick={() => (a.href ? router.push(a.href) : openChat(a.chat))} className="group flex w-full cursor-pointer items-center gap-3 rounded-2xl bg-[var(--surface)] p-3 text-left">
-                    <a.icon className="h-4 w-4 shrink-0 text-[var(--tint-rose-ink)]" />
-                    <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-[var(--text-primary)]">{a.t}</span><span className="block truncate text-xs text-[var(--text-muted)]">{a.s}</span></span>
-                    <ArrowRight className="h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <Link href="/analytics" className="pill-soft mt-3 inline-flex">Open your analytics</Link>
-          </section>
         </div>
+      </div>
       </div>
       {/* Study plan suggestions (moved here from the old Coach insights screen): opt-in, nothing reaches the calendar without a click. */}
       <CoachInsights show={["planner"]} />

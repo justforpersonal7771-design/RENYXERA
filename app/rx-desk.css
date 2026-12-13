@@ -369,3 +369,25 @@ html:not([data-look]) .topbar-island .main-dock a.citadel-nav { height: 36px !im
   html.dark:not([data-look]) .app-cur.big { background: #07120d !important; outline: 1px solid #3fcf95; }
   html.dark:not([data-look]) .app-cur.big span { color: #3fcf95 !important; }
 }
+
+/* ---------- App scrollbar (13 Dec 2026): no reserved strip; a thumb inside the page that inverts with the surface under it ---------- */
+@media (min-width: 1024px) {
+  html.app-sb-on:not([data-look]) #app-scroll { scrollbar-width: none !important; scrollbar-gutter: auto !important; }
+  html.app-sb-on:not([data-look]) #app-scroll::-webkit-scrollbar { display: none !important; width: 0 !important; }
+}
+.app-sb { position: fixed; z-index: 9990; top: 0; right: 3px; width: 6px; border-radius: 0; display: none; background: #0e1a14; opacity: .55; cursor: grab; touch-action: none; transition: width .2s cubic-bezier(.23,1,.32,1), opacity .25s, background-color .2s; will-change: transform; }
+.app-sb[data-tone="dark"] { background: #3fcf95; }
+.app-sb.live, .app-sb:hover, .app-sb.drag { opacity: 1; }
+.app-sb:hover, .app-sb.drag { width: 10px; }
+.app-sb.drag { cursor: grabbing; }
+html[data-look] .app-sb, html[data-in-exam] .app-sb { display: none !important; }
+
+/* Cursor visibility fix (13 Dec 2026): the dot's colour follows the surface, but text sits on that surface too (black heading on cream, green words,
+   cream words on dark), so a plain dot vanished over glyphs. Every dot now carries a ring of the opposite colour: green ring on the black dot,
+   black ring on the green dot. Readable over black, green and cream text alike. */
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-look]):not([data-in-exam]) .app-cur { box-shadow: 0 0 0 2px #3fcf95, 0 0 0 3px rgba(7,18,13,.35); }
+  html:not([data-look]):not([data-in-exam]) .app-cur[data-tone="dark"], html.dark:not([data-look]) .app-cur[data-tone="light"] { box-shadow: 0 0 0 2px #07120d, 0 0 0 3px rgba(232,241,234,.5); }
+  html:not([data-look]):not([data-in-exam]) .app-cur.big { box-shadow: 0 0 0 2px #07120d; }
+  html.dark:not([data-look]) .app-cur.big { box-shadow: 0 0 0 2px #3fcf95; outline: 0; }
+}

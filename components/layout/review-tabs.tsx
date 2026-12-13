@@ -2,17 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "motion/react";
 import { useEffect } from "react";
-import { Bookmark, ClipboardList, NotebookPen, RefreshCw } from "lucide-react";
 import { StudyStripMini } from "@/components/study/study-loop";
 import { useDeskLoad, useRevisionDue } from "@/lib/desk/revision";
 
 export const REVIEW_TABS = [
-  { href: "/mistakes", label: "Mistakes", icon: ClipboardList },
-  { href: "/bookmarks", label: "Bookmarks", icon: Bookmark },
-  { href: "/notes", label: "Notes", icon: NotebookPen },
-  { href: "/revision", label: "Revision", icon: RefreshCw },
+  { href: "/mistakes", label: "Mistakes" },
+  { href: "/bookmarks", label: "Bookmarks" },
+  { href: "/notes", label: "Notes" },
+  { href: "/revision", label: "Revision" },
 ] as const;
 
 const LAST_KEY = "review:last-tab";
@@ -36,18 +34,14 @@ export function ReviewTabs() {
   if (!current) return null;
   return (
     <>
-    <div className="review-head shrink-0 mb-3 flex items-center justify-between gap-3 flex-wrap">
-      <h1 className="review-title hidden sm:block text-xl md:text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">Review</h1>
-      <nav aria-label="Review" className="review-tabs no-scrollbar relative flex w-full min-w-0 overflow-x-auto sm:w-auto sm:shrink-0 p-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+    <div className="ed review-head shrink-0 mb-3">
+      <nav aria-label="Review" className="ed-tabs no-scrollbar">
         {REVIEW_TABS.map((t) => {
           const on = t.href === current;
           return (
-            <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined}
-              className={`relative flex-1 shrink-0 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 h-9 rounded-xl text-sm font-bold transition-colors ${on ? "text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
-              {on && <motion.span layoutId="review-tab-pill" className="absolute inset-0 rounded-xl nav-active-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-              <t.icon className="relative w-4 h-4" />
-              <span className="relative">{t.label}</span>
-              {t.href === "/revision" && rev.due > 0 && <span className="relative rounded-full bg-[var(--tint-rose-ink)] px-1.5 py-0.5 font-num text-[10px] font-extrabold leading-none text-[var(--background)]" aria-label={`${rev.due} due today`}>{rev.due > 99 ? "99+" : rev.due}</span>}
+            <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} data-cur className={on ? "on" : ""}>
+              <span>{t.label}</span>
+              {t.href === "/revision" && rev.due > 0 && <b aria-label={`${rev.due} due today`}>{rev.due > 99 ? "99+" : rev.due}</b>}
             </Link>
           );
         })}

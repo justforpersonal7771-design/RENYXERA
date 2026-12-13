@@ -723,3 +723,11 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] Profile, Interview, Study body, AI desk body, Review body: full re-layout to mockups
 - [ ] Plan ids and database rename (Start/Rank/Topper): needs tolerant code, then an owner-run migration
 - [ ] Signed-in Home visual check, dark pass of every redesigned screen, phone pass
+
+### Study / AI desk / Review re-layout, 13 Dec 2026
+- [x] Study hub: dark continue block, ruled stats, planner toolbar (Apply/Reset kept), shelves as book cells, path as ruled rows
+- [x] AI desk: dark hub + quick ask, actions grid, today's plan rows; older panels skinned by `.ed-legacy`
+- [x] Review: square tab bar; content skinned by `.ed-legacy`
+- [x] App scrollbar inside the page, colour follows surface; cursor ring
+- [ ] Review master-detail bodies (Mistakes, Bookmarks) full re-layout; Notes, Revision
+- [ ] Dark + phone passes for Study/AI desk/Review; run production smoke before push

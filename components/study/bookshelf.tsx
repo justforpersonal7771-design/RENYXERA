@@ -70,20 +70,27 @@ function MarksPeek({ b }: { b: ShelfBook }) {
 }
 const ready = (b: ShelfBook) => b.chapters.filter((c) => c.ready).length;
 
-/** A book lying flat: app pastel cloth with a deep spine edge, the full name horizontal in big heavy capitals.
- *  The featured book (has a ready chapter) is thicker, names its free chapter. Hover slides it out. */
-function Slab({ b, i, dim, onOpen, weight = 0, flat = false, rank, next = false }: { b: ShelfBook; i: number; dim: boolean; onOpen: () => void; weight?: number; flat?: boolean; rank?: number; next?: boolean }) {
+/** One book as an editorial cell: spine progress bar, title, short blurb of its state, three small stats. Fills with ink on hover. */
+function BookCell({ b, onOpen, weight = 0, rank, next = false, pct = 0, dim = false }: { b: ShelfBook; onOpen: () => void; weight?: number; rank?: number; next?: boolean; pct?: number; dim?: boolean }) {
   const r = ready(b);
   const free = b.chapters.find((c) => c.ready);
+  const state = pct >= 100 ? "Finished" : pct > 0 ? `${pct}% read` : r === 0 ? "Being written" : "Not started";
   return (
-    <button type="button" onClick={onOpen} data-tint={b.tint ?? "peri"} style={{ ["--d" as string]: `${i * 50}ms`, ["--x" as string]: flat ? "0px" : `${(i % 3) * 8}px`, ["--h" as string]: flat ? "76px" : `${56 + Math.min(b.chapters.length, 6) * 5}px` /* capped: books stay varied without 17-chapter books towering (owner, 19 Nov) */ }}
-      aria-label={`${b.title}. ${rank !== undefined ? `${next ? "Next on your roadmap, number" : "Number"} ${rank} on your roadmap. ` : ""}${b.chapters.length} chapters.`}
-      className={`sp3-slab ${free ? "is-feature" : ""} ${rank !== undefined ? "has-rank" : ""} ${dim ? "opacity-35" : ""}`}>
-      {rank !== undefined && <span aria-hidden title={next ? `Next on your roadmap · #${rank}` : `#${rank} on your roadmap`} className={`sp3-rank ${next ? "is-next" : ""}`}>{rank}</span>}
-      <span className="min-w-0 flex-1">
-        <span className={`sp3-title ${b.title.length > 20 ? "is-long" : ""}`}>{b.title}</span>
-      </span>
-      <span className="flex shrink-0 flex-col items-end gap-1">{next && <span className="sp3-stamp !bg-[var(--tint-ink)] !text-[var(--tint)]">Read next</span>}{r === 0 && <span className="sp3-stamp !border-transparent !bg-[var(--tint-ink)] !text-[var(--tint)]">Being written</span>}{weight > 0 && <span className="sp3-stamp !bg-[var(--tint-ink)] !text-[var(--tint)]">{weight.toFixed(1)}% of marks</span>}<span className="sp3-stamp">{`${b.chapters.length} chapters`}</span></span>
+    <button type="button" onClick={onOpen} data-cur aria-label={`${b.title}. ${rank !== undefined ? `${next ? "Next on your roadmap, number" : "Number"} ${rank} on your roadmap. ` : ""}${b.chapters.length} chapters. ${state}.`}
+      className={`ed-cell ed-book ${dim ? "opacity-40" : ""}`}>
+      <div className="w-full">
+        <div className="ed-spine"><i style={{ ["--p" as string]: `${pct}%` }} /></div>
+        <div className="flex items-center justify-between gap-2">
+          <small>{rank !== undefined ? <span className="ed-rank">{next ? "Read next · " : ""}#{String(rank).padStart(2, "0")}</span> : state}</small>
+          {pct >= 100 ? <span className="ed-badge">✓ Read</span> : r === 0 ? <span className="ed-badge opacity-70">Being written</span> : free && pct === 0 ? <span className="ed-badge">Free chapter</span> : <small className="!text-current opacity-60">{rank !== undefined ? state : ""}</small>}
+        </div>
+        <h3 className="mid mt-6 !text-[clamp(22px,2vw,30px)]">{b.title}</h3>
+      </div>
+      <div className="ed-stats3 w-full">
+        <div><b className="font-num">{b.chapters.length}</b><small>Chapters</small></div>
+        <div><b className="font-num">{r}</b><small>Ready</small></div>
+        <div><b className="font-num">{weight > 0 ? `${weight.toFixed(1)}%` : "·"}</b><small>Of paper</small></div>
+      </div>
     </button>
   );
 }
@@ -196,9 +203,11 @@ export function Bookshelf({ aside }: { aside?: React.ReactNode }) {
   const [last, setLast] = useState<{ href: string; title: string } | null>(null);
   const [hideRead, setHideRead] = useState(true);
   const [readIds, setReadIds] = useState<string[]>([]);
+  const [prog, setProg] = useState<Record<string, number>>({});
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- device-only reading progress, read once after mount */
     const seen = Object.values(readSeen());
+    setProg(Object.fromEntries(CS_SHELF.map((b) => { const hrefs = b.chapters.filter((c) => c.href); const total = hrefs.reduce((t, c) => t + Number(/(\d+)\s+topics?/.exec(c.ready ?? "")?.[1] ?? 0), 0); const got = hrefs.reduce((t, c) => t + seen.filter((v) => v.ch === c.href).length, 0); return [b.id, total ? Math.min(100, Math.round((got / total) * 100)) : 0]; })));
     setReadIds(CS_SHELF.filter((b) => { const hrefs = b.chapters.filter((c) => c.href); return hrefs.length > 0 && hrefs.every((c) => { const n = Number(/(\d+)\s+topics?/.exec(c.ready ?? "")?.[1] ?? 0); return n > 0 && seen.filter((v) => v.ch === c.href).length >= n; }); }).map((b) => b.id));
     try { if (localStorage.getItem("renyxera.study.hideRead") === "0") setHideRead(false); } catch { /* storage off */ }
     /* eslint-enable react-hooks/set-state-in-effect */
@@ -224,24 +233,16 @@ export function Bookshelf({ aside }: { aside?: React.ReactNode }) {
   const isPhone = () => typeof window !== "undefined" && !window.matchMedia("(min-width: 1024px)").matches;
 
   return (
-    <section aria-label="Study library" lang="en" className="space-y-5">
+    <section aria-label="Study library" lang="en" className="ed space-y-0">
       {/* reading desk */}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="ed-hub">
         <RoadmapPanel resume={resume ? { ...resume, started: !!last } : null} />
-        <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex min-w-0 flex-col">
           {aside}
           {access.loading ? <div aria-hidden className="min-w-0" /> : PACKS.every((p) => access.packs.includes(p.id)) ? (
-            <section aria-label="Study access" className="plan-card plan-peri flex min-w-0 flex-1 flex-col justify-between gap-3 rounded-[var(--card-radius,24px)] p-5 sm:p-6">
-              <div className="relative min-w-0">
-                <p className="plan-kicker flex items-center gap-1.5 text-sm font-extrabold"><BookOpen className="h-4 w-4" aria-hidden /> Study packs</p>
-                <p className="mt-1 font-display text-3xl font-extrabold leading-tight text-[var(--text-primary)]">Every book is unlocked</p>
-                <p className="mt-1.5 text-sm text-[var(--text-secondary)] text-balance">All {PACKS.length} subject packs are yours. Pick a book below or follow your roadmap.</p>
-              </div>
-              <a href="#planner" className="plan-cta plan-peri relative inline-flex h-11 w-full shrink-0 items-center justify-center rounded-xl px-5 font-extrabold transition-transform hover:-translate-y-0.5">Browse the books</a>
-            </section>
+            <a href="#planner" data-cur className="ed-cell !min-h-0 flex-1 border-l border-t border-[var(--e-ink)]"><small>Study packs</small><div><div className="mid">Every book is unlocked</div><p>All {PACKS.length} subject packs are yours. Pick a book below or follow your roadmap.</p></div><span className="tail">Browse the books →</span></a>
           ) : (
-            <PremiumCard skin="peri" eyebrow="Study packs" title="Unlock every chapter" cta="Unlock books" className="min-w-0 flex-1" onClick={() => openStudyShop("Study packs and bundles")}
-              body={`Core CS from ${rupees(BUNDLES.find((b) => b.id === "core")!.pricePaise)}, or the whole library for ${rupees(BUNDLES.find((b) => b.id === "everything")!.pricePaise)}.`} />
+            <button type="button" data-cur onClick={() => openStudyShop("Study packs and bundles")} className="ed-cell !min-h-0 flex-1 border-l border-t border-[var(--e-ink)]"><small>Study packs</small><div><div className="mid">Unlock every chapter</div><p>{`Core CS from ${rupees(BUNDLES.find((b) => b.id === "core")!.pricePaise)}, or the whole library for ${rupees(BUNDLES.find((b) => b.id === "everything")!.pricePaise)}.`}</p></div><span className="tail">Unlock books →</span></button>
           )}
         </div>
       </div>
@@ -251,23 +252,20 @@ export function Bookshelf({ aside }: { aside?: React.ReactNode }) {
       </div>
 
       {focus.active && (
-        <div className="card-pastel flex flex-wrap items-center gap-3 p-4" data-tint="mint">
-          <p className="min-w-0 flex-1 text-sm text-[var(--text-primary)]"><b>Focus target {focus.target}%.</b> {hidden ? `${hidden} subject${hidden === 1 ? " is" : "s are"} outside your target and hidden. ` : "Every subject has topics inside your target. "}Inside each book, the most important topics come first.</p>
-          {hidden > 0 && <button type="button" onClick={() => setShowAll((x) => !x)} className="pill-soft">{showAll ? "Hide them again" : "Show all subjects"}</button>}
+        <div className="ed-count !normal-case !tracking-normal">
+          <p className="min-w-0 flex-1 text-sm"><b>Focus target {focus.target}%.</b> {hidden ? `${hidden} subject${hidden === 1 ? " is" : "s are"} outside your target and hidden. ` : "Every subject has topics inside your target. "}Inside each book, the most important topics come first.</p>
+          {hidden > 0 && <button type="button" onClick={() => setShowAll((x) => !x)} className="ed-mono underline underline-offset-4">{showAll ? "Hide them again" : "Show all subjects"}</button>}
         </div>
       )}
       {readIds.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3 border-y border-[var(--rx-ink,var(--border))] py-3">
-          <button type="button" role="switch" aria-checked={hideRead} onClick={toggleRead} className="inline-flex items-center gap-2.5 text-sm font-bold text-[var(--text-primary)]">
-            <span aria-hidden className={`relative h-5 w-9 rounded-full border border-[var(--text-primary)] transition-colors ${hideRead ? "bg-[var(--text-primary)]" : "bg-transparent"}`}><span className={`absolute top-[2px] h-3 w-3 rounded-full transition-all ${hideRead ? "left-[18px] bg-[var(--surface)]" : "left-[2px] bg-[var(--text-primary)]"}`} /></span>
-            Hide books I&apos;ve read
-          </button>
-          <span className="text-sm text-[var(--text-secondary)]">{hideRead ? `${readIds.length} finished ${readIds.length === 1 ? "book is" : "books are"} hidden.` : `${readIds.length} finished ${readIds.length === 1 ? "book" : "books"} shown.`}</span>
+        <div className="ed-count">
+          <span>{hideRead ? `${readIds.length} finished ${readIds.length === 1 ? "book is" : "books are"} hidden` : `${readIds.length} finished ${readIds.length === 1 ? "book" : "books"} shown`}</span>
+          <button type="button" role="switch" aria-checked={hideRead} onClick={toggleRead} className="text-[var(--e-acc)] underline underline-offset-4">{hideRead ? "Show read books" : "Hide read books"}</button>
         </div>
       )}
       <RoadmapPath />
       {/* the shelves */}
-      <div className="sp2-case">
+      <div>
         {(() => { const shelves = SHELVES.map((sh) => {
           const books = CS_SHELF.filter((b) => sh.stacks.flat().includes(b.id) && visible(b) && match(b));
           if (!books.length) return null;
@@ -278,28 +276,14 @@ export function Bookshelf({ aside }: { aside?: React.ReactNode }) {
           const openIt = (b: ShelfBook) => setOpen(b);
           const byId = (id: string) => CS_SHELF.find((b) => b.id === id)!;
           return (
-            <div key={sh.id} className="sp2-shelf flex flex-col">
-              <div className="relative mb-6 flex items-center justify-between gap-4 overflow-hidden rounded-2xl px-5 py-4 text-white sm:px-6" style={{ background: "linear-gradient(120deg, #2a2831 0%, #16151b 100%)", boxShadow: "inset 6px 0 0 #d9a42b, inset 0 1px 0 rgba(255,255,255,.1), 0 18px 30px -20px rgba(0,0,0,.65)" }}>
-                <span aria-hidden className="pointer-events-none absolute -right-10 -top-14 h-40 w-40 rounded-full opacity-25 blur-2xl" style={{ background: "#d9a42b" }} />
-                <div className="relative min-w-0">
-                  <h2 className="font-extrabold leading-tight tracking-[-0.02em] text-[26px] sm:text-[32px]" style={{ fontFamily: "var(--font-tile), var(--font-display)" }}>{sh.title}</h2>
-                  <p className="mt-0.5 text-sm font-semibold text-white/70">{sh.note}</p>
-                </div>
-                {weightOf(books) > 0 && (
-                  <div className="relative shrink-0 text-right" aria-label={`${weightOf(books).toFixed(1)} percent of the GATE paper`}>
-                    <b className="block text-[28px] font-extrabold leading-none text-[#f3d27a]" style={{ fontFamily: "var(--font-tile), var(--font-display)" }}>{weightOf(books).toFixed(1)}%</b>
-                    <span className="mt-1 block text-xs font-bold text-white/65">of the paper</span>
-                  </div>
-                )}
+            <div key={sh.id} className="flex flex-col">
+              <div className="ed-shelfhead">
+                <div className="min-w-0"><span className="ed-mono opacity-60">{String(SHELVES.indexOf(sh) + 1).padStart(2, "0")} · {sh.note}</span><h2 className="mt-3">{sh.title}</h2></div>
+                {weightOf(books) > 0 && <div className="shrink-0" aria-label={`${weightOf(books).toFixed(1)} percent of the GATE paper`}><div className="pc">{weightOf(books).toFixed(1)}%</div><span className="ed-mono block text-right opacity-60">of the paper</span></div>}
               </div>
-              <div className={`grid flex-1 items-end gap-4 ${sh.id !== "core" ? "" : stacks.length === 3 ? "lg:grid-cols-3" : stacks.length === 2 ? "lg:grid-cols-2" : ""}`}>
-                {stacks.map((st, si) => (
-                  <div key={si} className="flex flex-col gap-3">
-                    <div className="flex flex-col-reverse gap-[4px]">{st.map((id, k) => <Slab key={id} b={byId(id)} i={si * 3 + k} dim={!match(byId(id))} weight={weightOf([byId(id)])} rank={rm.rank.get(id)} next={rm.next?.b.id === id} onOpen={() => openIt(byId(id))} />)}</div>
-                  </div>
-                ))}
+              <div className="ed-books">
+                {stacks.flat().map((id) => <BookCell key={id} b={byId(id)} dim={!match(byId(id))} weight={weightOf([byId(id)])} rank={rm.rank.get(id)} next={rm.next?.b.id === id} pct={prog[id] ?? 0} onOpen={() => openIt(byId(id))} />)}
               </div>
-              <div aria-hidden className="sp2-lip" />
               <AnimatePresence>
                 {open1 && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden lg:hidden">
@@ -314,7 +298,7 @@ export function Bookshelf({ aside }: { aside?: React.ReactNode }) {
           );
         });
         // core books across the whole width; mathematics and aptitude side by side underneath
-        return <>{shelves[0]}<div className="mt-8 grid gap-5 lg:grid-cols-2 [&>.sp2-shelf]:!mt-0">{shelves.slice(1)}</div></>; })()}
+        return <>{shelves[0]}<div className="mt-8">{shelves.slice(1)}</div></>; })()}
         {hits === 0 && <p className="rounded-2xl bg-[var(--surface)] p-4 text-center text-[var(--text-secondary)]">No book matches “{q}”. <button type="button" onClick={() => { setQ(""); setOnlyReady(false); }} className="font-bold underline underline-offset-4">Clear the search</button> or <Link href="/topics/operating-systems-os" className="font-bold underline underline-offset-4">search the past-question bank</Link>.</p>}
       </div>
       <OpenBook b={open} onClose={() => setOpen(null)} focus={focus} />

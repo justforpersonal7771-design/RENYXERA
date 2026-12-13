@@ -110,57 +110,48 @@ export function RoadmapPanel({ resume }: { resume?: { href: string; title: strin
   const m = MODES.find((x) => x.id === mode)!;
   const included = CS_SHELF.length - off.filter((id) => CS_SHELF.some((b) => b.id === id)).length;
   const started = !!resume?.started;
-  const tint = next?.b.tint ?? "peri";
   const primary = started && resume
     ? { kicker: "Continue where you stopped", title: resume.title, href: resume.href, cta: "Resume", row: null as Row | null }
     : next ? { kicker: "Start here", title: `${next.b.title}: ${next.c.title}`, href: next.href, cta: next.read > 0 ? "Continue" : "Start", row: next } : null;
   const upcoming = ordered.filter((r) => !done(r) && r.key !== primary?.row?.key).slice(0, started ? 3 : 4);
   const pct = primary?.row ? Math.round((primary.row.read / Math.max(1, primary.row.topics)) * 100) : 0;
   return (
-    <div className="card-pastel flex min-w-0 flex-col gap-5 p-5 sm:p-7" data-tint={tint} role="region" aria-label="Study home">
+    <div className="ed-dark flex min-w-0 flex-col gap-6" role="region" aria-label="Study home">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.16em] text-[var(--tint-ink)]"><Compass className="h-4 w-4" aria-hidden /> The GATE CS library</h1>
-        <a href="#planner" className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--surface)] px-3 text-xs font-bold text-[var(--text-primary)] transition-transform active:scale-[0.97] hover:bg-[var(--surface-secondary)]"><Layers className="h-3.5 w-3.5" aria-hidden /> {m.label} order · {included} subjects <span className="text-[var(--tint-ink)]">Change</span></a>
+        <p className="lbl">{primary ? primary.kicker : "The GATE CS library"}</p>
+        <a href="#planner" className="lbl underline underline-offset-4 hover:no-underline">{m.label} order · {included} subjects · Change</a>
       </div>
-
       {primary && (
         <div>
-          <p className="flex items-center gap-1.5 text-sm font-bold text-[var(--text-secondary)]"><Sparkles className="h-4 w-4" aria-hidden /> {primary.kicker}</p>
-          <p className="mt-1 max-w-3xl text-balance font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.025em] text-[var(--text-primary)] sm:text-[2.6rem]">{primary.title}</p>
+          <h2 className="!my-0">{primary.title}</h2>
           {primary.row && (
             <>
-              <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-                {primary.row.share > 0 && <span className="rounded-full bg-[var(--surface)] px-3 py-1 font-bold text-[var(--text-primary)]"><span className="font-num">{primary.row.share.toFixed(1)}%</span> of the paper</span>}
-                {primary.row.qs > 0 && <span className="rounded-full bg-[var(--surface)] px-3 py-1 font-bold text-[var(--text-primary)]"><span className="font-num">{primary.row.qs}</span> past questions</span>}
-                <span className="rounded-full bg-[var(--surface)] px-3 py-1 font-bold text-[var(--text-primary)]"><span className="font-num">{primary.row.read}/{primary.row.topics}</span> topics read</span>
-              </p>
-              <p className="mt-3 max-w-2xl text-sm text-[var(--text-secondary)]">{WHY[primary.row.b.id] ?? "Part of the core syllabus."}</p>
-              <div className="mt-3 h-1.5 max-w-md overflow-hidden rounded-full bg-[var(--surface)]"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: "var(--tint-ink)" }} /></div>
+              <div className="ed-counts" aria-label="This chapter">
+                {primary.row.share > 0 && <div><b>{primary.row.share.toFixed(1)}%</b><small>of the paper</small></div>}
+                {primary.row.qs > 0 && <div><b>{primary.row.qs}</b><small>past questions</small></div>}
+                <div><b>{primary.row.read}/{primary.row.topics}</b><small>topics read</small></div>
+              </div>
+              <p>{WHY[primary.row.b.id] ?? "Part of the core syllabus."}</p>
+              <div className="mt-4 h-[3px] max-w-md bg-[color-mix(in_srgb,var(--e-bg)_25%,transparent)]"><div className="h-full bg-[var(--e-bright)]" style={{ width: `${pct}%` }} /></div>
             </>
           )}
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Link href={primary.href} className="pill-ink inline-flex h-12 items-center justify-center gap-2 px-6 text-base transition-transform active:scale-[0.97]" style={{ ["--btn" as string]: "var(--tint-ink)" }}>{primary.cta} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-            <a href="#path" className="text-sm font-bold text-[var(--tint-ink)] underline underline-offset-4">See the whole path</a>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <Link href={primary.href} className="ed-btn" data-cur><span>{primary.cta}</span><span aria-hidden>→</span></Link>
+            <a href="#path" className="lbl underline underline-offset-4 hover:no-underline">See the whole path</a>
           </div>
         </div>
       )}
-
       {upcoming.length > 0 && (
         <div>
-          <p className="mb-2 text-xs font-extrabold uppercase tracking-[.14em] text-[var(--text-secondary)]">Up next on your roadmap</p>
-          <ol className="grid gap-2 md:grid-cols-2 xl:grid-cols-4">
+          <p className="lbl mb-2">Up next on your roadmap</p>
+          <ol className="ed-steps !m-0">
             {upcoming.map((r, i) => (
-              <li key={r.key}>
-                <Link href={r.href} className="flex h-full items-center gap-3 rounded-2xl bg-[var(--surface)] p-3 transition-transform hover:-translate-y-0.5 active:scale-[0.99]">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--surface-secondary)] font-num text-sm font-extrabold text-[var(--tint-ink)]">{i + 1}</span>
-                  <span className="min-w-0"><span className="block truncate text-[11px] font-bold uppercase tracking-[.1em] text-[var(--text-secondary)]">{r.b.title}</span><span className="block text-sm font-extrabold leading-snug text-[var(--text-primary)]">{r.c.title}</span></span>
-                </Link>
-              </li>
+              <li key={r.key}><Link href={r.href}><b className="font-num">{String(i + 1).padStart(2, "0")}</b> {r.b.title}: {r.c.title}</Link></li>
             ))}
           </ol>
         </div>
       )}
-      <p className="text-xs text-[var(--text-secondary)]"><b className="font-num text-[var(--text-primary)]">{ordered.length}</b> chapters ready · <b className="font-num text-[var(--text-primary)]">{readTotal}</b> of {topicTotal} topics read</p>
+      <p className="lbl !text-[color-mix(in_srgb,var(--e-bg)_60%,transparent)]">{ordered.length} chapters ready · {readTotal} of {topicTotal} topics read</p>
     </div>
   );
 }
@@ -172,35 +163,32 @@ export function RoadmapPath() {
   const shown = all ? staged : staged.slice(0, 7);
   if (!ready || !staged.length) return null;
   return (
-    <details id="path" className="group card-pastel scroll-mt-24 p-4 sm:p-5" data-tint="peri">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-        <span className="font-display text-lg font-extrabold text-[var(--text-primary)]">Your path, chapter by chapter <span className="text-sm font-semibold text-[var(--text-secondary)]">· {staged.length} chapters</span></span>
-        <span className="text-sm font-bold text-[var(--tint-ink)] group-open:hidden">Show</span><span className="hidden text-sm font-bold text-[var(--tint-ink)] group-open:inline">Hide</span>
+    <details id="path" className="group scroll-mt-24 border-b border-[var(--e-ink)] py-1">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 [&::-webkit-details-marker]:hidden">
+        <span className="ed-mono">Your path, chapter by chapter · {staged.length} chapters</span>
+        <span className="ed-mono text-[var(--e-acc)] group-open:hidden">Show</span><span className="ed-mono hidden text-[var(--e-acc)] group-open:inline">Hide</span>
       </summary>
-      <ol className="mt-3 grid gap-2">
+      <ol className="m-0 list-none p-0">
         {shown.map(({ r, stage }, i) => {
           const prevStage = i > 0 ? shown[i - 1].stage : -1; const st = openOf(r); const pct = Math.round((r.read / Math.max(1, r.topics)) * 100);
           return (
             <li key={r.key}>
-              {stage !== prevStage && <p className="mb-1.5 mt-3 px-1 text-xs font-extrabold uppercase tracking-[.14em] text-[var(--text-secondary)]">{STAGES[stage].t} <span className="font-semibold normal-case tracking-normal">· {STAGES[stage].s}</span></p>}
-              <Link href={r.href} data-tint={r.b.tint ?? "peri"} className="card-pastel group flex items-center gap-3 p-3 [&::after]:hidden transition-transform hover:-translate-y-0.5 sm:gap-4 sm:p-4">
-                <span className="grid h-9 w-9 shrink-0 select-none place-items-center rounded-full font-num text-sm font-extrabold" style={{ background: done(r) ? "var(--tint-ink)" : "var(--surface)", color: done(r) ? "var(--surface)" : "var(--tint-ink)" }}>{done(r) ? "✓" : i + 1}</span>
+              {stage !== prevStage && <p className="ed-mono mb-1 mt-5 opacity-60">{STAGES[stage].t} · {STAGES[stage].s}</p>}
+              <Link href={r.href} data-cur className="ed-row group/r">
+                <span className="ed-row-n font-num">{done(r) ? "✓" : String(i + 1).padStart(2, "0")}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-xs font-bold uppercase tracking-[.1em] text-[var(--text-secondary)]">{r.b.title}</span>
-                  <span className="block font-display text-base font-extrabold leading-snug text-[var(--text-primary)]">{r.c.title}</span>
-                  <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-[var(--text-secondary)]">
-                    {r.share > 0 ? <span><b className="font-num text-[var(--text-primary)]">{r.share.toFixed(1)}%</b> of marks · {r.qs} PYQs</span> : <span>{r.first ? "Foundation" : "No past question of its own"}</span>}
-                    <span>{r.read}/{r.topics} read</span>
-                  </span>
-                  <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-[var(--surface)]"><span className="block h-full rounded-full" style={{ width: `${pct}%`, background: "var(--tint-ink)" }} /></span>
+                  <span className="ed-mono block truncate opacity-60">{r.b.title}</span>
+                  <span className="block font-display text-lg font-extrabold leading-snug tracking-[-0.02em]">{r.c.title}</span>
+                  <span className="mt-1 block text-xs opacity-70">{r.share > 0 ? `${r.share.toFixed(1)}% of marks · ${r.qs} PYQs` : r.first ? "Foundation" : "No past question of its own"} · {r.read}/{r.topics} read</span>
+                  <span className="mt-2 block h-[3px] bg-[color-mix(in_srgb,currentColor_16%,transparent)]"><span className="block h-full bg-[var(--e-acc)]" style={{ width: `${pct}%` }} /></span>
                 </span>
-                <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${st === "open" ? "bg-emerald-600/12 text-emerald-800 dark:text-emerald-300" : "border border-[var(--border)] text-[var(--text-secondary)]"}`}>{st === "open" ? (done(r) ? "Done" : "Open") : st === "sample" ? "Sample" : "Pack"}</span>
+                <span className="ed-mono shrink-0">{st === "open" ? (done(r) ? "Done" : "Open") : st === "sample" ? "Sample" : "Pack"}</span>
               </Link>
             </li>
           );
         })}
       </ol>
-      {staged.length > 7 && <button type="button" onClick={() => setAll((v) => !v)} className="mx-auto mt-3 flex h-10 cursor-pointer items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]">{all ? "Show the first 7 only" : `Show the whole path (${staged.length} chapters)`}</button>}
+      {staged.length > 7 && <button type="button" onClick={() => setAll((v) => !v)} className="ed-btn mt-4" data-cur><span>{all ? "Show the first 7 only" : `Show the whole path (${staged.length})`}</span></button>}
     </details>
   );
 }
