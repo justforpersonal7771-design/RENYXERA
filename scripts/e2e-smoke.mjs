@@ -77,22 +77,18 @@ try {
   await p.waitForTimeout(3000);
   const body = await p.evaluate(() => document.body.innerText);
   ok(/accuracy|marks/i.test(body) && !errors.length, `guest exam flow reaches results${errors.length ? ` errors: ${errors.join(" | ")}` : ""}`);
-  // Results fit one screen (no page scroll) and the scoreboard flips to the question grid.
+  // Results (editorial layout): score block, breakdown and question grid are all on the page, with no sideways overflow.
   for (const [w, h, scheme] of [[390, 664, "light"], [390, 664, "dark"], [1440, 900, "light"], [1440, 900, "dark"]]) {
     await p.setViewportSize({ width: w, height: h });
     await p.emulateMedia({ colorScheme: scheme });
     await p.evaluate((t) => { localStorage.setItem("theme", t); document.documentElement.classList.toggle("dark", t === "dark"); }, scheme);
     await p.waitForTimeout(500);
-    const pageScroll = await p.evaluate(() => [...document.querySelectorAll("html")].some((el) => el.scrollHeight > el.clientHeight + 2));
-    ok(!pageScroll, `results ${w}px/${scheme} fits one screen`);
-    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/results-${w}-${scheme}.png` });
-    await p.getByRole("button", { name: /show question grid/i }).click();
-    await p.waitForTimeout(600);
-    ok(await p.getByRole("button", { name: /show scoreboard/i }).isVisible(), `results ${w}px/${scheme} flips to the grid`);
-    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/results-${w}-${scheme}-grid.png` });
-    await p.getByRole("button", { name: /show scoreboard/i }).click();
-    await p.waitForTimeout(800);
+    const sideways = await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 2);
+    ok(!sideways, `results ${w}px/${scheme} has no sideways overflow`);
+    ok((await p.locator(".rs-cell").count()) > 0 && (await p.locator(".rs-score").isVisible()), `results ${w}px/${scheme} shows the score and the question grid`);
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/results-${w}-${scheme}.png`, fullPage: true });
   }
+  await p.setViewportSize({ width: 1440, height: 900 });
   // Desktop: "Share result" downloads the result card.
   const dl = p.waitForEvent("download", { timeout: 15_000 }).catch(() => null);
   await p.getByRole("button", { name: /^(challenge|share)/i }).click();

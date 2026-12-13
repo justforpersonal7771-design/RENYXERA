@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EdHead } from "@/components/ui/editorial";
 import { ToolsHub } from "@/components/seo/tools-hub";
 
 export const metadata: Metadata = {
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function ToolsIndex() {
-  return <ToolsHub />;
+  return <><EdHead meta={["Tools", "Small things that save marks"]} line1="Sharpen the" line2={<><em>small edges.</em></>} /><ToolsHub /></>;
 }

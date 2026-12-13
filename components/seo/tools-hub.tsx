@@ -36,7 +36,7 @@ export function ToolsHub() {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="inline-block -rotate-2 rounded-full border-2 border-[var(--text-primary)]/70 bg-[var(--surface)] px-2.5 py-0.5 text-xs font-extrabold text-[var(--text-primary)]">Tools</span>
-          <h1 className="mt-2 font-display text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl"><WordReveal text="What do you want to do?" /></h1>
+          <h2 className="mt-2 font-display text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl"><WordReveal text="What do you want to do?" /></h2>
         </div>
         <p className="max-w-sm text-sm text-[var(--text-secondary)] text-balance">Pick what you are trying to do. The tools that help are right below.</p>
       </header>

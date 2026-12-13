@@ -90,7 +90,7 @@ export function LeaderboardButton() {
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
         className={`nav-act z-10 relative p-2 rounded-lg transition-colors cursor-pointer group ${
-          open ? "nav-active-pill text-[var(--text-primary)]" : fresh ? "text-[var(--tint-rose-ink)] bg-[var(--tint-rose)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          open ? "nav-active-pill text-[var(--text-primary)]" : fresh ? "text-[#07120d] bg-[#3fcf95]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         }`}
         aria-label={fresh ? "Leaderboard — new results published" : "Leaderboard"}
         title={fresh ? "New results published" : "Leaderboard"}

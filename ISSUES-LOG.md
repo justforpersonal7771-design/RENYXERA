@@ -555,3 +555,12 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Other:** Today restyle, Study hide-read toggle and readable stamps, pinned plans and grouped comparison table on Pricing. Logo prompts: docs/brand/LOGO-MASTER-PROMPT.md.
 - **Not visually checked:** signed-in Today, Study toggle, Pricing on phone, dark mode of the landing.
 - **Verified:** tsc, production build, Classic smoke pass.
+
+## L-094 · 13 Dec 2026 · Editorial pass: app cursor, Workspace sheet, Citadel nav, signed-in Home, screen headers, Test centre, Results
+- **Cursor (pink on green):** the landing-only difference-blend dot made pink on green buttons and vanished over the navbar. Replaced by a global `AppCursor` (components/ui/app-cursor.tsx): the dot reads the surface under it, black on light and green, green on black; over `[data-cur]` it becomes a solid OPEN disc. Classic look only, never in exams.
+- **Navbar:** Workspace is now a full-width sheet (click to open, Escape closes, five numbered tiles, paper/branch row) replacing the dropdown. GATE CS chip removed from the bar (branch is changed in the sheet or Profile). Citadel Clash keeps the game's brown-crimson and gold with cut corners. Leaderboard "new results" state is green, not rose.
+- **Home:** one page for everyone. Signed-in students get the landing with their name, own numbers, Resume/Start, and a Today row. The old dashboard moved to Analytics (`components/dashboard/dashboard-sections.tsx`).
+- **Headers:** shared editorial header (`components/ui/editorial.tsx`, `app/editorial.css`) on Test centre, Study, AI desk, Review, Analytics, Pricing, Tools.
+- **Test centre** rebuilt (dark mission block, modes grid, recent attempts table). **Exam results** rebuilt (dark score block, breakdown, question grid).
+- **Pinned plans:** cards were a blank gap under the taller Pricing header; reveal now starts while the stage enters.
+- **Logo:** interim BrandMark SVG (ink stem, forest bowl, bright leg); prompts v3 ask for a green and black premium mix.

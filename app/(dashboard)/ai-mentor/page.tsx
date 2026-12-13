@@ -1,5 +1,6 @@
 "use client";
 import { PlanUpsellCard } from "@/components/ui/premium-card";
+import { EdHead } from "@/components/ui/editorial";
 import { StudyStripMini } from "@/components/study/study-loop";
 import { istHour } from "@/lib/time/ist";
 
@@ -73,6 +74,7 @@ export default function AIMentorPage() {
 
   return (
     <div className="space-y-5 pb-6">
+      <EdHead compact meta={["AI desk", "Your tutor, on call"]} line1="Ask once," line2={<>know <em>exactly.</em></>} />
       <StudyStripMini />
       <PlanUpsellCard />
       <RevisionStrip />

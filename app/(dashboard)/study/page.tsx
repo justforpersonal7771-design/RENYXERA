@@ -7,6 +7,7 @@
  * a book's page and the unlock cards; /study?shop=1 and /study#packs open it directly.
  */
 import { useEffect, useState } from "react";
+import { EdHead } from "@/components/ui/editorial";
 import { BookOpen, FlaskConical, Highlighter, Library } from "lucide-react";
 import { Bookshelf } from "@/components/study/bookshelf";
 import { CS_SHELF } from "@/lib/study/catalog";
@@ -42,6 +43,7 @@ export default function StudyPage() {
   if (soon) return <div className="p-4 sm:p-6"><BranchSoon feature="study" /></div>;
   return (
     <div className="space-y-6 pb-8">
+      <EdHead meta={["The GATE CS library", "10 books · 69 chapters · a lab in every topic"]} line1="Read it once," line2={<><em>properly.</em></>} />
       <Bookshelf aside={
         <section aria-label="Your reading" className="grid grid-cols-2 gap-3">
           <TiltCard tint="mint" className="card-pastel p-4 sm:p-5">

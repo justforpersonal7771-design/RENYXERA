@@ -26,16 +26,17 @@ export function Wordmark({ className = "", size = "md" }: { className?: string; 
   );
 }
 
-/** The ribbon mark (still an image — it's artwork, not text). Theme-aware via CSS
- *  rather than JS, so there's no light/dark swap flicker after hydration. */
+/** The RENYXERA mark: an R cut from blocks that together fill an invisible square (the square is never drawn).
+ *  Ink stem, forest bowl, bright leg; colours follow the theme tokens, so no light/dark image swap. */
 export function BrandMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/mark-light.webp" alt="" aria-hidden="true" width={40} height={40} style={{ maxWidth: 80, maxHeight: 80 }} className={`object-contain dark:hidden ${className}`} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/mark-dark.webp" alt="" aria-hidden="true" width={40} height={40} style={{ maxWidth: 80, maxHeight: 80 }} className={`object-contain hidden dark:block ${className}`} />
-    </>
+    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" className={`shrink-0 ${className}`}>
+      <rect x="0" y="0" width="13" height="40" fill="var(--rx-ink, #0e1a14)" />
+      <path d="M15 0H29a11 11 0 0 1 0 22H15Z" fill="var(--rx-acc, #0f6b4a)" />
+      <path d="M17 24H27L40 40H30Z" fill="var(--rx-ink, #0e1a14)" />
+      <path d="M32 24H40V34Z" fill="#3fcf95" />
+      <rect x="15" y="24" width="0" height="0" />
+    </svg>
   );
 }
 

@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { useAnalyticsStore } from "@/store/use-analytics-store";
 import { useDataStore } from "@/store/use-data-store";
 import { useStudyStore } from "@/store/use-study-store";
-import { useDisplayName } from "@/store/use-auth-store";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer,
   AreaChart, Area, Cell, ReferenceLine,
@@ -28,6 +27,8 @@ import { StudyVsScoreCard } from "@/components/study/study-loop";
 import { PlanUpsellCard } from "@/components/ui/premium-card";
 import { TopicLadders } from "@/components/analytics/topic-ladders";
 import { GuestLock } from "@/components/auth/guest-lock";
+import { EdHead } from "@/components/ui/editorial";
+import { DashboardSections } from "@/components/dashboard/dashboard-sections";
 import { PaidScreen, TierGate } from "@/components/billing/tier-gate";
 import { CountUp, RadialGauge, TiltCard, InfoTip, Segmented } from "@/components/ui/interactive";
 
@@ -72,7 +73,6 @@ function ChartTooltip({ active, payload, label, unit }: any) {
 
 export default function AnalyticsDashboardPage() {
   const router = useRouter();
-  const { first: firstName } = useDisplayName();
   const { isInitialized } = useDataStore();
   const { dashboardMetrics, loadAnalytics } = useAnalyticsStore();
   const { loadStudyData } = useStudyStore();
@@ -184,23 +184,17 @@ export default function AnalyticsDashboardPage() {
   const metricUnit = subjectMetric === "accuracy" ? "%" : subjectMetric === "time" ? "s" : "";
 
   return (
+    <>
+    <EdHead meta={["Analytics", "Your dashboard and the detail behind it"]} line1="Where you stand," line2={<><em>what to fix next.</em></>} />
     <GuestLock
       feature="Advanced Analytics"
       description="See your mastery score, readiness index, and weak-topic insights — sign in to track them across every attempt."
     >
+      {/* The dashboard that used to be Home: today, what needs attention, recent tests. Free for everyone. */}
+      <div className="my-8 w-full"><DashboardSections /></div>
       <PaidScreen feature="Analytics" perk="Your mastery, trends, insights and weak-topic analysis — computed from every attempt.">
       <div className="w-full mx-auto space-y-8">
         <SmartUpgrade context="analytics" />
-        {/* Title */}
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
-            {firstName ? `${firstName}'s` : "Your"} <span className="font-serif italic font-medium bg-gradient-to-r from-indigo-500 via-violet-500 to-pink-500 bg-clip-text text-transparent pr-1">analytics</span>
-          </h1>
-          <p className="mt-2 text-sm text-[var(--text-secondary)] font-medium">
-            Where you stand, what to do next, then the detail by subject, topic and time.
-          </p>
-        </motion.div>
-
         {/* 1. HUD gauges */}
         {loadingIntel ? (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -561,6 +555,7 @@ export default function AnalyticsDashboardPage() {
       </div>
       </PaidScreen>
     </GuestLock>
+    </>
   );
 }
 

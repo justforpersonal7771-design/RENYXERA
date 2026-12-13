@@ -44,7 +44,12 @@ const Arrow = () => (
 );
 
 /** The signed-out Home: hero, scrub statement, pinned 4-step story, pinned toolkit gallery, stacking week cards, curtain footer. */
-export function Landing() {
+export type LandingMe = {
+  first: string; solved: number; accuracy: number; streak: number; weakest: string | null;
+  hasActiveSession: boolean; daysToGate: number | null; onResume: () => void;
+};
+
+export function Landing({ me }: { me?: LandingMe }) {
   const openAuth = useAuthModalStore((s) => s.open);
   const root = useRef<HTMLDivElement>(null);
 
@@ -183,28 +188,11 @@ export function Landing() {
     }));
     qa("[data-n]").forEach((n) => io.observe(n));
 
-    // cursor ring over cards
-    const ring = q<HTMLElement>("[data-ring]");
-    const move = (e: PointerEvent) => { if (ring) { ring.style.left = `${e.clientX}px`; ring.style.top = `${e.clientY}px`; ring.classList.add("vis"); } };
-    const gone = () => ring?.classList.remove("vis");
-    const on = () => ring?.classList.add("big");
-    const off = () => ring?.classList.remove("big");
-    const targets = qa("[data-cur]");
-    if (fine && !reduce) {
-      document.documentElement.classList.add("ld-on");
-      window.addEventListener("pointermove", move);
-      document.addEventListener("pointerleave", gone);
-      targets.forEach((t) => { t.addEventListener("pointerenter", on); t.addEventListener("pointerleave", off); });
-    }
     return () => {
       document.documentElement.classList.remove("ld-page");
       sc.removeEventListener("scroll", onScroll);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      document.documentElement.classList.remove("ld-on");
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerleave", gone);
-      targets.forEach((t) => { t.removeEventListener("pointerenter", on); t.removeEventListener("pointerleave", off); });
       io.disconnect();
       cancelAnimationFrame(raf);
       clearTimeout(swap);
@@ -217,7 +205,6 @@ export function Landing() {
   return (
     <div ref={root} className="ld">
       <div className="ld-prog" data-prog />
-      <div className="ld-cur" data-ring aria-hidden><span>OPEN</span></div>
       <div className="ld-wrap" data-wrap>
         <header className="ld-hero">
           <h1 className="ld-h1" data-h1>
@@ -226,20 +213,44 @@ export function Landing() {
             <span className="ln"><span>is <em>already</em> won.</span></span>
           </h1>
           <div className="ld-row">
-            <p>One calm place for previous year questions, textbook-level notes, timed mocks and an AI Mentor that knows exactly where you lose marks.</p>
+            {me ? <p>Welcome back{me.first ? <>, <b>{me.first}</b></> : ""}. {me.streak > 0 ? `${me.streak}-day streak, keep it alive today.` : "A calm minute of practice today restarts your streak."}</p> : <p>One calm place for previous year questions, textbook-level notes, timed mocks and an AI Mentor that knows exactly where you lose marks.</p>}
             <div className="ld-stats">
-              <div><b data-n={TOTAL_QUESTIONS}>0</b><small>Questions</small></div>
-              <div><b data-n={PAPERS}>0</b><small>Papers</small></div>
-              <div><b data-n="10">0</b><small>Years</small></div>
+              {me ? <>
+                <div><b>{me.solved.toLocaleString("en-IN")}</b><small>Solved</small></div>
+                <div><b>{Math.round(me.accuracy)}%</b><small>Accuracy</small></div>
+                <div><b>{me.streak}</b><small>Day streak</small></div>
+              </> : <>
+                <div><b data-n={TOTAL_QUESTIONS}>0</b><small>Questions</small></div>
+                <div><b data-n={PAPERS}>0</b><small>Papers</small></div>
+                <div><b data-n="10">0</b><small>Years</small></div>
+              </>}
             </div>
             <div className="ld-cta-row">
-              <button type="button" className="ld-btn" onClick={start}><span><RollText>Start free</RollText></span><Arrow /></button>
-              <Link href="/setup" className="ld-sub">Try a sample test</Link>
+              {me ? <>
+                {me.hasActiveSession
+                  ? <button type="button" className="ld-btn" onClick={me.onResume}><span><RollText>Resume test</RollText></span><Arrow /></button>
+                  : <Link href="/setup" className="ld-btn"><span><RollText>Start a test</RollText></span><Arrow /></Link>}
+                <Link href="/mistakes" className="ld-sub">Review mistakes</Link>
+              </> : <>
+                <button type="button" className="ld-btn" onClick={start}><span><RollText>Start free</RollText></span><Arrow /></button>
+                <Link href="/setup" className="ld-sub">Try a sample test</Link>
+              </>}
             </div>
           </div>
         </header>
 
         <div className="ld-mq" aria-hidden><div>{marquee.map((m, i) => <span key={i}>{m}</span>)}</div></div>
+
+        {me && (
+          <section className="ld-me">
+            <div className="eyebrow mono"><span>Today</span><span>{me.daysToGate != null ? `${me.daysToGate} days to GATE` : "Your desk"}</span></div>
+            <div className="ld-me-grid">
+              <Link href="/planner" className="ld-me-c" data-cur><small>01 · Plan</small><b>Today&apos;s blocks</b><span>Open your study plan for today.</span></Link>
+              <Link href={me.weakest ? "/mistakes" : "/setup"} className="ld-me-c" data-cur><small>02 · Fix</small><b>{me.weakest ?? "Start a sectional"}</b><span>{me.weakest ? "Your weakest topic right now. Revise it." : "Solve a few questions to find your weak topics."}</span></Link>
+              <Link href="/analytics" className="ld-me-c" data-cur><small>03 · Track</small><b>Your analytics</b><span>Progress, readiness and the rest of your dashboard.</span></Link>
+            </div>
+          </section>
+        )}
 
         <section className="ld-scrub">
           <div className="eyebrow mono"><span>(01) Why it works</span><span>Keep scrolling</span></div>
@@ -289,7 +300,7 @@ export function Landing() {
       <footer className="ld-ft" data-ft>
         <div className="ftop" data-ftop>
           <div><span className="lbl mono">Ready when you are</span><h2>Start at<br />step one.</h2></div>
-          <button type="button" className="ld-btn on-ink" onClick={start}><span><RollText>Start free</RollText></span><Arrow /></button>
+          {me ? <Link href="/setup" className="ld-btn on-ink"><span><RollText>Start a test</RollText></span><Arrow /></Link> : <button type="button" className="ld-btn on-ink" onClick={start}><span><RollText>Start free</RollText></span><Arrow /></button>}
         </div>
         <div className="fcols" data-fcols>
           <div><h4>Practise</h4><Link href="/setup">Test centre</Link><Link href="/pyq">Previous year questions</Link><Link href="/study">Study</Link><Link href="/gate-cse">GATE branches</Link></div>

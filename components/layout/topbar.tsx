@@ -5,7 +5,7 @@ import { switchTheme } from "@/lib/theme/switch-theme";
 import { LeaderboardButton } from "@/components/layout/leaderboard-panel";
 import { motion, AnimatePresence, useMotionValue, useSpring } from "motion/react";
 import { confirmDialog } from "@/components/ui/confirm-dialog";
-import { Moon, Sun, LayoutDashboard, ClipboardCheck, PieChart, Menu, X, BrainCircuit, Briefcase, Calendar as CalendarIcon, ListTodo, Target, Search, Library, Wrench, BookOpenText, Swords, ChevronDown } from "lucide-react";
+import { Moon, Sun, LayoutDashboard, ClipboardCheck, PieChart, Menu, X, BrainCircuit, Briefcase, Calendar as CalendarIcon, ListTodo, Target, Search, Library, Wrench, BookOpenText, Swords } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -337,17 +337,20 @@ export function Topbar() {
             <LeaderboardButton />
             {lookModes === "both" && <button type="button" onClick={(e) => toggleTheme(e)} className="nav-text-btn" aria-label="Toggle theme" suppressHydrationWarning><Sun className="hidden h-3.5 w-3.5 dark:block" aria-hidden /><Moon className="block h-3.5 w-3.5 dark:hidden" aria-hidden /></button>}
             <div className="relative" ref={wsRef}>
-              <button type="button" onClick={() => setWsOpen((o) => !o)} aria-haspopup="menu" aria-expanded={wsOpen} className={`nav-text-btn ${wsOpen || isCalendarOpen || isTodoOpen ? "is-on" : ""}`}>
-                <RollText>Workspace</RollText><ChevronDown className={`h-3.5 w-3.5 transition-transform ${wsOpen ? "rotate-180" : ""}`} aria-hidden />
+              <button type="button" onClick={() => setWsOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={wsOpen} className={`nav-menu-btn ${wsOpen || isCalendarOpen || isTodoOpen ? "is-on" : ""}`}>
+                <span className="nm-bars" aria-hidden><i /><i /></span><RollText>Workspace</RollText>
               </button>
               <AnimatePresence>
                 {wsOpen && (
-                  <motion.div role="menu" aria-label="Workspace" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }} className="ws-menu">
-                    <Link role="menuitem" href="/ai-mentor/chat?new=1&from=bar" className="ws-item"><MentorLogo className="h-6" mode="blink" /><span><b>AI Mentor chat</b><small>Ask about any question or topic</small></span></Link>
-                    <button role="menuitem" type="button" onClick={() => { setWsOpen(false); setIsCalendarOpen(true); }} className="ws-item"><CalendarIcon className="h-5 w-5" aria-hidden /><span><b>Study planner</b><small>Today&apos;s blocks and your calendar</small></span></button>
-                    <button role="menuitem" type="button" onClick={() => { setWsOpen(false); setIsTodoOpen(true); }} className="ws-item"><ListTodo className="h-5 w-5" aria-hidden /><span><b>To-do list</b><small>Quick tasks beside your plan</small></span></button>
-                    <button role="menuitem" type="button" onPointerEnter={() => { loadGoalPanel().catch(() => {}); }} onClick={() => { setWsOpen(false); setIsGoalSliderOpen(true); }} className="ws-item"><Target className="h-5 w-5" aria-hidden /><span><b>Focus target{isFocusTargetActive ? ` · ${targetPercent}%` : ""}</b><small>Study only what carries marks</small></span></button>
-                    <Link role="menuitem" href={TOOLS_HOME} className="ws-item"><Wrench className="h-5 w-5" aria-hidden /><span><b>Tools</b><small>Calculators, planners and downloads</small></span></Link>
+                  <motion.div role="dialog" aria-label="Workspace" initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }} animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }} exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 0.38, ease: [0.23, 1, 0.32, 1] }} className="desk-sheet">
+                    <div className="desk-grid">
+                      <Link href="/ai-mentor/chat?new=1&from=bar" className="desk-tile"><small>01</small><b>AI Mentor chat</b><span>Ask about any question or topic</span></Link>
+                      <button type="button" onClick={() => { setWsOpen(false); setIsCalendarOpen(true); }} className="desk-tile"><small>02</small><b>Study planner</b><span>Today&apos;s blocks and your calendar</span></button>
+                      <button type="button" onClick={() => { setWsOpen(false); setIsTodoOpen(true); }} className="desk-tile"><small>03</small><b>To-do list</b><span>Quick tasks beside your plan</span></button>
+                      <button type="button" onPointerEnter={() => { loadGoalPanel().catch(() => {}); }} onClick={() => { setWsOpen(false); setIsGoalSliderOpen(true); }} className="desk-tile"><small>04</small><b>{`Focus target${isFocusTargetActive ? ` · ${targetPercent}%` : ""}`}</b><span>Study only what carries marks</span></button>
+                      <Link href={TOOLS_HOME} className="desk-tile"><small>05</small><b>Tools</b><span>Calculators, planners and downloads</span></Link>
+                    </div>
+                    <div className="desk-foot"><span>Your paper</span><BranchChip variant="row" /></div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -355,7 +358,6 @@ export function Topbar() {
               <AnimatePresence>{isTodoOpen && <TodoQuickPanel />}</AnimatePresence>
             </div>
             <div className="mx-1 h-5 w-px bg-[var(--border)]" />
-            <BranchChip />
             <AccountButton />
           </div>
           <div
@@ -485,7 +487,7 @@ export function Topbar() {
                 <Moon className="block dark:hidden w-4 h-4" />
              </button>}
 
-             <div className="relative z-10 flex items-center"><BranchChip /></div>
+             <div className="relative z-10 flex items-center"><BranchChip variant="row" compact /></div>
 
              <div className="relative z-10 w-px h-5 bg-[var(--border)] mx-0.5" />
 

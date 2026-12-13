@@ -30,7 +30,8 @@ export function PinnedPlans({ children, className = "", enabled = true }: { chil
       if (!on) { on = true; st.dataset.pinned = "1"; }
       st.style.height = `${Math.round(H * 1.8)}px`;
       const r = st.getBoundingClientRect();
-      const p = clamp(-(r.top - sc.getBoundingClientRect().top) / (r.height - H));
+      const lead = H * 0.6; // start revealing while the stage is still entering, so the cards are never a blank gap under a tall header
+      const p = clamp((lead - (r.top - sc.getBoundingClientRect().top)) / (r.height - H + lead));
       cards.forEach((c, i) => {
         const k = clamp(p * 3.2 - i * 0.9, 0, 1);
         c.style.clipPath = k >= 1 ? "" : `inset(-24px -24px ${(1 - k) * 100}% -24px)`;

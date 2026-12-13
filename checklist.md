@@ -713,3 +713,13 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] Signed-out Home: dark-mode visual pass
 - [ ] Signed-in Home restyle (mockup V)
 - [ ] Test centre, Study (read filter), AI desk, Pricing (pinned plans, Start/Rank/Topper), Analytics, Profile v2, Review, Results, Tools, Interview
+
+### Editorial pass, 13 Dec 2026
+- [x] Global app cursor (black on green, green on black, OPEN disc)
+- [x] Workspace sheet replaces dropdown; GATE CS tag removed; Citadel Clash game colours
+- [x] Home one page for all; dashboard moved into Analytics
+- [x] Editorial headers: Test centre, Study, AI desk, Review, Analytics, Pricing, Tools
+- [x] Test centre rebuilt; Exam results rebuilt
+- [ ] Profile, Interview, Study body, AI desk body, Review body: full re-layout to mockups
+- [ ] Plan ids and database rename (Start/Rank/Topper): needs tolerant code, then an owner-run migration
+- [ ] Signed-in Home visual check, dark pass of every redesigned screen, phone pass

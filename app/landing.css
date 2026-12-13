@@ -10,18 +10,6 @@
 /* progress bar rides the top of the scroller */
 .ld-prog { position: fixed; left: 0; top: 0; height: 4px; width: 100%; background: var(--rx-acc); transform-origin: left; transform: scaleX(0); z-index: 60; pointer-events: none; }
 
-/* cursor: a dot that inverts whatever is under it (visible on dark and light), growing into an OPEN disc over cards */
-.ld-cur { position: fixed; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #fff; mix-blend-mode: difference; pointer-events: none; z-index: 2147483000; transform: translate(-50%, -50%); opacity: 0; display: none; place-items: center; transition: width 0.35s var(--ld-ease), height 0.35s var(--ld-ease), opacity 0.2s; }
-.ld-cur span { font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #000; opacity: 0; transition: opacity 0.2s; }
-@media (hover: hover) and (pointer: fine) {
-  .ld-cur { display: grid; }
-  .ld-cur.vis { opacity: 1; }
-  html.ld-on, html.ld-on * { cursor: none !important; }
-}
-.ld-cur.big { width: 84px; height: 84px; }
-.ld-cur.big span { opacity: 1; }
-html[data-in-exam] .ld-cur { display: none; }
-
 /* hero */
 .ld-hero { height: calc(var(--H) - 56px - var(--O, 0px)); padding: 12px var(--px) 22px; display: grid; grid-template-rows: 1fr auto; position: relative; overflow: hidden; }
 .ld-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--rx-ink); opacity: 0.62; }
@@ -50,8 +38,8 @@ html[data-in-exam] .ld-cur { display: none; }
 .ld-btn svg { transition: transform 0.4s var(--ld-ease); }
 @media (hover: hover) and (pointer: fine) { .ld-btn:hover::before { transform: none; } .ld-btn:hover { color: var(--rx-acc-ink); } .ld-btn:hover svg { transform: translateX(6px); } }
 .ld-btn.on-ink { background: var(--rx-acc); color: var(--rx-acc-ink); }
-.ld-btn.on-ink::before { background: var(--rx-hall-ink); }
-@media (hover: hover) and (pointer: fine) { .ld-btn.on-ink:hover { color: var(--rx-hall); } }
+.ld-btn.on-ink::before { background: #07120d; }
+@media (hover: hover) and (pointer: fine) { .ld-btn.on-ink:hover { color: #3fcf95; } }
 
 /* marquee */
 .ld-mq { background: var(--rx-ink); color: var(--rx-bg); overflow: hidden; white-space: nowrap; }
@@ -162,3 +150,16 @@ html.ld-page #app-scroll { padding-bottom: 0 !important; }
   .ld-mq > div, .ld-chip::after { animation: none; }
 }
 html[data-in-exam] .ld-mq > div { animation: none; }
+
+/* signed-in strip (13 Dec 2026): Home stays the landing, with a small personal row */
+.ld-me { padding: 22px var(--px) 28px; }
+.ld-me .eyebrow { display: flex; justify-content: space-between; margin-bottom: 16px; opacity: .62; font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.ld-me-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rx-ink); }
+.ld-me-c { position: relative; display: flex; flex-direction: column; gap: 10px; min-height: 150px; padding: 18px 20px; border-right: 1px solid var(--rx-ink); overflow: hidden; isolation: isolate; }
+.ld-me-c:last-child { border-right: 0; }
+.ld-me-c::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--rx-ink); transform: translateY(101%); transition: transform .5s var(--ld-ease); }
+.ld-me-c small { font: 700 11px var(--font-mono), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--rx-acc); }
+.ld-me-c b { font-family: var(--font-display), sans-serif; font-size: clamp(22px, 2.4vw, 36px); font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-top: auto; }
+.ld-me-c span { font-size: 14px; opacity: .66; }
+@media (hover: hover) and (pointer: fine) { .ld-me-c:hover::before { transform: none; } .ld-me-c:hover { color: #3fcf95; } .ld-me-c:hover small { color: #3fcf95; } }
+@media (max-width: 1023px) { .ld-me-grid { grid-template-columns: 1fr; } .ld-me-c { min-height: 0; border-right: 0; border-bottom: 1px solid var(--rx-ink); } .ld-me-c:last-child { border-bottom: 0; } }

@@ -9,6 +9,7 @@ import { BranchModalHost } from "@/components/branch/branch-modal";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Topbar } from "./topbar";
+import { AppCursor } from "@/components/ui/app-cursor";
 import { BottomTabBar } from "./bottom-tab-bar";
 import { startTimeSync } from "@/lib/time/server-time";
 import { PlanExpiryNotice } from "@/components/billing/plan-expiry-notice";
@@ -261,6 +262,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
           shows through its glass/blur regardless of how the content below is
           structured. */}
       {!focus && <Topbar />}
+      <AppCursor />
       <SmoothScroll />
       <IconWatermarks />
       <FocusSession />
