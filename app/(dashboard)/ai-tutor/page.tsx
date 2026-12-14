@@ -898,7 +898,7 @@ export default function AITutorWorkspace() {
                           transition={{ duration: 0.2 }}
                           className="flex justify-end"
                         >
-                          <div className="bg-indigo-600 text-white rounded-2xl px-4 py-2.5 text-xs font-bold max-w-md shadow-sm">
+                          <div className="bg-[var(--rx-ink)] text-[var(--rx-bg)] rounded-2xl px-4 py-2.5 text-xs font-bold max-w-md shadow-sm">
                             {msg.text}
                           </div>
                         </motion.div>
@@ -956,7 +956,7 @@ export default function AITutorWorkspace() {
                             className="w-full flex justify-between items-center px-4 py-3 bg-[var(--surface-secondary)]/30 border-b border-[var(--border-subtle)] text-left"
                           >
                             <span className="text-xs font-extrabold uppercase text-[var(--text-primary)] tracking-wider flex items-center gap-1.5">
-                              <BrainCircuit className="w-4 h-4 text-indigo-500" />
+                              <BrainCircuit className="w-4 h-4 text-[var(--rx-acc)]" />
                               1. Concept Overview
                             </span>
                             {expandedCards.overview ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -1003,7 +1003,7 @@ export default function AITutorWorkspace() {
                                   <div className="p-4 space-y-3">
                                     {data.steps.map((step, idx) => (
                                       <div key={idx} className="flex gap-3 text-xs leading-relaxed text-[var(--text-secondary)] font-medium">
-                                        <span className="font-extrabold text-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 px-2 py-0.5 rounded h-fit shrink-0 mt-0.5">Step {idx + 1}</span>
+                                        <span className="font-extrabold text-[var(--rx-acc)] bg-[var(--surface-secondary)] px-2 py-0.5 rounded h-fit shrink-0 mt-0.5">Step {idx + 1}</span>
                                         <div className="flex-1 overflow-hidden"><AstNodeRenderer nodes={AIResponseParser.parse(step)} /></div>
                                       </div>
                                     ))}
@@ -1048,7 +1048,7 @@ export default function AITutorWorkspace() {
                                             navigator.clipboard.writeText(form);
                                             useToastStore.getState().show("Formula copied to clipboard!");
                                           }}
-                                          className="text-[9px] font-black uppercase text-indigo-500 hover:underline shrink-0"
+                                          className="text-[9px] font-black uppercase text-[var(--rx-acc)] hover:underline shrink-0"
                                         >
                                           Copy
                                         </button>
@@ -1069,7 +1069,7 @@ export default function AITutorWorkspace() {
                               className="w-full flex justify-between items-center px-4 py-3 bg-[var(--surface-secondary)]/30 border-b border-[var(--border-subtle)] text-left"
                             >
                               <span className="text-xs font-extrabold uppercase text-[var(--text-primary)] tracking-wider flex items-center gap-1.5">
-                                <Zap className="w-4 h-4 text-violet-500" />
+                                <Zap className="w-4 h-4 text-[var(--rx-acc)]" />
                                 4. Time-Saving Shortcut Trick
                               </span>
                               {expandedCards.shortcut ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -1083,7 +1083,7 @@ export default function AITutorWorkspace() {
                                   transition={{ duration: 0.2, ease: "easeInOut" }}
                                   className="overflow-hidden"
                                 >
-                                  <div className="p-4 text-xs text-[var(--text-secondary)] font-bold bg-violet-50/20 dark:bg-violet-950/5 leading-relaxed">
+                                  <div className="p-4 text-xs text-[var(--text-secondary)] font-bold bg-[var(--surface-secondary)] leading-relaxed">
                                     <AstNodeRenderer nodes={AIResponseParser.parse(data.shortcut)} />
                                   </div>
                                 </motion.div>
@@ -1136,7 +1136,7 @@ export default function AITutorWorkspace() {
                       type="button"
                       disabled={chatLoading}
                       onClick={() => { if ("ask" in pill && pill.ask) void requestQuestion(pill.ask); else void sendMessage(pill.prompt); }}
-                      className="text-[10px] px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/20 dark:hover:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-extrabold uppercase rounded-lg border border-indigo-500/10 transition cursor-pointer disabled:opacity-50"
+                      className="text-[10px] px-2.5 py-1 bg-[var(--surface-secondary)] hover:bg-[var(--surface-secondary)] text-[var(--rx-acc)] font-extrabold uppercase rounded-lg border border-[var(--border)] transition cursor-pointer disabled:opacity-50"
                     >
                       {pill.label}
                     </button>
@@ -1175,13 +1175,13 @@ export default function AITutorWorkspace() {
                       <button
                         onClick={handleAutoNotes}
                         disabled={generatingNotes}
-                        className="text-[9px] font-extrabold uppercase bg-indigo-500/10 text-indigo-500 px-2 py-0.5 rounded border border-indigo-500/20 cursor-pointer disabled:opacity-50"
+                        className="text-[9px] font-extrabold uppercase bg-[var(--surface-secondary)]0/10 text-[var(--rx-acc)] px-2 py-0.5 rounded border border-[var(--border)] cursor-pointer disabled:opacity-50"
                       >
                         {generatingNotes ? "Drafting..." : "Auto Notes"}
                       </button>
                       <button
                         onClick={handleSaveNotes}
-                        className="text-[9px] font-extrabold uppercase bg-indigo-600 text-white px-2 py-0.5 rounded shadow-sm cursor-pointer"
+                        className="text-[9px] font-extrabold uppercase bg-[var(--rx-ink)] text-[var(--rx-bg)] px-2 py-0.5 rounded shadow-sm cursor-pointer"
                       >
                         Save Notes
                       </button>
@@ -1200,7 +1200,7 @@ export default function AITutorWorkspace() {
                       placeholder="Type personal study observations, key shortcuts to keep, or notes here... (Markdown & LaTeX supported)"
                       value={personalNotes}
                       onChange={(e) => setPersonalNotes(e.target.value)}
-                      className="w-full h-24 p-2 text-xs border border-[var(--border-subtle)] rounded-lg bg-[var(--surface-secondary)] text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-indigo-500 font-semibold"
+                      className="w-full h-24 p-2 text-xs border border-[var(--border-subtle)] rounded-lg bg-[var(--surface-secondary)] text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--rx-acc)] font-semibold"
                     />
                   )}
                 </div>
@@ -1372,7 +1372,7 @@ function TutorReply({ data, anchorId }: { data: AIExplanation; anchorId: string 
           ))}</ol>
         )}
         {formulas.length > 0 && <div className="space-y-1 rounded-xl bg-[var(--surface-secondary)] p-2.5">{formulas.map((f, i) => <div key={i}><AstNodeRenderer nodes={AIResponseParser.parse(f)} /></div>)}</div>}
-        {data.shortcut && <div className="rounded-xl bg-violet-500/10 p-2.5"><span className="mb-0.5 flex items-center gap-1 font-extrabold text-violet-700 dark:text-violet-300"><Zap className="h-3.5 w-3.5" aria-hidden /> Shortcut</span><AstNodeRenderer nodes={AIResponseParser.parse(data.shortcut)} /></div>}
+        {data.shortcut && <div className="rounded-xl bg-[var(--surface-secondary)]0/10 p-2.5"><span className="mb-0.5 flex items-center gap-1 font-extrabold text-[var(--rx-acc)]"><Zap className="h-3.5 w-3.5" aria-hidden /> Shortcut</span><AstNodeRenderer nodes={AIResponseParser.parse(data.shortcut)} /></div>}
       </div>
     </motion.div>
   );

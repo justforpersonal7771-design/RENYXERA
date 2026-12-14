@@ -673,3 +673,4 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Was:** blue-pink gradient header with drifting glows, purple syllabus line, orange marks line, purple checkboxes and badges, rounded-3xl card: off our system.
 - **Now:** paper header with an ink rule, flat square card, marks line forest with a soft fill, syllabus line grey, ink rank badges, forest ticks and bars. Same behaviour (drag the curve, presets, set, launch). Checked at 1440 and 390, light.
 - **Code:** components/layout/goal-slider-panel.tsx. **Not checked:** dark mode, in production build.
+- **Step 3 (same day):** AI Tutor page: leftover indigo/violet (user bubble, step badges, shortcut box, buttons) moved to ink and forest. AI Mentor desk already used the app palette, nothing changed there.
