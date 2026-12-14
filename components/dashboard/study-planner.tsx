@@ -35,7 +35,7 @@ export function StudyPlanner() {
     description: "",
     category: "Study",
     date: toLocalDateStr(),
-    color: "#6366f1",
+    color: "#0f6b4a",
     priority: "Medium",
     completed: false,
     studyType: "Study",
@@ -74,7 +74,7 @@ export function StudyPlanner() {
       description: newEvent.description || "",
       category: newEvent.category || "Study",
       date: newEvent.date || selectedDateStr,
-      color: newEvent.color || "#6366f1",
+      color: newEvent.color || "#0f6b4a",
       priority: newEvent.priority || "Medium",
       completed: false,
       studyType: newEvent.studyType || "Study",
@@ -103,7 +103,7 @@ export function StudyPlanner() {
       description: "",
       category: "Study",
       date: selectedDateStr,
-      color: "#6366f1",
+      color: "#0f6b4a",
       priority: "Medium",
       completed: false,
       studyType: "Study",
@@ -266,7 +266,7 @@ export function StudyPlanner() {
   // Status badge colors
   const statusColors = {
     Pending: "bg-slate-500/10 text-slate-500 border-slate-500/20",
-    "In Progress": "bg-indigo-500/10 text-indigo-500 border-indigo-500/20",
+    "In Progress": "bg-[var(--surface-secondary)] text-[var(--rx-acc)] border-[var(--border)]",
     Completed: "bg-emerald-500/10 text-emerald-500 border-emerald-500/20",
     Skipped: "bg-gray-400/10 text-gray-500 border-gray-400/20 dashed",
     Cancelled: "bg-rose-500/10 text-rose-500 border-rose-500/20 line-through"
@@ -276,14 +276,14 @@ export function StudyPlanner() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
       
       {/* Left Column: Visual study calendar planner dashboard */}
-      <div className="lg:col-span-8 card-glass rounded-3xl p-5 md:p-6 shadow-sm flex flex-col h-[560px] overflow-hidden">
+      <div className="lg:col-span-8 border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] p-5 md:p-6 flex flex-col h-[560px] overflow-hidden">
         
         {/* Planner Header controls */}
         <div className="flex-none flex flex-col sm:flex-row gap-4 justify-between sm:items-center border-b border-[var(--border-subtle)] pb-4 mb-4">
           <div className="flex items-center gap-3">
             <h3 className="font-extrabold text-xs tracking-normal text-[var(--text-primary)] flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-indigo-500" />
-              <span>Study schedule engine</span>
+              <Calendar className="w-4 h-4 text-[var(--rx-acc)]" />
+              <span>Schedule</span>
             </h3>
             
             <div className="flex bg-[var(--surface-secondary)] border border-[var(--border-subtle)] rounded-xl p-0.5 text-xs font-bold tracking-normal">
@@ -355,11 +355,11 @@ export function StudyPlanner() {
                       onClick={() => setSelectedDateStr(dateStr)}
                       className={`relative flex flex-col justify-between p-2 rounded-2xl text-left border transition-all cursor-pointer ${
                         isSelected 
-                          ? "border-indigo-500 bg-indigo-500/[0.03] ring-1 ring-indigo-500" 
+                          ? "border-[var(--border)] bg-[var(--surface-secondary)] ring-1 ring-[var(--rx-acc)]" 
                           : "border-[var(--border-subtle)] bg-[var(--surface)] hover:bg-[var(--surface-secondary)]"
                       } ${!slot.isCurrentMonth ? "opacity-35" : ""}`}
                     >
-                      <span className={`text-[10px] font-black font-num w-5 h-5 rounded-full flex items-center justify-center ${isToday ? 'bg-indigo-600 text-white' : 'text-[var(--text-secondary)]'}`}>
+                      <span className={`text-[10px] font-black font-num w-5 h-5 rounded-full flex items-center justify-center ${isToday ? 'bg-[var(--rx-acc)] text-white' : 'text-[var(--text-secondary)]'}`}>
                         {slot.date.getDate()}
                       </span>
                       
@@ -369,7 +369,7 @@ export function StudyPlanner() {
                             <span 
                               key={e.id} 
                               className="w-1.5 h-1.5 rounded-full"
-                              style={{ backgroundColor: e.color || "#6366f1" }}
+                              style={{ backgroundColor: e.color || "#0f6b4a" }}
                             />
                           ))}
                           {dayEvents.length > 3 && (
@@ -397,7 +397,7 @@ export function StudyPlanner() {
                     key={dateStr + idx}
                     className={`flex flex-col rounded-2xl border p-3 h-full overflow-hidden transition-all ${
                       isSelected 
-                        ? "border-indigo-500 bg-indigo-500/[0.02]" 
+                        ? "border-[var(--border)] bg-[var(--surface-secondary)]" 
                         : "border-[var(--border-subtle)] bg-[var(--surface-secondary)]/30"
                     }`}
                   >
@@ -408,7 +408,7 @@ export function StudyPlanner() {
                       <p className="text-xs font-black text-[var(--text-muted)] tracking-normal">
                         {day.toLocaleDateString(undefined, { weekday: "short" })}
                       </p>
-                      <p className={`text-base font-black font-num mt-0.5 w-6 h-6 rounded-full flex items-center justify-center ${isToday ? 'bg-indigo-600 text-white' : 'text-[var(--text-primary)]'}`}>
+                      <p className={`text-base font-black font-num mt-0.5 w-6 h-6 rounded-full flex items-center justify-center ${isToday ? 'bg-[var(--rx-acc)] text-white' : 'text-[var(--text-primary)]'}`}>
                         {day.getDate()}
                       </p>
                     </button>
@@ -419,7 +419,7 @@ export function StudyPlanner() {
                           key={e.id}
                           onClick={() => setSelectedDateStr(dateStr)}
                           className="p-2 border rounded-xl text-[10px] font-bold leading-normal truncate cursor-pointer shadow-sm bg-[var(--surface)] hover:scale-[1.02] transition-transform"
-                          style={{ borderLeft: `3px solid ${e.color || '#6366f1'}` }}
+                          style={{ borderLeft: `3px solid ${e.color || '#0f6b4a'}` }}
                         >
                           {e.title}
                         </div>
@@ -443,7 +443,7 @@ export function StudyPlanner() {
                       className="p-4 bg-[var(--surface-secondary)] border border-[var(--border-subtle)] rounded-2xl flex items-center justify-between gap-4"
                     >
                       <div className="flex items-center gap-4">
-                        <div className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: e.color || '#6366f1' }} />
+                        <div className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: e.color || '#0f6b4a' }} />
                         <div>
                           <h4 className={`font-bold text-sm text-[var(--text-primary)] ${e.completed ? 'line-through opacity-40' : ''}`}>
                             {e.title}
@@ -457,10 +457,10 @@ export function StudyPlanner() {
                       <div className="flex items-center gap-2">
                         <button 
                           onClick={() => handleLaunchEvent(e)}
-                          className="p-2 hover:bg-[var(--surface-elevated)] border border-[var(--border)] rounded-xl text-indigo-500 transition-colors cursor-pointer"
+                          className="p-2 hover:bg-[var(--surface-elevated)] border border-[var(--border)] rounded-xl text-[var(--rx-acc)] transition-colors cursor-pointer"
                           title="Quick Launch Test Engine"
                         >
-                          <Play className="w-3.5 h-3.5 fill-indigo-500 stroke-none" />
+                          <Play className="w-3.5 h-3.5 fill-[var(--rx-acc)] stroke-none" />
                         </button>
                       </div>
                     </div>
@@ -473,7 +473,7 @@ export function StudyPlanner() {
       </div>
 
       {/* Right Column: High Fidelity Planner widgets / Details Sidebar */}
-      <div className="lg:col-span-4 card-glass rounded-3xl p-5 shadow-sm flex flex-col h-[560px] overflow-hidden divide-y divide-[var(--border)]">
+      <div className="lg:col-span-4 border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] p-5 flex flex-col h-[560px] overflow-hidden divide-y divide-[var(--border)]">
         
         {/* Schedule preview header */}
         <div className="flex-none pb-4">
@@ -481,7 +481,7 @@ export function StudyPlanner() {
             <h4 className="font-extrabold text-xs tracking-normal text-[var(--text-muted)]">
               Tasks: {new Date(selectedDateStr + "T00:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" })}
             </h4>
-            <span className="text-xs font-black text-indigo-600 dark:text-indigo-400 tracking-normal font-num">
+            <span className="text-xs font-black text-[var(--rx-acc)] tracking-normal font-num">
               {selectedDayEvents.length} Scheduled
             </span>
           </div>
@@ -510,7 +510,7 @@ export function StudyPlanner() {
                   setDragOverEventId(null);
                 }}
                 className={`p-4 bg-[var(--surface-secondary)] border border-[var(--border-subtle)] rounded-2xl flex flex-col justify-between gap-3 shadow-sm hover:border-[var(--border)] transition-colors group relative cursor-grab active:cursor-grabbing ${
-                  dragOverEventId === e.id && draggedEventId !== e.id ? "ring-2 ring-indigo-500" : ""
+                  dragOverEventId === e.id && draggedEventId !== e.id ? "ring-2 ring-[var(--rx-acc)]" : ""
                 } ${draggedEventId === e.id ? "opacity-40" : ""}`}
               >
                 <div className="flex justify-between items-start">
@@ -577,10 +577,10 @@ export function StudyPlanner() {
                     {/* Launch Engine */}
                     <button
                       onClick={() => handleLaunchEvent(e)}
-                      className="p-1 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 border border-indigo-200/50 rounded-lg text-indigo-500 transition-colors cursor-pointer"
+                      className="p-1 hover:bg-[var(--surface-secondary)] border border-[var(--border)] rounded-lg text-[var(--rx-acc)] transition-colors cursor-pointer"
                       title="Launch Study Target"
                     >
-                      <Play className="w-3 h-3 fill-indigo-500 stroke-none" />
+                      <Play className="w-3 h-3 fill-[var(--rx-acc)] stroke-none" />
                     </button>
                   </div>
                 </div>
@@ -598,7 +598,7 @@ export function StudyPlanner() {
               <span>Overdue</span>
             </div>
             <div className="bg-[var(--surface-secondary)] border border-[var(--border-subtle)] p-2 rounded-xl">
-              <span className="block text-indigo-500 text-sm font-black font-num">{stats.pendingToday}</span>
+              <span className="block text-[var(--rx-acc)] text-sm font-black font-num">{stats.pendingToday}</span>
               <span>Pending today</span>
             </div>
             <div className="bg-[var(--surface-secondary)] border border-[var(--border-subtle)] p-2 rounded-xl">
@@ -641,7 +641,7 @@ export function StudyPlanner() {
                     placeholder="e.g. Revision: Algorithms & Data Structs"
                     value={newEvent.title}
                     onChange={e => setNewEvent({ ...newEvent, title: e.target.value })}
-                    className="w-full p-3 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-sm rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                    className="w-full p-3 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-sm rounded-xl focus:ring-2 focus:ring-[var(--rx-acc)] focus:border-transparent outline-none"
                   />
                 </div>
 
@@ -817,7 +817,7 @@ export function StudyPlanner() {
                     placeholder="Provide additional study notes or checklist..."
                     value={newEvent.notes}
                     onChange={e => setNewEvent({ ...newEvent, notes: e.target.value })}
-                    className="w-full p-3 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-sm rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none resize-none h-16"
+                    className="w-full p-3 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-sm rounded-xl focus:ring-2 focus:ring-[var(--rx-acc)] focus:border-transparent outline-none resize-none h-16"
                   />
                 </div>
 
@@ -838,7 +838,7 @@ export function StudyPlanner() {
                           timeRangeType: enabled && newEvent.timeRangeType === "date_only" ? "start_time" : newEvent.timeRangeType,
                         });
                       }}
-                      className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
+                      className="w-4 h-4 rounded text-[var(--rx-acc)] focus:ring-[var(--rx-acc)]"
                     />
                     <label htmlFor="reminderToggle" className="text-xs font-black tracking-normal text-[var(--text-secondary)] cursor-pointer">
                       Enable Reminder {newEvent.reminderToggle && newEvent.startTime ? `@ ${formatTime12h(newEvent.startTime)}` : ""}
@@ -855,7 +855,7 @@ export function StudyPlanner() {
                     </button>
                     <button 
                       type="submit"
-                      className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold tracking-normal rounded-xl transition-colors cursor-pointer shadow-lg shadow-indigo-500/10"
+                      className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold tracking-normal rounded-xl transition-colors cursor-pointer shadow-lg shadow-none"
                     >
                       Add Event
                     </button>

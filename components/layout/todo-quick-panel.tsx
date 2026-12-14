@@ -100,7 +100,7 @@ export function TodoQuickPanel() {
               onClick={handleAdd}
               disabled={!text.trim()}
               aria-label="Add task"
-              className="w-9 h-9 flex items-center justify-center bg-gradient-to-br from-indigo-500 to-violet-600 text-white rounded-xl shadow-md shadow-violet-500/30 disabled:opacity-40 disabled:shadow-none transition cursor-pointer shrink-0"
+              className="w-9 h-9 flex items-center justify-center bg-[var(--rx-acc)] text-white rounded-xl  disabled:opacity-40 disabled:shadow-none transition cursor-pointer shrink-0"
             >
               <Plus className="w-4 h-4" />
             </motion.button>
@@ -142,7 +142,7 @@ export function TodoQuickPanel() {
             </motion.div>
           ) : visible.length === 0 ? (
             <div className="py-8 text-center">
-              <span className="inline-flex w-11 h-11 rounded-2xl bg-violet-500/10 text-violet-500 items-center justify-center mb-2"><Sparkles className="w-5 h-5" /></span>
+              <span className="inline-flex w-11 h-11 rounded-2xl bg-[var(--surface-secondary)] text-[var(--rx-acc)] items-center justify-center mb-2"><Sparkles className="w-5 h-5" /></span>
               <p className="text-xs font-semibold text-[var(--text-primary)]">{filter === "done" ? "Nothing finished yet" : "Nothing on your list yet"}</p>
               <p className="text-[11px] text-[var(--text-muted)]">Quick tasks with no due date live here.</p>
             </div>
@@ -168,7 +168,7 @@ export function TodoQuickPanel() {
                       setDragOverId(null);
                     }}
                     className={`relative pl-3 pr-2 py-2.5 flex items-center gap-2.5 rounded-xl border transition-colors group overflow-hidden ${
-                      dragOverId === item.id && draggedId !== item.id ? "border-violet-400/60 bg-violet-500/10" : "border-transparent hover:border-[var(--border)] hover:bg-[var(--surface-secondary)]/60"
+                      dragOverId === item.id && draggedId !== item.id ? "border-[var(--border)] bg-[var(--surface-secondary)]" : "border-transparent hover:border-[var(--border)] hover:bg-[var(--surface-secondary)]/60"
                     } ${draggedId === item.id ? "opacity-40" : ""}`}
                   >
                     <span className={`absolute left-0 top-2 bottom-2 w-1 rounded-full bg-gradient-to-b ${PRIORITY[item.priority].bar} ${item.completed ? "opacity-30" : ""}`} />

@@ -143,7 +143,7 @@ export function PlanInsights() {
     <div className="grid gap-5 lg:grid-cols-2">
       <section className={card}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)]"><Gauge className="h-4 w-4 text-violet-500" aria-hidden /> How your plan is going</h2>
+          <h2 className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)]"><Gauge className="h-4 w-4 text-[var(--rx-acc)]" aria-hidden /> How your plan is going</h2>
           {pro ? <span className={`rounded-full px-2.5 py-1 text-xs font-black tracking-normal ${h.cls}`}>{h.label}</span> : (
             <button type="button" onClick={() => lock("The on-track check")} className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-1 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300"><Lock className="h-3 w-3" aria-hidden /> Topper: on-track check</button>
           )}
@@ -164,7 +164,7 @@ export function PlanInsights() {
       </section>
 
       <section className={card}>
-        <h2 className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)]"><CalendarDays className="h-4 w-4 text-violet-500" aria-hidden /> Tools</h2>
+        <h2 className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)]"><CalendarDays className="h-4 w-4 text-[var(--rx-acc)]" aria-hidden /> Tools</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" onClick={exportIcs} className={btn}><Download className="h-4 w-4" /> Add to Google / Apple Calendar</button>
           <button type="button" onClick={printPlan} className={btn}><Download className="h-4 w-4" /> Print plan</button>
@@ -173,7 +173,7 @@ export function PlanInsights() {
             : <button type="button" onClick={() => lock("Re-planning around your weak topics")} className={btn}><Lock className="h-4 w-4 text-amber-500" /> Re-plan around weak topics · Topper</button>}
         </div>
         <label className="mt-4 flex items-center gap-2 text-sm text-[var(--text-primary)] cursor-pointer">
-          <input type="checkbox" checked={reviewsOn} onChange={(e) => { setReviewsOn(e.target.checked); try { localStorage.setItem(REVIEWS_OFF_KEY, e.target.checked ? "0" : "1"); } catch { /* ignore */ } }} className="h-4 w-4 accent-violet-600" />
+          <input type="checkbox" checked={reviewsOn} onChange={(e) => { setReviewsOn(e.target.checked); try { localStorage.setItem(REVIEWS_OFF_KEY, e.target.checked ? "0" : "1"); } catch { /* ignore */ } }} className="h-4 w-4 accent-[var(--rx-acc)]" />
           Add short review reminders 1, 3, 7 and 14 days after I finish a topic
         </label>
         <p className="mt-2 text-xs text-[var(--text-muted)]">The calendar file works with Google, Apple and Outlook. Each timed block gets a 10-minute alert.</p>
@@ -187,7 +187,7 @@ export function PlanInsights() {
         ) : !opts ? <p className="mt-2 text-sm text-[var(--text-secondary)]">Make a plan first, then compare changes here.</p> : (
           <>
             <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <div><p className="mb-1.5 text-xs font-bold text-[var(--text-secondary)]">Minutes more (or less) per study day: <b className="font-num">{extra > 0 ? "+" : ""}{extra}</b></p><input type="range" min={-60} max={180} step={15} value={extra} onChange={(e) => setExtra(Number(e.target.value))} className="w-full accent-violet-600" aria-label="Minutes more or less per study day" /></div>
+              <div><p className="mb-1.5 text-xs font-bold text-[var(--text-secondary)]">Minutes more (or less) per study day: <b className="font-num">{extra > 0 ? "+" : ""}{extra}</b></p><input type="range" min={-60} max={180} step={15} value={extra} onChange={(e) => setExtra(Number(e.target.value))} className="w-full accent-[var(--rx-acc)]" aria-label="Minutes more or less per study day" /></div>
               <div><p className="mb-1.5 text-xs font-bold text-[var(--text-secondary)]">Plan until</p><DatePicker value={examShift ?? opts.examDate} onChange={(v) => setExamShift(v === opts.examDate ? null : v)} min={today} /></div>
             </div>
             {whatIf && (
@@ -199,7 +199,7 @@ export function PlanInsights() {
                   ))}
                 </tbody></table></div>
             )}
-            <button type="button" onClick={applyWhatIf} disabled={busy === "whatif" || (extra === 0 && examShift === null)} className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer">{busy === "whatif" ? <><Loader2 className="h-4 w-4 animate-spin" /> Applying…</> : "Use this plan instead"}</button>
+            <button type="button" onClick={applyWhatIf} disabled={busy === "whatif" || (extra === 0 && examShift === null)} className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer">{busy === "whatif" ? <><Loader2 className="h-4 w-4 animate-spin" /> Applying…</> : "Use this plan instead"}</button>
             <p className="mt-2 text-xs text-[var(--text-muted)]">Using it replaces the blocks you haven&apos;t done yet. Finished blocks stay.</p>
           </>
         )}

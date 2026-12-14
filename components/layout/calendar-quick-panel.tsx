@@ -95,7 +95,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
       description: "",
       category: quickType === "Revision" ? "Revision" : quickType === "Mock Test" ? "Mock Test" : "Study",
       date: todayStr,
-      color: "#6366f1",
+      color: "#0f6b4a",
       priority: "Medium",
       completed: false,
       studyType: quickType,
@@ -213,7 +213,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
             onClick={() => setEditingExamDate(true)}
             className={`text-[10px] font-black font-num px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
               daysToExam === null
-                ? "text-[var(--text-primary)] hover:text-indigo-500"
+                ? "text-[var(--text-primary)] hover:text-[var(--rx-acc)]"
                 : daysToExam < 0
                 ? "bg-[var(--surface-secondary)] text-[var(--text-muted)]"
                 : daysToExam <= 14
@@ -235,7 +235,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
             <motion.span
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="inline-flex w-11 h-11 rounded-2xl bg-violet-500/10 text-violet-500 items-center justify-center mb-2"
+              className="inline-flex w-11 h-11 rounded-2xl bg-[var(--surface-secondary)] text-[var(--rx-acc)] items-center justify-center mb-2"
             >
               <Sparkles className="w-5 h-5" />
             </motion.span>
@@ -258,7 +258,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
                     e.studyType === "Revision" ? "bg-purple-500" :
                     e.studyType === "Mock Test" ? "bg-rose-500" :
                     e.studyType === "Mistakes" ? "bg-amber-500" :
-                    e.studyType === "Bookmarks" ? "bg-blue-500" : "bg-indigo-500"
+                    e.studyType === "Bookmarks" ? "bg-blue-500" : "bg-[var(--rx-acc)]"
                   }`}
                 />
                 <motion.button
@@ -287,7 +287,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
                 </div>
                 <button
                   onClick={() => handleLaunch(e)}
-                  className="w-7 h-7 flex items-center justify-center opacity-100 sm:opacity-0 group-hover:opacity-100 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-lg text-white shadow-md shadow-violet-500/30 transition-all hover:scale-110 cursor-pointer shrink-0"
+                  className="w-7 h-7 flex items-center justify-center opacity-100 sm:opacity-0 group-hover:opacity-100 bg-[var(--rx-acc)] rounded-lg text-white  transition-all hover:scale-110 cursor-pointer shrink-0"
                   title="Start this now"
                   aria-label={`Start ${e.title}`}
                 >
@@ -318,7 +318,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
                 value={quickTitle}
                 onChange={e => setQuickTitle(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter") handleQuickAdd(); if (e.key === "Escape") setIsAdding(false); }}
-                className="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--text-primary)] rounded-lg outline-none focus:border-indigo-500 transition-colors"
+                className="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border)] transition-colors"
               />
               <div className="flex items-center gap-2">
                 <div className="flex-1">
@@ -331,7 +331,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
                 </div>
                 <button
                   onClick={handleQuickAdd}
-                  className="px-3.5 py-1.5 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-[11px] font-semibold rounded-lg shadow-md shadow-violet-500/25 transition hover:brightness-110 cursor-pointer"
+                  className="px-3.5 py-1.5 bg-indigo-600 text-white text-[11px] font-semibold rounded-lg  transition hover:brightness-110 cursor-pointer"
                 >
                   Add
                 </button>
@@ -347,7 +347,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
             <button
               key="trigger"
               onClick={() => setIsAdding(true)}
-              className="group w-full flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:text-violet-600 dark:hover:text-violet-300 border border-dashed border-[var(--border)] hover:border-violet-500/50 hover:bg-violet-500/5 rounded-xl transition-colors cursor-pointer"
+              className="group w-full flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--rx-acc)] dark:hover:text-[var(--rx-acc)] border border-dashed border-[var(--border)] hover:border-[var(--border)] hover:bg-[var(--surface-secondary)] rounded-xl transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 transition-transform group-hover:rotate-90" /> Add a task for today
             </button>
@@ -359,7 +359,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
       {(overdueCount > 0 || upcomingCount > 0) && (
         <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--surface)] rounded-b-2xl overflow-hidden flex items-center justify-center gap-2 text-[11px] font-semibold">
           {overdueCount > 0 && <span className="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400"><span className="font-num">{overdueCount}</span> overdue</span>}
-          {upcomingCount > 0 && <span className="px-2.5 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-300"><span className="font-num">{upcomingCount}</span> in the next 7 days</span>}
+          {upcomingCount > 0 && <span className="px-2.5 py-1 rounded-full bg-[var(--surface-secondary)] text-[var(--rx-acc)]"><span className="font-num">{upcomingCount}</span> in the next 7 days</span>}
         </div>
       )}
         </>

@@ -23,7 +23,7 @@ export function WindowsEditor({ value, onChange }: { value: Win[]; onChange: (w:
           <button type="button" aria-label="Remove this time" onClick={() => onChange(value.filter((_, k) => k !== i))} className="grid h-7 w-7 place-items-center rounded-lg text-[var(--text-muted)] hover:bg-rose-500/10 hover:text-rose-500 cursor-pointer"><X className="h-3.5 w-3.5" /></button>
         </div>
       ))}
-      <button type="button" onClick={() => { const last = value[value.length - 1]; const start = last ? addHours(last.end, 1) : "18:00"; onChange([...value, { start, end: addHours(start, 1) }]); }} className="inline-flex h-8 items-center gap-1 rounded-lg border border-dashed border-[var(--border)] px-2.5 text-xs font-bold text-violet-600 dark:text-violet-400 hover:bg-violet-500/5 cursor-pointer"><Plus className="h-3.5 w-3.5" /> Add a time</button>
+      <button type="button" onClick={() => { const last = value[value.length - 1]; const start = last ? addHours(last.end, 1) : "18:00"; onChange([...value, { start, end: addHours(start, 1) }]); }} className="inline-flex h-8 items-center gap-1 rounded-lg border border-dashed border-[var(--border)] px-2.5 text-xs font-bold text-[var(--rx-acc)] hover:bg-violet-500/5 cursor-pointer"><Plus className="h-3.5 w-3.5" /> Add a time</button>
     </div>
   );
 }
@@ -81,7 +81,7 @@ export function DayOverridesEditor({ value, onChange, min }: { value: Availabili
           </div>
         </div>
       ))}
-      <button type="button" onClick={addDate} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] px-3 text-xs font-bold text-violet-600 dark:text-violet-400 hover:bg-violet-500/5 cursor-pointer"><Plus className="h-3.5 w-3.5" /> Change a specific day</button>
+      <button type="button" onClick={addDate} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] px-3 text-xs font-bold text-[var(--rx-acc)] hover:bg-violet-500/5 cursor-pointer"><Plus className="h-3.5 w-3.5" /> Change a specific day</button>
     </div>
   );
 }

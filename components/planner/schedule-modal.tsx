@@ -81,7 +81,7 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
 
   if (!open || typeof document === "undefined") return null;
   const tick = (label: string, v: boolean, set: (b: boolean) => void) => (
-    <label className="flex items-center gap-2 text-sm text-[var(--text-primary)] cursor-pointer"><input type="checkbox" checked={v} onChange={(e) => set(e.target.checked)} className="h-4 w-4 accent-violet-600" />{label}</label>
+    <label className="flex items-center gap-2 text-sm text-[var(--text-primary)] cursor-pointer"><input type="checkbox" checked={v} onChange={(e) => set(e.target.checked)} className="h-4 w-4 accent-[var(--rx-acc)]" />{label}</label>
   );
   const hrs = Math.round((result.minutes / 60) * 10) / 10;
 
@@ -97,13 +97,13 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
             <p className="mt-1 text-sm text-[var(--text-secondary)]">{done} study blocks for {branchLabel} until {examDate}. Tick them off as you go. You can remove this plan or change any day under <b>My plans</b> in the Study Planner.</p>
             {tgNote && <p className="mt-2 text-sm font-semibold text-sky-600 dark:text-sky-400">{tgNote}</p>}
             <div className="mt-5 flex justify-center gap-2">
-              <Link href="/calendar" className="inline-flex h-10 items-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 text-sm font-bold text-white">Open study planner</Link>
+              <Link href="/calendar" className="inline-flex h-10 items-center rounded-xl bg-indigo-600 px-5 text-sm font-bold text-white">Open study planner</Link>
               <button type="button" onClick={onClose} className="h-10 rounded-xl border border-[var(--border)] px-5 text-sm font-semibold text-[var(--text-primary)] cursor-pointer">Done</button>
             </div>
           </div>
         ) : (
           <>
-            <p className="inline-flex items-center gap-1.5 text-xs font-black tracking-normal text-violet-600 dark:text-violet-400"><CalendarPlus className="h-3.5 w-3.5" /> Before we add it</p>
+            <p className="inline-flex items-center gap-1.5 text-xs font-black tracking-normal text-[var(--rx-acc)]"><CalendarPlus className="h-3.5 w-3.5" /> Before we add it</p>
             <h2 className="mt-1 text-xl font-extrabold text-[var(--text-primary)]">When can you study?</h2>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">Tell us your free times, as many a day as you like. Nothing is added until you confirm, and the summary updates as you go.</p>
 
@@ -157,7 +157,7 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
             <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button type="button" onClick={onClose} className="h-10 rounded-xl border border-[var(--border)] px-5 text-sm font-semibold text-[var(--text-primary)] cursor-pointer">Not now</button>
               {paid ? (
-                <button type="button" onClick={create} disabled={busy || result.events.length === 0} className="inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer">
+                <button type="button" onClick={create} disabled={busy || result.events.length === 0} className="inline-flex h-10 items-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer">
                   {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Adding…</> : <>Add {result.events.length} blocks to my calendar</>}
                 </button>
               ) : (

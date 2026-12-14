@@ -662,3 +662,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Source:** gate2027.iitm.ac.in/examination_schedule (marked tentative). CS 6/6/7 Feb, EE 7 Feb, EC 13 Feb, ME 13 Feb, DA 14 Feb, CE 20 Feb.
 - **Fix:** `branchExamDate()` in lib/goals/goal-engine.ts; `examDateFor` uses the current branch (lib/goals/exam-year.ts), so the countdown, plan, calendar, mentor and Telegram text follow it. A date the learner sets themselves still wins. The year roll-over still uses the base date.
 - **Limit:** CS has three sets; we show the first (6 Feb). Dates are tentative and must be re-checked when IIT Madras updates.
+
+## L-111 · 14 Dec 2026 · Planner redesign, step 1 (Calendar page, planner cards, To-do and Calendar panels)
+- **Owner ask:** research and redesign Study planner, To-do, Calendar, Focus target, AI Mentor and Tutor.
+- **Research:** study-planner apps (Focusplan, YourStep, My Study Life, Todoist) bundle calendar + tasks + focus timer on one surface; the calendar is the main thing, quick capture is one tap, the timer must stay visible. Web results were vendor pages, so used only as pattern examples.
+- **Done (step 1):** /calendar now opens with a Swiss headline and three numbers (days to your branch paper day, blocks today, left this week), the calendar first, then "Your plans" (plan manager, insights) below instead of above. Indigo/violet/fuchsia gradients in the planner cards and the To-do and Calendar top-bar panels replaced with the forest accent; calendar card is flat with an ink top rule.
+- **Not done yet:** Focus target panel, AI Mentor chat, AI Tutor screens; to-do list layout itself; phone check of the panels; production build and push.
