@@ -772,3 +772,6 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] (owner) Check the live site: buttons, scrollbar hides when idle, Review screens scroll one step then the list, checkboxes (Revision "Mix subjects").
 - [ ] (me) GATE 2027 paper-wise dates (official, tentative) into the app per branch.
 - [ ] (me) Planner redesign: step 1 done (Calendar page, planner cards, To-do + Calendar panel colours, L-111); still to do: Focus target, AI Mentor, AI Tutor, To-do layout.
+- [x] (me) Planner redesign steps 1-3 (Calendar page, planner cards, To-do/Calendar panels, Focus target panel, AI Tutor colours) built, smoke passed, pushed (L-111, L-112).
+- [ ] (owner) Look at Calendar, Focus target, To-do panel, Tutor on the live site (phone + desktop, light + dark).
+- [ ] (me) Still to do: To-do panel layout, planner day panel empty state, dark-mode pass of Focus target, Mentor chat view check.
