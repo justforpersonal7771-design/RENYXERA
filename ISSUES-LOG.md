@@ -683,3 +683,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **To-do panel:** count is the headline with a flat progress bar, square add button, priority and filter as flat tabs, hairline rows with square checkbox, no gradients. Checked at 1440 and 390, light and dark.
 - **Also:** planner cards, plan manager, schedule modal and quick Calendar panel: rounded corners removed.
 - **Not checked:** Focus target with a goal rank set (Goal button and strip), Calendar quick panel on phone, production build (running next).
+
+## L-114 · 14 Dec 2026 · Planner day list
+- Day list beside the calendar: the date is the headline ("Monday / 14 Dec" and the block count); empty state says what to do and has an "Add a block" button (was a grey icon and "No planned tasks scheduled."). Checked at 1440, light. AI Mentor desk checked: already in the Swiss look, no change.

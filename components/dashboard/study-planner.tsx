@@ -475,24 +475,26 @@ export function StudyPlanner() {
       {/* Right Column: High Fidelity Planner widgets / Details Sidebar */}
       <div className="lg:col-span-4 border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] p-5 flex flex-col h-[560px] overflow-hidden divide-y divide-[var(--border)]">
         
-        {/* Schedule preview header */}
+        {/* Selected day: the date is the headline, the count sits beside it */}
         <div className="flex-none pb-4">
-          <div className="flex justify-between items-baseline">
-            <h4 className="font-extrabold text-xs tracking-normal text-[var(--text-muted)]">
-              Tasks: {new Date(selectedDateStr + "T00:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" })}
-            </h4>
-            <span className="text-xs font-black text-[var(--rx-acc)] tracking-normal font-num">
-              {selectedDayEvents.length} Scheduled
-            </span>
+          <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--text-secondary)]">
+            {new Date(selectedDateStr + "T00:00:00").toLocaleDateString(undefined, { weekday: "long" })}
+          </p>
+          <div className="mt-1 flex items-end justify-between gap-3">
+            <p className="font-num text-3xl font-black leading-none tracking-tight text-[var(--rx-ink)]">
+              {new Date(selectedDateStr + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" })}
+            </p>
+            <span className="text-xs font-bold text-[var(--rx-acc)]"><span className="font-num">{selectedDayEvents.length}</span> {selectedDayEvents.length === 1 ? "block" : "blocks"}</span>
           </div>
         </div>
 
         {/* Selected date events */}
         <div className="flex-1 overflow-y-auto py-4 pr-1 -mr-1 custom-scrollbar space-y-3">
           {selectedDayEvents.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center p-8 text-center text-[var(--text-secondary)]">
-              <CalendarRange className="w-10 h-10 mb-2 text-gray-300 dark:text-gray-700" />
-              <p className="text-xs font-semibold">No planned tasks scheduled.</p>
+            <div className="h-full flex flex-col items-start justify-center gap-3 px-1 text-[var(--text-secondary)]">
+              <p className="text-base font-extrabold text-[var(--text-primary)]">Nothing planned for this day.</p>
+              <p className="text-xs leading-relaxed">Add a block for a revision, a mock or a practice set, or let the planner place them for you from your free times.</p>
+              <button type="button" onClick={() => setIsAddOpen(true)} className="inline-flex h-9 cursor-pointer items-center gap-1.5 bg-[var(--rx-ink)] px-3 text-[11px] font-bold uppercase tracking-[.08em] text-[var(--rx-bg)] hover:bg-[var(--rx-acc)]"><Plus className="h-3.5 w-3.5" /> Add a block</button>
             </div>
           ) : (
             selectedDayEvents.map(e => (
