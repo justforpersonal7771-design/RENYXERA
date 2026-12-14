@@ -777,3 +777,5 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] (me) Still to do: To-do panel layout, planner day panel empty state, dark-mode pass of Focus target, Mentor chat view check.
 - [x] (me) Focus target + To-do redesigned square; study tools hide while a dialog is open; stepper square (L-113).
 - [ ] (owner) Open Focus target (desktop + phone, light + dark) and a study topic with the tools dock; confirm the tools no longer sit on top of it.
+- [x] (me) Home button effect on all filled buttons; calendar redesigned; one-scroll headline on all headline screens (L-115).
+- [ ] (owner) Check buttons in dialogs/panels, the new calendar (desktop + phone, light + dark), and the single scroll on Study, Test Centre, AI desk, Plans, Planner.

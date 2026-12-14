@@ -14,12 +14,15 @@ import { CalendarEvent } from "@/types/calendar.types";
 import { useRouter } from "next/navigation";
 import { toLocalDateStr, formatTime12h } from "@/lib/utils";
 import { useCalendarStore } from "@/store/use-calendar-store";
+import { useTargetYear } from "@/store/use-auth-store";
+import { examDateFor } from "@/lib/goals/exam-year";
 import { requestNotificationPermission } from "@/lib/notifications/reminder-scheduler";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
 import { DatePicker } from "@/components/ui/date-picker";
 
 export function StudyPlanner() {
   const router = useRouter();
+  const examDay = examDateFor(useTargetYear(), null); // this branch's paper day, marked on the grid
   const { events, loadEvents, addEvent, updateEvent, deleteEvent, reorderEvents } = useCalendarStore();
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const [viewType, setViewType] = useState<"month" | "week" | "day">("month");
@@ -276,59 +279,33 @@ export function StudyPlanner() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
       
       {/* Left Column: Visual study calendar planner dashboard */}
-      <div className="lg:col-span-8 border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] p-5 md:p-6 flex flex-col h-[560px] overflow-hidden">
+      <div className="lg:col-span-8 border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] p-5 md:p-6 flex flex-col h-[700px] overflow-hidden">
         
-        {/* Planner Header controls */}
-        <div className="flex-none flex flex-col sm:flex-row gap-4 justify-between sm:items-center border-b border-[var(--border-subtle)] pb-4 mb-4">
-          <div className="flex items-center gap-3">
-            <h3 className="font-extrabold text-xs tracking-normal text-[var(--text-primary)] flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[var(--rx-acc)]" />
-              <span>Schedule</span>
+        {/* Header: the month is the headline; controls are square and quiet */}
+        <div className="flex-none flex flex-col sm:flex-row gap-3 justify-between sm:items-end pb-4 mb-4 border-b border-[var(--border)]">
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--text-secondary)]">{viewType} view</p>
+            <h3 className="mt-1 text-3xl sm:text-4xl font-black leading-none tracking-tight text-[var(--rx-ink)]">
+              {currentDate.toLocaleDateString(undefined, { month: "long", year: "numeric", day: viewType === "day" ? "numeric" : undefined })}
             </h3>
-            
-            <div className="flex bg-[var(--surface-secondary)] border border-[var(--border-subtle)] rounded-none p-0.5 text-xs font-bold tracking-normal">
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div className="flex items-center gap-3" role="tablist" aria-label="Calendar view">
               {["month", "week", "day"].map((type) => (
-                <button 
-                  key={type}
-                  onClick={() => setViewType(type as any)}
-                  className={`px-3 py-1.5 rounded-none transition-all cursor-pointer ${viewType === type ? 'bg-[var(--surface)] shadow text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'}`}
-                >
+                <button key={type} role="tab" aria-selected={viewType === type} onClick={() => setViewType(type as any)}
+                  className={`h-8 cursor-pointer border-b-2 text-[11px] font-bold uppercase tracking-[.1em] ${viewType === type ? "border-[var(--rx-acc)] text-[var(--text-primary)]" : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"}`}>
                   {type}
                 </button>
               ))}
             </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button 
-              onClick={setToday}
-              className="px-3 py-1.5 text-xs font-bold tracking-normal bg-[var(--surface-secondary)] border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-none transition cursor-pointer"
-            >
-              Today
-            </button>
-            
-            <div className="flex items-center bg-[var(--surface-secondary)] border border-[var(--border-subtle)] rounded-none p-0.5">
-              <button onClick={() => changeMonth(-1)} className="p-1.5 hover:bg-[var(--surface)] rounded-none transition text-[var(--text-secondary)] cursor-pointer">
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <span className="px-3 text-xs font-bold text-[var(--text-primary)] min-w-[90px] text-center font-num">
-                {currentDate.toLocaleDateString(undefined, { 
-                  month: "short", 
-                  year: "numeric",
-                  day: viewType === "day" ? "numeric" : undefined
-                })}
-              </span>
-              <button onClick={() => changeMonth(1)} className="p-1.5 hover:bg-[var(--surface)] rounded-none transition text-[var(--text-secondary)] cursor-pointer">
-                <ChevronRight className="w-4 h-4" />
-              </button>
+            <div className="flex items-center">
+              <button onClick={() => changeMonth(-1)} aria-label="Previous" className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--rx-ink)] text-[var(--rx-ink)] hover:bg-[var(--rx-ink)] hover:text-[var(--rx-bg)]"><ChevronLeft className="w-4 h-4" /></button>
+              <button onClick={setToday} className="-ml-px inline-flex h-9 cursor-pointer items-center border border-[var(--rx-ink)] px-3 text-[11px] font-bold uppercase tracking-[.1em] text-[var(--rx-ink)] hover:bg-[var(--rx-ink)] hover:text-[var(--rx-bg)]">Today</button>
+              <button onClick={() => changeMonth(1)} aria-label="Next" className="-ml-px inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[var(--rx-ink)] text-[var(--rx-ink)] hover:bg-[var(--rx-ink)] hover:text-[var(--rx-bg)]"><ChevronRight className="w-4 h-4" /></button>
             </div>
-
-            <button 
-              onClick={() => setIsAddOpen(true)}
-              className="p-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-none transition cursor-pointer shadow-md"
-              title="Schedule Study Event"
-            >
-              <Plus className="w-4 h-4" />
+            <button onClick={() => setIsAddOpen(true)} title="Schedule a block" className="inline-flex h-9 cursor-pointer items-center gap-1.5 bg-[var(--rx-ink)] px-3 text-[11px] font-bold uppercase tracking-[.1em] text-[var(--rx-bg)]">
+              <Plus className="w-4 h-4" /> Add
             </button>
           </div>
         </div>
@@ -337,45 +314,45 @@ export function StudyPlanner() {
         <div className="flex-1 overflow-hidden">
           {viewType === "month" && (
             <div className="h-full flex flex-col">
-              <div className="grid grid-cols-7 text-center font-bold text-xs text-[var(--text-muted)] tracking-normal mb-2">
+              <div className="grid grid-cols-7 mb-1.5">
                 {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(day => (
-                  <div key={day}>{day}</div>
+                  <div key={day} className="px-2 text-[10px] font-bold uppercase tracking-[.16em] text-[var(--text-secondary)]">{day}</div>
                 ))}
               </div>
-              <div className="grid grid-cols-7 grid-rows-6 flex-1 gap-1.5">
+              <div className="grid grid-cols-7 grid-rows-[repeat(6,minmax(0,1fr))] flex-1 min-h-0 gap-px bg-[var(--border)] border border-[var(--border)]">
                 {monthDays.map((slot, idx) => {
                   const dateStr = toLocalDateStr(slot.date);
                   const dayEvents = events.filter(e => e.date === dateStr);
                   const isSelected = selectedDateStr === dateStr;
                   const isToday = todayStr === dateStr;
+                  const isExam = dateStr === examDay;
+                  const weekend = idx % 7 === 0 || idx % 7 === 6;
 
                   return (
                     <button
                       key={dateStr + idx}
                       onClick={() => setSelectedDateStr(dateStr)}
-                      className={`relative flex flex-col justify-between p-2 rounded-none text-left border transition-all cursor-pointer ${
-                        isSelected 
-                          ? "border-[var(--border)] bg-[var(--surface-secondary)] ring-1 ring-[var(--rx-acc)]" 
-                          : "border-[var(--border-subtle)] bg-[var(--surface)] hover:bg-[var(--surface-secondary)]"
-                      } ${!slot.isCurrentMonth ? "opacity-35" : ""}`}
+                      aria-label={`${slot.date.toDateString()}${dayEvents.length ? `, ${dayEvents.length} blocks` : ""}${isExam ? ", your paper day" : ""}`}
+                      aria-current={isToday ? "date" : undefined}
+                      className={`relative flex min-w-0 flex-col items-stretch gap-1 overflow-hidden p-1.5 sm:p-2 text-left cursor-pointer transition-colors ${
+                        isToday ? "bg-[var(--rx-ink)] text-[var(--rx-bg)]" : weekend && slot.isCurrentMonth ? "bg-[var(--surface-secondary)] hover:bg-[var(--surface)]" : "bg-[var(--surface)] hover:bg-[var(--surface-secondary)]"
+                      } ${isSelected ? "outline outline-2 -outline-offset-2 outline-[var(--rx-acc)] z-10" : ""} ${!slot.isCurrentMonth ? "[&>*]:opacity-40" : ""}`}
                     >
-                      <span className={`text-[10px] font-black font-num w-5 h-5 rounded-full flex items-center justify-center ${isToday ? 'bg-[var(--rx-acc)] text-white' : 'text-[var(--text-secondary)]'}`}>
-                        {slot.date.getDate()}
+                      <span className="flex items-start justify-between gap-1">
+                        <span className={`font-num text-xl sm:text-2xl font-black leading-none tracking-tight ${isToday ? "text-[var(--rx-bg)]" : "text-[var(--text-primary)]"}`}>{slot.date.getDate()}</span>
+                        {isExam && <span className="bg-[var(--rx-acc)] px-1 py-0.5 text-[8px] font-bold uppercase leading-none tracking-[.1em] text-white">Paper</span>}
                       </span>
-                      
+
                       {dayEvents.length > 0 && (
-                        <div className="flex gap-1 mt-auto flex-wrap max-h-[14px] overflow-hidden">
-                          {dayEvents.slice(0, 3).map(e => (
-                            <span 
-                              key={e.id} 
-                              className="w-1.5 h-1.5 rounded-full"
-                              style={{ backgroundColor: e.color || "#0f6b4a" }}
-                            />
+                        <span className="mt-auto flex min-w-0 flex-col gap-0.5">
+                          {dayEvents.slice(0, 2).map(e => (
+                            <span key={e.id} className={`hidden sm:block truncate border-l-[3px] pl-1 text-[10px] font-semibold leading-tight ${e.completed ? "line-through opacity-60" : ""} ${isToday ? "text-[var(--rx-bg)]" : "text-[var(--text-primary)]"}`} style={{ borderColor: e.color || "#0f6b4a" }}>{e.title}</span>
                           ))}
-                          {dayEvents.length > 3 && (
-                            <span className="text-[7px] font-bold text-[var(--text-muted)] leading-none font-num">+{dayEvents.length - 3}</span>
-                          )}
-                        </div>
+                          <span className="flex items-center gap-1">
+                            <span className="flex gap-0.5 sm:hidden">{dayEvents.slice(0, 3).map(e => <span key={e.id} className="h-1.5 w-1.5" style={{ backgroundColor: e.color || "#0f6b4a" }} />)}</span>
+                            {dayEvents.length > 2 && <span className={`hidden sm:inline text-[10px] font-bold font-num ${isToday ? "text-[var(--rx-bg)]" : "text-[var(--text-secondary)]"}`}>+{dayEvents.length - 2} more</span>}
+                          </span>
+                        </span>
                       )}
                     </button>
                   );
@@ -408,7 +385,7 @@ export function StudyPlanner() {
                       <p className="text-xs font-black text-[var(--text-muted)] tracking-normal">
                         {day.toLocaleDateString(undefined, { weekday: "short" })}
                       </p>
-                      <p className={`text-base font-black font-num mt-0.5 w-6 h-6 rounded-full flex items-center justify-center ${isToday ? 'bg-[var(--rx-acc)] text-white' : 'text-[var(--text-primary)]'}`}>
+                      <p className={`text-2xl font-black font-num mt-0.5 leading-none ${isToday ? 'text-[var(--rx-acc)]' : 'text-[var(--text-primary)]'}`}>
                         {day.getDate()}
                       </p>
                     </button>
@@ -473,7 +450,7 @@ export function StudyPlanner() {
       </div>
 
       {/* Right Column: High Fidelity Planner widgets / Details Sidebar */}
-      <div className="lg:col-span-4 border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] p-5 flex flex-col h-[560px] overflow-hidden divide-y divide-[var(--border)]">
+      <div className="lg:col-span-4 border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] p-5 flex flex-col h-[700px] overflow-hidden divide-y divide-[var(--border)]">
         
         {/* Selected day: the date is the headline, the count sits beside it */}
         <div className="flex-none pb-4">

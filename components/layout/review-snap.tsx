@@ -1,9 +1,10 @@
 "use client";
 
 /**
- * Review screens (Mistakes, Bookmarks, Notes, Revision), desktop mouse only: the big headline is one "page" and the workspace under it is the next,
- * so one wheel turn moves the headline out and pins the workspace to the screen (and one turn back up brings it back). Inside the workspace the
- * wheel scrolls the list under the pointer as usual; only when that list is at its edge does the page move. Phones and touch keep normal scrolling.
+ * Every screen that opens with the big editorial headline (Review, Test Centre, Study, AI desk, Analytics, Planner, Pricing), desktop mouse only:
+ * the headline is one "page" and the workspace under it is the next, so one wheel turn moves the headline out (and one turn back up brings it back).
+ * Where the screen has a pinned workspace (.rv-stage, the Review screens) the workspace fills the screen. Inside the workspace the wheel scrolls the
+ * list under the pointer as usual; only when that list is at its edge does the page move. Phones and touch keep normal scrolling.
  */
 import { useEffect } from "react";
 
@@ -14,8 +15,14 @@ export function ReviewSnap() {
     if (!sc) return;
     let lock = 0;
     const stageTop = () => {
+      const base = sc.getBoundingClientRect().top;
       const s = sc.querySelector(".rv-stage");
-      return s ? s.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop : 0;
+      if (s) return s.getBoundingClientRect().top - base + sc.scrollTop;
+      const h = sc.querySelector(".ed-head");
+      if (!h) return 0;
+      const r = h.getBoundingClientRect();
+      if (r.top - base + sc.scrollTop > 220) return 0; // not a page-opening headline
+      return Math.round(r.bottom - base + sc.scrollTop);
     };
     // Can something under the pointer still scroll in this direction?
     const innerCan = (start: EventTarget | null, dir: number) => {
@@ -35,7 +42,7 @@ export function ReviewSnap() {
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || Math.abs(e.deltaY) < 4) return;
       const top = stageTop();
-      if (top <= 0) return;
+      if (top <= 0 || sc.scrollHeight - sc.clientHeight < top - 4) return; // nothing to snap to (the page is shorter than the headline)
       if (performance.now() < lock) { e.preventDefault(); e.stopImmediatePropagation(); return; } // swallow the trackpad's tail while it settles
       const dir = e.deltaY > 0 ? 1 : -1;
       const y = sc.scrollTop;

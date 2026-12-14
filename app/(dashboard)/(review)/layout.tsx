@@ -1,6 +1,5 @@
 import { EdHead } from "@/components/ui/editorial";
 import { ReviewTabs } from "@/components/layout/review-tabs";
-import { ReviewSnap } from "@/components/layout/review-snap";
 
 /**
  * The Review tab bar lives in this layout, so it stays mounted while you move between Mistakes, Bookmarks, Notes and Revision: only the content
@@ -12,7 +11,6 @@ export default function ReviewLayout({ children }: { children: React.ReactNode }
     <>
       <div className="rv-hero"><EdHead compact meta={["Review", "Where the marks went"]} line1="Every wrong answer" line2={<>is a <em>free lesson.</em></>} /></div>
       <div className="rv-stage"><ReviewTabs /><div className="ed ed-legacy contents">{children}</div></div>
-      <ReviewSnap />
     </>
   );
 }

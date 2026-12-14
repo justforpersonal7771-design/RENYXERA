@@ -12,7 +12,7 @@ import { toLocalDateStr } from "@/lib/utils";
 
 const StudyPlanner = dynamic(() => import("@/components/dashboard/study-planner").then(m => m.StudyPlanner), {
   ssr: false,
-  loading: () => <div className="skeleton-shimmer h-[560px]" />
+  loading: () => <div className="skeleton-shimmer h-[700px]" />
 });
 
 /** One number, big, with a small label under it (Swiss poster style). */
