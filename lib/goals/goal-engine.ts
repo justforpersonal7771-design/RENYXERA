@@ -72,6 +72,22 @@ export function defaultExamDate(year: number): string {
   return `${year}-02-${String(firstSat).padStart(2, "0")}`;
 }
 
+/** GATE 2027 paper dates from the IIT Madras paper schedule (gate2027.iitm.ac.in/examination_schedule, read 14 Dec 2026, marked "tentative and subject to change").
+ *  Keyed by branch code. Computer Science has three sets (6, 6 and 7 Feb): we show the first. */
+const GATE_2027_PAPER_DATES: Record<string, string> = {
+  CSE: "2027-02-06",
+  EE: "2027-02-07",
+  ECE: "2027-02-13",
+  ME: "2027-02-13",
+  DA: "2027-02-14",
+  CE: "2027-02-20",
+};
+
+/** The exam day of this branch's paper: the official date where it is published, else the usual first Saturday. */
+export function branchExamDate(year: number, branch: string): string {
+  return (year === 2027 && GATE_2027_PAPER_DATES[branch]) || defaultExamDate(year);
+}
+
 export interface GoalInputs {
   targetRank: number | null;
   examDate: string; // YYYY-MM-DD

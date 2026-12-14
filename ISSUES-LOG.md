@@ -656,3 +656,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Changes:** primary buttons share the ink fill + accent wipe + arrow nudge (app/rx-desk.css); idle scrollbar opacity 0; OPEN tile removed (components/ui/app-cursor.tsx); Test Centre dropdown removed; hub: recent attempts left, Study loop card right; Review layout pins `.rv-stage` and `components/layout/review-snap.tsx` snaps one wheel turn (desktop mouse only); leaf-cornered checkbox and round radio in green with mint tick (app/globals.css).
 - **Checked:** tsc clean, production build passed, full smoke passed. Dev screenshots light + dark.
 - **Not checked:** Review snap with real data / phone / dark; owner to look at the live site.
+
+## L-110 · 14 Dec 2026 · GATE 2027 dates are out per branch
+- **Owner report:** the paper dates are published per branch; the app used one date (6 Feb) for everyone.
+- **Source:** gate2027.iitm.ac.in/examination_schedule (marked tentative). CS 6/6/7 Feb, EE 7 Feb, EC 13 Feb, ME 13 Feb, DA 14 Feb, CE 20 Feb.
+- **Fix:** `branchExamDate()` in lib/goals/goal-engine.ts; `examDateFor` uses the current branch (lib/goals/exam-year.ts), so the countdown, plan, calendar, mentor and Telegram text follow it. A date the learner sets themselves still wins. The year roll-over still uses the base date.
+- **Limit:** CS has three sets; we show the first (6 Feb). Dates are tentative and must be re-checked when IIT Madras updates.

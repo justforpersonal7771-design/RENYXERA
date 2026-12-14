@@ -1,4 +1,5 @@
-import { defaultExamDate } from "@/lib/goals/goal-engine";
+import { branchExamDate, defaultExamDate } from "@/lib/goals/goal-engine";
+import { getCurrentBranch } from "@/lib/branch/current";
 import { toLocalDateStr } from "@/lib/utils";
 
 /**
@@ -40,5 +41,5 @@ export function targetYearRolledForward(saved: number | null | undefined, today:
  *  ahead) wins; otherwise GATE's usual start, the first Saturday of February. */
 export function examDateFor(year: number, savedExamDate: string | null | undefined, today: string = toLocalDateStr()): string {
   if (savedExamDate && savedExamDate.startsWith(String(year)) && savedExamDate >= today) return savedExamDate;
-  return defaultExamDate(year);
+  return branchExamDate(year, getCurrentBranch()); // each branch has its own paper day
 }
