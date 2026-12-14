@@ -779,3 +779,5 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] (owner) Open Focus target (desktop + phone, light + dark) and a study topic with the tools dock; confirm the tools no longer sit on top of it.
 - [x] (me) Home button effect on all filled buttons; calendar redesigned; one-scroll headline on all headline screens (L-115).
 - [ ] (owner) Check buttons in dialogs/panels, the new calendar (desktop + phone, light + dark), and the single scroll on Study, Test Centre, AI desk, Plans, Planner.
+- [x] (me) Test Centre phone load: MathJax no longer downloaded on screens without formulas (L-116).
+- [ ] (owner) Open Test Centre on your phone after the deploy and tell me if it still feels slow; also open a question with a formula (Study, a test, Mistakes) and confirm it renders.

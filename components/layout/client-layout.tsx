@@ -28,8 +28,7 @@ import { DeviceLimitDialog } from "@/components/system/device-limit-dialog";
 import { ConfirmHost } from "@/components/ui/confirm-dialog";
 import { useToastStore } from "@/store/use-toast-store";
 import { SIGNED_OUT_FLAG } from "@/lib/utils";
-import { MathJaxContext } from "better-react-mathjax";
-import { MATHJAX_CONFIG } from "@/lib/mathjax-config";
+import { LazyMathJax } from "@/components/layout/lazy-mathjax";
 import { MotionPrefs } from "@/components/system/motion-prefs";
 
 import { useState } from "react";
@@ -219,7 +218,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 
   if (isExamSession) {
     return (
-      <MotionPrefs><MathJaxContext config={MATHJAX_CONFIG}>
+      <MotionPrefs><LazyMathJax>
       <div className="h-dvh w-screen overflow-hidden bg-background ambient-gradient text-text-primary font-sans transition-colors selection:bg-accent/30 relative">
         <LaunchIntro />
         <main className="w-full h-full overflow-hidden">
@@ -231,7 +230,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
         <BranchModalHost />
         <OnboardingGate />
       </div>
-      </MathJaxContext></MotionPrefs>
+      </LazyMathJax></MotionPrefs>
     );
   }
 
@@ -239,7 +238,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   // "Exit to study". The site navbar, dock, banners, challenge pop-ups and Test Centre bar are not drawn here.
   if (pathname?.startsWith("/citadel-clash")) {
     return (
-      <MotionPrefs><MathJaxContext config={MATHJAX_CONFIG}>
+      <MotionPrefs><LazyMathJax>
       <div className="h-dvh w-screen overflow-hidden font-sans relative">
         {children}
         <ToastContainer />
@@ -248,14 +247,14 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
         <ConfirmHost />
         <OnboardingGate />
       </div>
-      </MathJaxContext></MotionPrefs>
+      </LazyMathJax></MotionPrefs>
     );
   }
 
   return (
     // App-level MathJax context: starts the MathJax download as soon as the app opens
     // (see lib/mathjax-config.ts); page-level contexts reuse it.
-    <MotionPrefs><MathJaxContext config={MATHJAX_CONFIG}>
+    <MotionPrefs><LazyMathJax>
     <div className="h-dvh w-screen overflow-hidden bg-background ambient-gradient text-text-primary font-sans transition-colors selection:bg-accent/30 font-inter relative">
       <LaunchIntro />
       {/* Topbar is fixed (not sticky-in-flow); the ambient body gradient
@@ -311,7 +310,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
         <BranchModalHost />
         <OnboardingGate />
     </div>
-    </MathJaxContext></MotionPrefs>
+    </LazyMathJax></MotionPrefs>
   );
 }
 
