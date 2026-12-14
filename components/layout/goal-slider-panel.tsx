@@ -248,17 +248,15 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.97 }}
         transition={{ type: "spring", stiffness: 320, damping: 28 }}
-        className="nav-cluster relative w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden rounded-3xl shadow-[0_40px_120px_-30px_rgba(76,29,149,0.55)]"
+        className="nav-cluster relative w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden rounded-none border-2 border-[var(--rx-ink)] shadow-[0_30px_90px_-30px_rgba(8,17,13,0.6)]"
       >
         {/* Header: drifting glows, animated icon, big live readout */}
-        <div className="relative shrink-0 overflow-hidden bg-[var(--tint-lilac)] px-5 py-4 text-[var(--text-primary)] focus-head">
-          <motion.div aria-hidden="true" className="absolute -top-20 -left-16 w-64 h-64 rounded-full bg-cyan-400/25 blur-3xl" animate={{ x: [0, 40, 0], y: [0, 20, 0] }} transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }} />
-          <motion.div aria-hidden="true" className="absolute -bottom-24 right-10 w-72 h-72 rounded-full bg-pink-400/25 blur-3xl" animate={{ x: [0, -30, 0], y: [0, -20, 0] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }} />
+        <div className="relative shrink-0 overflow-hidden bg-[var(--surface)] border-b-2 border-[var(--rx-ink)] px-5 py-4 text-[var(--text-primary)] focus-head">
 
           <div className="relative flex items-start justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0">
               <motion.div
-                className="hidden sm:flex w-11 h-11 rounded-2xl bg-white/15 border border-white/20 items-center justify-center shrink-0 backdrop-blur"
+                className="hidden sm:flex w-11 h-11 rounded-none border-2 border-[var(--rx-ink)] items-center justify-center shrink-0"
                 animate={{ rotate: [0, 8, -6, 0] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               >
@@ -266,7 +264,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
               </motion.div>
               <div className="min-w-0">
                 <h2 className="font-bold text-lg sm:text-xl leading-tight">Focus target</h2>
-                <p className="hidden sm:block text-[11px] font-medium text-white/75">Past-paper weighted · highest-yield topics first</p>
+                <p className="hidden sm:block text-[11px] font-medium text-[var(--text-secondary)]">Past-paper weighted · highest-yield topics first</p>
               </div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
@@ -293,9 +291,9 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                       exit={{ opacity: 0, scale: 0.9 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={saveTarget}
-                      className="group relative overflow-hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-indigo-700 text-[11px] font-bold shadow-lg shadow-black/20 cursor-pointer"
+                      className="group relative overflow-hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--rx-ink)] text-[var(--rx-bg)] text-[11px] font-bold cursor-pointer"
                     >
-                      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-violet-300/60 to-transparent group-hover:translate-x-[300%] transition-transform duration-700" />
+                      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-[var(--border)] group-hover:translate-x-[300%] transition-transform duration-700" />
                       <Target className="relative w-3.5 h-3.5" />
                       <span className="relative">Set <span className="font-num">{draftPercent}%</span><span className="hidden sm:inline"> as Focus Target</span></span>
                     </motion.button>
@@ -304,7 +302,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
               )}
               <button
                 onClick={onClose}
-                className="group p-2 rounded-xl hover:bg-white/15 transition-colors cursor-pointer"
+                className="group p-2 rounded-xl hover:bg-[var(--surface-secondary)] transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
@@ -316,15 +314,15 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
             <div className="relative mt-3 flex flex-col md:flex-row md:items-end justify-between gap-2.5">
               <div className="flex items-end gap-x-5 gap-y-1 flex-wrap">
                 <div>
-                  <span className="block text-xs font-bold tracking-normal text-white/70">Study</span>
+                  <span className="block text-xs font-bold tracking-normal text-[var(--text-secondary)]">Study</span>
                   <CountUp value={Math.round(syllabusShown)} suffix="%" duration={0.5} className="text-2xl sm:text-4xl font-bold leading-none" />
-                  <span className="ml-1 text-xs sm:text-sm font-medium text-white/80">of syllabus</span>
+                  <span className="ml-1 text-xs sm:text-sm font-medium text-[var(--text-secondary)]">of syllabus</span>
                 </div>
-                <ArrowRight className="hidden sm:block w-5 h-5 text-white/60 mb-2" />
+                <ArrowRight className="hidden sm:block w-5 h-5 text-[var(--text-muted)] mb-2" />
                 <div>
-                  <span className="block text-xs font-bold tracking-normal text-white/70">Covers</span>
-                  <CountUp value={effectiveMarksCaptured} decimals={1} suffix="%" duration={0.5} className="text-2xl sm:text-4xl font-bold leading-none text-amber-200" />
-                  <span className="ml-1 text-xs sm:text-sm font-medium text-white/80">of past-paper marks</span>
+                  <span className="block text-xs font-bold tracking-normal text-[var(--text-secondary)]">Covers</span>
+                  <CountUp value={effectiveMarksCaptured} decimals={1} suffix="%" duration={0.5} className="text-2xl sm:text-4xl font-bold leading-none text-[var(--rx-acc)]" />
+                  <span className="ml-1 text-xs sm:text-sm font-medium text-[var(--text-secondary)]">of past-paper marks</span>
                 </div>
               </div>
               {/* Reset + presets, side by side */}
@@ -332,7 +330,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
               <button
                 onClick={handleReset}
                 title="Reset to the full syllabus"
-                className="group shrink-0 flex items-center gap-1.5 h-[38px] px-2.5 sm:px-3 rounded-xl text-[11px] font-semibold bg-black/15 hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
+                className="group shrink-0 flex items-center gap-1.5 h-[38px] px-2.5 sm:px-3 rounded-xl text-[11px] font-semibold bg-black/15 hover:bg-[var(--surface-secondary)] border border-white/15 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5 transition-transform duration-500 group-hover:-rotate-[360deg]" /> Reset
               </button>
@@ -341,7 +339,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                   <button
                     key={p}
                     onClick={() => applyPercent(p)}
-                    className={`relative px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${draftPercent === p ? "text-indigo-700" : "text-white/85 hover:text-white"}`}
+                    className={`relative px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${draftPercent === p ? "text-[var(--rx-ink)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
                   >
                     {draftPercent === p && (
                       <motion.span layoutId="focus-preset" className="absolute inset-0 rounded-lg bg-white shadow" transition={{ type: "spring", stiffness: 450, damping: 32 }} />
@@ -353,7 +351,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                   <button
                     onClick={() => applyPercent(goalPlan.recommendedPercent)}
                     title={`Recommended for AIR ${goalRank.toLocaleString()}`}
-                    className={`relative shrink-0 flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${draftPercent === goalPlan.recommendedPercent ? "text-indigo-700" : "text-white/85 hover:text-white"}`}
+                    className={`relative shrink-0 flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${draftPercent === goalPlan.recommendedPercent ? "text-[var(--rx-ink)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
                   >
                     {draftPercent === goalPlan.recommendedPercent && (
                       <motion.span layoutId="focus-preset" className="absolute inset-0 rounded-lg bg-white shadow" transition={{ type: "spring", stiffness: 450, damping: 32 }} />
@@ -371,7 +369,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
         {!isInitialized || ranked.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-4 bg-[var(--surface)]">
             <motion.div animate={{ rotate: 360 }} transition={{ duration: 1.4, repeat: Infinity, ease: "linear" }}>
-              <Target className="w-8 h-8 text-violet-500" />
+              <Target className="w-8 h-8 text-[var(--rx-acc)]" />
             </motion.div>
             <p className="text-sm font-medium text-[var(--text-muted)]">Ranking topics from past papers…</p>
           </div>
@@ -383,23 +381,23 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                 <motion.div
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="shrink-0 flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-gradient-to-r from-violet-500/10 via-fuchsia-500/5 to-transparent px-3.5 py-2.5"
+                  className="shrink-0 flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3.5 py-2.5"
                 >
                   <span className="relative flex w-2.5 h-2.5 shrink-0">
-                    <span className="absolute inset-0 rounded-full bg-violet-500 animate-ping opacity-60" />
-                    <span className="relative w-2.5 h-2.5 rounded-full bg-violet-500" />
+                    <span className="absolute inset-0 rounded-full bg-[var(--rx-acc)] animate-ping opacity-60" />
+                    <span className="relative w-2.5 h-2.5 rounded-full bg-[var(--rx-acc)]" />
                   </span>
                   <p className="flex-1 min-w-0 text-xs text-[var(--text-secondary)] leading-snug">
                     Your goal <span className="font-semibold text-[var(--text-primary)]">AIR {goalRank.toLocaleString()}</span> needs about{" "}
                     <span className="font-num font-semibold text-[var(--text-primary)]">{Math.round(goalPlan.requiredMarks)}</span> marks →{" "}
-                    <span className="font-num font-bold text-violet-600 dark:text-violet-300">{goalPlan.recommendedPercent}%</span> of the syllabus recommended.
+                    <span className="font-num font-bold text-[var(--rx-acc)]">{goalPlan.recommendedPercent}%</span> of the syllabus recommended.
                   </p>
                   {draftPercent === goalPlan.recommendedPercent ? (
                     <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400"><Check className="w-3.5 h-3.5" /> Matches goal</span>
                   ) : (
                     <button
                       onClick={() => applyPercent(goalPlan.recommendedPercent)}
-                      className="shrink-0 px-3 py-1.5 rounded-lg btn-main text-[11px] font-semibold shadow-md shadow-violet-500/25 cursor-pointer"
+                      className="shrink-0 px-3 py-1.5 rounded-lg btn-main text-[11px] font-semibold  cursor-pointer"
                     >
                       Apply
                     </button>
@@ -410,7 +408,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
               <div className="spotlight relative rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)]/40 p-3.5 h-[330px] lg:h-auto lg:flex-1 lg:min-h-[260px] shrink-0 lg:shrink flex flex-col">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[11px] font-semibold text-[var(--text-muted)]">Drag the curve or pick a preset, then press Set</span>
-                  <span className="text-xs font-num font-bold text-violet-600 dark:text-violet-300">{result.includedCount} topics</span>
+                  <span className="text-xs font-num font-bold text-[var(--rx-acc)]">{result.includedCount} topics</span>
                 </div>
 
                 <div className="flex-1 min-h-[170px] select-none" style={{ cursor: isDragging ? "grabbing" : "grab" }}>
@@ -428,30 +426,30 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                     >
                       <defs>
                         <linearGradient id="focusMarksFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#f59e0b" stopOpacity={0.35} />
-                          <stop offset="100%" stopColor="#f59e0b" stopOpacity={0} />
+                          <stop offset="0%" stopColor="#0f6b4a" stopOpacity={0.35} />
+                          <stop offset="100%" stopColor="#0f6b4a" stopOpacity={0} />
                         </linearGradient>
                         <linearGradient id="focusSyllabusFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.22} />
-                          <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0} />
+                          <stop offset="0%" stopColor="#7a8a80" stopOpacity={0.22} />
+                          <stop offset="100%" stopColor="#7a8a80" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" opacity={0.1} vertical={false} />
                       <XAxis dataKey="topicsSelected" stroke="var(--text-muted)" fontSize={10} tickLine={false} axisLine={false} interval={Math.max(0, Math.ceil(curve.length / 10) - 1)} />
                       <YAxis stroke="var(--text-muted)" fontSize={10} tickLine={false} axisLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} interval={0} width={40} tickFormatter={(v) => `${v}%`} />
                       <RechartsTooltip content={<ChartTooltip />} cursor={{ stroke: "var(--border)", strokeWidth: 1, strokeDasharray: "4 4" }} />
-                      <ReferenceLine x={result.includedCount} stroke="#8b5cf6" strokeOpacity={0.6} strokeDasharray="4 4" />
-                      <Area type="linear" dataKey="syllabusPercent" name="Syllabus Covered" stroke="#8b5cf6" strokeWidth={2.5} fill="url(#focusSyllabusFill)" dot={false} isAnimationActive={false} />
-                      <Area type="monotone" dataKey="marksPercent" name="Marks Covered" stroke="#f59e0b" strokeWidth={2.5} fill="url(#focusMarksFill)" dot={false} isAnimationActive={false} />
-                      <ReferenceDot x={handlePoint.topicsSelected} y={handlePoint.syllabusPercent} r={5} fill="#8b5cf6" stroke="var(--surface)" strokeWidth={2} />
+                      <ReferenceLine x={result.includedCount} stroke="#7a8a80" strokeOpacity={0.6} strokeDasharray="4 4" />
+                      <Area type="linear" dataKey="syllabusPercent" name="Syllabus Covered" stroke="#7a8a80" strokeWidth={2.5} fill="url(#focusSyllabusFill)" dot={false} isAnimationActive={false} />
+                      <Area type="monotone" dataKey="marksPercent" name="Marks Covered" stroke="#0f6b4a" strokeWidth={2.5} fill="url(#focusMarksFill)" dot={false} isAnimationActive={false} />
+                      <ReferenceDot x={handlePoint.topicsSelected} y={handlePoint.syllabusPercent} r={5} fill="#7a8a80" stroke="var(--surface)" strokeWidth={2} />
                       <ReferenceDot
                         x={handlePoint.topicsSelected}
                         y={handlePoint.marksPercent}
                         r={7}
                         shape={(props: any) => (
                           <g>
-                            <circle cx={props.cx} cy={props.cy} r={14} fill="#f59e0b" className="focus-handle-pulse" />
-                            <circle cx={props.cx} cy={props.cy} r={7} fill="#f59e0b" stroke="var(--surface)" strokeWidth={2.5} style={{ filter: "drop-shadow(0 0 6px rgba(245,158,11,0.8))" }} />
+                            <circle cx={props.cx} cy={props.cy} r={14} fill="#0f6b4a" className="focus-handle-pulse" />
+                            <circle cx={props.cx} cy={props.cy} r={7} fill="#0f6b4a" stroke="var(--surface)" strokeWidth={2.5} style={{ filter: "drop-shadow(0 0 6px rgba(15,107,74,0.5))" }} />
                           </g>
                         )}
                       />
@@ -461,11 +459,11 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
 
                 <div className="flex flex-wrap items-center justify-between gap-3 mt-2.5">
                   <div className="flex items-center gap-4">
-                    <span className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Marks covered
+                    <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--rx-acc)]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--rx-acc)]" /> Marks covered
                     </span>
-                    <span className="flex items-center gap-1.5 text-[11px] font-semibold text-violet-600 dark:text-violet-300">
-                      <span className="w-2.5 h-2.5 rounded-full bg-violet-500" /> Syllabus covered
+                    <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#7a8a80]" /> Syllabus covered
                     </span>
                   </div>
                 </div>
@@ -488,7 +486,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                     Topics <span className="font-num text-[var(--text-muted)] font-semibold">{effectiveTopics.length}/{ranked.length}</span>
                   </h3>
                   <div className="flex items-center gap-1">
-                    <button onClick={handleSelectAll} className="px-2 py-1 rounded-lg text-[11px] font-semibold text-violet-600 dark:text-violet-300 hover:bg-violet-500/10 cursor-pointer transition-colors">All</button>
+                    <button onClick={handleSelectAll} className="px-2 py-1 rounded-lg text-[11px] font-semibold text-[var(--rx-acc)] hover:bg-[var(--surface-secondary)] cursor-pointer transition-colors">All</button>
                     <button onClick={handleClearAll} className="px-2 py-1 rounded-lg text-[11px] font-semibold text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] cursor-pointer transition-colors">None</button>
                   </div>
                 </div>
@@ -508,15 +506,15 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                   const key = topicKey(t);
                   if (q && !t.topic.toLowerCase().includes(q) && !t.subject.toLowerCase().includes(q)) return null;
                   const checked = manualOverrides[key] ?? includedKeySet.has(key);
-                  const medal = i === 0 ? "from-amber-300 to-amber-500 text-amber-950" : i === 1 ? "from-slate-200 to-slate-400 text-slate-800" : i === 2 ? "from-orange-300 to-orange-600 text-orange-950" : "";
+                  const medal = i < 3 ? "bg-[var(--rx-ink)] text-[var(--rx-bg)]" : "";
                   const maxShare = ranked[0]?.marksShare || 1;
                   return (
                     <div key={key}>
                       {!q && i === result.includedCount && i > 0 && (
                         <div className="flex items-center gap-2 py-1.5 px-1" aria-hidden="true">
-                          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-violet-500/60 to-transparent" />
-                          <span className="text-xs font-bold tracking-normal text-violet-500">Focus cutoff</span>
-                          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-violet-500/60 to-transparent" />
+                          <span className="h-px flex-1 bg-[var(--border)]" />
+                          <span className="text-xs font-bold tracking-normal text-[var(--rx-acc)]">Focus cutoff</span>
+                          <span className="h-px flex-1 bg-[var(--border)]" />
                         </div>
                       )}
                       <motion.button
@@ -527,11 +525,11 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                         aria-pressed={checked}
                         className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border text-left cursor-pointer transition-colors ${
                           checked
-                            ? "bg-[var(--surface)] border-[var(--border)] hover:border-violet-400/50"
+                            ? "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border)]"
                             : "bg-transparent border-transparent opacity-55 hover:opacity-90"
                         }`}
                       >
-                        <span className={`w-[18px] h-[18px] rounded-md shrink-0 flex items-center justify-center border transition-colors ${checked ? "bg-gradient-to-br from-violet-500 to-fuchsia-600 border-transparent" : "border-[var(--border-strong)]"}`}>
+                        <span className={`w-[18px] h-[18px] rounded-md shrink-0 flex items-center justify-center border transition-colors ${checked ? "bg-[var(--rx-acc)] border-transparent" : "border-[var(--border-strong)]"}`}>
                           <AnimatePresence>
                             {checked && (
                               <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: "spring", stiffness: 600, damping: 22 }}>
@@ -540,7 +538,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                             )}
                           </AnimatePresence>
                         </span>
-                        <span className={`w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-[10px] font-num font-bold ${medal ? `bg-gradient-to-br ${medal} shadow-sm` : "bg-[var(--surface-secondary)] text-[var(--text-muted)]"}`}>
+                        <span className={`w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-[10px] font-num font-bold ${medal ? medal : "bg-[var(--surface-secondary)] text-[var(--text-muted)]"}`}>
                           {i + 1}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -548,11 +546,11 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                           <div className="flex items-center gap-2 mt-0.5">
                             <p className="text-[10px] text-[var(--text-muted)] font-medium truncate">{t.subject}</p>
                             <span className="ml-auto h-1 w-12 shrink-0 rounded-full bg-[var(--surface-secondary)] overflow-hidden">
-                              <span className="block h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500" style={{ width: `${(t.marksShare / maxShare) * 100}%` }} />
+                              <span className="block h-full rounded-full bg-[var(--rx-acc)]" style={{ width: `${(t.marksShare / maxShare) * 100}%` }} />
                             </span>
                           </div>
                         </div>
-                        <span className="text-[11px] font-num font-bold text-amber-600 dark:text-amber-400 shrink-0 w-10 text-right">
+                        <span className="text-[11px] font-num font-bold text-[var(--rx-acc)] shrink-0 w-10 text-right">
                           {t.marksShare.toFixed(1)}%
                         </span>
                       </motion.button>
@@ -582,7 +580,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                   whileTap={{ scale: 0.97 }}
                   onClick={handleLaunchTest}
                   disabled={launchPool.length === 0 || isLaunching}
-                  className="group relative overflow-hidden w-full flex items-center justify-center gap-2 h-11 grad-brand disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-xl shadow-lg shadow-violet-500/30 cursor-pointer"
+                  className="group relative overflow-hidden w-full flex items-center justify-center gap-2 h-11 grad-brand disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-xl cursor-pointer"
                 >
                   {isLaunching ? (
                     <motion.span animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} className="relative">
@@ -606,9 +604,9 @@ function StatTile({ icon: Icon, label, value, suffix = "", decimals = 0, color }
   icon: any; label: string; value: number; suffix?: string; decimals?: number; color: "violet" | "amber" | "sky" | "emerald";
 }) {
   const colorMap = {
-    violet: { badge: "text-violet-500 bg-violet-500/10", glow: "bg-violet-500" },
-    amber: { badge: "text-amber-600 dark:text-amber-400 bg-amber-500/10", glow: "bg-amber-500" },
-    sky: { badge: "text-sky-500 bg-sky-500/10", glow: "bg-sky-500" },
+    violet: { badge: "text-[var(--rx-acc)] bg-[var(--surface-secondary)]", glow: "bg-[var(--rx-acc)]" },
+    amber: { badge: "text-[var(--rx-acc)] bg-[var(--surface-secondary)]", glow: "bg-[var(--rx-acc)]" },
+    sky: { badge: "text-[var(--rx-acc)] bg-[var(--surface-secondary)]", glow: "bg-[var(--rx-acc)]" },
     emerald: { badge: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10", glow: "bg-emerald-500" },
   }[color];
   return (

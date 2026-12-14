@@ -668,3 +668,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Research:** study-planner apps (Focusplan, YourStep, My Study Life, Todoist) bundle calendar + tasks + focus timer on one surface; the calendar is the main thing, quick capture is one tap, the timer must stay visible. Web results were vendor pages, so used only as pattern examples.
 - **Done (step 1):** /calendar now opens with a Swiss headline and three numbers (days to your branch paper day, blocks today, left this week), the calendar first, then "Your plans" (plan manager, insights) below instead of above. Indigo/violet/fuchsia gradients in the planner cards and the To-do and Calendar top-bar panels replaced with the forest accent; calendar card is flat with an ink top rule.
 - **Not done yet:** Focus target panel, AI Mentor chat, AI Tutor screens; to-do list layout itself; phone check of the panels; production build and push.
+
+## L-112 · 14 Dec 2026 · Planner redesign, step 2: Focus target panel
+- **Was:** blue-pink gradient header with drifting glows, purple syllabus line, orange marks line, purple checkboxes and badges, rounded-3xl card: off our system.
+- **Now:** paper header with an ink rule, flat square card, marks line forest with a soft fill, syllabus line grey, ink rank badges, forest ticks and bars. Same behaviour (drag the curve, presets, set, launch). Checked at 1440 and 390, light.
+- **Code:** components/layout/goal-slider-panel.tsx. **Not checked:** dark mode, in production build.
