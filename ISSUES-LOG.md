@@ -628,3 +628,19 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Change:** top bar (desktop and phone) now shows AI Mentor and a new Focus target button where the trophy was; Leaderboard is a tile in the Workspace menu (desktop sheet has six tiles, phone menu too). Focus target button: leaf-cornered tile, outlined / mint with % when a target is set / solid when open. Mentor logo enlarged (38px desktop, 34px phone). Desktop "Ctrl K" hint hidden below 1600px to make room.
 - **Cause (logo looked tiny on phones):** `.topbar-island .nav-act svg { 16px }` forced every navbar SVG to 16px, including the Mentor logo; exempted `.mentor-logo svg`.
 - **Code:** components/layout/topbar.tsx, focus-nav-button.tsx (new), mentor-nav-button.tsx, mobile-menu.tsx, leaderboard-panel.tsx (`bare` prop: the panel stays mounted, the trophy button is hidden), app/globals.css, app/rx-desk.css.
+
+## L-106 · 13 Dec 2026 · Mocks redesigned; results stat row
+- **Change:** Mocks screen rebuilt in the Swiss style: header, one "ticket" for the live or next paper (countdown or start button), your record (or a sign-in card), weekly challenge strip, exam-day timeline, coming-up and past-mocks tables. Same logic as before (start, resume, entry window, results release).
+- **Bug found:** every date and time on this screen used the device time zone; all now use Asia/Kolkata (lib/time/ist.ts) and say IST. Results link now goes to /test-centre/mocks/results.
+- **Results:** the four score stats (accuracy, correct, wrong, time taken) wrap onto two rows; now one row.
+- **Checked, not changed:** exam hall (session) and results already use the editorial layout; looked at both at 1440 and 390.
+- **Code:** app/(dashboard)/mocks/page.tsx, app/editorial.css.
+
+## L-107 · 13 Dec 2026 · Blank Home on phones after navigating from another screen; Home "Start a test" button unreadable
+- **Symptom 1:** on a phone, tapping Home from another screen showed a blank page (document 621,168px tall). A direct load of Home was fine.
+- **Cause:** Home sizes its sections from `--H`, measured from the scroller's height. After a client-side navigation on a phone the scroller briefly sized to its own content, so the measured height fed back into the sections' heights every frame (runaway loop).
+- **Fix:** `--H` is capped at the window height (components/landing/landing.tsx). Checked in the dev server at 390px: client-side navigation now gives a 9,234px page with the hero visible.
+- **Symptom 2:** signed-in Home: the main button ("Start a test") was a solid dark block with no visible label. **Cause:** a global link colour made link-style `.ld-btn` ink on ink (the button version was fine). **Fix:** `a.ld-btn` colours set in app/landing.css. Verified colour in the dev server.
+- **Other edits today (not built or tested yet):** switch track is leaf-shaped and its thumb no longer overshoots (Tailwind's own `translate` was adding to mine); Mentor button same height as its neighbours; Test Centre hub: All-India Mock card removed, Build a test and Mocks doors moved into the right column; Mocks redesign.
+- **Code:** components/landing/landing.tsx, app/landing.css, app/globals.css, components/layout/mentor-nav-button.tsx, app/(dashboard)/test-centre/page.tsx.
+- **Not pushed:** per the owner, build and test tomorrow. The blank Home bug is still on the live site until then.

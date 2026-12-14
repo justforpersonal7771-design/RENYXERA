@@ -760,3 +760,11 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] (owner) After sign-off: performance pass per screen, then end-to-end edge cases.
 - [x] (me) Navbar: Mentor (bigger) + Focus target button in the trophy spot; Leaderboard now a Workspace tile on desktop and phone.
 - [ ] (owner) Navbar: open Leaderboard from Workspace (desktop + phone); Focus target button opens the panel, shows the % once a target is set; Mentor logo size OK.
+- [x] (me) Mocks redesigned (ticket, record, challenge, exam day, coming up, past); IST times; seen at 1440 and 390.
+- [ ] (owner) Mocks: with a mock scheduled, check Live now / Next mock states, Start, Continue, Results link; sign-in card when logged out; weekly challenge.
+- [x] (me) Results: stat row in one line. Exam hall and results looked over, no layout faults found in the guest flow.
+- [ ] (owner) Exam hall + results: full test on desktop and phone (palette, mark and next, submit, review answers).
+- [x] (me) Blank Home on phones after navigation (L-107) fixed in code; Home button label fixed. **Not yet in a production build or pushed.**
+- [ ] (me, tomorrow) Build + smoke + push: Mocks redesign, hub layout (doors in the right column), leaf switch, Mentor alignment, Home fixes.
+- [ ] (me, tomorrow) Test Centre performance (slow to open), then per-screen performance after sign-off, then edge-case end-to-end tests.
+- [ ] (owner) Switch looks right on and off (leaf track and leaf thumb); Mentor icon level with the other icons.

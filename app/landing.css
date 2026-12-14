@@ -163,3 +163,7 @@ html[data-in-exam] .ld-mq > div { animation: none; }
 .ld-me-c span { font-size: 14px; opacity: .66; }
 @media (hover: hover) and (pointer: fine) { .ld-me-c:hover::before { transform: none; } .ld-me-c:hover { color: #3fcf95; } .ld-me-c:hover small { color: #3fcf95; } }
 @media (max-width: 1023px) { .ld-me-grid { grid-template-columns: 1fr; } .ld-me-c { min-height: 0; border-right: 0; border-bottom: 1px solid var(--rx-ink); } .ld-me-c:last-child { border-bottom: 0; } }
+/* Link-style buttons keep their own colours (a global link colour was turning "Start a test" ink on ink). */
+a.ld-btn, a.ld-btn:visited { color: var(--rx-bg) !important; }
+a.ld-btn.on-ink { color: var(--rx-acc-ink) !important; }
+@media (hover: hover) and (pointer: fine) { a.ld-btn:hover { color: var(--rx-acc-ink) !important; } a.ld-btn.on-ink:hover { color: #3fcf95 !important; } }

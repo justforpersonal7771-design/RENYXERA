@@ -96,7 +96,9 @@ export function Landing({ me }: { me?: LandingMe }) {
         const dock = document.querySelector(".bottom-dock");
         B = dock ? Math.max(0, window.innerHeight - dock.getBoundingClientRect().top) : 0;
       }
-      const H = doc ? window.innerHeight - T - B : sc.clientHeight;
+      // Never taller than the screen: after a client-side navigation on a phone the scroller can briefly size to its own content, and measuring it
+      // here fed that height back into the sections (a runaway loop that left a blank 600,000px page).
+      const H = Math.max(200, Math.min(doc ? window.innerHeight - T - B : sc.clientHeight, window.innerHeight));
       el.style.setProperty("--H", `${H}px`);
       el.style.setProperty("--T", `${T}px`);
       el.style.setProperty("--B", `${B}px`);

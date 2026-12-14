@@ -13,8 +13,8 @@ export function MentorNavButton() {
   const on = (usePathname() ?? "").startsWith("/ai-mentor/chat"); // no pill or ring for the active state: the logo stays bare
   return (
     <Link href="/ai-mentor/chat?new=1&from=bar" aria-label="Chat with your AI Mentor" aria-current={on ? "page" : undefined} title="Chat with your AI Mentor"
-      className={`ai-nav-btn nav-act group relative z-10 grid h-11 w-11 max-sm:h-10 max-sm:w-10 shrink-0 place-items-center self-center rounded-lg`}>
-      <MentorLogo className="h-[38px] max-sm:h-[34px]" mode="still" />
+      className={`ai-nav-btn nav-act group relative z-10 inline-flex h-9 w-9 max-sm:h-[34px] max-sm:w-[34px] shrink-0 items-center justify-center self-center rounded-lg leading-none`}>
+      <MentorLogo className="h-[34px] max-sm:h-[30px]" mode="still" />
     </Link>
   );
 }

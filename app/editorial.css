@@ -156,3 +156,8 @@ html.dark .ed-dark .ed-btn { background: #3fcf95; color: #07120d; }
 .ed-tabs a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--e-acc); }
 @media (max-width: 640px) { .ed-tabs a { flex: 1; justify-content: center; padding: 16px 10px; font-size: 11px; } }
 .ed-legacy .card-glass { border-radius: 0 !important; border: 1px solid var(--e-ink) !important; box-shadow: none !important; background: var(--rx-paper, transparent) !important; }
+/* Results: the four score stats sit in one row */
+.rs-score .ed-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+.rs-score .ed-counts > div { min-width: 0; padding-inline: clamp(8px, 1vw, 16px); }
+.rs-score .ed-counts b { font-size: clamp(24px, 2.4vw, 38px); }
+@media (max-width: 480px) { .rs-score .ed-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

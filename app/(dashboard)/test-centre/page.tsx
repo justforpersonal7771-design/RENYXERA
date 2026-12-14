@@ -12,7 +12,6 @@ import { EdHead, EdEyebrow } from "@/components/ui/editorial";
 import { useStudyStore } from "@/store/use-study-store";
 import { IDBManager } from "@/lib/repository/storage/idb-manager";
 import { KIND_LABEL, summarizeSession, type Attempt } from "@/features/test-centre/model";
-import { MockStatusCard } from "@/components/dashboard/mock-status-card";
 import { TEST_CENTRE } from "@/lib/test-centre/brand";
 import { PlanUpsellCard, StudyBuyCard } from "@/components/ui/premium-card";
 import { StudyLoopCard } from "@/components/study/study-loop";
@@ -73,19 +72,14 @@ export default function TestCentrePage() {
           </div>
           <Link href={go.href} className="ed-btn"><span>Start step {go.n}</span><span aria-hidden>→</span></Link>
         </div>
-        <div className="ed-side" style={{ gridTemplateRows: "1fr" }}>
-          <div className="ed-cell" style={{ cursor: "default" }}><MockStatusCard withUpcoming /></div>
+        <div className="ed-side" style={{ gridTemplateRows: "1fr 1fr" }}>
+          {doors.map((d) => (
+            <Link key={d.n} href={d.href} className="ed-cell" data-cur><small>{d.n}</small><div><div className="mid">{d.h}</div><p>{d.p}</p></div><span className="tail">{d.t} →</span></Link>
+          ))}
         </div>
       </section>
 
-      <EdEyebrow a="(01) Take a test" b="Build your own, or sit a full mock" />
-      <section className="ed-grid c2" aria-label="Ways to take a test">
-        {doors.map((d) => (
-          <Link key={d.n} href={d.href} className="ed-cell" data-cur><small>{d.n}</small><div><div className="mid">{d.h}</div><p>{d.p}</p></div><span className="tail">{d.t} →</span></Link>
-        ))}
-      </section>
-
-      <EdEyebrow a="(02) Recent attempts" b={<Link href="/test-centre/history">See all →</Link>} />
+      <EdEyebrow a="(01) Recent attempts" b={<Link href="/test-centre/history">See all →</Link>} />
       <div className="ed-pad">
         {attempts == null ? <p className="ed-sub">Loading your attempts…</p> : attempts.length === 0 ? <p className="ed-sub">No attempts yet. Build your first test to see it here.</p> : (
           <table className="ed-table"><tbody>
