@@ -2780,3 +2780,43 @@ button:not(:disabled):active, [role="button"]:active, a.btn-main:active { scale:
   main :is(button, a):is([class*="bg-emerald-600"], [class*="bg-indigo-600"], .btn-main, .pill-ink):not(:disabled):hover { translate: 0 -2px; }
 }
 @media (prefers-reduced-motion: reduce) { button:not(:disabled):active, [role="button"]:active { scale: 1; } }
+
+/* Review screens (desktop): the headline is one page, the workspace under it the next, pinned to exactly one screen so lists scroll in their own panes. */
+@media (min-width: 1024px) {
+  .rv-stage { display: flex; flex-direction: column; min-height: calc(100dvh - 72px); padding-bottom: 12px; }
+  .rv-stage:has(.ed-legacy > [data-fill-height]) { height: calc(100dvh - 72px); }
+  .rv-stage .ed-legacy.contents > [data-fill-height] { flex: 1 1 0; min-height: 0; }
+}
+
+/* Checkboxes and radios (14 Dec 2026): ink outline, leaf corner on checkboxes, forest fill with a mint tick / dot when on. Skips switches and controls that are already custom. */
+input[type="checkbox"]:not([role="switch"]):not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]),
+input[type="radio"]:not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]) {
+  appearance: none; -webkit-appearance: none; flex: none; position: relative; display: inline-grid; place-content: center; vertical-align: middle;
+  width: 18px; height: 18px; margin: 0; cursor: pointer; background: var(--surface); border: 1.5px solid var(--text-primary);
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, scale .14s cubic-bezier(.23,1,.32,1);
+}
+input[type="checkbox"]:not([role="switch"]):not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]) { border-radius: 0 7px 7px 7px; }
+input[type="radio"]:not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]) { border-radius: 50%; }
+input[type="checkbox"]:not([role="switch"]):not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"])::before {
+  content: ""; width: 10px; height: 10px; background: #4af5bf; transform: scale(0) rotate(-20deg); transition: transform .26s cubic-bezier(.34,1.56,.64,1);
+  clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 8%, 38% 70%);
+}
+input[type="radio"]:not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"])::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4af5bf; transform: scale(0); transition: transform .26s cubic-bezier(.34,1.56,.64,1);
+}
+input[type="checkbox"]:not([role="switch"]):not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):checked,
+input[type="radio"]:not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):checked { background: #067f58; border-color: #04170f; }
+input[type="checkbox"]:not([role="switch"]):not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):checked::before { transform: scale(1) rotate(0); }
+input[type="radio"]:not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):checked::before { transform: scale(1); }
+input[type="checkbox"]:not([role="switch"]):not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):active,
+input[type="radio"]:not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):active { scale: .88; }
+input[type="checkbox"]:not([role="switch"]):not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):focus-visible,
+input[type="radio"]:not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):focus-visible { outline: 2px solid #067f58; outline-offset: 2px; }
+input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: .45; cursor: not-allowed; }
+.dark input[type="checkbox"]:not([role="switch"]):not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):checked,
+.dark input[type="radio"]:not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):checked { border-color: #4af5bf; }
+@media (hover: hover) and (pointer: fine) {
+  input[type="checkbox"]:not([role="switch"]):not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):not(:checked):hover,
+  input[type="radio"]:not([class*="sr-only"]):not([class*="appearance-none"]):not([class*="peer"]):not(:checked):hover { border-color: #067f58; box-shadow: inset 0 0 0 2px color-mix(in srgb, #4af5bf 45%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { input[type="checkbox"], input[type="radio"], input[type="checkbox"]::before, input[type="radio"]::before { transition: none; } }

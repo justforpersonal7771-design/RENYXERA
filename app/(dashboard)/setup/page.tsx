@@ -12,8 +12,6 @@ import { getCurrentBranch } from "@/lib/branch/current";
 import { assembleBlend, planBlend } from "@/lib/exam/blend-plan";
 import { loadForgeQuestions } from "@/lib/forge/forge-question";
 import type { RenderableQuestion } from "@/types/question.types";
-import { SparkGenerator } from "@/components/exam/spark-generator";
-import { ForgeHub } from "@/components/forge/forge-hub";
 import { Segmented } from "@/components/ui/folder-tabs";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -36,12 +34,17 @@ import { GoalTagBadge } from "@/components/ui/goal-tag-badge";
 import { useAuthStore } from "@/store/use-auth-store";
 import { useAuthModalStore } from "@/store/use-auth-modal-store";
 import { useToastStore } from "@/store/use-toast-store";
-import { VsScreen } from "@/components/battles/vs-screen";
 import { DatePicker } from "@/components/ui/date-picker";
 import { TimePicker } from "@/components/ui/time-picker";
 import { istDateStr } from "@/lib/time/ist";
 
 import { formatNatAnswer } from "@/lib/grading";
+import dynamic from "next/dynamic";
+
+// Only needed for one source or one step each, so they load when first used rather than with the screen.
+const SparkGenerator = dynamic(() => import("@/components/exam/spark-generator").then((m) => m.SparkGenerator), { ssr: false });
+const ForgeHub = dynamic(() => import("@/components/forge/forge-hub").then((m) => m.ForgeHub), { ssr: false });
+const VsScreen = dynamic(() => import("@/components/battles/vs-screen").then((m) => m.VsScreen), { ssr: false });
 const mathJaxConfig = {
   loader: { load: ["input/tex", "output/chtml"] },
   tex: {

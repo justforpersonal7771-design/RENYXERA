@@ -36,7 +36,6 @@ import { useEntitlements } from "@/lib/billing/use-entitlements";
 import { isReviewPath, lastReviewHref } from "./review-tabs";
 import { TOOLS, TOOLS_HOME, isToolPath } from "@/lib/seo/tools";
 import { BranchChip } from "./branch-chip";
-import { TestCentreMenu } from "@/components/layout/test-centre-menu";
 import { useInterviewAccess } from "@/components/interview/interview-gate";
 import { MentorNavButton } from "@/components/layout/mentor-nav-button";
 import { FocusNavButton } from "@/components/layout/focus-nav-button";
@@ -332,7 +331,7 @@ export function Topbar() {
                   </span>
                 </Link>
               );
-              return item.label === TEST_CENTRE && pathname !== TEST_CENTRE_HREF ? <div key={item.href} className="group/tc relative">{link}<TestCentreMenu /></div> : link;
+              return link; // the Test Centre hover menu was removed (14 Dec 2026): the item opens the hub, whose two doors lead on
             })}
           </nav>
         </div>

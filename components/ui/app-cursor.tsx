@@ -31,15 +31,9 @@ export function toneAt(el: Element | null): "light" | "green" | "dark" {
   return "light";
 }
 
-function wantsOpen(el: Element | null): boolean {
-  const mark = el?.closest("[data-cur]");
-  if (mark) return mark.getAttribute("data-cur") !== "off";
-  const a = el?.closest("a[href]") as HTMLAnchorElement | null;
-  if (!a || a.target === "_blank") return false;
-  const href = a.getAttribute("href") ?? "";
-  if (!href.startsWith("/") || href.startsWith("//")) return false;
-  const r = a.getBoundingClientRect();
-  return r.width >= 140 && r.height >= 64;
+// The OPEN tile was dropped (14 Dec 2026): the cursor stays the leaf everywhere.
+function wantsOpen(_el: Element | null): boolean {
+  return false;
 }
 
 export function AppCursor() {

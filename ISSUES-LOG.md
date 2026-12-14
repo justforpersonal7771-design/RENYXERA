@@ -644,3 +644,15 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Other edits today (not built or tested yet):** switch track is leaf-shaped and its thumb no longer overshoots (Tailwind's own `translate` was adding to mine); Mentor button same height as its neighbours; Test Centre hub: All-India Mock card removed, Build a test and Mocks doors moved into the right column; Mocks redesign.
 - **Code:** components/landing/landing.tsx, app/landing.css, app/globals.css, components/layout/mentor-nav-button.tsx, app/(dashboard)/test-centre/page.tsx.
 - **Not pushed:** per the owner, build and test tomorrow. The blank Home bug is still on the live site until then.
+
+## L-108 · 14 Dec 2026 · Performance pass 1: Test Centre hub and Build a test
+- **Measured (production build, desktop, fast connection):** Test Centre hub shows content in ~0.7 s, Build a test ~0.9 s, Mocks ~1.0 s, History ~0.7 s. The slowness the owner saw is most likely the dev server or a slower phone/network; device not yet known.
+- **Change:** hub no longer runs the full analytics pass (reads every attempt, writes a daily snapshot) on mount: it runs when the browser is idle (card below the fold only); the three cards below the fold load lazily. Build a test: Spark generator, Forge hub and the challenge VS screen load only when used (`next/dynamic`).
+- **Code:** app/(dashboard)/test-centre/page.tsx, app/(dashboard)/setup/page.tsx.
+- **Not done:** per-screen pass on the other screens; measure on a mid-range phone with throttling; owner to say which device felt slow.
+
+## L-109 · 14 Dec 2026 · Look and feel batch: buttons, scrollbar, cursor, hub, Review, checkboxes
+- **Owner asks:** use the Home button style everywhere; scrollbar should hide when idle; cursor without the OPEN tile; remove the Test Centre hover menu; place the Study loop card properly; Review screens: headline is one scroll and pins the workspace, lists scroll; green checkboxes and radios.
+- **Changes:** primary buttons share the ink fill + accent wipe + arrow nudge (app/rx-desk.css); idle scrollbar opacity 0; OPEN tile removed (components/ui/app-cursor.tsx); Test Centre dropdown removed; hub: recent attempts left, Study loop card right; Review layout pins `.rv-stage` and `components/layout/review-snap.tsx` snaps one wheel turn (desktop mouse only); leaf-cornered checkbox and round radio in green with mint tick (app/globals.css).
+- **Checked:** tsc clean, production build passed, full smoke passed. Dev screenshots light + dark.
+- **Not checked:** Review snap with real data / phone / dark; owner to look at the live site.

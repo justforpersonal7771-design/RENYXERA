@@ -768,3 +768,7 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] (me, tomorrow) Build + smoke + push: Mocks redesign, hub layout (doors in the right column), leaf switch, Mentor alignment, Home fixes.
 - [ ] (me, tomorrow) Test Centre performance (slow to open), then per-screen performance after sign-off, then edge-case end-to-end tests.
 - [ ] (owner) Switch looks right on and off (leaf track and leaf thumb); Mentor icon level with the other icons.
+- [x] (me) Button style app-wide, idle scrollbar hidden, cursor without OPEN, hover menu removed, hub reorganised, Review pinned stage, green checkboxes/radios: built, smoke passed, pushed (L-109).
+- [ ] (owner) Check the live site: buttons, scrollbar hides when idle, Review screens scroll one step then the list, checkboxes (Revision "Mix subjects").
+- [ ] (me) GATE 2027 paper-wise dates (official, tentative) into the app per branch.
+- [ ] (me) Redesign Study planner, To-do, Calendar, Focus target, AI Mentor, AI Tutor (research first).

@@ -13,14 +13,23 @@ import { useStudyStore } from "@/store/use-study-store";
 import { IDBManager } from "@/lib/repository/storage/idb-manager";
 import { KIND_LABEL, summarizeSession, type Attempt } from "@/features/test-centre/model";
 import { TEST_CENTRE } from "@/lib/test-centre/brand";
-import { PlanUpsellCard, StudyBuyCard } from "@/components/ui/premium-card";
-import { StudyLoopCard } from "@/components/study/study-loop";
+import dynamic from "next/dynamic";
+
+// Below the fold: loaded after the first paint, so the doors and today's mission appear first.
+const StudyLoopCard = dynamic(() => import("@/components/study/study-loop").then((m) => m.StudyLoopCard), { ssr: false, loading: () => <div className="min-h-[220px]" aria-hidden /> });
+const PlanUpsellCard = dynamic(() => import("@/components/ui/premium-card").then((m) => m.PlanUpsellCard), { ssr: false, loading: () => <div className="min-h-[220px]" aria-hidden /> });
+const StudyBuyCard = dynamic(() => import("@/components/ui/premium-card").then((m) => m.StudyBuyCard), { ssr: false, loading: () => <div className="min-h-[220px]" aria-hidden /> });
 import { useAnalyticsStore } from "@/store/use-analytics-store";
 
 export default function TestCentrePage() {
   const { mistakes, loadStudyData } = useStudyStore();
   const { dashboardMetrics, loadAnalytics } = useAnalyticsStore();
-  useEffect(() => { void loadAnalytics(); }, [loadAnalytics]);
+  // The analytics pass reads every attempt and writes a daily snapshot, and only feeds the card below the fold: run it when the browser is idle.
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) { const id = w.requestIdleCallback(() => { void loadAnalytics(); }, { timeout: 2500 }); return () => w.cancelIdleCallback?.(id); }
+    const t = setTimeout(() => { void loadAnalytics(); }, 600); return () => clearTimeout(t);
+  }, [loadAnalytics]);
   const [attempts, setAttempts] = useState<Attempt[] | null>(null);
   const [nowMs, setNowMs] = useState(0);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- the clock is read once after mount, never during render
@@ -79,19 +88,24 @@ export default function TestCentrePage() {
         </div>
       </section>
 
-      <EdEyebrow a="(01) Recent attempts" b={<Link href="/test-centre/history">See all →</Link>} />
-      <div className="ed-pad">
-        {attempts == null ? <p className="ed-sub">Loading your attempts…</p> : attempts.length === 0 ? <p className="ed-sub">No attempts yet. Build your first test to see it here.</p> : (
-          <table className="ed-table"><tbody>
-            {attempts.slice(0, 6).map((at) => (
-              <tr key={at.id}><td><Link href="/test-centre/history">{KIND_LABEL[at.kind]} · {at.answered}/{at.total} answered</Link></td><td>{when(at.startedAt)}</td><td>{at.marks != null && at.maxMarks ? `${at.marks} / ${at.maxMarks}` : "-"}</td></tr>
-            ))}
-          </tbody></table>
-        )}
+      {/* Your record on the left, where you stopped studying on the right */}
+      <div className="grid gap-x-6 gap-y-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+        <EdEyebrow a="(01) Recent attempts" b={<Link href="/test-centre/history">See all →</Link>} />
+        <div className="ed-pad">
+          {attempts == null ? <p className="ed-sub">Loading your attempts…</p> : attempts.length === 0 ? <p className="ed-sub">No attempts yet. Build your first test to see it here.</p> : (
+            <table className="ed-table"><tbody>
+              {attempts.slice(0, 6).map((at) => (
+                <tr key={at.id}><td><Link href="/test-centre/history">{KIND_LABEL[at.kind]} · {at.answered}/{at.total} answered</Link></td><td>{when(at.startedAt)}</td><td>{at.marks != null && at.maxMarks ? `${at.marks} / ${at.maxMarks}` : "-"}</td></tr>
+              ))}
+            </tbody></table>
+          )}
+        </div>
+        </div>
+        <div className="min-w-0 pt-4"><StudyLoopCard tight subjects={dashboardMetrics?.subjectPerformance ?? []} /></div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]">
-        <StudyLoopCard tight subjects={dashboardMetrics?.subjectPerformance ?? []} />
+      <div className="grid gap-4 md:grid-cols-2">
         <PlanUpsellCard className="min-w-0 !flex-col !items-stretch !justify-between" /><StudyBuyCard className="min-w-0 !flex-col !items-stretch !justify-between" />
       </div>
     </div>
