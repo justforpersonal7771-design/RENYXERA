@@ -2,15 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, GripVertical, ListTodo, Plus, Trash2, Sparkles, PartyPopper } from "lucide-react";
+import { Check, GripVertical, Plus, Trash2, Sparkles, PartyPopper } from "lucide-react";
 import { useTodoStore } from "@/store/use-todo-store";
 import { TodoItem } from "@/types/todo.types";
-import { RadialGauge, CountUp, Segmented } from "@/components/ui/interactive";
+import { CountUp } from "@/components/ui/interactive";
 
-const PRIORITY: Record<TodoItem["priority"], { dot: string; chip: string; bar: string }> = {
-  Low: { dot: "bg-sky-500", chip: "text-sky-600 dark:text-sky-300 bg-sky-500/10", bar: "from-sky-400 to-blue-500" },
-  Medium: { dot: "bg-amber-500", chip: "text-amber-600 dark:text-amber-300 bg-amber-500/10", bar: "from-amber-400 to-orange-500" },
-  High: { dot: "bg-rose-500", chip: "text-rose-600 dark:text-rose-300 bg-rose-500/10", bar: "from-rose-400 to-red-500" },
+const PRIORITY: Record<TodoItem["priority"], { dot: string; solid: string; text: string }> = {
+  Low: { dot: "bg-sky-500", solid: "bg-sky-500", text: "text-sky-700 dark:text-sky-300" },
+  Medium: { dot: "bg-amber-500", solid: "bg-amber-500", text: "text-amber-700 dark:text-amber-300" },
+  High: { dot: "bg-rose-500", solid: "bg-rose-500", text: "text-rose-700 dark:text-rose-300" },
 };
 const PRIORITY_OPTIONS: TodoItem["priority"][] = ["Low", "Medium", "High"];
 type Filter = "all" | "open" | "done";
@@ -63,22 +63,18 @@ export function TodoQuickPanel() {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -8, scale: 0.97 }}
       transition={{ type: "spring", stiffness: 380, damping: 28 }}
-      className="nav-cluster fixed sm:absolute left-4 right-4 sm:left-auto top-16 sm:top-full sm:right-0 mt-0 sm:mt-2 sm:w-[340px] rounded-2xl popover-surface overflow-hidden z-50"
+      className="nav-cluster fixed sm:absolute left-4 right-4 sm:left-auto top-16 sm:top-full sm:right-0 mt-0 sm:mt-2 sm:w-[360px] rounded-none border border-[var(--rx-ink)] popover-surface overflow-hidden z-50"
     >
-      {/* Header */}
-      <div className="relative overflow-hidden p-4 flex items-center justify-between gap-3 grad-brand text-white">
-        <div className="relative flex items-center gap-2.5 min-w-0">
-          <span className="w-9 h-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
-            <ListTodo className="w-4 h-4" />
-          </span>
+      {/* Header: the count is the headline, a flat bar shows how far you are */}
+      <div className="border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] px-4 pt-3 pb-3 text-[var(--text-primary)]">
+        <div className="flex items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="font-bold text-sm leading-tight">To-do list</p>
-            <p className="text-[11px] text-white/75"><span className="font-num font-semibold text-white">{pending.length}</span> open · <span className="font-num">{completed.length}</span> done</p>
+            <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--text-secondary)]">To-do</p>
+            <p className="mt-1 flex items-baseline gap-2 leading-none"><span className="font-num text-4xl font-black tracking-tight">{pending.length}</span><span className="text-sm font-semibold text-[var(--text-secondary)]">open</span><span className="text-xs text-[var(--text-muted)]">· <span className="font-num">{completed.length}</span> done</span></p>
           </div>
+          <CountUp value={pct} suffix="%" duration={0.5} className="font-num text-lg font-black text-[var(--rx-acc)]" />
         </div>
-        <RadialGauge value={pct} size={46} stroke={5} from="#a7f3d0" to="#fde68a" track="#fff" trackOpacity={0.2} className="relative shrink-0">
-          <CountUp value={pct} suffix="%" duration={0.5} className="text-[11px] font-bold text-white" />
-        </RadialGauge>
+        <div className="mt-3 h-1.5 bg-[var(--surface-secondary)]" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Done"><div className="h-full bg-[var(--rx-acc)] transition-[width] duration-300" style={{ width: `${pct}%` }} /></div>
       </div>
 
       <div className="bg-[var(--surface)]">
@@ -93,48 +89,47 @@ export function TodoQuickPanel() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleAdd()}
-              className="flex-1 min-w-0 px-3 py-2 bg-[var(--surface-secondary)] border border-[var(--border)] text-xs font-medium text-[var(--text-primary)] rounded-xl"
+              className="flex-1 min-w-0 h-9 px-3 bg-[var(--surface)] border border-[var(--rx-ink)] text-xs font-medium text-[var(--text-primary)] rounded-none"
             />
             <motion.button
-              whileTap={{ scale: 0.9, rotate: 90 }}
+              whileTap={{ scale: 0.92 }}
               onClick={handleAdd}
               disabled={!text.trim()}
               aria-label="Add task"
-              className="w-9 h-9 flex items-center justify-center bg-[var(--rx-acc)] text-white rounded-xl  disabled:opacity-40 disabled:shadow-none transition cursor-pointer shrink-0"
+              className="w-9 h-9 flex items-center justify-center bg-[var(--rx-ink)] text-[var(--rx-bg)] rounded-none disabled:opacity-40 transition cursor-pointer shrink-0 hover:bg-[var(--rx-acc)]"
             >
               <Plus className="w-4 h-4" />
             </motion.button>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
-            <div className="flex items-center gap-1 p-1" role="radiogroup" aria-label="Priority">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <div className="flex items-center" role="radiogroup" aria-label="Priority">
               {PRIORITY_OPTIONS.map((p) => (
                 <button
                   key={p}
                   type="button" role="radio" aria-checked={priority === p}
                   onClick={() => setPriority(p)}
-                  className={`relative flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-semibold transition-colors cursor-pointer ${
-                    priority === p ? "border-2 border-[var(--text-primary)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[2px_2px_0_var(--text-primary)]" : "border-2 border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  className={`flex h-7 items-center gap-1.5 border px-2.5 -ml-px first:ml-0 text-[10px] font-bold uppercase tracking-[.08em] cursor-pointer ${
+                    priority === p ? "border-[var(--rx-ink)] bg-[var(--rx-ink)] text-[var(--rx-bg)] relative z-10" : "border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  <span className={`relative w-1.5 h-1.5 rounded-full ${PRIORITY[p].dot}`} />
-                  <span className="relative">{p}</span>
+                  <span className={`h-1.5 w-1.5 ${PRIORITY[p].dot}`} />{p}
                 </button>
               ))}
             </div>
-            <Segmented
-              size="xs"
-              value={filter}
-              onChange={setFilter}
-              options={[{ label: "All", value: "all" }, { label: "Open", value: "open" }, { label: "Done", value: "done" }]}
-            />
+            <div className="flex items-center gap-3" role="tablist" aria-label="Show">
+              {(["all", "open", "done"] as Filter[]).map((f) => (
+                <button key={f} type="button" role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
+                  className={`h-7 cursor-pointer border-b-2 text-[10px] font-bold uppercase tracking-[.1em] ${filter === f ? "border-[var(--rx-acc)] text-[var(--text-primary)]" : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"}`}>{f}</button>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* List */}
-        <div className="max-h-[320px] overflow-y-auto custom-scrollbar p-2">
+        <div className="max-h-[320px] overflow-y-auto custom-scrollbar">
           {items.length > 0 && pending.length === 0 && filter !== "done" ? (
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="py-6 text-center">
-              <motion.div animate={{ rotate: [0, -12, 12, 0] }} transition={{ duration: 0.8, delay: 0.1 }} className="inline-flex w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-500 items-center justify-center mb-2">
+              <motion.div animate={{ rotate: [0, -12, 12, 0] }} transition={{ duration: 0.8, delay: 0.1 }} className="inline-flex w-10 h-10 border-2 border-[var(--rx-acc)] text-[var(--rx-acc)] items-center justify-center mb-2">
                 <PartyPopper className="w-5 h-5" />
               </motion.div>
               <p className="text-xs font-semibold text-[var(--text-primary)]">All done. Nice work!</p>
@@ -142,12 +137,12 @@ export function TodoQuickPanel() {
             </motion.div>
           ) : visible.length === 0 ? (
             <div className="py-8 text-center">
-              <span className="inline-flex w-11 h-11 rounded-2xl bg-[var(--surface-secondary)] text-[var(--rx-acc)] items-center justify-center mb-2"><Sparkles className="w-5 h-5" /></span>
+              <span className="inline-flex w-10 h-10 border-2 border-[var(--rx-ink)] text-[var(--rx-ink)] items-center justify-center mb-2"><Sparkles className="w-5 h-5" /></span>
               <p className="text-xs font-semibold text-[var(--text-primary)]">{filter === "done" ? "Nothing finished yet" : "Nothing on your list yet"}</p>
               <p className="text-[11px] text-[var(--text-muted)]">Quick tasks with no due date live here.</p>
             </div>
           ) : (
-            <div className="space-y-1">
+            <div>
               <AnimatePresence initial={false}>
                 {visible.map((item, i) => (
                   <motion.div
@@ -167,11 +162,11 @@ export function TodoQuickPanel() {
                       setDraggedId(null);
                       setDragOverId(null);
                     }}
-                    className={`relative pl-3 pr-2 py-2.5 flex items-center gap-2.5 rounded-xl border transition-colors group overflow-hidden ${
-                      dragOverId === item.id && draggedId !== item.id ? "border-[var(--border)] bg-[var(--surface-secondary)]" : "border-transparent hover:border-[var(--border)] hover:bg-[var(--surface-secondary)]/60"
+                    className={`relative pl-4 pr-3 py-2.5 flex items-center gap-2.5 border-b border-[var(--border-subtle)] transition-colors group overflow-hidden ${
+                      dragOverId === item.id && draggedId !== item.id ? "bg-[var(--surface-secondary)]" : "hover:bg-[var(--surface-secondary)]"
                     } ${draggedId === item.id ? "opacity-40" : ""}`}
                   >
-                    <span className={`absolute left-0 top-2 bottom-2 w-1 rounded-full bg-gradient-to-b ${PRIORITY[item.priority].bar} ${item.completed ? "opacity-30" : ""}`} />
+                    <span className={`absolute left-0 top-0 bottom-0 w-[3px] ${PRIORITY[item.priority].solid} ${item.completed ? "opacity-30" : ""}`} />
                     {!item.completed && (
                       <GripVertical className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0 cursor-grab opacity-0 group-hover:opacity-60 transition-opacity -ml-1" />
                     )}
@@ -179,8 +174,8 @@ export function TodoQuickPanel() {
                       whileTap={{ scale: 0.8 }}
                       onClick={() => handleToggle(item)}
                       aria-label={item.completed ? "Mark as not done" : "Mark as done"}
-                      className={`relative w-[18px] h-[18px] rounded-full border-2 shrink-0 flex items-center justify-center transition-colors cursor-pointer ${
-                        item.completed ? "bg-gradient-to-br from-emerald-400 to-green-600 border-transparent" : "border-[var(--border-strong)] hover:border-emerald-500"
+                      className={`relative w-[18px] h-[18px] rounded-none border-[1.5px] shrink-0 flex items-center justify-center transition-colors cursor-pointer ${
+                        item.completed ? "bg-[var(--rx-acc)] border-[var(--rx-acc)]" : "border-[var(--rx-ink)] hover:border-[var(--rx-acc)]"
                       }`}
                     >
                       <AnimatePresence>
@@ -191,7 +186,7 @@ export function TodoQuickPanel() {
                         )}
                       </AnimatePresence>
                       {justDone === item.id && (
-                        <motion.span aria-hidden="true" initial={{ scale: 1, opacity: 0.7 }} animate={{ scale: 2.8, opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0 rounded-full bg-emerald-400" />
+                        <motion.span aria-hidden="true" initial={{ scale: 1, opacity: 0.7 }} animate={{ scale: 2.8, opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0 bg-[var(--rx-acc)]" />
                       )}
                     </motion.button>
                     <span className="relative flex-1 min-w-0">
@@ -206,11 +201,11 @@ export function TodoQuickPanel() {
                         className="absolute left-0 right-0 top-1/2 h-px bg-[var(--text-muted)] origin-left"
                       />
                     </span>
-                    <span className={`hidden sm:inline px-1.5 py-0.5 rounded-md text-[9px] font-semibold ${PRIORITY[item.priority].chip} ${item.completed ? "opacity-50" : ""}`}>{item.priority}</span>
+                    <span className={`hidden sm:inline text-[9px] font-bold uppercase tracking-[.08em] ${PRIORITY[item.priority].text} ${item.completed ? "opacity-50" : ""}`}>{item.priority}</span>
                     <button
                       onClick={() => deleteItem(item.id)}
                       aria-label="Delete task"
-                      className="p-1 rounded-md opacity-100 sm:opacity-0 group-hover:opacity-100 text-[var(--text-muted)] hover:text-rose-500 hover:bg-rose-500/10 transition-all cursor-pointer shrink-0"
+                      className="p-1 rounded-none opacity-100 sm:opacity-0 group-hover:opacity-100 text-[var(--text-muted)] hover:text-rose-600 transition-all cursor-pointer shrink-0"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

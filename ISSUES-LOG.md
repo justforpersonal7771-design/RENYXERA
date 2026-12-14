@@ -674,3 +674,12 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Now:** paper header with an ink rule, flat square card, marks line forest with a soft fill, syllabus line grey, ink rank badges, forest ticks and bars. Same behaviour (drag the curve, presets, set, launch). Checked at 1440 and 390, light.
 - **Code:** components/layout/goal-slider-panel.tsx. **Not checked:** dark mode, in production build.
 - **Step 3 (same day):** AI Tutor page: leftover indigo/violet (user bubble, step badges, shortcut box, buttons) moved to ink and forest. AI Mentor desk already used the app palette, nothing changed there.
+
+## L-113 · 14 Dec 2026 · Focus target and To-do redesigned (square), study tools no longer float over dialogs
+- **Owner feedback:** (1) Focus target was only recoloured, it still did not match the redesigned screens; (2) the study tools (Notes, Calc, PYQs, Ask Mentor) appeared on top of the Focus target and other screens; (3) make the curved things square and redesign them properly.
+- **Cause (2):** the tools dock sits at z-index 280, above dialogs at 100. **Fix:** `body:has([aria-modal="true"])` hides the dock and its floating panels while any dialog is open (app/globals.css, components/study/lesson-tools.tsx). Checked the rule in the browser.
+- **Cause (3):** an old "bold button" rule gives every dialog button a 14px radius and an offset shadow, keyed on class names. **Fix:** flat buttons in dialogs use `.sq-hover` instead; number stepper is square and forest (violet focus ring and hover removed, used app-wide).
+- **Focus target:** new layout: title + save state, one band with the two big numbers (study % → marks %) and square presets, chart with square handles, four numbers in one strip (no cards), topics as hairline rows with square ticks, flat ink launch bar. Same behaviour. Checked at 1440 and 390, light and dark.
+- **To-do panel:** count is the headline with a flat progress bar, square add button, priority and filter as flat tabs, hairline rows with square checkbox, no gradients. Checked at 1440 and 390, light and dark.
+- **Also:** planner cards, plan manager, schedule modal and quick Calendar panel: rounded corners removed.
+- **Not checked:** Focus target with a goal rank set (Goal button and strip), Calendar quick panel on phone, production build (running next).

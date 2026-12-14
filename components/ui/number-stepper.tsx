@@ -86,15 +86,15 @@ export function NumberStepper({
   const shown = decimals > 0 ? value.toFixed(decimals) : String(value);
 
   const btn =
-    "relative z-10 flex items-center justify-center w-9 shrink-0 rounded-lg text-[var(--text-secondary)] transition-all duration-200 cursor-pointer " +
-    "hover:text-white hover:bg-gradient-to-br hover:from-indigo-500 hover:to-violet-600 hover:shadow-md hover:shadow-indigo-500/30 " +
+    "relative z-10 flex items-center justify-center w-9 shrink-0 rounded-none text-[var(--text-secondary)] transition-all duration-200 cursor-pointer " +
+    "hover:text-[var(--rx-bg)] hover:bg-[var(--rx-ink)] " +
     "active:scale-90 data-[limit]:opacity-35 data-[limit]:hover:bg-none data-[limit]:hover:text-[var(--text-secondary)] data-[limit]:hover:shadow-none select-none";
 
   return (
     <motion.div
       animate={shell}
-      className={`stepper group/stepper relative isolate overflow-hidden flex items-center gap-1 p-1 ${h} rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-[border-color,box-shadow] duration-200 ` +
-        `focus-within:border-violet-500/70 focus-within:shadow-[0_0_0_4px_rgba(124,58,237,0.14),0_8px_24px_-10px_rgba(124,58,237,0.45)] ${className}`}
+      className={`stepper group/stepper relative isolate overflow-hidden flex items-center gap-1 p-1 ${h} rounded-none border border-[var(--border)] bg-[var(--surface)] transition-[border-color,box-shadow] duration-200 ` +
+        `focus-within:border-[var(--rx-acc)] focus-within:shadow-[0_0_0_3px_rgba(15,107,74,0.18)] ${className}`}
     >
       <AnimatePresence>
         {pulse.key > 0 && (
@@ -104,7 +104,7 @@ export function NumberStepper({
             initial={{ x: pulse.dir > 0 ? "60%" : "-60%", opacity: 0.55 }}
             animate={{ x: pulse.dir > 0 ? "-60%" : "60%", opacity: 0 }}
             transition={{ duration: 0.55, ease: "easeOut" }}
-            className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-transparent via-violet-500/30 to-transparent"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[var(--surface-secondary)]"
           />
         )}
       </AnimatePresence>
@@ -116,7 +116,7 @@ export function NumberStepper({
             initial={{ opacity: 1 }}
             animate={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="pointer-events-none absolute inset-0 rounded-xl ring-2 ring-inset ring-violet-500/60 shadow-[inset_0_0_14px_rgba(124,58,237,0.35)]"
+            className="pointer-events-none absolute inset-0 rounded-none ring-2 ring-inset ring-[var(--rx-acc)]"
           />
         )}
       </AnimatePresence>
@@ -156,7 +156,7 @@ export function NumberStepper({
               commitDraft();
             }
           }}
-          className={`absolute inset-0 w-full h-full bg-transparent text-center font-num font-semibold text-sm text-[var(--text-primary)] outline-none selection:bg-violet-500/25 ${
+          className={`absolute inset-0 w-full h-full bg-transparent text-center font-num font-semibold text-sm text-[var(--text-primary)] outline-none selection:bg-[var(--surface-secondary)] ${
             draft === null ? "text-transparent caret-transparent" : ""
           }`}
         />

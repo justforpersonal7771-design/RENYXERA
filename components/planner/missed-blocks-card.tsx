@@ -50,7 +50,7 @@ export function MissedBlocksCard() {
   });
 
   return (
-    <section aria-label="Missed study blocks" className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4 sm:p-5">
+    <section aria-label="Missed study blocks" className="rounded-none border border-amber-500/40 bg-amber-500/5 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="inline-flex items-center gap-1.5 text-xs font-black tracking-normal text-amber-700 dark:text-amber-300"><CalendarClock className="h-3.5 w-3.5" aria-hidden /> Study Planner</p>
@@ -58,14 +58,14 @@ export function MissedBlocksCard() {
           <p className="text-xs text-[var(--text-muted)]">We ask once a day and never move anything without you.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={roll} disabled={!!busy} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-indigo-600 px-4 text-xs font-bold text-white disabled:opacity-60 cursor-pointer">{busy === "roll" && <Loader2 className="h-3.5 w-3.5 animate-spin" />} Roll forward to tomorrow</button>
+          <button type="button" onClick={roll} disabled={!!busy} className="inline-flex h-9 items-center gap-1.5 rounded-none bg-indigo-600 px-4 text-xs font-bold text-white disabled:opacity-60 cursor-pointer">{busy === "roll" && <Loader2 className="h-3.5 w-3.5 animate-spin" />} Roll forward to tomorrow</button>
           {ent.tier === "pro" ? (
-            <button type="button" onClick={replan} disabled={!!busy} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--tint-butter)] px-4 text-xs font-bold text-[var(--tint-butter-ink)] disabled:opacity-60 cursor-pointer">{busy === "replan" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />} Re-plan the rest</button>
+            <button type="button" onClick={replan} disabled={!!busy} className="inline-flex h-9 items-center gap-1.5 rounded-none bg-[var(--tint-butter)] px-4 text-xs font-bold text-[var(--tint-butter-ink)] disabled:opacity-60 cursor-pointer">{busy === "replan" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />} Re-plan the rest</button>
           ) : (
-            <button type="button" onClick={() => openUpgrade("Re-plan the rest is a Topper feature")} className="cursor-pointer inline-flex h-9 items-center gap-1.5 rounded-lg border border-amber-500/50 px-4 text-xs font-bold text-amber-700 dark:text-amber-300"><Sparkles className="h-3.5 w-3.5" /> Re-plan the rest · Topper</button>
+            <button type="button" onClick={() => openUpgrade("Re-plan the rest is a Topper feature")} className="cursor-pointer inline-flex h-9 items-center gap-1.5 rounded-none border border-amber-500/50 px-4 text-xs font-bold text-amber-700 dark:text-amber-300"><Sparkles className="h-3.5 w-3.5" /> Re-plan the rest · Topper</button>
           )}
-          <button type="button" onClick={skip} disabled={!!busy} className="h-9 rounded-lg border border-[var(--border)] px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">Skip them</button>
-          <button type="button" onClick={dismiss} className="h-9 rounded-lg px-3 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">Ask me tomorrow</button>
+          <button type="button" onClick={skip} disabled={!!busy} className="h-9 rounded-none border border-[var(--border)] px-4 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">Skip them</button>
+          <button type="button" onClick={dismiss} className="h-9 rounded-none px-3 text-xs font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">Ask me tomorrow</button>
         </div>
       </div>
     </section>

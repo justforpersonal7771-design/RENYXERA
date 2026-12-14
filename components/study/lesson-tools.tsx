@@ -190,7 +190,7 @@ function MentorWindow({ open, onClose, lesson, section, notes, anchor, z, onRais
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }} transition={{ type: "spring", stiffness: 380, damping: 32 }}
             onPointerDownCapture={onRaise}
             style={{ zIndex: z, ...(anchor ? { right: anchor.right, bottom: anchor.bottom, left: "auto", transformOrigin: "bottom right" } : {}) }}
-            className={`fixed inset-x-2 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_30px_70px_-20px_rgba(0,0,0,.5)] sm:w-[420px] ${min ? "" : "h-[min(620px,calc(100dvh-10rem))]"}`}>
+            className={`lesson-float fixed inset-x-2 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_30px_70px_-20px_rgba(0,0,0,.5)] sm:w-[420px] ${min ? "" : "h-[min(620px,calc(100dvh-10rem))]"}`}>
             <div onPointerDown={(e) => { if (window.innerWidth >= 640 && !(e.target as HTMLElement).closest("button")) drag.start(e); }}
               className="flex cursor-grab items-center gap-2 border-b border-[var(--border)] px-3 py-2.5 active:cursor-grabbing sm:touch-none">
               <MentorLogo className="h-8" mode={c.busy ? "think" : "still"} />
@@ -257,7 +257,7 @@ function FloatPanel({ title, icon, anchor, z, onRaise, onClose, children, tools 
     <motion.div role="dialog" aria-label={title} drag dragListener={false} dragControls={drag} dragMomentum={false} dragElastic={0.04} onPointerDownCapture={onRaise}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }} transition={{ type: "spring", stiffness: 420, damping: 34 }}
       style={{ zIndex: z, ...(anchor ? { right: anchor.right, bottom: anchor.bottom, left: "auto", transformOrigin: "bottom right" } : {}) }}
-      className="fixed inset-x-2 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] flex max-h-[min(70dvh,640px)] flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_30px_70px_-20px_rgba(0,0,0,.45)] sm:w-[400px]">
+      className="lesson-float fixed inset-x-2 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] flex max-h-[min(70dvh,640px)] flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_30px_70px_-20px_rgba(0,0,0,.45)] sm:w-[400px]">
       <div onPointerDown={(e) => { if (window.innerWidth >= 640 && !(e.target as HTMLElement).closest("button")) drag.start(e); }}
         className="flex shrink-0 cursor-grab items-center gap-2 border-b border-[var(--border)] px-4 py-2.5 active:cursor-grabbing sm:touch-none">
         <p className="flex min-w-0 flex-1 items-center gap-2 text-sm font-bold text-[var(--text-primary)]">{icon}{title}</p>

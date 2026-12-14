@@ -775,3 +775,5 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] (me) Planner redesign steps 1-3 (Calendar page, planner cards, To-do/Calendar panels, Focus target panel, AI Tutor colours) built, smoke passed, pushed (L-111, L-112).
 - [ ] (owner) Look at Calendar, Focus target, To-do panel, Tutor on the live site (phone + desktop, light + dark).
 - [ ] (me) Still to do: To-do panel layout, planner day panel empty state, dark-mode pass of Focus target, Mentor chat view check.
+- [x] (me) Focus target + To-do redesigned square; study tools hide while a dialog is open; stepper square (L-113).
+- [ ] (owner) Open Focus target (desktop + phone, light + dark) and a study topic with the tools dock; confirm the tools no longer sit on top of it.

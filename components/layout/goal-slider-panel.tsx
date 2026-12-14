@@ -8,8 +8,8 @@ import { effectiveTargetYear } from "@/lib/goals/exam-year";
 import { NumberStepper } from "@/components/ui/number-stepper";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
-import { Target, X, RotateCcw, Clock3, FileQuestion, TrendingUp, Sparkles, Check, Play, ListChecks, Search, ArrowRight } from "lucide-react";
-import { CountUp, TiltCard } from "@/components/ui/interactive";
+import { Target, X, RotateCcw, Sparkles, Check, Play, ListChecks, Search, ArrowRight } from "lucide-react";
+import { CountUp } from "@/components/ui/interactive";
 import {
   ComposedChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip,
   ResponsiveContainer, ReferenceLine, ReferenceDot,
@@ -35,7 +35,7 @@ function formatStudyTime(seconds: number): string {
 function ChartTooltip({ active, payload, label }: any) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-[var(--surface)] border border-[var(--border)] rounded-lg px-3 py-2 shadow-xl text-xs pointer-events-none">
+    <div className="bg-[var(--surface)] border border-[var(--border)] rounded-none px-3 py-2 shadow-xl text-xs pointer-events-none">
       <p className="font-bold text-[var(--text-primary)] mb-1">{label} topics selected</p>
       {payload.map((p: any) => (
         <p key={p.dataKey} style={{ color: p.stroke }} className="font-semibold">
@@ -250,117 +250,65 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
         transition={{ type: "spring", stiffness: 320, damping: 28 }}
         className="nav-cluster relative w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden rounded-none border-2 border-[var(--rx-ink)] shadow-[0_30px_90px_-30px_rgba(8,17,13,0.6)]"
       >
-        {/* Header: drifting glows, animated icon, big live readout */}
-        <div className="relative shrink-0 overflow-hidden bg-[var(--surface)] border-b-2 border-[var(--rx-ink)] px-5 py-4 text-[var(--text-primary)] focus-head">
-
-          <div className="relative flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3 min-w-0">
-              <motion.div
-                className="hidden sm:flex w-11 h-11 rounded-none border-2 border-[var(--rx-ink)] items-center justify-center shrink-0"
-                animate={{ rotate: [0, 8, -6, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <Target className="w-5 h-5" />
-              </motion.div>
-              <div className="min-w-0">
-                <h2 className="font-bold text-lg sm:text-xl leading-tight">Focus target</h2>
-                <p className="hidden sm:block text-[11px] font-medium text-[var(--text-secondary)]">Past-paper weighted · highest-yield topics first</p>
-              </div>
+        {/* Header: title, save state, close. Then one band with the two big numbers and the presets. */}
+        <div className="relative shrink-0 bg-[var(--surface)] border-b-2 border-[var(--rx-ink)] text-[var(--text-primary)] focus-head">
+          <div className="flex items-start justify-between gap-4 px-5 pt-4">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[var(--text-secondary)]">Focus target</p>
+              <h2 className="mt-1 text-xl sm:text-2xl font-black leading-tight tracking-tight">Study what carries the marks.</h2>
+              <p className="hidden sm:block mt-0.5 text-xs text-[var(--text-secondary)]">Topics are ranked from past papers, highest-yield first. Drag the curve or pick a preset, then set it.</p>
             </div>
-            <div className="flex items-center gap-1.5 shrink-0">
-              {/* Save lives in the header so it's always in reach — previewing (drag,
-                  presets, "My goal") never saves by itself. */}
+            <div className="flex items-center gap-2 shrink-0">
+              {/* Save lives in the header so it's always in reach — previewing (drag, presets, "Goal") never saves by itself. */}
               {isInitialized && ranked.length > 0 && (
-                <AnimatePresence mode="wait" initial={false}>
-                  {isSaved ? (
-                    <motion.span
-                      key="saved"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-600/30 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-400/20 dark:border-emerald-300/30 dark:text-emerald-50"
-                      title="This is your saved Focus Target"
-                    >
-                      <Check className="w-3.5 h-3.5" /> <span className="font-num">{targetPercent}%</span><span className="hidden sm:inline">&nbsp;saved</span>
-                    </motion.span>
-                  ) : (
-                    <motion.button
-                      key="set"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={saveTarget}
-                      className="group relative overflow-hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--rx-ink)] text-[var(--rx-bg)] text-[11px] font-bold cursor-pointer"
-                    >
-                      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-[var(--border)] group-hover:translate-x-[300%] transition-transform duration-700" />
-                      <Target className="relative w-3.5 h-3.5" />
-                      <span className="relative">Set <span className="font-num">{draftPercent}%</span><span className="hidden sm:inline"> as Focus Target</span></span>
-                    </motion.button>
-                  )}
-                </AnimatePresence>
+                isSaved ? (
+                  <span className="inline-flex h-9 items-center gap-1.5 border-2 border-[var(--rx-acc)] px-3 text-[11px] font-bold uppercase tracking-[.08em] text-[var(--rx-acc)]" title="This is your saved Focus target">
+                    <Check className="w-3.5 h-3.5" /> <span className="font-num">{targetPercent}%</span><span className="hidden sm:inline">&nbsp;saved</span>
+                  </span>
+                ) : (
+                  <button onClick={saveTarget} className="inline-flex h-9 cursor-pointer items-center gap-1.5 bg-[var(--rx-ink)] px-3 text-[11px] font-bold uppercase tracking-[.08em] text-[var(--rx-bg)] hover:bg-[var(--rx-acc)]">
+                    <Target className="w-3.5 h-3.5" />
+                    <span>Set <span className="font-num">{draftPercent}%</span><span className="hidden sm:inline"> as target</span></span>
+                  </button>
+                )
               )}
-              <button
-                onClick={onClose}
-                className="group p-2 rounded-xl hover:bg-[var(--surface-secondary)] transition-colors cursor-pointer"
-                aria-label="Close"
-              >
-                <X className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
+              <button onClick={onClose} className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border-2 border-[var(--rx-ink)] hover:bg-[var(--rx-ink)] hover:text-[var(--rx-bg)]" aria-label="Close">
+                <X className="w-4 h-4" />
               </button>
             </div>
           </div>
 
           {isInitialized && ranked.length > 0 && (
-            <div className="relative mt-3 flex flex-col md:flex-row md:items-end justify-between gap-2.5">
-              <div className="flex items-end gap-x-5 gap-y-1 flex-wrap">
+            <div className="mt-4 flex flex-col gap-4 border-t border-[var(--border)] px-5 py-4 md:flex-row md:items-end md:justify-between">
+              <div className="flex items-end gap-x-6 gap-y-2 flex-wrap">
                 <div>
-                  <span className="block text-xs font-bold tracking-normal text-[var(--text-secondary)]">Study</span>
-                  <CountUp value={Math.round(syllabusShown)} suffix="%" duration={0.5} className="text-2xl sm:text-4xl font-bold leading-none" />
-                  <span className="ml-1 text-xs sm:text-sm font-medium text-[var(--text-secondary)]">of syllabus</span>
+                  <span className="block text-[10px] font-bold uppercase tracking-[.16em] text-[var(--text-secondary)]">Study</span>
+                  <CountUp value={Math.round(syllabusShown)} suffix="%" duration={0.5} className="text-4xl sm:text-5xl font-black leading-none tracking-tight" />
+                  <span className="ml-1.5 text-xs font-medium text-[var(--text-secondary)]">of the syllabus</span>
                 </div>
-                <ArrowRight className="hidden sm:block w-5 h-5 text-[var(--text-muted)] mb-2" />
+                <ArrowRight className="hidden sm:block w-6 h-6 text-[var(--text-muted)] mb-2" />
                 <div>
-                  <span className="block text-xs font-bold tracking-normal text-[var(--text-secondary)]">Covers</span>
-                  <CountUp value={effectiveMarksCaptured} decimals={1} suffix="%" duration={0.5} className="text-2xl sm:text-4xl font-bold leading-none text-[var(--rx-acc)]" />
-                  <span className="ml-1 text-xs sm:text-sm font-medium text-[var(--text-secondary)]">of past-paper marks</span>
+                  <span className="block text-[10px] font-bold uppercase tracking-[.16em] text-[var(--text-secondary)]">Covers</span>
+                  <CountUp value={effectiveMarksCaptured} decimals={1} suffix="%" duration={0.5} className="text-4xl sm:text-5xl font-black leading-none tracking-tight text-[var(--rx-acc)]" />
+                  <span className="ml-1.5 text-xs font-medium text-[var(--text-secondary)]">of past-paper marks</span>
                 </div>
               </div>
-              {/* Reset + presets, side by side */}
-              <div className="flex items-center gap-2 w-full md:w-auto">
-              <button
-                onClick={handleReset}
-                title="Reset to the full syllabus"
-                className="group shrink-0 flex items-center gap-1.5 h-[38px] px-2.5 sm:px-3 rounded-xl text-[11px] font-semibold bg-black/15 hover:bg-[var(--surface-secondary)] border border-white/15 transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5 transition-transform duration-500 group-hover:-rotate-[360deg]" /> Reset
-              </button>
-              <div className="flex-1 md:flex-none min-w-0 flex items-center justify-between gap-0.5 p-1 rounded-xl bg-black/15 border border-white/15">
+              <div className="flex items-stretch gap-0 w-full md:w-auto" role="group" aria-label="Presets">
                 {presets.map((p) => (
-                  <button
-                    key={p}
-                    onClick={() => applyPercent(p)}
-                    className={`relative px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${draftPercent === p ? "text-[var(--rx-ink)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
-                  >
-                    {draftPercent === p && (
-                      <motion.span layoutId="focus-preset" className="absolute inset-0 rounded-lg bg-white shadow" transition={{ type: "spring", stiffness: 450, damping: 32 }} />
-                    )}
-                    <span className="relative font-num">{p}%</span>
+                  <button key={p} onClick={() => applyPercent(p)} aria-pressed={draftPercent === p}
+                    className={`h-10 min-w-0 flex-1 md:flex-none md:w-16 cursor-pointer border-2 border-[var(--rx-ink)] -ml-[2px] first:ml-0 text-sm font-bold font-num ${draftPercent === p ? "bg-[var(--rx-ink)] text-[var(--rx-bg)]" : "bg-transparent text-[var(--text-primary)] sq-hover"}`}>
+                    {p}%
                   </button>
                 ))}
                 {goalPlan?.hasTarget && goalRank && (
-                  <button
-                    onClick={() => applyPercent(goalPlan.recommendedPercent)}
-                    title={`Recommended for AIR ${goalRank.toLocaleString()}`}
-                    className={`relative shrink-0 flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${draftPercent === goalPlan.recommendedPercent ? "text-[var(--rx-ink)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}
-                  >
-                    {draftPercent === goalPlan.recommendedPercent && (
-                      <motion.span layoutId="focus-preset" className="absolute inset-0 rounded-lg bg-white shadow" transition={{ type: "spring", stiffness: 450, damping: 32 }} />
-                    )}
-                    <Sparkles className="relative w-3 h-3" />
-                    <span className="relative">Goal</span>
+                  <button onClick={() => applyPercent(goalPlan.recommendedPercent)} title={`Recommended for AIR ${goalRank.toLocaleString()}`} aria-pressed={draftPercent === goalPlan.recommendedPercent}
+                    className={`inline-flex h-10 flex-1 md:flex-none items-center justify-center gap-1 px-3 cursor-pointer border-2 border-[var(--rx-acc)] -ml-[2px] text-xs font-bold uppercase tracking-[.08em] ${draftPercent === goalPlan.recommendedPercent ? "bg-[var(--rx-acc)] text-white" : "text-[var(--rx-acc)] sq-hover"}`}>
+                    <Sparkles className="w-3 h-3" /> Goal
                   </button>
                 )}
-              </div>
+                <button onClick={handleReset} title="Reset to the full syllabus" className="group ml-3 inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 px-1 text-[11px] font-bold uppercase tracking-[.08em] text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+                  <RotateCcw className="w-3.5 h-3.5 transition-transform duration-500 group-hover:-rotate-[360deg]" /> Reset
+                </button>
               </div>
             </div>
           )}
@@ -381,11 +329,10 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                 <motion.div
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="shrink-0 flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3.5 py-2.5"
+                  className="shrink-0 flex items-center gap-3 border-l-2 border-[var(--rx-acc)] bg-[var(--surface-secondary)] px-3.5 py-2.5"
                 >
                   <span className="relative flex w-2.5 h-2.5 shrink-0">
-                    <span className="absolute inset-0 rounded-full bg-[var(--rx-acc)] animate-ping opacity-60" />
-                    <span className="relative w-2.5 h-2.5 rounded-full bg-[var(--rx-acc)]" />
+                    <span className="relative w-2.5 h-2.5 bg-[var(--rx-acc)]" />
                   </span>
                   <p className="flex-1 min-w-0 text-xs text-[var(--text-secondary)] leading-snug">
                     Your goal <span className="font-semibold text-[var(--text-primary)]">AIR {goalRank.toLocaleString()}</span> needs about{" "}
@@ -397,7 +344,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                   ) : (
                     <button
                       onClick={() => applyPercent(goalPlan.recommendedPercent)}
-                      className="shrink-0 px-3 py-1.5 rounded-lg btn-main text-[11px] font-semibold  cursor-pointer"
+                      className="shrink-0 h-8 px-3 bg-[var(--rx-ink)] text-[var(--rx-bg)] text-[11px] font-bold uppercase tracking-[.08em] cursor-pointer hover:bg-[var(--rx-acc)]"
                     >
                       Apply
                     </button>
@@ -405,10 +352,10 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                 </motion.div>
               )}
 
-              <div className="spotlight relative rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)]/40 p-3.5 h-[330px] lg:h-auto lg:flex-1 lg:min-h-[260px] shrink-0 lg:shrink flex flex-col">
+              <div className="relative border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] pt-3 h-[330px] lg:h-auto lg:flex-1 lg:min-h-[260px] shrink-0 lg:shrink flex flex-col">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-semibold text-[var(--text-muted)]">Drag the curve or pick a preset, then press Set</span>
-                  <span className="text-xs font-num font-bold text-[var(--rx-acc)]">{result.includedCount} topics</span>
+                  <span className="text-[10px] font-bold uppercase tracking-[.16em] text-[var(--text-secondary)]">Marks vs topics</span>
+                  <span className="text-xs font-num font-bold text-[var(--rx-acc)]">{result.includedCount} topics in focus</span>
                 </div>
 
                 <div className="flex-1 min-h-[170px] select-none" style={{ cursor: isDragging ? "grabbing" : "grab" }}>
@@ -439,17 +386,17 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                       <YAxis stroke="var(--text-muted)" fontSize={10} tickLine={false} axisLine={false} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} interval={0} width={40} tickFormatter={(v) => `${v}%`} />
                       <RechartsTooltip content={<ChartTooltip />} cursor={{ stroke: "var(--border)", strokeWidth: 1, strokeDasharray: "4 4" }} />
                       <ReferenceLine x={result.includedCount} stroke="#7a8a80" strokeOpacity={0.6} strokeDasharray="4 4" />
-                      <Area type="linear" dataKey="syllabusPercent" name="Syllabus Covered" stroke="#7a8a80" strokeWidth={2.5} fill="url(#focusSyllabusFill)" dot={false} isAnimationActive={false} />
+                      <Area type="linear" dataKey="syllabusPercent" name="Syllabus Covered" stroke="#7a8a80" strokeWidth={2} fill="url(#focusSyllabusFill)" dot={false} isAnimationActive={false} />
                       <Area type="monotone" dataKey="marksPercent" name="Marks Covered" stroke="#0f6b4a" strokeWidth={2.5} fill="url(#focusMarksFill)" dot={false} isAnimationActive={false} />
-                      <ReferenceDot x={handlePoint.topicsSelected} y={handlePoint.syllabusPercent} r={5} fill="#7a8a80" stroke="var(--surface)" strokeWidth={2} />
+                      <ReferenceDot x={handlePoint.topicsSelected} y={handlePoint.syllabusPercent} r={5} shape={(props: any) => <rect x={props.cx - 4} y={props.cy - 4} width={8} height={8} fill="#7a8a80" stroke="var(--surface)" strokeWidth={2} />} />
                       <ReferenceDot
                         x={handlePoint.topicsSelected}
                         y={handlePoint.marksPercent}
                         r={7}
                         shape={(props: any) => (
                           <g>
-                            <circle cx={props.cx} cy={props.cy} r={14} fill="#0f6b4a" className="focus-handle-pulse" />
-                            <circle cx={props.cx} cy={props.cy} r={7} fill="#0f6b4a" stroke="var(--surface)" strokeWidth={2.5} style={{ filter: "drop-shadow(0 0 6px rgba(15,107,74,0.5))" }} />
+                            <rect x={props.cx - 12} y={props.cy - 12} width={24} height={24} fill="#0f6b4a" className="focus-handle-pulse" />
+                            <rect x={props.cx - 7} y={props.cy - 7} width={14} height={14} fill="#0f6b4a" stroke="var(--surface)" strokeWidth={2.5} />
                           </g>
                         )}
                       />
@@ -460,34 +407,34 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                 <div className="flex flex-wrap items-center justify-between gap-3 mt-2.5">
                   <div className="flex items-center gap-4">
                     <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--rx-acc)]">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--rx-acc)]" /> Marks covered
+                      <span className="w-2.5 h-2.5 bg-[var(--rx-acc)]" /> Marks covered
                     </span>
                     <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--text-secondary)]">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#7a8a80]" /> Syllabus covered
+                      <span className="w-2.5 h-2.5 bg-[#7a8a80]" /> Syllabus covered
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* Stat tiles */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
-                <StatTile icon={Target} label="Topics selected" value={effectiveTopics.length} suffix={`/${result.totalTopics}`} color="violet" />
-                <StatTile icon={TrendingUp} label="Marks covered" value={effectiveMarksCaptured} decimals={1} suffix="%" color="amber" />
-                <StatTile icon={FileQuestion} label="PYQ questions" value={launchPool.length} suffix={`/${result.totalPyqQuestions}`} color="sky" />
-                <StatTile icon={Clock3} label="Est. study time" value={Math.round(effectiveStudySeconds / 3600)} suffix="h" color="emerald" />
+              {/* Four numbers in one strip, no cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 shrink-0 border-t border-[var(--border)]">
+                <StatTile label="Topics selected" value={effectiveTopics.length} suffix={`/${result.totalTopics}`} />
+                <StatTile label="Marks covered" value={effectiveMarksCaptured} decimals={1} suffix="%" />
+                <StatTile label="PYQ questions" value={launchPool.length} suffix={`/${result.totalPyqQuestions}`} />
+                <StatTile label="Study time" value={Math.round(effectiveStudySeconds / 3600)} suffix="h" />
               </div>
             </div>
 
             {/* Right: topic checklist + launch */}
-            <div className="lg:col-span-2 shrink-0 lg:shrink h-[560px] lg:h-auto lg:min-h-0 flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)]/30 overflow-hidden">
+            <div className="lg:col-span-2 shrink-0 lg:shrink h-[560px] lg:h-auto lg:min-h-0 flex flex-col border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] overflow-hidden">
               <div className="shrink-0 px-4 pt-3 pb-2.5 border-b border-[var(--border-subtle)] space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                  <h3 className="text-[10px] font-bold uppercase tracking-[.16em] text-[var(--text-secondary)]">
                     Topics <span className="font-num text-[var(--text-muted)] font-semibold">{effectiveTopics.length}/{ranked.length}</span>
                   </h3>
                   <div className="flex items-center gap-1">
-                    <button onClick={handleSelectAll} className="px-2 py-1 rounded-lg text-[11px] font-semibold text-[var(--rx-acc)] hover:bg-[var(--surface-secondary)] cursor-pointer transition-colors">All</button>
-                    <button onClick={handleClearAll} className="px-2 py-1 rounded-lg text-[11px] font-semibold text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] cursor-pointer transition-colors">None</button>
+                    <button onClick={handleSelectAll} className="h-7 px-2.5 border border-[var(--border)] text-[11px] font-bold uppercase tracking-[.06em] text-[var(--rx-acc)] sq-hover cursor-pointer">All</button>
+                    <button onClick={handleClearAll} className="h-7 px-2.5 border border-[var(--border)] text-[11px] font-bold uppercase tracking-[.06em] text-[var(--text-secondary)] sq-hover cursor-pointer">None</button>
                   </div>
                 </div>
                 <div className="relative">
@@ -496,12 +443,12 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                     value={topicQuery}
                     onChange={(e) => setTopicQuery(e.target.value)}
                     placeholder="Search topics or subjects…"
-                    className="w-full pl-8 pr-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)] search-input"
+                    className="w-full pl-8 pr-3 py-2 border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)] search-input"
                   />
                 </div>
               </div>
 
-              <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-2.5 space-y-1">
+              <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
                 {ranked.map((t, i) => {
                   const key = topicKey(t);
                   if (q && !t.topic.toLowerCase().includes(q) && !t.subject.toLowerCase().includes(q)) return null;
@@ -517,19 +464,14 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                           <span className="h-px flex-1 bg-[var(--border)]" />
                         </div>
                       )}
-                      <motion.button
-                        layout="position"
-                        whileHover={{ x: 3 }}
-                        whileTap={{ scale: 0.98 }}
+                      <button
                         onClick={() => toggleTopic(t)}
                         aria-pressed={checked}
-                        className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border text-left cursor-pointer transition-colors ${
-                          checked
-                            ? "bg-[var(--surface)] border-[var(--border)] hover:border-[var(--border)]"
-                            : "bg-transparent border-transparent opacity-55 hover:opacity-90"
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 border-b border-[var(--border-subtle)] text-left cursor-pointer ${
+                          checked ? "sq-hover" : "opacity-55 hover:opacity-90 sq-hover"
                         }`}
                       >
-                        <span className={`w-[18px] h-[18px] rounded-md shrink-0 flex items-center justify-center border transition-colors ${checked ? "bg-[var(--rx-acc)] border-transparent" : "border-[var(--border-strong)]"}`}>
+                        <span className={`w-[18px] h-[18px] shrink-0 flex items-center justify-center border-[1.5px] ${checked ? "bg-[var(--rx-acc)] border-[var(--rx-acc)]" : "border-[var(--rx-ink)]"}`}>
                           <AnimatePresence>
                             {checked && (
                               <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: "spring", stiffness: 600, damping: 22 }}>
@@ -538,29 +480,29 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                             )}
                           </AnimatePresence>
                         </span>
-                        <span className={`w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-[10px] font-num font-bold ${medal ? medal : "bg-[var(--surface-secondary)] text-[var(--text-muted)]"}`}>
+                        <span className={`w-6 h-6 shrink-0 flex items-center justify-center text-[10px] font-num font-bold ${medal ? medal : "bg-[var(--surface-secondary)] text-[var(--text-muted)]"}`}>
                           {i + 1}
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className="text-xs font-semibold text-[var(--text-primary)] truncate">{t.topic}</p>
                           <div className="flex items-center gap-2 mt-0.5">
                             <p className="text-[10px] text-[var(--text-muted)] font-medium truncate">{t.subject}</p>
-                            <span className="ml-auto h-1 w-12 shrink-0 rounded-full bg-[var(--surface-secondary)] overflow-hidden">
-                              <span className="block h-full rounded-full bg-[var(--rx-acc)]" style={{ width: `${(t.marksShare / maxShare) * 100}%` }} />
+                            <span className="ml-auto h-1 w-12 shrink-0 bg-[var(--surface-secondary)] overflow-hidden">
+                              <span className="block h-full bg-[var(--rx-acc)]" style={{ width: `${(t.marksShare / maxShare) * 100}%` }} />
                             </span>
                           </div>
                         </div>
                         <span className="text-[11px] font-num font-bold text-[var(--rx-acc)] shrink-0 w-10 text-right">
                           {t.marksShare.toFixed(1)}%
                         </span>
-                      </motion.button>
+                      </button>
                     </div>
                   );
                 })}
               </div>
 
               {/* Launch */}
-              <div className="shrink-0 p-3 border-t border-[var(--border-subtle)] bg-[var(--surface)]/70 space-y-2.5">
+              <div className="shrink-0 p-3 border-t-2 border-[var(--rx-ink)] bg-[var(--surface)] space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <label className="text-[11px] font-semibold text-[var(--text-secondary)] flex items-center gap-1.5">
                     <ListChecks className="w-3.5 h-3.5" /> Questions
@@ -580,14 +522,14 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                   whileTap={{ scale: 0.97 }}
                   onClick={handleLaunchTest}
                   disabled={launchPool.length === 0 || isLaunching}
-                  className="group relative overflow-hidden w-full flex items-center justify-center gap-2 h-11 grad-brand disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-xl cursor-pointer"
+                  className="group relative overflow-hidden w-full flex items-center justify-center gap-2 h-11 bg-[var(--rx-ink)] text-[var(--rx-bg)] hover:bg-[var(--rx-acc)] disabled:opacity-50 disabled:cursor-not-allowed text-xs font-bold uppercase tracking-[.1em] cursor-pointer"
                 >
                   {isLaunching ? (
                     <motion.span animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} className="relative">
                       <RotateCcw className="w-4 h-4" />
                     </motion.span>
                   ) : (
-                    <Play className="relative w-4 h-4 fill-white" />
+                    <Play className="relative w-4 h-4 fill-current" />
                   )}
                   <span className="relative">{isLaunching ? "Building your test…" : "Launch test from selection"}</span>
                 </motion.button>
@@ -600,26 +542,14 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
   );
 }
 
-function StatTile({ icon: Icon, label, value, suffix = "", decimals = 0, color }: {
-  icon: any; label: string; value: number; suffix?: string; decimals?: number; color: "violet" | "amber" | "sky" | "emerald";
-}) {
-  const colorMap = {
-    violet: { badge: "text-[var(--rx-acc)] bg-[var(--surface-secondary)]", glow: "bg-[var(--rx-acc)]" },
-    amber: { badge: "text-[var(--rx-acc)] bg-[var(--surface-secondary)]", glow: "bg-[var(--rx-acc)]" },
-    sky: { badge: "text-[var(--rx-acc)] bg-[var(--surface-secondary)]", glow: "bg-[var(--rx-acc)]" },
-    emerald: { badge: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10", glow: "bg-emerald-500" },
-  }[color];
+function StatTile({ label, value, suffix = "", decimals = 0 }: { label: string; value: number; suffix?: string; decimals?: number }) {
   return (
-    <TiltCard max={6} className="relative overflow-hidden p-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)]/40 group">
-      <span className={`absolute -top-8 -right-8 w-20 h-20 rounded-full blur-2xl opacity-10 group-hover:opacity-30 transition-opacity ${colorMap.glow}`} />
-      <div className={`relative w-7 h-7 rounded-lg flex items-center justify-center mb-2 transition-transform group-hover:scale-110 group-hover:-rotate-6 ${colorMap.badge}`}>
-        <Icon className="w-3.5 h-3.5" />
-      </div>
-      <p className="relative flex items-baseline gap-0.5 text-lg font-bold text-[var(--text-primary)] leading-tight whitespace-nowrap">
+    <div className="border-l border-[var(--border)] first:border-l-0 px-3 py-3 max-sm:[&:nth-child(3)]:border-l-0">
+      <p className="flex items-baseline gap-0.5 text-2xl font-black leading-none tracking-tight text-[var(--text-primary)] whitespace-nowrap">
         <CountUp value={value} decimals={decimals} duration={0.5} />
         <span className="font-num text-sm font-semibold text-[var(--text-secondary)]">{suffix}</span>
       </p>
-      <p className="relative text-[10px] font-semibold text-[var(--text-muted)]">{label}</p>
-    </TiltCard>
+      <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-[var(--text-muted)]">{label}</p>
+    </div>
   );
 }

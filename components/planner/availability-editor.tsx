@@ -20,10 +20,10 @@ export function WindowsEditor({ value, onChange }: { value: Win[]; onChange: (w:
           <TimePicker value={w.start} onChange={(v) => set(i, { start: v })} step={15} className="w-28" />
           <span className="text-xs text-[var(--text-muted)]">to</span>
           <TimePicker value={w.end} onChange={(v) => set(i, { end: v })} step={15} className="w-28" />
-          <button type="button" aria-label="Remove this time" onClick={() => onChange(value.filter((_, k) => k !== i))} className="grid h-7 w-7 place-items-center rounded-lg text-[var(--text-muted)] hover:bg-rose-500/10 hover:text-rose-500 cursor-pointer"><X className="h-3.5 w-3.5" /></button>
+          <button type="button" aria-label="Remove this time" onClick={() => onChange(value.filter((_, k) => k !== i))} className="grid h-7 w-7 place-items-center rounded-none text-[var(--text-muted)] hover:bg-rose-500/10 hover:text-rose-500 cursor-pointer"><X className="h-3.5 w-3.5" /></button>
         </div>
       ))}
-      <button type="button" onClick={() => { const last = value[value.length - 1]; const start = last ? addHours(last.end, 1) : "18:00"; onChange([...value, { start, end: addHours(start, 1) }]); }} className="inline-flex h-8 items-center gap-1 rounded-lg border border-dashed border-[var(--border)] px-2.5 text-xs font-bold text-[var(--rx-acc)] hover:bg-violet-500/5 cursor-pointer"><Plus className="h-3.5 w-3.5" /> Add a time</button>
+      <button type="button" onClick={() => { const last = value[value.length - 1]; const start = last ? addHours(last.end, 1) : "18:00"; onChange([...value, { start, end: addHours(start, 1) }]); }} className="inline-flex h-8 items-center gap-1 rounded-none border border-dashed border-[var(--border)] px-2.5 text-xs font-bold text-[var(--rx-acc)] hover:bg-violet-500/5 cursor-pointer"><Plus className="h-3.5 w-3.5" /> Add a time</button>
     </div>
   );
 }
@@ -43,7 +43,7 @@ export function AvailabilityEditor({ value, onChange }: { value: Availability; o
         <span className="text-xs font-bold text-[var(--text-secondary)]">Quick start:</span>
         {PRESETS.map((p) => <button key={p.label} type="button" onClick={() => onChange({ ...value, weekly: p.build() })} className="h-8 rounded-full border border-[var(--border)] px-3 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">{p.label}</button>)}
       </div>
-      <ul className="divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border)]">
+      <ul className="divide-y divide-[var(--border-subtle)] rounded-none border border-[var(--border)]">
         {[1, 2, 3, 4, 5, 6, 0].map((d) => {
           const ws = value.weekly[d] ?? [];
           const mins = windowMinutes(cleanWindows(ws));
@@ -70,18 +70,18 @@ export function DayOverridesEditor({ value, onChange, min }: { value: Availabili
     <div className="space-y-2">
       {entries.length === 0 && <p className="text-xs text-[var(--text-muted)]">No special days. Add one when your day is different.</p>}
       {entries.map(([date, ws]) => (
-        <div key={date} className="flex flex-wrap items-start gap-x-3 gap-y-2 rounded-xl border border-[var(--border)] p-2.5">
+        <div key={date} className="flex flex-wrap items-start gap-x-3 gap-y-2 rounded-none border border-[var(--border)] p-2.5">
           <div className="w-40 shrink-0"><DatePicker value={date} onChange={(v) => v && v !== date && rename(date, v)} min={min} compact /></div>
           <div className="min-w-0 flex-1">
             {ws === null ? <p className="pt-1.5 text-sm font-semibold text-[var(--text-secondary)]">Day off: nothing is planned.</p> : <WindowsEditor value={ws} onChange={(w) => set(date, w)} />}
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
-            <button type="button" onClick={() => set(date, ws === null ? [{ start: "18:00", end: "20:00" }] : null)} className="h-8 rounded-lg border border-[var(--border)] px-2.5 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">{ws === null ? "I'm free" : "Day off"}</button>
-            <button type="button" aria-label="Remove this day" onClick={() => { const n = { ...value }; delete n[date]; onChange(n); }} className="grid h-8 w-8 place-items-center rounded-lg text-[var(--text-muted)] hover:bg-rose-500/10 hover:text-rose-500 cursor-pointer"><X className="h-4 w-4" /></button>
+            <button type="button" onClick={() => set(date, ws === null ? [{ start: "18:00", end: "20:00" }] : null)} className="h-8 rounded-none border border-[var(--border)] px-2.5 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">{ws === null ? "I'm free" : "Day off"}</button>
+            <button type="button" aria-label="Remove this day" onClick={() => { const n = { ...value }; delete n[date]; onChange(n); }} className="grid h-8 w-8 place-items-center rounded-none text-[var(--text-muted)] hover:bg-rose-500/10 hover:text-rose-500 cursor-pointer"><X className="h-4 w-4" /></button>
           </div>
         </div>
       ))}
-      <button type="button" onClick={addDate} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] px-3 text-xs font-bold text-[var(--rx-acc)] hover:bg-violet-500/5 cursor-pointer"><Plus className="h-3.5 w-3.5" /> Change a specific day</button>
+      <button type="button" onClick={addDate} className="inline-flex h-9 items-center gap-1.5 rounded-none border border-dashed border-[var(--border)] px-3 text-xs font-bold text-[var(--rx-acc)] hover:bg-violet-500/5 cursor-pointer"><Plus className="h-3.5 w-3.5" /> Change a specific day</button>
     </div>
   );
 }

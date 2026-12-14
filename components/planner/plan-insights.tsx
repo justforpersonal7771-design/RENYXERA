@@ -134,8 +134,8 @@ export function PlanInsights() {
     try { if (await replace({ ...opts, start: today, examDate: examShift ?? opts.examDate, availability: shiftAvailability(opts.availability, extra) }, `What-if plan on ${today}`)) { setExtra(0); setExamShift(null); } } finally { setBusy(null); }
   };
 
-  const card = "rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6";
-  const btn = "inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] px-4 text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] disabled:opacity-60 cursor-pointer";
+  const card = "rounded-none border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6";
+  const btn = "inline-flex h-10 items-center gap-2 rounded-none border border-[var(--border)] px-4 text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] disabled:opacity-60 cursor-pointer";
   const h = HEALTH[progress.health];
   const diff = (a: number, b: number) => (b === a ? "same" : `${b > a ? "+" : ""}${b - a}`);
 
@@ -156,7 +156,7 @@ export function PlanInsights() {
                 ["So far", `${progress.doneToDate} of ${progress.dueToDate} due blocks`, `${progress.hoursDoneToDate} of ${progress.hoursPlannedToDate} h`],
                 ["Whole plan", `${progress.done} of ${progress.total} blocks`, `${Math.round((progress.done / progress.total) * 100)}% done`],
                 ["Spaced reviews", reviewsOn ? "On" : "Off", "1, 3, 7, 14 days"],
-              ].map(([k, v, s]) => <div key={k} className="rounded-xl bg-[var(--surface-secondary)]/60 p-3"><dt className="text-xs font-black tracking-normal text-[var(--text-muted)]">{k}</dt><dd className="mt-0.5 text-sm font-extrabold text-[var(--text-primary)]">{v}</dd><dd className="text-xs text-[var(--text-muted)]">{s}</dd></div>)}
+              ].map(([k, v, s]) => <div key={k} className="rounded-none bg-[var(--surface-secondary)]/60 p-3"><dt className="text-xs font-black tracking-normal text-[var(--text-muted)]">{k}</dt><dd className="mt-0.5 text-sm font-extrabold text-[var(--text-primary)]">{v}</dd><dd className="text-xs text-[var(--text-muted)]">{s}</dd></div>)}
             </dl>
             {pro && <p className="mt-3 text-sm text-[var(--text-secondary)]">{progress.advice}</p>}
           </>
@@ -183,7 +183,7 @@ export function PlanInsights() {
         <h2 className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)]"><Sparkles className="h-4 w-4 text-amber-500" aria-hidden /> What if? <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">Topper</span></h2>
         {!pro ? (
           <div className="mt-2"><p className="text-sm text-[var(--text-secondary)]">Try studying more or less each day, or a different exam date, and see how your plan changes before you commit.</p>
-            <button type="button" onClick={() => lock("What-if planning")} className="mt-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-[var(--tint-butter)] px-5 text-sm font-bold text-[var(--tint-butter-ink)]">Unlock with Topper</button></div>
+            <button type="button" onClick={() => lock("What-if planning")} className="mt-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-none bg-[var(--tint-butter)] px-5 text-sm font-bold text-[var(--tint-butter-ink)]">Unlock with Topper</button></div>
         ) : !opts ? <p className="mt-2 text-sm text-[var(--text-secondary)]">Make a plan first, then compare changes here.</p> : (
           <>
             <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -199,7 +199,7 @@ export function PlanInsights() {
                   ))}
                 </tbody></table></div>
             )}
-            <button type="button" onClick={applyWhatIf} disabled={busy === "whatif" || (extra === 0 && examShift === null)} className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer">{busy === "whatif" ? <><Loader2 className="h-4 w-4 animate-spin" /> Applying…</> : "Use this plan instead"}</button>
+            <button type="button" onClick={applyWhatIf} disabled={busy === "whatif" || (extra === 0 && examShift === null)} className="mt-4 inline-flex h-10 items-center gap-2 rounded-none bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer">{busy === "whatif" ? <><Loader2 className="h-4 w-4 animate-spin" /> Applying…</> : "Use this plan instead"}</button>
             <p className="mt-2 text-xs text-[var(--text-muted)]">Using it replaces the blocks you haven&apos;t done yet. Finished blocks stay.</p>
           </>
         )}

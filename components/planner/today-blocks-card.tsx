@@ -25,7 +25,7 @@ export function TodayBlocksCard() {
   const next = blocks.find((b) => !b.completed);
 
   return (
-    <section aria-label="Today's study blocks" className="spotlight rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+    <section aria-label="Today's study blocks" className="spotlight rounded-none border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="inline-flex items-center gap-1.5 text-xs font-black tracking-normal text-[var(--rx-acc)]"><CalendarCheck className="h-3.5 w-3.5" aria-hidden /> Today in your Study Planner</p>
         <span className="text-xs font-bold text-[var(--text-secondary)]">{done} of {blocks.length} done</span>
@@ -35,14 +35,14 @@ export function TodayBlocksCard() {
         {blocks.map((b) => (
           <li key={b.id} className="flex items-center gap-3 py-2.5">
             <button type="button" aria-label={b.completed ? `Mark "${b.title}" not done` : `Mark "${b.title}" done`} onClick={() => void updateEvent(b.id, { completed: !b.completed, status: b.completed ? "Pending" : "Completed" })}
-              className={`grid h-6 w-6 shrink-0 place-items-center rounded-md border cursor-pointer transition ${b.completed ? "border-emerald-500 bg-emerald-500 text-white" : "border-[var(--border)] hover:border-[var(--border)]"}`}>{b.completed && <Check className="h-4 w-4" strokeWidth={3} />}</button>
+              className={`grid h-6 w-6 shrink-0 place-items-center rounded-none border cursor-pointer transition ${b.completed ? "border-emerald-500 bg-emerald-500 text-white" : "border-[var(--border)] hover:border-[var(--border)]"}`}>{b.completed && <Check className="h-4 w-4" strokeWidth={3} />}</button>
             <span className="min-w-0 flex-1">
               <span className={`block truncate text-sm font-semibold ${b.completed ? "text-[var(--text-muted)] line-through" : "text-[var(--text-primary)]"}`}>{b.title}</span>
               <span className="block text-xs text-[var(--text-muted)]">{b.startTime ? `${b.startTime}${b.endTime ? ` to ${b.endTime}` : ""}` : "Any time today"}</span>
             </span>
-            {!b.completed && (b.category === "Revision" || /^Review/i.test(b.title)) && <Link href={`/revision/session?n=15${b.subject ? `&focus=${encodeURIComponent(b.subject)}` : ""}`} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--tint-rose-ink)]/40 bg-[var(--tint-rose)] px-3 text-xs font-bold text-[var(--tint-rose-ink)]">Revise</Link>}
+            {!b.completed && (b.category === "Revision" || /^Review/i.test(b.title)) && <Link href={`/revision/session?n=15${b.subject ? `&focus=${encodeURIComponent(b.subject)}` : ""}`} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-none border border-[var(--tint-rose-ink)]/40 bg-[var(--tint-rose)] px-3 text-xs font-bold text-[var(--tint-rose-ink)]">Revise</Link>}
             {!b.completed && (
-              <button type="button" onClick={() => window.dispatchEvent(new CustomEvent(START_TIMER_EVENT, { detail: { label: b.subject ?? b.title } }))} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-bold text-[var(--rx-acc)] hover:bg-violet-500/10 cursor-pointer"><Play className="h-3 w-3 fill-current" /> Start timer</button>
+              <button type="button" onClick={() => window.dispatchEvent(new CustomEvent(START_TIMER_EVENT, { detail: { label: b.subject ?? b.title } }))} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-none border border-[var(--border)] px-3 text-xs font-bold text-[var(--rx-acc)] hover:bg-violet-500/10 cursor-pointer"><Play className="h-3 w-3 fill-current" /> Start timer</button>
             )}
           </li>
         ))}

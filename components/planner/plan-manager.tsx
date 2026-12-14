@@ -92,13 +92,13 @@ export function PlanManager() {
 
   if (!ent.paid) {
     return (
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <section className="rounded-none border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
         <p className="inline-flex items-center gap-1.5 text-xs font-black tracking-normal text-[var(--rx-acc)]"><CalendarClock className="h-3.5 w-3.5" aria-hidden /> My plans · Rank &amp; Topper</p>
         <h2 className="mt-1 font-extrabold text-[var(--text-primary)]">Let the planner fill your calendar and keep it up to date</h2>
         <p className="mt-1 max-w-2xl text-sm text-[var(--text-secondary)]">Tell us when you&apos;re free (as many times a day as you like), and we place every study block for you. Change any day later, and remove a whole plan in one tap.</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href="/tools/gate-study-plan" className="inline-flex h-10 items-center rounded-xl border border-[var(--border)] px-4 text-sm font-bold text-[var(--text-primary)]">Make a free plan</Link>
-          <button type="button" onClick={() => openUpgrade("Automatic scheduling is a Rank and Topper feature")} className="inline-flex h-10 cursor-pointer items-center rounded-xl bg-indigo-600 px-4 text-sm font-bold text-white">See Rank &amp; Topper</button>
+          <Link href="/tools/gate-study-plan" className="inline-flex h-10 items-center rounded-none border border-[var(--border)] px-4 text-sm font-bold text-[var(--text-primary)]">Make a free plan</Link>
+          <button type="button" onClick={() => openUpgrade("Automatic scheduling is a Rank and Topper feature")} className="inline-flex h-10 cursor-pointer items-center rounded-none bg-indigo-600 px-4 text-sm font-bold text-white">See Rank &amp; Topper</button>
         </div>
       </section>
     );
@@ -106,7 +106,7 @@ export function PlanManager() {
 
   return (
     <div className="grid gap-5 lg:grid-cols-2">
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <section className="rounded-none border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-extrabold text-[var(--text-primary)]">My plans</h2>
           <Link href="/tools/gate-study-plan" className="text-xs font-bold text-[var(--rx-acc)] hover:underline">New plan →</Link>
@@ -117,13 +117,13 @@ export function PlanManager() {
             {groups.map((g) => {
               const pct = Math.round((g.done / g.total) * 100);
               return (
-                <li key={g.stamp} className="rounded-2xl border border-[var(--border-subtle)] p-3.5">
+                <li key={g.stamp} className="rounded-none border border-[var(--border-subtle)] p-3.5">
                   <p className="text-sm font-extrabold text-[var(--text-primary)]">{g.name}</p>
                   <p className="text-xs text-[var(--text-muted)]">{g.from} to {g.to} · {g.total} blocks · {g.done} done ({pct}%)</p>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--surface-secondary)]"><div className="h-full rounded-full bg-[var(--rx-acc)]" style={{ width: `${pct}%` }} /></div>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <button type="button" disabled={busy === g.stamp || g.done === g.total} onClick={() => remove(g.stamp, true)} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] disabled:opacity-50 cursor-pointer"><Trash2 className="h-3.5 w-3.5" /> Remove unfinished</button>
-                    <button type="button" disabled={busy === g.stamp} onClick={() => remove(g.stamp, false)} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-500/40 px-3 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer"><Trash2 className="h-3.5 w-3.5" /> Remove whole plan</button>
+                    <button type="button" disabled={busy === g.stamp || g.done === g.total} onClick={() => remove(g.stamp, true)} className="inline-flex h-8 items-center gap-1.5 rounded-none border border-[var(--border)] px-3 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] disabled:opacity-50 cursor-pointer"><Trash2 className="h-3.5 w-3.5" /> Remove unfinished</button>
+                    <button type="button" disabled={busy === g.stamp} onClick={() => remove(g.stamp, false)} className="inline-flex h-8 items-center gap-1.5 rounded-none border border-rose-500/40 px-3 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer"><Trash2 className="h-3.5 w-3.5" /> Remove whole plan</button>
                   </div>
                 </li>
               );
@@ -132,7 +132,7 @@ export function PlanManager() {
         )}
       </section>
 
-      <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+      <section className="rounded-none border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
         <h2 className="font-extrabold text-[var(--text-primary)]">Change a day</h2>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">Free only in the evening today? Away tomorrow? Tell us, and the rest of your plan is re-fitted around it.</p>
         {!hasOptions ? <p className="mt-3 text-sm text-[var(--text-secondary)]">Make a plan first, then you can change days here.</p> : (
@@ -143,7 +143,7 @@ export function PlanManager() {
               ))}
             </div>
             <div className="mt-3"><DayOverridesEditor value={overrides} onChange={setOverrides} min={today} /></div>
-            <button type="button" onClick={applyDays} disabled={busy === "days"} className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer">{busy === "days" ? <><Loader2 className="h-4 w-4 animate-spin" /> Updating…</> : <><Check className="h-4 w-4" /> Update my plan</>}</button>
+            <button type="button" onClick={applyDays} disabled={busy === "days"} className="mt-4 inline-flex h-10 items-center gap-2 rounded-none bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer">{busy === "days" ? <><Loader2 className="h-4 w-4 animate-spin" /> Updating…</> : <><Check className="h-4 w-4" /> Update my plan</>}</button>
             <p className="mt-2 text-xs text-[var(--text-muted)]">This replaces the blocks you haven&apos;t done yet. Finished blocks stay.</p>
           </>
         )}

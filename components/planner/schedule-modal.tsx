@@ -88,7 +88,7 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
   return createPortal(
     <div className="fixed inset-0 z-[300] grid place-items-center p-4">
       <button type="button" aria-label="Close" className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <div role="dialog" aria-modal="true" aria-label="Add this plan to your Study Planner" className="relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 popover-surface">
+      <div role="dialog" aria-modal="true" aria-label="Add this plan to your Study Planner" className="relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-none border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 popover-surface">
         <button type="button" aria-label="Close" onClick={onClose} className="absolute right-4 top-4 rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"><X className="h-4 w-4" /></button>
         {done != null ? (
           <div className="py-6 text-center">
@@ -97,8 +97,8 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
             <p className="mt-1 text-sm text-[var(--text-secondary)]">{done} study blocks for {branchLabel} until {examDate}. Tick them off as you go. You can remove this plan or change any day under <b>My plans</b> in the Study Planner.</p>
             {tgNote && <p className="mt-2 text-sm font-semibold text-sky-600 dark:text-sky-400">{tgNote}</p>}
             <div className="mt-5 flex justify-center gap-2">
-              <Link href="/calendar" className="inline-flex h-10 items-center rounded-xl bg-indigo-600 px-5 text-sm font-bold text-white">Open study planner</Link>
-              <button type="button" onClick={onClose} className="h-10 rounded-xl border border-[var(--border)] px-5 text-sm font-semibold text-[var(--text-primary)] cursor-pointer">Done</button>
+              <Link href="/calendar" className="inline-flex h-10 items-center rounded-none bg-indigo-600 px-5 text-sm font-bold text-white">Open study planner</Link>
+              <button type="button" onClick={onClose} className="h-10 rounded-none border border-[var(--border)] px-5 text-sm font-semibold text-[var(--text-primary)] cursor-pointer">Done</button>
             </div>
           </div>
         ) : (
@@ -109,7 +109,7 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div><p className="mb-1.5 text-xs font-bold text-[var(--text-secondary)]">Start on</p><DatePicker value={start} onChange={setStart} min={toLocalDateStr(serverDate())} max={examDate} /></div>
-              <div><p className="mb-1.5 text-xs font-bold text-[var(--text-secondary)]">Exam date (from your target year)</p><p className="flex h-10 items-center rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 text-sm font-semibold font-num text-[var(--text-primary)]">{examDate}</p></div>
+              <div><p className="mb-1.5 text-xs font-bold text-[var(--text-secondary)]">Exam date (from your target year)</p><p className="flex h-10 items-center rounded-none border border-[var(--border)] bg-[var(--surface-secondary)] px-3 text-sm font-semibold font-num text-[var(--text-primary)]">{examDate}</p></div>
             </div>
 
             <div className="mt-4">
@@ -132,14 +132,14 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
             </div>
 
             {paid && (
-              <div className="mt-4 rounded-2xl border border-sky-500/30 bg-sky-500/5 p-3 text-sm">
+              <div className="mt-4 rounded-none border border-sky-500/30 bg-sky-500/5 p-3 text-sm">
                 {tgLinked ? tick("Also remind me on Telegram, 10 minutes before each block", tgRemind, setTgRemind) : (
                   <p className="text-[var(--text-secondary)]"><Link href="/profile#telegram" className="font-bold text-sky-600 dark:text-sky-400 hover:underline">Link Telegram</Link> to get a message before every block, with Done and +15 min buttons.</p>
                 )}
               </div>
             )}
 
-            <div className="mt-5 rounded-2xl bg-[var(--surface-secondary)]/60 p-4 text-sm" aria-live="polite">
+            <div className="mt-5 rounded-none bg-[var(--surface-secondary)]/60 p-4 text-sm" aria-live="polite">
               {result.days === 0 ? <p className="font-semibold text-rose-500">No free time between that start date and the exam. Add some times above.</p> : result.events.length === 0 ? <p className="font-semibold text-rose-500">Nothing to schedule yet.</p> : (
                 <>
                   <p className="font-extrabold text-[var(--text-primary)]">{result.events.length} blocks over {result.days} study days · about {hrs} hours</p>
@@ -149,19 +149,19 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
             </div>
 
             {!paid && (
-              <div className="mt-4 flex items-start gap-3 rounded-2xl border border-amber-400/50 bg-amber-500/10 p-4 text-sm">
+              <div className="mt-4 flex items-start gap-3 rounded-none border border-amber-400/50 bg-amber-500/10 p-4 text-sm">
                 <Crown className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden />
                 <p className="text-[var(--text-primary)]"><b>Automatic scheduling is a Rank &amp; Topper feature.</b> Your plan above is free to read and follow; upgrade to have it placed in your calendar with reminders and progress tracking.</p>
               </div>
             )}
             <div className="mt-5 flex flex-wrap justify-end gap-2">
-              <button type="button" onClick={onClose} className="h-10 rounded-xl border border-[var(--border)] px-5 text-sm font-semibold text-[var(--text-primary)] cursor-pointer">Not now</button>
+              <button type="button" onClick={onClose} className="h-10 rounded-none border border-[var(--border)] px-5 text-sm font-semibold text-[var(--text-primary)] cursor-pointer">Not now</button>
               {paid ? (
-                <button type="button" onClick={create} disabled={busy || result.events.length === 0} className="inline-flex h-10 items-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer">
+                <button type="button" onClick={create} disabled={busy || result.events.length === 0} className="inline-flex h-10 items-center gap-2 rounded-none bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer">
                   {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Adding…</> : <>Add {result.events.length} blocks to my calendar</>}
                 </button>
               ) : (
-                <button type="button" onClick={() => openUpgrade("Automatic scheduling is a Rank and Topper feature")} className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl bg-[var(--tint-butter)] px-5 text-sm font-bold text-[var(--tint-butter-ink)]">See Rank &amp; Topper</button>
+                <button type="button" onClick={() => openUpgrade("Automatic scheduling is a Rank and Topper feature")} className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-none bg-[var(--tint-butter)] px-5 text-sm font-bold text-[var(--tint-butter-ink)]">See Rank &amp; Topper</button>
               )}
             </div>
           </>

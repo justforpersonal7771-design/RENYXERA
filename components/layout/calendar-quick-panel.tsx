@@ -127,7 +127,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -8, scale: 0.97 }}
       transition={{ type: "spring", stiffness: 380, damping: 28 }}
-      className={`nav-cluster fixed sm:absolute left-4 right-4 sm:left-auto top-16 sm:top-full sm:right-0 mt-0 sm:mt-2 rounded-2xl popover-surface z-50 transition-[width] duration-200 ${
+      className={`nav-cluster fixed sm:absolute left-4 right-4 sm:left-auto top-16 sm:top-full sm:right-0 mt-0 sm:mt-2 rounded-none popover-surface z-50 transition-[width] duration-200 ${
         isExpanded ? "sm:w-[min(520px,calc(100vw-2rem))]" : "sm:w-[360px]"
       }`}
     >
@@ -140,7 +140,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
           {isExpanded && (
             <button
               onClick={() => setIsExpanded(false)}
-              className="p-1 -ml-1 mr-1 text-white/70 hover:text-white rounded-md hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1 -ml-1 mr-1 text-white/70 hover:text-white rounded-none hover:bg-white/10 transition-colors cursor-pointer"
               title="Back to quick view"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
@@ -149,7 +149,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
           {isExpanded ? (
             <Calendar className="w-4 h-4 text-white" />
           ) : (
-            <span className="w-10 h-11 rounded-xl bg-white text-center shadow-md overflow-hidden flex flex-col shrink-0" aria-hidden="true">
+            <span className="w-10 h-11 rounded-none bg-white text-center shadow-md overflow-hidden flex flex-col shrink-0" aria-hidden="true">
               <span className="block bg-rose-500 text-[8px] font-bold tracking-normal text-white py-0.5">{new Date().toLocaleDateString(undefined, { month: "short" })}</span>
               <span className="flex-1 flex items-center justify-center text-base font-bold font-num text-slate-900 leading-none">{new Date().getDate()}</span>
             </span>
@@ -168,7 +168,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
         {isExpanded && (
           <button
             onClick={() => { onClose(); router.push("/calendar"); }}
-            className="group relative flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-[11px] font-semibold text-white transition-colors cursor-pointer"
+            className="group relative flex items-center gap-1 px-2.5 py-1.5 rounded-none bg-white/15 hover:bg-white/25 border border-white/20 text-[11px] font-semibold text-white transition-colors cursor-pointer"
           >
             Open Study Planner <ChevronRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
           </button>
@@ -182,7 +182,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
             )}
             <button
               onClick={() => setIsExpanded(true)}
-              className="group flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-[11px] font-semibold text-white transition-colors cursor-pointer"
+              className="group flex items-center gap-1 px-2.5 py-1.5 rounded-none bg-white/15 hover:bg-white/25 border border-white/20 text-[11px] font-semibold text-white transition-colors cursor-pointer"
             >
               Expand <ChevronRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
             </button>
@@ -235,7 +235,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
             <motion.span
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="inline-flex w-11 h-11 rounded-2xl bg-[var(--surface-secondary)] text-[var(--rx-acc)] items-center justify-center mb-2"
+              className="inline-flex w-11 h-11 rounded-none bg-[var(--surface-secondary)] text-[var(--rx-acc)] items-center justify-center mb-2"
             >
               <Sparkles className="w-5 h-5" />
             </motion.span>
@@ -251,7 +251,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: Math.min(i * 0.04, 0.25) }}
                 whileHover={{ x: 3 }}
-                className="relative p-2.5 pl-4 flex items-center gap-2.5 rounded-xl border border-transparent hover:border-[var(--border)] hover:bg-[var(--surface-secondary)]/60 transition-colors group"
+                className="relative p-2.5 pl-4 flex items-center gap-2.5 rounded-none border border-transparent hover:border-[var(--border)] hover:bg-[var(--surface-secondary)]/60 transition-colors group"
               >
                 <span
                   className={`absolute left-0 top-1.5 bottom-1.5 w-1 rounded-full ${
@@ -287,7 +287,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
                 </div>
                 <button
                   onClick={() => handleLaunch(e)}
-                  className="w-7 h-7 flex items-center justify-center opacity-100 sm:opacity-0 group-hover:opacity-100 bg-[var(--rx-acc)] rounded-lg text-white  transition-all hover:scale-110 cursor-pointer shrink-0"
+                  className="w-7 h-7 flex items-center justify-center opacity-100 sm:opacity-0 group-hover:opacity-100 bg-[var(--rx-acc)] rounded-none text-white  transition-all hover:scale-110 cursor-pointer shrink-0"
                   title="Start this now"
                   aria-label={`Start ${e.title}`}
                 >
@@ -318,7 +318,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
                 value={quickTitle}
                 onChange={e => setQuickTitle(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter") handleQuickAdd(); if (e.key === "Escape") setIsAdding(false); }}
-                className="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--text-primary)] rounded-lg outline-none focus:border-[var(--border)] transition-colors"
+                className="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-[var(--text-primary)] rounded-none outline-none focus:border-[var(--border)] transition-colors"
               />
               <div className="flex items-center gap-2">
                 <div className="flex-1">
@@ -326,12 +326,12 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
                     value={quickType}
                     onChange={(v) => setQuickType(v as CalendarEvent["studyType"])}
                     options={QUICK_TYPE_OPTIONS}
-                    className="text-[10px] font-bold [&>button]:px-2.5 [&>button]:py-1.5 [&>button]:rounded-lg"
+                    className="text-[10px] font-bold [&>button]:px-2.5 [&>button]:py-1.5 [&>button]:rounded-none"
                   />
                 </div>
                 <button
                   onClick={handleQuickAdd}
-                  className="px-3.5 py-1.5 bg-indigo-600 text-white text-[11px] font-semibold rounded-lg  transition hover:brightness-110 cursor-pointer"
+                  className="px-3.5 py-1.5 bg-indigo-600 text-white text-[11px] font-semibold rounded-none  transition hover:brightness-110 cursor-pointer"
                 >
                   Add
                 </button>
@@ -347,7 +347,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
             <button
               key="trigger"
               onClick={() => setIsAdding(true)}
-              className="group w-full flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--rx-acc)] dark:hover:text-[var(--rx-acc)] border border-dashed border-[var(--border)] hover:border-[var(--border)] hover:bg-[var(--surface-secondary)] rounded-xl transition-colors cursor-pointer"
+              className="group w-full flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--rx-acc)] dark:hover:text-[var(--rx-acc)] border border-dashed border-[var(--border)] hover:border-[var(--border)] hover:bg-[var(--surface-secondary)] rounded-none transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 transition-transform group-hover:rotate-90" /> Add a task for today
             </button>
