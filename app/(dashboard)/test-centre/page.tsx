@@ -102,7 +102,7 @@ export default function TestCentrePage() {
           )}
         </div>
         </div>
-        <div className="min-w-0 pt-4"><StudyLoopCard tight subjects={dashboardMetrics?.subjectPerformance ?? []} /></div>
+        <div className="order-first min-w-0 lg:order-none lg:pt-4"><StudyLoopCard tight subjects={dashboardMetrics?.subjectPerformance ?? []} /></div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">

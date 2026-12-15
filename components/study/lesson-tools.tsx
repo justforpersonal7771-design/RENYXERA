@@ -14,7 +14,6 @@ import { loadBank } from "@/lib/study/bank";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useDragControls, useReducedMotion } from "motion/react";
-import { FocusDock } from "./focus-mode";
 import { useFocusStore } from "@/store/use-focus-store";
 import { Calculator, Check, MessagesSquare, SquareTerminal, ScrollText, GripHorizontal, Highlighter, History, Loader2, Minus, Send, SquarePen, TextSelect, X } from "lucide-react";
 import { LESSON_SELECTION_EVENT } from "@/components/study/lesson-highlights";
@@ -190,9 +189,9 @@ function MentorWindow({ open, onClose, lesson, section, notes, anchor, z, onRais
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }} transition={{ type: "spring", stiffness: 380, damping: 32 }}
             onPointerDownCapture={onRaise}
             style={{ zIndex: z, ...(anchor ? { right: anchor.right, bottom: anchor.bottom, left: "auto", transformOrigin: "bottom right" } : {}) }}
-            className={`lesson-float fixed inset-x-2 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] flex flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_30px_70px_-20px_rgba(0,0,0,.5)] sm:w-[420px] ${min ? "" : "h-[min(620px,calc(100dvh-10rem))]"}`}>
-            <div onPointerDown={(e) => { if (window.innerWidth >= 640 && !(e.target as HTMLElement).closest("button")) drag.start(e); }}
-              className="flex cursor-grab items-center gap-2 border-b border-[var(--border)] px-3 py-2.5 active:cursor-grabbing sm:touch-none">
+            className={`lesson-float fixed inset-x-2 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] flex flex-col overflow-hidden rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] shadow-[6px_6px_0_var(--text-primary)] sm:w-[420px] ${min ? "" : "h-[min(620px,calc(100dvh-7rem))]"}`}>
+            <div onPointerDown={(e) => { if (!(e.target as HTMLElement).closest("button")) drag.start(e); }}
+              className="flex cursor-grab items-center gap-2 border-b border-[var(--border)] px-3 py-2.5 active:cursor-grabbing touch-none">
               <MentorLogo className="h-8" mode={c.busy ? "think" : "still"} />
               <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-[var(--text-primary)]">{hist ? "Your Mentor chats" : c.msgs.length ? c.title : "AI Mentor"}</p><p className="truncate text-xs text-[var(--text-secondary)]">About: {lesson}</p></div>
               <button type="button" onClick={() => { setHist((h) => !h); setMin(false); }} aria-pressed={hist} aria-label="Chat history" title="Chat history" className="grid h-8 w-8 place-items-center rounded-full hover:bg-[var(--surface-secondary)]"><History className="h-4 w-4" /></button>
@@ -257,9 +256,9 @@ function FloatPanel({ title, icon, anchor, z, onRaise, onClose, children, tools 
     <motion.div role="dialog" aria-label={title} drag dragListener={false} dragControls={drag} dragMomentum={false} dragElastic={0.04} onPointerDownCapture={onRaise}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }} transition={{ type: "spring", stiffness: 420, damping: 34 }}
       style={{ zIndex: z, ...(anchor ? { right: anchor.right, bottom: anchor.bottom, left: "auto", transformOrigin: "bottom right" } : {}) }}
-      className="lesson-float fixed inset-x-2 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] flex max-h-[min(70dvh,640px)] flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_30px_70px_-20px_rgba(0,0,0,.45)] sm:w-[400px]">
-      <div onPointerDown={(e) => { if (window.innerWidth >= 640 && !(e.target as HTMLElement).closest("button")) drag.start(e); }}
-        className="flex shrink-0 cursor-grab items-center gap-2 border-b border-[var(--border)] px-4 py-2.5 active:cursor-grabbing sm:touch-none">
+      className="lesson-float fixed inset-x-2 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] flex max-h-[min(70dvh,640px)] flex-col overflow-hidden rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] shadow-[6px_6px_0_var(--text-primary)] sm:w-[400px]">
+      <div onPointerDown={(e) => { if (!(e.target as HTMLElement).closest("button")) drag.start(e); }}
+        className="flex shrink-0 cursor-grab items-center gap-2 border-b border-[var(--border)] px-4 py-2.5 active:cursor-grabbing touch-none">
         <p className="flex min-w-0 flex-1 items-center gap-2 text-sm font-bold text-[var(--text-primary)]">{icon}{title}</p>
         <GripHorizontal className="hidden h-4 w-4 text-[var(--text-muted)] sm:block" aria-hidden />
         <button type="button" onClick={onClose} aria-label={`Close ${title}`} className="grid h-8 w-8 place-items-center rounded-full hover:bg-[var(--surface-secondary)]"><X className="h-4 w-4" /></button>
@@ -321,10 +320,10 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey
             tools={pyqs && pyqs.length > 0 ? <p className="shrink-0 border-b border-[var(--border)] px-4 py-2 text-sm text-[var(--text-secondary)]"><b className="text-[var(--text-primary)]">{pyqs.length}</b> official GATE questions ({pyqs.filter((x) => !foreignBranch(x, "CSE")).length} from CS papers{pyqs.some((x) => foreignBranch(x, "CSE")) ? `, ${pyqs.filter((x) => foreignBranch(x, "CSE")).length} from other branches' papers on the same topics` : ""}), {twoMark} of them 2-mark. Tap one to try it here.</p> : null}>
             <div className="px-1 pb-2"><OtherBranchToggle compact /></div>
             {pyqs === null ? <p className="p-2 text-sm text-[var(--text-secondary)]">Loading…</p> : pyqs.length === 0 ? <p className="p-2 text-sm text-[var(--text-secondary)]">No past questions tagged to this topic yet.</p> : (
-              <ul className="space-y-1">
+              <ul className="divide-y divide-[var(--text-primary)]/20 border-y-2 border-[var(--text-primary)]">
                 {pyqs.map((x) => (
-                  <li key={x.question_id}><button type="button" onClick={() => setQ(x)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-[var(--surface-secondary)]">
-                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-xs font-extrabold ${x.marks === 2 ? "bg-[var(--tint-rose)] text-[var(--tint-rose-ink)]" : "bg-[var(--tint-sky)] text-[var(--tint-sky-ink)]"}`}>{x.marks}M</span>
+                  <li key={x.question_id}><button type="button" onClick={() => setQ(x)} className="flex w-full items-center gap-3 rounded-none px-3 py-2.5 text-left hover:bg-[var(--surface-secondary)]">
+                    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-none border-2 border-[var(--text-primary)] text-xs font-extrabold ${x.marks === 2 ? "bg-[var(--text-primary)] text-[var(--surface)]" : "bg-[var(--surface)] text-[var(--text-primary)]"}`}>{x.marks}M</span>
                     <span className="min-w-0 flex-1"><span className="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">{foreignBranch(x, "CSE") ? `GATE ${x.year ?? ""}` : `GATE CS ${paperName(x.year_shift)}`}<PaperChip q={x} /></span><span className="block text-xs text-[var(--text-secondary)]">Question {x.question_no} · {x.question_type}</span></span>
                   </button></li>
                 ))}
@@ -334,8 +333,7 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey
           </FloatPanel>
         )}
       </AnimatePresence>
-      <div className={"lesson-dock fixed " + (focusOn ? "bottom-[calc(1rem+env(safe-area-inset-bottom))]" : "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]") + " right-3 z-[280] flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-end gap-2 sm:right-6 lg:bottom-6"}>
-        <FocusDock label={lesson.split(":")[0]} />
+      <div className={"lesson-dock fixed " + (focusOn ? "bottom-[calc(1rem+env(safe-area-inset-bottom))]" : "bottom-[calc(0.75rem+env(safe-area-inset-bottom))]") + " right-3 z-[280] flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-end gap-2 sm:right-6 lg:bottom-6"}>
         <button type="button" onClick={(e) => toggle("notes", e.currentTarget)} aria-pressed={open.notes} aria-label="Notes" className={`${btn} hl-btn`}><Highlighter className="h-4 w-4" aria-hidden /> <span className="hl-ink hidden sm:inline">Notes</span>{noteCount > 0 && <span className="rounded-full bg-white/70 px-1.5 text-xs text-[#3a2a00]">{noteCount}</span>}</button>
         {dock ? <button type="button" onClick={(e) => toggle("code", e.currentTarget)} aria-pressed={open.code} aria-label="Code compiler" title="Code compiler" className={btn}><SquareTerminal className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">Code</span></button> : <button type="button" onClick={() => setCalc((c) => !c)} aria-pressed={calc} aria-label="Calculator" title="Calculator" className={btn}><Calculator className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">Calc</span></button>}
         {dock ? <button type="button" onClick={(e) => toggle("pyqs", e.currentTarget)} aria-pressed={open.pyqs} aria-label="Interview questions" className={`${btn} !border-transparent !bg-[var(--tint-peri)] !text-[var(--tint-peri-ink)]`}><MessagesSquare className="h-4 w-4" aria-hidden /> <span>Interview Qs</span>{dock.count > 0 && <span className="rounded-full bg-white/60 px-1.5 text-xs dark:bg-black/25">{dock.count}</span>}</button> : <button type="button" onClick={(e) => toggle("pyqs", e.currentTarget)} aria-pressed={open.pyqs} aria-label="PYQs" className={`${btn} !border-transparent !bg-[var(--tint-peri)] !text-[var(--tint-peri-ink)]`}><ScrollText className="h-4 w-4" aria-hidden /> <span>PYQs</span>{pyqs && pyqs.length > 0 && <span className="rounded-full bg-white/60 px-1.5 text-xs dark:bg-black/25">{pyqs.length}</span>}</button>}

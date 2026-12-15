@@ -181,7 +181,7 @@ export const useExamRuntimeStore = create<RuntimeState>((set, get) => ({
     if (!activeSession) return;
     if (index >= 0 && index < activeSession.totalQuestions) {
       // Find the question ID for the destination index
-      const questionId = Object.keys(activeSession.responses)[index];
+      const questionId = activeSession.draftConfig?.questions?.[index]?.questionId ?? Object.keys(activeSession.responses)[index];
       const existing = activeSession.responses[questionId];
       
       let updatedResponses = activeSession.responses;

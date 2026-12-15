@@ -48,6 +48,7 @@ export function VirtualCalculator({ open, onClose, anchor = "top" }: { open: boo
   const [mini, setMini] = useState(false);
   const [phone, setPhone] = useState(false);
   const [peek, setPeek] = useState(false);
+  const [off, setOff] = useState({ x: 0, y: 0 });
   // History of finished calculations (newest first), kept while the calculator stays mounted; tap one to bring its answer back.
   const [hist, setHist] = useState<{ expr: string; res: string }[]>([]);
   const [showHist, setShowHist] = useState(false);
@@ -117,12 +118,14 @@ export function VirtualCalculator({ open, onClose, anchor = "top" }: { open: boo
     setPos((c) => (c && h && c.y + h > window.innerHeight - 8 ? { ...c, y: Math.max(8, window.innerHeight - h - 8) } : c));
   }, [showHist, phone, hist.length]);
   const onDown = (e: React.PointerEvent) => {
-    if (phone || !pos) return;
+    if (phone) { drag.current = { dx: e.clientX - off.x, dy: e.clientY - off.y }; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); return; }
+    if (!pos) return;
     drag.current = { dx: e.clientX - pos.x, dy: e.clientY - pos.y };
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
   const onMove = (e: React.PointerEvent) => {
     if (!drag.current) return;
+    if (phone) { setOff({ x: e.clientX - drag.current.dx, y: Math.min(0, e.clientY - drag.current.dy) }); return; }
     const h = panel.current?.offsetHeight ?? 300;
     setPos({ x: Math.max(0, Math.min(window.innerWidth - W, e.clientX - drag.current.dx)), y: Math.max(0, Math.min(window.innerHeight - h, e.clientY - drag.current.dy)) });
   };
@@ -132,7 +135,7 @@ export function VirtualCalculator({ open, onClose, anchor = "top" }: { open: boo
   // A long calculation wraps over up to three lines and stays scrolled to the newest part; scroll up to see the start.
   useEffect(() => { const el = exprBox.current; if (el) el.scrollTop = el.scrollHeight; }, [st]);
   const result = liveResult(st);
-  const style = phone ? undefined : { left: pos?.x ?? 16, top: pos?.y ?? 68, width: W };
+  const style = phone ? { transform: `translate(${off.x}px, ${off.y}px)` } : { left: pos?.x ?? 16, top: pos?.y ?? 68, width: W };
   const keyBtn = (b: K, size: string, place?: React.CSSProperties) => (
     <button key={b.k} type="button" onClick={() => key(b.k)} data-k={b.k} aria-label={b.k === "⌫" ? "Backspace" : b.l}
       style={place ?? { gridRow: `${b.r} / span ${b.rs ?? 1}`, gridColumn: `${b.c} / span ${b.cs ?? 1}` }}
@@ -161,11 +164,11 @@ export function VirtualCalculator({ open, onClose, anchor = "top" }: { open: boo
       aria-label="Calculator"
       hidden={!open}
       style={style}
-      className={`calc-root fixed z-[60] select-none rounded-xl border border-[var(--border)] bg-[var(--surface-elevated,var(--surface))] shadow-xl shadow-black/25 transition-opacity duration-100 ${phone ? `inset-x-1 ${anchor === "bottom" ? "bottom-[calc(5.75rem+env(safe-area-inset-bottom))]" : "bottom-1"} mx-auto max-w-[520px]` : ""} ${open ? "" : "hidden"} ${peek ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      className={`calc-root fixed z-[60] select-none rounded-xl border border-[var(--border)] bg-[var(--surface-elevated,var(--surface))] shadow-xl shadow-black/25 transition-opacity duration-100 ${phone ? `inset-x-1 ${anchor === "bottom" ? "bottom-[calc(4.75rem+env(safe-area-inset-bottom))]" : "bottom-1"} mx-auto max-w-[520px]` : ""} ${open ? "" : "hidden"} ${peek ? "pointer-events-none opacity-0" : "opacity-100"}`}
     >
       <div onPointerDown={onDown} onPointerMove={onMove} onPointerUp={() => (drag.current = null)} onPointerCancel={() => (drag.current = null)}
-        className={`flex items-center gap-1.5 rounded-t-xl border-b border-[var(--border)] px-2 ${phone ? "py-0.5" : "py-1"} ${phone ? "" : "cursor-grab active:cursor-grabbing"}`} style={{ touchAction: "none" }}>
-        {!phone && <GripHorizontal className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden />}
+        className={`flex items-center gap-1.5 rounded-t-xl border-b border-[var(--border)] px-2 ${phone ? "py-0.5" : "py-1"} cursor-grab active:cursor-grabbing`} style={{ touchAction: "none" }}>
+        {<GripHorizontal className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden />}
         <button type="button" aria-label="Calculation history" aria-expanded={showHist} title="History" onClick={() => setShowHist((v) => !v)} onPointerDown={(e) => e.stopPropagation()} className={`my-1 grid h-8 w-8 cursor-pointer place-items-center rounded-full border-2 border-[var(--text-primary)]/70 text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] ${showHist ? "bg-[var(--surface-secondary)]" : "bg-[var(--surface)]"}`}><History className="h-4 w-4" /></button><button type="button" aria-label={mini ? "Expand calculator" : "Minimise calculator"} title={mini ? "Expand" : "Minimise"} onClick={() => setMini((m) => !m)} onPointerDown={(e) => e.stopPropagation()} className="my-1 grid h-8 w-8 cursor-pointer place-items-center rounded-full border-2 border-[var(--text-primary)]/70 bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]">{mini ? <Maximize2 className="h-4 w-4" /> : <Minus className="h-4 w-4" />}</button><button type="button" aria-label="Close calculator" title="Close" onClick={onClose} onPointerDown={(e) => e.stopPropagation()} className="my-1 grid h-8 w-8 cursor-pointer place-items-center rounded-full border-2 border-[var(--text-primary)]/70 bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"><X className="h-4 w-4" /></button>
         {mini && <span className="ml-1 min-w-0 flex-1 truncate text-right font-num text-sm font-extrabold text-[var(--text-primary)]">{result}</span>}
       </div>

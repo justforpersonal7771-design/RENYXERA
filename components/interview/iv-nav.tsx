@@ -26,9 +26,9 @@ const PLACES: Place[] = [
 
 function Countdown() {
   const { date, days } = useIvDate();
-  if (!date || days == null || days < 0) return <Link href="/interview#date" className="block rounded-[10px] border border-dashed border-[var(--iv-rule-strong)] px-3 py-2.5 text-[13px] text-[var(--iv-ink-2)] hover:bg-[var(--iv-well)]">Set your interview date</Link>;
+  if (!date || days == null || days < 0) return <Link href="/interview#date" className="block rounded-none border border-dashed border-[var(--iv-rule-strong)] px-3 py-2.5 text-[13px] text-[var(--iv-ink-2)] hover:bg-[var(--iv-well)]">Set your interview date</Link>;
   return (
-    <Link href="/interview#date" className="block rounded-[10px] bg-[var(--iv-well)] px-3 py-2.5" aria-label={`${days} days to your interview on ${ivDateLabel(date)}`}>
+    <Link href="/interview#date" className="block rounded-none bg-[var(--iv-well)] px-3 py-2.5" aria-label={`${days} days to your interview on ${ivDateLabel(date)}`}>
       <span className="flex items-baseline gap-1.5"><span className="iv-num text-[26px] font-semibold leading-none text-[var(--iv-ink)]">{days}</span><span className="text-[13px] font-medium text-[var(--iv-ink-2)]">{days === 1 ? "day left" : "days left"}</span></span>
       <span className="mt-1 block text-xs text-[var(--iv-ink-3)]">Interview {ivDateLabel(date)}</span>
     </Link>

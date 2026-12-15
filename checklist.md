@@ -794,4 +794,10 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] (me) Plans, Tools hub + tool pages, Analytics restyled (L-119).
 - [ ] (owner) Check live signed in: Analytics, onboarding screen, Plans confirm window.
 - [x] (me) AI Desk moved to /ai-desk with the normal navbar, rebuilt as an insights page (L-120).
-- [ ] (me) Interview module redesign (needs a signed-in account), onboarding steps/progress, "other applications".
+- [x] (me) Interview Studio re-themed to Forest Swiss + readiness strip (L-122). Owner to check signed in.
+- [x] (me) Account setup progress bar (4 steps) added (L-122).
+- [x] (me) Mobile Mentor/Tutor blank screen fixed; book hold flash fixed (L-123).
+- [ ] (me) "Other applications" for unslop: owner to say which.
+- [x] (me) Exam screen could not open after section switch: guarded + derived question (L-125).
+- [x] (me) Mocks 180-minute split bar colours (L-126).
+- [x] (me) Palette: marked cells showed blank numbers; fixed data-state mapping (L-127).

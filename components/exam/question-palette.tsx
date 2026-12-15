@@ -174,7 +174,7 @@ export function QuestionPalette() {
                 whileTap={{ scale: 0.92 }}
                 aria-current={isCurrent ? "step" : undefined}
                 data-current={isCurrent ? "true" : undefined}
-                data-state={colorClass.includes("emerald") ? "answered" : colorClass.includes("rose") ? "not-answered" : colorClass.includes("violet") ? "marked" : "idle"}
+                data-state={st === "ANSWERED" ? "answered" : st === "VISITED" ? "not-answered" : st === "MARKED" ? "marked" : st === "MARKED_AND_ANSWERED" ? "marked-answered" : "idle"}
                 className={`q-cell relative aspect-square w-12 rounded-xl flex items-center justify-center font-num font-bold text-sm transition-colors border cursor-pointer ${colorClass}`}
               >
                 {idx + 1}

@@ -178,10 +178,10 @@ html:not([data-look]) :is(.iv-studio, .iv-tokens) .ivs-seg > [aria-selected="tru
 
 /* ---------- phones: the page itself scrolls, so the browser address bar can hide as you scroll ---------- */
 @media (max-width: 1023px) {
-  html:not([data-look]):not(:has(.results-fit)), html:not([data-look]):not(:has(.results-fit)) body { height: auto !important; min-height: 100dvh; overflow: visible !important; }
-  html:not([data-look]):not(:has(.results-fit)) .ambient-gradient { height: auto !important; min-height: 100dvh; overflow: visible !important; width: 100% !important; }
-  html:not([data-look]):not(:has(.results-fit)) .ambient-gradient > main { height: auto !important; overflow: visible !important; }
-  html:not([data-look]):not(:has(.results-fit)) #app-scroll { position: static !important; overflow: visible !important; padding-top: 72px !important; }
+  html:not([data-look]):not(:has(.results-fit)):not(:has(#app-scroll[data-bare="ai"])), html:not([data-look]):not(:has(.results-fit)):not(:has(#app-scroll[data-bare="ai"])) body { height: auto !important; min-height: 100dvh; overflow: visible !important; }
+  html:not([data-look]):not(:has(.results-fit)):not(:has(#app-scroll[data-bare="ai"])) .ambient-gradient { height: auto !important; min-height: 100dvh; overflow: visible !important; width: 100% !important; }
+  html:not([data-look]):not(:has(.results-fit)):not(:has(#app-scroll[data-bare="ai"])) .ambient-gradient > main { height: auto !important; overflow: visible !important; }
+  html:not([data-look]):not(:has(.results-fit)):not(:has(#app-scroll[data-bare="ai"])) #app-scroll { position: static !important; overflow: visible !important; padding-top: 72px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) { .today-hall__main { transition: none; } }
@@ -552,3 +552,27 @@ html:not([data-look]) .tool-pastel header > p:first-child { font-family: var(--f
 .an-flat ul[aria-label="Key numbers"] p:first-child { font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.04em; font-weight: 900; }
 .an-flat ul[aria-label="Key numbers"] li p:first-child { color: #0f6b4a; }
 html.dark .an-flat ul[aria-label="Key numbers"] li p:first-child { color: #4af5bf; }
+
+/* Books and other big tap targets: no browser tap flash or text selection while a finger or the mouse is held on them; the same mint/ink fill as hover shows while pressed. */
+.ed-cell, .ed-book { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.ed-cell:active::before { transform: none; }
+.ed-cell:active, .ed-cell:active small, .ed-cell:active .mid, .ed-cell:active h3 { color: var(--e-bright); }
+html.dark .ed-cell:active, html.dark .ed-cell:active small, html.dark .ed-cell:active .mid, html.dark .ed-cell:active h3 { color: #07120d; }
+a, button, [role="button"] { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 480px) { .bare-bar .bare-title { display: none; } }
+
+/* ── One switch everywhere: a square ink track, a square knob that slides, forest when on. ── */
+.rx-sw, input[type="checkbox"][role="switch"]:not(.sr-only) { appearance: none !important; -webkit-appearance: none !important; position: relative !important; display: inline-block; flex: none; width: 48px !important; height: 26px !important; padding: 0; margin: 0; cursor: pointer; border: 2px solid var(--text-primary) !important; border-radius: 0 !important; background: var(--surface) !important; box-shadow: none !important; transition: background-color .18s; }
+.rx-sw::after, input[type="checkbox"][role="switch"]:not(.sr-only)::before { content: "" !important; position: absolute !important; top: 2px !important; left: 2px !important; width: 18px !important; height: 18px !important; border-radius: 0 !important; background: var(--text-primary) !important; box-shadow: none !important; translate: none !important; transform: translateX(0) !important; transition: transform .18s cubic-bezier(.23, 1, .32, 1), background-color .18s; }
+.rx-sw::before { display: none; }
+.rx-sw[aria-checked="true"], input[type="checkbox"][role="switch"]:not(.sr-only):checked { background: #0f6b4a !important; }
+.rx-sw[aria-checked="true"]::after, input[type="checkbox"][role="switch"]:not(.sr-only):checked::before { transform: translateX(22px) !important; background: #fff !important; }
+.rx-sw:active::after, input[type="checkbox"][role="switch"]:not(.sr-only):active::before { width: 18px !important; }
+.rx-sw:focus-visible, input[type="checkbox"][role="switch"]:not(.sr-only):focus-visible { outline: 2px solid #0f6b4a; outline-offset: 3px; }
+html.dark .rx-sw[aria-checked="true"], html.dark input[type="checkbox"][role="switch"]:not(.sr-only):checked { background: #0f6b4a !important; border-color: #4af5bf !important; }
+html.dark .rx-sw[aria-checked="true"]::after, html.dark input[type="checkbox"][role="switch"]:not(.sr-only):checked::before { background: #4af5bf !important; }
+@media (prefers-reduced-motion: reduce) { .rx-sw, .rx-sw::after, input[type="checkbox"][role="switch"]:not(.sr-only), input[type="checkbox"][role="switch"]:not(.sr-only)::before { transition: none; } }
+
+/* Palette: marked and marked-and-answered cells are solid forest with paper numbers (the number was invisible before). */
+.q-cell[data-state="marked"], .q-cell[data-state="marked-answered"] { background: #0f6b4a !important; color: #fff !important; border-color: #0e1a14 !important; }
+.dark .q-cell[data-state="marked"], .dark .q-cell[data-state="marked-answered"] { background: #0f6b4a !important; color: #fff !important; border-color: #4af5bf !important; }

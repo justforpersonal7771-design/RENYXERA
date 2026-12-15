@@ -47,10 +47,7 @@ function Segmented<T extends string>({ value, onChange, options, label }: { valu
 
 function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
-    <button role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)}
-      className={`relative w-11 h-6 shrink-0 rounded-full transition-colors cursor-pointer ${on ? "bg-gradient-to-r from-[#0f6b4a] to-[#067f58]" : "bg-[var(--surface-secondary)] border border-[var(--border)]"}`}>
-      <motion.span layout transition={{ type: "spring", stiffness: 500, damping: 30 }} className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow ${on ? "right-0.5" : "left-0.5"}`} />
-    </button>
+    <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} className="rx-sw" />
   );
 }
 

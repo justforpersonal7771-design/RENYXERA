@@ -734,3 +734,33 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 ## L-121 · 15 Dec 2026 · /ai-mentor redirect target; study strip squeezed on phones
 - **Owner's rule:** the bare /ai-mentor URL is the chatbot, not the AI Desk. It now redirects (temporary) to /ai-mentor/chat; /ai-desk is the insights page. Fixed L-120's redirect.
 - **Study strip ("Start with a free sample topic"):** on a 390px phone the text column was squeezed to one word per line beside the button. The text now keeps a 13rem minimum and the buttons drop to their own full-width row. (The AI Desk no longer shows this strip; other screens do.)
+
+## L-122 · 15 Dec 2026 · Interview Studio moved into the Forest Swiss Poster system
+- **Done:** the Studio world (components/interview/studio.css) re-themed: paper and ink are the app's (cream, deep green ink, dark `#08110d`), every radius 0, sheets and the studio frame get 2px ink borders and the offset shadow, primary buttons use the Home "Start a test" press (forest fill, offset shadow, presses down), labels are mono caps, bars are forest and square, the rail's current place is forest. Per-role pastel accents are kept as small marks only.
+- **New on Today:** a four-number readiness strip (lessons read, mock average, cards due, stories ready), all from the student's own data; nothing invented.
+- **Not seen:** the section is shown only to allowed accounts (others get a 404), so I could not screenshot it. Owner: open /interview signed in, light and dark, desktop and phone, and tell me what looks off.
+- **Account setup:** a four-segment progress bar (name, username, status, phone/branch) with a plain count above the form.
+
+## L-123 · 15 Dec 2026 · Mentor chat and Tutor blank on phones; book goes dark when held
+- **Mentor/Tutor on phones:** the screen body was empty under the header. Cause: the phone rule in rx-desk.css (max-width 1023px) turns `#app-scroll` into normal flow with 72px top padding, which assumes the site navbar; on the chat and tutor screens (no navbar, slim bar) the fixed-height layout collapsed to 72px. Those rules now skip pages that have `#app-scroll[data-bare="ai"]`. The slim bar's title is hidden under 480px so it no longer wraps.
+- **Book turns black when held:** the browser's tap flash and text selection (dark highlight) showed while a finger or the mouse was held on a book. Book cells and all links/buttons now have no tap flash, no selection or callout, and the pressed state shows the same mint (dark) or ink (light) fill as hover.
+- **Checked:** dev screenshots at 390px of Tutor (light) and Mentor chat (dark) after the fix; desktop dark hover and press of a book (mint, as designed). Not checked on a real phone: the long-press feel.
+
+### L-124 · 15 Dec 2026 · Study tools, switches, formatting, sticky bars
+- **What:** worked-example question and options ran together; tool dock sat over the calculator; panels were not draggable on phones; Mentor button had a purple outline; Focus button not needed; switches broke (double knob); Study card sat at the bottom of Test Centre; filter bar was sticky; Contents bar hid under the top bar; chapter list overflowed.
+- **Cause:** one `pre` for the given text; dock/panels offsets too high; drag gated to width >= 640; legacy `.mentor-btn` gradient; global switch CSS clashed with Tailwind utilities; no ordering on phones.
+- **Fix:** `splitOptions` in lesson-renderer; dock moved to bottom 0.75rem, panels/calculator to 4.75rem; touch drag on all panels and calculator; Mentor button now ink/forest; FocusDock removed; one `.rx-sw` / `input[role=switch]` square switch in rx-desk.css; Study card `order-first` on phones; sticky removed from filter bar; Contents bar `top-12`; PYQ list flat rows.
+- **Commit:** 15 Dec batch.
+
+### L-125 · 15 Dec 2026 · Exam screen "could not open" after switching section
+- **Cause (most likely, not reproduced as a guest):** the question was held in state set by an effect, so after a section jump one render paired the new question's answer with the old question; a failing render hit the whole-page error boundary. `goToQuestion` also read the id from `Object.keys(responses)`.
+- **Fix:** question derived with `useMemo` in the same render; each question wrapped in `QuestionGuard` (try again / next question, timer and answers untouched); `goToQuestion` reads the id from the draft. Stress run: 14 Save & next on a guest test, no break.
+- **Commit:** pending.
+
+### L-126 · 15 Dec 2026 · Mocks "How to split your 180 minutes" bar
+- **Cause:** all four segments were the same green; the last had green text on a pale green fill.
+- **Fix:** four distinct flat colours with ink-safe text, matching left rule on each tip; square ink-bordered card.
+
+### L-127 · 15 Dec 2026 · Question grid: Marked / Marked & answered numbers invisible
+- **Cause:** `data-state` was guessed from a class name ("violet") that no longer exists, so the cell fell to "idle" while keeping white text.
+- **Fix:** `data-state` taken from the real status; solid forest cells with white numbers (light and dark).

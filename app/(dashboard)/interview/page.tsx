@@ -102,6 +102,21 @@ export default function TodayPage() {
     <div className="space-y-3">
       <Ruler chaptersLeft={chapters.filter((d) => !done.has(d.id) && (!t || t.books.includes(d.book))).length} scope={t ? t.title.replace(": start here", "") : ""} />
 
+      <section aria-label="Readiness at a glance" className="ivs-sheet grid grid-cols-2 divide-x-2 divide-[var(--iv-ink)] sm:grid-cols-4">
+        {[
+          { l: "Lessons read", v: chapters.length ? `${Math.round((chapters.filter((d) => done.has(d.id)).length / chapters.length) * 100)}%` : "–", n: `${chapters.filter((d) => done.has(d.id)).length} of ${chapters.length}` },
+          { l: "Mock average", v: lastMock ? `${lastMock.avg.toFixed(1)}/10` : "–", n: lastMock ? `${local.past.length} rounds` : "No round yet" },
+          { l: "Cards due", v: String(local.due), n: local.due ? "spaced for you" : "all clear" },
+          { l: "Stories ready", v: `${stories}/4`, n: introDone ? "intro written" : "intro not written" },
+        ].map((x) => (
+          <div key={x.l} className="px-5 py-4">
+            <p className="ivs-label">{x.l}</p>
+            <p className="iv-num mt-1 text-[34px] font-black leading-none tracking-[-0.04em] text-[var(--iv-ready)]">{x.v}</p>
+            <p className="mt-1 text-xs text-[var(--iv-ink-3)]">{x.n}</p>
+          </div>
+        ))}
+      </section>
+
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-3">
           <section aria-label="Your next step" className="ivs-sheet relative overflow-hidden px-5 py-5 sm:px-7 sm:py-6" style={t ? accent(t.tint) : undefined}>

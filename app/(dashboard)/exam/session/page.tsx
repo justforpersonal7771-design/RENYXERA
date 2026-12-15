@@ -4,7 +4,7 @@ import { BattleLiveStrip } from "@/components/battles/battle-live";
 import { VirtualCalculator } from "@/components/exam/virtual-calculator";
 import { MOCK_TAB_SWITCH_LIMIT } from "@/lib/exam/integrity-rules";
 import { FS_EVENT, isFullscreen, wireFullscreenEvents } from "@/lib/fullscreen";
-import { useEffect, useState, useCallback, useMemo, useRef } from "react";
+import React, { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import { confirmDialog } from "@/components/ui/confirm-dialog";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useExamRuntimeStore } from "@/store/use-exam-runtime-store";
@@ -25,6 +25,23 @@ import { SectionTabs } from "@/components/exam/section-tabs";
 import { motion, AnimatePresence } from "motion/react";
 import { QuestionMetaChips } from "@/components/exam/question-meta";
 import { LogoMarkFx } from "@/components/brand/wordmark";
+
+/** One question failing to draw must not take the whole exam down: show it in place and let the student move on. Answers are already saved. */
+class QuestionGuard extends React.Component<{ children: React.ReactNode; onSkip: () => void }, { bad: boolean }> {
+  state = { bad: false };
+  static getDerivedStateFromError() { return { bad: true }; }
+  componentDidCatch(e: unknown) { console.error("Question failed to draw:", e); }
+  render() {
+    if (!this.state.bad) return this.props.children;
+    return (
+      <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+        <p className="font-bold text-[var(--text-primary)]">This question could not be shown.</p>
+        <p className="max-w-sm text-sm text-[var(--text-secondary)]">Your other answers are safe and the timer is still running. Try again, or move to the next question.</p>
+        <div className="flex gap-2"><button type="button" className="btn-main px-4 py-2 text-sm" onClick={() => this.setState({ bad: false })}>Try again</button><button type="button" className="px-4 py-2 text-sm font-bold border-2 border-[var(--text-primary)]" onClick={() => { this.setState({ bad: false }); this.props.onSkip(); }}>Next question</button></div>
+      </div>
+    );
+  }
+}
 
 export default function ExamSessionPage() {
   const router = useRouter();
@@ -115,7 +132,6 @@ export default function ExamSessionPage() {
   const sessionDraft = useExamRuntimeStore((st) => st.activeSession?.draftConfig);
   const currentDraft = sessionDraft ?? setupDraft;
   const [mounted, setMounted] = useState(false);
-  const [currentQuestion, setCurrentQuestion] = useState<RenderableQuestion | null>(null);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   // Last question reached with Save & next / Mark & next: ask "submit now or keep going?"
   const [lastPrompt, setLastPrompt] = useState(false);
@@ -143,10 +159,14 @@ export default function ExamSessionPage() {
     return "";
   }, [currentDraft, currentQuestionIndex, responses]);
 
+  // Derived in the same render as the question id, so a jump (section tab, palette) never pairs the new answer with the old question.
+  const currentQuestion = useMemo<RenderableQuestion | null>(
+    () => (isInitialized && activeSessionExists && currentQId ? (QuestionRepository.getQuestionById(currentQId) as RenderableQuestion | undefined) ?? null : null),
+    [isInitialized, activeSessionExists, currentQId],
+  );
+
   useEffect(() => {
     if (isInitialized && activeSessionExists && currentQId) {
-      const q = QuestionRepository.getQuestionById(currentQId);
-      setCurrentQuestion(q || null);
 
       // Prefetch next 2 questions
       const nextQId1 = currentDraft?.questions[currentQuestionIndex + 1]?.questionId || Object.keys(responses)[currentQuestionIndex + 1];
@@ -560,6 +580,7 @@ export default function ExamSessionPage() {
                       className="flex-1 overflow-hidden relative flex flex-col w-full h-full bg-[var(--surface)]"
                     >
                       {currentQuestion && currentResponse ? (
+                          <QuestionGuard key={currentQId} onSkip={() => { if (currentQuestionIndex < totalQuestions - 1) nextQuestion(); }}>
                           <QuestionRenderer
                             question={currentQuestion}
                             response={currentResponse}
@@ -573,6 +594,7 @@ export default function ExamSessionPage() {
                             topSlot={<div className="md:hidden"><QuestionMetaChips q={currentQuestion as any} showTaxonomy={false} showYear={!isYearPaper} /></div>}
                             fullscreenTargetId="exam-question-stage"
                           />
+                          </QuestionGuard>
                       ) : (
                         <div className="flex h-full items-center justify-center text-red-500 font-bold">
                           Question data error (ID: {currentQId})

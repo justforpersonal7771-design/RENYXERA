@@ -186,6 +186,17 @@ export function OnboardingGate() {
                 </div>
               </div>
 
+              {(() => {
+                const steps = [displayName.trim().length >= 2, name.state === "ok", !!status, phoneOk && (!multiBranch || branchOk)];
+                const n = steps.filter(Boolean).length;
+                return (
+                  <div className="mt-5" role="progressbar" aria-label="Setup progress" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={n}>
+                    <div className="flex gap-1.5">{steps.map((ok, i) => <span key={i} className={`h-1.5 flex-1 transition-colors ${ok ? "bg-[#0f6b4a] dark:bg-[#4af5bf]" : "bg-[var(--border)]"}`} />)}</div>
+                    <p className="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">{n === steps.length ? "All set. Press Continue." : `${n} of ${steps.length} done`}</p>
+                  </div>
+                );
+              })()}
+
               <div className="mt-6 space-y-4">
                 <div>
                   <label className={LABEL} htmlFor="onb-name">Your name</label>

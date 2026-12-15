@@ -78,7 +78,7 @@ export function StudyPlanner({ q, onlyReady, onApply }: { q: string; onlyReady: 
             </div>
           </div>
         )}
-        <div className="sticky bottom-24 z-20 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--e-ink)] bg-[var(--rx-bg,var(--surface))] py-3 lg:static">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--e-ink)] bg-[var(--rx-bg,var(--surface))] py-3 lg:static">
           <p role="status" aria-live="polite" className="ed-mono !normal-case !tracking-normal opacity-80">{dirty ? <><b>{changes} change{changes === 1 ? "" : "s"}</b> not applied yet</> : <>Showing <b className="font-num">{count}</b> of {CS_SHELF.length} books · {MODES.find((m) => m.id === prefs.mode)?.label} order</>}</p>
           <div className="flex items-center gap-3">
             <button type="button" onClick={reset} disabled={defaults && !dirty} className="ed-btn !h-11 !bg-transparent !text-[var(--e-ink)] border border-[var(--e-ink)] disabled:cursor-not-allowed disabled:opacity-40"><RotateCcw className="h-3.5 w-3.5" aria-hidden /><span>Reset</span></button>
