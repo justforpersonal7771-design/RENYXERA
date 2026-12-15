@@ -576,3 +576,68 @@ html.dark .rx-sw[aria-checked="true"]::after, html.dark input[type="checkbox"][r
 /* Palette: marked and marked-and-answered cells are solid forest with paper numbers (the number was invisible before). */
 .q-cell[data-state="marked"], .q-cell[data-state="marked-answered"] { background: #0f6b4a !important; color: #fff !important; border-color: #0e1a14 !important; }
 .dark .q-cell[data-state="marked"], .dark .q-cell[data-state="marked-answered"] { background: #0f6b4a !important; color: #fff !important; border-color: #4af5bf !important; }
+
+/* ── AI Mentor + AI Tutor in the house style: flat paper, square corners, 2px ink rules, forest accent. Scoped to the bare AI desk. ── */
+#app-scroll[data-bare="ai"] { background: var(--background); }
+#app-scroll[data-bare="ai"] :is(.mentor-side) { border: 2px solid var(--text-primary) !important; border-radius: 0 !important; background: var(--surface-secondary) !important; box-shadow: none !important; }
+#app-scroll[data-bare="ai"] :is([class*="rounded-2xl"], [class*="rounded-3xl"], [class*="rounded-xl"], [class*="rounded-lg"], [class*="rounded-full"]:not([aria-hidden]):not(img):not(svg):not(.rx-sw)) { border-radius: 0 !important; }
+#app-scroll[data-bare="ai"] :is(.pill-ink, .pill-soft, .btn-soft, .btn-main, .plan-cta) { border-radius: 0 !important; }
+/* header badge: forest square instead of the lilac gradient circle */
+#app-scroll[data-bare="ai"] span[aria-hidden][style*="linear-gradient"] { border-radius: 0 !important; background: #0f6b4a !important; color: #fff !important; box-shadow: none !important; }
+/* answers get an ink hairline; your messages are solid */
+/* the chat is one centred reading column; answers are plain text with a forest rule, not boxes */
+#app-scroll[data-bare="ai"] .mentor-col { padding: 8px max(10px, calc((100% - 46rem) / 2)) 0; }
+#app-scroll[data-bare="ai"] [aria-label="Conversation"] .group\/msg div.rounded-2xl.bg-\[var\(--surface\)\] { border: 0; border-left: 3px solid #0f6b4a; background: transparent !important; padding: 2px 0 2px 14px; }
+#app-scroll[data-bare="ai"] [aria-label="Conversation"] div.bg-\[var\(--btn\)\] { border: 2px solid var(--text-primary); box-shadow: 4px 4px 0 var(--text-primary); }
+/* composer: ink box with an offset shadow, like the Home buttons */
+#app-scroll[data-bare="ai"] form.relative.flex { border: 2px solid var(--text-primary) !important; box-shadow: 5px 5px 0 var(--text-primary) !important; background: var(--surface) !important; }
+#app-scroll[data-bare="ai"] form.relative.flex:focus-within { border-color: #0f6b4a !important; box-shadow: 5px 5px 0 #0f6b4a !important; }
+/* the yellow "temporary chat" strip and other tinted notes: flat with an ink rule */
+#app-scroll[data-bare="ai"] [class*="tint-butter"] { border: 2px solid var(--text-primary); background: var(--surface) !important; color: var(--text-primary) !important; }
+/* history rail rows: flat hairline rows, current one forest */
+#app-scroll[data-bare="ai"] .mentor-side nav li { border-bottom: 1px solid color-mix(in srgb, var(--text-primary) 22%, transparent); }
+#app-scroll[data-bare="ai"] .mentor-side nav li:hover { background: var(--surface) !important; }
+#app-scroll[data-bare="ai"] .mentor-side nav [aria-current], #app-scroll[data-bare="ai"] .mentor-side nav li[data-current="true"] { background: #0f6b4a !important; color: #fff !important; }
+#app-scroll[data-bare="ai"] .mentor-side nav [aria-current] * { color: #fff !important; }
+/* Tutor board cards: flat ink-ruled tiles instead of the pastel blue */
+#app-scroll[data-bare="ai"] :is([class*="tint-sky"], [class*="tint-peri"], [class*="tint-lilac"]):not(button):not(span):not(svg) { background: var(--surface) !important; }
+#app-scroll[data-bare="ai"] .field-bare { border-radius: 0; }
+#app-scroll[data-bare="ai"] .page-shell:not(:has(.tutor-shell)) > .mentor-fill-slot { padding: 10px; box-sizing: border-box; }
+/* Tutor: topic tiles and source chips are flat paper; the accuracy colour stays as the left rule, the chosen chip is solid forest */
+#app-scroll[data-bare="ai"] :is(button, div, li)[style*="background: var(--tint-"]:not(span):not([aria-pressed="true"]) { background: var(--surface) !important; color: var(--text-primary) !important; }
+#app-scroll[data-bare="ai"] [aria-pressed="true"][style*="--tint-"] { background: #0f6b4a !important; color: #fff !important; border-color: var(--text-primary) !important; }
+#app-scroll[data-bare="ai"] [role="group"][aria-label="View"] [aria-pressed="true"] { background: #0f6b4a !important; color: #fff !important; }
+#app-scroll[data-bare="ai"] [role="group"][aria-label="View"] [aria-pressed="true"] * { color: #fff !important; }
+#app-scroll[data-bare="ai"] :is(.tutor-shell) [class*="bg-[color-mix(in_srgb,var(--tint-sky)"] { background: var(--surface) !important; }
+#app-scroll[data-bare="ai"] button[style*="color-mix(in srgb, var(--tint-"] { background: var(--surface) !important; border: 2px solid var(--text-primary) !important; border-left-width: 6px !important; }
+#app-scroll[data-bare="ai"] button[style*="color-mix(in srgb, var(--tint-"]:hover { box-shadow: 4px 4px 0 var(--text-primary) !important; }
+#app-scroll[data-bare="ai"] .plan-cta { background: #0f6b4a !important; color: #fff !important; border: 2px solid var(--text-primary) !important; }
+#app-scroll[data-bare="ai"] [aria-label="Conversation"] li > button.flex-col { border: 2px solid var(--text-primary); background: var(--surface) !important; }
+.bare-upgrade { height: 36px; padding: 0 14px; border: 2px solid var(--text-primary); background: #0f6b4a; color: #fff; font: 800 11px/1 var(--font-mono), ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; box-shadow: 3px 3px 0 var(--text-primary); transition: transform .12s, box-shadow .12s; }
+.bare-upgrade:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--text-primary); }
+@media (max-width: 480px) { .bare-upgrade { padding: 0 10px; } }
+#app-scroll[data-bare="ai"] [aria-label="Conversation"] div.bg-\[var\(--btn\)\] { background: #0f6b4a !important; color: #fff !important; }
+
+/* ── Notebook index tabs in the top bar (Study chapters and Interview places). Hand-lettered titles in the app's own handwriting face (--font-hand, the same as the lesson headings). ── */
+.bare-bar { align-items: flex-end; padding-bottom: 0; }
+.bare-bar > :is(a, button, .bare-back, .brand-chip, .bare-days) { align-self: center; margin-bottom: 0; }
+.bare-bar [role="tablist"], .nb-tabs { display: flex; align-items: flex-end; gap: 4px; height: 100%; padding: 0 !important; overflow-x: auto; mask-image: none !important; width: auto !important; border-radius: 0 !important; }
+.bare-bar [role="tablist"] > ul, .bare-bar [role="tablist"] ul { align-items: flex-end !important; }
+.bare-bar .stab, .nb-tab { position: relative; display: flex; align-items: center; gap: 6px; height: 36px; margin-top: 8px; padding: 0 12px; border: 2px solid var(--text-primary); border-bottom: 0; border-radius: 0 !important; background: var(--surface-secondary) !important; box-shadow: none !important; color: var(--text-secondary); white-space: nowrap; transition: transform .16s cubic-bezier(.23, 1, .32, 1), background-color .16s; }
+.bare-bar .stab::before, .bare-bar .stab > span[aria-hidden]:first-child { display: none; }
+.bare-bar .stab :is(span.block, .block) { font-family: var(--font-hand), var(--font-display), sans-serif !important; font-size: 19px !important; font-weight: 700 !important; letter-spacing: 0 !important; line-height: 1 !important; color: inherit; }
+.bare-bar .stab :is(.hidden.truncate) { display: none !important; }
+.nb-tab { font-family: var(--font-hand), var(--font-display), sans-serif; font-size: 19px; font-weight: 700; line-height: 1; text-decoration: none; flex: none; }
+.nb-tab span { font-family: inherit; }
+@media (hover: hover) and (pointer: fine) { .bare-bar .stab:hover, .nb-tab:hover { transform: translateY(-2px); color: var(--text-primary); } }
+.bare-bar .stab:has([aria-selected="true"]), .nb-tab[aria-selected="true"] { height: 42px; margin-top: 2px; margin-bottom: -2px; background: var(--surface) !important; color: var(--text-primary); z-index: 2; border-top-width: 3px; border-top-color: #0f6b4a; }
+.bare-bar .stab:has([aria-selected="true"]) :is(span.block, .block):not(.hidden), .nb-tab[aria-selected="true"] span { background: linear-gradient(transparent 62%, color-mix(in srgb, #4af5bf 55%, transparent) 62%, color-mix(in srgb, #4af5bf 55%, transparent) 92%, transparent 92%); }
+html.dark .bare-bar .stab:has([aria-selected="true"]), html.dark .nb-tab[aria-selected="true"] { border-top-color: #4af5bf; }
+html.dark .bare-bar .stab:has([aria-selected="true"]) :is(span.block, .block):not(.hidden), html.dark .nb-tab[aria-selected="true"] span { background: linear-gradient(transparent 62%, rgba(74, 245, 191, .28) 62%, rgba(74, 245, 191, .28) 92%, transparent 92%); }
+.bare-days { display: inline-flex; align-items: baseline; gap: 5px; height: 34px; align-self: center; padding: 0 10px; border: 2px solid var(--text-primary); color: var(--text-primary); font: 800 11px/34px var(--font-mono), ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.bare-days b { font: 800 17px/34px var(--font-display), sans-serif; letter-spacing: 0; }
+@media (max-width: 640px) { .nb-tab span { display: none; } .nb-tab[aria-selected="true"] span { display: inline; } .bare-days { display: none; } }
+/* Interview in bare mode: same full-bleed paper as Study, content starts under the bar */
+#app-scroll[data-bare="iv"] { background: var(--surface); }
+#app-scroll[data-bare="iv"] .iv-studio { border: 0 !important; box-shadow: none !important; margin-bottom: 0; padding-top: 14px; min-height: 100%; }
+@media (max-width: 1023px) { html:not([data-look]):has(#app-scroll[data-bare="iv"]) #app-scroll { padding-top: 52px !important; } }

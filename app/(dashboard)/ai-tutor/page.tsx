@@ -29,7 +29,7 @@ import { TutorHistoryMenu } from "@/components/mentor/tutor-history";
 import { RateLimiter } from "@/lib/ai/rate-limiter";
 import { Square, NotebookPen, ChevronRight } from "lucide-react";
 import { DeskModal } from "@/components/desk/modal";
-import { WideFrame, WideButton, useWide } from "@/components/desk/wide-frame";
+import { AiDeskSkeleton } from "@/components/desk/ai-skeleton";
 import { ItemActions } from "@/components/desk/item-actions";
 import { saveNote } from "@/lib/desk/stores";
 import { addToRevision } from "@/lib/desk/revision";
@@ -89,7 +89,6 @@ export default function AITutorWorkspace() {
   const [notesPreviewMode, setNotesPreviewMode] = useState(false);
   const [generatingNotes, setGeneratingNotes] = useState(false);
   const [isRightPanelCollapsed, setIsRightPanelCollapsed] = useState(false);
-  const { wide, toggle: toggleWide } = useWide();
   const [notesReady, setNotesReady] = useState(false); const [practiceReady, setPracticeReady] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false); const [practiceOpen, setPracticeOpen] = useState(false); const [reviseNote, setReviseNote] = useState(false);
   const notesOpenRef = useRef(false); const practiceOpenRef = useRef(false);
@@ -658,7 +657,7 @@ export default function AITutorWorkspace() {
     link.click();
   };
 
-  if (!mounted) return null;
+  if (!mounted) return <AiDeskSkeleton kind="tutor" />;
 
   // No question chosen yet: show the Tutor home (pick from mistakes, bookmarks or search) instead of an empty workspace.
   if (!qid) return <TutorHome />;
@@ -671,7 +670,7 @@ export default function AITutorWorkspace() {
         displayMath: [["\\[", "\\]"]],
       },
     }}>
-      <WideFrame wide={wide}>
+      <div className="mentor-fill-slot"><div className="flex min-h-0 flex-1 flex-col">
       <div className="tutor-shell w-full flex-1 min-h-0 flex flex-col gap-2.5 overflow-hidden">
 
         {/* Sticky Command Bar */}
@@ -734,7 +733,6 @@ export default function AITutorWorkspace() {
             )}
 
             <MentorSwitch active="tutor" />
-            <WideButton wide={wide} onToggle={toggleWide} />
             <TutorHeaderTail />
           </div>
         </header>
@@ -1343,7 +1341,7 @@ export default function AITutorWorkspace() {
         </DeskModal>
 
       </div>
-      </WideFrame>
+      </div></div>
     </MathJaxContext>
   );
 }

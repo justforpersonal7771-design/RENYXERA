@@ -801,3 +801,7 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] (me) Exam screen could not open after section switch: guarded + derived question (L-125).
 - [x] (me) Mocks 180-minute split bar colours (L-126).
 - [x] (me) Palette: marked cells showed blank numbers; fixed data-state mapping (L-127).
+- [x] (me) AI Mentor + Tutor: no fullscreen, no blank on switch, flat house style (L-128).
+- [ ] (me) Study scroll not working (L-129) — wheel scroll verified signed-in on desktop+phone; need to find the real symptom.
+- [ ] (me) Interview not matching Study, things breaking (L-131) — needs signed-in test (gated account).
+- [x] (me) Interview: bare bar + notebook tabs (Study + Interview), date card + library header wrap on phones; signed-in routes sweep clean (L-131).

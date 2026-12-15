@@ -109,7 +109,7 @@ export function IvLibraryView({ track: trackParam, book: bookParam }: { track?: 
             <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-[var(--track-accent)]" />
             <p className="ivs-label">{book ? t.title : "Role"}</p>
             <div className="mt-1 flex flex-wrap items-end gap-x-6 gap-y-3">
-              <div className="min-w-0 flex-1">
+              <div className="min-w-[min(100%,16rem)] flex-1">
                 <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.018em]">{title}</h1>
                 {!book && t.blurb && <p className="mt-1 max-w-3xl text-sm text-[var(--iv-ink-2)]">{t.blurb}</p>}
                 <div className="mt-3 flex max-w-md items-center gap-3"><span className="flex-1"><Bar pct={chN ? (readN / chN) * 100 : 0} label={`${readN} of ${chN} lessons read`} /></span><span className="iv-num text-xs text-[var(--iv-ink-3)]">{readN}/{chN} read</span></div>

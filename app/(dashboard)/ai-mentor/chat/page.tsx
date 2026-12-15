@@ -17,6 +17,7 @@ import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Flag, H
 import { confirmDialog } from "@/components/ui/confirm-dialog";
 import { MentorLogo } from "@/components/brand/mentor-logo";
 import { MentorSwitch } from "@/components/mentor/mentor-switch";
+import { AiDeskSkeleton } from "@/components/desk/ai-skeleton";
 import { CHATBOT_NAME } from "@/lib/mentor/brand";
 import { ChatSidebar } from "@/components/mentor/chat-sidebar";
 import { CardView, MODES, Mode, Msg, Voice, clean, useMentorChat } from "@/components/mentor/use-mentor-chat";
@@ -141,7 +142,7 @@ function ChatScreen() {
   const [drawer, setDrawer] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [sideOpen, setSideOpen] = useState(true);      // history panel on desktop
-  const [wide, setWide] = useState(false);              // chat fills the whole app area
+  const wide = false;
   const [big, setBig] = useState(false);                // taller composer
   const [stacked, setStacked] = useState(false);       // tools under the text (from the second line)
   const [lines, setLines] = useState(1);
@@ -159,7 +160,7 @@ function ChatScreen() {
 
   useEffect(() => {
     setMounted(true);
-    setSideOpen(store.get("mentor_side", "1") === "1"); setWide(store.get("mentor_wide", "0") === "1");
+    setSideOpen(store.get("mentor_side", "1") === "1");
   }, []);
   const newFired = useRef(false);
   useEffect(() => {
@@ -187,7 +188,6 @@ function ChatScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- follows the open chat
   }, [c.activeId, c.loaded]);
   const toggleSide = () => { setSideOpen((v) => { store.set("mentor_side", v ? "0" : "1"); return !v; }); };
-  const toggleWide = () => { setWide((v) => { store.set("mentor_wide", v ? "0" : "1"); return !v; }); };
 
   const scrollDown = useCallback(() => { const el = listRef.current; if (el) el.scrollTo({ top: el.scrollHeight, behavior: prefersReduced() ? "auto" : "smooth" }); }, []);
   useEffect(() => { scrollDown(); }, [c.msgs.length, c.busy, c.activeId, scrollDown]);
@@ -235,9 +235,9 @@ function ChatScreen() {
     ro.observe(el); setComposerH(Math.round(el.getBoundingClientRect().height));
     return () => ro.disconnect();
   }, [empty, narrow]);
-  const showExpand = big || lines >= 3;
+  const showExpand = false;
   const composerBlock = (
-    <div ref={composerRef} className="mx-auto w-full max-w-3xl">
+    <div ref={composerRef} className="pointer-events-auto mx-auto w-full max-w-3xl">
       {!c.signedIn && !c.guestLocked && (
         <p className="mb-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl bg-[var(--tint-butter)] px-3 py-2 text-center text-xs text-[var(--tint-butter-ink)]">
           Temporary chat: 2 free messages, not saved. <button type="button" onClick={() => openAuth("signup")} className="cursor-pointer font-bold underline">Sign in to save it</button>
@@ -313,22 +313,19 @@ function ChatScreen() {
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => setDrawer(true)} className="btn-soft !h-10 !px-3 text-sm lg:hidden" aria-label="Chat history"><History className="h-4 w-4" /></button>
           {!sideOpen && <span className="hidden lg:block"><LogoToggle open={false} label="Show chat history" onClick={toggleSide} /></span>}
-          <div className="flex min-w-0 flex-1 items-center gap-3 max-sm:order-last max-sm:basis-full">
-            <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full" style={{ background: "linear-gradient(135deg, var(--tint-lilac), var(--tint-sky))", color: "var(--tint-lilac-ink)", boxShadow: "inset 0 0 0 1.5px color-mix(in srgb, var(--tint-lilac-ink) 55%, transparent)" }}><MessageSquareText className="h-5 w-5" /></span>
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <MentorLogo className="h-11 shrink-0" mode="blink" />
             <div className="min-w-0">
               <h1 className="truncate font-display text-lg font-extrabold leading-tight tracking-tight text-[var(--text-primary)]" title={c.title}>{c.activeId ? c.title : `Chat with ${CHATBOT_NAME}`}</h1>
               <p className="truncate text-xs font-semibold text-[var(--text-secondary)] max-sm:hidden">{c.activeId ? `${CHATBOT_NAME} · knows your plan, tests and notes` : "Ask anything about your preparation"}</p>
             </div>
           </div>
-          {tier !== "pro" && <button type="button" onClick={() => openUpgrade(tier === "free" ? "Rank and Topper plans" : "Topper plan")} className={`plan-cta ${tier === "free" ? "plan-silver" : "plan-gold"} ml-auto inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm`}><MentorLogo className="h-5" /> {tier === "free" ? "Upgrade" : "Go Topper"}</button>}
           <MentorSwitch active="mentor" />
-          <button type="button" onClick={toggleWide} aria-pressed={wide} aria-label={wide ? "Shrink the chat" : "Enlarge the chat to fill the app"} title={wide ? "Shrink the chat" : "Fill the whole app"} className="btn-soft !h-10 !px-3">{wide ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}</button>
-          {c.signedIn && !empty && <button type="button" onClick={c.newChat} className="btn-soft !h-10 !px-3" aria-label="New chat" title="New chat"><MessageSquarePlus className="h-4 w-4" /></button>}
         </div>
 
         <section className="relative min-h-0 flex-1" aria-label="Conversation">
           {empty && !narrow && <div className="absolute inset-0">{centred}</div>}
-          <div ref={listRef} hidden={empty && !narrow} style={{ paddingBottom: composerH + 24 }} className="custom-scrollbar absolute inset-0 space-y-4 overflow-y-auto pr-1" aria-live="polite">
+          <div ref={listRef} hidden={empty && !narrow} style={{ paddingBottom: composerH + 24 }} className="custom-scrollbar mentor-col absolute inset-0 space-y-5 overflow-y-auto" aria-live="polite">
             {empty && narrow && (
               <div className="pt-2">
                 <h2 className="mb-3 text-center font-display text-2xl font-extrabold text-[var(--text-primary)]">What shall we work on?</h2>
@@ -367,7 +364,7 @@ function ChatScreen() {
                     )}
                   </div>
                 ) : (
-                  <div className="flex max-w-[92%] items-start gap-3 lg:max-w-[78%]">
+                  <div className="flex w-full max-w-full items-start gap-3">
                     <MentorLogo className="mt-1 h-8" mode="speak" />
                     <div className="min-w-0 flex-1 text-sm text-[var(--text-primary)]">
                       <div className="rounded-2xl bg-[var(--surface)] px-4 py-3">
@@ -399,29 +396,15 @@ function ChatScreen() {
             )}
           </div>
 
-          {(!empty || narrow) && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-1 pb-1"><div className="pointer-events-auto">{composerBlock}</div></div>}
+          {(!empty || narrow) && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-1 pb-1">{composerBlock}</div>}
         </section>
       </div>
     </div>
   );
 
-  // Enlarged: the chat covers the top bar and fills the whole window (not the browser's full screen), with the same cards and styling.
-  // Portalled so the page's own padding and transform do not constrain it; the shrink button is in the header.
-  // One persistent container holds the chat. Enlarging MOVES that container to <body> (above the top bar, which the page's transform would otherwise trap it under)
-  // and shrinking moves it back, so React never remounts the chat: no blank flash, no lost typing, no reloaded images.
-  const [host, setHost] = useState<HTMLDivElement | null>(null);   // created after mount, so the server and the first client render agree
-  useEffect(() => { setHost(document.createElement("div")); }, []);
-  const slotRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!host) return;
-    if (wide) { host.className = "mentor-wide fixed inset-0 z-[320] bg-[var(--background)] p-2 sm:p-3"; document.body.appendChild(host); }
-    else { host.className = "flex min-h-0 flex-1 flex-col"; slotRef.current?.appendChild(host); }
-    return () => { host.remove(); };
-  }, [host, wide]);
-  const framed = <div className={wide ? "h-full rounded-[var(--card-radius)] border border-[var(--border)] bg-[color-mix(in_srgb,var(--tint-sky)_55%,var(--surface))] p-3 shadow-sm sm:p-4" : "flex min-h-0 flex-1 flex-col"}>{body}</div>;
-  return <><div ref={slotRef} className="mentor-fill-slot" />{host ? createPortal(framed, host) : null}</>;
+  return <div className="mentor-fill-slot"><div className="flex min-h-0 flex-1 flex-col">{body}</div></div>;
 }
 
 export default function MentorChatPage() {
-  return <Suspense fallback={null}><ChatScreen /></Suspense>;
+  return <Suspense fallback={<AiDeskSkeleton kind="mentor" />}><ChatScreen /></Suspense>;
 }

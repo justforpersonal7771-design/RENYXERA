@@ -10,6 +10,10 @@ import { usePathname } from "next/navigation";
 import { BrandMark } from "@/components/brand/wordmark";
 import { MentorSwitch } from "@/components/mentor/mentor-switch";
 import { AiSettingsButton } from "@/components/layout/ai-settings";
+import { PLACES, ivCurrent } from "@/components/interview/places";
+import { useIvDate } from "@/lib/interview/date";
+import { useEntitlements } from "@/lib/billing/use-entitlements";
+import { openUpgrade } from "@/store/use-upgrade-modal-store";
 
 export function BareLogo() {
   return (
@@ -32,14 +36,35 @@ export function AiBar() {
   const p = usePathname() ?? "";
   const tutor = p.startsWith("/ai-tutor");
   const chat = p.startsWith("/ai-mentor/chat");
+  const { tier, loading } = useEntitlements();
   return (
     <header className="bare-bar">
       <BareLogo />
       <span className="bare-title">{tutor ? "AI Tutor" : chat ? "Mentor chat" : "AI Mentor"}</span>
       <div className="ml-auto flex items-center gap-2">
+        {!loading && tier !== "pro" && <button type="button" onClick={() => openUpgrade(tier === "free" ? "Rank and Topper plans" : "Topper plan")} className="bare-upgrade">{tier === "free" ? "Upgrade" : "Go Topper"}</button>}
         <MentorSwitch active={tutor ? "tutor" : "mentor"} />
         <AiSettingsButton />
       </div>
+    </header>
+  );
+}
+
+/** The bar for the Interview Studio: logo, Home, the seven places as notebook tabs, and the days left. Same place and shape as the Study tabs. */
+export function IvBar() {
+  const p = usePathname() ?? "";
+  const cur = ivCurrent(p);
+  const { date, days } = useIvDate();
+  return (
+    <header className="bare-bar">
+      <BareLogo />
+      <BareBack href="/" label="Home" />
+      <nav role="tablist" aria-label="Interview Studio" className="nb-tabs no-scrollbar min-w-0 flex-1">
+        {PLACES.map((r) => (
+          <Link key={r.id} href={r.href} role="tab" aria-selected={r.id === cur.id} aria-current={r.id === cur.id ? "page" : undefined} className="nb-tab"><r.icon className="h-4 w-4 shrink-0" aria-hidden /><span>{r.label}</span></Link>
+        ))}
+      </nav>
+      {date && days != null && days >= 0 ? <Link href="/interview#date" className="bare-days" aria-label={`${days} days to your interview`}><b>{days}</b><span>days</span></Link> : <Link href="/interview#date" className="bare-days"><span>Set date</span></Link>}
     </header>
   );
 }

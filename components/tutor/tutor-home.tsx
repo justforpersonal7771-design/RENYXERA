@@ -13,8 +13,8 @@ import { PanelLeftOpen, Bookmark, ClipboardX, Filter, GraduationCap, LayoutGrid,
 import { MentorSwitch } from "@/components/mentor/mentor-switch";
 import { TutorHistoryMenu } from "@/components/mentor/tutor-history";
 import { HistoryRail, type RailRow } from "@/components/desk/history-rail";
+import { MentorLogo } from "@/components/brand/mentor-logo";
 import { DeskModal } from "@/components/desk/modal";
-import { WideFrame, WideButton, useWide } from "@/components/desk/wide-frame";
 import { motion } from "motion/react";
 import { ItemActions } from "@/components/desk/item-actions";
 import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
@@ -35,7 +35,7 @@ import type { RenderableQuestion } from "@/types/question.types";
 
 const QUEUE_KEY = "renyxera.tutor.queue";
 const mathJax = { loader: { load: ["input/tex", "output/chtml"] }, tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
-const short = (t: string, n = 150) => { const s = (t ?? "").replace(/\s+/g, " ").replace(/\[IMAGE_[^\]]*\]/g, "[figure]").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+const short = (t: string, n = 150) => { const s = (t ?? "").replace(/\s+/g, " ").replace(/\[IMAGE_[^\]]*\]/g, "[figure]").replace(/\\[()[\]]/g, "").replace(/\\([{}_])/g, "$1").replace(/\\(le|ge)q?\b/g, (_m, k) => (k === "le" ? "≤" : "≥")).trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 const norm = (d: string) => (d === "Moderate" ? "Medium" : d);
 type Src = "all" | "wrong" | "marked" | "notes" | "weak" | "new" | "taught";
 const SOURCES: { id: Src; label: string; icon: typeof Bookmark; tint: string }[] = [
@@ -109,7 +109,6 @@ export function TutorHome() {
   const startQueue = (ids: string[]) => { if (!ids.length) return; try { sessionStorage.setItem(QUEUE_KEY, JSON.stringify({ ids, at: 0 })); } catch { /* ignore */ } router.push(tutorHref(ids[0])); };
   const saveQueue = () => { if (!queue.length) return; useQueues.getState().upsert({ id: newId("q"), updatedAt: nowIso(), createdAt: nowIso(), name: qname.trim() || `${queue.length} questions · ${istDateStr()}`, ids: queue }); setQname(""); };
   const reset = () => { setSrc("all"); setSubject("all"); setTopic("all"); setDiff("all"); setType("all"); setMarks("all"); setYear("all"); setQ(""); };
-  const { wide, toggle: toggleWide } = useWide();
   const [sideOpen, setSideOpen] = useState(true); // the Mentor's own setting, so the history rail opens and closes the same way on both halves
   // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the saved choice once after mount
   useEffect(() => { try { setSideOpen(localStorage.getItem("mentor_side") !== "0"); } catch { /* default open */ } }, []);
@@ -177,7 +176,7 @@ export function TutorHome() {
 
   return (
     <MathJaxContext config={mathJax}>
-      <WideFrame wide={wide}>
+      <div className="mentor-fill-slot"><div className="flex min-h-0 flex-1 flex-col">
       <div className="flex min-h-0 w-full flex-1 gap-3">
           <motion.aside aria-label="Tutor sessions" aria-hidden={!sideOpen} initial={false} animate={{ width: sideOpen ? 284 : 0, opacity: sideOpen ? 1 : 0, marginRight: sideOpen ? 0 : -12 }} transition={{ type: "spring", stiffness: 360, damping: 38 }} style={{ pointerEvents: sideOpen ? "auto" : "none" }} className="mentor-side hidden shrink-0 overflow-hidden lg:block"><div className="h-full w-[284px] p-3"><HistoryRail title="Tutor" rows={railRows} onCollapse={toggleSide} onNew={newQuestion} newLabel="New question" note="Kept on this device" today={istDateStr()} empty="Questions you go through with the Tutor will be listed here." onDelete={(id) => { void ConversationMemory.clearConversation(id).then(() => ConversationMemory.listConversations().then(setRows)); }}
             footer={queues.length > 0 ? <section aria-label="Saved queues"><p className="px-2 pb-1 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">Saved queues</p><ul className="space-y-0.5">{queues.map((s) => <li key={s.id} className="group flex items-center rounded-lg hover:bg-[var(--surface-secondary)]"><button type="button" onClick={() => setQueue(s.ids)} className="min-w-0 flex-1 cursor-pointer px-2.5 py-2 text-left"><span className="block truncate text-sm font-bold text-[var(--text-primary)]">{s.name}</span><span className="block text-xs text-[var(--text-secondary)]">{s.ids.length} questions</span></button><button type="button" aria-label={`Delete ${s.name}`} onClick={() => useQueues.getState().remove(s.id)} className="mr-1 grid h-8 w-8 cursor-pointer place-items-center rounded-full text-[var(--text-muted)] hover:text-rose-600"><X className="h-4 w-4" /></button></li>)}</ul></section> : null} /></div></motion.aside>
@@ -187,11 +186,10 @@ export function TutorHome() {
             <div className="lg:hidden"><TutorHistoryMenu iconOnly /></div>
             {!sideOpen && <button type="button" onClick={toggleSide} aria-label="Show history" title="Show history" className="btn-soft !h-10 !px-3 max-lg:hidden"><PanelLeftOpen className="h-4 w-4" /></button>}
             <div className="flex min-w-0 flex-1 items-center gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" style={{ background: "var(--tint-peri)", color: "var(--tint-peri-ink)", boxShadow: "inset 0 0 0 1.5px var(--tint-peri-ink)" }} aria-hidden><GraduationCap className="h-5 w-5" /></span>
+              <MentorLogo className="h-10 shrink-0" mode="blink" />
               <div className="min-w-0"><h1 className="truncate font-display text-xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">Pick a question</h1><p className="truncate text-xs font-semibold text-[var(--text-secondary)] max-sm:hidden">Preview it first. The Tutor starts only when you press Teach me.</p></div>
             </div>
             <MentorSwitch active="tutor" />
-            <WideButton wide={wide} onToggle={toggleWide} />
           </header>
           <div className="flex min-h-0 min-w-0 flex-1 divide-x divide-[var(--border)] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_30px_-22px_rgba(12,34,75,.45)]">
           <section aria-label="Question board" className="flex min-w-0 flex-1 flex-col">
@@ -243,7 +241,7 @@ export function TutorHome() {
         <DeskModal open={peek && !xl} onClose={() => setPeek(false)} title="Question preview">{<div className="h-[70dvh]">{preview}</div>}</DeskModal>
         <p className="sr-only">{locked ? "Tutor explanations come with Rank and Topper." : `${AI_DAILY[tier]} AI requests a day on your plan.`}</p>
       </div>
-      </WideFrame>
+      </div></div>
     </MathJaxContext>
   );
 }

@@ -1,4 +1,6 @@
-/** A quiet placeholder while a screen of this section loads: the section's bars stay where they are and nothing flashes, so moving between its screens does not feel like leaving the page. */
+import { AiDeskSkeleton } from "@/components/desk/ai-skeleton";
+
+/** Shown while the Tutor loads: the desk's own shape, never a blank page. */
 export default function Loading() {
-  return <div className="min-h-[60vh] w-full" role="status" aria-busy="true"><span className="sr-only">Loading</span></div>;
+  return <AiDeskSkeleton kind="tutor" />;
 }

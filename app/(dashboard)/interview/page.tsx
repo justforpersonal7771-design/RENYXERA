@@ -28,11 +28,11 @@ function Ruler({ chaptersLeft, scope }: { chaptersLeft: number; scope: string })
   const today = istDateStr();
   if (!date || days == null || days < 0) return (
     <section id="date" aria-label="Interview date" className="ivs-sheet flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-[min(100%,15rem)] flex-1">
         <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.015em]">{date && days != null && days < 0 ? "That interview date has passed." : "When is your interview?"}</h1>
         <p className="mt-0.5 text-sm text-[var(--iv-ink-2)]">Set the day and every screen paces itself to it: lessons a day, mocks before then, and Last night mode on the eve.</p>
       </div>
-      <div className="w-56"><DatePicker value={date} onChange={setIvDate} min={today} placeholder="Pick the day" /></div>
+      <div className="w-full sm:w-56"><DatePicker value={date} onChange={setIvDate} min={today} placeholder="Pick the day" /></div>
     </section>
   );
   const study = Math.max(1, days - 1), perDay = days > 0 ? Math.ceil(chaptersLeft / study) : 0, ticks = Math.min(days, 41);

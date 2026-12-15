@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Topbar } from "./topbar";
 import { bareKind } from "@/lib/layout/bare";
-import { AiBar } from "@/components/layout/bare-bar";
+import { AiBar, IvBar } from "@/components/layout/bare-bar";
 import { AppScrollbar } from "@/components/ui/app-scrollbar";
 import { BottomTabBar } from "./bottom-tab-bar";
 import { startTimeSync } from "@/lib/time/server-time";
@@ -265,6 +265,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
           structured. */}
       {!focus && !bare && <Topbar />}
       {bare === "ai" && <AiBar />}
+      {bare === "iv" && <IvBar />}
       <AppScrollbar />
       <SmoothScroll />
       <IconWatermarks />
