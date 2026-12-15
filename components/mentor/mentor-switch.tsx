@@ -23,13 +23,13 @@ export function MentorSwitch({ active, className = "" }: { active: "mentor" | "t
     { id: "tutor" as const, label: "Tutor", href: TUTOR_HOME },
   ];
   return (
-    <nav aria-label={`${CHATBOT_NAME} and Tutor`} className={`relative inline-flex h-10 shrink-0 items-center rounded-full border border-[var(--border)] bg-[var(--surface-secondary)] p-1 ${className}`}>
+    <nav aria-label={`${CHATBOT_NAME} and Tutor`} className={`relative inline-flex h-10 shrink-0 items-center border border-[var(--text-primary)] bg-[var(--surface)] p-1 ${className}`}>
       {items.map((i) => {
         const on = active === i.id;
         return (
           <Link key={i.id} href={i.href} aria-current={on ? "page" : undefined} prefetch
-            className={`relative z-10 inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-bold transition-colors ${on ? "text-[var(--tint-sky-ink)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
-            {on && <motion.span layoutId={thumb} initial={false} transition={{ type: "spring", stiffness: 500, damping: 36 }} className="absolute inset-0 -z-10 rounded-full bg-[var(--tint-sky)] shadow-[0_1px_2px_rgba(0,0,0,.12),inset_0_0_0_1.5px_var(--tint-sky-ink)]" aria-hidden />}
+            className={`relative z-10 inline-flex h-8 items-center gap-1.5 px-3 text-[12px] font-extrabold uppercase tracking-[.08em] transition-colors ${on ? "text-[var(--surface)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
+            {on && <motion.span layoutId={thumb} initial={false} transition={{ type: "spring", stiffness: 500, damping: 36 }} className="absolute inset-0 -z-10 bg-[var(--text-primary)]" aria-hidden />}
             {i.label}
           </Link>
         );

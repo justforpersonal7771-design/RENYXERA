@@ -781,3 +781,8 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] (owner) Check buttons in dialogs/panels, the new calendar (desktop + phone, light + dark), and the single scroll on Study, Test Centre, AI desk, Plans, Planner.
 - [x] (me) Test Centre phone load: MathJax no longer downloaded on screens without formulas (L-116).
 - [ ] (owner) Open Test Centre on your phone after the deploy and tell me if it still feels slow; also open a question with a formula (Study, a test, Mistakes) and confirm it renders.
+- [x] (me) Navbar icons back (Workspace menu removed), square profile + menu, custom cursor removed (L-117).
+- [x] (me) Contents dialog redesigned; Study chapters and AI Mentor/Tutor full-screen with logo + Back bar, notebook background removed (L-117).
+- [x] (me) Logo leaf swap on hover fixed; Mentor hover swap; new thinking state (L-117).
+- [ ] (me) AI Mentor and Tutor full re-layout, Interview module redesign (next).
+- [ ] (owner) Check live: navbar icons, profile menu, Contents dialog, Study chapter bar, AI desk bar, thinking animation on a real reply.

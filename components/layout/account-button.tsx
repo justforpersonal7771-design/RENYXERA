@@ -148,10 +148,10 @@ export function AccountButton() {
       <Link ref={btnRef} href="/profile" aria-label={`${name}${pro ? " (Topper)" : plus ? " (Rank)" : ""} — profile and quick access`} aria-haspopup="menu" aria-expanded={open}
         onMouseEnter={show} onMouseLeave={hideSoon} onFocus={show} onBlur={hideSoon}
         onClick={(e) => { e.preventDefault(); if (open && pinned.current) { pinned.current = false; setOpen(false); } else { pinned.current = true; show(); } }}
-        className={`avatar-fx group relative flex items-center rounded-xl outline-none shrink-0 ${pro ? "is-pro" : plus ? "is-plus" : ""}`}>
+        className={`avatar-fx group relative flex items-center rounded-none outline-none shrink-0 ${pro ? "is-pro" : plus ? "is-plus" : ""}`}>
         <span className="relative block w-8 h-8">
-          {frame ? <span aria-hidden="true" className="absolute -inset-[3px] rounded-[12px]" style={{ background: frame }} /> : <span className="avatar-ring" aria-hidden="true" />}
-          <span className="relative block w-8 h-8 rounded-[9px] overflow-hidden border border-[var(--border)] bg-[var(--surface-secondary)] transition-[filter,transform] duration-300 group-hover:saturate-150 group-hover:brightness-110 group-hover:scale-105">
+          {frame ? <span aria-hidden="true" className="absolute -inset-[3px] rounded-none" style={{ background: frame }} /> : <span className="avatar-ring" aria-hidden="true" />}
+          <span className="avatar-sq relative block w-8 h-8 overflow-hidden border border-[var(--text-primary)] bg-[var(--surface-secondary)]">
             {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
             <img src={avatarUri} alt="Your avatar" className="w-full h-full" width={64} height={64} />
             <span className="avatar-sheen" aria-hidden="true" />
@@ -167,18 +167,18 @@ export function AccountButton() {
               initial={{ opacity: 0, y: -8, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.97 }}
               transition={{ type: "spring", stiffness: 460, damping: 32 }}
               style={{ position: "fixed", top: pos.top, right: pos.right, transformOrigin: "top right" }}
-              className="nav-cluster no-scrollbar z-[450] max-h-[calc(100dvh-5.5rem)] w-72 overflow-y-auto overscroll-contain rounded-2xl p-2 shadow-[0_24px_60px_-18px_rgba(76,29,149,0.45)]">
+              className="nav-cluster no-scrollbar z-[450] max-h-[calc(100dvh-5.5rem)] w-72 overflow-y-auto overscroll-contain rounded-none border border-[var(--text-primary)] bg-[var(--surface)] p-2 shadow-[6px_6px_0_var(--text-primary)]">
               {/* Mini profile */}
-              <Link href="/profile" onClick={goSection("personal")} className="group relative flex items-center gap-3 rounded-xl p-2.5 mb-1 overflow-hidden">
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-indigo-600/10 via-violet-600/10 to-fuchsia-600/10 opacity-80" />
-                <span className="relative w-11 h-11 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface-secondary)] shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
+              <Link href="/profile" onClick={goSection("personal")} className="group relative flex items-center gap-3 rounded-none p-2.5 mb-1 overflow-hidden">
+                <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-[var(--border)]" />
+                <span className="relative w-11 h-11 overflow-hidden border border-[var(--text-primary)] bg-[var(--surface-secondary)] shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
                   <img src={avatarUri} alt="" className="w-full h-full" width={64} height={64} />
                 </span>
                 <span className="relative min-w-0 flex-1">
                   <span className="flex items-center gap-1.5"><span className="block min-w-0 truncate text-sm font-bold text-[var(--text-primary)]">{name}</span>{(pro || plus) && <span className={`pro-badge shrink-0 ${plus ? "is-silver" : ""}`}>{pro ? "PRO" : "PLUS"}</span>}</span>
                   <span className="block text-[11px] text-[var(--text-muted)] truncate">{profile?.username ? `@${profile.username}` : user.email}</span>
-                  {profile?.student_id && <span className="mt-0.5 inline-block font-mono text-[10px] font-semibold text-violet-600 dark:text-violet-300">{profile.student_id}</span>}
+                  {profile?.student_id && <span className="mt-0.5 inline-block font-mono text-[10px] font-semibold text-[var(--rx-acc,#0f6b4a)]">{profile.student_id}</span>}
                 </span>
               </Link>
 
@@ -186,10 +186,10 @@ export function AccountButton() {
                 {ITEMS.map((it, i) => (
                   <motion.div key={it.id} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.02 * i }}>
                     <Link href={`/profile#${it.id}`} role="menuitem" onClick={goSection(it.id)} onMouseEnter={() => setHover(it.id)} onFocus={() => setHover(it.id)}
-                      className="group relative flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none">
-                      {hover === it.id && <motion.span layoutId="acct-menu-hover" transition={{ type: "spring", stiffness: 500, damping: 36 }} className="absolute inset-0 rounded-xl bg-[var(--surface-secondary)]" />}
+                      className="group relative flex items-center gap-3 rounded-none px-2.5 py-2 outline-none">
+                      {hover === it.id && <motion.span layoutId="acct-menu-hover" transition={{ type: "spring", stiffness: 500, damping: 36 }} className="absolute inset-0 rounded-none bg-[var(--surface-secondary)]" />}
                       <motion.span animate={hover === it.id ? { scale: 1.12, x: 3 } : { scale: 1, x: 0 }} transition={{ type: "spring", stiffness: 420, damping: 22 }}
-                        className={`relative w-8 h-8 rounded-lg bg-gradient-to-br ${it.tint} text-white flex items-center justify-center shadow-md`}>
+                        className={`relative w-8 h-8 border border-[var(--text-primary)] bg-[var(--surface)] text-[var(--text-primary)] flex items-center justify-center`}>
                         <it.icon className="w-4 h-4" />
                       </motion.span>
                       <motion.span animate={hover === it.id ? { x: 5 } : { x: 0 }} transition={{ type: "spring", stiffness: 420, damping: 26 }}
@@ -200,29 +200,29 @@ export function AccountButton() {
                 ))}
               </div>
 
-              <Link href="/citadel-clash" role="menuitem" onClick={() => setOpen(false)} className="group relative flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none hover:bg-[var(--surface-secondary)] focus-visible:bg-[var(--surface-secondary)]">
-                <span className="relative w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-orange-500 text-white flex items-center justify-center shadow-md transition-transform group-hover:scale-110"><Swords className="w-4 h-4" /></span>
+              <Link href="/citadel-clash" role="menuitem" onClick={() => setOpen(false)} className="group relative flex items-center gap-3 rounded-none px-2.5 py-2 outline-none hover:bg-[var(--surface-secondary)] focus-visible:bg-[var(--surface-secondary)]">
+                <span className="relative w-8 h-8 border border-[var(--text-primary)] bg-[var(--surface)] text-[var(--text-primary)] flex items-center justify-center"><Swords className="w-4 h-4" /></span>
                 <span className="relative flex-1 text-sm font-semibold text-[var(--text-primary)]">Citadel Clash</span><SocialDot className="relative" />
                 <ChevronRight className="relative w-4 h-4 text-[var(--text-muted)] opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
               </Link>
               {!pro && <button type="button" role="menuitem" onClick={() => { setOpen(false); openUpgrade(); }}
-                className="group relative mt-1 flex w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-left bg-gradient-to-r from-amber-500/10 via-violet-500/10 to-fuchsia-500/10 hover:from-amber-500/20 hover:to-fuchsia-500/20 transition-colors">
-                <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-fuchsia-600 text-white flex items-center justify-center shadow-md transition-transform group-hover:scale-110 group-hover:-rotate-6"><Crown className="w-4 h-4" /></span>
-                <span className="flex-1 text-sm font-bold text-[var(--text-primary)]">{plus ? "You're on Rank" : "Rank & Topper plans"}</span>
-                <span className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-300">More AI</span>
+                className="group relative mt-1 flex w-full cursor-pointer items-center gap-3 rounded-none px-2.5 py-2 text-left border border-[var(--text-primary)] bg-[var(--rx-ink,#0e1a14)] text-[#f0eee3] hover:bg-[var(--rx-acc,#0f6b4a)] transition-colors">
+                <span className="w-8 h-8 bg-[#4af5bf] text-[#04170f] flex items-center justify-center"><Crown className="w-4 h-4" /></span>
+                <span className="flex-1 text-sm font-bold text-[#f0eee3]">{plus ? "You're on Rank" : "Rank & Topper plans"}</span>
+                <span className="text-xs font-black tracking-normal text-[#4af5bf]">More AI</span>
               </button>}
 
               {!hasJoinedChannel(tg) && <a href="https://t.me/renyxera" target="_blank" rel="noopener noreferrer" role="menuitem"
                 onClick={() => { void import("@/lib/growth/track").then((m) => m.track("telegram_join", null, "profile_menu")); setOpen(false); }}
-                className="group mt-1 flex items-center gap-3 rounded-xl px-2.5 py-2 bg-sky-500/[0.08] hover:bg-sky-500/15 transition-colors">
-                <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-sky-600 text-white flex items-center justify-center shadow-md transition-transform group-hover:scale-110 group-hover:-rotate-6"><Send className="w-4 h-4 -translate-x-px translate-y-px" /></span>
+                className="group mt-1 flex items-center gap-3 rounded-none px-2.5 py-2 border border-[var(--border)] hover:border-[var(--text-primary)] transition-colors">
+                <span className="w-8 h-8 bg-[#0f6b4a] text-white flex items-center justify-center"><Send className="w-4 h-4 -translate-x-px translate-y-px" /></span>
                 <span className="flex-1 text-sm font-bold text-[var(--text-primary)]">Join Telegram</span>
-                <span className="text-xs font-black tracking-normal text-sky-600 dark:text-sky-300">Daily PYQ</span>
+                <span className="text-xs font-black tracking-normal text-[var(--rx-acc,#0f6b4a)]">Daily PYQ</span>
               </a>}
 
               <div className="mt-1 pt-1 border-t border-[var(--border-subtle)]">
                 <button type="button" onClick={signOut}
-                  className="group w-full flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-all hover:scale-[1.03] cursor-pointer">
+                  className="group w-full flex items-center justify-center gap-1.5 rounded-none px-2 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer">
                   <LogOut className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" /> Sign out
                 </button>
               </div>

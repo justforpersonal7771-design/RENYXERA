@@ -6,6 +6,7 @@
  * and keep both versions (the "1 / 2" pager), ask again for another answer, a flowing-logo thinking state, answers that type out,
  * a composer with mode and style menus, an enlarge-the-box button, and an enlarge-the-whole-chat button (fills the app, not full screen).
  */
+import { MentorThinking } from "@/components/mentor/mentor-thinking";
 import { openUpgrade } from "@/store/use-upgrade-modal-store";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -79,20 +80,7 @@ function MenuSelect<T extends string>({ label, value, options, onChange }: { lab
 }
 
 function Thinking() {
-  const [step, setStep] = useState(0);
-  useEffect(() => { const t = setInterval(() => setStep((s) => s + 1), 2200); return () => clearInterval(t); }, []);
-  const words = ["Thinking", "Working it out", "Putting the answer together", "Almost there"];
-  return (
-    <div className="flex items-start gap-3" role="status" aria-live="polite" aria-label="The Mentor is thinking">
-      <MentorLogo className="mt-0.5 h-12" mode="think" />
-      <div className="min-w-0 flex-1 pt-1">
-        <p className="flex items-center gap-3"><span className="shimmer-text text-sm font-bold">{words[Math.min(step, words.length - 1)]}…</span></p>
-        <div className="mt-2 space-y-2" aria-hidden>
-          {[92, 78, 55].map((w, i) => <span key={w} className="block h-2.5 rounded-full bg-[var(--surface-secondary)] motion-safe:animate-pulse" style={{ width: `${w}%`, animationDelay: `${i * 160}ms` }} />)}
-        </div>
-      </div>
-    </div>
-  );
+  return <MentorThinking />;
 }
 
 /** Types the answer out, like the chat apps do. Tap the text to show it all at once. */

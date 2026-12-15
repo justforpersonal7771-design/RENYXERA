@@ -111,31 +111,31 @@ function Contents({ b, focus }: { b: ShelfBook; focus?: Focus }) {
   const hiddenCount = focus?.active ? weights.filter((w) => w.qs === 0 || !w.inTarget).length : 0;
   return (
     <>
-    <ol className="space-y-1">
+    <ol>
       {b.chapters.map((c, i) => {
         const w = weights[i];
         if (hide(w)) return null;
-        const mark = w.tier === "high" ? <span className="rounded-full px-2 py-0.5 text-[11px] font-extrabold" style={{ background: ink, color: "var(--surface)" }}>High weight</span>
-          : w.tier === "mid" ? <span className="rounded-full border px-2 py-0.5 text-[11px] font-bold" style={{ borderColor: ink, color: ink }}>Medium</span> : null;
+        const mark = w.tier === "high" ? <span className="px-1.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-[.08em]" style={{ background: ink, color: "var(--surface)" }}>High weight</span>
+          : w.tier === "mid" ? <span className="border px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[.08em]" style={{ borderColor: ink, color: ink }}>Medium</span> : null;
         const row = (
           <>
-            <span className="font-num text-sm text-[var(--text-muted)]">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-num w-7 shrink-0 text-sm font-bold text-[var(--text-muted)]">{String(i + 1).padStart(2, "0")}</span>
             <span className="min-w-0 flex-1">
               <span className={`block ${c.href ? "font-bold text-[var(--text-primary)]" : w.tier === "high" ? "font-semibold text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}>{c.title}</span>
               {w.qs === 0 && !c.href && topics.length > 0 && <span className="mt-1 block text-[11px] font-semibold text-[var(--text-secondary)]">Foundation: no past-paper question is tagged here</span>}
-              {w.qs > 0 && <span className="mt-1 flex flex-wrap items-center gap-2">{mark}<span className="h-1.5 w-20 overflow-hidden rounded-full bg-black/10 dark:bg-white/10"><span className="block h-full rounded-full" style={{ width: `${Math.min(100, w.share * 12)}%`, background: ink }} /></span><span className="text-[11px] font-semibold text-[var(--text-secondary)]">{w.share.toFixed(1)}% of marks · {w.qs} PYQs{focus?.active && !w.inTarget ? " · outside your target" : ""}</span></span>}
+              {w.qs > 0 && <span className="mt-1 flex flex-wrap items-center gap-2">{mark}<span className="h-1 w-20 overflow-hidden bg-black/10 dark:bg-white/10"><span className="block h-full" style={{ width: `${Math.min(100, w.share * 12)}%`, background: ink }} /></span><span className="text-[11px] font-semibold text-[var(--text-secondary)]">{w.share.toFixed(1)}% of marks · {w.qs} PYQs{focus?.active && !w.inTarget ? " · outside your target" : ""}</span></span>}
             </span>
             <span className="flex shrink-0 flex-col items-end gap-1">
-            {c.href ? <span className="flex items-center gap-1.5"><span className="rounded-full bg-emerald-600/12 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-300">{c.ready}</span></span>
-              : <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2.5 py-0.5 text-xs font-semibold text-[var(--text-muted)]"><Feather className="h-3 w-3" aria-hidden /> Being written</span>}</span>
+            {c.href ? <span className="flex items-center gap-1.5"><span className="border border-[var(--text-primary)] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[.06em] text-[var(--text-primary)]">{c.ready}</span></span>
+              : <span className="inline-flex items-center gap-1 border border-dashed border-[var(--border)] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[.06em] text-[var(--text-muted)]"><Feather className="h-3 w-3" aria-hidden /> Being written</span>}</span>
           </>
         );
-        const cls = `group relative flex items-center gap-x-3 rounded-xl px-3 py-2.5 ${w.tier === "high" ? "border-l-4" : "border-l-4 border-transparent"} ${focus?.active && !w.inTarget ? "opacity-45" : ""}`;
+        const cls = `group relative flex items-center gap-x-3 border-b border-[var(--border)] px-3 py-3 transition-colors ${w.tier === "high" ? "border-l-4" : "border-l-4 border-l-transparent"} ${focus?.active && !w.inTarget ? "opacity-45" : ""}`;
         const style = w.tier === "high" ? { borderLeftColor: ink } : undefined;
         return (
           <li key={c.id}>
             {c.part && <p className="mb-1 mt-3 px-3 text-[11px] font-extrabold uppercase tracking-wide" style={{ color: ink }}>{c.part}</p>}
-            {c.href ? <Link href={c.href} className={`${cls} hover:bg-black/5 dark:hover:bg-white/5`} style={style}>{row}</Link>
+            {c.href ? <Link href={c.href} className={`${cls} sq-hover`} style={style}>{row}</Link>
               : <div tabIndex={0} className={cls} style={style}>{row}</div>}
           </li>
         );
@@ -166,23 +166,32 @@ function OpenBook({ b, onClose, focus }: { b: ShelfBook | null; onClose: () => v
     <AnimatePresence>
       {b && (
         <motion.div className="fixed inset-0 z-[400] grid place-items-center bg-[rgba(24,21,18,.42)] p-3 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-6" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <motion.div role="dialog" aria-modal="true" aria-label={b.title} onClick={(e) => e.stopPropagation()} style={{ transformPerspective: 1400 }}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94, rotateY: -12 }} animate={{ opacity: 1, scale: 1, rotateY: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-            transition={{ duration: reduce ? 0.14 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="grid max-h-[88dvh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-[16px] md:overflow-hidden shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)] md:grid-cols-[0.9fr_1.1fr] md:grid-rows-[minmax(0,1fr)]">
-            <div className="relative p-6 sm:p-8" style={{ background: `var(--tint-${b.tint ?? "peri"})`, color: `var(--tint-${b.tint ?? "peri"}-ink)`, borderLeft: `14px solid var(--tint-${b.tint ?? "peri"}-ink)` }}>
-              <BookOpen className="hidden h-7 w-7 md:block" aria-hidden />
-              <h2 className="mt-0 font-display md:mt-4 text-3xl font-extrabold leading-tight tracking-[-0.02em] sm:text-4xl">{b.title}</h2>
-              <p className="mt-1 text-sm font-semibold">RENYXERA GATE CS series<span className="md:hidden"> · {b.chapters.length} chapters</span></p>
-              <p className="mt-4 hidden text-[15px] leading-relaxed md:block">{b.chapters.length} chapters in teaching order. Every lesson: the idea, real figures, worked examples, traps, a lab to try it yourself, and the real GATE questions to finish.</p>
-              {b.chapters.find((c) => c.href) && <Link href={b.chapters.find((c) => c.href)!.href!} className="pill-ink mt-5 inline-flex" style={{ ["--btn" as string]: `var(--tint-${b.tint ?? "peri"}-ink)` }}>Read: {b.chapters.find((c) => c.href)!.title}</Link>}
-              {pack && !owns(pack.id) && <button type="button" onClick={() => { onClose(); openStudyShop(`Unlock ${b.title}`); }} className="pill-soft mt-2 inline-flex">Get this book · {rupees(pack.pricePaise)}</button>}
+          <motion.div role="dialog" aria-modal="true" aria-label={b.title} onClick={(e) => e.stopPropagation()}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            transition={{ duration: reduce ? 0.12 : 0.28, ease: [0.23, 1, 0.32, 1] }}
+            className="book-dialog grid max-h-[90dvh] w-full max-w-5xl overflow-y-auto overscroll-contain border border-[var(--text-primary)] bg-[var(--surface)] shadow-[8px_8px_0_var(--text-primary)] md:overflow-hidden md:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] md:grid-rows-[minmax(0,1fr)]"
+            style={{ ["--bk" as string]: `var(--tint-${b.tint ?? "peri"}-ink)` }}>
+            <div className="relative flex min-h-0 flex-col p-6 sm:p-8 md:overflow-y-auto md:border-r md:border-[var(--text-primary)]" style={{ borderTop: "6px solid var(--bk)" }}>
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[.14em] text-[var(--text-secondary)]">RENYXERA GATE CS series</p>
+              <h2 className="mt-3 text-4xl font-black leading-[.98] tracking-[-0.035em] text-[var(--text-primary)] sm:text-5xl">{b.title}</h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-[var(--text-secondary)]">Every lesson has the idea, real figures, worked examples, traps, a lab to try it yourself, and the real GATE questions to finish.</p>
+              <div className="mt-6 grid grid-cols-3 border-y border-[var(--text-primary)]">
+                {[[String(b.chapters.length), "Chapters"], [String(ready(b)), "Ready"], [(() => { const w = (focus.topicsOf(b) ?? []).reduce((t, x) => t + x.marksShare, 0); return w > 0 ? `${w.toFixed(1)}%` : "·"; })(), "Of the paper"]].map(([n, l], i) => (
+                  <div key={l} className={`py-3 ${i ? "border-l border-[var(--border)] pl-4" : ""}`}><b className="font-num block text-3xl font-black leading-none text-[var(--text-primary)]">{n}</b><small className="mt-1 block font-mono text-[10px] font-bold uppercase tracking-[.12em] text-[var(--text-secondary)]">{l}</small></div>
+                ))}
+              </div>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {b.chapters.find((c) => c.href) && <Link href={b.chapters.find((c) => c.href)!.href!} className="btn-main inline-flex h-11 items-center gap-2 px-5">Read: {b.chapters.find((c) => c.href)!.title}</Link>}
+                {pack && !owns(pack.id) && <button type="button" onClick={() => { onClose(); openStudyShop(`Unlock ${b.title}`); }} className="inline-flex h-11 items-center border border-[var(--text-primary)] px-5 text-xs font-extrabold uppercase tracking-[.09em] text-[var(--text-primary)] sq-hover">Get this book · {rupees(pack.pricePaise)}</button>}
+              </div>
               <MarksPeek key={b.id} b={b} />
-              <button type="button" onClick={onClose} aria-label="Close the book" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-black/10 md:hidden"><X className="h-5 w-5" /></button>
+              <button type="button" onClick={onClose} aria-label="Close the book" className="absolute right-3 top-4 grid h-10 w-10 place-items-center border border-[var(--text-primary)] bg-[var(--surface)] md:hidden"><X className="h-5 w-5" /></button>
             </div>
-            <div className="custom-scrollbar relative min-h-0 p-5 sm:p-7 md:overflow-y-auto md:overscroll-contain" data-tint={b.tint ?? "peri"} style={{ background: `color-mix(in srgb, var(--tint-${b.tint ?? "peri"}) 35%, var(--surface))` }}>
-              <button type="button" onClick={onClose} aria-label="Close the book" className="absolute right-4 top-4 hidden h-10 w-10 place-items-center rounded-full border border-[var(--border)] md:grid"><X className="h-5 w-5" /></button>
-              <p className="mb-2 text-sm font-bold text-[var(--text-secondary)]">Contents</p>
+            <div className="custom-scrollbar relative min-h-0 p-5 sm:p-7 md:overflow-y-auto md:overscroll-contain" data-tint={b.tint ?? "peri"}>
+              <div className="mb-3 flex items-center justify-between border-b border-[var(--text-primary)] pb-3">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[.14em] text-[var(--text-primary)]">Contents · {b.chapters.length} chapters</p>
+                <button type="button" onClick={onClose} aria-label="Close the book" className="hidden h-9 w-9 place-items-center border border-[var(--text-primary)] sq-hover md:grid"><X className="h-4 w-4" /></button>
+              </div>
               <Contents b={b} focus={focus} />
             </div>
           </motion.div>

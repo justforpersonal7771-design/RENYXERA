@@ -2731,8 +2731,8 @@ select:not([multiple]):not([size]):disabled { opacity: .6; }
 .brand-plate .bp-svg { height: var(--bp-h); width: auto; display: block; overflow: visible; }
 .brand-plate .bp-mark { width: var(--bp-h); height: var(--bp-h); }
 .brand-plate .bp-rl { animation: bp-reel .9s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(.55s + var(--i) * .07s); }
-.brand-plate .brand-leaf-top { animation: bp-lt 1.1s cubic-bezier(.65,0,.35,1) 1.3s both; }
-.brand-plate .brand-leaf-low { animation: bp-ll 1.1s cubic-bezier(.65,0,.35,1) 1.3s both; }
+.brand-plate .brand-leaf-top { animation: bp-lt 1.1s cubic-bezier(.65,0,.35,1) 1.3s backwards; }
+.brand-plate .brand-leaf-low { animation: bp-ll 1.1s cubic-bezier(.65,0,.35,1) 1.3s backwards; }
 /* Splash: the leaves swap once after the plate has opened (logo moved right) and once more after it has closed (logo moved back left). */
 .brand-plate.closing .brand-leaf-top { animation: bp-lt-c 4.6s cubic-bezier(.65,0,.35,1) .1s both; }
 .brand-plate.closing .brand-leaf-low { animation: bp-ll-c 4.6s cubic-bezier(.65,0,.35,1) .1s both; }

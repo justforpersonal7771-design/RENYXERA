@@ -1,0 +1,8 @@
+/** Screens that hide the site navbar and draw a slim bar (logo, back, and for study the tabs): a study chapter, the AI Mentor and the AI Tutor. */
+export type BareKind = "study" | "ai" | null;
+export function bareKind(p: string | null | undefined): BareKind {
+  if (!p) return null;
+  if (/^\/study\/[^/]+/.test(p)) return "study";
+  if (p.startsWith("/ai-mentor") || p.startsWith("/ai-tutor")) return "ai";
+  return null;
+}

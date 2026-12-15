@@ -9,6 +9,8 @@
  * the outline lists every section of the topic, jumps to it and follows your place. Notes, PYQs and the Mentor are
  * floating tools (lesson-tools.tsx), so the lesson gets the whole remaining width.
  */
+import { bareKind } from "@/lib/layout/bare";
+import { BareBack, BareLogo } from "@/components/layout/bare-bar";
 import dynamic from "next/dynamic";
 /* Labs load on demand (bundle budget, 18 Nov): each lab module is its own chunk. */
 const Dm3SpanningLab = dynamic(() => import("@/components/study/dm-labs-3").then((m) => m.SpanningLab), { ssr: false });
@@ -843,6 +845,7 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref, href
   const bind = (el: HTMLDivElement | null) => { pane.current = el; attach(el); };
   const pathname = usePathname();
   const href = hrefProp ?? pathname ?? "/study";
+  const bareStudy = bareKind(pathname) === "study" && !header;
   const tab = useMemo(() => ({ href, title: chapter.title, subject: chapter.subject, tint: tint ?? CS_SHELF.find((b) => b.chapters.some((c) => c.href === href))?.tint }), [href, chapter.title, chapter.subject, tint]);
   // the page panel and navbar take the book colour from the URL (lib/study/catalog bookTintFor), so nothing flashes
   // each tab returns to where you were reading
@@ -979,9 +982,10 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref, href
   );
   return (
     <XContext.Provider value={renderX ?? null}>
-    <div data-subject={chapter.subject} className={`study-lesson grid grid-cols-[minmax(0,1fr)] gap-6 lg:h-[calc(100dvh-var(--lesson-chrome,10.5rem))] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-y-2 ${folded ? "lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-4" : "lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-x-8"}`} style={{ ["--st-accent" as string]: tab.tint ? `var(--tint-${tab.tint}-ink)` : "#c2410c", ...(focus ? { ["--lesson-chrome" as string]: "1.5rem" } : {}) }}>
+    <div data-subject={chapter.subject} className={`study-lesson grid grid-cols-[minmax(0,1fr)] gap-6 lg:h-[calc(100dvh-var(--lesson-chrome,10.5rem))] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-y-2 ${folded ? "lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-4" : "lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-x-8"}`} style={{ ["--st-accent" as string]: tab.tint ? `var(--tint-${tab.tint}-ink)` : "#c2410c", ...(focus ? { ["--lesson-chrome" as string]: "1.5rem" } : bareStudy ? { ["--lesson-chrome" as string]: "3rem" } : {}) }}>
       {!focus && header && <div className="min-w-0 lg:col-span-2">{header}</div>}
-      {!focus && !header && <div className="flex min-w-0 items-end gap-2 lg:col-span-2"><Link href={backHref} aria-label="Back to all books" title="Back to all books" className="pill-ink mb-1 inline-flex !h-9 shrink-0 items-center gap-1.5 !px-2.5 sm:!h-10 sm:!px-4" style={{ ["--btn" as string]: "var(--st-accent)" }}><ArrowLeft className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">{backLabel}</span></Link><div className="min-w-0 flex-1"><StudyTabs current={tab} home={backHref} /></div></div>}
+      {!focus && !header && bareStudy && <header className="bare-bar"><BareLogo /><BareBack href={backHref} label={backLabel} /><div className="min-w-0 flex-1"><StudyTabs current={tab} home={backHref} /></div></header>}
+      {!focus && !header && !bareStudy && <div className="flex min-w-0 items-end gap-2 lg:col-span-2"><Link href={backHref} aria-label="Back to all books" title="Back to all books" className="pill-ink mb-1 inline-flex !h-9 shrink-0 items-center gap-1.5 !px-2.5 sm:!h-10 sm:!px-4" style={{ ["--btn" as string]: "var(--st-accent)" }}><ArrowLeft className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">{backLabel}</span></Link><div className="min-w-0 flex-1"><StudyTabs current={tab} home={backHref} /></div></div>}
       {/* phones: a sticky bar shows where you are; the outline opens as a bottom sheet */}
       <div className="sticky top-0 z-30 -mx-1 flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 shadow-[0_8px_20px_-14px_rgba(0,0,0,.4)] lg:hidden">
         <span className="min-w-0 flex-1"><span className="block text-[10px] font-extrabold uppercase tracking-[.14em] text-[var(--st-accent)]">{chapter.subject} · {chapter.title}</span><span className="block truncate text-sm font-bold text-[var(--text-primary)]">{(() => { const t = chapter.topics.find((x) => current.startsWith(`${x.id}--`)) ?? chapter.topics[0]; const sec = t ? sectionsOf(t).find((x) => secId(t, x.key) === current) : null; return sec ? sec.label : t?.title; })()}</span></span>

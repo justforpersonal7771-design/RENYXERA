@@ -346,30 +346,18 @@ export function Topbar() {
             <button type="button" onClick={openPalette} className="nav-text-btn" aria-label="Search and commands (Ctrl+K)"><Search className="h-3.5 w-3.5" aria-hidden /><RollText>Search</RollText><kbd>Ctrl K</kbd></button>
             <MentorNavButton />
             <FocusNavButton active={isFocusTargetActive} open={isGoalSliderOpen} percent={targetPercent} onOpen={() => setIsGoalSliderOpen(true)} onWarm={() => { loadGoalPanel().catch(() => {}); }} />
-            <LeaderboardButton bare />
-            {lookModes === "both" && <button type="button" onClick={(e) => toggleTheme(e)} className="nav-text-btn" aria-label="Toggle theme" suppressHydrationWarning><Sun className="hidden h-3.5 w-3.5 dark:block" aria-hidden /><Moon className="block h-3.5 w-3.5 dark:hidden" aria-hidden /></button>}
-            <div className="relative" ref={wsRef}>
-              <button type="button" onClick={() => setWsOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={wsOpen} className={`nav-menu-btn ${wsOpen || isCalendarOpen || isTodoOpen ? "is-on" : ""}`}>
-                <span className="nm-bars" aria-hidden><i /><i /></span><RollText>Workspace</RollText>
-              </button>
-              <AnimatePresence>
-                {wsOpen && (
-                  <motion.div role="dialog" aria-label="Workspace" initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }} animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }} exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }} transition={{ duration: 0.38, ease: [0.23, 1, 0.32, 1] }} className="desk-sheet">
-                    <div className="desk-grid">
-                      <Link href="/ai-mentor/chat?new=1&from=bar" className="desk-tile"><small>01</small><b>AI Mentor chat</b><span>Ask about any question or topic</span></Link>
-                      <button type="button" onClick={() => { setWsOpen(false); setIsCalendarOpen(true); }} className="desk-tile"><small>02</small><b>Study planner</b><span>Today&apos;s blocks and your calendar</span></button>
-                      <button type="button" onClick={() => { setWsOpen(false); setIsTodoOpen(true); }} className="desk-tile"><small>03</small><b>To-do list</b><span>Quick tasks beside your plan</span></button>
-                      <button type="button" onPointerEnter={() => { loadGoalPanel().catch(() => {}); }} onClick={() => { setWsOpen(false); setIsGoalSliderOpen(true); }} className="desk-tile"><small>04</small><b>{`Focus target${isFocusTargetActive ? ` · ${targetPercent}%` : ""}`}</b><span>Study only what carries marks</span></button>
-                      <button type="button" onClick={() => { setWsOpen(false); openLeaderboard(); }} className="desk-tile"><small>05</small><b>Leaderboard</b><span>Ranks for mocks and practice</span></button>
-                      <Link href={TOOLS_HOME} className="desk-tile"><small>06</small><b>Tools</b><span>Calculators, planners and downloads</span></Link>
-                    </div>
-                    <div className="desk-foot"><span>Your paper</span><BranchChip variant="row" /></div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+            <div className="relative" ref={calendarRef}>
+              <button type="button" onClick={() => setIsCalendarOpen((p) => !p)} aria-label="Study Planner Quick Access" title="Study Planner" aria-expanded={isCalendarOpen} className={`nav-act ${isCalendarOpen ? "is-on" : ""}`}><CalendarIcon className="h-4 w-4" aria-hidden /></button>
               <AnimatePresence>{isCalendarOpen && <CalendarQuickPanel onClose={() => setIsCalendarOpen(false)} />}</AnimatePresence>
+            </div>
+            <div className="relative" ref={todoRef}>
+              <button type="button" onClick={() => setIsTodoOpen((p) => !p)} aria-label="To-Do List Quick Access" title="To-Do List" aria-expanded={isTodoOpen} className={`nav-act ${isTodoOpen ? "is-on" : ""}`}><ListTodo className="h-4 w-4" aria-hidden /></button>
               <AnimatePresence>{isTodoOpen && <TodoQuickPanel />}</AnimatePresence>
             </div>
+            <LeaderboardButton bare />
+            <Link href={TOOLS_HOME} aria-label="Tools" title="Tools" className={`nav-act ${isToolPath(pathname ?? "") || pathname === TOOLS_HOME ? "is-on" : ""}`}><Wrench className="h-4 w-4" aria-hidden /></Link>
+            {lookModes === "both" && <button type="button" onClick={(e) => toggleTheme(e)} className="nav-act" aria-label="Toggle theme" suppressHydrationWarning><Sun className="hidden h-4 w-4 dark:block" aria-hidden /><Moon className="block h-4 w-4 dark:hidden" aria-hidden /></button>}
+            <BranchChip variant="row" compact />
             <div className="mx-1 h-5 w-px bg-[var(--border)]" />
             <AccountButton />
           </div>
