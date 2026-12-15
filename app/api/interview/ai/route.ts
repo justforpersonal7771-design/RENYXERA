@@ -46,8 +46,10 @@ export async function POST(req: NextRequest) {
 
     // Behavioural and HR rounds: the question comes from the page; the answer is scored against a rubric (no book model answer exists).
     if (b.mode === "mock_open") {
-      const kind = b.track === "hr" ? "hr" : "behavioural";
-      const rubric = kind === "behavioural"
+      const kind = b.track === "hr" ? "hr" : b.track === "technical" ? "technical" : "behavioural";
+      const rubric = kind === "technical"
+        ? "Use a technical-interview rubric: correctness first, then clear reasoning, one concrete example or trade-off, and honesty about what is not known. If the question quotes the student's own resume line, judge whether the answer shows real ownership (specific decisions, what broke, what they changed). Penalise buzzwords with no detail."
+        : kind === "behavioural"
         ? "Use the STAR rubric: a clear Situation and Task (brief), specific Actions by the student themselves (not 'we'), a measurable Result, and a short lesson learned. Penalise vague, generic or hypothetical answers."
         : "Use an HR-round rubric: honest, specific, positive framing, short (under about 90 seconds spoken), linked to the role, no blaming of past employers, no rambling.";
       const prompt = `Interview question (${kind}): ${clip(b.text, 400)}\n\n${rubric}\n\nStudent's answer:\n"""${clip(b.answer, 3000)}"""\n\nScore from 0 to 10 (10 = would impress a real interviewer, 5 = acceptable but forgettable, 0 = empty or off topic). Reply ONLY as JSON: {"score": <0-10 integer>, "verdict": "<one short sentence>", "good": ["<up to 3 things done well>"], "missing": ["<up to 4 specific things to add or fix>"], "better": "<a stronger version of the answer in markdown, 4 to 8 sentences, using the student's own facts only>"}`;

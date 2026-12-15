@@ -15,6 +15,9 @@ import { IvTutorPanel, type TutorSeed } from "@/components/interview/iv-tutor-pa
 import { IvMarkdown } from "@/components/interview/iv-markdown";
 import { useIvLibrary } from "@/components/interview/use-iv-library";
 import { TRACKS, bookIdOf } from "@/lib/interview/tracks";
+import { EdHead } from "@/components/ui/editorial";
+import { BANKS, bankOf, withCompany, type BankQ, type QKind } from "@/lib/interview/company-banks";
+import { buildJdRound, readJd } from "@/lib/interview/skills";
 
 type Q = { id: string; book: string; bookTitle: string; ch: string; question: string };
 type Res = { score: number; verdict: string; good: string[]; missing: string[]; better: string };
@@ -44,6 +47,8 @@ const ROUND_INFO: Record<string, { title: string; text: string; mins: string }> 
   tech: { title: "Technical", text: "Questions from your books, scored against the model answer.", mins: "about 3 min a question" },
   behavioural: { title: "Behavioural", text: "Tell-me-about-a-time questions. Answer in STAR: situation, task, action, result.", mins: "60 to 90 seconds an answer" },
   hr: { title: "HR", text: "Why this company, strengths, salary, five years from now.", mins: "about a minute an answer" },
+  company: { title: "Company style", text: "Pick the kind of employer and type the company name. A mixed round in the style that employer leans on.", mins: "about 2 min an answer" },
+  jd: { title: "Your resume and job", text: "Paste the job description and your resume. Questions follow the skills it names and the lines you wrote.", mins: "about 2 min an answer" },
 };
 const dateIst = (iso: string) => new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 /* Speaking an answer: the browser's own speech recognition (Chrome, Edge, Safari), Indian English. Nothing is recorded or uploaded
@@ -87,6 +92,14 @@ function Mock({ initialTrack }: { initialTrack: string }) {
   const [total, setTotal] = useState("5");                       // questions in one mock session ("1" = one at a time)
   const [misses, setMisses] = useState<{ q: string; m: string[] }[]>([]);
   const [report, setReport] = useState(false);
+  const [bank, setBank] = useState("service");
+  const [company, setCompany] = useState("");
+  const [jd, setJd] = useState("");
+  const [resume, setResume] = useState("");
+  const queue = useRef<BankQ[]>([]);
+  const qi = useRef(0);
+  const [kind, setKind] = useState<QKind>("behavioural");
+  const jdSeen = useMemo(() => readJd(jd), [jd]);
   const [past, setPast] = useState<Past[]>([]);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- past sessions are kept on this device and read once after mount
   useEffect(() => { setPast(readPast()); }, []);
@@ -106,6 +119,18 @@ function Mock({ initialTrack }: { initialTrack: string }) {
 
   const next = async () => {
     setBusy(true); setRes(null); setAnswer(""); setErr("");
+    if (round === "company" || round === "jd") {
+      if (qi.current === 0) {
+        const n = Math.max(1, Number(total) || 5), eff = n === 1 ? 12 : n;
+        queue.current = round === "jd" ? buildJdRound(jd, resume, company, eff) : (() => { const all = bankOf(bank).qs; const o: BankQ[] = [...all]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o.slice(0, eff); })();
+      }
+      const pick = queue.current[qi.current % Math.max(1, queue.current.length)];
+      qi.current += 1;
+      if (!pick) { setErr("No questions could be built. Check what you pasted."); setBusy(false); return; }
+      setKind(pick.kind);
+      setQ({ id: `${round}-${qi.current}`, book: "", bookTitle: round === "jd" ? "From your resume and job" : `${bankOf(bank).label}${company.trim() ? ` · ${company.trim()}` : ""}`, ch: "", question: round === "company" ? withCompany(pick.q, company) : pick.q });
+      setBusy(false); return;
+    }
     if (round !== "tech") {
       const pool = (round === "hr" ? HR : BEHAVIOURAL); const fresh = pool.filter((x) => !usedOpen.includes(x)); const pick = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length ? fresh.length : pool.length))];
       setUsedOpen((u) => [...u, pick]); setQ({ id: `open-${round}`, book: "", bookTitle: round === "hr" ? "HR round" : "Behavioural round", ch: "", question: pick }); setBusy(false); return;
@@ -121,7 +146,7 @@ function Mock({ initialTrack }: { initialTrack: string }) {
     if (!q || !answer.trim()) return;
     setBusy(true); setErr("");
     try {
-      const r = await fetch("/api/interview/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(round === "tech" ? { mode: "mock_score", cardId: q.id, answer } : { mode: "mock_open", track: round, text: q.question, answer }) });
+      const r = await fetch("/api/interview/ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(round === "tech" ? { mode: "mock_score", cardId: q.id, answer } : { mode: "mock_open", track: round === "company" || round === "jd" ? kind : round, text: q.question, answer }) });
       const d = (await r.json()) as Res & { error?: string };
       if (d.error) setErr(d.error); else { setRes(d); setLog((l) => [...l, d.score]); setTimes((x) => [...x, secs]); if (d.missing?.length) setMisses((x) => [...x, { q: q.question, m: d.missing }]); }
     } catch { setErr("Could not reach the server."); } finally { setBusy(false); }
@@ -162,37 +187,51 @@ function Mock({ initialTrack }: { initialTrack: string }) {
                 : <p className="border-t border-[var(--iv-rule)] px-5 py-4 text-sm text-[var(--iv-ink-2)]">Nothing major was missing. Try a harder round next.</p>}
             </div>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => { setReport(false); setTimes([]); setLog([]); setMisses([]); setQ(null); setRes(null); }} className="btn-main !h-11">Start another round</button>
+              <button type="button" onClick={() => { setReport(false); setTimes([]); setLog([]); setMisses([]); setQ(null); setRes(null); qi.current = 0; }} className="btn-main !h-11">Start another round</button>
               <Link href="/interview/progress" className="pill-soft !h-11">See every mistake</Link>
             </div>
           </section>
         ) : !q ? (
           <>
-            <section className="ivs-sheet">
-              <div className="px-5 pb-4 pt-5 sm:px-7">
-                <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.018em]">Mock Room</h1>
-                <p className="mt-1 max-w-3xl text-[15px] text-[var(--iv-ink-2)]">Pick a round and answer as if the panel is listening. Type what you would say. Each answer gets a scorecard: content, coverage of the key points, and delivery.</p>
-              </div>
-              <div role="radiogroup" aria-label="Round" className="grid border-t border-[var(--iv-rule)] md:grid-cols-3">
+            <div className="ed">
+              <EdHead meta={["Interview Studio · Mock Room", past[0] ? `Last round ${past[0].avg}/10` : "No round yet"]} line1="Say it aloud," line2={<><em>get scored.</em></>} sub="Pick a round and answer as if the panel is listening. Each answer gets a scorecard: content, coverage of the key points, and delivery." />
+              <div role="radiogroup" aria-label="Round" className="ed-grid c5">
                 {Object.entries(ROUND_INFO).map(([k, r], i) => {
                   const on = round === k;
                   return (
-                    <button key={k} type="button" role="radio" aria-checked={on} onClick={() => { setRound(k); setUsedOpen([]); }} className={`relative flex flex-col items-start justify-start px-5 py-4 text-left transition-colors ${i ? "border-t border-[var(--iv-rule)] md:border-l md:border-t-0" : ""} ${on ? "bg-[var(--iv-well)]" : "hover:bg-[color-mix(in_srgb,var(--iv-well)_50%,transparent)]"}`}>
-                      {on && <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-[var(--iv-ink)]" />}
-                      <span className="flex items-center gap-2"><span aria-hidden className={`grid h-4 w-4 place-items-center rounded-full border ${on ? "border-[var(--iv-ink)]" : "border-[var(--iv-rule-strong)]"}`}>{on && <span className="h-2 w-2 rounded-full bg-[var(--iv-ink)]" />}</span><span className="text-[15px] font-semibold">{r.title}</span></span>
-                      <span className="mt-1.5 block text-sm text-[var(--iv-ink-2)]">{r.text}</span>
-                      <span className="mt-1 block text-xs text-[var(--iv-ink-3)]">{r.mins}</span>
+                    <button key={k} type="button" role="radio" aria-checked={on} data-now={on || undefined} onClick={() => { setRound(k); setUsedOpen([]); qi.current = 0; }} className="ed-cell !min-h-[190px]">
+                      <small>{String(i + 1).padStart(2, "0")} · {r.mins}</small>
+                      <div><div className="mid !text-[clamp(20px,1.7vw,28px)]">{r.title}</div><p>{r.text}</p></div>
+                      <span className="tail">{on ? "Selected" : "Choose"}{on ? <Check className="h-4 w-4" aria-hidden /> : <ArrowRight className="h-4 w-4" aria-hidden />}</span>
                     </button>
                   );
                 })}
               </div>
-              <div className="flex flex-wrap items-center gap-2 border-t border-[var(--iv-rule)] bg-[var(--iv-rail)] px-5 py-3">
+              {round === "company" && (
+                <section aria-label="Company style" className="ivm-config">
+                  <div><p className="ed-mono opacity-60">Kind of employer</p>
+                    <div className="ed-chips" role="radiogroup" aria-label="Kind of employer">{BANKS.map((b) => <button key={b.id} type="button" role="radio" aria-checked={bank === b.id} onClick={() => setBank(b.id)} className={`ed-chip ${bank === b.id ? "on" : ""}`}>{b.label}</button>)}</div>
+                    <p className="mt-3 text-sm opacity-70">{bankOf(bank).blurb} Typical of {bankOf(bank).examples}. These are the kinds of questions such employers lean on, not leaked questions from any one company.</p></div>
+                  <label className="block"><span className="ed-mono opacity-60">Company name (optional)</span><input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="For example: the company you are applying to" className="ivk-box mt-1.5 !py-2.5" /></label>
+                </section>
+              )}
+              {round === "jd" && (
+                <section aria-label="Resume and job description" className="ivm-config">
+                  <label className="block"><span className="ed-mono opacity-60">1 · Job description</span><textarea rows={7} value={jd} onChange={(e) => setJd(e.target.value)} placeholder="Paste the job description here" className="ivk-box mt-1.5" /></label>
+                  <label className="block"><span className="ed-mono opacity-60">2 · Your resume (text)</span><textarea rows={7} value={resume} onChange={(e) => setResume(e.target.value)} placeholder="Paste your resume text. Lines that start with built, developed, designed, led and so on become questions." className="ivk-box mt-1.5" /></label>
+                  <label className="block"><span className="ed-mono opacity-60">Company name (optional)</span><input value={company} onChange={(e) => setCompany(e.target.value)} className="ivk-box mt-1.5 !py-2.5" /></label>
+                  <div aria-live="polite"><p className="ed-mono opacity-60">Skills found in the job description</p>
+                    {jd.trim().length < 30 ? <p className="mt-1.5 text-sm opacity-70">Paste at least a few lines and the skills it names show here.</p> : jdSeen.skills.length === 0 ? <p className="mt-1.5 text-sm opacity-70">No known skills found. The round will use your resume lines and general questions.</p> : <div className="ed-chips">{jdSeen.skills.map((k) => <span key={k.id} className="on">{k.label}</span>)}</div>}
+                    <p className="mt-3 text-xs opacity-60">Your text stays in this page. Only the question and your typed answer are sent to be scored.</p></div>
+                </section>
+              )}
+              <div className="ivm-bar">
                 <CustomDropdown className="w-52" value={total} onChange={setTotal} options={[{ label: "5 questions", value: "5" }, { label: "10 questions", value: "10" }, { label: "One at a time", value: "1" }]} />
                 {round === "tech" && <CustomDropdown className="w-72" value={track} onChange={setTrack} options={[{ label: "Every role", value: "all" }, ...TRACKS.map((t) => ({ label: t.title, value: t.id }))]} />}
-                <button type="button" onClick={() => void next()} disabled={busy} className="btn-main !h-10 sm:ml-auto">{busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}Start the round<ArrowRight className="h-4 w-4" aria-hidden /></button>
+                <button type="button" onClick={() => void next()} disabled={busy || (round === "jd" && jd.trim().length < 30)} className="ed-btn green sm:ml-auto">{busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}Start the round<ArrowRight className="h-4 w-4" aria-hidden /></button>
               </div>
-              {err && <p className="border-t border-[var(--iv-rule)] px-5 py-3 text-sm font-medium text-[var(--iv-critical)]">{err}</p>}
-            </section>
+              {err && <p className="px-1 py-3 text-sm font-bold text-[var(--iv-critical)]" role="alert">{err}</p>}
+            </div>
             <section className="ivs-sheet" aria-label="Your past rounds">
               <div className="px-5 pb-2 pt-4"><h2 className="ivs-h !text-[17px]">Your past rounds</h2></div>
               {past.length === 0 ? <p className="border-t border-[var(--iv-rule)] px-5 py-4 text-sm text-[var(--iv-ink-2)]">No rounds yet. Your first one appears here with its score, so you can see the trend before the real interview.</p> : (
@@ -253,7 +292,7 @@ function Mock({ initialTrack }: { initialTrack: string }) {
                   {sessionDone ? <button type="button" onClick={finishSession} className="btn-main !h-11">See the round report<ArrowRight className="h-4 w-4" aria-hidden /></button> : <button type="button" onClick={() => void next()} className="btn-main !h-11">{goal > 1 ? `Question ${log.length + 1} of ${goal}` : "Next question"}<ArrowRight className="h-4 w-4" aria-hidden /></button>}
                   <button type="button" onClick={() => { setRes(null); setAnswer(""); }} className="pill-soft !h-11"><RotateCcw className="h-4 w-4" aria-hidden />Try again</button>
                   {lesson && <Link href={`/interview/read?doc=${encodeURIComponent(lesson.id)}`} className="pill-soft !h-11">Read the lesson</Link>}
-                  <button type="button" onClick={() => { setQ(null); setRes(null); }} className="pill-soft !h-11">Change round</button>
+                  <button type="button" onClick={() => { setQ(null); setRes(null); qi.current = 0; setLog([]); setMisses([]); setTimes([]); }} className="pill-soft !h-11">Change round</button>
                 </div>
               </section>
             )}

@@ -812,3 +812,5 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] (me) Interview redesign: poster layer, Placement Ready course map, Today with readiness score + phases, Playbook place (L-133).
 - [ ] (me) Interview: redraw Stories, Review and Mock Room layouts; company-specific question banks; JD-based mock.
 - [ ] (owner) Look at /interview, the Placement Ready map and /interview/playbook live and say what to change.
+- [x] (me) Interview: Stories, Review, Mock Room redrawn; company-style banks; resume + JD mock (L-134).
+- [ ] (owner) Try a JD round with an account that has AI tries left and check the scoring feels right.
