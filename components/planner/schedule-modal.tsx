@@ -97,7 +97,7 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
             <p className="mt-1 text-sm text-[var(--text-secondary)]">{done} study blocks for {branchLabel} until {examDate}. Tick them off as you go. You can remove this plan or change any day under <b>My plans</b> in the Study Planner.</p>
             {tgNote && <p className="mt-2 text-sm font-semibold text-sky-600 dark:text-sky-400">{tgNote}</p>}
             <div className="mt-5 flex justify-center gap-2">
-              <Link href="/calendar" className="inline-flex h-10 items-center rounded-none bg-indigo-600 px-5 text-sm font-bold text-white">Open study planner</Link>
+              <Link href="/calendar" className="inline-flex h-10 items-center rounded-none bg-[#0f6b4a] px-5 text-sm font-bold text-white">Open study planner</Link>
               <button type="button" onClick={onClose} className="h-10 rounded-none border border-[var(--border)] px-5 text-sm font-semibold text-[var(--text-primary)] cursor-pointer">Done</button>
             </div>
           </div>
@@ -157,7 +157,7 @@ export function ScheduleModal({ open, onClose, sections, marks, fixedHours, exam
             <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button type="button" onClick={onClose} className="h-10 rounded-none border border-[var(--border)] px-5 text-sm font-semibold text-[var(--text-primary)] cursor-pointer">Not now</button>
               {paid ? (
-                <button type="button" onClick={create} disabled={busy || result.events.length === 0} className="inline-flex h-10 items-center gap-2 rounded-none bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer">
+                <button type="button" onClick={create} disabled={busy || result.events.length === 0} className="inline-flex h-10 items-center gap-2 rounded-none bg-[#0f6b4a] px-5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer">
                   {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Adding…</> : <>Add {result.events.length} blocks to my calendar</>}
                 </button>
               ) : (

@@ -64,7 +64,7 @@ export function FullscreenToggle({ targetRef, targetId, className }: FullscreenT
   return (
     <button
       onClick={toggleFullscreen}
-      className={`group p-2 rounded-lg bg-[var(--surface)] hover:bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border)] hover:border-violet-400/60 transition-colors shadow-sm cursor-pointer ${className || ""}`}
+      className={`group p-2 rounded-lg bg-[var(--surface)] hover:bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border)] hover:border-[#0f6b4a]/60 transition-colors shadow-sm cursor-pointer ${className || ""}`}
       title={isFullscreen ? "Exit full screen" : "Full screen"}
       aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
       aria-pressed={isFullscreen}

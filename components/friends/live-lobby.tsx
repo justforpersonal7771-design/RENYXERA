@@ -15,7 +15,7 @@ async function post(id: string, payload: Record<string, unknown>): Promise<strin
   try {
     const r = await fetch(`/api/battles/${id}/lobby`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     if (r.ok) return null;
-    return ((await r.json().catch(() => ({}))) as { error?: string }).error ?? "Something went wrong.";
+    return ((await r.json().catch(() => ({}))) as { error?: string }).error ?? "Could not reach the lobby. Try again.";
   } catch { return "You look offline. Try again in a moment."; }
 }
 

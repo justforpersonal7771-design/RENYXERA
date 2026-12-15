@@ -36,8 +36,8 @@ export const OptionRenderer = memo(function OptionRenderer({
         q-option relative w-full flex items-start gap-3 p-3 rounded-2xl border-[2px] transition-colors text-left group overflow-hidden
         ${
           isSelected
-            ? "border-[var(--option-border-selected)] bg-[var(--option-selected)] shadow-[0_8px_24px_-12px_rgba(99,102,241,0.55)]"
-            : "border-[var(--option-border)] bg-[var(--option-surface)] hover:border-[var(--option-border-selected)] hover:bg-[var(--option-hover)] hover:shadow-[0_8px_20px_-14px_rgba(99,102,241,0.5)]"
+            ? "border-[var(--option-border-selected)] bg-[var(--option-selected)] shadow-[0_8px_24px_-12px_rgba(14,26,20,0.55)]"
+            : "border-[var(--option-border)] bg-[var(--option-surface)] hover:border-[var(--option-border-selected)] hover:bg-[var(--option-hover)] hover:shadow-[0_8px_20px_-14px_rgba(14,26,20,0.5)]"
         }
       `}
     >
@@ -47,15 +47,15 @@ export const OptionRenderer = memo(function OptionRenderer({
           initial={{ opacity: 0.5, scale: 0 }}
           animate={{ opacity: 0, scale: 2.5 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="pointer-events-none absolute left-6 top-1/2 -mt-10 w-20 h-20 rounded-full bg-indigo-400/40"
+          className="pointer-events-none absolute left-6 top-1/2 -mt-10 w-20 h-20 rounded-full bg-[#0f6b4a]/40"
         />
       )}
       <div
         className={`
-        q-letter relative flex-shrink-0 w-8 h-8 rounded flex items-center justify-center font-bold text-sm transition-all duration-300 mt-0.5
+        q-letter relative flex-shrink-0 w-8 h-8 rounded flex items-center justify-center font-bold text-sm transition duration-300 mt-0.5
         ${
           isSelected
-            ? "bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-500/40"
+            ? "bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white shadow-md"
             : "bg-[var(--surface-secondary)] text-[var(--text-secondary)] group-hover:bg-[var(--info)]/20 group-hover:scale-105 shadow-sm"
         }
         ${type === "MCQ" ? "rounded-full" : "rounded-md"}

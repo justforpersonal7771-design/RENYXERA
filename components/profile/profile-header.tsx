@@ -5,7 +5,7 @@ import { useEntitlements } from "@/lib/billing/use-entitlements";
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Sparkles, Mail, GraduationCap, Trophy, Clock, LogOut, Loader2, CalendarDays, MapPin, AtSign, IdCard, Crown, Phone, ChevronsDown, ChevronsUp } from "lucide-react";
+import { Leaf as Sparkles, Mail, GraduationCap, Trophy, Clock, LogOut, Loader2, CalendarDays, MapPin, AtSign, IdCard, Crown, Phone, ChevronsDown, ChevronsUp } from "lucide-react";
 
 /**
  * Compact, horizontal profile header: exactly as tall as the avatar, pinned above the
@@ -36,7 +36,7 @@ export function ProfileHeader({
   useEffect(() => { try { setCompact(localStorage.getItem("profile_header_compact") === "1"); } catch { /* private mode */ } }, []);
   const flip = () => setCompact((v) => { try { localStorage.setItem("profile_header_compact", v ? "0" : "1"); } catch { /* private mode */ } return !v; });
   if (compact) return (
-    <header className="relative flex items-center gap-3 overflow-hidden rounded-2xl grad-brand px-3 py-2 text-white shadow-[0_10px_28px_-16px_rgba(79,70,229,0.6)]">
+    <header className="relative flex items-center gap-3 overflow-hidden rounded-2xl grad-brand px-3 py-2 text-white shadow-[0_10px_28px_-16px_rgba(14,26,20,0.6)]">
       <div className={`hero-avatar relative h-9 w-9 shrink-0 ${paidTier ? `tier-${paidTier}` : ""}`}>
         <div className="h-full w-full overflow-hidden rounded-xl bg-white/15">{/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}<img src={avatarUri} alt="Your avatar" className="h-full w-full" width={36} height={36} /></div>
       </div>
@@ -55,10 +55,10 @@ export function ProfileHeader({
 
   return (
     <motion.header initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
-      className="relative overflow-hidden rounded-3xl p-4 sm:p-5 grad-brand text-white shadow-[0_18px_50px_-20px_rgba(79,70,229,0.6)]">
+      className="relative overflow-hidden rounded-3xl p-4 sm:p-5 grad-brand text-white shadow-[0_18px_50px_-20px_rgba(14,26,20,0.6)]">
       <motion.div aria-hidden="true" className="pointer-events-none absolute -top-20 right-24 w-56 h-56 rounded-full bg-cyan-300/25 blur-3xl"
         animate={reduce ? undefined : { x: [0, -40, 0], y: [0, 16, 0] }} transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }} />
-      <motion.div aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-1/3 w-64 h-64 rounded-full bg-fuchsia-300/20 blur-3xl"
+      <motion.div aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-1/3 w-64 h-64 rounded-full bg-[#0f6b4a]/20 blur-3xl"
         animate={reduce ? undefined : { x: [0, 40, 0] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }} />
 
       <div className="relative flex items-center gap-4">

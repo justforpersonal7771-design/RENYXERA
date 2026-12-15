@@ -50,7 +50,7 @@ export default function ResetPasswordConfirmPage() {
   return (
     <div className="card-glass rounded-2xl p-6 sm:p-8">
       {session === "checking" ? (
-        <div className="py-10 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-violet-500" /></div>
+        <div className="py-10 flex justify-center"><Loader2 className="w-6 h-6 animate-spin text-[#0f6b4a]" /></div>
       ) : session === "missing" ? (
         <div className="text-center">
           <AlertTriangle className="w-10 h-10 text-amber-500 mx-auto mb-3" />
@@ -58,7 +58,7 @@ export default function ResetPasswordConfirmPage() {
           <p className="text-sm text-[var(--text-secondary)]">
             Reset links work once, for a limited time, in the same browser you requested them from.
           </p>
-          <Link href="/reset-password" className="inline-flex mt-5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold shadow-md shadow-violet-500/30">
+          <Link href="/reset-password" className="inline-flex mt-5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white text-sm font-semibold shadow-md">
             Send a new link
           </Link>
         </div>
@@ -70,7 +70,7 @@ export default function ResetPasswordConfirmPage() {
         </motion.div>
       ) : (
         <>
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-violet-500/30 mb-4">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0f6b4a] to-[#067f58] flex items-center justify-center text-white shadow-md mb-4">
             <KeyRound className="w-5 h-5" />
           </div>
           <h1 className="text-xl font-display font-bold text-[var(--text-primary)] mb-1">Choose a new password</h1>
@@ -79,7 +79,7 @@ export default function ResetPasswordConfirmPage() {
             <div>
               <label htmlFor="new-password" className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">New password</label>
               <div className="relative">
-                <input id="new-password" type={show ? "text" : "password"} autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} className={input} placeholder="At least 8 characters" />
+                <input id="new-password" type={show ? "text" : "password"} autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} className={input} placeholder="At least 8 characters" aria-label="At least 8 characters" />
                 <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]">
                   {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -88,11 +88,11 @@ export default function ResetPasswordConfirmPage() {
             </div>
             <div>
               <label htmlFor="confirm-password" className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">Confirm new password</label>
-              <input id="confirm-password" type={show ? "text" : "password"} autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} className={input} placeholder="Type it again" />
+              <input id="confirm-password" type={show ? "text" : "password"} autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} className={input} placeholder="Type it again" aria-label="Type it again" />
               {mismatch && <p className="mt-1.5 text-[11px] text-rose-500">Passwords don't match.</p>}
             </div>
             {error && <p role="alert" className="text-xs font-semibold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-lg px-3 py-2">{error}</p>}
-            <button type="submit" disabled={loading || tooShort || mismatch || !password || !confirm} className="w-full inline-flex items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold text-sm px-4 py-2.5 shadow-md shadow-violet-500/30 transition disabled:opacity-50 disabled:pointer-events-none mt-1">
+            <button type="submit" disabled={loading || tooShort || mismatch || !password || !confirm} className="w-full inline-flex items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold text-sm px-4 py-2.5 shadow-md transition disabled:opacity-50 disabled:pointer-events-none mt-1">
               {loading && <Loader2 className="w-4 h-4 animate-spin" />}
               Update password
             </button>

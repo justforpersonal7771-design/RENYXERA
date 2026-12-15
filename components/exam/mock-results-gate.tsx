@@ -79,7 +79,7 @@ export function MockResultsLocked({ resultsAt, now, mockId, delayed = false }: {
   return (
     <div className="w-full min-h-[70vh] flex items-center justify-center px-4 py-10">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="card-glass rounded-3xl p-8 sm:p-10 max-w-lg w-full text-center space-y-4">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-fuchsia-600 text-white flex items-center justify-center shadow-lg shadow-violet-500/30">
+        <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white flex items-center justify-center shadow-lg">
           <Lock className="w-7 h-7" />
         </div>
         <h1 className="text-2xl font-extrabold text-[var(--text-primary)]">{delayed ? "Results are on their way" : "Your mock is submitted"}</h1>
@@ -93,7 +93,7 @@ export function MockResultsLocked({ resultsAt, now, mockId, delayed = false }: {
           <p className="text-3xl font-extrabold font-num text-[var(--text-primary)]" aria-live="polite">{fmt(Date.parse(resultsAt) - now)}</p>
         )}
         <div className="flex flex-col sm:flex-row gap-2 justify-center pt-2">
-          <Link href={mockId ? `/mocks/results?id=${mockId}` : "/mocks"} className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold">
+          <Link href={mockId ? `/mocks/results?id=${mockId}` : "/mocks"} className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white font-semibold">
             <Trophy className="w-4 h-4" /> Leaderboard
           </Link>
           <Link href="/" className="inline-flex items-center justify-center h-11 px-5 rounded-xl border border-[var(--border)] text-[var(--text-secondary)] font-semibold">Dashboard</Link>

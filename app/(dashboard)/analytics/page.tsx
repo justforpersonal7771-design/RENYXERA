@@ -12,7 +12,7 @@ import {
   AreaChart, Area, Cell, ReferenceLine,
 } from "recharts";
 import {
-  Loader2, TrendingUp, Target, BookOpen, Sparkles, Flame, CheckCircle, Lightbulb, Compass, Award,
+  Loader2, TrendingUp, Target, BookOpen, Leaf as Sparkles, Flame, CheckCircle, Lightbulb, Compass, Award,
   Search, ArrowUpDown, ArrowRight, X, ChevronUp, ChevronDown,
 } from "lucide-react";
 import { LearningEngine, PersonalizedIntelligence } from "@/lib/learning/LearningEngine";
@@ -140,7 +140,7 @@ export default function AnalyticsDashboardPage() {
   if (!isInitialized || !mounted || !dashboardMetrics) {
     return (
       <div className="flex h-dvh items-center justify-center bg-[var(--background)]">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#0f6b4a]" />
       </div>
     );
   }
@@ -168,7 +168,7 @@ export default function AnalyticsDashboardPage() {
 
   const hud = intel
     ? [
-        { label: "Mastery score", value: intel.masteryScore, icon: CheckCircle, tag: "Core CSE", color: "text-indigo-500", from: "#6366f1", to: "#a855f7",
+        { label: "Mastery score", value: intel.masteryScore, icon: CheckCircle, tag: "Core CSE", color: "text-[#0f6b4a]", from: "#0f6b4a", to: "#4af5bf",
           info: "How well you know the syllabus overall, weighted by how much of each subject you've covered and how accurately." },
         { label: "Readiness index", value: intel.readinessScore, icon: Award, tag: "Exam ready", color: "text-emerald-500", from: "#10b981", to: "#06b6d4",
           info: "How prepared you look for the real exam right now, combining mastery, accuracy under time, and syllabus coverage." },
@@ -249,10 +249,10 @@ export default function AnalyticsDashboardPage() {
                       whileHover={{ x: 4 }}
                       onClick={() => setExpandedInsight(open ? null : idx)}
                       className={`w-full text-left flex gap-3 items-start p-3 rounded-xl border transition-colors cursor-pointer ${
-                        open ? "bg-indigo-500/10 border-indigo-500/30" : "bg-[var(--surface-secondary)]/50 border-[var(--border-subtle)] hover:border-indigo-500/20"
+                        open ? "bg-[#0f6b4a]/10 border-[#0f6b4a]/30" : "bg-[var(--surface-secondary)]/50 border-[var(--border-subtle)] hover:border-[#0f6b4a]/20"
                       }`}
                     >
-                      <span className={`w-2 h-2 rounded-full shrink-0 mt-1.5 transition-transform ${open ? "bg-violet-500 scale-150" : "bg-indigo-500"}`} />
+                      <span className={`w-2 h-2 rounded-full shrink-0 mt-1.5 transition-transform ${open ? "bg-[#0f6b4a] scale-150" : "bg-[#0f6b4a]"}`} />
                       <p className={`text-xs font-medium leading-relaxed ${open ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}`}>{insight}</p>
                     </motion.button>
                   );
@@ -266,14 +266,14 @@ export default function AnalyticsDashboardPage() {
                 Today&apos;s adaptive path
               </h3>
               <div className="card-inset p-4 space-y-2">
-                <span className="block text-xs font-bold tracking-normal text-indigo-500">Focus topic</span>
+                <span className="block text-xs font-bold tracking-normal text-[#0f6b4a]">Focus topic</span>
                 <span className="block text-sm font-bold text-[var(--text-primary)]">{intel.todaysFocus.topic}</span>
                 <p className="text-[11px] text-[var(--text-muted)] font-medium leading-relaxed">{intel.todaysFocus.reason}</p>
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => practice(intel.todaysFocus.topic)}
-                  className="group mt-1 w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-bold py-2 cursor-pointer"
+                  className="group mt-1 w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white text-xs font-bold py-2 cursor-pointer"
                 >
                   Practise this topic <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </motion.button>
@@ -306,7 +306,7 @@ export default function AnalyticsDashboardPage() {
         <motion.div {...rise} className="card-band p-6 pt-7" data-tint="peach">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
             <h3 className="font-bold text-sm tracking-tight text-[var(--text-primary)] flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-indigo-500" />
+              <BookOpen className="w-4 h-4 text-[#0f6b4a]" />
               Subject explorer
             </h3>
             <Segmented
@@ -380,7 +380,7 @@ export default function AnalyticsDashboardPage() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     onClick={() => setSubjectFilter(null)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-[11px] font-semibold cursor-pointer hover:bg-indigo-500/20"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] text-[11px] font-semibold cursor-pointer hover:bg-[#0f6b4a]/20"
                   >
                     {subjectFilter} <X className="w-3 h-3" />
                   </motion.button>
@@ -392,7 +392,7 @@ export default function AnalyticsDashboardPage() {
               <input
                 value={topicQuery}
                 onChange={(e) => setTopicQuery(e.target.value)}
-                placeholder="Search topics or subjects…"
+                placeholder="Search topics or subjects…" aria-label="Search topics or subjects…"
                 className="w-full pl-9 pr-3 py-2 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-lg text-xs font-medium text-[var(--text-primary)] search-input"
               />
             </div>
@@ -436,7 +436,7 @@ export default function AnalyticsDashboardPage() {
                           <button
                             onClick={() => setSubjectFilter(t.subject)}
                             title={`Filter to ${t.subject}`}
-                            className="text-[10px] text-[var(--text-muted)] font-medium block truncate mt-0.5 hover:text-indigo-500 cursor-pointer"
+                            className="text-[10px] text-[var(--text-muted)] font-medium block truncate mt-0.5 hover:text-[#0f6b4a] cursor-pointer"
                           >
                             {t.subject}
                           </button>
@@ -458,7 +458,7 @@ export default function AnalyticsDashboardPage() {
                         <td className="px-4 py-3 text-right">
                           <button
                             onClick={() => practice(t.topic)}
-                            className="sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold transition-opacity cursor-pointer"
+                            className="sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0f6b4a] text-white text-[10px] font-bold transition-opacity cursor-pointer"
                           >
                             Practise <ArrowRight className="w-3 h-3" />
                           </button>
@@ -478,7 +478,7 @@ export default function AnalyticsDashboardPage() {
           <motion.div {...rise} className="card-band p-6 pt-7" data-tint="sky">
             <div className="flex items-center justify-between gap-3 mb-6">
               <h3 className="font-bold text-sm tracking-tight text-[var(--text-primary)] flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-indigo-500" />
+                <TrendingUp className="w-4 h-4 text-[#0f6b4a]" />
                 Trend across recent exams
               </h3>
               <Segmented size="xs" value={trendMetric} onChange={setTrendMetric} options={[{ label: "Accuracy", value: "accuracy" }, { label: "Score", value: "score" }]} />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, Download, Gauge, Loader2, Lock, Sparkles, Timer } from "lucide-react";
+import { CalendarDays, Download, Gauge, Loader2, Lock, Leaf as Sparkles, Timer } from "lucide-react";
 import { useCalendarStore } from "@/store/use-calendar-store";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
 import { useToastStore } from "@/store/use-toast-store";
@@ -199,7 +199,7 @@ export function PlanInsights() {
                   ))}
                 </tbody></table></div>
             )}
-            <button type="button" onClick={applyWhatIf} disabled={busy === "whatif" || (extra === 0 && examShift === null)} className="mt-4 inline-flex h-10 items-center gap-2 rounded-none bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer">{busy === "whatif" ? <><Loader2 className="h-4 w-4 animate-spin" /> Applying…</> : "Use this plan instead"}</button>
+            <button type="button" onClick={applyWhatIf} disabled={busy === "whatif" || (extra === 0 && examShift === null)} className="mt-4 inline-flex h-10 items-center gap-2 rounded-none bg-[#0f6b4a] px-5 text-sm font-bold text-white disabled:opacity-50 cursor-pointer">{busy === "whatif" ? <><Loader2 className="h-4 w-4 animate-spin" /> Applying…</> : "Use this plan instead"}</button>
             <p className="mt-2 text-xs text-[var(--text-muted)]">Using it replaces the blocks you haven&apos;t done yet. Finished blocks stay.</p>
           </>
         )}

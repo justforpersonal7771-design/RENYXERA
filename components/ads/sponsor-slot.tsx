@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Leaf as Sparkles } from "lucide-react";
 import { pickPromo, type Promo } from "@/lib/ads/house-promos";
 
 /**
@@ -47,10 +47,10 @@ function loadEthicalAds(): Promise<void> {
 }
 
 const TONE: Record<Promo["tone"], string> = {
-  violet: "from-violet-500/12 to-fuchsia-500/6 border-violet-500/25",
+  violet: "from-[#0f6b4a]/12 to-[#067f58]/6 border-[#0f6b4a]/25",
   emerald: "from-emerald-500/12 to-teal-500/6 border-emerald-500/25",
   amber: "from-amber-500/12 to-orange-500/6 border-amber-500/25",
-  sky: "from-sky-500/12 to-indigo-500/6 border-sky-500/25",
+  sky: "from-sky-500/12 to-[#067f58]/6 border-sky-500/25",
 };
 
 export function SponsorSlot({ context = "", seed = 0, className = "" }: { context?: string; seed?: number; className?: string }) {
@@ -89,7 +89,7 @@ export function SponsorSlot({ context = "", seed = 0, className = "" }: { contex
 function HouseCard({ promo }: { promo: Promo }) {
   const inner = (
     <span className={`rx-partner-card flex items-center gap-4 rounded-2xl border bg-gradient-to-br ${TONE[promo.tone]} p-4 sm:p-5 min-h-[112px]`}>
-      <span className="w-11 h-11 shrink-0 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-violet-600 dark:text-violet-300">
+      <span className="w-11 h-11 shrink-0 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[#0f6b4a] dark:text-[#4af5bf]">
         {promo.kind === "affiliate" ? <BookOpen className="w-5 h-5" /> : <Sparkles className="w-5 h-5" />}
       </span>
       <span className="min-w-0 flex-1">
@@ -97,7 +97,7 @@ function HouseCard({ promo }: { promo: Promo }) {
         <span className="block font-bold text-[var(--text-primary)]">{promo.title}</span>
         <span className="block text-sm text-[var(--text-secondary)] line-clamp-2">{promo.blurb}</span>
       </span>
-      <span className="hidden sm:inline-flex shrink-0 items-center gap-1 text-sm font-bold text-violet-700 dark:text-violet-300">{promo.cta} <ArrowRight className="w-4 h-4" /></span>
+      <span className="hidden sm:inline-flex shrink-0 items-center gap-1 text-sm font-bold text-[#0f6b4a] dark:text-[#4af5bf]">{promo.cta} <ArrowRight className="w-4 h-4" /></span>
     </span>
   );
   return promo.kind === "affiliate"

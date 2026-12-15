@@ -42,7 +42,7 @@ export function TodayBlocksCard() {
             </span>
             {!b.completed && (b.category === "Revision" || /^Review/i.test(b.title)) && <Link href={`/revision/session?n=15${b.subject ? `&focus=${encodeURIComponent(b.subject)}` : ""}`} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-none border border-[var(--tint-rose-ink)]/40 bg-[var(--tint-rose)] px-3 text-xs font-bold text-[var(--tint-rose-ink)]">Revise</Link>}
             {!b.completed && (
-              <button type="button" onClick={() => window.dispatchEvent(new CustomEvent(START_TIMER_EVENT, { detail: { label: b.subject ?? b.title } }))} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-none border border-[var(--border)] px-3 text-xs font-bold text-[var(--rx-acc)] hover:bg-violet-500/10 cursor-pointer"><Play className="h-3 w-3 fill-current" /> Start timer</button>
+              <button type="button" onClick={() => window.dispatchEvent(new CustomEvent(START_TIMER_EVENT, { detail: { label: b.subject ?? b.title } }))} className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-none border border-[var(--border)] px-3 text-xs font-bold text-[var(--rx-acc)] hover:bg-[#0f6b4a]/10 cursor-pointer"><Play className="h-3 w-3 fill-current" /> Start timer</button>
             )}
           </li>
         ))}

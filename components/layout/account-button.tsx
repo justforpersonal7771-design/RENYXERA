@@ -20,11 +20,11 @@ import { hasJoinedChannel, useTelegramState } from "@/components/growth/use-tele
 import { SocialDot } from "@/components/friends/social-dot";
 
 const ITEMS = [
-  { id: "personal", label: "Personal info", icon: IdCard, tint: "from-fuchsia-500 to-pink-600" },
-  { id: "avatar", label: "Avatar studio", icon: Smile, tint: "from-pink-500 to-rose-600" },
-  { id: "design", label: "Design studio", icon: Palette, tint: "from-violet-500 to-purple-600" },
+  { id: "personal", label: "Personal info", icon: IdCard, tint: "from-[#0f6b4a] to-[#067f58]" },
+  { id: "avatar", label: "Avatar studio", icon: Smile, tint: "from-[#0f6b4a] to-rose-600" },
+  { id: "design", label: "Design studio", icon: Palette, tint: "from-[#0f6b4a] to-[#067f58]" },
   { id: "goals", label: "Exam goals", icon: Target, tint: "from-cyan-500 to-sky-600" },
-  { id: "preferences", label: "Preferences", icon: SlidersHorizontal, tint: "from-violet-500 to-purple-600" },
+  { id: "preferences", label: "Preferences", icon: SlidersHorizontal, tint: "from-[#0f6b4a] to-[#067f58]" },
   { id: "security", label: "Account & security", icon: ShieldCheck, tint: "from-emerald-500 to-teal-600" },
   { id: "billing", label: "Plan & payments", icon: Crown, tint: "from-amber-400 to-yellow-600" },
   { id: "telegram", label: "Telegram", icon: Send, tint: "from-sky-400 to-sky-600" },
@@ -194,7 +194,7 @@ export function AccountButton() {
                       </motion.span>
                       <motion.span animate={hover === it.id ? { x: 5 } : { x: 0 }} transition={{ type: "spring", stiffness: 420, damping: 26 }}
                         className="relative flex-1 text-sm font-semibold text-[var(--text-primary)]">{it.label}</motion.span>
-                      <ChevronRight className={`relative w-4 h-4 text-[var(--text-muted)] transition-all duration-300 ${hover === it.id ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`} />
+                      <ChevronRight className={`relative w-4 h-4 text-[var(--text-muted)] transition duration-300 ${hover === it.id ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`} />
                     </Link>
                   </motion.div>
                 ))}
@@ -203,7 +203,7 @@ export function AccountButton() {
               <Link href="/citadel-clash" role="menuitem" onClick={() => setOpen(false)} className="group relative flex items-center gap-3 rounded-none px-2.5 py-2 outline-none hover:bg-[var(--surface-secondary)] focus-visible:bg-[var(--surface-secondary)]">
                 <span className="relative w-8 h-8 border border-[var(--text-primary)] bg-[var(--surface)] text-[var(--text-primary)] flex items-center justify-center"><Swords className="w-4 h-4" /></span>
                 <span className="relative flex-1 text-sm font-semibold text-[var(--text-primary)]">Citadel Clash</span><SocialDot className="relative" />
-                <ChevronRight className="relative w-4 h-4 text-[var(--text-muted)] opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
+                <ChevronRight className="relative w-4 h-4 text-[var(--text-muted)] opacity-0 -translate-x-2 transition duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
               </Link>
               {!pro && <button type="button" role="menuitem" onClick={() => { setOpen(false); openUpgrade(); }}
                 className="group relative mt-1 flex w-full cursor-pointer items-center gap-3 rounded-none px-2.5 py-2 text-left border border-[var(--text-primary)] bg-[var(--rx-ink,#0e1a14)] text-[#f0eee3] hover:bg-[var(--rx-acc,#0f6b4a)] transition-colors">

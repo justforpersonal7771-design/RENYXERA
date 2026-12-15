@@ -73,7 +73,7 @@ export function CollegePicker({ value, onChange, data, mine, onAddCustom }: {
   return (
     <>
       <button ref={btn} type="button" aria-haspopup="listbox" aria-expanded={open} aria-label="College or university" onClick={() => setOpen((o) => !o)}
-        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border bg-[var(--surface)] px-3.5 py-2.5 text-left text-sm transition-colors ${open ? "border-violet-500 ring-2 ring-violet-500/25" : "border-[var(--border)]"}`}>
+        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border bg-[var(--surface)] px-3.5 py-2.5 text-left text-sm transition-colors ${open ? "border-[#0f6b4a] ring-2 ring-[#0f6b4a]/25" : "border-[var(--border)]"}`}>
         <span className="min-w-0">
           <span className={`block truncate ${value ? "font-medium text-[var(--text-primary)]" : "text-[var(--text-muted)]"}`}>{value ? shown : "Choose your college"}</span>
           {value && value !== shown && <span className="block truncate text-xs text-[var(--text-muted)]">{value.slice(shown.length + 2)}</span>}
@@ -92,12 +92,12 @@ export function CollegePicker({ value, onChange, data, mine, onAddCustom }: {
               <div className="space-y-2 border-b border-[var(--border-subtle)] p-2.5">
                 <div className="relative">
                   <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-                  <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={key} placeholder="Search by name, district or state, e.g. NIT Trichy"
+                  <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={key} placeholder="Search by name, district or state, e.g. NIT Trichy" aria-label="Search by name, district or state, e.g. NIT Trichy"
                     className="search-input h-9 w-full rounded-lg border border-transparent bg-[var(--surface-secondary)] pl-8 pr-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]" />
                 </div>
                 <div className="no-scrollbar flex max-h-[5.2rem] flex-wrap gap-1.5 overflow-y-auto" aria-label="Filter by state and district">
-                  {st && <button type="button" className={`${chip} border-violet-500/40 bg-violet-500/10 text-[var(--text-primary)]`} onClick={() => { setSt(""); setDi(""); }}>{st}<X className="h-3 w-3" /></button>}
-                  {di && <button type="button" className={`${chip} border-violet-500/40 bg-violet-500/10 text-[var(--text-primary)]`} onClick={() => setDi("")}>{di}<X className="h-3 w-3" /></button>}
+                  {st && <button type="button" className={`${chip} border-[#0f6b4a]/40 bg-[#0f6b4a]/10 text-[var(--text-primary)]`} onClick={() => { setSt(""); setDi(""); }}>{st}<X className="h-3 w-3" /></button>}
+                  {di && <button type="button" className={`${chip} border-[#0f6b4a]/40 bg-[#0f6b4a]/10 text-[var(--text-primary)]`} onClick={() => setDi("")}>{di}<X className="h-3 w-3" /></button>}
                   {!st && (data?.states ?? []).map((s) => <button key={s} type="button" className={`${chip} border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]`} onClick={() => setSt(s)}>{s}</button>)}
                   {st && !di && districts.map((d) => <button key={d} type="button" className={`${chip} border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]`} onClick={() => setDi(d)}>{d}</button>)}
                   {!data && <span className="text-xs text-[var(--text-muted)]">Loading colleges…</span>}
@@ -108,10 +108,10 @@ export function CollegePicker({ value, onChange, data, mine, onAddCustom }: {
                 {rows.length === 0 && <p className="px-3 py-6 text-center text-xs text-[var(--text-muted)]">Nothing matches. Type the full name to add your own.</p>}
                 {rows.map((r, i) => (
                   <button key={r.sub + r.value} type="button" role="option" aria-selected={r.value === value} onMouseEnter={() => setActive(i)} onClick={() => choose(i)}
-                    className={`flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-colors ${active === i ? "bg-violet-500/10" : ""}`}>
+                    className={`flex w-full cursor-pointer items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-colors ${active === i ? "bg-[#0f6b4a]/10" : ""}`}>
                     {r.sub === "add"
-                      ? <><span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-violet-600 text-white"><Plus className="h-3.5 w-3.5" /></span><span className="font-semibold">Add &ldquo;{r.value}&rdquo; as other college</span></>
-                      : <><span className="min-w-0 flex-1"><span className="block truncate text-[var(--text-primary)]">{r.name}</span><span className="block truncate text-xs text-[var(--text-muted)]">{r.sub}</span></span>{r.value === value && <Check className="h-4 w-4 shrink-0 text-violet-600" />}</>}
+                      ? <><span className="grid h-5 w-5 shrink-0 place-items-center rounded-md bg-[#0f6b4a] text-white"><Plus className="h-3.5 w-3.5" /></span><span className="font-semibold">Add &ldquo;{r.value}&rdquo; as other college</span></>
+                      : <><span className="min-w-0 flex-1"><span className="block truncate text-[var(--text-primary)]">{r.name}</span><span className="block truncate text-xs text-[var(--text-muted)]">{r.sub}</span></span>{r.value === value && <Check className="h-4 w-4 shrink-0 text-[#0f6b4a]" />}</>}
                   </button>
                 ))}
               </div>

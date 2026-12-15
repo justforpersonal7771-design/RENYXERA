@@ -24,7 +24,7 @@ export function QuickActions({ hasActiveSession, onResume }: QuickActionsProps) 
       title: "Launch Exam Engine",
       desc: "Create and launch standard mock tests",
       icon: PlusSquare,
-      color: "bg-indigo-500/10 text-indigo-500 border-indigo-500/20 hover:border-indigo-500/50 shadow-indigo-500/5",
+      color: "bg-[#0f6b4a]/10 text-[#0f6b4a] border-[#0f6b4a]/20 hover:border-[#0f6b4a]/50",
       onClick: () => router.push("/setup")
     },
     {
@@ -52,14 +52,14 @@ export function QuickActions({ hasActiveSession, onResume }: QuickActionsProps) 
       title: "Advanced Analytics",
       desc: "In-depth analytics matrix overview",
       icon: BarChart3,
-      color: "bg-violet-500/10 text-violet-500 border-violet-500/20 hover:border-violet-500/50 shadow-violet-500/5",
+      color: "bg-[#0f6b4a]/10 text-[#0f6b4a] border-[#0f6b4a]/20 hover:border-[#0f6b4a]/50",
       onClick: () => router.push("/analytics")
     },
     {
       title: "Custom Templates",
       desc: "Configure subject mock tests",
       icon: HelpCircle,
-      color: "bg-pink-500/10 text-pink-500 border-pink-500/20 hover:border-pink-500/50 shadow-pink-500/5",
+      color: "bg-[#0f6b4a]/10 text-[#0f6b4a] border-[#0f6b4a]/20 hover:border-[#0f6b4a]/50",
       onClick: () => router.push("/setup?tab=custom")
     }
   ];

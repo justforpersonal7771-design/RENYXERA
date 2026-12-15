@@ -23,7 +23,7 @@ import { useExamRuntimeStore } from "@/store/use-exam-runtime-store";
 import { QuestionRepository } from "@/lib/repository/question-repository";
 import { ExamType, TestConfig, ExamSessionDraft } from "@/types/exam.types";
 import { CustomTestBuilder, CustomTestBuilderHandle } from "@/components/exam/custom-test-builder";
-import { Settings, Play, ServerCog, Target, FileText, CheckCircle2, Sparkles, GraduationCap, Anvil, Shuffle, ChevronDown, ChevronUp, ChevronRight, Search, X, ArrowRight , ShieldCheck, Loader2, Check } from "lucide-react";
+import { Settings, Play, ServerCog, Target, FileText, CheckCircle2, Leaf as Sparkles, GraduationCap, Anvil, Shuffle, ChevronDown, ChevronUp, ChevronRight, Search, X, ArrowRight , ShieldCheck, Loader2, Check } from "lucide-react";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
 import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
 import { motion, AnimatePresence } from "motion/react";
@@ -628,8 +628,8 @@ export default function ExamSetupPage() {
     return (
       <div className="flex items-center justify-center h-[60vh]">
         <div className="flex flex-col items-center gap-4">
-          <ServerCog className="w-12 h-12 text-indigo-500 animate-spin-slow" />
-          <div className="text-indigo-600 dark:text-indigo-400 font-bold tracking-normal">
+          <ServerCog className="w-12 h-12 text-[#0f6b4a] animate-spin-slow" />
+          <div className="text-[#0f6b4a] dark:text-[#4af5bf] font-bold tracking-normal">
             Initializing Engine
           </div>
         </div>
@@ -651,7 +651,7 @@ export default function ExamSetupPage() {
           className="shrink-0 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-[var(--border)] pb-2.5"
         >
           <div className="flex flex-wrap items-center gap-3 max-sm:w-full">
-            <div className="p-2.5 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 rounded-xl">
+            <div className="p-2.5 bg-[#0f6b4a]/10 dark:bg-[#0f6b4a]/40 text-[#0f6b4a] dark:text-[#4af5bf] rounded-xl">
                <Settings className="w-5 h-5" />
             </div>
             <div>
@@ -714,8 +714,8 @@ export default function ExamSetupPage() {
                     type="text"
                     value={testName}
                     onChange={(e) => setTestName(e.target.value)}
-                    placeholder="Enter custom test name (e.g. AI Practice Session #1)"
-                    className="px-4 py-3 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-xl text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500 text-[var(--text-primary)] flex-1 min-w-[200px]"
+                    placeholder="Enter custom test name (e.g. AI Practice Session #1)" aria-label="Enter custom test name (e.g. AI Practice Session #1)"
+                    className="px-4 py-3 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-xl text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#0f6b4a] text-[var(--text-primary)] flex-1 min-w-[200px]"
                   />
                   
                   <div className="relative flex-1 min-w-[200px]">
@@ -724,7 +724,7 @@ export default function ExamSetupPage() {
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search by keyword or topic..."
+                      placeholder="Search by keyword or topic..." aria-label="Search by keyword or topic..."
                       className="pl-10 pr-4 py-3 w-full bg-[var(--surface-secondary)] border border-[var(--border)] rounded-xl text-xs font-semibold text-[var(--text-primary)] search-input"
                     />
                     {searchQuery && (
@@ -783,7 +783,7 @@ export default function ExamSetupPage() {
 
             {groupedAIQuestions.size === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 card-glass rounded-3xl text-center p-6 space-y-4">
-                <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-500 flex items-center justify-center">
+                <div className="w-16 h-16 rounded-2xl bg-[#0f6b4a]/10 dark:bg-[#0f6b4a]/40 text-[#0f6b4a] flex items-center justify-center">
                   <Sparkles className="w-8 h-8 animate-pulse" />
                 </div>
                 <div className="space-y-1">
@@ -796,7 +796,7 @@ export default function ExamSetupPage() {
                 </div>
                 <button
                   onClick={() => router.push("/ai-tutor")}
-                  className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black tracking-normal transition cursor-pointer shadow-md"
+                  className="px-6 py-2.5 bg-[#0f6b4a] hover:bg-[#0f6b4a] text-white rounded-xl text-xs font-black tracking-normal transition cursor-pointer shadow-md"
                 >
                   Go to AI Tutor Workspace
                 </button>
@@ -828,9 +828,9 @@ export default function ExamSetupPage() {
                             onClick={() => toggleSelectSection(sectionName, sectionQs)}
                             className={`w-4 h-4 rounded border flex items-center justify-center cursor-pointer transition ${
                               isAllSectionSelected 
-                                ? "bg-indigo-600 border-indigo-600 text-white" 
+                                ? "bg-[#0f6b4a] border-[#0f6b4a] text-white" 
                                 : isSomeSectionSelected 
-                                  ? "bg-indigo-600/30 border-indigo-600 text-indigo-600" 
+                                  ? "bg-[#0f6b4a]/30 border-[#0f6b4a] text-[#0f6b4a]" 
                                   : "border-[var(--border-strong)] hover:bg-[var(--surface-secondary)] bg-[var(--surface)]"
                             }`}
                           >
@@ -861,9 +861,9 @@ export default function ExamSetupPage() {
                                     onClick={() => toggleSelectSubject(subjectName, subjectQs)}
                                     className={`w-4 h-4 rounded border flex items-center justify-center cursor-pointer transition ${
                                       isAllSubjectSelected 
-                                        ? "bg-indigo-600 border-indigo-600 text-white" 
+                                        ? "bg-[#0f6b4a] border-[#0f6b4a] text-white" 
                                         : isSomeSubjectSelected 
-                                          ? "bg-indigo-600/30 border-indigo-600 text-indigo-600" 
+                                          ? "bg-[#0f6b4a]/30 border-[#0f6b4a] text-[#0f6b4a]" 
                                           : "border-[var(--border-strong)] hover:bg-[var(--surface-secondary)] bg-[var(--surface)]"
                                     }`}
                                   >
@@ -893,9 +893,9 @@ export default function ExamSetupPage() {
                                             onClick={() => toggleSelectTopic(topicName, questionsList)}
                                             className={`w-3.5 h-3.5 rounded border flex items-center justify-center cursor-pointer transition ${
                                               isAllTopicSelected 
-                                                ? "bg-indigo-600 border-indigo-600 text-white" 
+                                                ? "bg-[#0f6b4a] border-[#0f6b4a] text-white" 
                                                 : isSomeTopicSelected 
-                                                  ? "bg-indigo-600/30 border-indigo-600 text-indigo-600" 
+                                                  ? "bg-[#0f6b4a]/30 border-[#0f6b4a] text-[#0f6b4a]" 
                                                   : "border-[var(--border-strong)] hover:bg-[var(--surface-secondary)] bg-[var(--surface)]"
                                             }`}
                                           >
@@ -932,7 +932,7 @@ export default function ExamSetupPage() {
                                                       onClick={() => toggleSelectQuestion(q.question_id)}
                                                       className={`w-3.5 h-3.5 rounded border flex items-center justify-center cursor-pointer transition ${
                                                         isSelected 
-                                                          ? "bg-indigo-600 border-indigo-600 text-white" 
+                                                          ? "bg-[#0f6b4a] border-[#0f6b4a] text-white" 
                                                           : "border-[var(--border-strong)] bg-[var(--surface)]"
                                                       }`}
                                                     >
@@ -946,7 +946,7 @@ export default function ExamSetupPage() {
                                                     >
                                                       <div className="min-w-0 flex-1">
                                                         <div className="flex items-center gap-2">
-                                                          <span className="text-[9px] font-black text-indigo-500 uppercase font-num tracking-wider">Q{q.question_no}</span>
+                                                          <span className="text-[9px] font-black text-[#0f6b4a] uppercase font-num tracking-wider">Q{q.question_no}</span>
                                                           <span className="text-[9px] px-1.5 py-0.5 bg-[var(--surface-secondary)] text-[var(--text-muted)] font-black uppercase rounded-md">{q.question_type}</span>
                                                           <PaperChip q={q} />
                                                           <span className={`text-[9px] px-1.5 py-0.5 font-bold uppercase rounded-md ${
@@ -978,7 +978,7 @@ export default function ExamSetupPage() {
                                                     transition={{ duration: 0.2 }}
                                                     className="overflow-hidden"
                                                   >
-                                                  <div className="mt-3.5 pl-6 border-l-2 border-indigo-500 space-y-4 text-xs font-medium text-[var(--text-secondary)]">
+                                                  <div className="mt-3.5 pl-6 border-l-2 border-[#0f6b4a] space-y-4 text-xs font-medium text-[var(--text-secondary)]">
                                                     <div className="p-3.5 bg-[var(--surface-secondary)]/30 border border-[var(--border-subtle)] rounded-xl leading-relaxed whitespace-pre-wrap">
                                                       <AstNodeRenderer nodes={q.contentAst || []} />
                                                     </div>
@@ -1053,7 +1053,7 @@ export default function ExamSetupPage() {
                   >
                     <div>
                       <span className="text-[9px] font-black uppercase text-[var(--text-muted)] block tracking-wide">Selected</span>
-                      <span className="text-lg font-black text-indigo-500 font-num leading-none">{selectedQIds.size}</span>
+                      <span className="text-lg font-black text-[#0f6b4a] font-num leading-none">{selectedQIds.size}</span>
                     </div>
                     <button
                       onClick={() => setSelectedQIds(new Set())}
@@ -1221,7 +1221,7 @@ export default function ExamSetupPage() {
                       <label className="block text-sm font-bold text-[var(--text-secondary)] mb-2 flex items-center gap-1.5">
                         Target Topic
                         {isGoalSliderActive && (
-                          <span className="flex items-center gap-1 text-xs font-black tracking-normal text-indigo-500 bg-indigo-500/10 px-2 py-0.5 rounded-full">
+                          <span className="flex items-center gap-1 text-xs font-black tracking-normal text-[#0f6b4a] bg-[#0f6b4a]/10 px-2 py-0.5 rounded-full">
                             <Target className="w-2.5 h-2.5" /> Focus Target: {goalTargetPercent}%
                           </span>
                         )}
@@ -1273,7 +1273,7 @@ export default function ExamSetupPage() {
                     <p className={`md:col-span-2 text-[11px] font-bold rounded-lg px-3 py-2 leading-relaxed ${
                       examType === "YEAR_PAPER"
                         ? "text-amber-600 dark:text-amber-400 bg-amber-500/10"
-                        : "text-indigo-600 dark:text-indigo-400 bg-indigo-500/10"
+                        : "text-[#0f6b4a] dark:text-[#4af5bf] bg-[#0f6b4a]/10"
                     }`}>
                       {examType === "YEAR_PAPER"
                         ? "Focus Target is on, but an Official Year Paper is an exact replica of that year's paper, so it's never filtered."
@@ -1342,12 +1342,12 @@ export default function ExamSetupPage() {
                       <div className="flex-1 min-h-0 px-5 space-y-2.5 overflow-y-auto custom-scrollbar pb-1">
 
                       <div className="grid grid-cols-2 gap-3">
-                         <div className="p-3 bg-gradient-to-br from-indigo-500/10 to-indigo-500/5 rounded-2xl border border-indigo-500/20">
-                            <span className="blueprint-stat-label text-indigo-500 tracking-normal block">Questions</span>
+                         <div className="p-3 bg-gradient-to-br from-[#0f6b4a]/10 to-[#067f58]/5 rounded-2xl border border-[#0f6b4a]/20">
+                            <span className="blueprint-stat-label text-[#0f6b4a] tracking-normal block">Questions</span>
                             <div className="text-2xl font-extrabold leading-tight text-[var(--text-primary)]">{currentDraft.questions.length}</div>
                          </div>
-                         <div className="p-3 bg-gradient-to-br from-purple-500/10 to-purple-500/5 rounded-2xl border border-purple-500/20">
-                            <span className="blueprint-stat-label text-purple-500 tracking-normal block">Marks</span>
+                         <div className="p-3 bg-gradient-to-br from-[#0f6b4a]/10 to-[#067f58]/5 rounded-2xl border border-[#0f6b4a]/20">
+                            <span className="blueprint-stat-label text-[#0f6b4a] tracking-normal block">Marks</span>
                             <div className="text-2xl font-extrabold leading-tight text-[var(--text-primary)]">{draftStats.totalMarks}</div>
                          </div>
                       </div>
@@ -1363,8 +1363,8 @@ export default function ExamSetupPage() {
                             <span className="blueprint-stat-label text-blue-500 tracking-normal mb-1 block truncate">Sections</span>
                             <div className="text-base font-extrabold text-[var(--text-primary)] leading-tight">{draftStats.sections}</div>
                          </div>
-                         <div className="p-2.5 bg-gradient-to-br from-fuchsia-500/10 to-fuchsia-500/5 rounded-xl border border-fuchsia-500/20">
-                            <span className="blueprint-stat-label text-fuchsia-500 tracking-normal mb-1 block truncate">Subjects</span>
+                         <div className="p-2.5 bg-gradient-to-br from-[#0f6b4a]/10 to-[#067f58]/5 rounded-xl border border-[#0f6b4a]/20">
+                            <span className="blueprint-stat-label text-[#0f6b4a] tracking-normal mb-1 block truncate">Subjects</span>
                             <div className="text-base font-extrabold text-[var(--text-primary)] leading-tight">{draftStats.subjects}</div>
                          </div>
                          <div className="p-2.5 bg-gradient-to-br from-amber-500/10 to-amber-500/5 rounded-xl border border-amber-500/20">
@@ -1384,8 +1384,8 @@ export default function ExamSetupPage() {
                                <span className="text-xs font-black tracking-normal text-blue-500">MCQ</span>
                                <span className="text-sm font-extrabold text-[var(--text-primary)]">{draftStats.types['MCQ'] || 0}</span>
                             </div>
-                            <div className="flex-1 flex items-center justify-between px-3 py-2 rounded-xl bg-violet-500/10 border border-violet-500/20">
-                               <span className="text-xs font-black tracking-normal text-violet-500">MSQ</span>
+                            <div className="flex-1 flex items-center justify-between px-3 py-2 rounded-xl bg-[#0f6b4a]/10 border border-[#0f6b4a]/20">
+                               <span className="text-xs font-black tracking-normal text-[#0f6b4a]">MSQ</span>
                                <span className="text-sm font-extrabold text-[var(--text-primary)]">{draftStats.types['MSQ'] || 0}</span>
                             </div>
                             <div className="flex-1 flex items-center justify-between px-3 py-2 rounded-xl bg-teal-500/10 border border-teal-500/20">

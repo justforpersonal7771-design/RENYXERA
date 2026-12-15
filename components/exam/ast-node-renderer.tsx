@@ -181,7 +181,7 @@ function AstBody({ nodes, className = "", chat = false }: AstNodeRendererProps) 
             return (
               <span
                 key={i}
-                className="text-indigo-600 dark:text-indigo-400 font-semibold cursor-help"
+                className="text-[#0f6b4a] dark:text-[#4af5bf] font-semibold cursor-help"
                 title={`Reference: ${node.targetId}`}
               >
                 [{node.targetId}]

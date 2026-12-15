@@ -47,7 +47,7 @@ export function TopicProgressBadge({ topic }: { topic: string }) {
   const stats = useTopicStats();
   if (!stats) return null;
   const s = stats.get(norm(topic));
-  const cp = <Link href={`/checkpoint?topic=${encodeURIComponent(topic)}`} className="ml-2 text-[10px] font-bold text-violet-600 dark:text-violet-400 hover:underline">Checkpoint →</Link>;
+  const cp = <Link href={`/checkpoint?topic=${encodeURIComponent(topic)}`} className="ml-2 text-[10px] font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">Checkpoint →</Link>;
   const pct = s && s.attempted ? (s.correct / s.attempted) * 100 : 0;
   const [label, tone] = !s || s.attempted === 0 ? ["Not started", "text-[var(--text-muted)] bg-[var(--surface-secondary)]"]
     : s.attempted >= 5 && pct >= 75 ? ["Cleared", "text-emerald-700 dark:text-emerald-300 bg-emerald-500/15"]
@@ -71,7 +71,7 @@ export function UnitProgressBadge({ topics }: { topics: string[] }) {
   return (
     <span className="inline-flex items-center gap-2">
       <span className={`inline-block rounded-full px-2 py-px text-[10px] font-bold ${tone}`} title={attempted ? `${correct}/${attempted} correct` : undefined}>{label}</span>
-      {first && <Link href={`/checkpoint?topic=${encodeURIComponent(first)}`} className="text-[10px] font-bold text-violet-600 dark:text-violet-400 hover:underline">Checkpoint →</Link>}
+      {first && <Link href={`/checkpoint?topic=${encodeURIComponent(first)}`} className="text-[10px] font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">Checkpoint →</Link>}
     </span>
   );
 }
@@ -84,11 +84,11 @@ export function TopicProgressNote({ practiseHref }: { practiseHref: string }) {
   const [hidden, setHidden] = useProgressHidden();
   if (loading) return null;
   return (
-    <p className="rounded-xl border border-violet-500/20 bg-violet-500/5 px-4 py-2.5 text-sm text-[var(--text-secondary)]">
+    <p className="rounded-xl border border-[#0f6b4a]/20 bg-[#0f6b4a]/5 px-4 py-2.5 text-sm text-[var(--text-secondary)]">
       {user ? (
-        <>{hidden ? "Your progress is hidden." : "Your own progress shows beside each topic."} <button type="button" onClick={() => setHidden(!hidden)} className="font-bold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">{hidden ? "Show it" : "Hide it"}</button> · <Link href={practiseHref} className="font-bold text-violet-600 dark:text-violet-400 hover:underline">Practise the topics you haven&apos;t started →</Link></>
+        <>{hidden ? "Your progress is hidden." : "Your own progress shows beside each topic."} <button type="button" onClick={() => setHidden(!hidden)} className="font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline cursor-pointer">{hidden ? "Show it" : "Hide it"}</button> · <Link href={practiseHref} className="font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">Practise the topics you haven&apos;t started →</Link></>
       ) : (
-        <><button type="button" onClick={() => openAuth("login")} className="font-bold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">Sign in</button> to see each topic marked Not started, Solid or Cleared from your own attempts.</>
+        <><button type="button" onClick={() => openAuth("login")} className="font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline cursor-pointer">Sign in</button> to see each topic marked Not started, Solid or Cleared from your own attempts.</>
       )}
     </p>
   );

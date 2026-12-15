@@ -35,17 +35,17 @@ export default function ErrorExamSession({
         </svg>
       </div>
       <h2 className="text-2xl font-bold text-[var(--text-primary)]">
-        Something went wrong!
+        The exam screen could not open
       </h2>
       <p className="text-[var(--text-secondary)] max-w-md">
-        An error occurred while attempting to render the exam session. Your
+        The exam screen failed to draw. Your
         progress has been auto-saved up to the last interacted question.
       </p>
 
       <div className="flex gap-4">
         <button
           onClick={() => reset()}
-          className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold shadow-sm transition-colors"
+          className="px-6 py-2.5 bg-[#0f6b4a] hover:bg-[#0f6b4a] text-white rounded-lg font-bold shadow-sm transition-colors"
         >
           Try Again
         </button>

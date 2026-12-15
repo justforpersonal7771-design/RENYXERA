@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { title: "GATE General Aptitude lessons", description: "Rules, worked examples and traps for the 15 General Aptitude marks.", type: "article", images: ["/og/default.png"] },
 };
 
-const TONE: Record<string, string> = { Verbal: "bg-sky-500/10 text-sky-700 dark:text-sky-300", Quantitative: "bg-violet-500/10 text-violet-700 dark:text-violet-300", Analytical: "bg-amber-500/10 text-amber-700 dark:text-amber-300", Spatial: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" };
+const TONE: Record<string, string> = { Verbal: "bg-sky-500/10 text-sky-700 dark:text-sky-300", Quantitative: "bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf]", Analytical: "bg-amber-500/10 text-amber-700 dark:text-amber-300", Spatial: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" };
 
 export default function GaLessonsPage() {
   return (
@@ -25,7 +25,7 @@ export default function GaLessonsPage() {
             <p className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-black tracking-normal ${TONE[a.area]}`}>{a.area}</p>
             <p className="mt-2 text-sm font-extrabold text-[var(--text-primary)]">{a.subject}</p>
             <p className="text-xs text-[var(--text-muted)]">{a.marks}</p>
-            <p className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-violet-600 dark:text-violet-400">Practise questions <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" /></p>
+            <p className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-[#0f6b4a] dark:text-[#4af5bf]">Practise questions <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" /></p>
           </Link>
         ))}
       </nav>
@@ -49,7 +49,7 @@ export default function GaLessonsPage() {
             </ul>
             <h3 className="mt-4 inline-flex items-center gap-1.5 text-xs font-black tracking-normal text-[var(--text-muted)]"><TriangleAlert className="h-3.5 w-3.5 text-amber-500" aria-hidden /> Common traps</h3>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-[var(--text-secondary)]">{l.traps.map((t) => <li key={t}>{t}</li>)}</ul>
-            <Link href={`/setup?subject=${encodeURIComponent(GA_AREAS.find((a) => a.area === l.area)!.subject)}`} className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 text-sm font-bold text-white shadow-md shadow-violet-500/25">Practise {l.area.toLowerCase()} aptitude <ArrowRight className="h-4 w-4" /></Link>
+            <Link href={`/setup?subject=${encodeURIComponent(GA_AREAS.find((a) => a.area === l.area)!.subject)}`} className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] px-4 text-sm font-bold text-white shadow-md">Practise {l.area.toLowerCase()} aptitude <ArrowRight className="h-4 w-4" /></Link>
           </article>
         ))}
       </div>

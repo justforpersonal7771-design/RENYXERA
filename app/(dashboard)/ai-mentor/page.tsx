@@ -13,7 +13,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { openUpgrade } from "@/store/use-upgrade-modal-store";
 import { useRouter } from "next/navigation";
-import { BookOpen, CalendarPlus, Loader2, Plus, Send, Sparkles, Target, Trash2, X, Zap } from "lucide-react";
+import { BookOpen, CalendarPlus, Loader2, Plus, Send, Leaf as Sparkles, Target, Trash2, X, Zap } from "lucide-react";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
 import { AI_DAILY } from "@/lib/billing/plans";
 import { CardView, Voice, clean, useMentorChat } from "@/components/mentor/use-mentor-chat";

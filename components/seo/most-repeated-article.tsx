@@ -29,7 +29,7 @@ export function MostRepeatedArticle({ code }: { code: BranchCode }) {
   return (
     <div className="space-y-6">
       <header className="w-full">
-        <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">Data article · {papers.length} official papers</p>
+        <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Data article · {papers.length} official papers</p>
         <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">Most repeated GATE {paper} topics ({years[0]}–{years[years.length - 1]})</h1>
         <p className="mt-2 text-[var(--text-secondary)] leading-relaxed">We tagged every question of every GATE {paper} paper by subject and topic. These are the topics that come back year after year — the most predictable marks in the paper.</p>
       </header>
@@ -37,7 +37,7 @@ export function MostRepeatedArticle({ code }: { code: BranchCode }) {
       <nav aria-label="Choose your paper" className="flex flex-wrap gap-2">
         {BRANCHES.filter((b) => b.live).map((b) => (
           <Link key={b.code} href={mostRepeatedHref(b.code)} aria-current={b.code === code ? "page" : undefined}
-            className={`h-9 inline-flex items-center rounded-full px-4 text-sm font-bold border ${b.code === code ? "border-violet-600 bg-violet-600 text-white" : "border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]"}`}>GATE {b.paper}</Link>
+            className={`h-9 inline-flex items-center rounded-full px-4 text-sm font-bold border ${b.code === code ? "border-[#0f6b4a] bg-[#0f6b4a] text-white" : "border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]"}`}>GATE {b.paper}</Link>
         ))}
       </nav>
 
@@ -70,8 +70,8 @@ export function MostRepeatedArticle({ code }: { code: BranchCode }) {
           {ranked.map((t, i) => (
             <li key={`${t.subject}-${t.topic}`} className="grid grid-cols-[2rem_minmax(0,1fr)_auto] sm:grid-cols-[2rem_minmax(0,1fr)_auto_auto_auto] items-center gap-3 px-5 sm:px-6 py-3">
               <span className="font-num font-bold text-[var(--text-muted)]">{i + 1}</span>
-              <span className="min-w-0"><span className="block font-semibold text-[var(--text-primary)] truncate" title={t.topic}>{short(t.topic)}</span><Link href={code === "CSE" ? `/topics/${subjectSlug(t.subject)}` : `/${syllabusSlugOf(code)}`} className="text-xs text-violet-600 dark:text-violet-400 hover:underline">{t.subject}</Link></span>
-              <span className="flex gap-0.5" title={`${t.years.size} of ${years.length} years`}>{years.map((y) => <i key={y} className={`w-1.5 h-4 rounded-sm ${t.years.has(y) ? "bg-violet-500" : "bg-[var(--surface-secondary)]"}`} />)}</span>
+              <span className="min-w-0"><span className="block font-semibold text-[var(--text-primary)] truncate" title={t.topic}>{short(t.topic)}</span><Link href={code === "CSE" ? `/topics/${subjectSlug(t.subject)}` : `/${syllabusSlugOf(code)}`} className="text-xs text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">{t.subject}</Link></span>
+              <span className="flex gap-0.5" title={`${t.years.size} of ${years.length} years`}>{years.map((y) => <i key={y} className={`w-1.5 h-4 rounded-sm ${t.years.has(y) ? "bg-[#0f6b4a]" : "bg-[var(--surface-secondary)]"}`} />)}</span>
               <span className="hidden sm:block"><Sparkline values={series(t)} width={72} height={22} /></span>
               <span className="hidden sm:flex items-center gap-2 font-num text-sm"><b className="text-[var(--text-primary)]">{t.marks}m</b><TrendBadge values={series(t)} /></span>
             </li>
@@ -84,7 +84,7 @@ export function MostRepeatedArticle({ code }: { code: BranchCode }) {
         <ul className="mt-3 list-disc pl-5 space-y-2 text-[var(--text-secondary)]">
           <li>Master the green topics first — they appear every year and are the most predictable marks.</li>
           <li>Open each subject page to solve that topic&apos;s past questions, then take a timed subject test in the simulator.</li>
-          <li>Plan the time with the <Link href="/tools/gate-study-plan" className="font-semibold text-violet-600 dark:text-violet-400">study-plan generator</Link>, which uses the same data.</li>
+          <li>Plan the time with the <Link href="/tools/gate-study-plan" className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf]">study-plan generator</Link>, which uses the same data.</li>
         </ul>
         <p className="mt-4 text-[11px] text-[var(--text-muted)]">Computed automatically from our tagged bank of official GATE {paper} papers; papers with two shifts count both. Updated after every GATE.</p>
       </section>

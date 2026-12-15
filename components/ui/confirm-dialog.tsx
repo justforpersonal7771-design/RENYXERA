@@ -43,8 +43,8 @@ export function confirmDialog(o: ConfirmOptions): Promise<boolean> {
 
 const TONES: Record<Tone, { badge: string; btn: string }> = {
   danger: { badge: "from-rose-500 to-red-600 shadow-rose-500/40", btn: "from-rose-500 to-red-600 shadow-rose-500/30" },
-  warning: { badge: "from-amber-400 to-orange-500 shadow-amber-500/40", btn: "from-indigo-600 via-violet-600 to-fuchsia-600 shadow-violet-500/30" },
-  default: { badge: "from-indigo-500 to-violet-600 shadow-violet-500/40", btn: "from-indigo-600 via-violet-600 to-fuchsia-600 shadow-violet-500/30" },
+  warning: { badge: "from-amber-400 to-orange-500 shadow-amber-500/40", btn: "from-[#0f6b4a] via-[#0f6b4a] to-[#067f58]" },
+  default: { badge: "from-[#0f6b4a] to-[#067f58]", btn: "from-[#0f6b4a] via-[#0f6b4a] to-[#067f58]" },
 };
 
 /** Mounted once per app shell. Escape cancels, Enter confirms, focus lands on confirm. */

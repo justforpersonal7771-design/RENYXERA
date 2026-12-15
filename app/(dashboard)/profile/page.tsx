@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from "motion/react";
 import {
   Loader2, Save, Smile, CheckCircle2, User as UserIcon, Palette, IdCard, Target, GraduationCap, CalendarDays,
   Trophy, Clock, XCircle, SlidersHorizontal, ShieldCheck, Laptop, HardDrive, MapPin, BookOpen,
-  Building2, Copy, Sunrise, Sun, Sunset, Moon, CloudMoon, Hash, Sparkles, Phone, Crown, Send,
+  Building2, Copy, Sunrise, Sun, Sunset, Moon, CloudMoon, Hash, Leaf as Sparkles, Phone, Crown, Send,
 } from "lucide-react";
 import { upcomingExamYear, effectiveTargetYear, targetYearRolledForward, examDateFor } from "@/lib/goals/exam-year";
 import { NumberStepper } from "@/components/ui/number-stepper";
@@ -36,7 +36,7 @@ import { CollegePicker } from "@/components/ui/college-picker";
 import { confirmDialog } from "@/components/ui/confirm-dialog";
 import { useToastStore } from "@/store/use-toast-store";
 
-const INPUT = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-shadow";
+const INPUT = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a] transition-shadow";
 const LABEL = "flex items-center gap-1.5 text-xs font-bold text-[var(--text-secondary)] mb-1.5";
 
 function Card({ icon: Icon, title, subtitle, tint, children, delay = 0, className = "" }: { icon: typeof UserIcon; title: string; subtitle: string; tint: string; children: React.ReactNode; delay?: number; className?: string }) {
@@ -82,11 +82,11 @@ const STUDY_TIMES = [
 ];
 
 const SECTIONS = [
-  { id: "personal", label: "Personal info", subtitle: "Your identity, background, progress and achievements.", icon: IdCard, tint: "bg-fuchsia-500/10 text-fuchsia-500" },
-  { id: "avatar", label: "Avatar studio", subtitle: "Your look — free, Silver and Gold styles.", icon: Smile, tint: "bg-pink-500/10 text-pink-500" },
-  { id: "design", label: "Design studio", subtitle: "Change the whole look of the app: cards, backgrounds, corners and buttons.", icon: Palette, tint: "bg-violet-500/10 text-violet-500" },
+  { id: "personal", label: "Personal info", subtitle: "Your identity, background, progress and achievements.", icon: IdCard, tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]" },
+  { id: "avatar", label: "Avatar studio", subtitle: "Your look — free, Silver and Gold styles.", icon: Smile, tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]" },
+  { id: "design", label: "Design studio", subtitle: "Change the whole look of the app: cards, backgrounds, corners and buttons.", icon: Palette, tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]" },
   { id: "goals", label: "Exam goals", subtitle: "Your target, schedule and the plan it builds.", icon: Target, tint: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400" },
-  { id: "preferences", label: "Preferences", subtitle: "Theme, motion and reminders on this device.", icon: SlidersHorizontal, tint: "bg-violet-500/10 text-violet-500" },
+  { id: "preferences", label: "Preferences", subtitle: "Theme, motion and reminders on this device.", icon: SlidersHorizontal, tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]" },
   { id: "security", label: "Account & security", subtitle: "Sign-in, password, your data and account.", icon: ShieldCheck, tint: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" },
   { id: "billing", label: "Plan & payments", subtitle: "Your plan, payments and receipts.", icon: Crown, tint: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
   { id: "telegram", label: "Telegram", subtitle: "Reminders, timers and alerts in Telegram.", icon: Send, tint: "bg-sky-500/10 text-sky-600 dark:text-sky-400" },
@@ -334,10 +334,10 @@ export default function ProfilePage() {
     return (
       <div className="w-full h-full flex items-center justify-center px-4" data-fill-height>
         <div className="card-glass rounded-3xl p-8 sm:p-10 max-w-md w-full text-center">
-          <div className="w-16 h-16 mx-auto mb-5 rounded-2xl flex items-center justify-center bg-gradient-to-br from-cyan-500 via-indigo-600 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/30"><UserIcon className="w-8 h-8" /></div>
+          <div className="w-16 h-16 mx-auto mb-5 rounded-2xl flex items-center justify-center bg-gradient-to-br from-cyan-500 via-[#0f6b4a] to-[#067f58] text-white shadow-lg"><UserIcon className="w-8 h-8" /></div>
           <h1 className="text-xl font-extrabold text-[var(--text-primary)] mb-1.5">You&apos;re not signed in</h1>
           <p className="text-sm text-[var(--text-secondary)] mb-6">Sign in to set up your profile and sync your progress across devices.</p>
-          <button onClick={() => openAuthModal("login", "/profile")} className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-sm shadow-md shadow-indigo-500/25 transition-colors">Sign in</button>
+          <button onClick={() => openAuthModal("login", "/profile")} className="px-6 py-2.5 bg-[#0f6b4a] hover:bg-[#0f6b4a] text-white rounded-xl font-bold text-sm shadow-md transition-colors">Sign in</button>
         </div>
       </div>
     );
@@ -356,10 +356,10 @@ export default function ProfilePage() {
 
   const tabBody = (() => {
     switch (tab) {
-      case "design": return <Card icon={Palette} title="Design studio" subtitle="Change the whole look of the app. Tap a Look to apply it; Looks you do not have can be tried for 5 minutes." tint="bg-violet-500/10 text-violet-500"><DesignStudio /></Card>;
+      case "design": return <Card icon={Palette} title="Design studio" subtitle="Change the whole look of the app. Tap a Look to apply it; Looks you do not have can be tried for 5 minutes." tint="bg-[#0f6b4a]/10 text-[#0f6b4a]"><DesignStudio /></Card>;
       case "avatar":
         return (
-          <Card icon={Smile} title="Avatar studio" subtitle="Pick a style, shuffle, or choose from fresh variations. Silver styles need Rank, Gold styles need Topper." tint="bg-pink-500/10 text-pink-500">
+          <Card icon={Smile} title="Avatar studio" subtitle="Pick a style, shuffle, or choose from fresh variations. Silver styles need Rank, Gold styles need Topper." tint="bg-[#0f6b4a]/10 text-[#0f6b4a]">
             <AvatarPicker value={{ style: f.avatarStyle as any, seed: f.avatarSeed }} onChange={(v) => setForm((x) => ({ ...x, avatarStyle: v.style, avatarSeed: v.seed }))} />
           </Card>
         );
@@ -367,11 +367,11 @@ export default function ProfilePage() {
         return (
           <div className="space-y-5">
             <div>
-              <Card icon={IdCard} title="Identity" subtitle="How you show up across RENYXERA." tint="bg-indigo-500/10 text-indigo-500" delay={0.04} className="h-full">
+              <Card icon={IdCard} title="Identity" subtitle="How you show up across RENYXERA." tint="bg-[#0f6b4a]/10 text-[#0f6b4a]" delay={0.04} className="h-full">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className={LABEL}>Display name</label>
-                    <input value={f.displayName} onChange={(e) => set("displayName", e.target.value)} maxLength={60} className={INPUT} placeholder="Your name" />
+                    <input value={f.displayName} onChange={(e) => set("displayName", e.target.value)} maxLength={60} className={INPUT} placeholder="Your name" aria-label="Your name" />
                   </div>
                   <div>
                     <label className={LABEL}>Username</label>
@@ -379,7 +379,7 @@ export default function ProfilePage() {
                       <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[var(--text-muted)]">@</span>
                       <input value={f.username} onChange={(e) => set("username", normalizeUsername(e.target.value))} maxLength={20} autoCapitalize="none" autoCorrect="off" spellCheck={false}
                         aria-invalid={nameStatus.state === "unavailable"} aria-describedby="username-status"
-                        className={`${INPUT} pl-8 pr-9 ${nameStatus.state === "unavailable" ? "border-rose-500/60 focus-visible:ring-rose-500" : nameStatus.state === "available" ? "border-emerald-500/60 focus-visible:ring-emerald-500" : ""}`} placeholder="username" />
+                        className={`${INPUT} pl-8 pr-9 ${nameStatus.state === "unavailable" ? "border-rose-500/60 focus-visible:ring-rose-500" : nameStatus.state === "available" ? "border-emerald-500/60 focus-visible:ring-emerald-500" : ""}`} placeholder="username" aria-label="username" />
                       <span className="absolute right-3 top-1/2 -translate-y-1/2">
                         {nameStatus.state === "checking" && <Loader2 className="w-4 h-4 animate-spin text-[var(--text-muted)]" />}
                         {nameStatus.state === "available" && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
@@ -397,11 +397,11 @@ export default function ProfilePage() {
                     <div className="flex items-center justify-between mb-1.5">
                       <label className={`${LABEL} !mb-0`}><Sparkles className="w-3.5 h-3.5" /> Bio</label>
                       <motion.button type="button" whileTap={{ scale: 0.95 }} onClick={() => { setBioRound((n) => n + 1); setBioSuggestions(suggestBios(f, branchLabel, bioRound + 1)); }}
-                        className="group inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg grad-brand text-white text-[11px] font-bold shadow-sm shadow-violet-500/30 cursor-pointer">
+                        className="group inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg grad-brand text-white text-[11px] font-bold shadow-sm cursor-pointer">
                         <Sparkles className="w-3.5 h-3.5 transition-transform duration-500 group-hover:rotate-180" /> {bioSuggestions.length ? "More ideas" : "Suggest a bio"}
                       </motion.button>
                     </div>
-                    <textarea value={f.bio} onChange={(e) => set("bio", e.target.value.slice(0, 160))} rows={3} className={`${INPUT} resize-none`} placeholder="A line about you — e.g. Final-year CSE, aiming for IISc." />
+                    <textarea value={f.bio} onChange={(e) => set("bio", e.target.value.slice(0, 160))} rows={3} className={`${INPUT} resize-none`} placeholder="A line about you — e.g. Final-year CSE, aiming for IISc." aria-label="A line about you — e.g. Final-year CSE, aiming for IISc." />
                     <AnimatePresence>
                       {bioSuggestions.length > 0 && (
                         <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
@@ -410,7 +410,7 @@ export default function ProfilePage() {
                             {bioSuggestions.map((b, i) => (
                               <motion.button key={b} type="button" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} whileHover={{ x: 4, scale: 1.01 }}
                                 onClick={() => { set("bio", b.slice(0, 160)); setBioSuggestions([]); }}
-                                className={`text-left rounded-xl border px-3 py-2 text-xs leading-snug cursor-pointer transition-colors ${f.bio === b ? "border-violet-500 bg-violet-500/10 text-[var(--text-primary)]" : "border-[var(--border)] bg-[var(--surface-secondary)]/40 text-[var(--text-secondary)] hover:border-violet-500/50 hover:text-[var(--text-primary)]"}`}>
+                                className={`text-left rounded-xl border px-3 py-2 text-xs leading-snug cursor-pointer transition-colors ${f.bio === b ? "border-[#0f6b4a] bg-[#0f6b4a]/10 text-[var(--text-primary)]" : "border-[var(--border)] bg-[var(--surface-secondary)]/40 text-[var(--text-secondary)] hover:border-[#0f6b4a]/50 hover:text-[var(--text-primary)]"}`}>
                                 {b}
                               </motion.button>
                             ))}
@@ -424,12 +424,12 @@ export default function ProfilePage() {
                     <label className={LABEL}><Phone className="w-3.5 h-3.5" /> Mobile number <span className="font-normal normal-case tracking-normal text-[var(--text-muted)]">— optional</span></label>
                     <div className="relative max-w-sm">
                       <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-[var(--text-muted)]">+91</span>
-                      <input type="tel" inputMode="numeric" autoComplete="tel-national" value={f.phone} onChange={(e) => set("phone", e.target.value.replace(/\D/g, "").slice(0, 10))} readOnly={phoneLocked} aria-readonly={phoneLocked} className={`${INPUT} pl-12 ${phoneLocked ? "opacity-70 cursor-not-allowed" : ""}`} placeholder="10-digit mobile number" />
+                      <input type="tel" inputMode="numeric" autoComplete="tel-national" value={f.phone} onChange={(e) => set("phone", e.target.value.replace(/\D/g, "").slice(0, 10))} readOnly={phoneLocked} aria-readonly={phoneLocked} className={`${INPUT} pl-12 ${phoneLocked ? "opacity-70 cursor-not-allowed" : ""}`} placeholder="10-digit mobile number" aria-label="10-digit mobile number" />
                     </div>
                     {phoneLocked && <p className="mt-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Verified and permanently linked to this account. It can't be changed.</p>}
                     {f.phone && (
                       <label className="mt-2 flex items-start gap-2 text-[11px] text-[var(--text-secondary)] cursor-pointer">
-                        <input type="checkbox" checked={f.contactOptIn} onChange={(e) => set("contactOptIn", e.target.checked)} className="mt-0.5 accent-violet-600" />
+                        <input type="checkbox" checked={f.contactOptIn} onChange={(e) => set("contactOptIn", e.target.checked)} className="mt-0.5 accent-[#0f6b4a]" />
                         <span>RENYXERA may contact me on this number (WhatsApp/SMS) about mocks, results and updates.</span>
                       </label>
                     )}
@@ -441,7 +441,7 @@ export default function ProfilePage() {
                         <span className="font-mono text-sm font-semibold text-[var(--text-primary)] truncate select-all">{profile?.student_id || "—"}</span>
                         {profile?.student_id && (
                           <button type="button" title="Copy student ID" onClick={() => { navigator.clipboard?.writeText(profile.student_id!).then(() => useToastStore.getState().show("Student ID copied", "success")).catch(() => {}); }}
-                            className="shrink-0 p-1 rounded-md text-[var(--text-muted)] hover:text-violet-600 hover:bg-violet-500/10 transition-colors cursor-pointer"><Copy className="w-3.5 h-3.5" /></button>
+                            className="shrink-0 p-1 rounded-md text-[var(--text-muted)] hover:text-[#0f6b4a] hover:bg-[#0f6b4a]/10 transition-colors cursor-pointer"><Copy className="w-3.5 h-3.5" /></button>
                         )}
                       </div>
                       <p className="text-[10px] text-[var(--text-muted)]">Permanent — can&apos;t be changed</p>
@@ -461,7 +461,7 @@ export default function ProfilePage() {
               </Card>
             </div>
 
-            <Card icon={GraduationCap} title="Background" subtitle="Helps us tailor plans and, later, peer comparisons." tint="bg-violet-500/10 text-violet-500" delay={0.08}>
+            <Card icon={GraduationCap} title="Background" subtitle="Helps us tailor plans and, later, peer comparisons." tint="bg-[#0f6b4a]/10 text-[#0f6b4a]" delay={0.08}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   <div>
                     <ExamBranchPanel />
@@ -504,7 +504,7 @@ export default function ProfilePage() {
                     <div role="radiogroup" aria-label="Person with disability" className="grid grid-cols-2 gap-2">
                       {([[false, "No"], [true, "Yes"]] as const).map(([v, l]) => (
                         <button key={l} type="button" role="radio" aria-checked={f.pwd === v} onClick={() => set("pwd", v)}
-                          className={`h-[42px] rounded-xl border text-sm font-semibold transition-colors cursor-pointer ${f.pwd === v ? "border-violet-500 bg-violet-500/10 text-[var(--text-primary)]" : "border-[var(--border)] text-[var(--text-secondary)] hover:border-violet-500/40"}`}>{l}</button>
+                          className={`h-[42px] rounded-xl border text-sm font-semibold transition-colors cursor-pointer ${f.pwd === v ? "border-[#0f6b4a] bg-[#0f6b4a]/10 text-[var(--text-primary)]" : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[#0f6b4a]/40"}`}>{l}</button>
                       ))}
                     </div>
                   </div>
@@ -553,7 +553,7 @@ export default function ProfilePage() {
                     <div className="grid grid-cols-7 gap-1">
                       {[1, 2, 3, 4, 5, 6, 7].map((d) => (
                         <button key={d} onClick={() => set("studyDays", d)} aria-pressed={f.studyDays === d}
-                          className={`h-10 rounded-lg text-sm font-bold cursor-pointer transition-colors ${f.studyDays === d ? "bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-violet-500/25" : "bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border)] hover:border-violet-500/40"}`}>{d}</button>
+                          className={`h-10 rounded-lg text-sm font-bold cursor-pointer transition-colors ${f.studyDays === d ? "bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white shadow-md" : "bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border)] hover:border-[#0f6b4a]/40"}`}>{d}</button>
                       ))}
                     </div>
                   </div>
@@ -562,7 +562,7 @@ export default function ProfilePage() {
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                       {STUDY_TIMES.map((t) => (
                         <button key={t.value} onClick={() => set("studyTime", f.studyTime === t.value ? "" : t.value)} aria-pressed={f.studyTime === t.value}
-                          className={`h-10 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${f.studyTime === t.value ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-violet-500/25" : "bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border)] hover:border-violet-500/40"}`}>
+                          className={`h-10 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${f.studyTime === t.value ? "bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white shadow-md" : "bg-[var(--surface-secondary)] text-[var(--text-secondary)] border border-[var(--border)] hover:border-[#0f6b4a]/40"}`}>
                           <t.icon className="w-3.5 h-3.5" /> {t.label}
                         </button>
                       ))}
@@ -644,7 +644,7 @@ export default function ProfilePage() {
         {(dirty || saving || saved || error) && (
           <motion.div initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 40, scale: 0.96 }} transition={{ type: "spring", stiffness: 380, damping: 30 }}
             className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] lg:bottom-4 inset-x-0 mx-auto z-[60] w-[calc(100%-2rem)] max-w-xl">
-            <div className="nav-cluster rounded-2xl px-4 py-3 flex items-center gap-3 shadow-[0_20px_50px_-15px_rgba(76,29,149,0.45)]">
+            <div className="nav-cluster rounded-2xl px-4 py-3 flex items-center gap-3 shadow-[0_20px_50px_-15px_rgba(14,26,20,0.45)]">
               {error ? (
                 <p role="alert" className="flex-1 min-w-0 text-xs font-semibold text-rose-500">{error}</p>
               ) : saved && !dirty ? (
@@ -654,7 +654,7 @@ export default function ProfilePage() {
               )}
               {dirty && <button onClick={resetFromProfile} disabled={saving} className="shrink-0 h-9 px-3 rounded-xl text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">Discard</button>}
               {(dirty || error) && (
-                <button onClick={handleSave} disabled={saving || usernameBlocksSave} className="shrink-0 inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-bold shadow-md shadow-violet-500/30 disabled:opacity-50 cursor-pointer">
+                <button onClick={handleSave} disabled={saving || usernameBlocksSave} className="shrink-0 inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white text-sm font-bold shadow-md disabled:opacity-50 cursor-pointer">
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Save changes
                 </button>
               )}

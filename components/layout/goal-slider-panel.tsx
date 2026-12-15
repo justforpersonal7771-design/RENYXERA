@@ -8,7 +8,7 @@ import { effectiveTargetYear } from "@/lib/goals/exam-year";
 import { NumberStepper } from "@/components/ui/number-stepper";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
-import { Target, X, RotateCcw, Sparkles, Check, Play, ListChecks, Search, ArrowRight } from "lucide-react";
+import { Target, X, RotateCcw, Leaf as Sparkles, Check, Play, ListChecks, Search, ArrowRight } from "lucide-react";
 import { CountUp } from "@/components/ui/interactive";
 import {
   ComposedChart, Area, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip,
@@ -442,7 +442,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                   <input
                     value={topicQuery}
                     onChange={(e) => setTopicQuery(e.target.value)}
-                    placeholder="Search topics or subjects…"
+                    placeholder="Search topics or subjects…" aria-label="Search topics or subjects…"
                     className="w-full pl-8 pr-3 py-2 border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)] search-input"
                   />
                 </div>

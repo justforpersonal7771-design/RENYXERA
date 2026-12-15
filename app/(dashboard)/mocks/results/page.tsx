@@ -73,8 +73,8 @@ function Results() {
     void load();
   };
 
-  if (state === "loading") return <div className="flex justify-center py-24"><Loader2 className="w-6 h-6 animate-spin text-violet-500" /></div>;
-  if (state === "missing") return <p className="text-center py-24 text-sm text-[var(--text-muted)]">This mock doesn&apos;t exist. <Link href="/mocks" className="text-violet-600 font-semibold">See all mocks</Link></p>;
+  if (state === "loading") return <div className="flex justify-center py-24"><Loader2 className="w-6 h-6 animate-spin text-[#0f6b4a]" /></div>;
+  if (state === "missing") return <p className="text-center py-24 text-sm text-[var(--text-muted)]">This mock doesn&apos;t exist. <Link href="/mocks" className="text-[#0f6b4a] font-semibold">See all mocks</Link></p>;
 
   const me = rows?.find((r) => r.is_me);
   const total = rows?.[0]?.total ?? 0;
@@ -89,7 +89,7 @@ function Results() {
 
       {state === "pending" && (
         <div className="card-glass rounded-3xl p-8 text-center">
-          <Trophy className="w-10 h-10 mx-auto text-violet-500" />
+          <Trophy className="w-10 h-10 mx-auto text-[#0f6b4a]" />
           <p className="mt-3 font-bold text-[var(--text-primary)]">Ranks are released after the window closes</p>
           <p className="text-sm text-[var(--text-secondary)]">{mock && new Date(mock.results_at).toLocaleString(undefined, { weekday: "long", hour: "2-digit", minute: "2-digit" })}</p>
         </div>
@@ -98,7 +98,7 @@ function Results() {
       {state === "ready" && (
         <>
           {me ? (
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-3xl p-6 grad-brand text-white shadow-[0_18px_50px_-20px_rgba(79,70,229,0.6)] grid grid-cols-3 gap-4 text-center">
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-3xl p-6 grad-brand text-white shadow-[0_18px_50px_-20px_rgba(14,26,20,0.6)] grid grid-cols-3 gap-4 text-center">
               {[["All-India rank", `#${me.rank.toLocaleString("en-IN")}`], ["Percentile", `${me.percentile}`], ["Score", `${me.score}`]].map(([k, v]) => (
                 <div key={k}><p className="text-xs font-black tracking-normal text-white/75">{k}</p><p className="text-2xl sm:text-3xl font-extrabold font-num">{v}</p></div>
               ))}
@@ -137,7 +137,7 @@ function Results() {
               </p>
               <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)]">
                 As in GATE: one All-India Rank for everyone by marks; equal marks share a rank (no tie-breaker — not age or date of birth). General qualifying mark = higher of 25 and mean + standard deviation ({mine.mean_marks} + {mine.sd_marks}); OBC-NCL/EWS 90% of it, SC/ST/PwD two-thirds. GATE score = 350 + 550 × (marks − qualifying) ÷ (top-candidates mean {mine.topper_mean} − qualifying), shown only when qualified.
-                {!profile?.category && <> <Link href="/profile#personal" className="text-violet-600 dark:text-violet-400 font-semibold">Set your category</Link> (private) for your own cut-off and category rank.</>}
+                {!profile?.category && <> <Link href="/profile#personal" className="text-[#0f6b4a] dark:text-[#4af5bf] font-semibold">Set your category</Link> (private) for your own cut-off and category rank.</>}
               </p>
             </div>
           )}
@@ -154,7 +154,7 @@ function Results() {
                   const on = (profile.leaderboard_display ?? "anonymous") === v;
                   return (
                     <button key={v} role="radio" aria-checked={on} onClick={() => setDisplay(v)}
-                      className={`text-left rounded-xl border px-3 py-2 transition-colors cursor-pointer ${on ? "border-violet-500 bg-violet-500/10" : "border-[var(--border)] hover:border-violet-500/40"}`}>
+                      className={`text-left rounded-xl border px-3 py-2 transition-colors cursor-pointer ${on ? "border-[#0f6b4a] bg-[#0f6b4a]/10" : "border-[var(--border)] hover:border-[#0f6b4a]/40"}`}>
                       <span className="block text-sm font-semibold text-[var(--text-primary)]">{label}</span>
                       <span className="block text-[11px] font-mono text-[var(--text-muted)] truncate">{preview}</span>
                     </button>
@@ -176,11 +176,11 @@ function Results() {
                 <tbody>
                   {rows!.map((r, i) => (
                     <motion.tr key={`${r.rank}-${i}`} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: Math.min(i * 0.02, 0.4) }}
-                      className={`border-b border-[var(--border-subtle)] last:border-0 ${r.is_me ? "bg-violet-500/10" : ""}`}>
+                      className={`border-b border-[var(--border-subtle)] last:border-0 ${r.is_me ? "bg-[#0f6b4a]/10" : ""}`}>
                       <td className="px-4 py-2.5 font-num font-bold text-[var(--text-primary)]">
                         <span className="inline-flex items-center gap-1.5">{r.rank === 1 ? <Crown className="w-4 h-4 text-amber-500" /> : r.rank <= 3 ? <Medal className="w-4 h-4 text-slate-400" /> : null}{r.rank}</span>
                       </td>
-                      <td className="px-4 py-2.5 text-[var(--text-primary)]">{r.display_name}{r.is_me && <span className="ml-2 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-violet-500/20 text-violet-700 dark:text-violet-300">You</span>}</td>
+                      <td className="px-4 py-2.5 text-[var(--text-primary)]">{r.display_name}{r.is_me && <span className="ml-2 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[#0f6b4a]/20 text-[#0f6b4a] dark:text-[#4af5bf]">You</span>}</td>
                       <td className="px-4 py-2.5 text-right font-num font-semibold">{r.score}</td>
                       <td className="px-4 py-2.5 text-right font-num text-[var(--text-secondary)] hidden sm:table-cell">{r.percentile}</td>
                     </motion.tr>
@@ -197,5 +197,5 @@ function Results() {
 }
 
 export default function MockResultsPage() {
-  return <Suspense fallback={<div className="flex justify-center py-24"><Loader2 className="w-6 h-6 animate-spin text-violet-500" /></div>}><Results /></Suspense>;
+  return <Suspense fallback={<div className="flex justify-center py-24"><Loader2 className="w-6 h-6 animate-spin text-[#0f6b4a]" /></div>}><Results /></Suspense>;
 }

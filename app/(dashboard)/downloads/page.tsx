@@ -116,12 +116,12 @@ export default function DownloadsPage() {
   };
 
   if (authLoading || (user && (!repoReady || saved === null))) {
-    return <div className="flex h-full items-center justify-center py-24"><Loader2 className="w-6 h-6 animate-spin text-violet-500" /></div>;
+    return <div className="flex h-full items-center justify-center py-24"><Loader2 className="w-6 h-6 animate-spin text-[#0f6b4a]" /></div>;
   }
   if (!user) {
     return (
       <div className="max-w-md mx-auto text-center py-24">
-        <ShieldCheck className="w-10 h-10 mx-auto text-violet-500 mb-3" />
+        <ShieldCheck className="w-10 h-10 mx-auto text-[#0f6b4a] mb-3" />
         <h1 className="text-lg font-bold text-[var(--text-primary)]">Sign in to use Downloads</h1>
         <p className="text-sm text-[var(--text-secondary)] mt-1">Offline packs are tied to your account and protected on this device.</p>
       </div>
@@ -136,9 +136,9 @@ export default function DownloadsPage() {
     <div className="w-full flex flex-col gap-5 pb-24">
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
-        <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-violet-500/15 blur-3xl pointer-events-none" />
+        <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-[#0f6b4a]/15 blur-3xl pointer-events-none" />
         <div className="relative flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-violet-500/30">
+          <div className="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white flex items-center justify-center shadow-lg">
             <Download className="w-6 h-6" />
           </div>
           <div className="flex-1 min-w-0">
@@ -148,7 +148,7 @@ export default function DownloadsPage() {
         </div>
         <div className="relative mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
           <div className="flex items-center gap-2 rounded-xl bg-[var(--surface-secondary)] border border-[var(--border-subtle)] px-3 py-2.5">
-            <HardDrive className="w-4 h-4 text-violet-500 shrink-0" />
+            <HardDrive className="w-4 h-4 text-[#0f6b4a] shrink-0" />
             <span className="text-[var(--text-secondary)]"><b className="text-[var(--text-primary)]">{saved?.length ?? 0}</b> packs · {fmtBytes(totalBytes)}</span>
           </div>
           <div className="flex items-center gap-2 rounded-xl bg-[var(--surface-secondary)] border border-[var(--border-subtle)] px-3 py-2.5">
@@ -160,7 +160,7 @@ export default function DownloadsPage() {
             </span>
           </div>
           <div className="flex items-center gap-2 rounded-xl bg-[var(--surface-secondary)] border border-[var(--border-subtle)] px-3 py-2.5">
-            <ShieldCheck className="w-4 h-4 text-indigo-500 shrink-0" />
+            <ShieldCheck className="w-4 h-4 text-[#0f6b4a] shrink-0" />
             <span className="text-[var(--text-secondary)]">Watermarked to your account · no export</span>
           </div>
         </div>
@@ -207,23 +207,23 @@ export default function DownloadsPage() {
                 <div className="mt-3 flex items-center gap-2">
                   {progress !== undefined ? (
                     <div className="flex-1 h-9 rounded-xl bg-[var(--surface-secondary)] overflow-hidden relative">
-                      <motion.div className="absolute inset-y-0 left-0 bg-gradient-to-r from-indigo-500 to-violet-600" animate={{ width: `${Math.max(progress, 6)}%` }} />
+                      <motion.div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#0f6b4a] to-[#067f58]" animate={{ width: `${Math.max(progress, 6)}%` }} />
                       <span className="relative z-10 flex h-full items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Downloading…</span>
                     </div>
                   ) : s ? (
                     <>
-                      <Link href={`/downloads/view?pack=${encodeURIComponent(p.id)}`} className="flex-1 h-9 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-semibold shadow-md shadow-violet-500/25">
+                      <Link href={`/downloads/view?pack=${encodeURIComponent(p.id)}`} className="flex-1 h-9 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white text-sm font-semibold shadow-md">
                         <Eye className="w-4 h-4" /> Open
                       </Link>
                       {stale && (
-                        <button onClick={() => download(p)} className="h-9 px-3 rounded-xl border border-[var(--border)] text-sm font-semibold text-[var(--text-primary)] hover:border-violet-500/50 cursor-pointer">Update</button>
+                        <button onClick={() => download(p)} className="h-9 px-3 rounded-xl border border-[var(--border)] text-sm font-semibold text-[var(--text-primary)] hover:border-[#0f6b4a]/50 cursor-pointer">Update</button>
                       )}
                       <button onClick={() => remove(s)} aria-label={`Remove ${p.title}`} className="h-9 w-9 inline-flex items-center justify-center rounded-xl border border-[var(--border)] text-[var(--text-muted)] hover:text-rose-500 hover:border-rose-500/40 cursor-pointer">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </>
                   ) : (
-                    <button onClick={() => download(p)} disabled={!online} className="flex-1 h-9 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-sm font-semibold text-[var(--text-primary)] hover:border-violet-500/50 disabled:opacity-50 cursor-pointer">
+                    <button onClick={() => download(p)} disabled={!online} className="flex-1 h-9 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-sm font-semibold text-[var(--text-primary)] hover:border-[#0f6b4a]/50 disabled:opacity-50 cursor-pointer">
                       <Download className="w-4 h-4" /> Download
                     </button>
                   )}

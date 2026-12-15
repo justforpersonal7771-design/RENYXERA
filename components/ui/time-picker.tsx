@@ -32,7 +32,7 @@ export function TimePicker({ value, onChange, className = "", step = 5 }: { valu
     <div className="h-52 overflow-y-auto custom-scrollbar pr-0.5 space-y-0.5">
       {items.map((v) => (
         <button key={v} type="button" data-on={v === cur} onClick={() => set(v)}
-          className={`w-full h-8 rounded-lg text-xs font-bold font-num transition-colors cursor-pointer ${v === cur ? "bg-indigo-600 text-white shadow-sm" : "text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]"}`}>
+          className={`w-full h-8 rounded-lg text-xs font-bold font-num transition-colors cursor-pointer ${v === cur ? "bg-[#0f6b4a] text-white shadow-sm" : "text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]"}`}>
           {v}
         </button>
       ))}
@@ -42,7 +42,7 @@ export function TimePicker({ value, onChange, className = "", step = 5 }: { valu
   return (
     <>
       <button ref={btn} type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open}
-        className={`w-full flex items-center justify-between gap-2 p-2.5 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-xs font-num font-semibold rounded-xl outline-none cursor-pointer transition-colors hover:border-violet-400/60 focus-visible:ring-2 focus-visible:ring-violet-500/50 ${className}`}>
+        className={`w-full flex items-center justify-between gap-2 p-2.5 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-xs font-num font-semibold rounded-xl outline-none cursor-pointer transition-colors hover:border-[#0f6b4a]/60 focus-visible:ring-2 focus-visible:ring-[#0f6b4a]/50 ${className}`}>
         {value || "--:--"} <Clock className="w-3.5 h-3.5 text-[var(--text-muted)]" />
       </button>
       {typeof document !== "undefined" && createPortal(

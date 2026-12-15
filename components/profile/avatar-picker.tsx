@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
-import { Shuffle, Check, RefreshCw, Sparkles, Lock, Crown } from "lucide-react";
+import { Shuffle, Check, RefreshCw, Leaf as Sparkles, Lock, Crown } from "lucide-react";
 import { AVATAR_CREDITS, AVATAR_STYLES, type AvatarStyleId, type AvatarTier } from "@/lib/avatar/dicebear-styles";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
 import { TIER_RANK } from "@/lib/billing/plans";
@@ -52,7 +52,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
       {/* Preview */}
       <div className="flex @3xl:flex-col items-center gap-4 @3xl:w-52 shrink-0">
         <div className="hero-avatar relative w-24 h-24 @md:w-28 @md:h-28 @3xl:w-40 @3xl:h-40 shrink-0">
-          <motion.span aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-cyan-400/40 via-violet-500/40 to-fuchsia-500/40 blur-2xl"
+          <motion.span aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-cyan-400/40 via-[#0f6b4a]/40 to-[#067f58]/40 blur-2xl"
             animate={{ opacity: [0.55, 0.9, 0.55] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
           <span className="hero-avatar-ring" style={{ borderRadius: 30 }} aria-hidden="true" />
           <div className="relative w-full h-full rounded-[1.6rem] overflow-hidden bg-[var(--surface-secondary)] border border-[var(--border)] shadow-xl">
@@ -67,7 +67,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
           <p className="text-base font-extrabold text-[var(--text-primary)]">{current.label}</p>
           <p className="text-[11px] text-[var(--text-muted)] mt-0.5">Generated just for you — never an uploaded photo.</p>
           <motion.button type="button" onClick={shuffle} whileTap={{ scale: 0.95 }}
-            className="mt-3 inline-flex items-center gap-2 h-9 px-4 rounded-xl grad-brand text-white text-sm font-semibold shadow-md shadow-violet-500/30 cursor-pointer">
+            className="mt-3 inline-flex items-center gap-2 h-9 px-4 rounded-xl grad-brand text-white text-sm font-semibold shadow-md cursor-pointer">
             <motion.span animate={{ rotate: spin * 360 }} transition={{ duration: 0.5, ease: "easeOut" }} className="inline-flex"><Shuffle className="w-4 h-4" /></motion.span>
             Shuffle
           </motion.button>
@@ -90,7 +90,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
                     initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}
                     whileHover={{ y: -4, rotate: -2, scale: 1.04 }} whileTap={{ scale: 0.95 }}
                     className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none">
-                    <span className={`relative w-full aspect-square rounded-2xl overflow-hidden border-2 bg-[var(--surface-secondary)] transition-all ${selected ? "border-violet-500 shadow-lg shadow-violet-500/30" : p.tier === "pro" ? "border-amber-400/40 group-hover:border-amber-400" : p.tier === "plus" ? "border-slate-400/40 group-hover:border-slate-400" : "border-transparent group-hover:border-[var(--border)]"} group-focus-visible:ring-2 group-focus-visible:ring-violet-500`}>
+                    <span className={`relative w-full aspect-square rounded-2xl overflow-hidden border-2 bg-[var(--surface-secondary)] transition ${selected ? "border-[#0f6b4a] shadow-lg" : p.tier === "pro" ? "border-amber-400/40 group-hover:border-amber-400" : p.tier === "plus" ? "border-slate-400/40 group-hover:border-slate-400" : "border-transparent group-hover:border-[var(--border)]"} group-focus-visible:ring-2 group-focus-visible:ring-[#0f6b4a]`}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
                       <img src={p.dataUri} alt="" aria-hidden="true" className={`w-full h-full ${locked ? "opacity-80" : ""}`} width={96} height={96} />
                       {locked && (
@@ -102,7 +102,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
                         </motion.span>
                       )}
                     </span>
-                    <span className={`text-[10px] font-semibold truncate max-w-full ${selected ? "text-violet-600 dark:text-violet-300" : "text-[var(--text-muted)]"}`}>{p.label}</span>
+                    <span className={`text-[10px] font-semibold truncate max-w-full ${selected ? "text-[#0f6b4a] dark:text-[#4af5bf]" : "text-[var(--text-muted)]"}`}>{p.label}</span>
                   </motion.button>
                 );
               })}
@@ -122,9 +122,9 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
         {/* Variations of the current style */}
         <div>
           <div className="flex items-center justify-between mb-2.5">
-            <p className="text-xs font-black tracking-normal text-[var(--text-muted)] inline-flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5 text-violet-500" /> More {current.label} looks</p>
+            <p className="text-xs font-black tracking-normal text-[var(--text-muted)] inline-flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5 text-[#0f6b4a]" /> More {current.label} looks</p>
             <button type="button" onClick={() => setVariationSeeds(Array.from({ length: 8 }, randomAvatarSeed))}
-              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 cursor-pointer">
+              className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f6b4a] dark:text-[#4af5bf] cursor-pointer">
               <RefreshCw className="w-3.5 h-3.5 transition-transform duration-500 group-hover:rotate-180" /> More
             </button>
           </div>
@@ -134,7 +134,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
                 <motion.button key={v.seed} type="button" onClick={() => onChange({ ...value, seed: v.seed })} aria-label={`Use variation ${i + 1}`}
                   initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ delay: i * 0.04 }}
                   whileHover={{ y: -4, scale: 1.06 }} whileTap={{ scale: 0.94 }}
-                  className={`aspect-square rounded-2xl overflow-hidden border-2 bg-[var(--surface-secondary)] cursor-pointer ${v.seed === value.seed ? "border-violet-500" : "border-transparent hover:border-[var(--border)]"}`}>
+                  className={`aspect-square rounded-2xl overflow-hidden border-2 bg-[var(--surface-secondary)] cursor-pointer ${v.seed === value.seed ? "border-[#0f6b4a]" : "border-transparent hover:border-[var(--border)]"}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
                   <img src={v.dataUri} alt="" aria-hidden="true" className="w-full h-full" width={96} height={96} />
                 </motion.button>

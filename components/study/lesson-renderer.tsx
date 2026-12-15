@@ -254,7 +254,7 @@ import { Inline, Rich, splitCodeQ } from "./rich-text";
 import { useFocusStore } from "@/store/use-focus-store";
 import { addToRevision } from "@/lib/desk/revision";
 import { useToastStore } from "@/store/use-toast-store";
-import { Lock, ArrowLeft, ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, ListTree, BookOpenText, ChevronsLeft, ChevronsRight, ExternalLink, X as XIcon, CircleCheck, CircleX, Lightbulb, Link2, Repeat, RotateCcw, Target, TriangleAlert, Zap, Sparkles } from "lucide-react";
+import { Lock, ArrowLeft, ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, ListTree, BookOpenText, ChevronsLeft, ChevronsRight, ExternalLink, X as XIcon, CircleCheck, CircleX, Lightbulb, Link2, Repeat, RotateCcw, Target, TriangleAlert, Zap, Leaf as Sparkles } from "lucide-react";
 import type { Block, Chapter, CheckQ, Topic, BookNode } from "@/lib/study/schema";
 import { Diagram } from "@/components/study/diagram";
 import { LessonTools, type InterviewDock } from "@/components/study/lesson-tools";
@@ -920,7 +920,7 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref, href
         <p className="font-display text-2xl font-extrabold text-[var(--text-primary)]">{chapter.title}</p>
         {nav ?? <ChapterNav href={href} chapter={chapter} />}
         <div className="mt-3 flex items-center gap-2">
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-secondary)]"><div className="h-full rounded-full transition-all duration-500" style={{ width: `${((topicIdx + 1) / Math.max(1, written)) * 100}%`, background: "var(--st-accent)" }} /></div>
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-secondary)]"><div className="h-full rounded-full transition duration-500" style={{ width: `${((topicIdx + 1) / Math.max(1, written)) * 100}%`, background: "var(--st-accent)" }} /></div>
           <span className="font-num text-[11px] font-bold text-[var(--st-accent)]">Topic {topicIdx + 1}/{written}</span>
           <button type="button" onClick={() => setRailShut(true)} aria-label="Fold the outline" title="Fold the outline" className="hidden h-7 w-7 place-items-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] lg:grid"><ChevronsLeft className="h-4 w-4" /></button>
         </div>
@@ -995,7 +995,7 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref, href
         <div className="hidden min-h-0 flex-col items-center gap-2 lg:flex">
           <button type="button" onClick={() => setRailShut(false)} aria-label="Unfold the outline" title="Unfold the outline" className="grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><ChevronsRight className="h-4 w-4" /></button>
           <div className="relative flex flex-1 flex-col items-center gap-2 py-2">
-            <span aria-hidden className="absolute bottom-2 top-2 w-1 rounded-full bg-[var(--surface-secondary)]"><span className="block w-full rounded-full transition-all duration-500" style={{ height: `${((topicIdx + 1) / Math.max(1, written)) * 100}%`, background: "var(--st-accent)" }} /></span>
+            <span aria-hidden className="absolute bottom-2 top-2 w-1 rounded-full bg-[var(--surface-secondary)]"><span className="block w-full rounded-full transition duration-500" style={{ height: `${((topicIdx + 1) / Math.max(1, written)) * 100}%`, background: "var(--st-accent)" }} /></span>
             {chapter.topics.map((t, i) => (
               <button key={t.id} type="button" onClick={() => go(t.id)} aria-label={`Topic ${i + 1}: ${t.title}`} title={t.title}
                 className={`relative z-10 grid h-8 w-8 place-items-center rounded-full text-xs font-bold ${i === topicIdx ? "bg-[var(--st-accent)] text-[var(--surface)]" : i < topicIdx ? "border-2 border-[var(--st-accent)] bg-[var(--surface)] text-[var(--st-accent)]" : "border-2 border-dashed border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)]"}`}>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Loader2, CheckCircle2, XCircle, Sparkles, LogOut, IdCard, PartyPopper } from "lucide-react";
+import { Loader2, CheckCircle2, XCircle, Leaf as Sparkles, LogOut, IdCard, PartyPopper } from "lucide-react";
 import { useAuthStore, type Profile } from "@/store/use-auth-store";
 import { normalizeUsername, usernameProblem } from "@/lib/username";
 import { upcomingExamYear } from "@/lib/goals/exam-year";
@@ -26,7 +26,7 @@ const STATUSES = [
   { label: "Working professional", value: "working" },
   { label: "Full-time aspirant / dropper", value: "dropper" },
 ];
-const INPUT = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500";
+const INPUT = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]";
 const LABEL = "block text-xs font-bold text-[var(--text-secondary)] mb-1.5";
 
 /**
@@ -162,24 +162,24 @@ export function OnboardingGate() {
           {done ? (
             <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-2">
               <motion.div initial={{ rotate: -20, scale: 0.5 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 14 }}
-                className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-600 to-fuchsia-600 text-white flex items-center justify-center shadow-lg shadow-violet-500/40">
+                className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#0f6b4a] via-[#0f6b4a] to-[#067f58] text-white flex items-center justify-center shadow-lg">
                 <PartyPopper className="w-8 h-8" />
               </motion.div>
               <h2 className="mt-4 text-xl font-extrabold text-[var(--text-primary)]">You&apos;re all set, {displayName.split(" ")[0]}!</h2>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">Your student ID</p>
-              <p className="mt-1 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-500/10 text-violet-700 dark:text-violet-300 text-lg font-extrabold font-num tracking-wider"><IdCard className="w-5 h-5" /> {done}</p>
+              <p className="mt-1 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] text-lg font-extrabold font-num tracking-wider"><IdCard className="w-5 h-5" /> {done}</p>
               <p className="mt-2 text-xs text-[var(--text-muted)]">It&apos;s permanent and unique to your account — you&apos;ll find it on your profile.</p>
               <div className="mt-5 text-left rounded-2xl border border-[var(--border)] bg-[var(--surface)]/70 p-3 sm:p-4">
                 <h3 className="text-sm font-extrabold text-[var(--text-primary)]">Connect Telegram (takes a minute)</h3>
                 <p className="mt-0.5 text-xs text-[var(--text-secondary)]">Link the bot for reminders and mock alerts, join our channel and group, and verify your mobile number.</p>
                 <div className="mt-3 max-h-[42vh] overflow-y-auto pr-1"><TelegramCard /></div>
               </div>
-              <button onClick={() => setDone(null)} className="mt-6 w-full h-11 rounded-xl grad-brand text-white font-semibold shadow-md shadow-violet-500/30 cursor-pointer">Continue to my dashboard</button>
+              <button onClick={() => setDone(null)} className="mt-6 w-full h-11 rounded-xl grad-brand text-white font-semibold shadow-md cursor-pointer">Continue to my dashboard</button>
             </motion.div>
           ) : (
             <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
               <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-md shadow-violet-500/30"><Sparkles className="w-5 h-5" /></span>
+                <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white flex items-center justify-center shadow-md"><Sparkles className="w-5 h-5" /></span>
                 <div>
                   <h2 id="onb-title" className="text-lg font-extrabold text-[var(--text-primary)] leading-tight">Finish setting up your account</h2>
                   <p className="text-xs text-[var(--text-secondary)]">Just the essentials — takes 30 seconds.</p>
@@ -189,14 +189,14 @@ export function OnboardingGate() {
               <div className="mt-6 space-y-4">
                 <div>
                   <label className={LABEL} htmlFor="onb-name">Your name</label>
-                  <input id="onb-name" value={displayName} onChange={(e) => setDisplayName(e.target.value.slice(0, 60))} className={INPUT} placeholder="e.g. Aarav Sharma" autoFocus />
+                  <input id="onb-name" value={displayName} onChange={(e) => setDisplayName(e.target.value.slice(0, 60))} className={INPUT} placeholder="e.g. Aarav Sharma" aria-label="e.g. Aarav Sharma" autoFocus />
                 </div>
                 <div>
                   <label className={LABEL} htmlFor="onb-user">Username <span className="font-normal text-[var(--text-muted)]">— unique, how others see you</span></label>
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-[var(--text-muted)]">@</span>
                     <input id="onb-user" value={username} onChange={(e) => setUsername(normalizeUsername(e.target.value))} maxLength={20} autoCapitalize="none" autoCorrect="off" spellCheck={false}
-                      className={`${INPUT} pl-8 pr-9 ${name.state === "bad" ? "border-rose-500/60" : name.state === "ok" ? "border-emerald-500/60" : ""}`} placeholder="username" />
+                      className={`${INPUT} pl-8 pr-9 ${name.state === "bad" ? "border-rose-500/60" : name.state === "ok" ? "border-emerald-500/60" : ""}`} placeholder="username" aria-label="username" />
                     <span className="absolute right-3 top-1/2 -translate-y-1/2">
                       {name.state === "checking" && <Loader2 className="w-4 h-4 animate-spin text-[var(--text-muted)]" />}
                       {name.state === "ok" && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
@@ -222,12 +222,12 @@ export function OnboardingGate() {
                   <div className="relative">
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-[var(--text-muted)]">+91</span>
                     <input id="onb-phone" type="tel" inputMode="numeric" autoComplete="tel-national" value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                      className={`${INPUT} pl-12 ${phone && !phoneOk ? "border-rose-500/60" : ""}`} placeholder="10-digit mobile number" />
+                      className={`${INPUT} pl-12 ${phone && !phoneOk ? "border-rose-500/60" : ""}`} placeholder="10-digit mobile number" aria-label="10-digit mobile number" />
                   </div>
                   {phone && !phoneOk && <p className="mt-1.5 text-[11px] font-medium text-rose-500">Enter a valid 10-digit Indian mobile number, or leave it empty.</p>}
                   {phone && phoneOk && (
                     <label className="mt-2 flex items-start gap-2 text-[11px] text-[var(--text-secondary)] cursor-pointer">
-                      <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} className="mt-0.5 accent-violet-600" />
+                      <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} className="mt-0.5 accent-[#0f6b4a]" />
                       <span>RENYXERA may contact me on this number (WhatsApp/SMS) about mocks, results and updates. I can turn this off any time. See the <a href="/privacy" target="_blank" className="underline">Privacy policy</a>.</span>
                     </label>
                   )}
@@ -238,14 +238,14 @@ export function OnboardingGate() {
                     <div role="radiogroup" aria-label="GATE paper" className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {branches.map((b) => (
                         <button key={b.code} type="button" role="radio" aria-checked={branch === b.code} onClick={() => setBranch(b.code)}
-                          className={`text-left rounded-xl border px-3 py-2.5 transition-colors cursor-pointer ${branch === b.code ? "border-violet-500 bg-violet-500/10" : "border-[var(--border-subtle)] hover:border-violet-400/60"}`}>
+                          className={`text-left rounded-xl border px-3 py-2.5 transition-colors cursor-pointer ${branch === b.code ? "border-[#0f6b4a] bg-[#0f6b4a]/10" : "border-[var(--border-subtle)] hover:border-[#0f6b4a]/60"}`}>
                           <span className="block text-sm font-bold text-[var(--text-primary)]">{b.short}</span>
                           <span className="block text-[11px] text-[var(--text-muted)]">Paper {b.paper}</span>
                         </button>
                       ))}
                     </div>
                     <label className="mt-2 flex items-start gap-2 text-[11px] text-[var(--text-secondary)] cursor-pointer">
-                      <input type="checkbox" checked={branchOk} onChange={(e) => setBranchOk(e.target.checked)} className="mt-0.5 accent-violet-600" />
+                      <input type="checkbox" checked={branchOk} onChange={(e) => setBranchOk(e.target.checked)} className="mt-0.5 accent-[#0f6b4a]" />
                       <span>I understand my account is for <strong>GATE {branches.find((b) => b.code === branch)?.paper}</strong>. I can change it <strong>one time only</strong> later (Profile → Exam branch); after that it is permanent.</span>
                     </label>
                   </div>
@@ -266,7 +266,7 @@ export function OnboardingGate() {
 
               {error && <p role="alert" className="mt-4 text-xs font-semibold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-lg px-3 py-2">{error}</p>}
 
-              <button onClick={save} disabled={!canSave} className="mt-6 w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold shadow-md shadow-violet-500/30 disabled:opacity-50 cursor-pointer">
+              <button onClick={save} disabled={!canSave} className="mt-6 w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold shadow-md disabled:opacity-50 cursor-pointer">
                 {saving && <Loader2 className="w-4 h-4 animate-spin" />} Continue
               </button>
               <button onClick={signOut} className="mt-3 w-full inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">

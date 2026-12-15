@@ -85,7 +85,7 @@ export function IncompleteTests() {
                 <button
                   onClick={() => handleResume(session)}
                   disabled={busyId === session.id}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-bold tracking-normal rounded-lg transition-colors cursor-pointer"
+                  className="flex items-center gap-1 px-3 py-1.5 bg-[#0f6b4a] hover:bg-[#0f6b4a] disabled:opacity-50 text-white text-xs font-bold tracking-normal rounded-lg transition-colors cursor-pointer"
                 >
                   {busyId === session.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Play className="w-3 h-3" />}
                   Resume

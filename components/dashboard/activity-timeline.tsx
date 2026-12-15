@@ -93,7 +93,7 @@ export function ActivityTimeline({ recentSessions, bookmarks, mistakes }: Activi
   };
 
   const colorMap = {
-    exam: "bg-indigo-500/10 text-indigo-500 border-indigo-500/20",
+    exam: "bg-[#0f6b4a]/10 text-[#0f6b4a] border-[#0f6b4a]/20",
     bookmark: "bg-amber-500/10 text-amber-500 border-amber-500/20",
     mistake: "bg-rose-500/10 text-rose-500 border-rose-500/20"
   };
@@ -102,7 +102,7 @@ export function ActivityTimeline({ recentSessions, bookmarks, mistakes }: Activi
     <div data-tint="lilac" className="card-pastel p-6 shadow-sm flex flex-col h-full overflow-hidden">
       <div className="flex-none pb-4 border-b border-[var(--border-subtle)] mb-5">
         <h3 className="font-extrabold text-xs tracking-normal text-[var(--text-muted)] flex items-center gap-1.5">
-          <Activity className="w-4 h-4 text-indigo-500" />
+          <Activity className="w-4 h-4 text-[#0f6b4a]" />
           <span>Activity log timeline</span>
         </h3>
       </div>
@@ -140,7 +140,7 @@ export function ActivityTimeline({ recentSessions, bookmarks, mistakes }: Activi
                       {/* Event details block */}
                       <div className="space-y-1">
                         <div className="flex justify-between items-baseline gap-4">
-                          <span className="font-bold text-xs text-[var(--text-primary)] group-hover:text-indigo-500 transition-colors">
+                          <span className="font-bold text-xs text-[var(--text-primary)] group-hover:text-[#0f6b4a] transition-colors">
                             {item.title}
                           </span>
                           <span className="text-xs font-bold text-[var(--text-muted)] tracking-normal font-num">

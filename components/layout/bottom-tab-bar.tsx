@@ -55,7 +55,7 @@ export function BottomTabBar() {
     return () => document.removeEventListener("keydown", onKey);
   }, [more]);
 
-  const on = "text-violet-600 dark:text-violet-400";
+  const on = "text-[#0f6b4a] dark:text-[#4af5bf]";
   const tabs = [
     // Four places, Citadel Clash and More: the name shows under the active icon only, so the bar stays calm. Citadel Clash is last, with its own look.
     { label: "Home", short: "Home", href: "/", icon: LayoutDashboard, active: pathname === "/" },

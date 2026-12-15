@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import {
   Clock, AlertTriangle, TrendingUp as TrendingUpIcon, ClipboardList,
-  CheckCircle2, Bookmark, Flame, Timer, Sparkles, Target as TargetIcon,
+  CheckCircle2, Bookmark, Flame, Timer, Leaf as Sparkles, Target as TargetIcon,
 } from "lucide-react";
 
 interface MetricsStripProps {
@@ -121,7 +121,7 @@ export function MetricsStrip({
         className="card-glass rounded-2xl p-4 shadow-sm"
       >
         <div className="flex items-center gap-2 mb-3 px-0.5">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-sm shadow-indigo-500/30">
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#0f6b4a] to-[#067f58] flex items-center justify-center shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-white" />
           </div>
           <h3 className="text-xs font-black text-[var(--text-primary)] tracking-normal">Study momentum</h3>
@@ -130,9 +130,9 @@ export function MetricsStrip({
           <MiniStat icon={Clock} label="Study Hours" value={studyHours} suffix="h" href="/analytics" delay={0.05}
             accent={{ text: "text-amber-500", bg: "bg-amber-500/10", glow: "from-amber-500/20 to-transparent" }} />
           <MiniStat icon={Bookmark} label="Bookmarks" value={bookmarksCount} href="/bookmarks" delay={0.1}
-            accent={{ text: "text-indigo-500", bg: "bg-indigo-500/10", glow: "from-indigo-500/20 to-transparent" }} />
+            accent={{ text: "text-[#0f6b4a]", bg: "bg-[#0f6b4a]/10", glow: "from-[#0f6b4a]/20 to-transparent" }} />
           <MiniStat icon={Flame} label="Best Streak" value={bestStreak} suffix="d" href="/analytics" delay={0.15}
-            accent={{ text: "text-pink-500", bg: "bg-pink-500/10", glow: "from-pink-500/20 to-transparent" }} />
+            accent={{ text: "text-[#0f6b4a]", bg: "bg-[#0f6b4a]/10", glow: "from-[#0f6b4a]/20 to-transparent" }} />
           <MiniStat icon={Timer} label="Avg Time/Q" value={avgTimePerQuestion} suffix="s" href="/analytics" delay={0.2}
             accent={{ text: "text-sky-500", bg: "bg-sky-500/10", glow: "from-sky-500/20 to-transparent" }} />
         </div>

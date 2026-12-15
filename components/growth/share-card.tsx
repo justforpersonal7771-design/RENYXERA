@@ -113,7 +113,7 @@ export function ShareCard({ link, text }: { link: string; text: string }) {
 
   const field = (k: "name" | "username" | "sid", label: string) => (
     <label className="flex items-center gap-2 text-sm">
-      <input type="checkbox" checked={on[k]} onChange={(e) => setOn({ ...on, [k]: e.target.checked })} className="h-4 w-4 accent-violet-600" />
+      <input type="checkbox" checked={on[k]} onChange={(e) => setOn({ ...on, [k]: e.target.checked })} className="h-4 w-4 accent-[#0f6b4a]" />
       <span className="w-28 shrink-0 text-[var(--text-secondary)]">{label}</span>
       <input value={f[k]} readOnly tabIndex={-1} aria-readonly="true" placeholder={`Add it in your profile`} className={`min-w-0 flex-1 h-9 rounded-lg border border-[var(--border)] bg-[var(--surface-secondary)] px-3 text-sm ${on[k] ? "" : "opacity-40"}`} />
     </label>
@@ -121,7 +121,7 @@ export function ShareCard({ link, text }: { link: string; text: string }) {
 
   return (
     <div className="mt-3">
-      <button type="button" onClick={() => setOpen(!open)} className="inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-[var(--border)] text-sm font-semibold text-[var(--text-secondary)] hover:border-violet-400/60 cursor-pointer">
+      <button type="button" onClick={() => setOpen(!open)} className="inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-[var(--border)] text-sm font-semibold text-[var(--text-secondary)] hover:border-[#0f6b4a]/60 cursor-pointer">
         <UserRound className="w-4 h-4" /> Share as an image
       </button>
       {open && (
@@ -129,7 +129,7 @@ export function ShareCard({ link, text }: { link: string; text: string }) {
           <div className="min-w-0 space-y-2">
           <p className="text-xs text-[var(--text-muted)]">Optional: tick what you want to show on the card. The details come from your profile and can only be changed there. Leave all unticked for the standard RENYXERA card. Nothing is saved or uploaded.</p>
           <div className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={onAvatar} onChange={(e) => setOnAvatar(e.target.checked)} aria-label="Show avatar" className="h-4 w-4 accent-violet-600" />
+            <input type="checkbox" checked={onAvatar} onChange={(e) => setOnAvatar(e.target.checked)} aria-label="Show avatar" className="h-4 w-4 accent-[#0f6b4a]" />
             <span className="w-28 shrink-0 text-[var(--text-secondary)]">Avatar</span>
             <span className={`flex min-w-0 flex-1 items-center gap-2 ${onAvatar ? "" : "opacity-40"}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -139,7 +139,7 @@ export function ShareCard({ link, text }: { link: string; text: string }) {
           </div>
           {field("name", "Name")}{field("username", "Username")}{field("sid", "Student ID")}
           <div className="flex gap-2 pt-1">
-            <button type="button" disabled={busy} onClick={() => go("share")} className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-violet-600 text-white text-sm font-bold cursor-pointer disabled:opacity-60"><Share2 className="w-4 h-4" /> Share</button>
+            <button type="button" disabled={busy} onClick={() => go("share")} className="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-[#0f6b4a] text-white text-sm font-bold cursor-pointer disabled:opacity-60"><Share2 className="w-4 h-4" /> Share</button>
             <button type="button" disabled={busy} onClick={() => go("download")} className="inline-flex items-center gap-2 h-9 px-4 rounded-lg border border-[var(--border)] text-sm font-semibold cursor-pointer disabled:opacity-60"><Download className="w-4 h-4" /> Download</button>
           </div>
           </div>

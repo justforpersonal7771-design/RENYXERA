@@ -37,14 +37,14 @@ export default async function SubjectHub({ params }: { params: Promise<{ subject
 
   return (
     <div className="space-y-6">
-      <nav aria-label="Breadcrumb" className="text-sm"><Link href="/pyq" className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-violet-600"><ArrowLeft className="w-4 h-4" /> All GATE CS PYQs</Link></nav>
+      <nav aria-label="Breadcrumb" className="text-sm"><Link href="/pyq" className="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[#0f6b4a]"><ArrowLeft className="w-4 h-4" /> All GATE CS PYQs</Link></nav>
       <header className="flex flex-col lg:flex-row lg:items-end gap-4 justify-between">
         <div className="max-w-2xl">
-          <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">Subject analysis · {years[0]}–{years[years.length - 1]}</p>
+          <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Subject analysis · {years[0]}–{years[years.length - 1]}</p>
           <h1 className="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">{s.name}</h1>
           <p className="mt-2 text-[var(--text-secondary)]">Every GATE CS question on {s.name}, with how the marks are spread across years and topics.</p>
         </div>
-        <Link href="/setup" className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold shadow-lg shadow-violet-500/25"><Play className="w-4 h-4 fill-current" /> Practise {s.name}</Link>
+        <Link href="/setup" className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white font-bold shadow-lg"><Play className="w-4 h-4 fill-current" /> Practise {s.name}</Link>
       </header>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -92,7 +92,7 @@ export default async function SubjectHub({ params }: { params: Promise<{ subject
                   return (
                     <li key={q.question_id}>
                       <Link href={`/pyq/${p.slug}/q${q.question_no}`} className="flex gap-4 p-4 hover:bg-[var(--surface-secondary)]/50">
-                        <span className="w-20 shrink-0 text-xs font-bold text-violet-600 dark:text-violet-400">{p.shift} · Q{q.question_no}</span>
+                        <span className="w-20 shrink-0 text-xs font-bold text-[#0f6b4a] dark:text-[#4af5bf]">{p.shift} · Q{q.question_no}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-sm text-[var(--text-primary)] line-clamp-2">{plainText(q, 160) || "Question with a figure"}</span>
                           <span className="mt-1 block text-[11px] text-[var(--text-muted)]">{shortTopic(q.topic || "")} · {q.question_type} · {q.marks} mark{Number(q.marks) > 1 ? "s" : ""}</span>

@@ -42,8 +42,8 @@ export function WeeklyBenchmarkCard() {
   return (
     <section aria-label="This week compared with other learners" data-tint="sky" className="card-pastel p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="inline-flex items-center gap-2 text-sm font-extrabold text-[var(--text-primary)]"><BarChart3 className="h-4 w-4 text-violet-500" aria-hidden /> This week vs other GATE {paper} learners</h2>
-        {row.tests > 0 && <button type="button" onClick={share} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-bold text-violet-600 dark:text-violet-400 hover:bg-violet-500/10"><Share2 className="h-3.5 w-3.5" /> Share my week</button>}
+        <h2 className="inline-flex items-center gap-2 text-sm font-extrabold text-[var(--text-primary)]"><BarChart3 className="h-4 w-4 text-[#0f6b4a]" aria-hidden /> This week vs other GATE {paper} learners</h2>
+        {row.tests > 0 && <button type="button" onClick={share} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:bg-[#0f6b4a]/10"><Share2 className="h-3.5 w-3.5" /> Share my week</button>}
       </div>
       <dl className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stat("Your tests", String(row.tests), row.peer_avg_tests != null ? `Others average ${row.peer_avg_tests}` : undefined)}

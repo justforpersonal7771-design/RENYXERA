@@ -51,16 +51,16 @@ export function ExamCountdownCard() {
 
   return (
     <div data-tint="butter" className="card-pastel p-5 shadow-sm relative overflow-hidden">
-      <div className="absolute -top-8 -right-8 w-32 h-32 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-8 -right-8 w-32 h-32 bg-[#0f6b4a]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative flex items-center justify-between mb-4">
         <h3 className="font-extrabold text-xs tracking-normal text-[var(--text-muted)] flex items-center gap-1.5">
-          <CalendarClock className="w-3.5 h-3.5 text-indigo-500" />
+          <CalendarClock className="w-3.5 h-3.5 text-[#0f6b4a]" />
           GATE {targetYear} Countdown
         </h3>
         <button
           onClick={() => router.push("/setup")}
-          className="text-xs font-black tracking-normal text-indigo-500 hover:text-indigo-400 flex items-center gap-0.5 cursor-pointer"
+          className="text-xs font-black tracking-normal text-[#0f6b4a] hover:text-[#4af5bf] flex items-center gap-0.5 cursor-pointer"
         >
           Plan <ChevronRight className="w-3 h-3" />
         </button>

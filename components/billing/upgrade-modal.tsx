@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
-import { Sparkles, X } from "lucide-react";
+import { Leaf as Sparkles, X } from "lucide-react";
 import { useUpgradeModalStore } from "@/store/use-upgrade-modal-store";
 import { track } from "@/lib/growth/track";
 import { PLANS } from "@/lib/billing/plans";

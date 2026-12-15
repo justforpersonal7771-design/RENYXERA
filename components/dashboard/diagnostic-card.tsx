@@ -87,9 +87,9 @@ export function DiagnosticCard({ solved }: { solved: number }) {
   };
 
   return (
-    <section aria-label="Start here" className="grid gap-6 rounded-2xl border border-violet-500/25 bg-gradient-to-br from-indigo-500/10 via-violet-500/10 to-fuchsia-500/10 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center">
+    <section aria-label="Start here" className="grid gap-6 rounded-2xl border border-[#0f6b4a]/25 bg-gradient-to-br from-[#0f6b4a]/10 via-[#0f6b4a]/10 to-[#067f58]/10 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center">
 <div>
-      <p className="text-sm font-semibold text-violet-600 dark:text-violet-400">Start here: 2 minutes to set up</p>
+      <p className="text-sm font-semibold text-[#0f6b4a] dark:text-[#4af5bf]">Start here: 2 minutes to set up</p>
       <h2 className="mt-1 text-xl font-extrabold text-[var(--text-primary)]">Find your starting point</h2>
       <p className="mt-1 text-sm text-[var(--text-secondary)] max-w-2xl">Set a weekly goal, then take a {COUNT}-question mixed set. Your dashboard fills with your weak topics and accuracy as soon as you finish.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 max-w-2xl">
@@ -100,9 +100,9 @@ export function DiagnosticCard({ solved }: { solved: number }) {
         </div>
         <label className="block">
           <span className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">Target rank (AIR), optional</span>
-          <span className="flex items-center gap-2 h-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 focus-within:border-violet-500">
-            <Target className="h-4 w-4 text-violet-500" aria-hidden />
-            <input inputMode="numeric" value={air} onChange={(e) => setAir(e.target.value.replace(/\D/g, "").slice(0, 5))} placeholder="e.g. 500"
+          <span className="flex items-center gap-2 h-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 focus-within:border-[#0f6b4a]">
+            <Target className="h-4 w-4 text-[#0f6b4a]" aria-hidden />
+            <input inputMode="numeric" value={air} onChange={(e) => setAir(e.target.value.replace(/\D/g, "").slice(0, 5))} placeholder="e.g. 500" aria-label="e.g. 500"
               className="w-full bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]" />
           </span>
         </label>
@@ -115,7 +115,7 @@ export function DiagnosticCard({ solved }: { solved: number }) {
       <ol className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1" aria-label="What happens next">
         {NEXT.map((s, i) => (
           <li key={s.title} className="flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/70 p-4">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400"><s.icon className="h-4 w-4" aria-hidden /></span>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf]"><s.icon className="h-4 w-4" aria-hidden /></span>
             <span className="min-w-0"><span className="block text-xs font-semibold text-[var(--text-muted)]">Step {i + 1}</span><span className="block text-sm font-bold text-[var(--text-primary)]">{s.title}</span><span className="block text-xs text-[var(--text-secondary)] leading-relaxed">{s.body}</span></span>
           </li>
         ))}

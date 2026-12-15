@@ -508,3 +508,12 @@ html:has(#app-scroll[data-bare]) :is(.icon-watermarks, [data-watermarks]) { disp
 #app-scroll[data-bare="ai"] .page-shell { background: var(--surface) !important; }
 #app-scroll[data-bare="study"] .study-lesson :is([class*="rounded-full"], [class*="rounded-3xl"], [class*="rounded-2xl"], [class*="rounded-xl"], [class*="rounded-lg"], [class*="rounded-[2"], .card-pastel, .card-well, .card-band):not(.mentor-logo):not(img):not([class*="h-2"][class*="w-2"]):not([role="progressbar"]) { border-radius: 0 !important; }
 .lesson-dock :is(button, a), .lesson-float { border-radius: 0 !important; }
+
+/* Unslop treatment (15 Dec 2026): a visible focus ring everywhere keyboard focus lands (some controls remove the browser's ring), in the Forest accent, not blue. */
+:is(a, button, summary, [role="button"], [role="tab"], [role="menuitem"], [role="switch"], [tabindex]:not([tabindex="-1"])):focus-visible { outline: 2px solid var(--rx-acc, #0f6b4a) !important; outline-offset: 2px; }
+html.dark :is(a, button, summary, [role="button"], [role="tab"], [role="menuitem"], [role="switch"], [tabindex]:not([tabindex="-1"])):focus-visible { outline-color: #4af5bf !important; }
+/* the old blue ring */
+:focus-visible { outline-color: var(--rx-acc, #0f6b4a); }
+html.dark :focus-visible { outline-color: #4af5bf; }
+/* forest text on a dark surface lifts to mint so it stays readable (the old violet text classes were mapped to forest) */
+html.dark [class*="text-[#0f6b4a]"]:not([class*="dark:text-"]) { color: #4af5bf; }

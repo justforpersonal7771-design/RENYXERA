@@ -105,7 +105,7 @@ export function ExamTimer({ compact = false }: { compact?: boolean }) {
       <div
         tabIndex={0}
         aria-label={`Time remaining ${formatTime(remaining)}${paused ? ", paused" : ""}`}
-        className={`group relative h-8 sm:h-9 flex items-center gap-2 pl-2.5 sm:pl-1.5 pr-2.5 sm:pr-3 rounded-xl border backdrop-blur-md shadow-sm select-none shrink-0 transition-colors duration-500 outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60 ${tone.box} ${tone.glow}`}
+        className={`group relative h-8 sm:h-9 flex items-center gap-2 pl-2.5 sm:pl-1.5 pr-2.5 sm:pr-3 rounded-xl border backdrop-blur-md shadow-sm select-none shrink-0 transition-colors duration-500 outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]/60 ${tone.box} ${tone.glow}`}
       >
         {/* Time left drawn as a line flowing round the pill: drains clockwise, colour follows the tone. */}
         <svg aria-hidden className="pointer-events-none absolute -inset-px w-[calc(100%+2px)] h-[calc(100%+2px)] overflow-visible">
@@ -167,7 +167,7 @@ export function ExamTimer({ compact = false }: { compact?: boolean }) {
         </motion.span>
 
         {/* Hover/focus detail */}
-        <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-[11px] font-medium text-[var(--text-secondary)] shadow-xl opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200 z-50">
+        <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-2 text-[11px] font-medium text-[var(--text-secondary)] shadow-xl opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition duration-200 z-50">
           <span className="block"><span className="text-[var(--text-muted)]">Elapsed</span> <span className="font-num font-semibold text-[var(--text-primary)]">{formatTime(elapsed)}</span></span>
           <span className="block"><span className="text-[var(--text-muted)]">{paused ? "Paused" : "Ends at"}</span> {!paused && <span className="font-num font-semibold text-[var(--text-primary)]">{estFinishTime}</span>}</span>
         </span>
@@ -196,7 +196,7 @@ export function ExamTimer({ compact = false }: { compact?: boolean }) {
                 ? 'stroke-rose-500'
                 : remainingRatio <= 0.3
                   ? 'stroke-amber-500'
-                  : 'stroke-indigo-500'
+                  : 'stroke-[#0f6b4a]'
             }`}
             strokeWidth="3"
             strokeDasharray={circumference}

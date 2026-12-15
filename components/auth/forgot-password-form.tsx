@@ -42,18 +42,18 @@ export function ForgotPasswordForm({ onSwitchToLogin }: ForgotPasswordFormProps)
       }
       setSubmitted(true);
     } catch (err: any) {
-      setError(err?.message || "Something went wrong. Is Supabase set up yet?");
+      setError(err?.message || "Could not reach the sign-in service. Check your connection and try again.");
       setLoading(false);
     }
   }
 
   const BackLink = ({ children }: { children: React.ReactNode }) =>
     onSwitchToLogin ? (
-      <button type="button" onClick={onSwitchToLogin} className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+      <button type="button" onClick={onSwitchToLogin} className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">
         {children}
       </button>
     ) : (
-      <Link href="/login" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+      <Link href="/login" className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">
         {children}
       </Link>
     );
@@ -100,7 +100,7 @@ export function ForgotPasswordForm({ onSwitchToLogin }: ForgotPasswordFormProps)
             autoComplete="email"
             value={email}
             onChange={(e) => { setEmail(e.target.value); setFieldErrors((f) => ({ ...f, email: null })); }}
-            className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]"
             placeholder="you@example.com"
           />
           <FieldError message={fieldErrors.email} />
@@ -117,7 +117,7 @@ export function ForgotPasswordForm({ onSwitchToLogin }: ForgotPasswordFormProps)
         <button
           type="submit"
           disabled={loading || !captchaToken}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-sm px-4 py-2.5 transition-colors disabled:opacity-50 disabled:pointer-events-none mt-1"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f6b4a] hover:bg-[#0f6b4a] active:bg-[#0f6b4a] text-white font-bold text-sm px-4 py-2.5 transition-colors disabled:opacity-50 disabled:pointer-events-none mt-1"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           Send reset link

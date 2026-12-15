@@ -5,7 +5,7 @@
  * checked. "soon": the screen blurred behind a coming-soon card. "live": children only.
  */
 import { useState, type ReactNode } from "react";
-import { Sparkles } from "lucide-react";
+import { Leaf as Sparkles } from "lucide-react";
 import type { PreviewState } from "@/lib/preview/features";
 import type { Tier } from "@/lib/billing/plans";
 import { useEntitlements } from "@/lib/billing/use-entitlements";

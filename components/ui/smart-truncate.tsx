@@ -22,7 +22,7 @@ export function SmartTruncate({ text, className = "" }: { text: string; classNam
       onFocus={show}
       onBlur={hide}
       onClick={() => (open ? hide() : show())}
-      className={`block outline-none transition-[color] ${open ? "whitespace-normal break-words text-indigo-600 dark:text-indigo-300" : "truncate"} ${className}`}
+      className={`block outline-none transition-[color] ${open ? "whitespace-normal break-words text-[#0f6b4a] dark:text-[#4af5bf]" : "truncate"} ${className}`}
     >
       {text}
     </span>

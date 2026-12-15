@@ -41,7 +41,7 @@ export function ImageThemeAdapter({ url, altText, className, ...props }: ImageTh
     <img
       src={url}
       alt={altText}
-      className={`max-w-full h-auto max-h-[400px] border border-[var(--border)] rounded-lg object-contain transition-all shadow-sm ${profileClass} ${className || ""}`}
+      className={`max-w-full h-auto max-h-[400px] border border-[var(--border)] rounded-lg object-contain transition shadow-sm ${profileClass} ${className || ""}`}
       {...props}
     />
   );

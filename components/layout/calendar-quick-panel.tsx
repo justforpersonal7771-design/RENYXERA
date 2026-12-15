@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useToastStore } from "@/store/use-toast-store";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Calendar, Plus, Play, Check, X, Clock3, ChevronRight, ChevronLeft, Target, Sparkles } from "lucide-react";
+import { Calendar, Plus, Play, Check, X, Clock3, ChevronRight, ChevronLeft, Target, Leaf as Sparkles } from "lucide-react";
 import { useCalendarStore } from "@/store/use-calendar-store";
 import { IDBManager } from "@/lib/repository/storage/idb-manager";
 import { toLocalDateStr, formatTime12h } from "@/lib/utils";
@@ -255,7 +255,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
               >
                 <span
                   className={`absolute left-0 top-1.5 bottom-1.5 w-1 rounded-full ${
-                    e.studyType === "Revision" ? "bg-purple-500" :
+                    e.studyType === "Revision" ? "bg-[#0f6b4a]" :
                     e.studyType === "Mock Test" ? "bg-rose-500" :
                     e.studyType === "Mistakes" ? "bg-amber-500" :
                     e.studyType === "Bookmarks" ? "bg-blue-500" : "bg-[var(--rx-acc)]"
@@ -287,7 +287,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
                 </div>
                 <button
                   onClick={() => handleLaunch(e)}
-                  className="w-7 h-7 flex items-center justify-center opacity-100 sm:opacity-0 group-hover:opacity-100 bg-[var(--rx-acc)] rounded-none text-white  transition-all hover:scale-110 cursor-pointer shrink-0"
+                  className="w-7 h-7 flex items-center justify-center opacity-100 sm:opacity-0 group-hover:opacity-100 bg-[var(--rx-acc)] rounded-none text-white  transition cursor-pointer shrink-0"
                   title="Start this now"
                   aria-label={`Start ${e.title}`}
                 >
@@ -314,7 +314,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
               <input
                 ref={inputRef}
                 type="text"
-                placeholder="Task title..."
+                placeholder="Task title..." aria-label="Task title..."
                 value={quickTitle}
                 onChange={e => setQuickTitle(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter") handleQuickAdd(); if (e.key === "Escape") setIsAdding(false); }}
@@ -331,7 +331,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
                 </div>
                 <button
                   onClick={handleQuickAdd}
-                  className="px-3.5 py-1.5 bg-indigo-600 text-white text-[11px] font-semibold rounded-none  transition hover:brightness-110 cursor-pointer"
+                  className="px-3.5 py-1.5 bg-[#0f6b4a] text-white text-[11px] font-semibold rounded-none  transition hover:brightness-110 cursor-pointer"
                 >
                   Add
                 </button>

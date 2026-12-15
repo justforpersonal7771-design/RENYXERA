@@ -19,7 +19,7 @@ export default function Gate2027Changes() {
   return (
     <article className="w-full space-y-8">
       <header className="w-full">
-        <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">GATE 2027 · all branches</p>
+        <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">GATE 2027 · all branches</p>
         <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">What changed in GATE 2027, and the dates that matter</h1>
         <p className="mt-2 max-w-4xl text-[var(--text-secondary)] leading-relaxed">
           Everything below comes from the official GATE 2027 website and applies to every paper unless a branch is named. We checked it on {when} and list only what the site states —
@@ -66,8 +66,8 @@ export default function Gate2027Changes() {
               <li key={b.code} className="rounded-xl border border-[var(--border)] p-3">
                 <p className="text-sm font-extrabold text-[var(--text-primary)]">GATE {b.paper} · {b.short}</p>
                 <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold">
-                  <a href={officialSyllabusPdf(b.paper)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-violet-600 dark:text-violet-400 hover:underline"><FileText className="w-3.5 h-3.5" /> Official PDF</a>
-                  {slug && <Link href={`/${slug}`} className="inline-flex items-center gap-1 text-violet-600 dark:text-violet-400 hover:underline">Weightage <ArrowRight className="w-3.5 h-3.5" /></Link>}
+                  <a href={officialSyllabusPdf(b.paper)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#0f6b4a] dark:text-[#4af5bf] hover:underline"><FileText className="w-3.5 h-3.5" /> Official PDF</a>
+                  {slug && <Link href={`/${slug}`} className="inline-flex items-center gap-1 text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">Weightage <ArrowRight className="w-3.5 h-3.5" /></Link>}
                 </div>
               </li>
             );

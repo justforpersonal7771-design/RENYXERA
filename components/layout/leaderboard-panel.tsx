@@ -9,7 +9,7 @@ import { challengeTitle } from "@/lib/exam/weekly-challenge";
 import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
 import { ProCrown } from "@/components/brand/pro-crown";
-import { Trophy, X, ArrowUp, ArrowDown, Sparkles, Medal, Loader2, Lock } from "lucide-react";
+import { Trophy, X, ArrowUp, ArrowDown, Leaf as Sparkles, Medal, Loader2, Lock } from "lucide-react";
 import { useAuthStore } from "@/store/use-auth-store";
 import { useToastStore } from "@/store/use-toast-store";
 import { serverNow } from "@/lib/time/server-time";
@@ -266,16 +266,16 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
         <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar px-3 py-3">
           {!signedIn && tab === "practice" && scope !== "all" ? (
             <div className="py-10 text-center">
-              <Lock className="w-7 h-7 mx-auto text-violet-400" />
+              <Lock className="w-7 h-7 mx-auto text-[#4af5bf]" />
               <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">Sign in to see {scope === "subject" ? "subject" : "college"} boards</p>
               <p className="text-xs text-[var(--text-muted)]">They rank you among students in the same subject or college.</p>
             </div>
           ) : rows === null ? (
-            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-violet-500" /></div>
+            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-[#0f6b4a]" /></div>
           ) : rows.length === 0 ? (
             <p className="py-10 text-center text-sm text-[var(--text-muted)]">
               {tab === "mock" ? (mocks.length ? "No ranked attempts in this mock." : "Mock ranks appear here when the first results are published.")
-                : tab === "challenge" ? <>Nobody has taken this week&apos;s challenge yet. <Link href="/mocks#challenge" onClick={onClose} className="font-semibold text-violet-600 dark:text-violet-400">Take it</Link></>
+                : tab === "challenge" ? <>Nobody has taken this week&apos;s challenge yet. <Link href="/mocks#challenge" onClick={onClose} className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf]">Take it</Link></>
                 : scope === "college" ? "Add your college in Profile → Personal info to see classmates here."
                 : scope === "subject" ? `No marks in ${subject} this week yet — practise it to get on this board.`
                 : signedIn ? "No practice scored this week yet — take a test to get on the board." : "Sign in and take a test to join the board."}
@@ -296,7 +296,7 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
                       {r.rank}
                     </span>
                     <span className="flex-1 min-w-0 truncate text-sm text-[var(--text-primary)]">
-                      {r.display_name}{tiers[r.display_name] && <span title={tiers[r.display_name] === "pro" ? "Topper member" : "Rank member"} className="relative inline-block align-middle ml-1 w-7 h-[21px]"><ProCrown metal={tiers[r.display_name] === "pro" ? "gold" : "silver"} className="is-inline !w-7 !h-[21px]" /></span>}{r.is_me && <span className="ml-1.5 text-[10px] font-bold text-violet-600 dark:text-violet-300">You</span>}
+                      {r.display_name}{tiers[r.display_name] && <span title={tiers[r.display_name] === "pro" ? "Topper member" : "Rank member"} className="relative inline-block align-middle ml-1 w-7 h-[21px]"><ProCrown metal={tiers[r.display_name] === "pro" ? "gold" : "silver"} className="is-inline !w-7 !h-[21px]" /></span>}{r.is_me && <span className="ml-1.5 text-[10px] font-bold text-[#0f6b4a] dark:text-[#4af5bf]">You</span>}
                     </span>
                     <span className="w-10 text-right">{settled && <Movement rank={r.rank} prev={r.prev_rank} />}</span>
                     <span className="w-12 text-right font-num font-bold text-sm text-[var(--text-primary)]">{r.score}</span>
@@ -309,7 +309,7 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
 
         <div className="px-4 py-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3 text-[11px] text-[var(--text-muted)]">
           <span>{tab === "mock" ? "On-time, unflagged attempts · equal marks share a rank" : "Your display name is set on any leaderboard page"}</span>
-          {tab === "mock" && mockId && <Link href={`/mocks/results?id=${mockId}`} onClick={onClose} className="shrink-0 font-semibold text-violet-600 dark:text-violet-400">Full results</Link>}
+          {tab === "mock" && mockId && <Link href={`/mocks/results?id=${mockId}`} onClick={onClose} className="shrink-0 font-semibold text-[#0f6b4a] dark:text-[#4af5bf]">Full results</Link>}
         </div>
       </motion.section>
     </div>

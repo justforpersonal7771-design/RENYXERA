@@ -61,8 +61,8 @@ export function PersonalNotesDrawer({
               <textarea
                 value={notes}
                 onChange={(e) => onNotesChange(e.target.value)}
-                placeholder="Write your note here... (Changes are saved automatically)"
-                className="w-full flex-1 p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--text-primary)] focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none text-sm leading-relaxed"
+                placeholder="Write your note here... (Changes are saved automatically)" aria-label="Write your note here... (Changes are saved automatically)"
+                className="w-full flex-1 p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--text-primary)] focus:ring-2 focus:ring-[#0f6b4a] focus:border-transparent resize-none text-sm leading-relaxed"
               />
             </div>
 

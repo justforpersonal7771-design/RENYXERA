@@ -786,3 +786,6 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] (me) Logo leaf swap on hover fixed; Mentor hover swap; new thinking state (L-117).
 - [ ] (me) AI Mentor and Tutor full re-layout, Interview module redesign (next).
 - [ ] (owner) Check live: navbar icons, profile menu, Contents dialog, Study chapter bar, AI desk bar, thinking animation on a real reply.
+- [x] (me) Unslop treatment of the whole app: colours, glows, honest error copy, labels, focus ring (L-118). Build + smoke running.
+- [ ] (owner) Look at a few screens live in light and dark after the push (sign-in, Analytics, Tools, Mentor, Tutor).
+- [ ] (me) Other applications: owner to say which. Tools dark-mode brown panels; copy rewrite list for em-dashes.

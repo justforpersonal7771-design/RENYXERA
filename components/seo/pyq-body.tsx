@@ -70,7 +70,7 @@ export function PyqBody({ id, type, question, options, paperYearShift }: { id: s
             <CheckCircle2 className="w-4 h-4" /> Official answer: {type === "NAT" ? nat : key.c.join(", ")}
           </p>
         )}
-        <Link href={`/setup?branch=${branchOfQuestionId(id) ?? "CSE"}`} className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold shadow-lg shadow-violet-500/25">
+        <Link href={`/setup?branch=${branchOfQuestionId(id) ?? "CSE"}`} className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white font-bold shadow-lg">
           <Play className="w-4 h-4 fill-current" /> Practise the full {paperYearShift} paper
         </Link>
       </div>

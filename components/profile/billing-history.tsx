@@ -57,12 +57,12 @@ export function BillingHistoryCard() {
   return (
     <div className="space-y-5">
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-        <p className="inline-flex items-center gap-1.5 text-xs font-black tracking-normal text-violet-600 dark:text-violet-400"><Crown className="h-3.5 w-3.5" aria-hidden /> Current plan</p>
+        <p className="inline-flex items-center gap-1.5 text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]"><Crown className="h-3.5 w-3.5" aria-hidden /> Current plan</p>
         <p className="mt-1 text-2xl font-extrabold text-[var(--text-primary)]">{ent.loading ? "…" : ent.paid ? (ent.tier === "pro" ? "Topper" : "Rank") : "Start"}</p>
         <p className="text-sm text-[var(--text-secondary)]">
           {ent.paid && ent.validUntil ? `Active until ${fmtDate(ent.validUntil)} (${Math.max(0, Math.ceil((Date.parse(ent.validUntil) - serverNow()) / 86400_000))} days left). It doesn't renew automatically.` : "Papers, mocks, analytics and sync are free. Rank and Topper add more AI and premium looks."}
         </p>
-        <button type="button" onClick={() => openUpgrade("Choose your plan")} className="cursor-pointer mt-3 inline-flex h-9 items-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 text-xs font-bold text-white">{ent.paid ? "Extend or change plan" : "See plans"}</button>
+        <button type="button" onClick={() => openUpgrade("Choose your plan")} className="cursor-pointer mt-3 inline-flex h-9 items-center rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] px-4 text-xs font-bold text-white">{ent.paid ? "Extend or change plan" : "See plans"}</button>
       </section>
 
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
@@ -88,7 +88,7 @@ export function BillingHistoryCard() {
                   </span>
                 </span>
                 <span className="text-sm font-extrabold font-num text-[var(--text-primary)]">{formatPrice(p.amountPaise)}</span>
-                {p.status === "paid" && <Link href={`/receipt?id=${p.id}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-bold text-violet-600 dark:text-violet-400 hover:bg-violet-500/10"><FileText className="h-3.5 w-3.5" /> Receipt</Link>}
+                {p.status === "paid" && <Link href={`/receipt?id=${p.id}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:bg-[#0f6b4a]/10"><FileText className="h-3.5 w-3.5" /> Receipt</Link>}
                 {stale && (
                   <button type="button" disabled={busy === p.orderId} onClick={() => recheck(p.orderId!)} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-amber-500/40 px-3 text-xs font-bold text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 disabled:opacity-60 cursor-pointer">
                     {busy === p.orderId ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />} I paid — check
@@ -98,7 +98,7 @@ export function BillingHistoryCard() {
             );
           })}
         </ul>
-        <p className="mt-3 text-xs text-[var(--text-muted)]">Charged twice or something looks wrong? Email <a className="font-bold text-violet-600 dark:text-violet-400" href="mailto:renyxera@gmail.com">renyxera@gmail.com</a> with the receipt number — a failed or duplicate charge is always fixed.</p>
+        <p className="mt-3 text-xs text-[var(--text-muted)]">Charged twice or something looks wrong? Email <a className="font-bold text-[#0f6b4a] dark:text-[#4af5bf]" href="mailto:renyxera@gmail.com">renyxera@gmail.com</a> with the receipt number — a failed or duplicate charge is always fixed.</p>
       </section>
     </div>
   );

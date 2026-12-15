@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   FileText, BrainCircuit, PieChart, ClipboardList, Target, CalendarDays,
-  UserRound, ShieldCheck, Sparkles, ArrowRight,
+  UserRound, ShieldCheck, Leaf as Sparkles, ArrowRight,
 } from "lucide-react";
 
 export const metadata = {
@@ -22,13 +22,13 @@ const FEATURES = [
     icon: FileText,
     title: "Official papers & custom tests",
     body: "Attempt real previous-year GATE CSE papers in a timed, exam-like interface, or build your own tests by year, section, subject and topic.",
-    tint: "bg-indigo-500/10 text-indigo-500",
+    tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]",
   },
   {
     icon: BrainCircuit,
     title: "AI Mentor",
     body: "Get step-by-step explanations, hints, shortcuts and a revision plan generated from the questions you actually got wrong.",
-    tint: "bg-fuchsia-500/10 text-fuchsia-500",
+    tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]",
   },
   {
     icon: PieChart,
@@ -52,7 +52,7 @@ const FEATURES = [
     icon: CalendarDays,
     title: "Study planner & countdown",
     body: "Plan study, revision and mock-test sessions on a calendar with reminders, and keep your GATE exam-day countdown in view.",
-    tint: "bg-violet-500/10 text-violet-500",
+    tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]",
   },
 ];
 
@@ -73,12 +73,12 @@ export default function AboutPage() {
     <div className="pt-2 sm:pt-6 pb-6 space-y-20 sm:space-y-24">
       {/* Hero */}
       <section className="text-center max-w-6xl mx-auto">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-bold tracking-normal mb-5">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] text-xs font-bold tracking-normal mb-5">
           <Sparkles className="w-3.5 h-3.5" /> GATE CSE preparation, free to start
         </span>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-[var(--text-primary)] leading-tight lg:whitespace-nowrap">
           A new era of intelligent{" "}
-          <span className="font-serif italic font-normal tracking-normal pr-1 bg-gradient-to-r from-[#06c2fb] via-[#5b21e0] to-[#dd42fb] bg-clip-text text-transparent">
+          <span className="font-serif italic font-normal tracking-normal pr-1 bg-gradient-to-r from-[#067f58] via-[#0f6b4a] to-[#4af5bf] bg-clip-text text-transparent">
             GATE preparation
           </span>
         </h1>
@@ -90,7 +90,7 @@ export default function AboutPage() {
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-500/30 transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0f6b4a] hover:bg-[#0f6b4a] text-white font-bold shadow-lg transition-colors"
           >
             Start practising free <ArrowRight className="w-4 h-4" />
           </Link>
@@ -138,7 +138,7 @@ export default function AboutPage() {
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
           {STEPS.map((s) => (
             <div key={s.n} className="card-glass rounded-3xl p-6">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-500 via-indigo-600 to-fuchsia-500 text-white font-extrabold flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-500 via-[#0f6b4a] to-[#067f58] text-white font-extrabold flex items-center justify-center">
                 {s.n}
               </div>
               <h3 className="mt-4 text-base font-extrabold text-[var(--text-primary)]">{s.title}</h3>
@@ -151,7 +151,7 @@ export default function AboutPage() {
       {/* Accounts & Google data */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="card-glass rounded-3xl p-6 sm:p-8">
-          <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-indigo-500/10 text-indigo-500">
+          <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-[#0f6b4a]/10 text-[#0f6b4a]">
             <UserRound className="w-5 h-5" />
           </div>
           <h2 className="mt-4 text-xl font-extrabold text-[var(--text-primary)]">Your progress stays yours</h2>
@@ -174,7 +174,7 @@ export default function AboutPage() {
             Google data. We use this solely to create and sign you in to your account. We never sell
             it, never use it for advertising, and never use it to train AI models. You can revoke
             access at any time from your Google Account. Full details are in our{" "}
-            <Link href="/privacy" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            <Link href="/privacy" className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">
               Privacy Policy
             </Link>
             .
@@ -183,13 +183,13 @@ export default function AboutPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="relative overflow-hidden rounded-3xl p-8 sm:p-12 text-center grad-brand text-white shadow-[0_24px_60px_-20px_rgba(79,70,229,0.6)]">
+      <section className="relative overflow-hidden rounded-3xl p-8 sm:p-12 text-center grad-brand text-white shadow-[0_24px_60px_-20px_rgba(14,26,20,0.6)]">
         <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 w-72 h-72 rounded-full bg-cyan-300/30 blur-3xl" />
         <h2 className="relative text-2xl sm:text-3xl font-display font-extrabold">Ready to start preparing?</h2>
         <p className="relative mt-2 text-white/80">Sign in and your first test is a click away.</p>
         <Link
           href="/"
-          className="relative mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-indigo-700 font-bold hover:bg-white/90 transition-colors"
+          className="relative mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-[#0f6b4a] font-bold hover:bg-white/90 transition-colors"
         >
           Open RENYXERA <ArrowRight className="w-4 h-4" />
         </Link>

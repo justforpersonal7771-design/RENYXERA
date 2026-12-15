@@ -26,7 +26,7 @@ export function SignedOutWelcome() {
   return (
     <>
     <section aria-label="Welcome" className="card-pastel relative overflow-hidden p-5 sm:p-8" data-tint="lilac">
-      <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">
+      <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">
         {TOTAL_QUESTIONS.toLocaleString("en-IN")} official GATE questions · {PAPERS} papers · 2017–2026
       </p>
       <h2 className="mt-2 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--text-primary)]">
@@ -37,17 +37,17 @@ export function SignedOutWelcome() {
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button type="button" onClick={() => openAuth("signup")}
-          className="inline-flex h-11 items-center gap-2 rounded-xl grad-brand px-5 text-sm font-bold text-white shadow-md shadow-violet-500/30 transition hover:-translate-y-px cursor-pointer">
+          className="inline-flex h-11 items-center gap-2 rounded-xl grad-brand px-5 text-sm font-bold text-white shadow-md transition hover:-translate-y-px cursor-pointer">
           Sign in and start <ArrowRight className="h-4 w-4" />
         </button>
-        <Link href="/setup" className="inline-flex h-11 items-center gap-2 rounded-xl border border-violet-500/40 bg-[var(--surface)] px-5 text-sm font-bold text-violet-700 dark:text-violet-300 transition hover:-translate-y-px">Try a quick sample test</Link>
-        <Link href="/pyq" className="text-sm font-bold text-violet-600 dark:text-violet-400 hover:underline">Browse the official papers →</Link>
+        <Link href="/setup" className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#0f6b4a]/40 bg-[var(--surface)] px-5 text-sm font-bold text-[#0f6b4a] dark:text-[#4af5bf] transition hover:-translate-y-px">Try a quick sample test</Link>
+        <Link href="/pyq" className="text-sm font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">Browse the official papers →</Link>
       </div>
       <PromoVideo className="mt-6 max-w-3xl" />
       <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {PERKS.map((p) => (
           <li key={p.title} className="card-inset p-3.5">
-            <p.icon className="h-4 w-4 text-violet-500" aria-hidden />
+            <p.icon className="h-4 w-4 text-[#0f6b4a]" aria-hidden />
             <p className="mt-2 text-sm font-bold text-[var(--text-primary)]">{p.title}</p>
             <p className="mt-0.5 text-xs text-[var(--text-secondary)] leading-relaxed">{p.body}</p>
           </li>

@@ -5,7 +5,7 @@
  * recognisable: purple for study packs, teal for Plus and Pro. Other cards stay pastel, so this one stands out.
  */
 import type { ReactNode } from "react";
-import { BookOpen, Lock, Sparkles } from "lucide-react";
+import { BookOpen, Lock, Leaf as Sparkles } from "lucide-react";
 import { openUpgrade } from "@/store/use-upgrade-modal-store";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
 import { TIER_RANK } from "@/lib/billing/plans";

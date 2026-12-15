@@ -41,7 +41,7 @@ export function ExamSubmitDialog({ isOpen, onConfirm, onCancel, stats }: ExamSub
 
   const tiles = [
     { label: "Answered", value: stats.answered, icon: CheckCircle2, cls: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
-    { label: "Marked + answered", value: stats.markedAndAnswered, icon: Flag, cls: "text-violet-600 dark:text-violet-300 bg-violet-500/10 border-violet-500/20" },
+    { label: "Marked + answered", value: stats.markedAndAnswered, icon: Flag, cls: "text-[#0f6b4a] dark:text-[#4af5bf] bg-[#0f6b4a]/10 border-[#0f6b4a]/20" },
     { label: "Marked only", value: stats.marked, icon: Flag, cls: "text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20" },
     { label: "Not answered", value: stats.notAnswered, icon: XCircle, cls: "text-rose-600 dark:text-rose-400 bg-rose-500/10 border-rose-500/20" },
     { label: "Not visited", value: stats.notVisited, icon: CircleDashed, cls: "text-[var(--text-secondary)] bg-[var(--surface-secondary)] border-[var(--border)]" },

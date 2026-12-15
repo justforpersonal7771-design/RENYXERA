@@ -19,7 +19,7 @@ import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
 import { MathJaxContext } from "better-react-mathjax";
 import {
   Loader2, RefreshCw, Archive, Search, ChevronLeft, ChevronRight,
-  StickyNote, AlertTriangle, Star, CheckSquare, Zap, BarChart2, Sparkles, X, Bookmark, Target
+  StickyNote, AlertTriangle, Star, CheckSquare, Zap, BarChart2, Leaf as Sparkles, X, Bookmark, Target
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { FullscreenToggle } from "@/components/ui/fullscreen-toggle";
@@ -271,7 +271,7 @@ export default function MistakesPage() {
   if (!isInitialized) {
     return (
       <div className="p-12 flex justify-center h-full items-center bg-[var(--background)]" data-fill-height>
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#0f6b4a]" />
       </div>
     );
   }
@@ -292,7 +292,7 @@ export default function MistakesPage() {
       <div className="flex-1 min-h-0 w-full flex flex-col md:flex-row gap-4 relative">
 
         {/* Sidebar merged into a single card */}
-        <div className={`${mobileDetail ? "hidden md:flex" : "flex"} flex-col card-glass rounded-2xl overflow-hidden transition-all duration-300 shrink-0 md:h-full ${isSidebarCollapsed ? "w-0 opacity-0 pointer-events-none" : "w-full md:w-80 opacity-100"}`}>
+        <div className={`${mobileDetail ? "hidden md:flex" : "flex"} flex-col card-glass rounded-2xl overflow-hidden transition duration-300 shrink-0 md:h-full ${isSidebarCollapsed ? "w-0 opacity-0 pointer-events-none" : "w-full md:w-80 opacity-100"}`}>
           <div className="p-4 space-y-3 flex flex-col shrink-0 border-b border-[var(--border-subtle)] bg-[var(--surface-secondary)]/10">
             <div className="flex justify-between items-center">
               <h2 className="font-extrabold text-lg text-[var(--text-primary)]">Mistakes bank</h2>
@@ -329,7 +329,7 @@ export default function MistakesPage() {
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--text-muted)]" />
               <input
                 type="text"
-                placeholder="Search..."
+                placeholder="Search..." aria-label="Search..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-8 pr-3 py-1.5 text-xs border border-[var(--border-subtle)] rounded-lg bg-[var(--surface-secondary)] text-[var(--text-primary)] search-input"
@@ -373,9 +373,9 @@ export default function MistakesPage() {
                       key={m.questionId}>
                       <button
                         onClick={() => { setActiveMistake(m.questionId); setMobileDetail(true); }}
-                        className={`w-full text-left px-4 py-2.5 hover:bg-[var(--surface-elevated)] transition-all duration-200 border-l-4 ${isCurrent
-                            ? 'bg-indigo-50/50 dark:bg-indigo-900/10 border-indigo-500'
-                            : 'border-transparent hover:border-indigo-500/30'
+                        className={`w-full text-left px-4 py-2.5 hover:bg-[var(--surface-elevated)] transition duration-200 border-l-4 ${isCurrent
+                            ? 'bg-[#0f6b4a]/50 dark:bg-[#0f6b4a]/10 border-[#0f6b4a]'
+                            : 'border-transparent hover:border-[#0f6b4a]/30'
                           }`}
                       >
                         <div className="flex justify-between items-center gap-2">
@@ -390,7 +390,7 @@ export default function MistakesPage() {
                         <span className="text-[10px] text-[var(--text-secondary)] flex items-center gap-1 truncate font-medium mt-0.5">
                           {m.sourceGoalTag && (
                             <Target
-                              className="w-2.5 h-2.5 text-indigo-500 shrink-0"
+                              className="w-2.5 h-2.5 text-[#0f6b4a] shrink-0"
                               aria-label={`From a Focus Target ${m.sourceGoalTag.targetPercent}% goal test`}
                             />
                           )}
@@ -454,7 +454,7 @@ export default function MistakesPage() {
 
                   <button
                     onClick={() => router.push(`/ai-tutor?qid=${activeMistake}`)}
-                    className="p-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition cursor-pointer flex items-center justify-center shrink-0"
+                    className="p-2 bg-[#0f6b4a] text-white rounded-lg hover:bg-[#0f6b4a] transition cursor-pointer flex items-center justify-center shrink-0"
                     title="Explain with AI Tutor"
                   >
                     <Sparkles className="w-4 h-4" />
@@ -528,7 +528,7 @@ export default function MistakesPage() {
 
                           let borderClass = "border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-secondary)] cursor-pointer";
                           if (isSelected) {
-                            borderClass = "border-indigo-500 bg-indigo-50/15 dark:bg-indigo-900/10 ring-1 ring-indigo-500 cursor-pointer";
+                            borderClass = "border-[#0f6b4a] bg-[#0f6b4a]/15 dark:bg-[#0f6b4a]/10 ring-1 ring-[#0f6b4a] cursor-pointer";
                           } else if (wasIncorrect) {
                             borderClass = "border-rose-500/60 border-dashed bg-rose-500/5 cursor-pointer";
                           }
@@ -563,10 +563,10 @@ export default function MistakesPage() {
                         <div className="flex flex-col sm:flex-row gap-4 items-center">
                           <input
                             type="text"
-                            placeholder="Enter Numerical Answer"
+                            placeholder="Enter Numerical Answer" aria-label="Enter Numerical Answer"
                             value={userNatValue}
                             onChange={(e) => setUserNatValue(e.target.value)}
-                            className="flex-1 w-full bg-[var(--surface)] border border-[var(--border)] px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-semibold font-num"
+                            className="flex-1 w-full bg-[var(--surface)] border border-[var(--border)] px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0f6b4a] text-sm font-semibold font-num"
                           />
                           {activeEntry.natValue && (
                             <div className="bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 px-3.5 py-3 rounded-xl text-xs font-bold shrink-0 font-num">
@@ -595,7 +595,7 @@ export default function MistakesPage() {
                     </div>
                     <div className="bg-[var(--surface)] border border-[var(--border-subtle)] px-3 py-1.5 rounded-xl text-center min-w-[80px]">
                       <span className="block text-[8px] font-black tracking-normal text-[var(--text-muted)]">Mastery</span>
-                      <span className="text-xs font-black text-indigo-500 font-num">{activeEntry.mastery || 0}%</span>
+                      <span className="text-xs font-black text-[#0f6b4a] font-num">{activeEntry.mastery || 0}%</span>
                     </div>
                   </div>
 
@@ -621,7 +621,7 @@ export default function MistakesPage() {
                     <motion.button
                       whileTap={{ scale: 0.96 }}
                       onClick={handleValidateAnswer}
-                      className="px-6 py-2.5 text-xs font-black tracking-normal bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl transition shadow-md shadow-indigo-600/10 cursor-pointer"
+                      className="px-6 py-2.5 text-xs font-black tracking-normal bg-[#0f6b4a] hover:bg-[#0f6b4a] text-white rounded-xl transition shadow-md cursor-pointer"
                     >
                       Validate Answer
                     </motion.button>
@@ -696,7 +696,7 @@ export default function MistakesPage() {
                   await updateMistakeNotes(activeMistake, notes);
                 }}
                 placeholder="Write your note here... (Changes are saved automatically)"
-                className="w-full flex-1 p-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)]/50 text-[var(--text-primary)] focus:ring-1 focus:ring-indigo-500 focus:outline-none resize-none text-xs font-semibold leading-relaxed"
+                className="w-full flex-1 p-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)]/50 text-[var(--text-primary)] focus:ring-1 focus:ring-[#0f6b4a] focus:outline-none resize-none text-xs font-semibold leading-relaxed"
               />
             </div>
 

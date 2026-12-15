@@ -56,7 +56,7 @@ export function PaidScreen({ feature, perk, children }: { feature: string; perk:
     <div data-fill-height="always" className="relative w-full h-full overflow-hidden">
       <div className="absolute inset-0 flex items-center justify-center p-4">
         <div className="w-full max-w-2xl rounded-3xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md p-6 sm:p-8 popover-surface text-center">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 text-xs font-black tracking-normal"><Lock className="w-3.5 h-3.5" /> Members only</span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] text-xs font-black tracking-normal"><Lock className="w-3.5 h-3.5" /> Members only</span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">{feature} is part of Rank &amp; Topper</h2>
           <p className="mt-2 text-sm text-[var(--text-secondary)]">{perk}</p>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
@@ -72,7 +72,7 @@ export function PaidScreen({ feature, perk, children }: { feature: string; perk:
               </div>
             ))}
           </div>
-          <button type="button" onClick={() => openUpgrade("Choose your plan")} className="cursor-pointer mt-6 inline-flex h-11 items-center justify-center rounded-xl px-6 grad-brand text-white font-bold shadow-lg shadow-violet-500/30">See plans</button>
+          <button type="button" onClick={() => openUpgrade("Choose your plan")} className="cursor-pointer mt-6 inline-flex h-11 items-center justify-center rounded-xl px-6 grad-brand text-white font-bold shadow-lg">See plans</button>
         </div>
       </div>
     </div>

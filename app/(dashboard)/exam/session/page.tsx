@@ -209,7 +209,7 @@ export default function ExamSessionPage() {
           </p>
           <button 
             onClick={() => router.push("/")}
-            className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold transition shadow-sm text-sm"
+            className="px-6 py-2.5 bg-[#0f6b4a] hover:bg-[#0f6b4a] text-white rounded-lg font-bold transition shadow-sm text-sm"
           >
              Go to Home
           </button>
@@ -384,7 +384,7 @@ export default function ExamSessionPage() {
                  )}
                  {currentQuestion && (
                     <span title={isGradedPaper ? "Graded: stored and ranked; integrity rules apply" : "Practice: for learning; integrity rules still apply"}
-                      className={`hidden lg:inline-flex shrink-0 px-2 py-1 rounded-md text-xs font-black tracking-normal border ${isGradedPaper ? "bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/30" : "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30"}`}>
+                      className={`hidden lg:inline-flex shrink-0 px-2 py-1 rounded-md text-xs font-black tracking-normal border ${isGradedPaper ? "bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] border-[#0f6b4a]/30" : "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30"}`}>
                       {isGradedPaper ? "Graded" : "Practice"}
                     </span>
                  )}
@@ -394,7 +394,7 @@ export default function ExamSessionPage() {
                  {currentQuestion && (
                     <div className="hidden md:flex items-center gap-1.5 min-w-0 text-xs font-black tracking-normal">
                       <div className="flex items-center rounded-md border border-[var(--border)] overflow-hidden shrink-0 divide-x divide-[var(--border)] shadow-sm">
-                        <span className="bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-400 px-2 py-1">
+                        <span className="bg-[#0f6b4a]/10 text-[#0f6b4a] dark:bg-[#0f6b4a]/40 dark:text-[#4af5bf] px-2 py-1">
                           {currentQuestion.question_type}
                         </span>
                         <span className="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 px-2 py-1 font-num normal-case">
@@ -442,7 +442,7 @@ export default function ExamSessionPage() {
                      className="btn-soft btn-icon hidden sm:inline-flex"
                      title="Bookmark Question" aria-label="Bookmark question"
                    >
-                     {isCurrentBookmarked ? <BookmarkCheck className="w-4 h-4 text-indigo-500" /> : <Bookmark className="w-4 h-4" />}
+                     {isCurrentBookmarked ? <BookmarkCheck className="w-4 h-4 text-[#0f6b4a]" /> : <Bookmark className="w-4 h-4" />}
                    </button>
 
                    <button
@@ -485,7 +485,7 @@ export default function ExamSessionPage() {
           {/* Progress: answered share of the whole test, animated */}
           <div className="relative h-[3px] w-full bg-[var(--border)]/60 overflow-hidden" role="progressbar" aria-label="Questions answered" aria-valuenow={stats.answered + stats.markedAndAnswered} aria-valuemax={stats.total}>
             <motion.div
-              className="absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-500"
+              className="absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-400 via-cyan-400 to-[#067f58]"
               animate={{ width: `${stats.total ? ((stats.answered + stats.markedAndAnswered) / stats.total) * 100 : 0}%` }}
               transition={{ type: "spring", stiffness: 120, damping: 20 }}
             />
@@ -619,7 +619,7 @@ export default function ExamSessionPage() {
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                         <span className="font-num">{stats.answered + stats.markedAndAnswered}/{stats.total}</span> answered
                       </span>
-                      <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300">
+                      <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf]">
                         <Flag className="w-3 h-3" />
                         <span className="font-num">{stats.marked + stats.markedAndAnswered}</span> marked
                       </span>
@@ -707,7 +707,7 @@ export default function ExamSessionPage() {
                         className="p-1.5 rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors cursor-pointer"
                         title="Bookmark Question"
                       >
-                        {isCurrentBookmarked ? <BookmarkCheck className="w-4 h-4 text-indigo-500" /> : <Bookmark className="w-4 h-4" />}
+                        {isCurrentBookmarked ? <BookmarkCheck className="w-4 h-4 text-[#0f6b4a]" /> : <Bookmark className="w-4 h-4" />}
                       </button>
                       <button
                         onClick={() => setShowMobilePalette(false)}
@@ -767,7 +767,7 @@ export default function ExamSessionPage() {
                 <button onClick={() => { setLastPrompt(false); void goToQuestion(0); }}
                   className="h-11 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-sm font-semibold text-[var(--text-primary)] cursor-pointer">Keep going</button>
                 <button onClick={() => { setLastPrompt(false); setShowSubmitModal(true); }}
-                  className="h-11 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-sm font-bold text-white cursor-pointer">Submit test</button>
+                  className="h-11 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-sm font-bold text-white cursor-pointer">Submit test</button>
               </div>
             </motion.div>
           </motion.div>

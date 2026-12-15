@@ -82,16 +82,16 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Your paper">
           {BRANCHES.filter((x) => byBranch[x.code]).map((x) => (
             <button key={x.code} type="button" role="radio" aria-checked={x.code === code} onClick={() => setCode(x.code)}
-              className={`h-9 rounded-full border px-4 text-sm font-bold cursor-pointer ${x.code === code ? "border-violet-600 bg-violet-600 text-white" : "border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]"}`}>GATE {x.paper}</button>
+              className={`h-9 rounded-full border px-4 text-sm font-bold cursor-pointer ${x.code === code ? "border-[#0f6b4a] bg-[#0f6b4a] text-white" : "border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]"}`}>GATE {x.paper}</button>
           ))}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <label className="block"><span className="text-sm font-bold text-[var(--text-secondary)]">Exam date <span className="font-normal text-[var(--text-muted)]">(set from your target year)</span></span>
             <div className="mt-2"><DatePicker value={examDate} onChange={setExamDate} /></div></label>
           <label className="block"><span className="text-sm font-bold text-[var(--text-secondary)]">Hours a day: <b className="font-num">{hours}</b></span>
-            <input type="range" min={1} max={12} value={hours} onChange={(e) => setHours(Number(e.target.value))} className="mt-4 w-full accent-violet-600" /></label>
+            <input type="range" min={1} max={12} value={hours} onChange={(e) => setHours(Number(e.target.value))} className="mt-4 w-full accent-[#0f6b4a]" /></label>
           <label className="block"><span className="text-sm font-bold text-[var(--text-secondary)]">Study days a week: <b className="font-num">{days}</b></span>
-            <input type="range" min={3} max={7} value={days} onChange={(e) => setDays(Number(e.target.value))} className="mt-4 w-full accent-violet-600" /></label>
+            <input type="range" min={3} max={7} value={days} onChange={(e) => setDays(Number(e.target.value))} className="mt-4 w-full accent-[#0f6b4a]" /></label>
         </div>
         <div>
           <p className="text-sm font-bold text-[var(--text-secondary)]">Tap a section to mark it <span className="text-rose-600 dark:text-rose-400">weak</span> (more time) or <span className="text-emerald-600 dark:text-emerald-400">strong</span> (less time)</p>
@@ -118,7 +118,7 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
               <span className="min-w-0 flex-1 truncate text-sm text-[var(--text-primary)]" title={s.title}>{s.title}</span>
               <input type="number" min={0} max={400} inputMode="numeric" aria-label={`Hours for ${s.title}`} value={fixed[s.title] ?? ""} placeholder="auto"
                 onChange={(e) => setFixed((f) => { const n = { ...f }; if (e.target.value === "") delete n[s.title]; else n[s.title] = Math.max(0, Math.min(400, Number(e.target.value))); return n; })}
-                className="h-9 w-16 shrink-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 text-right text-sm font-num text-[var(--text-primary)] outline-none focus:border-violet-500" />
+                className="h-9 w-16 shrink-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 text-right text-sm font-num text-[var(--text-primary)] outline-none focus:border-[#0f6b4a]" />
               <span className="shrink-0 text-xs text-[var(--text-muted)]">h</span>
             </li>
           ))}
@@ -127,8 +127,8 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {([[CalendarDays, "Days left", plan.daysLeft], [Target, "Weeks", plan.weeks], [Clock, "Study hours", plan.total], [Play, "Mock weeks", plan.mockWeeks]] as const).map(([Icon, k, v], i) => (
-          <motion.div key={k} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} className="rounded-2xl bg-gradient-to-br from-violet-500/10 to-fuchsia-500/5 border border-violet-500/20 p-4">
-            <Icon className="w-4 h-4 text-violet-500" />
+          <motion.div key={k} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} className="rounded-2xl bg-gradient-to-br from-[#0f6b4a]/10 to-[#067f58]/5 border border-[#0f6b4a]/20 p-4">
+            <Icon className="w-4 h-4 text-[#0f6b4a]" />
             <p className="mt-1 text-xs font-black tracking-normal text-[var(--text-muted)]">{k}</p>
             <p className="text-2xl font-extrabold font-num text-[var(--text-primary)]">{Number(v).toLocaleString("en-IN")}</p>
           </motion.div>
@@ -138,9 +138,9 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
       <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
         <h2 className="font-extrabold text-[var(--text-primary)]">Your plan in three phases</h2>
         <div className="mt-3 flex h-9 w-full overflow-hidden rounded-xl text-[11px] font-bold text-white" aria-hidden>
-          <span className="chart-grow-x flex items-center justify-center bg-gradient-to-r from-indigo-600 to-violet-600 min-w-0 truncate px-1" style={{ width: `${(plan.learnWeeks / plan.weeks) * 100}%` }}>Learn · {plan.learnWeeks}w</span>
+          <span className="chart-grow-x flex items-center justify-center bg-gradient-to-r from-[#0f6b4a] to-[#067f58] min-w-0 truncate px-1" style={{ width: `${(plan.learnWeeks / plan.weeks) * 100}%` }}>Learn · {plan.learnWeeks}w</span>
           <span className="chart-grow-x flex items-center justify-center bg-gradient-to-r from-amber-500 to-orange-500 min-w-0 truncate px-1" style={{ width: `${(plan.revWeeks / plan.weeks) * 100}%`, animationDelay: "120ms" }}>Revise · {plan.revWeeks}w</span>
-          <span className="chart-grow-x flex items-center justify-center bg-gradient-to-r from-fuchsia-600 to-rose-500 min-w-0 truncate px-1 flex-1" style={{ animationDelay: "240ms" }}>Mocks · {plan.mockWeeks}w</span>
+          <span className="chart-grow-x flex items-center justify-center bg-gradient-to-r from-[#0f6b4a] to-rose-500 min-w-0 truncate px-1 flex-1" style={{ animationDelay: "240ms" }}>Mocks · {plan.mockWeeks}w</span>
         </div>
         <ol className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
           <li className="rounded-xl bg-[var(--surface-secondary)]/60 p-3"><b className="text-[var(--text-primary)]">1 · Learn &amp; practise</b><br /><span className="text-[var(--text-secondary)]">Weeks 1–{plan.learnWeeks}: cover each section, then its PYQs.</span></li>
@@ -158,7 +158,7 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
               return (
                 <li key={s.title} className="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-3 text-sm">
                   <span className="min-w-0"><span className="block truncate text-[var(--text-primary)]">{s.title}</span>
-                    <span className="block h-1.5 mt-1 rounded-full bg-[var(--surface-secondary)] overflow-hidden"><span className="block h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500" style={{ width: `${(s.hours / max) * 100}%` }} /></span></span>
+                    <span className="block h-1.5 mt-1 rounded-full bg-[var(--surface-secondary)] overflow-hidden"><span className="block h-full rounded-full bg-gradient-to-r from-[#0f6b4a] to-[#067f58]" style={{ width: `${(s.hours / max) * 100}%` }} /></span></span>
                   <span className="text-right font-num font-bold text-[var(--text-primary)]">{s.hours} h</span>
                 </li>
               );
@@ -169,25 +169,25 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
           <h2 className="font-extrabold text-[var(--text-primary)] mb-3">Week by week</h2>
           <ol className="space-y-1.5 max-h-[420px] overflow-y-auto custom-scrollbar pr-1">
             {plan.schedule.map((w) => (
-              <li key={w.week} className="flex gap-3 text-sm"><span className="w-16 shrink-0 font-num font-bold text-violet-600 dark:text-violet-400">Week {w.week}</span><span className="text-[var(--text-secondary)]">{w.items.join(" · ")}</span></li>
+              <li key={w.week} className="flex gap-3 text-sm"><span className="w-16 shrink-0 font-num font-bold text-[#0f6b4a] dark:text-[#4af5bf]">Week {w.week}</span><span className="text-[var(--text-secondary)]">{w.items.join(" · ")}</span></li>
             ))}
             <li className="flex gap-3 text-sm"><span className="w-16 shrink-0 font-num font-bold text-amber-600">Then</span><span className="text-[var(--text-secondary)]">{plan.revWeeks} week{plan.revWeeks > 1 ? "s" : ""} revision · {plan.mockWeeks} week{plan.mockWeeks > 1 ? "s" : ""} mocks</span></li>
           </ol>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-violet-500/30 bg-gradient-to-br from-indigo-500/10 via-violet-500/10 to-fuchsia-500/10 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#0f6b4a]/30 bg-gradient-to-br from-[#0f6b4a]/10 via-[#0f6b4a]/10 to-[#067f58]/10 p-5 sm:p-6">
         <div className="min-w-0">
-          <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">Rank &amp; Topper</p>
+          <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Rank &amp; Topper</p>
           <h2 className="mt-1 font-extrabold text-[var(--text-primary)]">Put this plan in your calendar automatically</h2>
           <p className="mt-1 max-w-xl text-sm text-[var(--text-secondary)]">We&apos;ll ask how you want it first: start date, study days, daily hours and start time. Then every block goes into your Study Planner so you can tick it off and track it.</p>
         </div>
-        <button type="button" onClick={() => setScheduling(true)} className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 text-sm font-bold text-white shadow-lg shadow-violet-500/25 cursor-pointer">Add to my Study Planner</button>
+        <button type="button" onClick={() => setScheduling(true)} className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] px-5 text-sm font-bold text-white shadow-lg cursor-pointer">Add to my Study Planner</button>
       </div>
       <ScheduleModal open={scheduling} onClose={() => setScheduling(false)} sections={sections} marks={marks} fixedHours={fixed} examDate={examDate} hoursPerDay={hours} daysPerWeek={days} branchLabel={`GATE ${BRANCHES.find((x) => x.code === code)?.paper ?? ""}`} />
 
       <div className="flex flex-col sm:flex-row gap-3">
-        <Link href="/" className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold shadow-lg shadow-violet-500/25">Track this plan in RENYXERA — free</Link>
+        <Link href="/" className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white font-bold shadow-lg">Track this plan in RENYXERA — free</Link>
         <Link href={syllabusHref(code)} className="inline-flex items-center justify-center h-11 px-5 rounded-xl border border-[var(--border)] font-semibold text-[var(--text-primary)]">See the syllabus with weightage</Link>
       </div>
     </div>

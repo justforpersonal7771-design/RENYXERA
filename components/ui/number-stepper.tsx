@@ -86,7 +86,7 @@ export function NumberStepper({
   const shown = decimals > 0 ? value.toFixed(decimals) : String(value);
 
   const btn =
-    "relative z-10 flex items-center justify-center w-9 shrink-0 rounded-none text-[var(--text-secondary)] transition-all duration-200 cursor-pointer " +
+    "relative z-10 flex items-center justify-center w-9 shrink-0 rounded-none text-[var(--text-secondary)] transition duration-200 cursor-pointer " +
     "hover:text-[var(--rx-bg)] hover:bg-[var(--rx-ink)] " +
     "active:scale-90 data-[limit]:opacity-35 data-[limit]:hover:bg-none data-[limit]:hover:text-[var(--text-secondary)] data-[limit]:hover:shadow-none select-none";
 

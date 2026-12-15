@@ -54,11 +54,11 @@ export function NatInput({ value, onChange }: NatInputProps) {
       <input
         id="nat-input"
         type="text"
-        placeholder="e.g. 1.25"
+        placeholder="e.g. 1.25" aria-label="e.g. 1.25"
         autoComplete="off"
         value={localValue}
         onChange={handleChange}
-        className="w-full sm:max-w-[200px] text-base px-3 py-2 border border-[var(--border-subtle)] rounded-lg focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none bg-[var(--surface-secondary)] text-[var(--text-primary)] transition-all font-mono shadow-inner placeholder:text-[var(--text-muted)] shrink-0"
+        className="w-full sm:max-w-[200px] text-base px-3 py-2 border border-[var(--border-subtle)] rounded-lg focus:border-[#0f6b4a] focus:ring-1 focus:ring-[#0f6b4a] focus:outline-none bg-[var(--surface-secondary)] text-[var(--text-primary)] transition font-mono shadow-inner placeholder:text-[var(--text-muted)] shrink-0"
       />
     </div>
   );

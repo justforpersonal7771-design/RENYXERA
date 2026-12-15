@@ -68,7 +68,7 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
       }
       setSubmitted(true);
     } catch (err: any) {
-      setError(err?.message || "Something went wrong while configuring sign-up. Is Supabase set up yet?");
+      setError(err?.message || "Could not reach the sign-up service. Check your connection and try again.");
       setLoading(false);
     }
   }
@@ -83,11 +83,11 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
           Click it to finish creating your account.
         </p>
         {onSwitchToLogin ? (
-          <button type="button" onClick={onSwitchToLogin} className="inline-block mt-5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+          <button type="button" onClick={onSwitchToLogin} className="inline-block mt-5 text-sm font-semibold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">
             Back to sign in
           </button>
         ) : (
-          <Link href="/login" className="inline-block mt-5 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+          <Link href="/login" className="inline-block mt-5 text-sm font-semibold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">
             Back to sign in
           </Link>
         )}
@@ -97,7 +97,7 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
 
   return (
     <div>
-      <h1 className="text-xl font-display font-bold text-[var(--text-primary)] mb-1">Create your <span className="font-serif italic font-normal text-[1.15em] bg-gradient-to-r from-[#06c2fb] via-[#5b21e0] to-[#dd42fb] bg-clip-text text-transparent pr-0.5">account</span></h1>
+      <h1 className="text-xl font-display font-bold text-[var(--text-primary)] mb-1">Create your <span className="font-serif italic font-normal text-[1.15em] bg-gradient-to-r from-[#067f58] via-[#0f6b4a] to-[#4af5bf] bg-clip-text text-transparent pr-0.5">account</span></h1>
       <p className="text-sm text-[var(--text-secondary)] mb-6">Free forever, on the free plan — upgrade only if you want to.</p>
 
       <div onClickCapture={(e) => { if (!agreed) { e.preventDefault(); e.stopPropagation(); setError("Please tick the box to agree to the Terms of Service and Privacy Policy first."); setNudge(true); window.setTimeout(() => setNudge(false), 1400); } }}>
@@ -122,7 +122,7 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
             autoComplete="email"
             value={email}
             onChange={(e) => { setEmail(e.target.value); setFieldErrors((f) => ({ ...f, email: null })); }}
-            className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+            className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]"
             placeholder="you@example.com"
           />
           <FieldError message={fieldErrors.email} />
@@ -141,7 +141,7 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
               autoComplete="new-password"
               value={password}
               onChange={(e) => { setPassword(e.target.value); setFieldErrors((f) => ({ ...f, password: null })); }}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]"
               placeholder="At least 8 characters"
             />
             <button
@@ -173,14 +173,14 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
           </p>
         )}
 
-          <label className={`flex items-start gap-2 rounded-lg text-xs text-[var(--text-secondary)] cursor-pointer transition-shadow ${nudge ? "bg-violet-500/15 p-1.5 -m-1.5 animate-[pulse_0.8s_ease-in-out_3]" : ""}`}>
-            <input type="checkbox" checked={agreed} onChange={(e) => { setAgreed(e.target.checked); setError(null); }} className="mt-0.5 accent-indigo-600" />
-            <span>I agree to the <a href="/terms" target="_blank" className="font-semibold text-indigo-600 dark:text-indigo-400 underline">Terms of Service</a> and <a href="/privacy" target="_blank" className="font-semibold text-indigo-600 dark:text-indigo-400 underline">Privacy policy</a>.</span>
+          <label className={`flex items-start gap-2 rounded-lg text-xs text-[var(--text-secondary)] cursor-pointer transition-shadow ${nudge ? "bg-[#0f6b4a]/15 p-1.5 -m-1.5 animate-[pulse_0.8s_ease-in-out_3]" : ""}`}>
+            <input type="checkbox" checked={agreed} onChange={(e) => { setAgreed(e.target.checked); setError(null); }} className="mt-0.5 accent-[#0f6b4a]" />
+            <span>I agree to the <a href="/terms" target="_blank" className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf] underline">Terms of Service</a> and <a href="/privacy" target="_blank" className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf] underline">Privacy policy</a>.</span>
           </label>
         <button
           type="submit"
           disabled={loading || !captchaToken || !agreed}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold text-sm px-4 py-2.5 transition-colors disabled:opacity-50 disabled:pointer-events-none mt-1"
+          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f6b4a] hover:bg-[#0f6b4a] active:bg-[#0f6b4a] text-white font-bold text-sm px-4 py-2.5 transition-colors disabled:opacity-50 disabled:pointer-events-none mt-1"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           Create account
@@ -190,11 +190,11 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
       <p className="text-center text-sm text-[var(--text-secondary)] mt-6">
         Already have an account?{" "}
         {onSwitchToLogin ? (
-          <button type="button" onClick={onSwitchToLogin} className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+          <button type="button" onClick={onSwitchToLogin} className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">
             Sign in
           </button>
         ) : (
-          <Link href="/login" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+          <Link href="/login" className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">
             Sign in
           </Link>
         )}

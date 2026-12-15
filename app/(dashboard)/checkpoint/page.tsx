@@ -155,7 +155,7 @@ function CheckpointHub() {
           <label className="relative block w-full sm:w-72">
             <span className="sr-only">Search topics</span>
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search topics" className="h-11 w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] pl-9 pr-3 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--text-secondary)]" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search topics" aria-label="Search topics" className="h-11 w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] pl-9 pr-3 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--text-secondary)]" />
           </label>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">

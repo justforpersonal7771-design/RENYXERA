@@ -7,7 +7,7 @@
  */
 import { useState } from "react";
 import Link from "next/link";
-import { Anvil, ScrollText, Sparkles } from "lucide-react";
+import { Anvil, ScrollText, Leaf as Sparkles } from "lucide-react";
 import { UPCOMING } from "@/lib/preview/features";
 import { FORGE } from "@/lib/billing/plans";
 import { useEntitlements } from "@/lib/billing/use-entitlements";

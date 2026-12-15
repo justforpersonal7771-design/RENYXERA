@@ -24,8 +24,8 @@ function ReceiptInner() {
     <div className="mx-auto w-full max-w-2xl space-y-4 pb-10">
       <style>{`@media print { header, nav, [aria-label="Main"], .no-print { display: none !important; } body, main, main * { background: #fff !important; color: #111 !important; } main > div { position: static !important; overflow: visible !important; } }`}</style>
       <div className="no-print flex items-center justify-between">
-        <Link href="/profile#billing" className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-600 dark:text-violet-400"><ArrowLeft className="h-4 w-4" /> Back to payments</Link>
-        {p && <button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 text-sm font-bold text-white cursor-pointer"><Printer className="h-4 w-4" /> Print / Save as PDF</button>}
+        <Link href="/profile#billing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f6b4a] dark:text-[#4af5bf]"><ArrowLeft className="h-4 w-4" /> Back to payments</Link>
+        {p && <button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] px-4 text-sm font-bold text-white cursor-pointer"><Printer className="h-4 w-4" /> Print / Save as PDF</button>}
       </div>
       {!data && !error && <p className="flex items-center gap-2 text-sm text-[var(--text-muted)]"><Loader2 className="h-4 w-4 animate-spin" /> Loading receipt…</p>}
       {error && <p className="text-sm text-rose-500">{error}</p>}
@@ -39,7 +39,7 @@ function ReceiptInner() {
               <p className="mt-1 text-xs text-[var(--text-muted)]">renyxera@gmail.com · gate.renyxera.workers.dev</p>
             </div>
             <div className="text-right">
-              <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">Payment receipt</p>
+              <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Payment receipt</p>
               <p className="font-num text-sm font-bold text-[var(--text-primary)]">{p.receiptNo}</p>
               <p className="text-xs text-[var(--text-muted)]">{fmtDate(p.paidAt)}</p>
             </div>

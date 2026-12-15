@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CalendarClock, Loader2, Sparkles } from "lucide-react";
+import { CalendarClock, Loader2, Leaf as Sparkles } from "lucide-react";
 import { useCalendarStore } from "@/store/use-calendar-store";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
 import { useToastStore } from "@/store/use-toast-store";
@@ -58,7 +58,7 @@ export function MissedBlocksCard() {
           <p className="text-xs text-[var(--text-muted)]">We ask once a day and never move anything without you.</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={roll} disabled={!!busy} className="inline-flex h-9 items-center gap-1.5 rounded-none bg-indigo-600 px-4 text-xs font-bold text-white disabled:opacity-60 cursor-pointer">{busy === "roll" && <Loader2 className="h-3.5 w-3.5 animate-spin" />} Roll forward to tomorrow</button>
+          <button type="button" onClick={roll} disabled={!!busy} className="inline-flex h-9 items-center gap-1.5 rounded-none bg-[#0f6b4a] px-4 text-xs font-bold text-white disabled:opacity-60 cursor-pointer">{busy === "roll" && <Loader2 className="h-3.5 w-3.5 animate-spin" />} Roll forward to tomorrow</button>
           {ent.tier === "pro" ? (
             <button type="button" onClick={replan} disabled={!!busy} className="inline-flex h-9 items-center gap-1.5 rounded-none bg-[var(--tint-butter)] px-4 text-xs font-bold text-[var(--tint-butter-ink)] disabled:opacity-60 cursor-pointer">{busy === "replan" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />} Re-plan the rest</button>
           ) : (

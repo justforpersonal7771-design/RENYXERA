@@ -60,7 +60,7 @@ export function NotifyForm({ branch, branchName }: { branch: string; branchName:
         ) : (
           <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-md shadow-violet-500/30"><Bell className="w-5 h-5" /></span>
+              <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white flex items-center justify-center shadow-md"><Bell className="w-5 h-5" /></span>
               <div>
                 <p className="font-bold text-[var(--text-primary)]">Get notified at launch</p>
                 <p className="text-xs text-[var(--text-secondary)]">One email when {branchName} goes live. No spam.</p>
@@ -71,14 +71,14 @@ export function NotifyForm({ branch, branchName }: { branch: string; branchName:
             {authLoading ? (
               <div className="h-11 flex items-center justify-center"><Loader2 className="w-5 h-5 animate-spin text-[var(--text-muted)]" /></div>
             ) : user ? (
-              <button type="submit" disabled={state === "saving"} className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold shadow-md shadow-violet-500/30 disabled:opacity-60 cursor-pointer">
+              <button type="submit" disabled={state === "saving"} className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold shadow-md disabled:opacity-60 cursor-pointer">
                 {state === "saving" && <Loader2 className="w-4 h-4 animate-spin" />} Notify me as {user.email}
               </button>
             ) : (
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <input type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setError(null); }} placeholder="you@example.com" aria-label="Email address" aria-invalid={!!error}
-                  className={`flex-1 h-11 rounded-xl border bg-[var(--surface)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${error ? "border-rose-500/60" : "border-[var(--border)]"}`} />
-                <button type="submit" disabled={state === "saving"} className="h-11 px-5 inline-flex items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold shadow-md shadow-violet-500/30 disabled:opacity-60 cursor-pointer">
+                  className={`flex-1 h-11 rounded-xl border bg-[var(--surface)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a] ${error ? "border-rose-500/60" : "border-[var(--border)]"}`} />
+                <button type="submit" disabled={state === "saving"} className="h-11 px-5 inline-flex items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold shadow-md disabled:opacity-60 cursor-pointer">
                   {state === "saving" && <Loader2 className="w-4 h-4 animate-spin" />} Notify me
                 </button>
               </div>
@@ -89,7 +89,7 @@ export function NotifyForm({ branch, branchName }: { branch: string; branchName:
         )}
       </AnimatePresence>
       {count !== null && count >= 25 && (
-        <p className="mt-4 text-xs text-[var(--text-secondary)] inline-flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-violet-500" /> {count.toLocaleString("en-IN")} aspirants are already waiting</p>
+        <p className="mt-4 text-xs text-[var(--text-secondary)] inline-flex items-center gap-1.5"><Users className="w-3.5 h-3.5 text-[#0f6b4a]" /> {count.toLocaleString("en-IN")} aspirants are already waiting</p>
       )}
     </div>
   );

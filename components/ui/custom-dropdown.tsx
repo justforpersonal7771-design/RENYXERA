@@ -90,10 +90,10 @@ export function CustomDropdown({ options, value, onChange, placeholder = "Select
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         onKeyDown={handleKeyDown}
-        className={`w-full flex items-center justify-between px-4 py-3 border rounded-xl text-left outline-none transition-all duration-200 cursor-pointer ${
+        className={`w-full flex items-center justify-between px-4 py-3 border rounded-xl text-left outline-none transition duration-200 cursor-pointer ${
           isOpen
-            ? "bg-[var(--surface)] border-violet-500/70 shadow-[0_0_0_4px_rgba(124,58,237,0.14),0_8px_24px_-12px_rgba(124,58,237,0.45)]"
-            : "bg-[var(--surface-secondary)] border-[var(--border)] hover:border-violet-400/60 hover:bg-[var(--surface)] focus-visible:border-violet-500/70 focus-visible:shadow-[0_0_0_4px_rgba(124,58,237,0.14),0_8px_24px_-12px_rgba(124,58,237,0.45)]"
+            ? "bg-[var(--surface)] border-[#0f6b4a]/70 shadow-[0_0_0_4px_rgba(14,26,20,0.14),0_8px_24px_-12px_rgba(14,26,20,0.45)]"
+            : "bg-[var(--surface-secondary)] border-[var(--border)] hover:border-[#0f6b4a]/60 hover:bg-[var(--surface)] focus-visible:border-[#0f6b4a]/70 focus-visible:shadow-[0_0_0_4px_rgba(14,26,20,0.14),0_8px_24px_-12px_rgba(14,26,20,0.45)]"
         }`}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -102,7 +102,7 @@ export function CustomDropdown({ options, value, onChange, placeholder = "Select
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         {selectedOption?.count !== undefined && <span className="dd-count ml-2 shrink-0">{selectedOption.count}</span>}
-        <ChevronDown className={`w-4 h-4 transition-all duration-200 ${isOpen ? "rotate-180 text-violet-500" : "text-[var(--text-secondary)]"}`} />
+        <ChevronDown className={`w-4 h-4 transition duration-200 ${isOpen ? "rotate-180 text-[#0f6b4a]" : "text-[var(--text-secondary)]"}`} />
       </button>
 
       {mounted && createPortal(
@@ -145,7 +145,7 @@ export function CustomDropdown({ options, value, onChange, placeholder = "Select
                     className={`flex items-center justify-between px-4 py-2 transition-colors ${
                       option.disabled
                         ? "cursor-not-allowed opacity-45"
-                        : isSelected ? "cursor-pointer bg-violet-500/10 text-violet-600 dark:text-violet-300" : "cursor-pointer text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"
+                        : isSelected ? "cursor-pointer bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf]" : "cursor-pointer text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"
                     }`}
                   >
                     <div className="flex flex-col min-w-0">
@@ -159,7 +159,7 @@ export function CustomDropdown({ options, value, onChange, placeholder = "Select
                       )}
                     </div>
                     {option.count !== undefined && <span className={`dd-count ml-3 shrink-0 ${option.count === 0 ? "is-zero" : ""}`}>{option.count}</span>}
-                    {isSelected && <Check className="w-4 h-4 text-violet-500 shrink-0 ml-2" />}
+                    {isSelected && <Check className="w-4 h-4 text-[#0f6b4a] shrink-0 ml-2" />}
                   </li>
                 );
               })}

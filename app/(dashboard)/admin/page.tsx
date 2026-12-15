@@ -42,9 +42,9 @@ function LinkBuilder() {
     <div className="space-y-4">
       <p className="text-sm text-[var(--text-secondary)]">Every link you post should carry a source, so the Funnel tab can show which channel brings tests and payments.</p>
       <div className="grid gap-3 sm:grid-cols-3">
-        <label className="text-xs font-semibold text-[var(--text-muted)]">Source (where)<input className={field} value={source} onChange={(e) => setSource(e.target.value)} placeholder="instagram, telegram, reddit" /></label>
-        <label className="text-xs font-semibold text-[var(--text-muted)]">Medium (what)<input className={field} value={medium} onChange={(e) => setMedium(e.target.value)} placeholder="bio, reel, post, reply" /></label>
-        <label className="text-xs font-semibold text-[var(--text-muted)]">Campaign (which)<input className={field} value={campaign} onChange={(e) => setCampaign(e.target.value)} placeholder="week1" /></label>
+        <label className="text-xs font-semibold text-[var(--text-muted)]">Source (where)<input className={field} value={source} onChange={(e) => setSource(e.target.value)} placeholder="instagram, telegram, reddit" aria-label="instagram, telegram, reddit" /></label>
+        <label className="text-xs font-semibold text-[var(--text-muted)]">Medium (what)<input className={field} value={medium} onChange={(e) => setMedium(e.target.value)} placeholder="bio, reel, post, reply" aria-label="bio, reel, post, reply" /></label>
+        <label className="text-xs font-semibold text-[var(--text-muted)]">Campaign (which)<input className={field} value={campaign} onChange={(e) => setCampaign(e.target.value)} placeholder="week1" aria-label="week1" /></label>
       </div>
       <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
         <code className="min-w-0 flex-1 break-all text-xs text-[var(--text-primary)]">{link}</code>

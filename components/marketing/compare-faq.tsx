@@ -46,7 +46,7 @@ export function CompareAndFaq() {
             <thead>
               <tr>
                 <th className="py-3 pr-3 text-left text-xs font-black tracking-normal text-[var(--text-muted)]">What you need</th>
-                {COLS.map((c, i) => <th key={c} className={`px-3 py-3 text-center text-xs font-bold ${i === 0 ? "rounded-t-2xl bg-violet-500/10 text-violet-700 dark:text-violet-300" : "text-[var(--text-secondary)]"}`}>{c}</th>)}
+                {COLS.map((c, i) => <th key={c} className={`px-3 py-3 text-center text-xs font-bold ${i === 0 ? "rounded-t-2xl bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf]" : "text-[var(--text-secondary)]"}`}>{c}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -57,7 +57,7 @@ export function CompareAndFaq() {
                     <p className="text-[11px] text-[var(--text-muted)]">{r.note}</p>
                   </td>
                   {r.marks.map((m, i) => (
-                    <td key={i} className={`border-t border-[var(--border-subtle)] px-3 py-3 ${i === 0 ? `bg-violet-500/10 ${ri === ROWS.length - 1 ? "rounded-b-2xl" : ""}` : ""}`}>
+                    <td key={i} className={`border-t border-[var(--border-subtle)] px-3 py-3 ${i === 0 ? `bg-[#0f6b4a]/10 ${ri === ROWS.length - 1 ? "rounded-b-2xl" : ""}` : ""}`}>
                       <span className="flex justify-center"><Icon m={m} /></span>
                     </td>
                   ))}

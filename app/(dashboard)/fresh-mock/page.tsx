@@ -48,7 +48,7 @@ export default function FreshMockPage() {
   }, [user, isInitialized, router]);
 
   if (problem) {
-    return <div className="mx-auto max-w-md py-20 text-center"><p className="font-bold text-[var(--text-primary)]">{problem}</p><Link href="/setup" className="mt-3 inline-block text-sm font-bold text-violet-600 dark:text-violet-400 hover:underline">Open Exam Setup →</Link></div>;
+    return <div className="mx-auto max-w-md py-20 text-center"><p className="font-bold text-[var(--text-primary)]">{problem}</p><Link href="/setup" className="mt-3 inline-block text-sm font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">Open Exam Setup →</Link></div>;
   }
   return (
     <div className="flex items-center justify-center gap-3 py-24 text-[var(--text-secondary)]" role="status">

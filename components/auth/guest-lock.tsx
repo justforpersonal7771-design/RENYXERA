@@ -54,14 +54,14 @@ export function GuestLock({ feature, description, children }: GuestLockProps) {
       </div>
       <div className="absolute inset-0 flex items-center justify-center p-4 bg-gradient-to-b from-transparent via-[var(--background)]/40 to-[var(--background)]/70">
         <div className="card-glass rounded-3xl p-8 max-w-sm w-full text-center shadow-xl">
-          <div className="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center bg-gradient-to-br from-cyan-500 via-indigo-600 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/30">
+          <div className="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center bg-gradient-to-br from-cyan-500 via-[#0f6b4a] to-[#067f58] text-white shadow-lg">
             <Lock className="w-6 h-6" />
           </div>
           <h2 className="text-lg font-extrabold text-[var(--text-primary)] mb-1.5">{feature} is for signed-in students</h2>
           <p className="text-sm text-[var(--text-secondary)] mb-6">{description}</p>
           <button
             onClick={() => openAuthModal("login")}
-            className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white rounded-xl font-bold text-sm shadow-md shadow-indigo-500/25 transition-colors"
+            className="px-6 py-2.5 bg-[#0f6b4a] hover:bg-[#0f6b4a] active:bg-[#0f6b4a] text-white rounded-xl font-bold text-sm shadow-md transition-colors"
           >
             Sign In to Unlock
           </button>

@@ -88,7 +88,7 @@ export function PremiumImageGallery({ urls, altText }: PremiumImageGalleryProps)
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : "auto"}
                 decoding="async"
-                className={`max-w-full h-auto max-h-[360px] md:max-h-[450px] object-contain rounded-xl select-none pointer-events-none transition-all duration-300 ${profile}`}
+                className={`max-w-full h-auto max-h-[360px] md:max-h-[450px] object-contain rounded-xl select-none pointer-events-none transition duration-300 ${profile}`}
               />
               
               {/* Premium Hover Zoom Overlay indicator */}

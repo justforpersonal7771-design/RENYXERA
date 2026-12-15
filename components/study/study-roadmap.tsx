@@ -9,7 +9,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Compass, FileQuestion, Layers, LibraryBig, ListOrdered, Scale, Sparkles, Target } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, FileQuestion, Layers, LibraryBig, ListOrdered, Scale, Leaf as Sparkles, Target } from "lucide-react";
 import { CS_SHELF, type ShelfBook, type ShelfChapter } from "@/lib/study/catalog";
 import { useLibraryFocus } from "@/lib/study/use-focus";
 import { useStudyAccess } from "@/lib/study/use-study-access";

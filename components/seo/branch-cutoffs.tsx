@@ -47,12 +47,12 @@ export function BranchCutoffs() {
           <fieldset>
             <legend className="text-sm font-bold text-[var(--text-secondary)]">Category</legend>
             <div className="mt-1 grid grid-cols-3 gap-1 rounded-xl bg-[var(--surface-secondary)] p-1">
-              {CATS.map(([v, l]) => <button key={v} type="button" aria-pressed={cat === v} onClick={() => setCat(v)} className={`cursor-pointer rounded-lg py-2 text-[11px] font-bold sm:text-xs ${cat === v ? "bg-[var(--surface)] text-violet-600 shadow-sm dark:text-violet-300" : "text-[var(--text-muted)]"}`}>{l}</button>)}
+              {CATS.map(([v, l]) => <button key={v} type="button" aria-pressed={cat === v} onClick={() => setCat(v)} className={`cursor-pointer rounded-lg py-2 text-[11px] font-bold sm:text-xs ${cat === v ? "bg-[var(--surface)] text-[#0f6b4a] shadow-sm dark:text-[#4af5bf]" : "text-[var(--text-muted)]"}`}>{l}</button>)}
             </div>
           </fieldset>
           <label className="block text-sm font-bold text-[var(--text-secondary)]">Your marks (out of 100)
             <div className="mt-1 flex items-center gap-3">
-              <input type="range" min={0} max={100} step={0.33} value={marks} onChange={(e) => setMarks(Number(e.target.value))} className="flex-1 accent-violet-600" aria-label="Marks slider" />
+              <input type="range" min={0} max={100} step={0.33} value={marks} onChange={(e) => setMarks(Number(e.target.value))} className="flex-1 accent-[#0f6b4a]" aria-label="Marks slider" />
               <input type="number" min={0} max={100} step={0.01} value={marks} onChange={(e) => setMarks(Number(e.target.value))} className="w-20 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-sm font-bold" aria-label="Marks" />
             </div>
           </label>

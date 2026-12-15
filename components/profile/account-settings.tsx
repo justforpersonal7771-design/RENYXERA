@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "next-themes";
 import { applyDarkStyle, readDarkStyle, type DarkStyle } from "@/lib/theme/dark-style";
 import {
-  SlidersHorizontal, Sun, Moon, Monitor, Sparkles, Bell, ShieldCheck, Mail, KeyRound, Download,
+  SlidersHorizontal, Sun, Moon, Monitor, Leaf as Sparkles, Bell, ShieldCheck, Mail, KeyRound, Download,
   Loader2, Trash2, Smartphone, Laptop, LogOut, CheckCircle2, Eye, EyeOff, AlertTriangle,
 } from "lucide-react";
 import { usePreferencesStore, type MotionPref } from "@/store/use-preferences-store";
@@ -48,7 +48,7 @@ function Segmented<T extends string>({ value, onChange, options, label }: { valu
 function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
     <button role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)}
-      className={`relative w-11 h-6 shrink-0 rounded-full transition-colors cursor-pointer ${on ? "bg-gradient-to-r from-indigo-600 to-violet-600" : "bg-[var(--surface-secondary)] border border-[var(--border)]"}`}>
+      className={`relative w-11 h-6 shrink-0 rounded-full transition-colors cursor-pointer ${on ? "bg-gradient-to-r from-[#0f6b4a] to-[#067f58]" : "bg-[var(--surface-secondary)] border border-[var(--border)]"}`}>
       <motion.span layout transition={{ type: "spring", stiffness: 500, damping: 30 }} className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow ${on ? "right-0.5" : "left-0.5"}`} />
     </button>
   );
@@ -90,7 +90,7 @@ export function PreferencesCard() {
 
   return (
       <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="card-glass rounded-3xl p-6 flex flex-col">
-        <Header icon={SlidersHorizontal} title="Preferences" subtitle="How RENYXERA looks and behaves on this device." tint="bg-violet-500/10 text-violet-500" />
+        <Header icon={SlidersHorizontal} title="Preferences" subtitle="How RENYXERA looks and behaves on this device." tint="bg-[#0f6b4a]/10 text-[#0f6b4a]" />
         <div className="space-y-5">
           <div>
             <p className="text-xs font-bold text-[var(--text-secondary)] mb-2">Theme</p>
@@ -213,7 +213,7 @@ export function AccountSecurityCard() {
 
   if (!user) return null;
   const hasPassword = providers?.includes("email");
-  const inputCls = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500";
+  const inputCls = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]";
 
   return (
       <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="card-glass rounded-3xl p-6 flex flex-col">
@@ -225,7 +225,7 @@ export function AccountSecurityCard() {
               <p className="text-sm font-semibold text-[var(--text-primary)] truncate">{user.email}</p>
               <div className="flex gap-1.5 mt-1 flex-wrap">
                 {providers === null ? <Loader2 className="w-3 h-3 animate-spin text-[var(--text-muted)]" /> : providers.map((p) => (
-                  <span key={p} className="px-2 py-0.5 rounded-md text-xs font-bold tracking-normal bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">{p === "email" ? "Email & password" : p}</span>
+                  <span key={p} className="px-2 py-0.5 rounded-md text-xs font-bold tracking-normal bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf]">{p === "email" ? "Email & password" : p}</span>
                 ))}
               </div>
             </div>
@@ -246,7 +246,7 @@ export function AccountSecurityCard() {
               {pw.error && <p role="alert" className="mt-1.5 text-[11px] font-medium text-rose-500">{pw.error}</p>}
               {pw.done && <p className="mt-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> Password updated</p>}
               <button onClick={changePassword} disabled={pw.saving || !pw.next || !pw.confirm}
-                className="mt-2.5 inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-semibold cursor-pointer">
+                className="mt-2.5 inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-[#0f6b4a] hover:bg-[#0f6b4a] disabled:opacity-50 text-white text-sm font-semibold cursor-pointer">
                 {pw.saving && <Loader2 className="w-4 h-4 animate-spin" />} Update password
               </button>
             </div>
@@ -269,12 +269,12 @@ export function AccountSecurityCard() {
           </div>
 
           <div className="rounded-2xl border border-[var(--border)] p-3.5 flex items-center gap-3">
-            <Download className="w-4 h-4 text-violet-500 shrink-0" />
+            <Download className="w-4 h-4 text-[#0f6b4a] shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-[var(--text-primary)]">Export my data</p>
               <p className="text-[11px] text-[var(--text-muted)]">Profile, saved tests, bookmarks, mistakes and planner as a JSON file.</p>
             </div>
-            <button onClick={exportData} disabled={exporting} className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-sm font-semibold text-[var(--text-primary)] hover:border-violet-500/50 disabled:opacity-60 cursor-pointer">
+            <button onClick={exportData} disabled={exporting} className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-sm font-semibold text-[var(--text-primary)] hover:border-[#0f6b4a]/50 disabled:opacity-60 cursor-pointer">
               {exporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />} Export
             </button>
           </div>

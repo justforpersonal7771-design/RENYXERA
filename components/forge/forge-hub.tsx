@@ -313,7 +313,7 @@ function ItemCard({ q, n, done, taster }: { q: Q; n: number; done?: boolean; tas
       {q.type === "NAT" && (
         <label className="mt-3 flex max-w-sm items-center gap-2">
           <span className="sr-only">Your answer</span>
-          <input inputMode="decimal" value={nat} disabled={checked} onChange={(e) => setNat(e.target.value.replace(/[^0-9.\-]/g, ""))} placeholder="Type your answer"
+          <input inputMode="decimal" value={nat} disabled={checked} onChange={(e) => setNat(e.target.value.replace(/[^0-9.\-]/g, ""))} placeholder="Type your answer" aria-label="Type your answer"
             className={`h-11 w-full rounded-2xl border-2 bg-[var(--surface)] px-4 font-num text-[var(--text-primary)] outline-none transition-colors ${checked ? (right ? "border-emerald-400 bg-[var(--tint-mint)]" : "border-rose-400 bg-[var(--tint-rose)]") : "border-[var(--border)] focus:border-[var(--tint-lilac-ink)]"}`} />
         </label>
       )}

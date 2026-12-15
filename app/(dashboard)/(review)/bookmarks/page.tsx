@@ -15,7 +15,7 @@ import { MathJaxContext } from "better-react-mathjax";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
 import {
   BookmarkMinus, Loader2, ChevronLeft, ChevronRight, StickyNote, Star,
-  Tag, Folder, Plus, Calendar, Search, ArrowUpDown, Pin, Sparkles, Trash2, X, Target, RefreshCw
+  Tag, Folder, Plus, Calendar, Search, ArrowUpDown, Pin, Leaf as Sparkles, Trash2, X, Target, RefreshCw
 } from "lucide-react";
 import { FullscreenToggle } from "@/components/ui/fullscreen-toggle";
 import { PersonalNotesDrawer } from "@/components/ui/personal-notes-drawer";
@@ -234,7 +234,7 @@ export default function BookmarksPage() {
   if (!isInitialized) {
     return (
       <div className="p-12 flex justify-center h-full items-center bg-[var(--background)]" data-fill-height>
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#0f6b4a]" />
       </div>
     );
   }
@@ -251,7 +251,7 @@ export default function BookmarksPage() {
       <GuestLocalNotice what="bookmarks" />
       <div className="flex-1 min-h-0 w-full flex flex-col md:flex-row gap-4 relative">
         {/* Sidebar merged into a single continuous card */}
-        <div className={`${mobileDetail ? "hidden md:flex" : "flex"} flex-col card-glass rounded-2xl overflow-hidden transition-all duration-300 shrink-0 md:h-full ${isSidebarCollapsed ? "w-0 opacity-0 pointer-events-none" : "w-full md:w-80 opacity-100"}`}>
+        <div className={`${mobileDetail ? "hidden md:flex" : "flex"} flex-col card-glass rounded-2xl overflow-hidden transition duration-300 shrink-0 md:h-full ${isSidebarCollapsed ? "w-0 opacity-0 pointer-events-none" : "w-full md:w-80 opacity-100"}`}>
           
           {/* Header Title & Filter controls in same container */}
           <div className="p-4 shadow-sm space-y-3 shrink-0 border-b border-[var(--border-subtle)] bg-[var(--surface-secondary)]/10">
@@ -269,7 +269,7 @@ export default function BookmarksPage() {
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--text-muted)]" />
               <input
                 type="text"
-                placeholder="Search bookmarks..."
+                placeholder="Search bookmarks..." aria-label="Search bookmarks..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-8 pr-3 py-1.5 text-xs border border-[var(--border-subtle)] rounded-lg bg-[var(--surface-secondary)] text-[var(--text-primary)] search-input"
@@ -307,7 +307,7 @@ export default function BookmarksPage() {
                 onClick={() => setSelectedFolder("ALL")}
                 className={`px-3 py-1 text-xs font-black tracking-normal rounded-lg border ${
                   selectedFolder === "ALL" 
-                    ? "bg-indigo-600 border-indigo-600 text-white" 
+                    ? "bg-[#0f6b4a] border-[#0f6b4a] text-white" 
                     : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                 }`}
               >
@@ -319,7 +319,7 @@ export default function BookmarksPage() {
                   onClick={() => setSelectedFolder(folder)}
                   className={`px-3 py-1 text-xs font-black tracking-normal rounded-lg border flex items-center gap-1 whitespace-nowrap ${
                     selectedFolder === folder 
-                      ? "bg-indigo-600 border-indigo-600 text-white" 
+                      ? "bg-[#0f6b4a] border-[#0f6b4a] text-white" 
                       : "bg-[var(--surface)] text-[var(--text-secondary)] border-[var(--border-subtle)]"
                   }`}
                 >
@@ -361,12 +361,12 @@ export default function BookmarksPage() {
                             setMobileDetail(true);
                             handleUpdateBookmarkMeta(b.questionId, { recentlyViewedAt: new Date().toISOString() });
                           }}
-                          className={`w-full text-left p-4 hover:bg-[var(--surface-elevated)] transition-all duration-200 relative border-l-4 ${activeBookmark === b.questionId ? "bg-indigo-50/50 dark:bg-indigo-900/10 " : ""}${priorityRowClasses}`}
+                          className={`w-full text-left p-4 hover:bg-[var(--surface-elevated)] transition duration-200 relative border-l-4 ${activeBookmark === b.questionId ? "bg-[#0f6b4a]/50 dark:bg-[#0f6b4a]/10 " : ""}${priorityRowClasses}`}
                         >
                           <div className="flex justify-between items-start mb-1 gap-2">
                              <span className="font-bold text-[var(--text-primary)] text-xs line-clamp-1">{b.subject}</span>
                              <div className="flex items-center gap-1 shrink-0">
-                               {isPinned && <Pin className="w-3 h-3 text-indigo-500 fill-indigo-500" />}
+                               {isPinned && <Pin className="w-3 h-3 text-[#0f6b4a] fill-[#0f6b4a]" />}
                                {isFav && <Star className="w-3 h-3 text-amber-500 fill-amber-500" />}
                                <span className={`w-1.5 h-1.5 rounded-full ${priorityColor}`} title={`${b.priority || 'Medium'} Priority`} />
                              </div>
@@ -382,7 +382,7 @@ export default function BookmarksPage() {
                           {((b.folders && b.folders.length > 0) || (b.tags && b.tags.length > 0) || b.sourceGoalTag) && (
                             <div className="flex flex-wrap gap-1 mt-1">
                               {b.sourceGoalTag && (
-                                <span className="text-xs font-black tracking-normal bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                                <span className="text-xs font-black tracking-normal bg-[#0f6b4a]/10 text-[#0f6b4a] border border-[#0f6b4a]/20 px-1.5 py-0.5 rounded flex items-center gap-0.5">
                                   <Target className="w-2.5 h-2.5" />
                                   {b.sourceGoalTag.targetPercent}%
                                 </span>
@@ -394,7 +394,7 @@ export default function BookmarksPage() {
                                 </span>
                               ))}
                               {(b.tags || []).map(t => (
-                                <span key={t} className="text-xs font-black tracking-normal bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/30 px-1.5 py-0.5 rounded">
+                                <span key={t} className="text-xs font-black tracking-normal bg-[#0f6b4a]/10 dark:bg-[#0f6b4a]/40 text-[#0f6b4a] dark:text-[#4af5bf] border border-[#0f6b4a]/30 dark:border-[#0f6b4a]/30 px-1.5 py-0.5 rounded">
                                   #{t}
                                 </span>
                               ))}
@@ -461,12 +461,12 @@ export default function BookmarksPage() {
                     onClick={() => handleUpdateBookmarkMeta(activeBookmark, { pinned: !activeEntry.pinned })}
                     className={`p-2 border rounded-lg transition cursor-pointer hover:bg-[var(--surface-secondary)] hover:border-[var(--border-strong)] ${
                       activeEntry.pinned 
-                        ? "bg-indigo-600/10 border-indigo-600/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-600/20" 
-                        : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)] hover:text-indigo-500"
+                        ? "bg-[#0f6b4a]/10 border-[#0f6b4a]/30 text-[#0f6b4a] dark:text-[#4af5bf] hover:bg-[#0f6b4a]/20" 
+                        : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)] hover:text-[#0f6b4a]"
                     }`}
                     title={activeEntry.pinned ? "Unpin" : "Pin"}
                   >
-                    <Pin className={`w-4 h-4 ${activeEntry.pinned ? "fill-indigo-500 text-indigo-500" : ""}`} />
+                    <Pin className={`w-4 h-4 ${activeEntry.pinned ? "fill-[#0f6b4a] text-[#0f6b4a]" : ""}`} />
                   </button>
 
                   {/* Modern Priority selector custom dropdown */}
@@ -479,7 +479,7 @@ export default function BookmarksPage() {
 
                   <button
                     onClick={() => router.push(`/ai-tutor?qid=${activeBookmark}`)}
-                    className="p-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition cursor-pointer flex items-center justify-center shrink-0"
+                    className="p-2 bg-[#0f6b4a] text-white rounded-lg hover:bg-[#0f6b4a] transition cursor-pointer flex items-center justify-center shrink-0"
                     title="Explain with AI Tutor"
                   >
                     <Sparkles className="w-4 h-4" />
@@ -536,7 +536,7 @@ export default function BookmarksPage() {
                 {/* Current folders list & insertion form */}
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xs font-black tracking-normal text-[var(--text-muted)] flex items-center gap-1 mr-1">
-                    <Folder className="w-3.5 h-3.5 text-indigo-500" />
+                    <Folder className="w-3.5 h-3.5 text-[#0f6b4a]" />
                     Folders:
                   </span>
                   {(activeEntry.folders || []).map(folder => (
@@ -553,10 +553,10 @@ export default function BookmarksPage() {
                   <div className="flex items-center gap-1 ml-2">
                     <input
                       type="text"
-                      placeholder="Add folder..."
+                      placeholder="Add folder..." aria-label="Add folder..."
                       value={editFolderInput}
                       onChange={(e) => setEditFolderInput(e.target.value)}
-                      className="border border-[var(--border-subtle)] px-2 py-0.5 rounded bg-[var(--surface)] text-[10px] focus:outline-none focus:border-indigo-500 w-24"
+                      className="border border-[var(--border-subtle)] px-2 py-0.5 rounded bg-[var(--surface)] text-[10px] focus:outline-none focus:border-[#0f6b4a] w-24"
                       onKeyDown={(e) => e.key === "Enter" && handleAddFolderToActive()}
                     />
                     <button onClick={handleAddFolderToActive} className="p-1 hover:bg-[var(--surface-elevated)] rounded border border-[var(--border-subtle)]">
@@ -580,11 +580,11 @@ export default function BookmarksPage() {
                 {/* Current tags list & insertion form */}
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="text-xs font-black tracking-normal text-[var(--text-muted)] flex items-center gap-1 mr-1">
-                    <Tag className="w-3.5 h-3.5 text-indigo-500" />
+                    <Tag className="w-3.5 h-3.5 text-[#0f6b4a]" />
                     Tags:
                   </span>
                   {(activeEntry.tags || []).map(tag => (
-                    <span key={tag} className="text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/30 px-2 py-0.5 rounded-md flex items-center gap-1">
+                    <span key={tag} className="text-[10px] font-bold bg-[#0f6b4a]/10 dark:bg-[#0f6b4a]/40 text-[#0f6b4a] dark:text-[#4af5bf] border border-[#0f6b4a]/30 dark:border-[#0f6b4a]/30 px-2 py-0.5 rounded-md flex items-center gap-1">
                       <span>#{tag}</span>
                       <button 
                         onClick={() => handleUpdateBookmarkMeta(activeBookmark, { tags: (activeEntry.tags || []).filter(t => t !== tag) })}
@@ -597,10 +597,10 @@ export default function BookmarksPage() {
                   <div className="flex items-center gap-1 ml-2">
                     <input 
                       type="text" 
-                      placeholder="Add tag..."
+                      placeholder="Add tag..." aria-label="Add tag..."
                       value={editTagInput}
                       onChange={(e) => setEditTagInput(e.target.value)}
-                      className="border border-[var(--border-subtle)] px-2 py-0.5 rounded bg-[var(--surface)] text-[10px] focus:outline-none focus:border-indigo-500 w-20"
+                      className="border border-[var(--border-subtle)] px-2 py-0.5 rounded bg-[var(--surface)] text-[10px] focus:outline-none focus:border-[#0f6b4a] w-20"
                       onKeyDown={(e) => e.key === "Enter" && handleAddTagToActive()}
                     />
                     <button onClick={handleAddTagToActive} className="p-1 hover:bg-[var(--surface-elevated)] rounded border border-[var(--border-subtle)]">
@@ -632,8 +632,8 @@ export default function BookmarksPage() {
 
                   {/* AI Tutor Insights integration */}
                   {(activeEntry.aiShortcut || activeEntry.personalObservations) && (
-                    <div className="mt-8 p-4 bg-indigo-500/5 border border-indigo-500/20 rounded-xl space-y-3">
-                      <h4 className="text-xs font-extrabold tracking-normal text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                    <div className="mt-8 p-4 bg-[#0f6b4a]/5 border border-[#0f6b4a]/20 rounded-xl space-y-3">
+                      <h4 className="text-xs font-extrabold tracking-normal text-[#0f6b4a] dark:text-[#4af5bf] flex items-center gap-1.5">
                         <Sparkles className="w-4 h-4" />
                         AI Tutor Saved Insights
                       </h4>
@@ -783,7 +783,7 @@ export default function BookmarksPage() {
                     await updateBookmarkNotes(activeBookmark, notes);
                   }}
                   placeholder="Write your note here (Markdown & LaTeX supported)... changes are saved automatically"
-                  className="w-full flex-1 p-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)]/50 text-[var(--text-primary)] focus:ring-1 focus:ring-indigo-500 focus:outline-none resize-none text-xs font-semibold leading-relaxed"
+                  className="w-full flex-1 p-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)]/50 text-[var(--text-primary)] focus:ring-1 focus:ring-[#0f6b4a] focus:outline-none resize-none text-xs font-semibold leading-relaxed"
                 />
               )}
             </div>

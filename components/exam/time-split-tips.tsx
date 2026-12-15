@@ -1,10 +1,10 @@
 import { Clock } from "lucide-react";
 
 const SPLIT = [
-  { label: "General Aptitude", min: 20, tone: "bg-violet-800", note: "10 questions, 15 marks. Quick wins, so bank them first." },
-  { label: "Maths", min: 30, tone: "bg-violet-600", note: "About 6 questions. Skip any that need long working and return later." },
-  { label: "Core subject", min: 100, tone: "bg-violet-500", note: "Most of the marks. About 2 minutes for a 1-mark and 3 for a 2-mark question." },
-  { label: "Final review", min: 30, tone: "bg-violet-200 !text-[var(--text-primary)]", note: "Re-check marked questions, NATs and sign mistakes." },
+  { label: "General Aptitude", min: 20, tone: "bg-[#0f6b4a]", note: "10 questions, 15 marks. Quick wins, so bank them first." },
+  { label: "Maths", min: 30, tone: "bg-[#0f6b4a]", note: "About 6 questions. Skip any that need long working and return later." },
+  { label: "Core subject", min: 100, tone: "bg-[#0f6b4a]", note: "Most of the marks. About 2 minutes for a 1-mark and 3 for a 2-mark question." },
+  { label: "Final review", min: 30, tone: "bg-[#0f6b4a]/10 !text-[var(--text-primary)]", note: "Re-check marked questions, NATs and sign mistakes." },
 ];
 
 /** A simple way to split the 180 minutes of a full paper. Shown on the Mocks page; it is advice, not a rule. */
@@ -12,7 +12,7 @@ export function TimeSplitTips() {
   const total = SPLIT.reduce((n, s) => n + s.min, 0);
   return (
     <section aria-label="How to split 180 minutes" className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
-      <h2 className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)]"><Clock className="h-4 w-4 text-violet-500" aria-hidden /> How to split your 180 minutes</h2>
+      <h2 className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)]"><Clock className="h-4 w-4 text-[#0f6b4a]" aria-hidden /> How to split your 180 minutes</h2>
       <div className="mt-3 flex h-8 w-full overflow-hidden rounded-xl text-[11px] font-bold text-white" aria-hidden>
         {SPLIT.map((s) => <span key={s.label} className={`flex items-center justify-center ${s.tone} min-w-0 truncate px-1`} style={{ width: `${(s.min / total) * 100}%` }}>{s.min}m</span>)}
       </div>

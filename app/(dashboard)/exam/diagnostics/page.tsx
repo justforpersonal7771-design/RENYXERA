@@ -34,7 +34,7 @@ export default function DiagnosticsPage() {
   if (!diagnostics) {
     return (
       <div className="p-8 flex flex-col items-center justify-center min-h-[50vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mb-4" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#0f6b4a] mb-4" />
         <p className="text-[var(--text-muted)]">Compiling and running repository diagnostics...</p>
       </div>
     );
@@ -43,14 +43,14 @@ export default function DiagnosticsPage() {
   return (
     <div className="p-4 md:p-8 w-full mx-auto">
       <h1 className="text-2xl font-bold mb-6 text-gray-900 border-b pb-4 shrink-0 flex items-center gap-3">
-        <Database className="w-6 h-6 text-indigo-600" />
+        <Database className="w-6 h-6 text-[#0f6b4a]" />
         Repository QA Diagnostics
       </h1>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <StatCard icon={<HelpCircle className="w-5 h-5 text-blue-500" />} label="Total Questions" value={diagnostics.totalQuestions} />
-        <StatCard icon={<ImageIcon className="w-5 h-5 text-purple-500" />} label="Image Questions" value={diagnostics.imageQuestions} />
-        <StatCard icon={<ImageIcon className="w-5 h-5 text-pink-500" />} label="Multi-Image Qs" value={diagnostics.multiImageQuestions} />
+        <StatCard icon={<ImageIcon className="w-5 h-5 text-[#0f6b4a]" />} label="Image Questions" value={diagnostics.imageQuestions} />
+        <StatCard icon={<ImageIcon className="w-5 h-5 text-[#0f6b4a]" />} label="Multi-Image Qs" value={diagnostics.multiImageQuestions} />
         <StatCard icon={<FileText className="w-5 h-5 text-gray-700" />} label="LaTeX Nodes" value={diagnostics.totalLatexNodes} />
       </div>
 

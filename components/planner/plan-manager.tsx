@@ -98,7 +98,7 @@ export function PlanManager() {
         <p className="mt-1 max-w-2xl text-sm text-[var(--text-secondary)]">Tell us when you&apos;re free (as many times a day as you like), and we place every study block for you. Change any day later, and remove a whole plan in one tap.</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link href="/tools/gate-study-plan" className="inline-flex h-10 items-center rounded-none border border-[var(--border)] px-4 text-sm font-bold text-[var(--text-primary)]">Make a free plan</Link>
-          <button type="button" onClick={() => openUpgrade("Automatic scheduling is a Rank and Topper feature")} className="inline-flex h-10 cursor-pointer items-center rounded-none bg-indigo-600 px-4 text-sm font-bold text-white">See Rank &amp; Topper</button>
+          <button type="button" onClick={() => openUpgrade("Automatic scheduling is a Rank and Topper feature")} className="inline-flex h-10 cursor-pointer items-center rounded-none bg-[#0f6b4a] px-4 text-sm font-bold text-white">See Rank &amp; Topper</button>
         </div>
       </section>
     );
@@ -143,7 +143,7 @@ export function PlanManager() {
               ))}
             </div>
             <div className="mt-3"><DayOverridesEditor value={overrides} onChange={setOverrides} min={today} /></div>
-            <button type="button" onClick={applyDays} disabled={busy === "days"} className="mt-4 inline-flex h-10 items-center gap-2 rounded-none bg-indigo-600 px-5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer">{busy === "days" ? <><Loader2 className="h-4 w-4 animate-spin" /> Updating…</> : <><Check className="h-4 w-4" /> Update my plan</>}</button>
+            <button type="button" onClick={applyDays} disabled={busy === "days"} className="mt-4 inline-flex h-10 items-center gap-2 rounded-none bg-[#0f6b4a] px-5 text-sm font-bold text-white disabled:opacity-60 cursor-pointer">{busy === "days" ? <><Loader2 className="h-4 w-4 animate-spin" /> Updating…</> : <><Check className="h-4 w-4" /> Update my plan</>}</button>
             <p className="mt-2 text-xs text-[var(--text-muted)]">This replaces the blocks you haven&apos;t done yet. Finished blocks stay.</p>
           </>
         )}

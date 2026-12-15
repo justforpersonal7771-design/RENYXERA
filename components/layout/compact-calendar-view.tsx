@@ -119,9 +119,9 @@ export function CompactCalendarView({ onClose }: { onClose: () => void }) {
                 onClick={() => setSelectedDateStr(dateStr)}
                 className={`relative w-full aspect-square flex items-center justify-center text-[10px] font-bold rounded-none transition-colors cursor-pointer ${
                   isSelected
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-[#0f6b4a] text-white"
                     : isToday
-                    ? "bg-indigo-500/10 text-indigo-500"
+                    ? "bg-[#0f6b4a]/10 text-[#0f6b4a]"
                     : slot.isCurrentMonth
                     ? "text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"
                     : "text-[var(--text-muted)]/40 hover:bg-[var(--surface-secondary)]"
@@ -129,7 +129,7 @@ export function CompactCalendarView({ onClose }: { onClose: () => void }) {
               >
                 {slot.date.getDate()}
                 {hasEvents && !isSelected && (
-                  <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-indigo-500" />
+                  <span className="absolute bottom-0.5 w-1 h-1 rounded-full bg-[#0f6b4a]" />
                 )}
               </button>
             );
@@ -145,7 +145,7 @@ export function CompactCalendarView({ onClose }: { onClose: () => void }) {
           </span>
           <button
             onClick={() => setIsAdding(v => !v)}
-            className="p-1 rounded-none hover:bg-[var(--surface-secondary)] text-indigo-500 cursor-pointer"
+            className="p-1 rounded-none hover:bg-[var(--surface-secondary)] text-[#0f6b4a] cursor-pointer"
             title="Add task"
           >
             {isAdding ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
@@ -164,15 +164,15 @@ export function CompactCalendarView({ onClose }: { onClose: () => void }) {
                 <input
                   autoFocus
                   type="text"
-                  placeholder="Task title..."
+                  placeholder="Task title..." aria-label="Task title..."
                   value={quickTitle}
                   onChange={e => setQuickTitle(e.target.value)}
                   onKeyDown={e => { if (e.key === "Enter") handleQuickAdd(); if (e.key === "Escape") setIsAdding(false); }}
-                  className="flex-1 px-2.5 py-1.5 bg-[var(--surface-secondary)] border border-[var(--border)] text-xs font-semibold text-[var(--text-primary)] rounded-none outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="flex-1 px-2.5 py-1.5 bg-[var(--surface-secondary)] border border-[var(--border)] text-xs font-semibold text-[var(--text-primary)] rounded-none outline-none focus:ring-1 focus:ring-[#0f6b4a]"
                 />
                 <button
                   onClick={handleQuickAdd}
-                  className="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold uppercase rounded-none cursor-pointer shrink-0"
+                  className="px-2.5 py-1.5 bg-[#0f6b4a] hover:bg-[#0f6b4a] text-white text-[10px] font-bold uppercase rounded-none cursor-pointer shrink-0"
                 >
                   Add
                 </button>
@@ -206,14 +206,14 @@ export function CompactCalendarView({ onClose }: { onClose: () => void }) {
                   </div>
                   <button
                     onClick={() => handleLaunch(e)}
-                    className="p-1.5 opacity-0 group-hover:opacity-100 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-none text-indigo-500 transition-all cursor-pointer shrink-0"
+                    className="p-1.5 opacity-0 group-hover:opacity-100 hover:bg-[#0f6b4a]/10 dark:hover:bg-[#0f6b4a]/40 rounded-none text-[#0f6b4a] transition cursor-pointer shrink-0"
                     title="Quick launch"
                   >
-                    <Play className="w-3 h-3 fill-indigo-500 stroke-none" />
+                    <Play className="w-3 h-3 fill-[#0f6b4a] stroke-none" />
                   </button>
                   <button
                     onClick={() => deleteEvent(e.id)}
-                    className="p-1.5 opacity-0 group-hover:opacity-100 text-[var(--text-muted)] hover:text-rose-500 transition-all cursor-pointer shrink-0"
+                    className="p-1.5 opacity-0 group-hover:opacity-100 text-[var(--text-muted)] hover:text-rose-500 transition cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>

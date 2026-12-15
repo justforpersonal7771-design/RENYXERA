@@ -2,7 +2,7 @@
 
 /** Interview tutor chat: ask about anything you selected or the chapter you are reading. Replies are Markdown. */
 import { useEffect, useRef, useState } from "react";
-import { Loader2, Send, Sparkles } from "lucide-react";
+import { Loader2, Send, Leaf as Sparkles } from "lucide-react";
 import { IvMarkdown } from "./iv-markdown";
 
 export type TutorSeed = { key: string; mode: "explain" | "simplify" | "quiz" | "answer" | "review" | "chat"; text?: string; context?: string; title?: string };

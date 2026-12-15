@@ -105,7 +105,7 @@ export function TelegramCard() {
   const col = s.tier;
   const pref = (key: string, label: string, info: string, allowed: boolean, needs: string) => (
     <div className={`flex items-start gap-3 rounded-xl px-3 py-2.5 text-sm ${allowed ? "hover:bg-[var(--surface-secondary)]/60" : "opacity-70"}`}>
-      <input id={`pref-${key}`} type="checkbox" disabled={!allowed || busy === key} checked={allowed && a?.prefs[key] !== false} onChange={(e) => void act(key, () => post("/api/telegram/prefs", { prefs: { [key]: e.target.checked } }))} className="mt-0.5 h-4 w-4 shrink-0 accent-violet-600" />
+      <input id={`pref-${key}`} type="checkbox" disabled={!allowed || busy === key} checked={allowed && a?.prefs[key] !== false} onChange={(e) => void act(key, () => post("/api/telegram/prefs", { prefs: { [key]: e.target.checked } }))} className="mt-0.5 h-4 w-4 shrink-0 accent-[#0f6b4a]" />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5"><label htmlFor={`pref-${key}`} className={`text-[var(--text-primary)] ${allowed ? "cursor-pointer" : ""}`}>{label}</label><InfoTip text={info} />
           {!allowed && <button type="button" onClick={() => openUpgrade(`${label} is a ${needs} feature`)} className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300 cursor-pointer"><Lock className="h-3 w-3" aria-hidden />{needs}</button>}
@@ -203,7 +203,7 @@ export function TelegramCard() {
               const q = a.prefs.quiet as { from: string; to: string } | null | undefined;
               return (
                 <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 px-3 text-sm">
-                  <label className="flex cursor-pointer items-center gap-2 text-[var(--text-primary)]"><input type="checkbox" checked={!!q} onChange={(e) => void act("quiet", () => post("/api/telegram/prefs", { quiet: e.target.checked ? { from: "22:30", to: "06:30" } : null }))} className="h-4 w-4 accent-violet-600" /> Quiet hours</label>
+                  <label className="flex cursor-pointer items-center gap-2 text-[var(--text-primary)]"><input type="checkbox" checked={!!q} onChange={(e) => void act("quiet", () => post("/api/telegram/prefs", { quiet: e.target.checked ? { from: "22:30", to: "06:30" } : null }))} className="h-4 w-4 accent-[#0f6b4a]" /> Quiet hours</label>
                   <InfoTip text="No nudges between these times. Reminders wait until the quiet time ends. Alarms and timers you set yourself still ring." />
                   {q && <><TimePicker value={q.from} onChange={(v) => void act("quiet", () => post("/api/telegram/prefs", { quiet: { from: v, to: q.to } }))} step={15} className="w-28" /><span className="text-xs text-[var(--text-muted)]">to</span><TimePicker value={q.to} onChange={(v) => void act("quiet", () => post("/api/telegram/prefs", { quiet: { from: q.from, to: v } }))} step={15} className="w-28" /></>}
                 </div>
@@ -216,7 +216,7 @@ export function TelegramCard() {
           </section>
 
           <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
-            <h3 className="inline-flex items-center gap-2 text-base font-extrabold text-[var(--text-primary)]"><Timer className="h-4 w-4 text-violet-500" aria-hidden /> Start a timer</h3>
+            <h3 className="inline-flex items-center gap-2 text-base font-extrabold text-[var(--text-primary)]"><Timer className="h-4 w-4 text-[#0f6b4a]" aria-hidden /> Start a timer</h3>
             <p className="mt-1 text-sm text-[var(--text-secondary)]">Pick a time. The bot messages you when it ends. You can also message the bot: <code className="rounded bg-[var(--surface-secondary)] px-1">/timer 25</code>{s.limits.alarms > 0 ? <> for a timer, or <code className="rounded bg-[var(--surface-secondary)] px-1">/alarm 06:00</code> for a daily alarm</> : null}.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {[25, 45, 60].map((m) => (
@@ -236,13 +236,13 @@ export function TelegramCard() {
 
         <div className="mt-4 hidden md:block">
           <div className="grid grid-cols-[minmax(0,1fr)_6rem_6rem_6rem] items-center gap-x-2 border-b border-[var(--border)] pb-2 text-xs font-black tracking-normal text-[var(--text-muted)]">
-            <span>Feature</span>{(["free", "plus", "pro"] as const).map((k) => <span key={k} className={`text-center ${col === k ? "text-violet-600 dark:text-violet-400" : ""}`}>{k === "free" ? "Start" : k === "plus" ? "Rank" : "Topper"}{col === k ? " · you" : ""}</span>)}
+            <span>Feature</span>{(["free", "plus", "pro"] as const).map((k) => <span key={k} className={`text-center ${col === k ? "text-[#0f6b4a] dark:text-[#4af5bf]" : ""}`}>{k === "free" ? "Start" : k === "plus" ? "Rank" : "Topper"}{col === k ? " · you" : ""}</span>)}
           </div>
           <ul className="divide-y divide-[var(--border-subtle)]">
             {TG_MATRIX.map((r) => (
               <li key={r.label} className="grid grid-cols-[minmax(0,1fr)_6rem_6rem_6rem] items-start gap-x-2 py-2.5">
                 <span className="flex flex-wrap items-center gap-1.5 text-sm text-[var(--text-primary)]">{r.label}<InfoTip text={r.info} /></span>
-                {(["free", "plus", "pro"] as const).map((k) => <span key={k} className={`flex justify-center rounded-lg py-0.5 ${col === k ? "bg-violet-500/5" : ""}`}><Mark v={r[k]} /></span>)}
+                {(["free", "plus", "pro"] as const).map((k) => <span key={k} className={`flex justify-center rounded-lg py-0.5 ${col === k ? "bg-[#0f6b4a]/5" : ""}`}><Mark v={r[k]} /></span>)}
               </li>
             ))}
           </ul>
@@ -255,7 +255,7 @@ export function TelegramCard() {
               <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">{r.info}</p>
               <div className="mt-2 grid grid-cols-3 gap-2">
                 {(["free", "plus", "pro"] as const).map((k) => (
-                  <span key={k} className={`flex flex-col items-center gap-1 rounded-lg py-1.5 ${col === k ? "bg-violet-500/10" : "bg-[var(--surface-secondary)]/60"}`}>
+                  <span key={k} className={`flex flex-col items-center gap-1 rounded-lg py-1.5 ${col === k ? "bg-[#0f6b4a]/10" : "bg-[var(--surface-secondary)]/60"}`}>
                     <span className="text-xs font-black tracking-normal text-[var(--text-muted)]">{k === "free" ? "Start" : k === "plus" ? "Rank" : "Topper"}</span><Mark v={r[k]} />
                   </span>
                 ))}
@@ -263,7 +263,7 @@ export function TelegramCard() {
             </li>
           ))}
         </ul>
-        {s.tier !== "pro" && <button type="button" onClick={() => openUpgrade("More from Telegram with a paid plan")} className="mt-4 inline-flex h-10 cursor-pointer items-center rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 text-sm font-bold text-white">{s.tier === "free" ? "Unlock reminders with Rank or Topper" : "Add the evening check and weekly report with Topper"}</button>}
+        {s.tier !== "pro" && <button type="button" onClick={() => openUpgrade("More from Telegram with a paid plan")} className="mt-4 inline-flex h-10 cursor-pointer items-center rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] px-5 text-sm font-bold text-white">{s.tier === "free" ? "Unlock reminders with Rank or Topper" : "Add the evening check and weekly report with Topper"}</button>}
       </section>
     </div>
   );

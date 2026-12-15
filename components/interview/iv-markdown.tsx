@@ -7,7 +7,7 @@
 import { Children, isValidElement, memo, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Copy, Play, Sparkles } from "lucide-react";
+import { Copy, Play, Leaf as Sparkles } from "lucide-react";
 import { ClassDiagram, SequenceDiagram } from "./iv-diagrams";
 
 export const slug = (s: string) => s.toLowerCase().replace(/[`*_]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

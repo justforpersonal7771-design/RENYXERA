@@ -125,10 +125,10 @@ export function DatePicker({
           compact
             ? "flex items-center gap-1.5 px-2 py-1 rounded-lg text-[10px] font-bold"
             : "w-full flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
-        } border text-[var(--text-primary)] outline-none transition-all duration-200 cursor-pointer ${
+        } border text-[var(--text-primary)] outline-none transition duration-200 cursor-pointer ${
           isOpen
-            ? "bg-[var(--surface)] border-violet-500/70 shadow-[0_0_0_4px_rgba(124,58,237,0.14),0_8px_24px_-12px_rgba(124,58,237,0.45)]"
-            : "bg-[var(--surface-secondary)] border-[var(--border)] hover:border-violet-400/60 focus-visible:border-violet-500/70 focus-visible:shadow-[0_0_0_4px_rgba(124,58,237,0.14),0_8px_24px_-12px_rgba(124,58,237,0.45)]"
+            ? "bg-[var(--surface)] border-[#0f6b4a]/70 shadow-[0_0_0_4px_rgba(14,26,20,0.14),0_8px_24px_-12px_rgba(14,26,20,0.45)]"
+            : "bg-[var(--surface-secondary)] border-[var(--border)] hover:border-[#0f6b4a]/60 focus-visible:border-[#0f6b4a]/70 focus-visible:shadow-[0_0_0_4px_rgba(14,26,20,0.14),0_8px_24px_-12px_rgba(14,26,20,0.45)]"
         }`}
       >
         <span className={selected ? "" : "text-[var(--text-muted)]"}>{label}</span>
@@ -203,11 +203,11 @@ export function DatePicker({
                       onClick={() => { onChange(iso); close(); }}
                       className={`h-8 rounded-lg text-xs font-bold transition-colors cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed disabled:hover:bg-transparent ${
                         isSelected
-                          ? "bg-indigo-600 text-white shadow-sm"
+                          ? "bg-[#0f6b4a] text-white shadow-sm"
                           : outside
                           ? "text-[var(--text-muted)]/40 hover:bg-[var(--surface-secondary)]"
                           : isToday
-                          ? "text-indigo-500 bg-indigo-500/10 hover:bg-indigo-500/20"
+                          ? "text-[#0f6b4a] bg-[#0f6b4a]/10 hover:bg-[#0f6b4a]/20"
                           : "text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"
                       }`}
                     >
@@ -221,7 +221,7 @@ export function DatePicker({
                 <button
                   type="button"
                   onClick={() => { setViewDate(new Date()); onChange(todayISO); close(); }}
-                  className="text-xs font-black tracking-normal text-indigo-500 hover:underline cursor-pointer"
+                  className="text-xs font-black tracking-normal text-[#0f6b4a] hover:underline cursor-pointer"
                 >
                   Today
                 </button>

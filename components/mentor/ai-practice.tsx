@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { openUpgrade } from "@/store/use-upgrade-modal-store";
-import { Check, Loader2, Sparkles, X } from "lucide-react";
+import { Check, Loader2, Leaf as Sparkles, X } from "lucide-react";
 import { PracticeGenerator } from "@/lib/ai/practice-generator";
 import { savePracticeSet } from "@/lib/ai/save-practice-set";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
@@ -47,7 +47,7 @@ export function AiPracticePanel({ topics, subjects }: { topics: { topic: string;
       const s = await PracticeGenerator.generateDiversePracticeSet(topic, subject, true);
       if (!s.length) setErr("I could not make a set right now. Try again in a moment, or check your plan's daily AI limit.");
       else setSet(s);
-    } catch (e) { setErr((e as Error).message || "Something went wrong."); } finally { setBusy(false); }
+    } catch (e) { setErr((e as Error).message || "The practice question did not load. Try again."); } finally { setBusy(false); }
   };
   const pick = (i: number, id: string, multi: boolean) => setAns((a) => {
     const c = a[i] ?? { picked: [], nat: "", done: false, ok: false }; if (c.done) return a;

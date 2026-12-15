@@ -64,21 +64,21 @@ export function StudyTimer() {
     <section aria-label="Study timer" data-tint="peach" className="card-pastel p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-1.5 text-xs font-black tracking-normal text-violet-600 dark:text-violet-400"><Timer className="h-3.5 w-3.5" aria-hidden /> Study timer{running && state.label ? ` · ${state.label}` : ""}</p>
+          <p className="inline-flex items-center gap-1.5 text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]"><Timer className="h-3.5 w-3.5" aria-hidden /> Study timer{running && state.label ? ` · ${state.label}` : ""}</p>
           <p className="mt-1 text-2xl font-extrabold font-num text-[var(--text-primary)]">{fmt(today)} <span className="text-sm font-semibold text-[var(--text-muted)]">of {GOAL_MIN / 60}h goal</span></p>
           <p className="text-xs text-[var(--text-muted)]">This week: {fmt(week)}</p>
         </div>
         <button type="button" onClick={toggle} aria-label={running ? "Pause study timer" : "Start study timer"}
-          className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-bold text-white cursor-pointer ${running ? "bg-amber-500" : "bg-gradient-to-r from-indigo-600 to-violet-600"}`}>
+          className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-xl px-4 text-sm font-bold text-white cursor-pointer ${running ? "bg-amber-500" : "bg-gradient-to-r from-[#0f6b4a] to-[#067f58]"}`}>
           {running ? <><Pause className="h-4 w-4" /> Pause</> : <><Play className="h-4 w-4 fill-current" /> Start</>}
         </button>
       </div>
       {running && (() => {
         const pos = live % 1800, onBreak = pos >= 1500, left = (onBreak ? 1800 : 1500) - pos;
-        return <p className={`mt-3 rounded-xl px-3 py-2 text-xs font-semibold ${onBreak ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-violet-500/10 text-violet-700 dark:text-violet-300"}`} aria-live="off">{onBreak ? "Short break, stretch and drink water" : "Focus round"}: <span className="font-num font-bold">{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span> left (25 minutes focus, 5 minutes break)</p>;
+        return <p className={`mt-3 rounded-xl px-3 py-2 text-xs font-semibold ${onBreak ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf]"}`} aria-live="off">{onBreak ? "Short break, stretch and drink water" : "Focus round"}: <span className="font-num font-bold">{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span> left (25 minutes focus, 5 minutes break)</p>;
       })()}
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--surface-secondary)]" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Daily goal progress">
-        <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 transition-[width] duration-500" style={{ width: `${pct}%` }} />
+        <div className="h-full rounded-full bg-gradient-to-r from-[#0f6b4a] to-[#067f58] transition-[width] duration-500" style={{ width: `${pct}%` }} />
       </div>
       {top.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-2" aria-label="Time by subject this week">

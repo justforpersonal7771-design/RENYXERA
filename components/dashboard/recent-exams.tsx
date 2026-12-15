@@ -53,7 +53,7 @@ export function RecentExams({ recentSessions }: RecentExamsProps) {
     <div data-tint="sky" className="@container card-pastel overflow-hidden flex flex-col h-full">
       <div className="px-6 py-5 border-b border-[var(--border-subtle)] flex items-center justify-between bg-[var(--surface-secondary)]">
         <h3 className="font-extrabold text-xs tracking-normal text-[var(--text-muted)] flex items-center gap-1.5">
-          <Award className="w-4 h-4 text-indigo-500" />
+          <Award className="w-4 h-4 text-[#0f6b4a]" />
           <span>Recent mock exams</span>
         </h3>
       </div>
@@ -104,7 +104,7 @@ export function RecentExams({ recentSessions }: RecentExamsProps) {
                             {session.accuracy}% · {session.correct}/{session.attempted} correct
                           </span>
                         )}
-                        <span className="capitalize font-bold text-indigo-600 dark:text-indigo-400">
+                        <span className="capitalize font-bold text-[#0f6b4a] dark:text-[#4af5bf]">
                           {session.status.toLowerCase().replace("_", " ")}
                         </span>
                       </div>
@@ -122,7 +122,7 @@ export function RecentExams({ recentSessions }: RecentExamsProps) {
                     <button
                       onClick={() => handlePracticeAgain(session)}
                       disabled={!testConfig || relaunchingId === session.id}
-                      className="flex items-center justify-center gap-1.5 px-4 py-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/20 dark:hover:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 border border-indigo-200/50 dark:border-indigo-900/40 text-xs font-bold tracking-normal rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0f6b4a]/10 hover:bg-[#0f6b4a]/10 dark:bg-[#0f6b4a]/20 dark:hover:bg-[#0f6b4a]/30 text-[#0f6b4a] dark:text-[#4af5bf] border border-[#0f6b4a]/50 dark:border-[#0f6b4a]/40 text-xs font-bold tracking-normal rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {relaunchingId === session.id
                         ? <Loader2 className="w-3.5 h-3.5 animate-spin" />

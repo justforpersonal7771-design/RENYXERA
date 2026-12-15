@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import {
   BarChart3, Target, Flame, Clock, ClipboardCheck, Brain, Award, Lock,
-  Footprints, Trophy, ScrollText, BookOpen, Compass, Crown, Bookmark, Sparkles,
+  Footprints, Trophy, ScrollText, BookOpen, Compass, Crown, Bookmark, Leaf as Sparkles,
 } from "lucide-react";
 import { useAnalyticsStore } from "@/store/use-analytics-store";
 import { useStudyStore } from "@/store/use-study-store";
@@ -74,7 +74,7 @@ export function StatsAchievements() {
 
   const tiles: { label: string; value: number; icon?: typeof Target; tint: string; suffix?: string; decimals?: number; sub?: string; gauge?: boolean }[] = [
     { label: "Accuracy", value: stats.accuracy, suffix: "%", tint: "", gauge: true, sub: "Correct answers overall" },
-    { label: "Questions attempted", value: stats.questionsAttempted, icon: BarChart3, tint: "text-indigo-500 bg-indigo-500/10" },
+    { label: "Questions attempted", value: stats.questionsAttempted, icon: BarChart3, tint: "text-[#0f6b4a] bg-[#0f6b4a]/10" },
     { label: "Current streak", value: stats.currentStreak, suffix: stats.currentStreak === 1 ? " day" : " days", icon: Flame, tint: "text-rose-500 bg-rose-500/10", sub: `Best: ${stats.longestStreak} ${stats.longestStreak === 1 ? "day" : "days"}` },
     { label: "Hours studied", value: stats.hoursStudied, decimals: 1, suffix: "h", icon: Clock, tint: "text-amber-500 bg-amber-500/10" },
     { label: "Tests completed", value: stats.testsCompleted, icon: ClipboardCheck, tint: "text-sky-500 bg-sky-500/10", sub: stats.fullPapersCompleted ? `${stats.fullPapersCompleted} full ${stats.fullPapersCompleted === 1 ? "paper" : "papers"}` : undefined },
@@ -93,7 +93,7 @@ export function StatsAchievements() {
         aria-label="Your stats"
       >
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-indigo-500/10 text-indigo-500">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-[#0f6b4a]/10 text-[#0f6b4a]">
             <BarChart3 className="w-5 h-5" />
           </div>
           <div>
@@ -200,7 +200,7 @@ export function StatsAchievements() {
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={{ type: "spring", stiffness: 500, damping: 18, delay: 0.5 }}
-                        className="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-xs font-bold tracking-normal"
+                        className="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white text-xs font-bold tracking-normal"
                       >
                         New
                       </motion.span>
@@ -215,7 +215,7 @@ export function StatsAchievements() {
                           initial={{ width: 0 }}
                           animate={{ width: loading ? 0 : `${a.progress * 100}%` }}
                           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-                          className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500"
+                          className="h-full rounded-full bg-gradient-to-r from-[#0f6b4a] to-[#067f58]"
                         />
                       </div>
                       <span className="text-[10px] font-num font-semibold text-[var(--text-secondary)] whitespace-nowrap">

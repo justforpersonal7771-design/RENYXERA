@@ -59,7 +59,7 @@ export default function BrowseTopicsPage() {
       </header>
       <label className="relative block max-w-xl">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" aria-hidden />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a topic, for example “deadlock”" aria-label="Search topics" className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] pl-10 pr-3 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-violet-500" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a topic, for example “deadlock”" aria-label="Search topics" className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] pl-10 pr-3 text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[#0f6b4a]" />
       </label>
       {!isInitialized ? <div className="skeleton-shimmer h-64 rounded-3xl" /> : shown.length === 0 ? <p className="text-sm text-[var(--text-secondary)]">No topic matches “{q}”.</p> : (
         <>

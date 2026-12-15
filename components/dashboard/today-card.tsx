@@ -27,7 +27,7 @@ export function TodayCard({ pendingMistakes, streak, sessions = [] }: { pendingM
     <section aria-label="Today" data-tint="mint" className="card-pastel p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">Today</p>
+          <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Today</p>
           <p className="mt-1 text-lg font-extrabold text-[var(--text-primary)]">
             {n > 0 ? `Revise ${n} question${n === 1 ? "" : "s"} you got wrong · about ${n * MIN_PER_QUESTION} min` : "Your revision queue is clear — take a fresh practice set"}
           </p>
@@ -48,7 +48,7 @@ export function TodayCard({ pendingMistakes, streak, sessions = [] }: { pendingM
       </ul>
       <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {n > 0 && (
-          <Link href="/revision" className="group flex items-center justify-between rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3 text-sm font-bold text-white shadow-md shadow-violet-500/25">
+          <Link href="/revision" className="group flex items-center justify-between rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] px-4 py-3 text-sm font-bold text-white shadow-md">
             <span className="inline-flex items-center gap-2"><RefreshCw className="h-4 w-4" aria-hidden /> Start revision</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
@@ -58,7 +58,7 @@ export function TodayCard({ pendingMistakes, streak, sessions = [] }: { pendingM
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
         <Link href="/setup" className="group flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 text-sm font-bold text-[var(--text-primary)]">
-          <span className="inline-flex items-center gap-2"><Target className="h-4 w-4 text-violet-500" aria-hidden /> 10-question practice</span>
+          <span className="inline-flex items-center gap-2"><Target className="h-4 w-4 text-[#0f6b4a]" aria-hidden /> 10-question practice</span>
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
         <Link href="/browse" className="group flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 py-3 text-sm font-bold text-[var(--text-primary)]">

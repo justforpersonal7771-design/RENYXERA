@@ -60,7 +60,7 @@ export function GithubHeatmap({ snapshots }: GithubHeatmapProps) {
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: Math.min(idx * 0.006, 0.4), duration: 0.2 }}
-                className={`relative w-4 h-4 rounded-sm ${color} transition-[transform,background-color] duration-300 hover:scale-125 cursor-pointer group`}
+                className={`relative w-4 h-4 rounded-sm ${color} transition-[transform,background-color] duration-300 cursor-pointer group`}
               >
                 {/* Embedded HTML Tooltip */}
                 <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 hidden group-hover:block z-50 pointer-events-none">

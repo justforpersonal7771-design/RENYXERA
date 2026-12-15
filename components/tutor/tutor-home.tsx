@@ -9,7 +9,7 @@ import { DeskSelect } from "@/components/desk/desk-select";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MathJaxContext } from "better-react-mathjax";
-import { PanelLeftOpen, Bookmark, ClipboardX, Filter, GraduationCap, LayoutGrid, List, ListPlus, NotebookPen, Search, Sparkles, Target, X } from "lucide-react";
+import { PanelLeftOpen, Bookmark, ClipboardX, Filter, GraduationCap, LayoutGrid, List, ListPlus, NotebookPen, Search, Leaf as Sparkles, Target, X } from "lucide-react";
 import { MentorSwitch } from "@/components/mentor/mentor-switch";
 import { TutorHistoryMenu } from "@/components/mentor/tutor-history";
 import { HistoryRail, type RailRow } from "@/components/desk/history-rail";

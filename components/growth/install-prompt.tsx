@@ -25,11 +25,11 @@ export function InstallPrompt() {
   if (!user || !ev || hidden) return null;
   const dismiss = () => { setHidden(true); try { localStorage.setItem(DISMISS, "1"); } catch { /* ignore */ } };
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-violet-500/25 bg-violet-500/5 px-4 py-3" role="region" aria-label="Install app">
-      <Download className="h-5 w-5 shrink-0 text-violet-500" aria-hidden />
+    <div className="flex items-center gap-3 rounded-2xl border border-[#0f6b4a]/25 bg-[#0f6b4a]/5 px-4 py-3" role="region" aria-label="Install app">
+      <Download className="h-5 w-5 shrink-0 text-[#0f6b4a]" aria-hidden />
       <p className="min-w-0 flex-1 text-sm text-[var(--text-secondary)]"><span className="font-bold text-[var(--text-primary)]">Install RENYXERA</span> on your home screen for one-tap practice.</p>
       <button type="button" onClick={async () => { await ev.prompt(); const r = await ev.userChoice; if (r.outcome === "accepted") setEv(null); else dismiss(); }}
-        className="h-9 shrink-0 rounded-lg bg-violet-600 px-3 text-xs font-bold text-white cursor-pointer">Install</button>
+        className="h-9 shrink-0 rounded-lg bg-[#0f6b4a] px-3 text-xs font-bold text-white cursor-pointer">Install</button>
       <button type="button" onClick={dismiss} aria-label="Dismiss" className="shrink-0 rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"><X className="h-4 w-4" /></button>
     </div>
   );

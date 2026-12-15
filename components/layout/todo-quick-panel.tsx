@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, GripVertical, Plus, Trash2, Sparkles, PartyPopper } from "lucide-react";
+import { Check, GripVertical, Plus, Trash2, Leaf as Sparkles, PartyPopper } from "lucide-react";
 import { useTodoStore } from "@/store/use-todo-store";
 import { TodoItem } from "@/types/todo.types";
 import { CountUp } from "@/components/ui/interactive";
@@ -205,7 +205,7 @@ export function TodoQuickPanel() {
                     <button
                       onClick={() => deleteItem(item.id)}
                       aria-label="Delete task"
-                      className="p-1 rounded-none opacity-100 sm:opacity-0 group-hover:opacity-100 text-[var(--text-muted)] hover:text-rose-600 transition-all cursor-pointer shrink-0"
+                      className="p-1 rounded-none opacity-100 sm:opacity-0 group-hover:opacity-100 text-[var(--text-muted)] hover:text-rose-600 transition cursor-pointer shrink-0"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

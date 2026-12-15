@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePaperLabel } from "@/lib/branch/use-paper-label";
 import { useRouter } from "next/navigation";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { Sparkles, Flame, CheckCircle2, TrendingUp, Trophy, Compass, ArrowRight, BrainCircuit } from "lucide-react";
+import { Leaf as Sparkles, Flame, CheckCircle2, TrendingUp, Trophy, Compass, ArrowRight, BrainCircuit } from "lucide-react";
 import { CountUp, RadialGauge, TiltCard, InfoTip } from "@/components/ui/interactive";
 import { useDisplayName, useTargetYear } from "@/store/use-auth-store";
 import { BrandName } from "@/components/brand/wordmark";
@@ -93,7 +93,7 @@ export function HeroSection({ streak, solved, accuracy, onNewExam, loading = fal
   // Cursor-following light across the whole banner.
   const mx = useSpring(useMotionValue(70), { stiffness: 120, damping: 20 });
   const my = useSpring(useMotionValue(20), { stiffness: 120, damping: 20 });
-  const glow = useMotionTemplate`radial-gradient(600px circle at ${mx}% ${my}%, rgba(139,92,246,0.28), transparent 55%)`;
+  const glow = useMotionTemplate`radial-gradient(600px circle at ${mx}% ${my}%, rgba(14,26,20,0.28), transparent 55%)`;
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
@@ -107,19 +107,19 @@ export function HeroSection({ streak, solved, accuracy, onNewExam, loading = fal
   return (
     <div
       onPointerMove={onMove}
-      className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-900 via-indigo-950 to-slate-900 border border-indigo-500/20 text-white shadow-xl p-6 md:p-8"
+      className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0f6b4a] via-[#0f6b4a] to-slate-900 border border-[#0f6b4a]/20 text-white shadow-xl p-6 md:p-8"
     >
       {/* Ambient drifting orbs + cursor light */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
           animate={reduce ? undefined : { scale: [1, 1.2, 1], x: [0, 40, 0], y: [0, -30, 0], opacity: [0.15, 0.25, 0.15] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 blur-3xl opacity-20"
+          className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-gradient-to-br from-[#0f6b4a] to-[#067f58] blur-3xl opacity-20"
         />
         <motion.div
           animate={reduce ? undefined : { scale: [1.2, 1, 1.2], x: [0, -40, 0], y: [0, 30, 0], opacity: [0.1, 0.2, 0.1] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-gradient-to-br from-pink-500 to-violet-600 blur-3xl opacity-15"
+          className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-gradient-to-br from-[#0f6b4a] to-[#067f58] blur-3xl opacity-15"
         />
         <motion.div className="absolute inset-0" style={{ background: glow }} />
       </div>
@@ -129,10 +129,10 @@ export function HeroSection({ streak, solved, accuracy, onNewExam, loading = fal
             in the very first server-rendered paint, not only after hydration. */}
         <div className="flex flex-col justify-between max-w-2xl">
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/10 backdrop-blur-md rounded-full text-xs sm:text-[13px] font-semibold border border-white/10 text-indigo-50">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/10 backdrop-blur-md rounded-full text-xs sm:text-[13px] font-semibold border border-white/10 text-[#4af5bf]">
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               <span suppressHydrationWarning>
-                {greetingLine ?? <>Welcome to <BrandName onDark /></>} <span className="text-indigo-200/80 font-medium">— ready for today&apos;s session?</span>
+                {greetingLine ?? <>Welcome to <BrandName onDark /></>} <span className="text-[#4af5bf]/80 font-medium">— ready for today&apos;s session?</span>
               </span>
             </div>
 
@@ -148,7 +148,7 @@ export function HeroSection({ streak, solved, accuracy, onNewExam, loading = fal
               </span>
             </h1>
 
-            <p className="text-indigo-100/80 font-medium text-sm md:text-base leading-relaxed max-w-xl">
+            <p className="text-[#4af5bf]/80 font-medium text-sm md:text-base leading-relaxed max-w-xl">
               <BrandName onDark /> is your GATE <PaperLabel /> study engine: practise real previous-year questions, find your weak spots with
               analytics, and get unstuck with an AI Mentor. Keep your streak going every day.
             </p>
@@ -159,7 +159,7 @@ export function HeroSection({ streak, solved, accuracy, onNewExam, loading = fal
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={onNewExam}
-              className="group inline-flex items-center gap-2 px-6 py-3.5 bg-gradient-to-r from-indigo-500 to-violet-600 font-bold text-sm rounded-xl shadow-lg shadow-indigo-500/30 cursor-pointer"
+              className="group inline-flex items-center gap-2 px-6 py-3.5 bg-gradient-to-r from-[#0f6b4a] to-[#067f58] font-bold text-sm rounded-xl shadow-lg cursor-pointer"
             >
               Start practice session
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -238,7 +238,7 @@ export function HeroSection({ streak, solved, accuracy, onNewExam, loading = fal
           </TiltCard>
 
           <TiltCard as="button" onClick={() => router.push("/ai-mentor")} ariaLabel="Open your readiness report in AI Mentor" className={`${tile} items-center`}>
-            <div className="w-full text-xs font-bold text-violet-300 tracking-normal flex items-center gap-1.5">
+            <div className="w-full text-xs font-bold text-[#4af5bf] tracking-normal flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
               <span>Readiness</span>
               <span className="ml-auto" onClick={(e) => e.stopPropagation()}>

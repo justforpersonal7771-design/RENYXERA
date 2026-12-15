@@ -95,13 +95,13 @@ export function ShareResultButton({ title, subtitle, stats, getLink, className =
   return (
     <span ref={box} className="relative flex">
       <button type="button" onClick={() => setMenu((o) => !o)} disabled={busy} aria-haspopup="menu" aria-expanded={menu}
-        className={`group inline-flex flex-1 items-center justify-center gap-2 h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm font-bold text-[var(--text-primary)] hover:border-violet-500/50 disabled:opacity-60 cursor-pointer ${className}`}>
-        {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Share2 className="w-4 h-4 text-violet-500 transition-transform group-hover:scale-110" />} <span className="whitespace-nowrap">Challenge<span className="hidden sm:inline"> a friend</span></span>
+        className={`group inline-flex flex-1 items-center justify-center gap-2 h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm font-bold text-[var(--text-primary)] hover:border-[#0f6b4a]/50 disabled:opacity-60 cursor-pointer ${className}`}>
+        {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Share2 className="w-4 h-4 text-[#0f6b4a] transition-transform group-hover:scale-110" />} <span className="whitespace-nowrap">Challenge<span className="hidden sm:inline"> a friend</span></span>
       </button>
       {menu && (
         <div role="menu" aria-label="Challenge a friend" className="absolute bottom-full left-0 z-30 mb-2 w-60 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5 popover-surface">
-          <button type="button" role="menuitem" onClick={shareLink} className="flex w-full cursor-pointer items-start gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-[var(--surface-secondary)]"><Link2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-500" aria-hidden /><span><span className="block text-sm font-bold text-[var(--text-primary)]">Send a challenge</span><span className="block text-xs text-[var(--text-muted)]">Friends see your score and can take the same questions</span></span></button>
-          <button type="button" role="menuitem" onClick={share} className="flex w-full cursor-pointer items-start gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-[var(--surface-secondary)]"><Download className="mt-0.5 h-4 w-4 shrink-0 text-violet-500" aria-hidden /><span><span className="block text-sm font-bold text-[var(--text-primary)]">Download card</span><span className="block text-xs text-[var(--text-muted)]">A picture of your result to post</span></span></button>
+          <button type="button" role="menuitem" onClick={shareLink} className="flex w-full cursor-pointer items-start gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-[var(--surface-secondary)]"><Link2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0f6b4a]" aria-hidden /><span><span className="block text-sm font-bold text-[var(--text-primary)]">Send a challenge</span><span className="block text-xs text-[var(--text-muted)]">Friends see your score and can take the same questions</span></span></button>
+          <button type="button" role="menuitem" onClick={share} className="flex w-full cursor-pointer items-start gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-[var(--surface-secondary)]"><Download className="mt-0.5 h-4 w-4 shrink-0 text-[#0f6b4a]" aria-hidden /><span><span className="block text-sm font-bold text-[var(--text-primary)]">Download card</span><span className="block text-xs text-[var(--text-muted)]">A picture of your result to post</span></span></button>
         </div>
       )}
     </span>

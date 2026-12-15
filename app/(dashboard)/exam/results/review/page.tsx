@@ -13,7 +13,7 @@ import { QuestionRepository } from "@/lib/repository/question-repository";
 import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
 import { MathJaxContext } from "better-react-mathjax";
 import { useStudyStore } from "@/store/use-study-store";
-import { Bookmark, BookmarkCheck, Sun, Moon, ArrowLeft, ArrowRight, Home, StickyNote, Activity, RefreshCw, CheckCircle2, XCircle, MinusCircle, Sparkles, LayoutGrid, X } from "lucide-react";
+import { Bookmark, BookmarkCheck, Sun, Moon, ArrowLeft, ArrowRight, Home, StickyNote, Activity, RefreshCw, CheckCircle2, XCircle, MinusCircle, Leaf as Sparkles, LayoutGrid, X } from "lucide-react";
 import { FullscreenToggle } from "@/components/ui/fullscreen-toggle";
 import { FullscreenNavigation } from "@/components/ui/fullscreen-navigation";
 import { useTheme } from "next-themes";
@@ -90,12 +90,12 @@ export default function ReviewPage() {
     <div className="flex h-dvh w-full flex-col items-center justify-center gap-3 bg-[var(--background)] p-6 text-center">
       <p className="font-bold text-[var(--text-primary)]">Couldn't load the question bank.</p>
       <p className="text-sm text-[var(--text-secondary)]">Your test is saved. Check your connection and try again.</p>
-      <button onClick={() => window.location.reload()} className="mt-1 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white cursor-pointer">Try again</button>
+      <button onClick={() => window.location.reload()} className="mt-1 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer">Try again</button>
     </div>
   );
   if (loading || (session && !repoReady)) return (
     <div className="flex h-dvh w-full items-center justify-center bg-[var(--background)]">
-      <div className="font-bold tracking-normal animate-pulse text-indigo-600 dark:text-indigo-400">Loading Review Engine...</div>
+      <div className="font-bold tracking-normal animate-pulse text-[#0f6b4a] dark:text-[#4af5bf]">Loading Review Engine...</div>
     </div>
   );
   if (!session) return <div className="p-8 text-center text-rose-500 font-bold bg-[var(--background)] h-dvh">Result not found.</div>;
@@ -186,7 +186,7 @@ export default function ReviewPage() {
               >
                 <LogoMarkFx className="h-7 w-7" />
               </button>
-              <span className="hidden lg:inline-block text-[10px] bg-violet-500/10 text-violet-700 dark:text-violet-300 px-2 py-1 rounded-md font-semibold shrink-0">Review</span>
+              <span className="hidden lg:inline-block text-[10px] bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] px-2 py-1 rounded-md font-semibold shrink-0">Review</span>
               {q && (
                 <span className="text-[var(--text-primary)] bg-[var(--surface-secondary)] px-2 py-1 rounded-md border border-[var(--border)] font-num text-[12px] font-bold shrink-0">
                   {currentIndex + 1}<span className="text-[var(--text-muted)] font-normal">/{draftQuestions.length}</span>
@@ -235,7 +235,7 @@ export default function ReviewPage() {
                   className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition"
                   title="Bookmark Question"
                 >
-                  {isCurrentBookmarked ? <BookmarkCheck className="w-4 h-4 text-indigo-500" /> : <Bookmark className="w-4 h-4" />}
+                  {isCurrentBookmarked ? <BookmarkCheck className="w-4 h-4 text-[#0f6b4a]" /> : <Bookmark className="w-4 h-4" />}
                 </button>
                 <button
                   onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -246,7 +246,7 @@ export default function ReviewPage() {
                 </button>
                 <button
                   onClick={() => router.push(`/ai-tutor?qid=${qId}`)}
-                  className="group relative overflow-hidden flex items-center gap-1.5 h-8 px-2.5 sm:px-3 text-xs font-semibold grad-brand text-white rounded-lg shadow-md shadow-violet-500/30 cursor-pointer"
+                  className="group relative overflow-hidden flex items-center gap-1.5 h-8 px-2.5 sm:px-3 text-xs font-semibold grad-brand text-white rounded-lg shadow-md cursor-pointer"
                   title="Explain this question with the AI Tutor"
                 >
                   <Sparkles className="relative w-3.5 h-3.5 transition-transform group-hover:rotate-12" />
@@ -443,7 +443,7 @@ export default function ReviewPage() {
                           <motion.span
                             layoutId={layoutKey}
                             aria-hidden="true"
-                            className="absolute inset-0 rounded-xl ring-[3px] ring-inset ring-indigo-500 dark:ring-indigo-400 shadow-[0_0_14px_rgba(99,102,241,0.5)]"
+                            className="absolute inset-0 rounded-xl ring-[3px] ring-inset ring-[#0f6b4a] dark:ring-[#0f6b4a] shadow-[0_0_14px_rgba(14,26,20,0.5)]"
                             transition={{ type: "spring", stiffness: 500, damping: 34 }}
                           />
                         )}
@@ -482,7 +482,7 @@ export default function ReviewPage() {
               <textarea
                 value={notesValue}
                 onChange={(e) => handleNotesChange(e.target.value)}
-                placeholder="Hints, formulas or reminders for this question (saves automatically)"
+                placeholder="Hints, formulas or reminders for this question (saves automatically)" aria-label="Hints, formulas or reminders for this question (saves automatically)"
                 className="w-full flex-1 min-h-[72px] p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--text-primary)] resize-none text-xs leading-relaxed"
               />
                   </div>
@@ -504,7 +504,7 @@ export default function ReviewPage() {
                           <div className="flex items-center gap-1">
                             {q && <ReportIssueButton questionId={q.question_id} source="review" compact />}
                             <button onClick={handleBookmarkToggle} className="p-1.5 rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors" title="Bookmark Question">
-                              {isCurrentBookmarked ? <BookmarkCheck className="w-4 h-4 text-indigo-500" /> : <Bookmark className="w-4 h-4" />}
+                              {isCurrentBookmarked ? <BookmarkCheck className="w-4 h-4 text-[#0f6b4a]" /> : <Bookmark className="w-4 h-4" />}
                             </button>
                             <button onClick={() => setShowNav(false)} className="p-1.5 rounded-md text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] transition-colors" aria-label="Close">
                               <X className="w-4 h-4" />
@@ -543,7 +543,7 @@ export default function ReviewPage() {
               <textarea
                 value={notesValue}
                 onChange={(e) => handleNotesChange(e.target.value)}
-                placeholder="Hints, formulas or reminders for this question (saves automatically)"
+                placeholder="Hints, formulas or reminders for this question (saves automatically)" aria-label="Hints, formulas or reminders for this question (saves automatically)"
                 className="w-full flex-1 min-h-[72px] p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--text-primary)] resize-none text-xs leading-relaxed"
               />
                         </div>

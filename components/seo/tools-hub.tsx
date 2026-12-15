@@ -79,7 +79,7 @@ export function ToolsHub() {
                   const Icon = r.href === "/downloads" ? Download : ICONS[r.icon];
                   return (
                     <li key={r.href} className="flex-1">
-                      <Link href={bh(r.href)} className="group relative flex h-full items-center gap-4 overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-4 transition-all hover:-translate-y-0.5 hover:shadow-lg sm:p-5">
+                      <Link href={bh(r.href)} className="group relative flex h-full items-center gap-4 overflow-hidden rounded-[24px] border border-[var(--border)] bg-[var(--surface)] p-4 transition hover:-translate-y-0.5 hover:shadow-lg sm:p-5">
                         <span aria-hidden className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full opacity-0 blur-xl transition-opacity group-hover:opacity-30" style={{ background: ink }} />
                         <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-2xl" style={{ background: tint, color: ink }}><Icon className="h-7 w-7" /></span>
                         <span className="relative min-w-0 flex-1">

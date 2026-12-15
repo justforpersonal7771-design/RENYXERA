@@ -123,9 +123,9 @@ function Pager({ m, onStep }: { m: Msg; onStep: (id: string, d: -1 | 1) => void 
 function LogoToggle({ open, onClick, label }: { open: boolean; onClick: () => void; label: string }) {
   return (
     <button type="button" onClick={onClick} aria-label={label} title={label} className="group/logo relative grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl transition-colors hover:bg-[var(--surface)]/70 focus-visible:bg-[var(--surface)]/70">
-      <MentorLogo className="h-9 transition-all duration-200 group-hover/logo:scale-75 group-hover/logo:opacity-0 group-focus-visible/logo:scale-75 group-focus-visible/logo:opacity-0" mode="blink" />
-      {open ? <PanelLeftClose className="absolute h-5 w-5 scale-75 text-[var(--text-primary)] opacity-0 transition-all duration-200 group-hover/logo:scale-100 group-hover/logo:opacity-100 group-focus-visible/logo:scale-100 group-focus-visible/logo:opacity-100" />
-        : <PanelLeftOpen className="absolute h-5 w-5 scale-75 text-[var(--text-primary)] opacity-0 transition-all duration-200 group-hover/logo:scale-100 group-hover/logo:opacity-100 group-focus-visible/logo:scale-100 group-focus-visible/logo:opacity-100" />}
+      <MentorLogo className="h-9 transition duration-200 group-hover/logo:scale-75 group-hover/logo:opacity-0 group-focus-visible/logo:scale-75 group-focus-visible/logo:opacity-0" mode="blink" />
+      {open ? <PanelLeftClose className="absolute h-5 w-5 scale-75 text-[var(--text-primary)] opacity-0 transition duration-200 group-hover/logo:scale-100 group-hover/logo:opacity-100 group-focus-visible/logo:scale-100 group-focus-visible/logo:opacity-100" />
+        : <PanelLeftOpen className="absolute h-5 w-5 scale-75 text-[var(--text-primary)] opacity-0 transition duration-200 group-hover/logo:scale-100 group-hover/logo:opacity-100 group-focus-visible/logo:scale-100 group-focus-visible/logo:opacity-100" />}
     </button>
   );
 }
@@ -250,7 +250,7 @@ function ChatScreen() {
         </div>
       )}
       <form hidden={c.guestLocked} onSubmit={(e) => { e.preventDefault(); submit(); }}
-        className={`relative flex flex-wrap items-center border-2 border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_30px_-18px_rgba(67,56,202,.55)] transition-[border-radius,border-color] duration-200 focus-within:border-[var(--tint-sky-ink)] ${stacked || big || narrow ? "rounded-3xl px-4 pb-2 pt-3" : "rounded-full py-1.5 pl-5 pr-2"}`}>
+        className={`relative flex flex-wrap items-center border-2 border-[var(--border)] bg-[var(--surface)] shadow-[0_10px_30px_-18px_rgba(14,26,20,.55)] transition-[border-radius,border-color] duration-200 focus-within:border-[var(--tint-sky-ink)] ${stacked || big || narrow ? "rounded-3xl px-4 pb-2 pt-3" : "rounded-full py-1.5 pl-5 pr-2"}`}>
         <textarea ref={taRef} value={input} rows={1} autoFocus={empty} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } if (e.key === "Escape" && c.busy) c.stop(); }}
           maxLength={1500} placeholder={`Ask ${CHATBOT_NAME}`} aria-label={`Message ${CHATBOT_NAME}`}
           className={`field-bare block min-h-6 resize-none leading-6 text-[var(--text-primary)] ${stacked || big || narrow ? `w-full basis-full ${showExpand ? "pr-8" : ""}` : "min-w-0 flex-1"}`} />

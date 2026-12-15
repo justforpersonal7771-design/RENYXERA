@@ -28,11 +28,11 @@ export default function SyllabusPage() {
       {/* Hero */}
       <header className="w-full lg:flex lg:items-end lg:justify-between lg:gap-8">
         <div className="min-w-0 flex-1">
-        <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">{SYLLABUS_SOURCE.exam} · official · {SYLLABUS_SOURCE.institute}</p>
+        <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">{SYLLABUS_SOURCE.exam} · official · {SYLLABUS_SOURCE.institute}</p>
         <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">GATE CS 2027 syllabus <span className="grad-brand bg-clip-text text-transparent">with weightage</span></h1>
         <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">The official syllabus, organised into sections, subjects and topics — and next to every one, how many marks it has really carried in GATE CS papers from {span}, and whether it is rising or cooling.</p>
         <div className="mt-4 flex flex-wrap gap-2 text-sm">
-          <a href={SYLLABUS_SOURCE.cs} target="_blank" rel="noopener noreferrer" download className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] font-semibold text-[var(--text-primary)] hover:border-violet-500/50"><FileText className="w-4 h-4 text-violet-500" /> Download official GATE 2027 CS &amp; IT syllabus (PDF) <Download className="w-3.5 h-3.5" /></a>
+          <a href={SYLLABUS_SOURCE.cs} target="_blank" rel="noopener noreferrer" download className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] font-semibold text-[var(--text-primary)] hover:border-[#0f6b4a]/50"><FileText className="w-4 h-4 text-[#0f6b4a]" /> Download official GATE 2027 CS &amp; IT syllabus (PDF) <Download className="w-3.5 h-3.5" /></a>
           <Link href="/gate-updates" className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-[var(--border)] text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]">GATE updates</Link>
         </div>
         </div>
@@ -54,9 +54,9 @@ export default function SyllabusPage() {
           <Donut slices={groups.map((g) => ({ label: g.name, value: g.share }))} center="100" sub="marks" legend={false} />
           <ul className="mt-5 space-y-2">
             {groups.map((g) => (
-              <li key={g.name}><a href={`#${g.slug}`} className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 bg-[var(--surface-secondary)]/60 hover:bg-violet-500/10 transition-colors">
+              <li key={g.name}><a href={`#${g.slug}`} className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 bg-[var(--surface-secondary)]/60 hover:bg-[#0f6b4a]/10 transition-colors">
                 <span className="min-w-0"><span className="block text-sm font-bold text-[var(--text-primary)]">{g.name}</span><span className="block text-[11px] text-[var(--text-muted)]">{g.blurb}</span></span>
-                <span className="font-num font-extrabold text-violet-600 dark:text-violet-400">{g.share.toFixed(1)}%</span>
+                <span className="font-num font-extrabold text-[#0f6b4a] dark:text-[#4af5bf]">{g.share.toFixed(1)}%</span>
               </a></li>
             ))}
           </ul>
@@ -87,7 +87,7 @@ export default function SyllabusPage() {
         <section key={g.name} id={g.slug} className="pt-4 first:pt-0 scroll-mt-4">
           <div className="flex items-end justify-between gap-4 border-b border-[var(--border-subtle)] pb-3 mb-4">
             <div>
-              <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">Section {gi + 1}</p>
+              <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Section {gi + 1}</p>
               <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)]">{g.name}</h2>
               <p className="text-xs text-[var(--text-muted)]">{g.blurb}</p>
             </div>
@@ -98,7 +98,7 @@ export default function SyllabusPage() {
               const maxUnit = Math.max(1, ...s.units.map((u) => u.marks));
               return (
                 <article key={s.title} id={s.slug} className="scroll-mt-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
-                  <header className="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-6 bg-gradient-to-r from-violet-500/[0.07] to-transparent border-b border-[var(--border-subtle)]">
+                  <header className="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-6 bg-gradient-to-r from-[#0f6b4a]/[0.07] to-transparent border-b border-[var(--border-subtle)]">
                     <div className="min-w-0">
                       <p className="text-xs font-black tracking-normal text-[var(--text-muted)]">{s.official}</p>
                       <h3 className="text-lg sm:text-xl font-extrabold text-[var(--text-primary)]">{s.title}</h3>
@@ -106,7 +106,7 @@ export default function SyllabusPage() {
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="hidden sm:block"><Sparkline values={s.byYear} /></div>
-                      <div className="text-right"><p className="text-2xl font-extrabold font-num text-violet-600 dark:text-violet-400 leading-none">{s.share.toFixed(1)}%</p><TrendBadge values={s.byYear} className="mt-1" /></div>
+                      <div className="text-right"><p className="text-2xl font-extrabold font-num text-[#0f6b4a] dark:text-[#4af5bf] leading-none">{s.share.toFixed(1)}%</p><TrendBadge values={s.byYear} className="mt-1" /></div>
                     </div>
                   </header>
                   <ol className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[var(--border-subtle)]">
@@ -116,16 +116,16 @@ export default function SyllabusPage() {
                           <p className="font-bold text-[var(--text-primary)]"><span className="font-num text-[var(--text-muted)] mr-1.5">{ui + 1}.</span>{u.name}</p>
                           <p className="shrink-0 text-right font-num"><span className="font-extrabold text-[var(--text-primary)]">{s.marks ? Math.round((u.marks / s.marks) * 100) : 0}%</span><span className="block text-[10px] text-[var(--text-muted)]">{u.marks} marks</span></p>
                         </div>
-                        <div className="mt-2 h-1.5 rounded-full bg-[var(--surface-secondary)] overflow-hidden"><div className="chart-grow-x h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500" style={{ width: `${Math.max(2, (u.marks / maxUnit) * 100)}%` }} /></div>
+                        <div className="mt-2 h-1.5 rounded-full bg-[var(--surface-secondary)] overflow-hidden"><div className="chart-grow-x h-full rounded-full bg-gradient-to-r from-[#0f6b4a] via-[#0f6b4a] to-[#067f58]" style={{ width: `${Math.max(2, (u.marks / maxUnit) * 100)}%` }} /></div>
                         <ul className="mt-3 flex flex-wrap gap-1.5">
                           {u.itemStats.map((it) => {
                             const pct = u.marks ? Math.round((it.marks / u.marks) * 100) : 0;
                             const tip = it.tag ? `${it.questions} question${it.questions === 1 ? "" : "s"} · ${it.marks} marks in past papers${it.shared > 1 ? ` — counted together with ${it.shared - 1} other item${it.shared > 2 ? "s" : ""} of this unit (tag: ${it.tag})` : ""}` : "Not asked directly yet";
                             return (
                               <li key={it.name} title={tip} className="relative overflow-hidden inline-flex items-center gap-1.5 pl-2 pr-1.5 py-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--surface-secondary)] text-[12px] text-[var(--text-secondary)]">
-                                <span aria-hidden className="absolute inset-y-0 left-0 bg-violet-500/10" style={{ width: `${pct}%` }} />
+                                <span aria-hidden className="absolute inset-y-0 left-0 bg-[#0f6b4a]/10" style={{ width: `${pct}%` }} />
                                 <span className="relative">{it.name}</span>
-                                <span className={`relative font-num text-[10px] font-bold ${it.marks ? "text-violet-700 dark:text-violet-300" : "text-[var(--text-muted)]"}`}>{it.marks ? `${pct}%${it.shared > 1 ? "*" : ""}` : "—"}</span>
+                                <span className={`relative font-num text-[10px] font-bold ${it.marks ? "text-[#0f6b4a] dark:text-[#4af5bf]" : "text-[var(--text-muted)]"}`}>{it.marks ? `${pct}%${it.shared > 1 ? "*" : ""}` : "—"}</span>
                               </li>
                             );
                           })}
@@ -138,7 +138,7 @@ export default function SyllabusPage() {
                   </ol>
                   {s.links.length > 0 && (
                     <footer className="flex flex-wrap gap-x-5 gap-y-2 px-5 sm:px-6 py-3 border-t border-[var(--border-subtle)]">
-                      {s.links.map((l) => <Link key={l.slug} href={`/topics/${l.slug}`} className="inline-flex items-center gap-1 text-xs font-bold text-violet-600 dark:text-violet-400 hover:underline">{l.name} · {l.count} PYQs &amp; analysis <ArrowRight className="w-3 h-3" /></Link>)}
+                      {s.links.map((l) => <Link key={l.slug} href={`/topics/${l.slug}`} className="inline-flex items-center gap-1 text-xs font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">{l.name} · {l.count} PYQs &amp; analysis <ArrowRight className="w-3 h-3" /></Link>)}
                     </footer>
                   )}
                 </article>

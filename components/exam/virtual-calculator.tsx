@@ -28,10 +28,10 @@ const KEYS: K[] = [
   { k: "0", l: "0", kind: "num", r: 6, c: 7, cs: 2 }, fn(".", ".", 6, 9, "num"), fn("+", "+", 6, 10, "op"),
 ];
 const STYLE: Record<string, string> = {
-  fn: "bg-[var(--surface-secondary)] text-[var(--text-primary)] hover:bg-violet-500/15",
-  op: "bg-violet-500/12 text-violet-700 dark:text-violet-300 hover:bg-violet-500/25",
+  fn: "bg-[var(--surface-secondary)] text-[var(--text-primary)] hover:bg-[#0f6b4a]/15",
+  op: "bg-[#0f6b4a]/12 text-[#0f6b4a] dark:text-[#4af5bf] hover:bg-[#0f6b4a]/25",
   num: "bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border)] hover:bg-[var(--surface-secondary)] font-bold",
-  eq: "bg-gradient-to-br from-indigo-600 to-violet-600 text-white hover:brightness-110 font-extrabold",
+  eq: "bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white hover:brightness-110 font-extrabold",
   clear: "bg-rose-500/12 text-rose-600 dark:text-rose-300 hover:bg-rose-500/25",
   mem: "bg-sky-500/12 text-sky-700 dark:text-sky-300 hover:bg-sky-500/25",
 };
@@ -144,7 +144,7 @@ export function VirtualCalculator({ open, onClose, anchor = "top" }: { open: boo
     <div role="radiogroup" aria-label="Angle mode" className="grid grid-cols-2 rounded-md border border-[var(--border)] bg-[var(--surface-secondary)] p-0.5">
       {(["deg", "rad"] as const).map((m) => (
         <button key={m} type="button" role="radio" aria-checked={st.mode === m} onClick={() => key(m)}
-          className={`rounded text-[11px] font-bold transition cursor-pointer ${st.mode === m ? "bg-violet-600 text-white shadow-sm" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"}`}>{m === "deg" ? "Deg" : "Rad"}</button>
+          className={`rounded text-[11px] font-bold transition cursor-pointer ${st.mode === m ? "bg-[#0f6b4a] text-white shadow-sm" : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"}`}>{m === "deg" ? "Deg" : "Rad"}</button>
       ))}
     </div>
   );

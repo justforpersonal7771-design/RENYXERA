@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { usePaperLabel } from "@/lib/branch/use-paper-label";
-import { AlertCircle, Target, Sparkles, BookOpen, Clock, Zap, ScrollText, BrainCircuit, ArrowRight } from "lucide-react";
+import { AlertCircle, Target, Leaf as Sparkles, BookOpen, Clock, Zap, ScrollText, BrainCircuit, ArrowRight } from "lucide-react";
 import { TiltCard } from "@/components/ui/interactive";
 import { useRouter } from "next/navigation";
 
@@ -59,7 +59,7 @@ export function FocusCenter({
       desc: "Finish your active quiz before it expires.",
       actionLabel: "Resume Now",
       icon: Clock,
-      tint: "bg-blue-500/10 text-blue-500", btn: "from-blue-500 to-indigo-600 shadow-blue-500/30", glow: "bg-blue-500",
+      tint: "bg-blue-500/10 text-blue-500", btn: "from-blue-500 to-[#067f58] shadow-blue-500/30", glow: "bg-blue-500",
       onClick: onContinueSession
     }] : []),
     ...(weakestTopic ? [{
@@ -67,7 +67,7 @@ export function FocusCenter({
       desc: `Your accuracy in "${weakestTopic.topic}" is currently ${weakestTopic.acc.toFixed(0)}%.`,
       actionLabel: "Practice Topic",
       icon: AlertCircle,
-      tint: "bg-rose-500/10 text-rose-500", btn: "from-rose-500 to-pink-600 shadow-rose-500/30", glow: "bg-rose-500",
+      tint: "bg-rose-500/10 text-rose-500", btn: "from-rose-500 to-[#067f58] shadow-rose-500/30", glow: "bg-rose-500",
       onClick: () => router.push(`/setup?topic=${encodeURIComponent(weakestTopic.topic)}`)
     }] : []),
     ...(weakestSubject ? [{
@@ -83,7 +83,7 @@ export function FocusCenter({
       desc: `You have ${mistakesCount} unresolved questions in your mistakes log.`,
       actionLabel: "Launch Mistakes",
       icon: BookOpen,
-      tint: "bg-indigo-500/10 text-indigo-500", btn: "from-indigo-500 to-violet-600 shadow-indigo-500/30", glow: "bg-indigo-500",
+      tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]", btn: "from-[#0f6b4a] to-[#067f58]", glow: "bg-[#0f6b4a]",
       onClick: () => router.push("/mistakes")
     }] : []),
     {
@@ -91,7 +91,7 @@ export function FocusCenter({
       desc: "Start a balanced 10-question quiz to test your overall readiness.",
       actionLabel: "Start Test",
       icon: Zap,
-      tint: "bg-violet-500/10 text-violet-500", btn: "from-violet-500 to-fuchsia-600 shadow-violet-500/30", glow: "bg-violet-500",
+      tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]", btn: "from-[#0f6b4a] to-[#067f58]", glow: "bg-[#0f6b4a]",
       onClick: () => router.push("/setup")
     },
     // Evergreen suggestions so the desk is always a full row of three — a new learner
@@ -117,7 +117,7 @@ export function FocusCenter({
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 px-1">
-        <Sparkles className="w-4 h-4 text-indigo-500 animate-pulse" />
+        <Sparkles className="w-4 h-4 text-[#0f6b4a] animate-pulse" />
         <h3 className="font-extrabold text-xs tracking-normal text-[var(--text-muted)]">Today's Focus Desk</h3>
       </div>
       

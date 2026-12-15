@@ -8,7 +8,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BrainCircuit, CalendarClock, RotateCcw, Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowRight, BrainCircuit, CalendarClock, RotateCcw, Leaf as Sparkles, Target, Trophy } from "lucide-react";
 import { istHour } from "@/lib/time/ist";
 import { useDisplayName, useTargetYear } from "@/store/use-auth-store";
 import { useDaysToGate } from "@/lib/goals/use-days-to-gate";

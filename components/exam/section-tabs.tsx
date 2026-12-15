@@ -107,7 +107,7 @@ export function SectionTabs({ variant = "row" }: { variant?: "row" | "bar" }) {
             onClick={() => goToQuestion(sec.startIdx)}
             className={`relative flex-1 px-4 py-4 text-xs font-black tracking-normal transition-colors whitespace-nowrap focus:outline-none ${
               isActive
-                ? "text-indigo-600 dark:text-indigo-400"
+                ? "text-[#0f6b4a] dark:text-[#4af5bf]"
                 : "text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-gray-50/50 dark:hover:bg-gray-800/30"
             }`}
           >
@@ -115,14 +115,14 @@ export function SectionTabs({ variant = "row" }: { variant?: "row" | "bar" }) {
             {isActive && (
               <motion.div
                 layoutId="activeSectionTab"
-                className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-500 to-purple-600 dark:from-indigo-400 dark:to-purple-500"
+                className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0f6b4a] to-[#067f58] dark:from-[#0f6b4a] dark:to-[#067f58]"
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
               />
             )}
             {isActive && (
               <motion.div
                 layoutId="activeSectionBg"
-                className="absolute inset-0 bg-gradient-to-b from-indigo-50/20 to-indigo-50/5 dark:from-indigo-900/10 dark:to-transparent"
+                className="absolute inset-0 bg-gradient-to-b from-[#0f6b4a]/20 to-[#067f58]/5 dark:from-[#0f6b4a]/10 dark:to-transparent"
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
               />
             )}

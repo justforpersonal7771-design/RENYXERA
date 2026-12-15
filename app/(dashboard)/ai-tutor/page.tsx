@@ -12,7 +12,7 @@ import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
 import { MathJaxContext } from "better-react-mathjax";
 import { MentorComposer, MenuSelect } from "@/components/mentor/mentor-composer";
 import {
-  Sparkles, Loader2, Send, Bookmark, Star, ArrowLeft, ArrowRight,
+  Leaf as Sparkles, Loader2, Send, Bookmark, Star, ArrowLeft, ArrowRight,
   BookOpen, Lightbulb, Zap, HelpCircle, FileText, ChevronDown, ChevronUp,
   Download, Printer, Plus, CheckCircle, BrainCircuit, MessageSquare, ClipboardCheck, Trash2, AlertTriangle
 } from "lucide-react";
@@ -282,7 +282,7 @@ export default function AITutorWorkspace() {
       } catch (err: any) {
         if (!active || stopEpoch.current !== epoch) return;
         if (err.message !== "Request aborted") {
-          setError(err.message || "An error occurred.");
+          setError(err.message || "The Tutor did not answer. Check your connection and press Teach me again.");
         }
       } finally {
         if (active) {
@@ -743,7 +743,7 @@ export default function AITutorWorkspace() {
         <main className="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0 rounded-2xl border border-[var(--border)]">
 
           {/* LEFT PANEL: Question Details */}
-          <section className={`w-full border-r border-[var(--border)] bg-[var(--surface)] flex flex-col h-full overflow-hidden shrink-0 transition-all duration-300 ${isRightPanelCollapsed ? "lg:w-[50%]" : "lg:w-[34%] lg:min-w-[24rem] lg:max-w-[42rem]"
+          <section className={`w-full border-r border-[var(--border)] bg-[var(--surface)] flex flex-col h-full overflow-hidden shrink-0 transition duration-300 ${isRightPanelCollapsed ? "lg:w-[50%]" : "lg:w-[34%] lg:min-w-[24rem] lg:max-w-[42rem]"
             }`}>
             {question ? (
               <div className="flex-1 overflow-y-auto p-5 space-y-6 custom-scrollbar">
@@ -1197,7 +1197,7 @@ export default function AITutorWorkspace() {
                     </div>
                   ) : (
                     <textarea
-                      placeholder="Type personal study observations, key shortcuts to keep, or notes here... (Markdown & LaTeX supported)"
+                      placeholder="Type personal study observations, key shortcuts to keep, or notes here... (Markdown & LaTeX supported)" aria-label="Type personal study observations, key shortcuts to keep, or notes here... (Markdown & LaTeX supported)"
                       value={personalNotes}
                       onChange={(e) => setPersonalNotes(e.target.value)}
                       className="w-full h-24 p-2 text-xs border border-[var(--border-subtle)] rounded-lg bg-[var(--surface-secondary)] text-[var(--text-primary)] focus:outline-none focus:ring-1 focus:ring-[var(--rx-acc)] font-semibold"

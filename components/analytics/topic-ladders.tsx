@@ -15,7 +15,7 @@ const TIERS = [
   { name: "Silver", min: 40, cls: "from-slate-400 to-slate-300" },
   { name: "Gold", min: 60, cls: "from-amber-500 to-yellow-300" },
   { name: "Platinum", min: 75, cls: "from-cyan-500 to-sky-300" },
-  { name: "Diamond", min: 90, cls: "from-violet-500 to-fuchsia-400" },
+  { name: "Diamond", min: 90, cls: "from-[#0f6b4a] to-[#067f58]" },
 ] as const;
 const MIN_ATTEMPTS = 3;
 
@@ -38,7 +38,7 @@ export function TopicLadders({ topics }: { topics: TopicAnalytics[] }) {
 
   return (
     <section className="card-glass rounded-2xl p-6 shadow-sm">
-      <h3 className="font-bold text-sm tracking-tight text-[var(--text-primary)] mb-3 flex items-center gap-2"><Layers className="w-4 h-4 text-violet-500" /> Topic ladders</h3>
+      <h3 className="font-bold text-sm tracking-tight text-[var(--text-primary)] mb-3 flex items-center gap-2"><Layers className="w-4 h-4 text-[#0f6b4a]" /> Topic ladders</h3>
       {rows.length === 0 ? (
         <p className="text-sm text-[var(--text-muted)]">Answer at least {MIN_ATTEMPTS} questions in a topic to put it on the ladder — Bronze → Silver → Gold → Platinum → Diamond.</p>
       ) : (
@@ -66,7 +66,7 @@ export function TopicLadders({ topics }: { topics: TopicAnalytics[] }) {
             ))}
           </ol>
           {rows.length > 8 && (
-            <button onClick={() => setShowAll((v) => !v)} className="mt-3 text-xs font-semibold text-violet-600 dark:text-violet-400 cursor-pointer">{showAll ? "Show fewer" : `Show all ${rows.length} topics`}</button>
+            <button onClick={() => setShowAll((v) => !v)} className="mt-3 text-xs font-semibold text-[#0f6b4a] dark:text-[#4af5bf] cursor-pointer">{showAll ? "Show fewer" : `Show all ${rows.length} topics`}</button>
           )}
         </>
       )}

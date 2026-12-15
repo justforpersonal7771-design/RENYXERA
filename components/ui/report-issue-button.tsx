@@ -67,17 +67,17 @@ export function ReportIssueButton({ questionId, source = "app", compact = false 
                 <fieldset className="mt-4 space-y-1.5">
                   <legend className="sr-only">What&apos;s wrong?</legend>
                   {REASONS.map(([v, l]) => (
-                    <label key={v} className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-sm cursor-pointer ${reason === v ? "border-violet-500/50 bg-violet-500/10 text-[var(--text-primary)]" : "border-[var(--border)] text-[var(--text-secondary)]"}`}>
-                      <input type="radio" name={`reason-${questionId}`} value={v} checked={reason === v} onChange={() => setReason(v)} className="accent-violet-600" />{l}
+                    <label key={v} className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-sm cursor-pointer ${reason === v ? "border-[#0f6b4a]/50 bg-[#0f6b4a]/10 text-[var(--text-primary)]" : "border-[var(--border)] text-[var(--text-secondary)]"}`}>
+                      <input type="radio" name={`reason-${questionId}`} value={v} checked={reason === v} onChange={() => setReason(v)} className="accent-[#0f6b4a]" />{l}
                     </label>
                   ))}
                 </fieldset>
-                <textarea value={details} onChange={(e) => setDetails(e.target.value.slice(0, 1000))} rows={3} placeholder="Anything that helps us fix it (optional)"
-                  className="mt-3 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] p-3 text-sm text-[var(--text-primary)] outline-none focus:border-violet-500/60" />
+                <textarea value={details} onChange={(e) => setDetails(e.target.value.slice(0, 1000))} rows={3} placeholder="Anything that helps us fix it (optional)" aria-label="Anything that helps us fix it (optional)"
+                  className="mt-3 w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] p-3 text-sm text-[var(--text-primary)] outline-none focus:border-[#0f6b4a]/60" />
                 {!signedIn && <div className="mt-3"><TurnstileWidget ref={turnstileRef} onToken={setCaptcha} /></div>}
                 <div className="mt-4 flex justify-end gap-2">
                   <button type="button" onClick={() => setOpen(false)} className="h-10 px-4 rounded-xl text-sm font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] cursor-pointer">Cancel</button>
-                  <button type="button" onClick={submit} disabled={busy} className="h-10 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-bold shadow-md shadow-violet-500/25 disabled:opacity-60 inline-flex items-center gap-2 cursor-pointer">
+                  <button type="button" onClick={submit} disabled={busy} className="h-10 px-4 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white text-sm font-bold shadow-md disabled:opacity-60 inline-flex items-center gap-2 cursor-pointer">
                     {busy && <Loader2 className="w-4 h-4 animate-spin" />} Send report
                   </button>
                 </div>

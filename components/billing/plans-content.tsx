@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { branchByCode } from "@/lib/branches";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Crown, Loader2, Sparkles, X } from "lucide-react";
+import { Check, Crown, Loader2, Leaf as Sparkles, X } from "lucide-react";
 import { PinnedPlans } from "@/components/billing/pinned-plans";
 import { PlansCompare } from "@/components/billing/plans-compare";
 import { startPurchaseTour } from "@/components/billing/post-purchase-tour";

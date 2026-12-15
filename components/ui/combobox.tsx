@@ -99,7 +99,7 @@ export function Combobox({
     if (!t) return text;
     const i = text.toLowerCase().indexOf(t.toLowerCase());
     if (i < 0) return text;
-    return <>{text.slice(0, i)}<mark className="bg-violet-500/20 text-inherit rounded px-0.5">{text.slice(i, i + t.length)}</mark>{text.slice(i + t.length)}</>;
+    return <>{text.slice(0, i)}<mark className="bg-[#0f6b4a]/20 text-inherit rounded px-0.5">{text.slice(i, i + t.length)}</mark>{text.slice(i + t.length)}</>;
   };
 
   let lastGroup: string | undefined;
@@ -107,7 +107,7 @@ export function Combobox({
   return (
     <>
       <button ref={btn} type="button" aria-haspopup="listbox" aria-expanded={open} aria-label={ariaLabel} onClick={() => setOpen((o) => !o)}
-        className={`w-full flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-sm text-left transition-colors cursor-pointer bg-[var(--surface)] ${open ? "border-violet-500 ring-2 ring-violet-500/25" : "border-[var(--border)] hover:border-violet-500/40"}`}>
+        className={`w-full flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-sm text-left transition-colors cursor-pointer bg-[var(--surface)] ${open ? "border-[#0f6b4a] ring-2 ring-[#0f6b4a]/25" : "border-[var(--border)] hover:border-[#0f6b4a]/40"}`}>
         <span className={`truncate ${value ? "text-[var(--text-primary)] font-medium" : "text-[var(--text-muted)]"}`}>{value || placeholder}</span>
         <span className="flex items-center gap-1 shrink-0">
           {value && <span role="button" tabIndex={-1} aria-label="Clear" onClick={(e) => { e.stopPropagation(); onChange(""); }} className="p-0.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"><X className="w-3.5 h-3.5" /></span>}
@@ -138,11 +138,11 @@ export function Combobox({
                     <div key={r.kind + r.o.value}>
                       {header && <p className="px-2.5 pt-2.5 pb-1 text-xs font-black tracking-normal text-[var(--text-muted)]">{header}</p>}
                       <button type="button" role="option" aria-selected={selected} data-row={i} onMouseEnter={() => setActive(i)} onClick={() => choose(i)}
-                        className={`w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-all cursor-pointer ${active === i ? "bg-violet-500/10 text-[var(--text-primary)] translate-x-0.5" : "text-[var(--text-secondary)]"}`}>
+                        className={`w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition cursor-pointer ${active === i ? "bg-[#0f6b4a]/10 text-[var(--text-primary)] translate-x-0.5" : "text-[var(--text-secondary)]"}`}>
                         {r.kind === "add" ? (
-                          <><span className="w-5 h-5 rounded-md bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center shrink-0"><Plus className="w-3.5 h-3.5" /></span><span className="font-semibold">{addLabel} “{r.o.value}”</span></>
+                          <><span className="w-5 h-5 rounded-md bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white flex items-center justify-center shrink-0"><Plus className="w-3.5 h-3.5" /></span><span className="font-semibold">{addLabel} “{r.o.value}”</span></>
                         ) : (
-                          <><span className="flex-1 min-w-0 truncate">{highlight(r.o.value)}</span>{selected && <Check className="w-4 h-4 text-violet-600 shrink-0" />}</>
+                          <><span className="flex-1 min-w-0 truncate">{highlight(r.o.value)}</span>{selected && <Check className="w-4 h-4 text-[#0f6b4a] shrink-0" />}</>
                         )}
                       </button>
                     </div>

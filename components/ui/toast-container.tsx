@@ -13,7 +13,7 @@ const ICONS: Record<ToastType, typeof CheckCircle2> = {
 const COLORS: Record<ToastType, string> = {
   success: "text-emerald-500 border-emerald-500/20 bg-emerald-500/5",
   error: "text-rose-500 border-rose-500/20 bg-rose-500/5",
-  info: "text-indigo-500 border-indigo-500/20 bg-indigo-500/5",
+  info: "text-[#0f6b4a] border-[#0f6b4a]/20 bg-[#0f6b4a]/5",
 };
 
 export function ToastContainer() {

@@ -56,14 +56,14 @@ export default async function QuestionPage({ params }: { params: Promise<{ paper
     <div className="py-8 sm:py-12 max-w-3xl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <nav aria-label="Breadcrumb" className="text-sm flex flex-wrap items-center gap-1 text-[var(--text-secondary)]">
-        <Link href="/pyq" className="hover:text-violet-600">GATE {p.paperCode} PYQs</Link><span aria-hidden="true">/</span>
-        <Link href={`/pyq/${p.slug}`} className="hover:text-violet-600">{p.label}</Link><span aria-hidden="true">/</span>
+        <Link href="/pyq" className="hover:text-[#0f6b4a]">GATE {p.paperCode} PYQs</Link><span aria-hidden="true">/</span>
+        <Link href={`/pyq/${p.slug}`} className="hover:text-[#0f6b4a]">{p.label}</Link><span aria-hidden="true">/</span>
         <span className="text-[var(--text-primary)] font-semibold">Q{question.question_no}</span>
       </nav>
 
       <h1 className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">{p.label} — Question {question.question_no}</h1>
       <p className="mt-2 flex flex-wrap gap-2 text-xs font-bold tracking-normal">
-        <Link href={`/topics/${subjectSlug(question.subject || "")}`} className="px-2 py-1 rounded-md bg-violet-500/10 text-violet-700 dark:text-violet-300 hover:bg-violet-500/20">{question.subject}</Link>
+        <Link href={`/topics/${subjectSlug(question.subject || "")}`} className="px-2 py-1 rounded-md bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] hover:bg-[#0f6b4a]/20">{question.subject}</Link>
         <span className="px-2 py-1 rounded-md bg-[var(--surface-secondary)] text-[var(--text-secondary)] normal-case">{question.topic}</span>
         <span className="px-2 py-1 rounded-md bg-[var(--surface-secondary)] text-[var(--text-secondary)]">{question.question_type}</span>
         <span className="px-2 py-1 rounded-md bg-[var(--surface-secondary)] text-[var(--text-secondary)]">{question.marks} mark{Number(question.marks) > 1 ? "s" : ""}{question.question_type === "MCQ" ? ` · −${Number(question.marks) === 2 ? "2/3" : "1/3"} if wrong` : ""}</span>
@@ -78,11 +78,11 @@ export default async function QuestionPage({ params }: { params: Promise<{ paper
       <SponsorSlot context={`${question.subject} ${question.topic}`} seed={Number(question.question_no)} />
 
       <nav aria-label="More questions" className="mt-6 grid grid-cols-2 gap-3">
-        {prev ? <Link href={`/pyq/${p.slug}/q${prev.question_no}`} className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] p-3 text-sm font-semibold text-[var(--text-primary)] hover:border-violet-500/50"><ArrowLeft className="w-4 h-4" /> Q{prev.question_no}</Link> : <span />}
-        {next ? <Link href={`/pyq/${p.slug}/q${next.question_no}`} className="inline-flex items-center justify-end gap-2 rounded-xl border border-[var(--border)] p-3 text-sm font-semibold text-[var(--text-primary)] hover:border-violet-500/50">Q{next.question_no} <ArrowRight className="w-4 h-4" /></Link> : <span />}
+        {prev ? <Link href={`/pyq/${p.slug}/q${prev.question_no}`} className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] p-3 text-sm font-semibold text-[var(--text-primary)] hover:border-[#0f6b4a]/50"><ArrowLeft className="w-4 h-4" /> Q{prev.question_no}</Link> : <span />}
+        {next ? <Link href={`/pyq/${p.slug}/q${next.question_no}`} className="inline-flex items-center justify-end gap-2 rounded-xl border border-[var(--border)] p-3 text-sm font-semibold text-[var(--text-primary)] hover:border-[#0f6b4a]/50">Q{next.question_no} <ArrowRight className="w-4 h-4" /></Link> : <span />}
       </nav>
 
-      <Link href={`/setup?branch=${p.branch}&subject=${encodeURIComponent(question.subject || "")}&topic=${encodeURIComponent(question.topic || "")}&utm_source=seo&utm_medium=question&utm_campaign=practise_topic`} className="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 p-4 text-white shadow-md shadow-violet-500/25 transition hover:-translate-y-0.5">
+      <Link href={`/setup?branch=${p.branch}&subject=${encodeURIComponent(question.subject || "")}&topic=${encodeURIComponent(question.topic || "")}&utm_source=seo&utm_medium=question&utm_campaign=practise_topic`} className="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] p-4 text-white shadow-md transition hover:-translate-y-0.5">
         <span><span className="block text-sm font-extrabold">Practise more on {question.topic}</span><span className="block text-xs text-white/80">Timed, in the real exam interface · free to start</span></span>
         <ArrowRight className="h-5 w-5 shrink-0" />
       </Link>
@@ -97,8 +97,8 @@ export default async function QuestionPage({ params }: { params: Promise<{ paper
               const rp = paperOfQuestion(r.question_id);
               return rp ? (
                 <li key={r.question_id}>
-                  <Link href={`/pyq/${rp.slug}/q${r.question_no}`} className="block rounded-xl border border-[var(--border)] p-3 hover:border-violet-500/50">
-                    <span className="text-xs font-bold text-violet-600 dark:text-violet-400">{rp.label} · Q{r.question_no}</span>
+                  <Link href={`/pyq/${rp.slug}/q${r.question_no}`} className="block rounded-xl border border-[var(--border)] p-3 hover:border-[#0f6b4a]/50">
+                    <span className="text-xs font-bold text-[#0f6b4a] dark:text-[#4af5bf]">{rp.label} · Q{r.question_no}</span>
                     <span className="block text-sm text-[var(--text-primary)] line-clamp-2">{plainText(r, 140) || "Question with a figure"}</span>
                   </Link>
                 </li>

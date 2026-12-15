@@ -13,7 +13,7 @@ import { toLocalDateStr } from "@/lib/utils";
 import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
 import { AIResponseParser } from "@/lib/ai/ai-response-parser";
 import {
-  Sparkles, Loader2, BrainCircuit, Activity, Clock, Zap, Star, AlertTriangle,
+  Leaf as Sparkles, Loader2, BrainCircuit, Activity, Clock, Zap, Star, AlertTriangle,
   HelpCircle, ShieldCheck, TrendingUp, Calendar, BookOpen, Layers, CheckCircle2, Flame, Award, CalendarPlus, Check, Search, StickyNote
 } from "lucide-react";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
@@ -387,7 +387,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
 
         {loading || !(forceReady || (readiness && plannerCompletion !== null && patternsDone && timelineDone && (planDone || Object.keys(topicMasteryMap).length === 0))) ? (
           <div className="py-24 flex flex-col items-center justify-center gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#0f6b4a]" />
             <span className="text-xs font-bold text-[var(--text-secondary)] tracking-normal">Syncing complete learning memory logs...</span>
           </div>
         ) : (
@@ -406,10 +406,10 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
             initial={{ opacity: 0, y: -8, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="bg-gradient-to-br from-blue-600 via-violet-600 to-fuchsia-600 text-white p-6 md:p-7 rounded-[var(--card-radius)] shadow-lg shadow-violet-600/20 relative overflow-hidden"
+            className="bg-gradient-to-br from-blue-600 via-[#0f6b4a] to-[#067f58] text-white p-6 md:p-7 rounded-[var(--card-radius)] shadow-lg relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-300/20 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-40 h-40 bg-fuchsia-400/20 rounded-full blur-3xl -ml-8 -mb-8 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-40 h-40 bg-[#0f6b4a]/20 rounded-full blur-3xl -ml-8 -mb-8 pointer-events-none" />
 
             <div className="relative z-10 flex flex-col lg:flex-row gap-6 lg:items-stretch">
               {/* Identity + coach message */}
@@ -431,7 +431,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                   </div>
                 </div>
                 <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{coachAdvice.greeting}</h1>
-                <p className="text-sm font-medium leading-relaxed text-indigo-100 max-w-2xl">
+                <p className="text-sm font-medium leading-relaxed text-[#4af5bf] max-w-2xl">
                   {coachAdvice.body}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
@@ -455,31 +455,31 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
               {readiness && (
                 <div className="lg:w-[340px] shrink-0 bg-white/10 border border-white/15 rounded-2xl p-4 backdrop-blur-sm space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black tracking-normal text-indigo-100 flex items-center gap-1">
+                    <span className="text-xs font-black tracking-normal text-[#4af5bf] flex items-center gap-1">
                       <Award className="w-3.5 h-3.5" /> Readiness Predictor
                     </span>
-                    <span className="px-2 py-0.5 bg-white text-indigo-700 rounded text-xs font-black tracking-normal">{readiness.readinessRating}</span>
+                    <span className="px-2 py-0.5 bg-white text-[#0f6b4a] rounded text-xs font-black tracking-normal">{readiness.readinessRating}</span>
                   </div>
                   <div className="flex items-center gap-4 py-1">
                     <RadialGauge value={readiness.expectedMarks} size={86} stroke={8} from="#67e8f9" to="#f0abfc" track="#fff" trackOpacity={0.15}>
                       <div className="text-center leading-none">
                         <CountUp value={readiness.expectedMarks} className="text-xl font-bold" />
-                        <span className="block text-[8px] font-semibold text-indigo-200 mt-0.5">/ 100</span>
+                        <span className="block text-[8px] font-semibold text-[#4af5bf] mt-0.5">/ 100</span>
                       </div>
                     </RadialGauge>
                     <div className="min-w-0">
-                      <span className="block text-xs font-bold text-indigo-200 tracking-normal">Expected rank</span>
+                      <span className="block text-xs font-bold text-[#4af5bf] tracking-normal">Expected rank</span>
                       <span className="block text-2xl font-bold">#<CountUp value={readiness.expectedRank} /></span>
-                      <span className="block text-[10px] font-medium text-indigo-100/80">Likely range {readiness.confidenceInterval[0]}–{readiness.confidenceInterval[1]} marks</span>
+                      <span className="block text-[10px] font-medium text-[#4af5bf]/80">Likely range {readiness.confidenceInterval[0]}–{readiness.confidenceInterval[1]} marks</span>
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-[10px] font-bold pt-1 border-t border-white/15">
                     <div className="flex flex-col">
-                      <span className="text-indigo-200 text-xs tracking-normal">Suggested mock</span>
+                      <span className="text-[#4af5bf] text-xs tracking-normal">Suggested mock</span>
                       <span className="text-white">{readiness.suggestedMockDate}</span>
                     </div>
                     <div className="flex flex-col">
-                      <span className="text-indigo-200 text-xs tracking-normal">Revision target</span>
+                      <span className="text-[#4af5bf] text-xs tracking-normal">Revision target</span>
                       <span className="text-white">{readiness.revisionCompletionDate}</span>
                     </div>
                   </div>
@@ -504,7 +504,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
                 <div>
                   <h3 className="text-sm font-extrabold text-[var(--text-primary)] tracking-normal flex items-center gap-1.5">
-                    <CalendarPlus className="w-4 h-4 text-indigo-500" />
+                    <CalendarPlus className="w-4 h-4 text-[#0f6b4a]" />
                     AI Study Plan Suggestions
                   </h3>
                   <p className="text-[11px] font-semibold text-[var(--text-muted)] mt-0.5">Derived from your real revision priority and mistake data. Nothing is added to your calendar unless you click.</p>
@@ -529,7 +529,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                           <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${
                             s.priority === "High" ? "bg-rose-500/10 text-rose-500" :
                             s.priority === "Medium" ? "bg-amber-500/10 text-amber-600 dark:text-amber-400" :
-                            "bg-indigo-500/10 text-indigo-500"
+                            "bg-[#0f6b4a]/10 text-[#0f6b4a]"
                           }`}>Suggested: {s.priority}</span>
                           <span className="text-xs text-[var(--text-muted)] font-num">{s.suggestedDate}</span>
                         </div>
@@ -587,7 +587,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
 {/* Learning Health Metrics Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {[
-                  { label: "Learning Velocity", val: `${readiness?.velocityScore ?? 50}/100`, desc: "Solving rate index", icon: TrendingUp, badge: "bg-indigo-500/10", color: "text-indigo-500", glow: "bg-indigo-500", href: "/analytics",
+                  { label: "Learning Velocity", val: `${readiness?.velocityScore ?? 50}/100`, desc: "Solving rate index", icon: TrendingUp, badge: "bg-[#0f6b4a]/10", color: "text-[#0f6b4a]", glow: "bg-[#0f6b4a]", href: "/analytics",
                     info: "How quickly you are getting through material, from your recent solving rate. Higher means you are covering ground faster." },
                   { label: "Spaced Revision Debt", val: `${mistakes.filter(m => !m.mastered).length} items`, desc: "Pending queue", icon: Layers, badge: "bg-amber-500/10", color: "text-amber-500", glow: "bg-amber-500", href: "/mistakes",
                     info: "Mistakes you have not mastered yet. Clearing these is usually the fastest way to gain marks. Click to review them." },
@@ -629,7 +629,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                 <div className="flex justify-between items-center border-b border-[var(--border-subtle)] pb-3">
                   <div>
                     <h3 className="text-sm font-extrabold text-[var(--text-primary)] tracking-normal flex items-center gap-1.5">
-                      <Layers className="w-4 h-4 text-indigo-500" />
+                      <Layers className="w-4 h-4 text-[#0f6b4a]" />
                       Concept Prerequisite Knowledge Graph
                     </h3>
                     <p className="text-[11px] font-semibold text-[var(--text-muted)] mt-0.5">Diagnose underlying concept weaknesses before revising topics.</p>
@@ -658,7 +658,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                               whileTap={{ scale: 0.95 }}
                               onClick={() => handleDiagnosePrerequisites(q.topic)}
                               title={q.topic}
-                              className={`max-w-full truncate px-2 py-1 rounded-lg border text-[10px] font-semibold cursor-pointer ${toneOf(q.m)} ${selectedTopic === q.topic ? "ring-2 ring-indigo-500/50" : ""}`}
+                              className={`max-w-full truncate px-2 py-1 rounded-lg border text-[10px] font-semibold cursor-pointer ${toneOf(q.m)} ${selectedTopic === q.topic ? "ring-2 ring-[#0f6b4a]/50" : ""}`}
                             >
                               {q.topic.length > 22 ? q.topic.slice(0, 21) + "…" : q.topic} · <span className="font-num">{q.m}%</span>
                             </motion.button>
@@ -694,7 +694,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                                     Object.values(topicMasteryMap).forEach((tm) => { masteries[tm.topic] = tm.score; });
                                     setDiagnostics(KnowledgeGraph.diagnosePrerequisiteWeaknesses(t, masteries));
                                   }}
-                                  className={`hover:text-indigo-500 cursor-pointer truncate max-w-[160px] ${i === graphTrail.length - 1 ? "text-[var(--text-primary)]" : ""}`}
+                                  className={`hover:text-[#0f6b4a] cursor-pointer truncate max-w-[160px] ${i === graphTrail.length - 1 ? "text-[var(--text-primary)]" : ""}`}
                                 >
                                   {t}
                                 </button>
@@ -806,8 +806,8 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                       type="text"
                       value={shortcutSearch}
                       onChange={(e) => setShortcutSearch(e.target.value)}
-                      placeholder="Filter by subject, topic, or trick text..."
-                      className="w-full pl-9 pr-3 py-2 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-lg text-xs font-semibold text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-indigo-500"
+                      placeholder="Filter by subject, topic, or trick text..." aria-label="Filter by subject, topic, or trick text..."
+                      className="w-full pl-9 pr-3 py-2 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-lg text-xs font-semibold text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[#0f6b4a]"
                     />
                   </div>
                 )}
@@ -838,7 +838,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                               navigator.clipboard.writeText(b.aiShortcut || "");
                               useToastStore.getState().show("Shortcut trick copied!");
                             }}
-                            className="text-[9px] font-black uppercase text-indigo-500 hover:underline"
+                            className="text-[9px] font-black uppercase text-[#0f6b4a] hover:underline"
                           >
                             Copy Formula
                           </button>
@@ -861,10 +861,10 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
               <div className="card-pastel p-5 space-y-4" data-tint="mint">
                 <div className="flex justify-between items-center border-b border-[var(--border-subtle)] pb-3">
                   <h3 className="text-sm font-extrabold text-[var(--text-primary)] tracking-normal flex items-center gap-1.5">
-                    <StickyNote className="w-4 h-4 text-indigo-500" />
+                    <StickyNote className="w-4 h-4 text-[#0f6b4a]" />
                     Saved Notes
                   </h3>
-                  <span className="text-[10px] bg-indigo-500/10 text-indigo-500 px-2 py-0.5 rounded font-black uppercase">{savedNotes.length} Saved</span>
+                  <span className="text-[10px] bg-[#0f6b4a]/10 text-[#0f6b4a] px-2 py-0.5 rounded font-black uppercase">{savedNotes.length} Saved</span>
                 </div>
 
                 {savedNotes.length > 0 && (
@@ -874,8 +874,8 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                       type="text"
                       value={notesSearch}
                       onChange={(e) => setNotesSearch(e.target.value)}
-                      placeholder="Filter by subject, topic, or note text..."
-                      className="w-full pl-9 pr-3 py-2 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-lg text-xs font-semibold text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-indigo-500"
+                      placeholder="Filter by subject, topic, or note text..." aria-label="Filter by subject, topic, or note text..."
+                      className="w-full pl-9 pr-3 py-2 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-lg text-xs font-semibold text-[var(--text-primary)] outline-none focus:ring-1 focus:ring-[#0f6b4a]"
                     />
                   </div>
                 )}
@@ -980,8 +980,8 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                               transition={{ duration: 0.25 }}
                               className="overflow-hidden"
                             >
-                              <div className="mt-1 p-2.5 bg-indigo-500/5 border border-indigo-500/20 rounded-lg text-[11px] text-[var(--text-secondary)] font-medium leading-relaxed">
-                                <span className="block text-xs font-bold tracking-normal text-indigo-500 mb-1">How to fix it</span>
+                              <div className="mt-1 p-2.5 bg-[#0f6b4a]/5 border border-[#0f6b4a]/20 rounded-lg text-[11px] text-[var(--text-secondary)] font-medium leading-relaxed">
+                                <span className="block text-xs font-bold tracking-normal text-[#0f6b4a] mb-1">How to fix it</span>
                                 {p.suggestedFix}
                               </div>
                             </motion.div>
@@ -999,7 +999,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
 {/* Learning Timeline Journey Map (Part 12) */}
               <div className="card-pastel p-5 space-y-4" data-tint="butter">
                 <h3 className="text-sm font-extrabold text-[var(--text-primary)] tracking-normal flex items-center gap-1.5 border-b border-[var(--border-subtle)] pb-3">
-                  <Activity className="w-4 h-4 text-indigo-500" />
+                  <Activity className="w-4 h-4 text-[#0f6b4a]" />
                   Your Learning Timeline
                 </h3>
 
@@ -1008,7 +1008,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                     No active timeline logs compiled. Master mistakes or add bookmarks to seed milestones.
                   </div>
                 ) : (
-                  <div className="relative border-l-2 border-indigo-100 dark:border-indigo-950/60 ml-2 pl-4 space-y-6 max-h-[400px] overflow-y-auto custom-scrollbar">
+                  <div className="relative border-l-2 border-[#0f6b4a]/30 dark:border-[#0f6b4a]/60 ml-2 pl-4 space-y-6 max-h-[400px] overflow-y-auto custom-scrollbar">
                     {timeline.map((t, idx) => (
                       <motion.div
                         key={t.id}
@@ -1017,7 +1017,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                         transition={{ delay: Math.min(idx * 0.04, 0.3) }}
                         className="relative"
                       >
-                        <span className="absolute -left-[25px] top-1.5 bg-indigo-500 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-[var(--surface)]" />
+                        <span className="absolute -left-[25px] top-1.5 bg-[#0f6b4a] w-2.5 h-2.5 rounded-full border-2 border-white dark:border-[var(--surface)]" />
                         <span className="text-[9px] font-bold text-[var(--text-muted)] block">{new Date(t.timestamp).toLocaleDateString()}</span>
                         <span className="font-extrabold text-xs text-[var(--text-primary)] block mt-0.5">{t.title}</span>
                         <p className="text-[11px] font-semibold text-[var(--text-secondary)] leading-relaxed mt-0.5">

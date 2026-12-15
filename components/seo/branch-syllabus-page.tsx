@@ -21,14 +21,14 @@ export function BranchSyllabusPage({ code }: { code: BranchCode }) {
     <article className="w-full space-y-8">
       <header className="w-full lg:flex lg:items-end lg:justify-between lg:gap-8">
         <div className="min-w-0 flex-1">
-        <p className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">Official syllabus · GATE 2027</p>
+        <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Official syllabus · GATE 2027</p>
         <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">GATE {s.paper} syllabus 2027 with topic-wise weightage</h1>
         <p className="mt-2 text-[var(--text-secondary)] leading-relaxed">
           The official GATE 2027 {b.name} syllabus from IIT Madras, section by section, with how many marks each subject and topic carried
           in the {s.papers} official {s.paper} papers from {span}. General Aptitude (15 marks) is common to every paper and not included.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href={practise} className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-bold shadow-md shadow-violet-500/25 transition hover:-translate-y-0.5">
+          <Link href={practise} className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white text-sm font-bold shadow-md transition hover:-translate-y-0.5">
             Practise GATE {s.paper} PYQs free <ArrowRight className="w-4 h-4" />
           </Link>
           <a href={officialSyllabusPdf(s.paper)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-[var(--border)] text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
@@ -73,7 +73,7 @@ export function BranchSyllabusPage({ code }: { code: BranchCode }) {
         <ol className="mt-4 grid sm:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-3">
           {s.topTopics.map((t, i) => (
             <li key={t.subject + t.name} className="flex gap-3 text-sm">
-              <span className="w-6 shrink-0 font-num font-bold text-violet-600 dark:text-violet-400">{i + 1}</span>
+              <span className="w-6 shrink-0 font-num font-bold text-[#0f6b4a] dark:text-[#4af5bf]">{i + 1}</span>
               <span className="min-w-0"><span className="font-semibold text-[var(--text-primary)]">{t.name}</span>
                 <span className="block text-xs text-[var(--text-muted)]">{t.subject} · {t.yearsAsked} of {s.years.length} years · {t.questions} Qs · {t.marks} marks</span></span>
             </li>
@@ -86,7 +86,7 @@ export function BranchSyllabusPage({ code }: { code: BranchCode }) {
         <TopicProgressNote practiseHref={practise} />
         {(["Engineering Mathematics", "Core"] as const).map((grp) => (
           <div key={grp} className="space-y-3">
-            <h3 className="text-xs font-black tracking-normal text-violet-600 dark:text-violet-400">{grp === "Core" ? `Core ${s.paper}` : grp} · {s.sections.filter((x) => x.group === grp).reduce((n, x) => n + x.share, 0).toFixed(0)}% of core marks</h3>
+            <h3 className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">{grp === "Core" ? `Core ${s.paper}` : grp} · {s.sections.filter((x) => x.group === grp).reduce((n, x) => n + x.share, 0).toFixed(0)}% of core marks</h3>
         {s.sections.filter((x) => x.group === grp).map((sec) => (
           <details key={sec.title} className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 open:shadow-sm" open={s.sections.length <= 4}>
             <summary className="cursor-pointer list-none flex items-center justify-between gap-3">

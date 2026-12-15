@@ -88,9 +88,9 @@ export function BranchModalHost() {
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 {target ? (
-                  <button type="button" onClick={() => !busy && setTo(null)} aria-label="Back to papers" className="w-9 h-9 shrink-0 rounded-xl border border-[var(--border)] grid place-items-center hover:border-violet-400/60 cursor-pointer"><ArrowLeft className="w-4 h-4" /></button>
+                  <button type="button" onClick={() => !busy && setTo(null)} aria-label="Back to papers" className="w-9 h-9 shrink-0 rounded-xl border border-[var(--border)] grid place-items-center hover:border-[#0f6b4a]/60 cursor-pointer"><ArrowLeft className="w-4 h-4" /></button>
                 ) : (
-                  <span className="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white grid place-items-center"><GraduationCap className="w-4.5 h-4.5" /></span>
+                  <span className="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white grid place-items-center"><GraduationCap className="w-4.5 h-4.5" /></span>
                 )}
                 <div className="min-w-0">
                   <h2 id="branch-modal-title" className="text-base sm:text-lg font-extrabold text-[var(--text-primary)]">{target ? "Confirm your branch change" : locked ? "Your GATE paper" : "Choose your GATE paper"}</h2>
@@ -112,14 +112,14 @@ export function BranchModalHost() {
                     return (
                       <li key={b.code}>
                         <button type="button" role="radio" aria-checked={isCur} disabled={disabled} onClick={() => pick(b)}
-                          className={`w-full flex items-center gap-3 rounded-2xl border px-4 py-3 text-left transition ${isCur ? "border-violet-500 bg-violet-500/10" : disabled ? "border-[var(--border)] opacity-50 cursor-not-allowed" : "border-[var(--border)] hover:border-violet-400/70 hover:bg-violet-500/5 cursor-pointer"}`}>
-                          <span className={`w-11 h-11 shrink-0 rounded-xl grid place-items-center text-sm font-black ${isCur ? "bg-violet-600 text-white" : "bg-[var(--surface-secondary)] text-[var(--text-primary)]"}`}>{b.paper}</span>
+                          className={`w-full flex items-center gap-3 rounded-2xl border px-4 py-3 text-left transition ${isCur ? "border-[#0f6b4a] bg-[#0f6b4a]/10" : disabled ? "border-[var(--border)] opacity-50 cursor-not-allowed" : "border-[var(--border)] hover:border-[#0f6b4a]/70 hover:bg-[#0f6b4a]/5 cursor-pointer"}`}>
+                          <span className={`w-11 h-11 shrink-0 rounded-xl grid place-items-center text-sm font-black ${isCur ? "bg-[#0f6b4a] text-white" : "bg-[var(--surface-secondary)] text-[var(--text-primary)]"}`}>{b.paper}</span>
                           <span className="flex-1 min-w-0">
                             <span className="block text-sm font-bold text-[var(--text-primary)] truncate">{b.short}</span>
                             <span className="block text-[11px] text-[var(--text-muted)]">{s ? `${s.questions} official questions · ${s.years}` : `Paper ${b.paper}`}</span>
                           </span>
                           {isCur ? (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-violet-600 dark:text-violet-400"><Check className="w-3.5 h-3.5" /> Current</span>
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0f6b4a] dark:text-[#4af5bf]"><Check className="w-3.5 h-3.5" /> Current</span>
                           ) : disabled ? (
                             <Lock className="w-4 h-4 text-[var(--text-muted)]" />
                           ) : (
@@ -135,7 +135,7 @@ export function BranchModalHost() {
                     <p className="text-xs font-black tracking-normal text-[var(--text-muted)] mb-2">Coming soon</p>
                     <div className="flex flex-wrap gap-2">
                       {soon.map((b) => (
-                        <Link key={b.code} href={`/${b.slug}`} onClick={close} className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:border-violet-400/60">
+                        <Link key={b.code} href={`/${b.slug}`} onClick={close} className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:border-[#0f6b4a]/60">
                           <i className="w-1.5 h-1.5 rounded-full bg-amber-500" /> GATE {b.paper}
                         </Link>
                       ))}
@@ -155,7 +155,7 @@ export function BranchModalHost() {
               <>
                 <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
                   <BranchTile b={from} label="From" />
-                  <ArrowRight className="w-5 h-5 text-violet-500" />
+                  <ArrowRight className="w-5 h-5 text-[#0f6b4a]" />
                   <BranchTile b={target} label="To" highlight />
                 </div>
                 <ul className="mt-4 space-y-2 rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4 text-xs text-[var(--text-secondary)]">
@@ -168,10 +168,10 @@ export function BranchModalHost() {
                   Type <b className="text-[var(--text-primary)]">{target.paper}</b> to confirm
                   <input ref={inputRef} value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={4} autoComplete="off" spellCheck={false}
                     aria-label={`Type ${target.paper} to confirm`}
-                    className="mt-1.5 w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-base font-bold tracking-normal text-[var(--text-primary)] focus:outline-none focus:border-violet-500" />
+                    className="mt-1.5 w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-base font-bold tracking-normal text-[var(--text-primary)] focus:outline-none focus:border-[#0f6b4a]" />
                 </label>
                 <label className="mt-3 flex items-start gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
-                  <input type="checkbox" checked={final} onChange={(e) => setFinal(e.target.checked)} className="mt-0.5 accent-violet-600" />
+                  <input type="checkbox" checked={final} onChange={(e) => setFinal(e.target.checked)} className="mt-0.5 accent-[#0f6b4a]" />
                   <span>I understand this is final. I won&apos;t be able to change my branch again.</span>
                 </label>
                 {error && <p role="alert" className="mt-3 text-xs font-semibold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-lg px-3 py-2">{error}</p>}
@@ -201,7 +201,7 @@ function getCurrentBranchSafe(): BranchCode {
 
 function BranchTile({ b, label, highlight }: { b?: BranchInfo; label: string; highlight?: boolean }) {
   return (
-    <div className={`rounded-2xl border px-3 py-3 text-center ${highlight ? "border-violet-500 bg-violet-500/10" : "border-[var(--border)] bg-[var(--surface-secondary)]/60"}`}>
+    <div className={`rounded-2xl border px-3 py-3 text-center ${highlight ? "border-[#0f6b4a] bg-[#0f6b4a]/10" : "border-[var(--border)] bg-[var(--surface-secondary)]/60"}`}>
       <p className="text-xs font-black tracking-normal text-[var(--text-muted)]">{label}</p>
       <p className="mt-1 text-xl font-black text-[var(--text-primary)]">{b?.paper}</p>
       <p className="text-[11px] text-[var(--text-secondary)] leading-tight">{b?.short}</p>

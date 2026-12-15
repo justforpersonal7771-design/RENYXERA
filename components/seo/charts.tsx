@@ -28,8 +28,8 @@ export function TrendBadge({ values, className = "" }: { values: number[]; class
 }
 
 export function StatTile({ label, value, sub, accent = "violet" }: { label: string; value: string | number; sub?: string; accent?: "violet" | "emerald" | "amber" | "sky" | "rose" }) {
-  const ring = { violet: "from-violet-500/15 to-fuchsia-500/5 border-violet-500/25", emerald: "from-emerald-500/15 to-teal-500/5 border-emerald-500/25", amber: "from-amber-500/15 to-orange-500/5 border-amber-500/25", sky: "from-sky-500/15 to-indigo-500/5 border-sky-500/25", rose: "from-rose-500/15 to-pink-500/5 border-rose-500/25" }[accent];
-  const labelTone = { violet: "text-violet-700 dark:text-violet-300", emerald: "text-emerald-700 dark:text-emerald-300", amber: "text-amber-700 dark:text-amber-300", sky: "text-sky-700 dark:text-sky-300", rose: "text-rose-700 dark:text-rose-300" }[accent];
+  const ring = { violet: "from-[#0f6b4a]/15 to-[#067f58]/5 border-[#0f6b4a]/25", emerald: "from-emerald-500/15 to-teal-500/5 border-emerald-500/25", amber: "from-amber-500/15 to-orange-500/5 border-amber-500/25", sky: "from-sky-500/15 to-[#067f58]/5 border-sky-500/25", rose: "from-rose-500/15 to-[#067f58]/5 border-rose-500/25" }[accent];
+  const labelTone = { violet: "text-[#0f6b4a] dark:text-[#4af5bf]", emerald: "text-emerald-700 dark:text-emerald-300", amber: "text-amber-700 dark:text-amber-300", sky: "text-sky-700 dark:text-sky-300", rose: "text-rose-700 dark:text-rose-300" }[accent];
   return (
     <div className={`chart-rise rounded-2xl border bg-gradient-to-br ${ring} p-3.5 sm:p-4 min-w-0`}>
       <p className={`text-xs sm:text-xs font-black tracking-normal leading-tight ${labelTone}`}>{label}</p>
@@ -53,7 +53,7 @@ export function TrendColumns({ data, height = 180, unit = "marks" }: { data: { l
         {data.map((d, i) => (
           <div key={d.label} className="group relative flex-1 h-full flex flex-col justify-end items-center min-w-0">
             <span className="mb-1 text-[10px] sm:text-xs font-num font-bold text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">{d.value}</span>
-            <div className={`chart-grow w-full max-w-[44px] rounded-t-lg ${d.value === peak ? "bg-gradient-to-t from-fuchsia-600 to-violet-400 shadow-[0_0_24px_-4px_rgba(217,70,239,0.6)]" : "bg-gradient-to-t from-indigo-600 to-violet-400 opacity-85 group-hover:opacity-100"}`}
+            <div className={`chart-grow w-full max-w-[44px] rounded-t-lg ${d.value === peak ? "bg-gradient-to-t from-[#0f6b4a] to-[#067f58] shadow-[0_0_24px_-4px_rgba(14,26,20,0.6)]" : "bg-gradient-to-t from-[#0f6b4a] to-[#067f58] opacity-85 group-hover:opacity-100"}`}
               style={{ height: `${Math.max(2, (d.value / max) * 100)}%`, animationDelay: `${i * 45}ms` }} title={`${d.label}: ${d.value} ${unit}`} />
           </div>
         ))}
@@ -104,7 +104,7 @@ export function Heatmap({ rows, cols }: { rows: { label: string; cells: number[]
               {r.cells.map((v, i) => (
                 <td key={i} title={`${r.label} · ${cols[i]}: ${v} marks`}
                   className="h-7 min-w-[26px] rounded-md text-center text-[10px] font-num font-bold"
-                  style={{ background: v ? `rgba(124,58,237,${0.14 + 0.86 * (v / max)})` : "var(--surface-secondary)", color: v / max > 0.45 ? "white" : "var(--text-secondary)" }}>
+                  style={{ background: v ? `rgba(14,26,20,${0.14 + 0.86 * (v / max)})` : "var(--surface-secondary)", color: v / max > 0.45 ? "white" : "var(--text-secondary)" }}>
                   {v || ""}
                 </td>
               ))}
@@ -135,9 +135,9 @@ export function ShareBar({ label, value, max, right, hint }: { label: string; va
     <div className="min-w-0">
       <div className="flex items-baseline justify-between gap-3 text-sm">
         <span className="min-w-0 truncate text-[var(--text-primary)]" title={label}>{label}</span>
-        <span className="shrink-0 font-num font-bold text-violet-600 dark:text-violet-400">{right}</span>
+        <span className="shrink-0 font-num font-bold text-[#0f6b4a] dark:text-[#4af5bf]">{right}</span>
       </div>
-      <div className="mt-1 h-2 rounded-full bg-[var(--surface-secondary)] overflow-hidden"><div className="chart-grow-x h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500" style={{ width: `${Math.max(2, (value / (max || 1)) * 100)}%` }} /></div>
+      <div className="mt-1 h-2 rounded-full bg-[var(--surface-secondary)] overflow-hidden"><div className="chart-grow-x h-full rounded-full bg-gradient-to-r from-[#0f6b4a] via-[#0f6b4a] to-[#067f58]" style={{ width: `${Math.max(2, (value / (max || 1)) * 100)}%` }} /></div>
       {hint && <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">{hint}</p>}
     </div>
   );

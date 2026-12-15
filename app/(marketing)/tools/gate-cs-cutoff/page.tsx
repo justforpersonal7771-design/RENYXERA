@@ -16,7 +16,7 @@ type Y = { year: number; qualifying_marks: { general: number; obc_ncl_ews: numbe
 const TIERS = [
   { max: 100, label: "IISc / old IITs", cls: "bg-emerald-500" },
   { max: 1000, label: "IITs / top PSUs", cls: "bg-sky-500" },
-  { max: 5000, label: "NITs / newer IITs", cls: "bg-violet-500" },
+  { max: 5000, label: "NITs / newer IITs", cls: "bg-[#0f6b4a]" },
   { max: Infinity, label: "Other institutes", cls: "bg-slate-400" },
 ];
 
@@ -70,7 +70,7 @@ export default function CutoffPage() {
               {[...ys].reverse().map((y) => (
                 <tr key={y.year} className="border-b border-[var(--border-subtle)] last:border-0">
                   <td className="px-4 py-3 font-bold text-[var(--text-primary)]">{y.year}</td>
-                  <td className="px-4 py-3 font-num font-bold text-violet-600 dark:text-violet-400">{y.qualifying_marks.general}</td>
+                  <td className="px-4 py-3 font-num font-bold text-[#0f6b4a] dark:text-[#4af5bf]">{y.qualifying_marks.general}</td>
                   <td className="px-4 py-3 font-num">{y.qualifying_marks.obc_ncl_ews}</td>
                   <td className="px-4 py-3 font-num">{y.qualifying_marks.sc_st_pwd}</td>
                   <td className="px-4 py-3 hidden sm:table-cell text-[var(--text-secondary)]">{y.organising_institute ?? "—"}</td>

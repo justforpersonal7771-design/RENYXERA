@@ -15,7 +15,7 @@ import { useDaysToGate } from "@/lib/goals/use-days-to-gate";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BrainCircuit, CalendarClock, Flame, RotateCcw, Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowRight, BrainCircuit, CalendarClock, Flame, RotateCcw, Leaf as Sparkles, Target, Trophy } from "lucide-react";
 import { CountUp } from "@/components/ui/interactive";
 import { useDisplayName, useTargetYear } from "@/store/use-auth-store";
 import { QuestionRepository } from "@/lib/repository/question-repository";

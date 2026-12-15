@@ -42,7 +42,7 @@ export function InviteNudge({ accuracy, fallback }: { accuracy: number; fallback
 
   return (
     <button type="button" onClick={share}
-      className="group mx-auto mt-2 flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-violet-700 dark:text-violet-300 bg-violet-500/10 ring-1 ring-violet-500/20 transition hover:ring-violet-500/50 hover:-translate-y-px cursor-pointer">
+      className="group mx-auto mt-2 flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-[#0f6b4a] dark:text-[#4af5bf] bg-[#0f6b4a]/10 ring-1 ring-[#0f6b4a]/20 transition hover:ring-[#0f6b4a]/50 hover:-translate-y-px cursor-pointer">
       {done ? <Check className="w-3.5 h-3.5" /> : <Gift className="w-3.5 h-3.5 transition-transform group-hover:-rotate-12" />}
       {done ? "Invite link copied" : good ? "Nice score! Challenge a friend to beat it, you both get bonus AI requests" : "Study with a friend: invite them and you both get bonus AI requests"}
     </button>

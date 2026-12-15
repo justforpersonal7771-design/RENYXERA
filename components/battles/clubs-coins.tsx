@@ -81,7 +81,7 @@ export function ClubPanel() {
     const r = await fetch("/api/clubs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).catch(() => null);
     setBusy(false);
     const j = (await r?.json().catch(() => ({}))) as { club?: Club | null; error?: string };
-    if (!r?.ok) { useToastStore.getState().show(j.error ?? "Something went wrong.", "error"); return; }
+    if (!r?.ok) { useToastStore.getState().show(j.error ?? "That did not go through. Check your connection and try again.", "error"); return; }
     setClub(j.club ?? null); setName(""); setCode("");
   };
 
@@ -92,12 +92,12 @@ export function ClubPanel() {
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <form onSubmit={(e) => { e.preventDefault(); if (name.trim().length >= 3) void act({ action: "create", name }); }} className="rounded-2xl bg-[var(--surface)] p-3">
           <label className="text-xs font-bold text-[var(--text-secondary)]" htmlFor="club-name">Start a club</label>
-          <div className="mt-1.5 flex gap-2"><input id="club-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Club name" className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none" />
+          <div className="mt-1.5 flex gap-2"><input id="club-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Club name" aria-label="Club name" className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 py-2 text-sm text-[var(--text-primary)] outline-none" />
             <button type="submit" disabled={busy || name.trim().length < 3} className="btn-main !px-3 disabled:opacity-50"><Plus className="h-4 w-4" />Create</button></div>
         </form>
         <form onSubmit={(e) => { e.preventDefault(); if (code.trim().length === 6) void act({ action: "join", code }); }} className="rounded-2xl bg-[var(--surface)] p-3">
           <label className="text-xs font-bold text-[var(--text-secondary)]" htmlFor="club-code">Join with a code</label>
-          <div className="mt-1.5 flex gap-2"><input id="club-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={6} placeholder="ABC123" className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 py-2 font-mono text-sm uppercase tracking-widest text-[var(--text-primary)] outline-none" />
+          <div className="mt-1.5 flex gap-2"><input id="club-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} maxLength={6} placeholder="ABC123" aria-label="ABC123" className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 py-2 font-mono text-sm uppercase tracking-widest text-[var(--text-primary)] outline-none" />
             <button type="submit" disabled={busy || code.trim().length !== 6} className="btn-main !px-3 disabled:opacity-50">Join</button></div>
         </form>
       </div>
@@ -147,7 +147,7 @@ export function CoinShop() {
     const r = await fetch("/api/coins/shop", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).catch(() => null);
     setBusy(null);
     const j = (await r?.json().catch(() => ({}))) as { error?: string; balance?: number; owned?: string[]; equipped?: string | null };
-    if (!r?.ok) { useToastStore.getState().show(j.error ?? "Something went wrong.", "error"); return; }
+    if (!r?.ok) { useToastStore.getState().show(j.error ?? "That did not go through. Check your connection and try again.", "error"); return; }
     if (typeof j.balance === "number") setCoins(j.balance);
     if (j.owned) setOwn({ owned: j.owned, equipped: j.equipped ?? null });
     window.dispatchEvent(new Event("renyxera:frame")); window.dispatchEvent(new Event("renyxera:coins"));

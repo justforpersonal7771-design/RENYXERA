@@ -33,7 +33,7 @@ export function QuestionMetaChips({ q, compact = false, showSection = true, show
   return (
     <div className={`flex items-center gap-1.5 min-w-0 text-xs font-bold tracking-normal ${compact ? "" : "flex-wrap"}`}>
       <div className="flex items-center rounded-md border border-[var(--border)] overflow-hidden shrink-0 divide-x divide-[var(--border)]">
-        <span className="bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 px-2 py-1">{q.question_type}</span>
+        <span className="bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] px-2 py-1">{q.question_type}</span>
         <span className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 px-2 py-1 font-num normal-case">
           +{q.marks}/{q.question_type === "MCQ" ? `-${(q.marks / 3).toFixed(2)}` : "0"}
         </span>
@@ -42,7 +42,7 @@ export function QuestionMetaChips({ q, compact = false, showSection = true, show
         )}
       </div>
       {showYear && <PaperChip q={q} />}
-      {showYear && pyqTag(q) && <span className={`${chip} shrink-0 text-violet-700 dark:text-violet-300`} title={q.asked_in && q.asked_in.length > 1 ? `Asked in GATE ${q.asked_in.join(", ")}` : "Official GATE past-year question"}>{pyqTag(q)}</span>}
+      {showYear && pyqTag(q) && <span className={`${chip} shrink-0 text-[#0f6b4a] dark:text-[#4af5bf]`} title={q.asked_in && q.asked_in.length > 1 ? `Asked in GATE ${q.asked_in.join(", ")}` : "Official GATE past-year question"}>{pyqTag(q)}</span>}
       {showSection && q.section && <span className={`${chip} shrink-0 max-w-[140px] hidden 2xl:inline-block`} title={q.section}>{q.section}</span>}
       {showTaxonomy && q.subject && <span className={`${chip} shrink-0 max-w-[160px]`} title={q.subject}>{q.subject}</span>}
       {showTaxonomy && q.topic && <span className={`${chip} min-w-0 max-w-[260px]`} title={q.topic}>{q.topic}</span>}

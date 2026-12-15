@@ -71,18 +71,18 @@ export function DataStorageCard() {
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} data-tint="sky" className="card-glass rounded-3xl p-6">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="rounded-2xl bg-[var(--surface-secondary)]/50 p-4">
-            <p className="flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)]"><HardDrive className="w-4 h-4 text-violet-500" /> Used on this device</p>
+            <p className="flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)]"><HardDrive className="w-4 h-4 text-[#0f6b4a]" /> Used on this device</p>
             <p className="mt-2 text-2xl font-extrabold font-num text-[var(--text-primary)]">{usage ? fmt(usage.used) : "—"}</p>
             <div className="mt-2 h-1.5 rounded-full bg-[var(--surface-secondary)] overflow-hidden">
-              <motion.div className="h-full bg-gradient-to-r from-indigo-500 to-violet-600" initial={{ width: 0 }} animate={{ width: `${Math.max(pct, 1)}%` }} transition={{ duration: 0.8 }} />
+              <motion.div className="h-full bg-gradient-to-r from-[#0f6b4a] to-[#067f58]" initial={{ width: 0 }} animate={{ width: `${Math.max(pct, 1)}%` }} transition={{ duration: 0.8 }} />
             </div>
             <p className="mt-1 text-[11px] text-[var(--text-muted)]">{usage?.quota ? `of ${fmt(usage.quota)} available to the app` : "Estimate not available in this browser"}</p>
           </div>
           <div className="rounded-2xl bg-[var(--surface-secondary)]/50 p-4">
-            <p className="flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)]"><Download className="w-4 h-4 text-indigo-500" /> Offline downloads</p>
+            <p className="flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)]"><Download className="w-4 h-4 text-[#0f6b4a]" /> Offline downloads</p>
             <p className="mt-2 text-2xl font-extrabold font-num text-[var(--text-primary)]">{packs ? packs.count : "—"}</p>
             <p className="mt-1 text-[11px] text-[var(--text-muted)]">{packs ? `${fmt(packs.bytes)} · encrypted` : "…"}</p>
-            <Link href="/downloads" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 group">Manage <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" /></Link>
+            <Link href="/downloads" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#0f6b4a] dark:text-[#4af5bf] group">Manage <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" /></Link>
           </div>
           <div className="rounded-2xl bg-[var(--surface-secondary)]/50 p-4">
             <p className="flex items-center gap-2 text-xs font-bold text-[var(--text-secondary)]"><Database className="w-4 h-4 text-emerald-500" /> Where your data lives</p>

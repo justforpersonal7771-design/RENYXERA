@@ -145,7 +145,7 @@ export function TiltCard({
         data-tint={tint}
         whileTap={onClick ? { scale: 0.97 } : undefined}
         style={reduce ? undefined : { rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-        className={`spotlight h-full w-full text-left outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${clickable ? "cursor-pointer" : ""} ${className}`}
+        className={`spotlight h-full w-full text-left outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a] ${clickable ? "cursor-pointer" : ""} ${className}`}
       >
         {children}
       </motion.div>
@@ -205,7 +205,7 @@ export function InfoTip({ children, className = "", align = "center" }: {
         onBlur={hide}
         onClick={(e) => { e.stopPropagation(); open ? hide() : show(); }}
         onKeyDown={(e) => e.stopPropagation()}
-        className="inline-flex items-center justify-center w-4 h-4 rounded-full opacity-60 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-opacity"
+        className="inline-flex items-center justify-center w-4 h-4 rounded-full opacity-60 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a] transition-opacity"
       >
         <Info className="w-3.5 h-3.5" />
       </button>

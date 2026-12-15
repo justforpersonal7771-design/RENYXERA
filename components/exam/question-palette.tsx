@@ -118,11 +118,11 @@ export function QuestionPalette() {
             <span>Not visited</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <span className="w-5 h-5 rounded bg-purple-500 text-white flex items-center justify-center text-[10px] font-bold shadow-sm">{stats.marked}</span>
+            <span className="w-5 h-5 rounded bg-[#0f6b4a] text-white flex items-center justify-center text-[10px] font-bold shadow-sm">{stats.marked}</span>
             <span>Marked</span>
           </div>
           <div className="flex items-center gap-2.5 col-span-2">
-            <div className="w-5 h-5 bg-purple-500 rounded flex items-center justify-center text-white relative shadow-sm shrink-0">
+            <div className="w-5 h-5 bg-[#0f6b4a] rounded flex items-center justify-center text-white relative shadow-sm shrink-0">
                <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-green-400 rounded-full border-[1.5px] border-[var(--surface)]" />
             </div>
             <span>Marked & Answered ({stats.markedAndAnswered})</span>
@@ -151,16 +151,16 @@ export function QuestionPalette() {
             const st = responses[localQId]?.status;
             const isCurrent = currentQuestionIndex === idx;
 
-            let colorClass = "bg-[var(--surface-elevated)] text-[var(--text-secondary)] border-[var(--border)] hover:border-indigo-400/60";
+            let colorClass = "bg-[var(--surface-elevated)] text-[var(--text-secondary)] border-[var(--border)] hover:border-[#0f6b4a]/60";
 
             if (st === "ANSWERED") {
               colorClass = "bg-gradient-to-br from-emerald-400 to-green-600 text-white border-transparent shadow-md shadow-emerald-500/30";
             } else if (st === "VISITED") {
               colorClass = "bg-gradient-to-br from-rose-400 to-red-600 text-white border-transparent shadow-md shadow-rose-500/30";
             } else if (st === "MARKED") {
-              colorClass = "bg-gradient-to-br from-violet-400 to-purple-600 text-white border-transparent shadow-md shadow-violet-500/30";
+              colorClass = "bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white border-transparent shadow-md";
             } else if (st === "MARKED_AND_ANSWERED") {
-              colorClass = "bg-gradient-to-br from-violet-400 to-purple-600 text-white border-transparent shadow-md shadow-violet-500/30";
+              colorClass = "bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white border-transparent shadow-md";
             }
 
             return (

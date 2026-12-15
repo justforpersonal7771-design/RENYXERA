@@ -8,7 +8,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { openUpgrade } from "@/store/use-upgrade-modal-store";
-import { Loader2, Lock, Sparkles } from "lucide-react";
+import { Loader2, Lock, Leaf as Sparkles } from "lucide-react";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
 import { AI_DAILY } from "@/lib/billing/plans";
 import { QuestionRepository } from "@/lib/repository/question-repository";

@@ -242,11 +242,11 @@ export const CustomTestBuilder = forwardRef<CustomTestBuilderHandle, CustomTestB
          <div className="flex w-full md:w-auto gap-2">
             <input 
               className="p-2 border border-[var(--border)] rounded-lg dark:bg-gray-800 flex-1 min-w-[200px]"
-              placeholder="Template Name..."
+              placeholder="Template Name..." aria-label="Template Name..."
               value={templateName}
               onChange={(e) => setTemplateName(e.target.value)}
             />
-            <button onClick={handleSaveTemplate} className="px-4 py-2 bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 font-bold rounded-lg flex items-center gap-2 hover:bg-indigo-200 dark:hover:bg-indigo-800 transition">
+            <button onClick={handleSaveTemplate} className="px-4 py-2 bg-[#0f6b4a]/10 dark:bg-[#0f6b4a] text-[#0f6b4a] dark:text-[#4af5bf] font-bold rounded-lg flex items-center gap-2 hover:bg-[#0f6b4a]/10 dark:hover:bg-[#0f6b4a] transition">
               <Save className="w-4 h-4"/> Save
             </button>
          </div>
@@ -274,9 +274,9 @@ export const CustomTestBuilder = forwardRef<CustomTestBuilderHandle, CustomTestB
          <div className="flex flex-wrap gap-2 mb-6">
             {templates.map(t => (
                <div key={t.id} className="flex items-center gap-2 bg-[var(--surface-elevated)] border border-[var(--border)] px-3 py-1.5 rounded-full text-sm">
-                  <span className="font-semibold cursor-pointer hover:underline" onClick={() => handleLoadTemplate(t)}>{t.name}</span>
+                  <button type="button" className="font-semibold cursor-pointer hover:underline text-left" onClick={() => handleLoadTemplate(t)}>{t.name}</button>
                   <span className="text-[var(--text-muted)] text-xs">({t.blocks.reduce((a,b)=>a+b.count,0)}Qs)</span>
-                  <button onClick={() => handleDuplicateTemplate(t)} className="text-[var(--text-muted)] hover:text-indigo-500" title="Duplicate"><Copy className="w-3 h-3" /></button>
+                  <button onClick={() => handleDuplicateTemplate(t)} className="text-[var(--text-muted)] hover:text-[#0f6b4a]" title="Duplicate"><Copy className="w-3 h-3" /></button>
                   <button onClick={() => handleDeleteTemplate(t.id)} className="text-[var(--text-muted)] hover:text-red-500" title="Delete"><Trash2 className="w-3 h-3" /></button>
                </div>
             ))}
@@ -313,7 +313,7 @@ export const CustomTestBuilder = forwardRef<CustomTestBuilderHandle, CustomTestB
           const available = finalPool.length;
 
           return (
-            <div key={block.id} className="p-4 border border-indigo-100 dark:border-indigo-900/50 bg-indigo-50/50 dark:bg-indigo-900/10 rounded-xl relative">
+            <div key={block.id} className="p-4 border border-[#0f6b4a]/30 dark:border-[#0f6b4a]/50 bg-[#0f6b4a]/50 dark:bg-[#0f6b4a]/10 rounded-xl relative">
               <div className="flex justify-between items-center mb-4">
                 <h4 className="font-bold text-[var(--text-secondary)]">Selection Block {index + 1}</h4>
                 <button
@@ -368,7 +368,7 @@ export const CustomTestBuilder = forwardRef<CustomTestBuilderHandle, CustomTestB
                       <button
                         type="button"
                         onClick={() => handleResetToAll(block.id)}
-                        className="text-indigo-600 dark:text-indigo-400 hover:underline font-bold cursor-pointer"
+                        className="text-[#0f6b4a] dark:text-[#4af5bf] hover:underline font-bold cursor-pointer"
                         title="Reset to include all matching questions"
                       >
                         Use all ({available})
@@ -394,7 +394,7 @@ export const CustomTestBuilder = forwardRef<CustomTestBuilderHandle, CustomTestB
 
       <button
         onClick={addBlock}
-        className="w-full py-3 border-2 border-dashed border-[var(--border)] text-[var(--text-muted)] hover:text-indigo-600 hover:border-indigo-500 dark:hover:text-indigo-400 dark:hover:border-indigo-500 rounded-xl font-medium transition flex items-center justify-center gap-2"
+        className="w-full py-3 border-2 border-dashed border-[var(--border)] text-[var(--text-muted)] hover:text-[#0f6b4a] hover:border-[#0f6b4a] dark:hover:text-[#4af5bf] dark:hover:border-[#0f6b4a] rounded-xl font-medium transition flex items-center justify-center gap-2"
       >
         <Plus className="w-5 h-5" /> Add Selection Block
       </button>

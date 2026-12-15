@@ -146,7 +146,7 @@ export function useMentorChat(brief: string, opts: { autoOpen?: boolean } = {}) 
       await commit(chatId, (cur) => addNode(cur, { id, role: "model", text: r.reply || "I did not get a usable answer. Try asking in a different way.", cards: r.cards, followUps: r.followUps, warn: warn.length ? warn : undefined, parentId: userId }, new Date().toISOString()));
     } catch (e) {
       if (stoppedRef.current.delete(chatId)) return;   // the student pressed Stop: no error message, the question stays so they can ask again
-      await commit(chatId, (cur) => addNode(cur, { id: uid(), role: "model", text: (e as Error).message || "Something went wrong.", parentId: userId }, new Date().toISOString()));
+      await commit(chatId, (cur) => addNode(cur, { id: uid(), role: "model", text: (e as Error).message || "The Mentor could not answer. Check your connection and send it again.", parentId: userId }, new Date().toISOString()));
     } finally { reqRef.current.delete(chatId); markBusy(chatId, false); }
   }, [brief, commit]);
 

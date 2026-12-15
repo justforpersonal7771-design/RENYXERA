@@ -6,7 +6,7 @@ import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   Search, Moon, Sun, ClipboardList, Bookmark, RefreshCw, 
-  PieChart, Calendar, Award, CornerDownLeft, Sparkles, Clock, Trash2,
+  PieChart, Calendar, Award, CornerDownLeft, Leaf as Sparkles, Clock, Trash2,
   BrainCircuit, GraduationCap, BookOpenText, FlaskConical, Timer, Swords, Wrench, Crown
 } from "lucide-react";
 import { useStudyStore } from "@/store/use-study-store";
@@ -349,7 +349,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
             <input
               ref={inputRef}
               type="text"
-              placeholder="Search actions, topics, questions, bookmarks..."
+              placeholder="Search actions, topics, questions, bookmarks..." aria-label="Search actions, topics, questions, bookmarks..."
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);

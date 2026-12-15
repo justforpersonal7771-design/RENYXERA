@@ -16,7 +16,7 @@ import { useExamRuntimeStore } from "@/store/use-exam-runtime-store";
 import { motion, AnimatePresence, useMotionValue, useTransform, animate } from "motion/react";
 import {
   Award, Clock, Target, AlertCircle, CheckCircle,
-  XCircle, ArrowRight, Home, RefreshCw, BarChart2, ListFilter, HelpCircle, Sparkles, TrendingUp, LayoutGrid, Flag, FlipHorizontal2,
+  XCircle, ArrowRight, Home, RefreshCw, BarChart2, ListFilter, HelpCircle, Leaf as Sparkles, TrendingUp, LayoutGrid, Flag, FlipHorizontal2,
   Swords,
 } from "lucide-react";
 import { GoalTagBadge } from "@/components/ui/goal-tag-badge";
@@ -235,12 +235,12 @@ export default function ResultSummaryPage() {
     <div className="flex h-dvh w-full flex-col items-center justify-center gap-3 bg-[var(--background)] p-6 text-center">
       <p className="font-bold text-[var(--text-primary)]">Couldn't load the question bank.</p>
       <p className="text-sm text-[var(--text-secondary)]">Your test is saved. Check your connection and try again.</p>
-      <button onClick={() => window.location.reload()} className="mt-1 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white cursor-pointer">Try again</button>
+      <button onClick={() => window.location.reload()} className="mt-1 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer">Try again</button>
     </div>
   );
   if (loading || (session && !repoReady)) return (
     <div className="flex h-dvh w-full items-center justify-center bg-[var(--background)]">
-       <div className="font-bold tracking-normal animate-pulse text-indigo-600 dark:text-indigo-400">Loading Result Summary...</div>
+       <div className="font-bold tracking-normal animate-pulse text-[#0f6b4a] dark:text-[#4af5bf]">Loading Result Summary...</div>
     </div>
   );
   
@@ -345,7 +345,7 @@ export default function ResultSummaryPage() {
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 onClick={() => router.push(`/exam/results/review?id=${id}`)}
-                className="group relative overflow-hidden flex-[1.5] px-3 sm:px-6 py-3 [@media(max-height:860px)]:py-2.5 grad-brand text-white font-semibold rounded-xl shadow-lg shadow-violet-500/30 transition flex items-center justify-center gap-2 cursor-pointer text-sm"
+                className="group relative overflow-hidden flex-[1.5] px-3 sm:px-6 py-3 [@media(max-height:860px)]:py-2.5 grad-brand text-white font-semibold rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer text-sm"
               >
                 <span className="relative whitespace-nowrap">Review answers</span>
                 <ArrowRight className="relative w-4 h-4 transition-transform group-hover:translate-x-1" />

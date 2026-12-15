@@ -14,7 +14,7 @@ export function ShareQuestion({ url, label }: { url: string; label: string }) {
     track("share_clicked");
     try { await navigator.clipboard.writeText(tagged("copy")); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {}
   };
-  const btn = "inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] transition hover:border-violet-400/60 hover:text-[var(--text-primary)] hover:-translate-y-px";
+  const btn = "inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[var(--border)] text-xs font-semibold text-[var(--text-secondary)] transition hover:border-[#0f6b4a]/60 hover:text-[var(--text-primary)] hover:-translate-y-px";
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className="text-xs font-bold text-[var(--text-muted)]">Challenge a friend:</span>

@@ -372,7 +372,7 @@ export function StudyPlanner() {
                 return (
                   <div 
                     key={dateStr + idx}
-                    className={`flex flex-col rounded-none border p-3 h-full overflow-hidden transition-all ${
+                    className={`flex flex-col rounded-none border p-3 h-full overflow-hidden transition ${
                       isSelected 
                         ? "border-[var(--border)] bg-[var(--surface-secondary)]" 
                         : "border-[var(--border-subtle)] bg-[var(--surface-secondary)]/30"
@@ -395,7 +395,7 @@ export function StudyPlanner() {
                         <div 
                           key={e.id}
                           onClick={() => setSelectedDateStr(dateStr)}
-                          className="p-2 border rounded-none text-[10px] font-bold leading-normal truncate cursor-pointer shadow-sm bg-[var(--surface)] hover:scale-[1.02] transition-transform"
+                          className="p-2 border rounded-none text-[10px] font-bold leading-normal truncate cursor-pointer shadow-sm bg-[var(--surface)] transition-transform"
                           style={{ borderLeft: `3px solid ${e.color || '#0f6b4a'}` }}
                         >
                           {e.title}
@@ -617,7 +617,7 @@ export function StudyPlanner() {
                   <input 
                     type="text" 
                     required
-                    placeholder="e.g. Revision: Algorithms & Data Structs"
+                    placeholder="e.g. Revision: Algorithms & Data Structs" aria-label="e.g. Revision: Algorithms & Data Structs"
                     value={newEvent.title}
                     onChange={e => setNewEvent({ ...newEvent, title: e.target.value })}
                     className="w-full p-3 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-sm rounded-none focus:ring-2 focus:ring-[var(--rx-acc)] focus:border-transparent outline-none"
@@ -664,7 +664,7 @@ export function StudyPlanner() {
                     <label className="text-xs font-black tracking-normal text-[var(--text-secondary)]">Subject</label>
                     <input 
                       type="text" 
-                      placeholder="e.g. Core CS"
+                      placeholder="e.g. Core CS" aria-label="e.g. Core CS"
                       value={newEvent.subject}
                       onChange={e => setNewEvent({ ...newEvent, subject: e.target.value })}
                       className="w-full p-2.5 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-xs rounded-none outline-none"
@@ -674,7 +674,7 @@ export function StudyPlanner() {
                     <label className="text-xs font-black tracking-normal text-[var(--text-secondary)]">Topic</label>
                     <input 
                       type="text" 
-                      placeholder="e.g. Graph Search"
+                      placeholder="e.g. Graph Search" aria-label="e.g. Graph Search"
                       value={newEvent.topic}
                       onChange={e => setNewEvent({ ...newEvent, topic: e.target.value })}
                       className="w-full p-2.5 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-xs rounded-none outline-none"
@@ -684,7 +684,7 @@ export function StudyPlanner() {
                     <label className="text-xs font-black tracking-normal text-[var(--text-secondary)]">Section</label>
                     <input 
                       type="text" 
-                      placeholder="e.g. Section A"
+                      placeholder="e.g. Section A" aria-label="e.g. Section A"
                       value={newEvent.section}
                       onChange={e => setNewEvent({ ...newEvent, section: e.target.value })}
                       className="w-full p-2.5 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-xs rounded-none outline-none"
@@ -793,7 +793,7 @@ export function StudyPlanner() {
                 <div className="space-y-1">
                   <label className="text-xs font-black tracking-normal text-[var(--text-secondary)]">Notes / Instructions</label>
                   <textarea 
-                    placeholder="Provide additional study notes or checklist..."
+                    placeholder="Provide additional study notes or checklist..." aria-label="Provide additional study notes or checklist..."
                     value={newEvent.notes}
                     onChange={e => setNewEvent({ ...newEvent, notes: e.target.value })}
                     className="w-full p-3 bg-[var(--background)] border border-[var(--border)] text-[var(--text-primary)] text-sm rounded-none focus:ring-2 focus:ring-[var(--rx-acc)] focus:border-transparent outline-none resize-none h-16"
@@ -834,7 +834,7 @@ export function StudyPlanner() {
                     </button>
                     <button 
                       type="submit"
-                      className="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold tracking-normal rounded-none transition-colors cursor-pointer shadow-lg shadow-none"
+                      className="px-6 py-2 bg-[#0f6b4a] hover:bg-[#0f6b4a] text-white text-xs font-bold tracking-normal rounded-none transition-colors cursor-pointer shadow-lg shadow-none"
                     >
                       Add Event
                     </button>

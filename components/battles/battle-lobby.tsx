@@ -123,7 +123,7 @@ export function BattleLobby({ invites }: { invites: Invite[] }) {
           </AnimatePresence>
           <div className="mt-3 flex items-center justify-center gap-3">
             <button type="button" aria-label="Previous mode" onClick={() => setMode((x) => (x + MODES.length - 1) % MODES.length)} className="grid h-9 w-9 place-items-center rounded-full bg-white/10 ring-1 ring-white/15 hover:bg-white/20"><ChevronLeft className="h-5 w-5" /></button>
-            {MODES.map((x, i) => <button key={x.id} type="button" aria-label={x.title} onClick={() => setMode(i)} className={`h-2.5 rounded-full transition-all ${i === mode ? "w-8 bg-white" : "w-2.5 bg-white/35"}`} />)}
+            {MODES.map((x, i) => <button key={x.id} type="button" aria-label={x.title} onClick={() => setMode(i)} className={`h-2.5 rounded-full transition ${i === mode ? "w-8 bg-white" : "w-2.5 bg-white/35"}`} />)}
             <button type="button" aria-label="Next mode" onClick={() => setMode((x) => (x + 1) % MODES.length)} className="grid h-9 w-9 place-items-center rounded-full bg-white/10 ring-1 ring-white/15 hover:bg-white/20"><ChevronRight className="h-5 w-5" /></button>
           </div>
         </div>

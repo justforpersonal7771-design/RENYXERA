@@ -147,7 +147,7 @@ export default function MocksPage() {
     }
   };
 
-  if (mocks === null) return <div className="flex items-center justify-center py-24"><Loader2 className="w-6 h-6 animate-spin text-violet-500" /></div>;
+  if (mocks === null) return <div className="flex items-center justify-center py-24"><Loader2 className="w-6 h-6 animate-spin text-[#0f6b4a]" /></div>;
 
   const next = upcoming[0] ?? null;
   const submitted = mine.filter((a) => a.status === "submitted");

@@ -99,12 +99,12 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
 
   return (
     <div data-tint="peri" className={`${shell} mock-card`}>
-      <div className="absolute -top-10 -right-10 w-36 h-36 bg-violet-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-10 -right-10 w-36 h-36 bg-[#0f6b4a]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="relative">
         {title}
         <AnimatePresence mode="wait">
           <motion.div key={view.kind} data-mock-body initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>
-            {view.kind === "loading" && <div className="flex justify-center py-6"><Loader2 className="w-5 h-5 animate-spin text-violet-500" /></div>}
+            {view.kind === "loading" && <div className="flex justify-center py-6"><Loader2 className="w-5 h-5 animate-spin text-[#0f6b4a]" /></div>}
 
             {view.kind === "in_progress" && (
               <div className="space-y-3">
@@ -117,10 +117,10 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
             {view.kind === "waiting" && (
               <div className="space-y-2">
                 <p className="text-sm font-bold text-[var(--text-primary)] truncate">{view.mock.title}</p>
-                <p className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1.5"><Hourglass className="w-3.5 h-3.5 text-violet-500" /> Submitted · results in</p>
+                <p className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1.5"><Hourglass className="w-3.5 h-3.5 text-[#0f6b4a]" /> Submitted · results in</p>
                 <p className="text-3xl font-extrabold font-num text-[var(--text-primary)]" aria-live="polite">{fmt(Date.parse(view.mock.results_at) - now)}</p>
                 <div className="h-1.5 rounded-full bg-[var(--surface-secondary)] overflow-hidden">
-                  <motion.div className="h-full bg-gradient-to-r from-violet-500 to-fuchsia-500" animate={{ width: `${Math.min(100, Math.max(4, 100 - ((Date.parse(view.mock.results_at) - now) / (Date.parse(view.mock.results_at) - Date.parse(view.mock.starts_at))) * 100))}%` }} />
+                  <motion.div className="h-full bg-gradient-to-r from-[#0f6b4a] to-[#067f58]" animate={{ width: `${Math.min(100, Math.max(4, 100 - ((Date.parse(view.mock.results_at) - now) / (Date.parse(view.mock.results_at) - Date.parse(view.mock.starts_at))) * 100))}%` }} />
                 </div>
                 <p className="text-[11px] text-[var(--text-muted)]">Everyone&apos;s results are released together at {new Date(view.mock.results_at).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}.</p>
               </div>
@@ -151,7 +151,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
                 )}
                 {view.r.gate_score !== null && <p className="text-xs text-[var(--text-secondary)]">GATE score <span className="font-bold font-num text-[var(--text-primary)]">{view.r.gate_score}</span>{view.r.qualified ? " · qualified" : ""}</p>}
                 <div className="flex gap-2">
-                  <Link href={`/mocks/results?id=${view.mock.id}`} className="flex-1 inline-flex items-center justify-center gap-1 h-9 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-bold">Full results <ChevronRight className="w-3.5 h-3.5" /></Link>
+                  <Link href={`/mocks/results?id=${view.mock.id}`} className="flex-1 inline-flex items-center justify-center gap-1 h-9 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white text-xs font-bold">Full results <ChevronRight className="w-3.5 h-3.5" /></Link>
                   <button onClick={() => openLeaderboard()} className="inline-flex items-center justify-center gap-1 h-9 px-3 rounded-xl border border-[var(--border)] text-xs font-bold text-[var(--text-primary)] cursor-pointer"><Medal className="w-3.5 h-3.5 text-amber-500" /> Ranks</button>
                 </div>
               </div>
@@ -161,7 +161,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
               <div className="space-y-2">
                 <p className="text-sm font-bold text-[var(--text-primary)] truncate">{view.mock.title}</p>
                 <p className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1.5"><CalendarDays className="w-3.5 h-3.5" /> {Date.parse(view.mock.starts_at) <= now ? "Live now" : `Starts in ${fmt(Date.parse(view.mock.starts_at) - now)}`}</p>
-                {facts}<Link href="/mocks" className="inline-flex w-full items-center justify-center gap-1 h-9 rounded-xl border border-[var(--border)] text-xs font-bold text-[var(--text-primary)] hover:border-violet-500/50">Open All-India Mock <ChevronRight className="w-3.5 h-3.5" /></Link>
+                {facts}<Link href="/mocks" className="inline-flex w-full items-center justify-center gap-1 h-9 rounded-xl border border-[var(--border)] text-xs font-bold text-[var(--text-primary)] hover:border-[#0f6b4a]/50">Open All-India Mock <ChevronRight className="w-3.5 h-3.5" /></Link>
               </div>
             )}
 
@@ -179,7 +179,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
             {view.kind === "empty" && (
               <div className="space-y-2">
                 <p className="text-xs text-[var(--text-secondary)]">{withUpcoming ? "No mock is scheduled yet. A free GATE-pattern mock runs on Sundays, ranked across India; it will appear here as soon as it is announced." : "A free GATE-pattern mock every Sunday, ranked across India."}</p>
-                {facts}<Link href="/mocks" className="inline-flex w-full items-center justify-center gap-1 h-9 rounded-xl border border-[var(--border)] text-xs font-bold text-[var(--text-primary)] hover:border-violet-500/50">See the schedule <ChevronRight className="w-3.5 h-3.5" /></Link>
+                {facts}<Link href="/mocks" className="inline-flex w-full items-center justify-center gap-1 h-9 rounded-xl border border-[var(--border)] text-xs font-bold text-[var(--text-primary)] hover:border-[#0f6b4a]/50">See the schedule <ChevronRight className="w-3.5 h-3.5" /></Link>
               </div>
             )}
           </motion.div>

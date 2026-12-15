@@ -71,7 +71,7 @@ export function FeatureDeck(p: Props) {
       stats={[{ v: "65", l: "questions" }, { v: "100", l: "marks" }, { v: "3 hrs", l: "timer" }]}
       preview={<div className="flex items-center gap-4">
         <div className="relative grid h-20 w-20 shrink-0 place-items-center rounded-full border-[6px] border-[var(--tint-ink)]"><span className="font-num text-sm font-extrabold text-[var(--text-primary)]">{p.daysToGate ?? "–"}<span className="block text-[9px] font-semibold text-[var(--text-muted)] text-center">days</span></span></div>
-        <div className="grid flex-1 grid-cols-8 gap-1">{Array.from({ length: 32 }, (_, i) => <span key={i} className={`h-3 rounded-sm ${i % 7 === 3 ? "bg-violet-500" : i < 20 ? "bg-emerald-500" : "bg-[color-mix(in_srgb,var(--tint-ink)_14%,transparent)]"}`} />)}</div>
+        <div className="grid flex-1 grid-cols-8 gap-1">{Array.from({ length: 32 }, (_, i) => <span key={i} className={`h-3 rounded-sm ${i % 7 === 3 ? "bg-[#0f6b4a]" : i < 20 ? "bg-emerald-500" : "bg-[color-mix(in_srgb,var(--tint-ink)_14%,transparent)]"}`} />)}</div>
       </div>} />,
     <Card key="weak" tint="lilac" label="Progress" title="See your weak spots before GATE does" href="/analytics" cta="Open analytics"
       body="Every answer is tracked by subject and topic. See what's strong, what's slipping and what to revise next."

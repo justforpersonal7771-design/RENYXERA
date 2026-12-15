@@ -40,9 +40,9 @@ export function ProgressVisualizer({ subjectPerformance, totalSolved }: Progress
       
       {/* Left: Overall Completion Circle */}
       <div className="card-glass rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-sm relative overflow-hidden group">
-        <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-500/5 rounded-bl-full pointer-events-none" />
+        <div className="absolute top-0 right-0 w-24 h-24 bg-[#0f6b4a]/5 rounded-bl-full pointer-events-none" />
         <h4 className="font-extrabold text-xs tracking-normal text-[var(--text-muted)] mb-6 flex items-center gap-1.5">
-          <GraduationCap className="w-4 h-4 text-indigo-500" />
+          <GraduationCap className="w-4 h-4 text-[#0f6b4a]" />
           <span>Syllabus complete</span>
         </h4>
         
@@ -61,7 +61,7 @@ export function ProgressVisualizer({ subjectPerformance, totalSolved }: Progress
               cx="72"
               cy="72"
               r={radius}
-              className="stroke-indigo-500 fill-none"
+              className="stroke-[#0f6b4a] fill-none"
               strokeWidth="10"
               strokeDasharray={circumference}
               initial={{ strokeDashoffset: circumference }}
@@ -84,7 +84,7 @@ export function ProgressVisualizer({ subjectPerformance, totalSolved }: Progress
       {/* Middle & Right: Subject Mastery Progress Bars */}
       <div className="md:col-span-2 card-glass rounded-2xl p-6 shadow-sm flex flex-col">
         <h4 className="font-extrabold text-xs tracking-normal text-[var(--text-muted)] mb-5 flex items-center gap-1.5">
-          <PieChart className="w-4 h-4 text-indigo-500" />
+          <PieChart className="w-4 h-4 text-[#0f6b4a]" />
           <span>Subject Accuracy matrix</span>
         </h4>
 
@@ -98,7 +98,7 @@ export function ProgressVisualizer({ subjectPerformance, totalSolved }: Progress
             {sortedSubjects.map(subj => (
               <div 
                 key={subj.subject} 
-                className="flex flex-col justify-between p-4 bg-[var(--surface-secondary)] border border-[var(--border-subtle)] rounded-xl hover:border-indigo-500/30 transition-colors"
+                className="flex flex-col justify-between p-4 bg-[var(--surface-secondary)] border border-[var(--border-subtle)] rounded-xl hover:border-[#0f6b4a]/30 transition-colors"
               >
                 <div>
                   <div className="flex justify-between items-center mb-2">

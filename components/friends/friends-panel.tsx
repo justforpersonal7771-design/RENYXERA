@@ -26,7 +26,7 @@ async function call(payload: Record<string, unknown>): Promise<{ ok: boolean; er
   try {
     const r = await fetch("/api/friends", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     const j = (await r.json().catch(() => ({}))) as { error?: string; state?: string };
-    return r.ok ? { ok: true, state: j.state } : { ok: false, error: j.error ?? "Something went wrong. Try again." };
+    return r.ok ? { ok: true, state: j.state } : { ok: false, error: j.error ?? "Could not reach the friends service. Try again." };
   } catch { return { ok: false, error: "You look offline. Try again in a moment." }; }
 }
 
@@ -55,7 +55,7 @@ export function FriendsPanel() {
     setBusy(key);
     const res = await call(payload);
     setBusy(null);
-    if (!res.ok) { toast(res.error ?? "Something went wrong.", "error"); return false; }
+    if (!res.ok) { toast(res.error ?? "That did not go through. Try again.", "error"); return false; }
     if (ok) toast(ok, "success");
     void load();
     return true;
@@ -85,7 +85,7 @@ export function FriendsPanel() {
 
       <form className="mt-4 flex gap-2" onSubmit={(e) => { e.preventDefault(); void add(); }}>
         <label className="sr-only" htmlFor="friend-username">Friend&apos;s username</label>
-        <input id="friend-username" value={name} onChange={(e) => setName(e.target.value)} placeholder="Friend's username, e.g. riya_cs" maxLength={21} autoComplete="off" autoCapitalize="none" spellCheck={false}
+        <input id="friend-username" value={name} onChange={(e) => setName(e.target.value)} placeholder="Friend's username, e.g. riya_cs" aria-label="Friend's username, e.g. riya_cs" maxLength={21} autoComplete="off" autoCapitalize="none" spellCheck={false}
           className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-primary)]" />
         <button type="submit" disabled={busy === "add" || !name.trim()} className="btn-main !px-4 !py-2 text-sm">{busy === "add" ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />} Add</button>
       </form>

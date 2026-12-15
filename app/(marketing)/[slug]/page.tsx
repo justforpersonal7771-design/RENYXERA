@@ -78,7 +78,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
         <ul className="flex gap-2 w-max sm:w-auto sm:flex-wrap">
           {BRANCHES.map((o) => (
             <li key={o.slug}><Link href={`/${o.slug}`} aria-current={o.slug === b.slug ? "page" : undefined}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-bold whitespace-nowrap transition-colors ${o.slug === b.slug ? "border-violet-500/50 bg-violet-500/10 text-violet-700 dark:text-violet-300" : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-bold whitespace-nowrap transition-colors ${o.slug === b.slug ? "border-[#0f6b4a]/50 bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf]" : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
               <i className={`w-2 h-2 rounded-full ${o.live ? "bg-emerald-500" : "bg-amber-500"}`} />GATE {o.paper}<span className="hidden sm:inline font-medium text-[var(--text-muted)]">· {o.short}</span>
             </Link></li>
           ))}
@@ -93,26 +93,26 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
             {b.live ? "Live now" : `Coming ${b.plannedLaunch}`}
           </span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/brand/branch/${b.slug}.png`} alt={`GATE ${b.paper} logo`} width={88} height={88} className="mt-4 h-[88px] w-[88px] rounded-full shadow-lg shadow-violet-500/20" />
+          <img src={`/brand/branch/${b.slug}.png`} alt={`GATE ${b.paper} logo`} width={88} height={88} className="mt-4 h-[88px] w-[88px] rounded-full shadow-lg" />
           <h1 className="mt-4 text-4xl sm:text-5xl font-display font-extrabold tracking-tight text-[var(--text-primary)] leading-tight">
-            GATE {b.paper} <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent">{b.short}</span>
+            GATE {b.paper} <span className="bg-gradient-to-r from-[#0f6b4a] via-[#0f6b4a] to-[#067f58] bg-clip-text text-transparent">{b.short}</span>
           </h1>
           <p className="mt-2 text-sm font-semibold text-[var(--text-secondary)]">{b.name}</p>
           <p className="mt-4 text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">{b.blurb}</p>
-          <p className="mt-4 inline-flex items-center gap-2 text-sm text-[var(--text-secondary)]"><Users className="w-4 h-4 text-violet-500 shrink-0" /> <span>{b.candidates[0].toUpperCase()}{b.candidates.slice(1)} · {b.trend}</span></p>
+          <p className="mt-4 inline-flex items-center gap-2 text-sm text-[var(--text-secondary)]"><Users className="w-4 h-4 text-[#0f6b4a] shrink-0" /> <span>{b.candidates[0].toUpperCase()}{b.candidates.slice(1)} · {b.trend}</span></p>
         </div>
         {b.live ? (
           <div className="card-glass rounded-3xl p-6 sm:p-8">
             <p className="text-lg font-bold text-[var(--text-primary)]">Start practising today</p>
             <p className="text-sm text-[var(--text-secondary)] mt-1">Sign in to save every attempt, see your weak topics and pick up on any device.</p>
-            <Link href={`/setup?branch=${b.code}`} className="mt-5 inline-flex w-full h-11 items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold shadow-md shadow-violet-500/30">
+            <Link href={`/setup?branch=${b.code}`} className="mt-5 inline-flex w-full h-11 items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold shadow-md">
               Start a free practice test <ArrowRight className="w-4 h-4" />
             </Link>
             {TELEGRAM_BRANCH[b.paper] && (
               <a href={TELEGRAM_BRANCH[b.paper]} target="_blank" rel="noopener noreferrer" className="mt-3 block text-center text-sm font-bold text-sky-600 dark:text-sky-400 hover:underline">Join the GATE {b.paper} Telegram channel: a PYQ every morning →</a>
             )}
             {syllabusSlugOf(b.code) && (
-              <Link href={`/${syllabusSlugOf(b.code)}`} className="mt-3 block text-center text-sm font-bold text-violet-600 dark:text-violet-400 hover:underline">GATE {b.paper} syllabus with topic weightage →</Link>
+              <Link href={`/${syllabusSlugOf(b.code)}`} className="mt-3 block text-center text-sm font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">GATE {b.paper} syllabus with topic weightage →</Link>
             )}
           </div>
         ) : (
@@ -126,7 +126,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {FEATURES.map((f) => (
             <div key={f.title} className="card-glass rounded-3xl p-5">
-              <span className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center"><f.icon className="w-5 h-5" /></span>
+              <span className="w-10 h-10 rounded-xl bg-[#0f6b4a]/10 text-[#0f6b4a] flex items-center justify-center"><f.icon className="w-5 h-5" /></span>
               <p className="mt-3 font-bold text-[var(--text-primary)]">{f.title}</p>
               <p className="mt-1 text-sm text-[var(--text-secondary)] leading-relaxed">{f.body}</p>
             </div>
@@ -145,7 +145,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
           <div className="lg:col-span-3 card-glass rounded-3xl p-6">
             <div className="flex items-center justify-between gap-3 mb-4">
               <h2 className="text-xl font-display font-extrabold text-[var(--text-primary)]">Top subjects by weightage</h2>
-              <Link href="/gate-cs-syllabus" className="shrink-0 text-sm font-bold text-violet-600 dark:text-violet-400 hover:underline">Full syllabus →</Link>
+              <Link href="/gate-cs-syllabus" className="shrink-0 text-sm font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">Full syllabus →</Link>
             </div>
             <ol className="space-y-3">
               {[...stats.sections].sort((x, y) => y.share - x.share).slice(0, 8).map((sec, i, arr) => (
@@ -168,7 +168,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
       ) : (
       <section className="card-glass rounded-3xl p-6 sm:p-8">
           <div className="flex items-center gap-3">
-            <span className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-500 flex items-center justify-center"><BookOpen className="w-5 h-5" /></span>
+            <span className="w-10 h-10 rounded-xl bg-[#0f6b4a]/10 text-[#0f6b4a] flex items-center justify-center"><BookOpen className="w-5 h-5" /></span>
             <h2 className="text-xl sm:text-2xl font-display font-extrabold text-[var(--text-primary)]">GATE {b.paper} syllabus at a glance</h2>
           </div>
           <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">

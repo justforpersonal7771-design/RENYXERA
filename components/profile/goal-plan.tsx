@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Compass, CheckCircle2, AlertTriangle, Target, Clock, ListChecks, Crosshair, Sparkles } from "lucide-react";
+import { Compass, CheckCircle2, AlertTriangle, Target, Clock, ListChecks, Crosshair, Leaf as Sparkles } from "lucide-react";
 import { useGoalPlan } from "@/lib/goals/use-goal-plan";
 import { useGoalSliderStore } from "@/store/use-goal-slider-store";
 import { CountUp, RadialGauge, InfoTip } from "@/components/ui/interactive";
@@ -26,7 +26,7 @@ export function GoalPlan({ targetRank, targetYear, dailyHours, studyDays = 6 }: 
   return (
     <div data-tint="peach" className="card-glass rounded-3xl p-6 h-full flex flex-col">
       <div className="flex items-center gap-3 mb-5">
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-violet-500/10 text-violet-500">
+        <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-[#0f6b4a]/10 text-[#0f6b4a]">
           <Compass className="w-5 h-5" />
         </div>
         <div className="min-w-0">
@@ -44,7 +44,7 @@ export function GoalPlan({ targetRank, targetYear, dailyHours, studyDays = 6 }: 
         </div>
       ) : !plan.hasTarget ? (
         <div className="flex-1 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] p-5 text-center">
-          <Target className="w-8 h-8 mx-auto text-violet-500/70 mb-2" />
+          <Target className="w-8 h-8 mx-auto text-[#0f6b4a]/70 mb-2" />
           <p className="text-sm font-semibold text-[var(--text-primary)]">Set a target rank to get your plan</p>
           <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
             We&apos;ll work out the marks you need, which topics to focus on, and whether your daily hours are enough.
@@ -58,7 +58,7 @@ export function GoalPlan({ targetRank, targetYear, dailyHours, studyDays = 6 }: 
         <div className="flex-1 flex flex-col gap-4">
           {/* Headline: marks needed + recommended focus */}
           <div className="flex items-center gap-4 rounded-2xl bg-[var(--surface-secondary)]/60 p-4">
-            <RadialGauge value={plan.recommendedPercent} size={78} stroke={7} from="#8b5cf6" to="#ec4899" className="text-[var(--text-primary)] shrink-0">
+            <RadialGauge value={plan.recommendedPercent} size={78} stroke={7} from="#0f6b4a" to="#4af5bf" className="text-[var(--text-primary)] shrink-0">
               <div className="text-center leading-none">
                 <CountUp value={plan.recommendedPercent} suffix="%" className="text-base font-bold text-[var(--text-primary)]" />
                 <span className="block text-[8px] font-semibold tracking-normal text-[var(--text-muted)] mt-0.5">focus</span>
@@ -165,10 +165,10 @@ export function GoalPlan({ targetRank, targetYear, dailyHours, studyDays = 6 }: 
               await setTargetPercent(plan.recommendedPercent);
               useToastStore.getState().show(`Focus Target set to ${plan.recommendedPercent}% of the syllabus`);
             }}
-            className={`mt-auto w-full inline-flex items-center justify-center gap-2 h-11 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+            className={`mt-auto w-full inline-flex items-center justify-center gap-2 h-11 rounded-xl text-sm font-semibold transition cursor-pointer ${
               applied
                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 cursor-default"
-                : "grad-brand text-white shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/45"
+                : "grad-brand text-white shadow-lg"
             }`}
           >
             {applied ? <><CheckCircle2 className="w-4 h-4" /> Focus Target matches this plan</> : <><Sparkles className="w-4 h-4" /> Apply {plan.recommendedPercent}% to Focus Target</>}
@@ -206,7 +206,7 @@ function WeeklyPace({ dailyHours, studyDays }: { dailyHours: number; studyDays: 
   return (
     <div className="mb-4 rounded-2xl border border-[var(--border)] p-3.5">
       <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="font-bold text-[var(--text-secondary)] inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-violet-500" /> This week</span>
+        <span className="font-bold text-[var(--text-secondary)] inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-[#0f6b4a]" /> This week</span>
         <span className="font-num text-[var(--text-primary)]"><b>{done} h</b> of {planned} h planned</span>
       </div>
       <div className="mt-2 h-2 rounded-full bg-[var(--surface-secondary)] overflow-hidden">
