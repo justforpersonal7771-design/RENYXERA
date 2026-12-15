@@ -83,18 +83,18 @@ export function QuestionPalette() {
     <div className="q-palette h-full flex flex-col pt-0 bg-[var(--surface)] overflow-hidden divide-y divide-[var(--border)]">
       
       {/* 1. Header Metadata Section (Section, Subject, Topic) */}
-      <div className="q-palette-info flex-none bg-[var(--surface-secondary)] border-b border-[var(--border)] p-4 sm:p-5">
+      <div className="q-palette-info flex-none bg-[var(--surface-secondary)] border-b border-[var(--border)] p-3 sm:p-5">
         {currentQData ? (
           <div className="space-y-3">
             <div>
               <span className="text-xs font-black tracking-normal text-[var(--text-muted)] block mb-0.5">Current section</span>
               <SmartTruncate className="text-xs font-bold text-[var(--text-primary)]" text={currentQData.section || "N/A"} />
             </div>
-            <div>
+            <div className="max-sm:hidden">
               <span className="text-xs font-black tracking-normal text-[var(--text-muted)] block mb-0.5">Current subject</span>
               <SmartTruncate className="text-xs font-bold text-[var(--text-primary)]" text={currentQData.subject || "N/A"} />
             </div>
-            <div>
+            <div className="max-sm:hidden">
               <span className="text-xs font-black tracking-normal text-[var(--text-muted)] block mb-0.5">Current topic</span>
               <SmartTruncate className="text-xs font-bold text-[var(--text-primary)]" text={currentQData.topic || "N/A"} />
             </div>
@@ -103,8 +103,8 @@ export function QuestionPalette() {
       </div>
 
       {/* 2. Legend Status Counters */}
-      <div className="q-palette-legend flex-none p-4 sm:p-5 bg-[var(--surface-secondary)]">
-        <div className="grid grid-cols-2 gap-3 text-xs font-bold uppercase text-[var(--text-secondary)]">
+      <div className="q-palette-legend flex-none p-3 sm:p-5 bg-[var(--surface-secondary)]">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs font-bold uppercase text-[var(--text-secondary)]">
           <div className="flex items-center gap-2.5">
             <span className="w-5 h-5 rounded bg-green-500 text-white flex items-center justify-center text-[10px] font-bold shadow-sm">{stats.answered}</span>
             <span>Answered</span>

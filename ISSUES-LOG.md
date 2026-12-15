@@ -774,3 +774,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Interview:** now in the bare layout like Study (logo, Home, seven places as notebook tabs, days left); the left rail is gone; date card and Library header wrap on phones. All 11 interview routes load on phone and desktop with no page errors and no sideways overflow except the Library's role strip (scrolls by design).
 - **Study + Interview tabs:** notebook index tabs in the top bar, in the same place, hand-lettered with the app's own `--font-hand` (the font of the lesson headings); active tab lifts, joins the page and gets a marker underline.
 - **Study scroll:** wheel scroll verified signed-in on a chapter (desktop inner scroller moves, phone page scrolls) and the hub; the symptom you saw is not reproduced yet.
+
+### L-132 · 16 Dec 2026 · Exam phone grid, section tabs, Tutor list
+- **Phone question grid did not close after tapping a number**, and its dark backdrop then covered Submit and the paper (you had to find the X). It now closes on jump. The sheet is square and its info card and legend are tighter, so the number cells are the main thing you see.
+- Section tabs on phones are real tabs (`role="tab"`, selected state) for screen readers and tests.
+- Tutor on phones: the question list was squeezed under the filters. Group/sort now sit behind the Filters button and the source chips scroll sideways, so the list gets the space.
+- Signed-in phone exam run (real 3-section paper): pause/resume, switch sections after resume, grid jump, submit with unanswered (confirm), cancel confirm, real submit all pass, no page errors. Desktop run (5 sections) passed earlier. Not yet run: timer expiry, network drop.

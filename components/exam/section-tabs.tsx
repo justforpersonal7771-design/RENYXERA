@@ -91,6 +91,7 @@ export function SectionTabs({ variant = "row" }: { variant?: "row" | "bar" }) {
 
   return (
     <div 
+      role="tablist" aria-label="Sections"
       className="flex w-full bg-[var(--surface)] border-b border-[var(--border)] px-0 pt-0 gap-0 overflow-x-auto shrink-0"
       style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
     >
@@ -104,6 +105,8 @@ export function SectionTabs({ variant = "row" }: { variant?: "row" | "bar" }) {
         return (
           <button
             key={sec.name}
+            role="tab"
+            aria-selected={isActive}
             onClick={() => goToQuestion(sec.startIdx)}
             className={`relative flex-1 px-4 py-4 text-xs font-black tracking-normal transition-colors whitespace-nowrap focus:outline-none ${
               isActive

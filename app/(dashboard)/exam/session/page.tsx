@@ -139,6 +139,8 @@ export default function ExamSessionPage() {
   const [tabWarning, setTabWarning] = useState<number | null>(null);
   const disqualifiedReason = useExamRuntimeStore((state) => state.activeSession?.integrity?.disqualifiedReason);
   const [showMobilePalette, setShowMobilePalette] = useState(false);
+  // Tapping a number in the phone grid jumps there and closes the sheet, so Submit and the paper stay reachable.
+  useEffect(() => { setShowMobilePalette(false); }, [currentQuestionIndex]);
   const [paletteOpen, setPaletteOpen] = useState(true);
   const [showCalc, setShowCalc] = useState(false);
 
@@ -718,7 +720,7 @@ export default function ExamSessionPage() {
                   animate={{ y: 0 }}
                   exit={{ y: "100%" }}
                   transition={{ type: "spring", damping: 30, stiffness: 300 }}
-                  className="relative bg-[var(--surface)] border-t border-[var(--border)] rounded-t-2xl shadow-2xl z-10 flex flex-col max-h-[75vh] overflow-hidden"
+                  className="relative bg-[var(--surface)] border-t border-[var(--border)] shadow-2xl z-10 flex flex-col max-h-[75vh] overflow-hidden"
                 >
                   <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-subtle)] shrink-0">
                     <span className="text-xs font-black tracking-normal text-[var(--text-secondary)]">Question grid</span>
