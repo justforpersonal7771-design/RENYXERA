@@ -7,13 +7,15 @@
  */
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Check, Mic, NotebookPen } from "lucide-react";
+import { ArrowRight, Check, Mic, NotebookPen, BookOpenText, Dumbbell, Moon } from "lucide-react";
 import { useIvLibrary } from "@/components/interview/use-iv-library";
 import { TRACKS, bookIdOf, trackOf, chanceOf } from "@/lib/interview/tracks";
 import { useIvDate, setIvDate, ivDateLabel } from "@/lib/interview/date";
 import { DatePicker } from "@/components/ui/date-picker";
 import { istDateStr } from "@/lib/time/ist";
-import { accent, Bar, Chance, SheetHead } from "@/components/interview/studio-ui";
+import { accent, Bar, Chance } from "@/components/interview/studio-ui";
+import { readiness, phaseFor } from "@/lib/interview/readiness";
+import { EdHead, EdEyebrow } from "@/components/ui/editorial";
 
 type Att = { item_kind: string; item_id: string; ok: boolean; created_at: string };
 type Past = { at: string; track: string; n: number; avg: number; pass: number; secs: number };
@@ -22,43 +24,6 @@ const SR_KEY = "renyxera_interview_sr";
 const readJson = <T,>(k: string, d: T): T => { try { return (JSON.parse(localStorage.getItem(k) ?? "null") as T) ?? d; } catch { return d; } };
 const dueCards = () => { const sr = readJson<Record<string, { due: number }>>(SR_KEY, {}); const now = Date.now(); return Object.values(sr).filter((x) => x.due <= now).length; };
 const lessonHref = (id: string) => `/interview/read?doc=${encodeURIComponent(id)}`;
-
-function Ruler({ chaptersLeft, scope }: { chaptersLeft: number; scope: string }) {
-  const { date, days } = useIvDate();
-  const today = istDateStr();
-  if (!date || days == null || days < 0) return (
-    <section id="date" aria-label="Interview date" className="ivs-sheet flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
-      <div className="min-w-[min(100%,15rem)] flex-1">
-        <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.015em]">{date && days != null && days < 0 ? "That interview date has passed." : "When is your interview?"}</h1>
-        <p className="mt-0.5 text-sm text-[var(--iv-ink-2)]">Set the day and every screen paces itself to it: lessons a day, mocks before then, and Last night mode on the eve.</p>
-      </div>
-      <div className="w-full sm:w-56"><DatePicker value={date} onChange={setIvDate} min={today} placeholder="Pick the day" /></div>
-    </section>
-  );
-  const study = Math.max(1, days - 1), perDay = days > 0 ? Math.ceil(chaptersLeft / study) : 0, ticks = Math.min(days, 41);
-  return (
-    <section id="date" aria-label="Countdown" className="ivs-sheet px-5 py-4">
-      <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
-        <div>
-          <p className="ivs-label">Interview · {ivDateLabel(date)}</p>
-          <h1 className="mt-0.5 flex items-baseline gap-2"><span className="iv-num text-[40px] font-semibold leading-none">{days}</span><span className="text-lg font-medium text-[var(--iv-ink-2)]">{days === 0 ? "It is today" : days === 1 ? "day left" : "days left"}</span></h1>
-        </div>
-        {days > 0 && <dl className="flex gap-6 text-sm">
-          <div><dt className="ivs-label">Lessons a day{scope ? ` · ${scope}` : ""}</dt><dd className="iv-num text-lg font-semibold">{perDay}</dd></div>
-          <div><dt className="ivs-label">Mocks before then</dt><dd className="iv-num text-lg font-semibold">{Math.max(1, Math.floor(study / 2))}</dd></div>
-        </dl>}
-        <div className="ml-auto w-44"><DatePicker value={date} onChange={setIvDate} min={today} placeholder="Change the day" /></div>
-      </div>
-      {days > 0 && (
-        <div className="mt-4">
-          <div className="ivs-ruler" aria-hidden>{Array.from({ length: ticks + 1 }, (_, i) => <span key={i} className="ivs-tick" data-on={i === 0 ? "today" : i === ticks ? "day" : undefined} />)}</div>
-          <div className="mt-1.5 flex justify-between gap-3 text-xs text-[var(--iv-ink-3)]"><span>Today</span>{days > 41 && <span>showing the last 6 weeks</span>}<span>The day before is for revision only</span></div>
-        </div>
-      )}
-      {days === 0 && <p className="mt-2 text-sm text-[var(--iv-ink-2)]">No new topics today. Open <Link href="/interview/last-moments" className="font-semibold underline">Last night</Link>, say your intro aloud once, and go.</p>}
-    </section>
-  );
-}
 
 export default function TodayPage() {
   const { ready, docs, done, progress } = useIvLibrary();
@@ -97,96 +62,121 @@ export default function TodayPage() {
     { done: mockToday, label: mockToday ? "Mock round done today" : "Answer one mock round", meta: "10 min", href: "/interview/tutor?mode=mock" },
   ];
   const t = next ? trackOf(next.doc.book) : null;
+  const { date, days } = useIvDate();
+  const today = istDateStr();
+  const phase = phaseFor(date && days != null && days >= 0 ? days : null);
+  const doneN = chapters.filter((d) => done.has(d.id)).length;
+  const lessonsPct = chapters.length ? (doneN / chapters.length) * 100 : 0;
+  const drill = att.filter((a) => ["card", "mock", "lab"].includes(a.item_kind));
+  const accuracy = drill.length ? (drill.filter((a) => a.ok).length / drill.length) * 100 : null;
+  const { score, parts } = readiness({ lessonsPct, mockAvg: lastMock ? lastMock.avg : null, cardsDue: local.due, stories, intro: introDone, accuracy });
+  const left = chapters.filter((d) => !done.has(d.id) && (!t || t.books.includes(d.book))).length;
+  const study = days != null ? Math.max(1, days - 1) : 0, perDay = days != null && days > 0 ? Math.ceil(left / study) : 0;
+  const hasDate = !!date && days != null && days >= 0;
+  const stages = [
+    { id: "learn", label: "Learn", icon: BookOpenText, href: "/interview/read", line: `${doneN} of ${chapters.length} lessons`, pct: lessonsPct, now: phase.id === "build" },
+    { id: "drill", label: "Drill", icon: Dumbbell, href: "/interview/practise", line: local.due ? `${local.due} cards due` : accuracy == null ? "Not started" : `${Math.round(accuracy)}% right`, pct: accuracy ?? 0, now: phase.id === "practise" },
+    { id: "mock", label: "Mock", icon: Mic, href: "/interview/tutor?mode=mock", line: lastMock ? `${lastMock.avg.toFixed(1)}/10 · ${local.past.length} rounds` : "No round yet", pct: lastMock ? lastMock.avg * 10 : 0, now: phase.id === "practise" || phase.id === "polish" },
+    { id: "stories", label: "Stories", icon: NotebookPen, href: "/interview/kit", line: `${stories} of 4 · intro ${introDone ? "ready" : "open"}`, pct: Math.min(100, stories * 20 + (introDone ? 20 : 0)), now: phase.id === "polish" },
+    { id: "night", label: "Last night", icon: Moon, href: "/interview/last-moments", line: "Revision pack", pct: 0, now: phase.id === "eve" || phase.id === "day" },
+  ];
 
   return (
-    <div className="space-y-3">
-      <Ruler chaptersLeft={chapters.filter((d) => !done.has(d.id) && (!t || t.books.includes(d.book))).length} scope={t ? t.title.replace(": start here", "") : ""} />
+    <div className="ed space-y-0 pb-10">
+      <EdHead meta={["Interview Studio", hasDate ? `Interview · ${ivDateLabel(date)}` : "No date set yet"]} line1="Crack it," line2={<><em>on time.</em></>} sub={phase.line} />
 
-      <section aria-label="Readiness at a glance" className="ivs-sheet grid grid-cols-2 divide-x-2 divide-[var(--iv-ink)] sm:grid-cols-4">
-        {[
-          { l: "Lessons read", v: chapters.length ? `${Math.round((chapters.filter((d) => done.has(d.id)).length / chapters.length) * 100)}%` : "–", n: `${chapters.filter((d) => done.has(d.id)).length} of ${chapters.length}` },
-          { l: "Mock average", v: lastMock ? `${lastMock.avg.toFixed(1)}/10` : "–", n: lastMock ? `${local.past.length} rounds` : "No round yet" },
-          { l: "Cards due", v: String(local.due), n: local.due ? "spaced for you" : "all clear" },
-          { l: "Stories ready", v: `${stories}/4`, n: introDone ? "intro written" : "intro not written" },
-        ].map((x) => (
-          <div key={x.l} className="px-5 py-4">
-            <p className="ivs-label">{x.l}</p>
-            <p className="iv-num mt-1 text-[34px] font-black leading-none tracking-[-0.04em] text-[var(--iv-ready)]">{x.v}</p>
-            <p className="mt-1 text-xs text-[var(--iv-ink-3)]">{x.n}</p>
-          </div>
-        ))}
+      {/* the clock: days, phase and pace */}
+      <section id="date" aria-label={hasDate ? "Countdown" : "Interview date"} className="ed-grid c4">
+        <div className="ed-cell !cursor-default !min-h-[170px]"><small>{hasDate ? "Days left" : "When is your interview?"}</small>
+          {hasDate ? <div><div className="mid !text-[clamp(44px,5vw,84px)] font-num">{days}</div><p>{days === 0 ? "It is today" : days === 1 ? "The day before: revision only" : "full days to prepare"}</p></div>
+            : <div><p className="!mt-0">{date && days != null && days < 0 ? "That date has passed. Pick the next one." : "Set the day and every screen paces itself to it."}</p></div>}
+          <div className="max-w-[16rem]"><DatePicker value={date} onChange={setIvDate} min={today} placeholder={hasDate ? "Change the day" : "Pick the day"} /></div>
+        </div>
+        <div className="ed-cell !cursor-default !min-h-[170px]"><small>This week is</small><div><div className="mid">{phase.label}</div><p>{phase.line}</p></div></div>
+        <div className="ed-cell !cursor-default !min-h-[170px]"><small>Lessons a day</small><div><div className="mid font-num">{hasDate && days! > 0 ? perDay : "–"}</div><p>{t ? `to finish ${t.title.replace(": start here", "")} on time` : "to finish on time"}</p></div></div>
+        <div className="ed-cell !cursor-default !min-h-[170px]"><small>Mocks before then</small><div><div className="mid font-num">{hasDate && days! > 0 ? Math.max(1, Math.floor(study / 2)) : "–"}</div><p>{mockToday ? "One round done today" : "one every two days keeps you sharp"}</p></div></div>
       </section>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="min-w-0 space-y-3">
-          <section aria-label="Your next step" className="ivs-sheet relative overflow-hidden px-5 py-5 sm:px-7 sm:py-6" style={t ? accent(t.tint) : undefined}>
-            <span aria-hidden className="absolute inset-y-0 left-0 w-[3px] bg-[var(--track-accent,var(--iv-ink))]" />
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1"><p className="ivs-label">Your next step</p>{next && <Chance level={chanceOf(next.doc)} />}{next && <span className="ivs-label">{next.doc.book_title}</span>}</div>
-            <h2 className="mt-2 max-w-4xl text-[26px] font-semibold leading-[1.18] tracking-[-0.018em] sm:text-[31px]">{next ? next.doc.title : ready ? "You have read every lesson." : "Finding your next step…"}</h2>
-            {next && <p className="mt-1.5 text-[15px] text-[var(--iv-ink-2)]">{next.why}</p>}
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              {next ? <Link href={lessonHref(next.doc.id)} className="btn-main !h-11 !px-5">{progress.length ? "Continue" : "Start"}{next.doc.meta?.minutes ? ` · ${next.doc.meta.minutes} min` : ""}<ArrowRight className="h-4 w-4" aria-hidden /></Link>
-                : <Link href="/interview/tutor?mode=mock" className="btn-main !h-11 !px-5">Go to the Mock Room<ArrowRight className="h-4 w-4" aria-hidden /></Link>}
-              <Link href="/interview-cards" className="pill-soft !h-11">Or a 5-minute drill</Link>
-            </div>
-          </section>
-
-          <section aria-label="Today's plan" className="ivs-sheet">
-            <SheetHead title="Today in three steps" meta={`${steps.filter((s) => s.done).length} of 3 done`} />
-            <ol>
-              {steps.map((s, i) => (
-                <li key={i} className="border-t border-[var(--iv-rule)]">
-                  <Link href={s.href} className="ivs-row flex items-center gap-4 px-5 py-3.5">
-                    <span className="ivs-stamp" data-done={s.done}>{s.done ? <Check className="h-3.5 w-3.5" aria-label="Done" /> : i + 1}</span>
-                    <span className={`min-w-0 flex-1 truncate text-[15px] ${s.done ? "text-[var(--iv-ink-3)] line-through decoration-[var(--iv-rule-strong)]" : "font-medium"}`}>{s.label}</span>
-                    {s.meta && <span className="iv-num shrink-0 text-xs text-[var(--iv-ink-3)]">{s.meta}</span>}
-                    <ArrowRight className="h-4 w-4 shrink-0 text-[var(--iv-ink-3)]" aria-hidden />
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section aria-label="Weak spots" className="ivs-sheet">
-            <SheetHead title="Where you slip" meta={openFails ? `${openFails} answers still wrong · % answered right` : undefined} action={<Link href="/interview/progress" className="text-sm font-medium underline underline-offset-4">Open Review</Link>} />
-            {weak.length === 0 ? <p className="border-t border-[var(--iv-rule)] px-5 py-4 text-sm text-[var(--iv-ink-2)]">Nothing yet. Flashcards, mock answers and code runs you get wrong collect here, weakest first.</p> : (
-              <ul>{weak.map((w) => (
-                <li key={w.book} className="border-t border-[var(--iv-rule)]" style={accent(trackOf(w.book).tint)}>
-                  <Link href={`/interview/read?book=${encodeURIComponent(w.book)}`} className="ivs-row grid grid-cols-[minmax(0,1fr)_6rem_3rem] items-center gap-4 px-5 py-3">
-                    <span className="truncate text-[15px] font-medium">{w.title}</span><Bar pct={w.pct} label={`${w.title}: ${w.pct}% right`} /><span className="iv-num text-right text-sm text-[var(--iv-ink-2)]">{w.pct}%</span>
-                  </Link>
-                </li>))}</ul>
-            )}
-          </section>
+      {/* hub: the one next step beside readiness */}
+      <section aria-label="Your next step" className="ed-hub" style={t ? accent(t.tint) : undefined}>
+        <div className="ed-dark">
+          <span className="lbl">{next ? `Your next step · ${next.doc.book_title}` : "Your next step"}</span>
+          <h2>{next ? next.doc.title : ready ? "You have read every lesson." : "Finding your next step…"}</h2>
+          {next && <p>{next.why}{next.doc.meta?.minutes ? ` About ${next.doc.meta.minutes} minutes.` : ""}</p>}
+          <div className="ed-counts">
+            <div><b className="font-num">{score}</b><small>Readiness / 100</small></div>
+            <div><b className="font-num">{Math.round(lessonsPct)}%</b><small>Lessons read</small></div>
+            <div><b className="font-num">{lastMock ? lastMock.avg.toFixed(1) : "–"}</b><small>Mock average</small></div>
+            <div><b className="font-num">{local.due}</b><small>Cards due</small></div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            {next ? <Link href={lessonHref(next.doc.id)} className="ed-btn">{progress.length ? "Continue" : "Start"}<ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              : <Link href="/interview/tutor?mode=mock" className="ed-btn">Go to the Mock Room<ArrowRight className="h-4 w-4" aria-hidden /></Link>}
+            <Link href="/interview-cards" className="text-xs font-bold uppercase tracking-[.1em] underline underline-offset-4">Or a 5-minute drill</Link>
+          </div>
         </div>
+        <div className="ed-side">
+          <Link href="/interview/tutor?mode=mock" className="ed-cell"><small>Mock Room</small><div><div className="mid">{lastMock ? `${lastMock.avg.toFixed(1)} / 10` : "Say it aloud."}</div><p>{lastMock ? `Last round: ${lastMock.n} answers, ${lastMock.pass} passed.` : "Technical, behavioural and HR rounds with a score for each answer."}</p></div><span className="tail">{lastMock ? "Another round" : "Start a round"}<ArrowRight className="h-4 w-4" aria-hidden /></span></Link>
+          <Link href="/interview/playbook" className="ed-cell"><small>Playbook</small><div><div className="mid">Know the rounds.</div><p>What each round tests, how to answer, and word-for-word scripts for the tricky moments.</p></div><span className="tail">Open Playbook<ArrowRight className="h-4 w-4" aria-hidden /></span></Link>
+        </div>
+      </section>
 
-        <div className="min-w-0 space-y-3">
-          <section aria-label="Readiness by role" className="ivs-sheet">
-            <SheetHead title="Readiness by role" meta="lessons read" />
-            <ul className="pb-2">{roles.map(({ t: r, n, total, pct }) => (
-              <li key={r.id} style={accent(r.tint)}>
-                <Link href={`/interview/read?track=${r.id}`} className="ivs-row block px-5 py-2.5">
-                  <span className="flex items-baseline justify-between gap-3"><span className="truncate text-sm font-medium">{r.title}</span><span className="iv-num shrink-0 text-xs text-[var(--iv-ink-3)]">{n}/{total}</span></span>
-                  <span className="mt-1.5 block"><Bar pct={pct} label={`${r.title}: ${pct}% read`} /></span>
+      {/* the path */}
+      <EdEyebrow a="01 · The path" b="Five stages, in order. Your week is highlighted." />
+      <ol className="ed-grid c5 list-none p-0" aria-label="Preparation path">
+        {stages.map((st, i) => (
+          <li key={st.id} className="contents">
+            <Link href={st.href} className="ed-cell !min-h-[190px]" data-now={st.now || undefined} aria-current={st.now ? "step" : undefined}>
+              <div className="flex items-start justify-between gap-2"><small>{String(i + 1).padStart(2, "0")} · {st.label}</small><st.icon className="h-5 w-5 opacity-70" aria-hidden /></div>
+              <div><div className="mid !text-[clamp(20px,1.7vw,28px)]">{st.line}</div>{st.id !== "night" && <div className="mt-3"><Bar pct={st.pct} label={`${st.label}: ${Math.round(st.pct)}%`} /></div>}</div>
+              <span className="tail">{st.now ? "You are here" : "Open"}<ArrowRight className="h-4 w-4" aria-hidden /></span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+
+      {/* today's work, the weak spots and the scorecard */}
+      <div className="grid grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <div className="min-w-0 xl:border-r-2 xl:border-[var(--e-ink)]">
+          <EdEyebrow a="02 · Today in three steps" b={`${steps.filter((s) => s.done).length} of 3 done`} />
+          <ol>
+            {steps.map((s, i) => (
+              <li key={i} className="border-b border-[color-mix(in_srgb,var(--e-ink)_22%,transparent)]">
+                <Link href={s.href} className="ivs-row flex items-center gap-4 px-1 py-4">
+                  <span className="ivs-stamp" data-done={s.done}>{s.done ? <Check className="h-3.5 w-3.5" aria-label="Done" /> : i + 1}</span>
+                  <span className={`min-w-0 flex-1 text-[16px] ${s.done ? "line-through opacity-50" : "font-bold"}`}>{s.label}</span>
+                  {s.meta && <span className="font-num shrink-0 text-xs opacity-60">{s.meta}</span>}
+                  <ArrowRight className="h-4 w-4 shrink-0 opacity-60" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <EdEyebrow a="03 · Where you slip" b={<Link href="/interview/progress">Open Review</Link>} />
+          {weak.length === 0 ? <p className="py-5 text-sm opacity-70">Nothing yet. Flashcards, mock answers and code runs you get wrong collect here, weakest first.</p> : (
+            <ul>{weak.map((w) => (
+              <li key={w.book} className="border-b border-[color-mix(in_srgb,var(--e-ink)_22%,transparent)]" style={accent(trackOf(w.book).tint)}>
+                <Link href={`/interview/read?book=${encodeURIComponent(w.book)}`} className="ivs-row grid grid-cols-[minmax(0,1fr)_6rem_3rem] items-center gap-4 px-1 py-3.5">
+                  <span className="truncate text-[15px] font-bold">{w.title}</span><Bar pct={w.pct} label={`${w.title}: ${w.pct}% right`} /><span className="font-num text-right text-sm font-bold">{w.pct}%</span>
                 </Link>
               </li>))}</ul>
-          </section>
-
-          <section aria-label="Mock Room" className="ivs-sheet px-5 py-4">
-            <div className="flex items-center gap-2"><Mic className="h-4 w-4" aria-hidden /><h2 className="ivs-h !text-[17px]">Mock Room</h2></div>
-            {lastMock ? <p className="mt-1 text-sm text-[var(--iv-ink-2)]">Last round: <span className="iv-num font-semibold text-[var(--iv-ink)]">{lastMock.avg.toFixed(1)}/10</span> over {lastMock.n} answers, {lastMock.pass} passed.</p>
-              : <p className="mt-1 text-sm text-[var(--iv-ink-2)]">Technical, behavioural and HR rounds. Type what you would say; each answer gets a score and the points you missed.</p>}
-            <Link href="/interview/tutor?mode=mock" className="pill-ink mt-3 !h-10">{lastMock ? "Another round" : "Start a round"}<ArrowRight className="h-4 w-4" aria-hidden /></Link>
-          </section>
-
-          <section aria-label="Stories" className="ivs-sheet px-5 py-4">
-            <div className="flex items-center gap-2"><NotebookPen className="h-4 w-4" aria-hidden /><h2 className="ivs-h !text-[17px]">Stories</h2></div>
-            <ul className="mt-2 space-y-1.5 text-sm">
-              <li className="flex items-center justify-between gap-3"><span className="text-[var(--iv-ink-2)]">Introduce yourself</span><span className="font-medium">{introDone ? "Ready" : "Not written"}</span></li>
-              <li className="flex items-center justify-between gap-3"><span className="text-[var(--iv-ink-2)]">STAR stories</span><span className="iv-num font-medium">{stories} of 4</span></li>
-            </ul>
-            <Link href="/interview/kit" className="pill-soft mt-3 !h-10">Open Stories<ArrowRight className="h-4 w-4" aria-hidden /></Link>
-          </section>
+          )}
+        </div>
+        <div className="min-w-0 xl:pl-0">
+          <EdEyebrow a="04 · How your score is made" b={`${score} / 100`} />
+          <ul className="px-0">{parts.map((p) => (
+            <li key={p.key} className="border-b border-[color-mix(in_srgb,var(--e-ink)_22%,transparent)] py-3 xl:pl-6">
+              <div className="flex items-baseline justify-between gap-3"><span className="text-sm font-bold">{p.label}</span><span className="ed-mono opacity-60">{p.weight}% of score</span></div>
+              <div className="mt-1.5 flex items-center gap-3"><span className="flex-1"><Bar pct={p.value} label={`${p.label}: ${Math.round(p.value)}%`} /></span><span className="font-num w-10 text-right text-xs font-bold">{Math.round(p.value)}%</span></div>
+              <p className="mt-1 text-xs opacity-60">{p.note}</p>
+            </li>))}</ul>
+          <EdEyebrow a="05 · Readiness by role" b="lessons read" />
+          <ul className="pb-2">{roles.map(({ t: r, n, total, pct }) => (
+            <li key={r.id} style={accent(r.tint)}>
+              <Link href={`/interview/read?track=${r.id}`} className="ivs-row block py-2.5 xl:pl-6">
+                <span className="flex items-baseline justify-between gap-3"><span className="truncate text-sm font-bold">{r.title}</span><span className="font-num shrink-0 text-xs opacity-60">{n}/{total}</span></span>
+                <span className="mt-1.5 block"><Bar pct={pct} label={`${r.title}: ${pct}% read`} /></span>
+              </Link>
+            </li>))}</ul>
         </div>
       </div>
     </div>

@@ -809,3 +809,6 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] (me) Tutor phone: list no longer squeezed; chips scroll sideways (L-132).
 - [ ] (me) Exam edge cases still to run: timer expiry auto-submit, network drop, double tab.
 - [ ] (me) Study scroll: need your exact screen/device for the symptom (L-129).
+- [x] (me) Interview redesign: poster layer, Placement Ready course map, Today with readiness score + phases, Playbook place (L-133).
+- [ ] (me) Interview: redraw Stories, Review and Mock Room layouts; company-specific question banks; JD-based mock.
+- [ ] (owner) Look at /interview, the Placement Ready map and /interview/playbook live and say what to change.

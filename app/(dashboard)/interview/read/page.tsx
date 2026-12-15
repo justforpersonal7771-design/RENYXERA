@@ -12,6 +12,6 @@ import { IvLibraryView } from "@/components/interview/iv-library-view";
 function Reader() {
   const sp = useSearchParams();
   const doc = sp.get("doc");
-  return doc ? <IvLesson key={doc} id={doc} /> : <IvLibraryView track={sp.get("track")} book={sp.get("book")} />;
+  return doc ? <IvLesson key={doc} id={doc} /> : <IvLibraryView track={sp.get("track")} book={sp.get("book")} part={sp.get("part")} />;
 }
 export default function ReadPage() { return <Suspense fallback={null}><Reader /></Suspense>; }

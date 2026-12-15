@@ -14,6 +14,7 @@ import type { IvDoc } from "@/components/interview/interview-gate";
 import { useIvLibrary } from "@/components/interview/use-iv-library";
 import { TRACKS, trackOf, chanceOf, type Track } from "@/lib/interview/tracks";
 import { accent, Bar, Chance } from "@/components/interview/studio-ui";
+import { PartMap, PartView, buildParts } from "@/components/interview/iv-parts";
 
 const lessonHref = (id: string) => `/interview/read?doc=${encodeURIComponent(id)}`;
 const libHref = (track: string, book?: string) => `/interview/read?track=${track}${book ? `&book=${encodeURIComponent(book)}` : ""}`;
@@ -40,7 +41,7 @@ function Row({ d, n, status, tint }: { d: IvDoc; n: number; status: "done" | "re
   );
 }
 
-export function IvLibraryView({ track: trackParam, book: bookParam }: { track?: string | null; book?: string | null }) {
+export function IvLibraryView({ track: trackParam, book: bookParam, part: partParam }: { track?: string | null; book?: string | null; part?: string | null }) {
   const router = useRouter();
   const { ready, docs, done, progress } = useIvLibrary();
   const [q, setQ] = useState("");
@@ -55,11 +56,13 @@ export function IvLibraryView({ track: trackParam, book: bookParam }: { track?: 
     return [...TRACKS, ...(extra.length ? [{ id: "more", title: "More", blurb: "", tint: "sky" as const, books: extra }] : [])].map((t) => ({ ...t, books: t.books.filter((b) => byBook.has(b)) })).filter((t) => t.books.length);
   }, [byBook]);
   const lastDoc = useMemo(() => { const p = [...progress].sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0]; return docs.find((d) => d.id === p?.doc_id); }, [progress, docs]);
-  const book = bookParam && byBook.has(bookParam) ? bookParam : null;
-  const t = (book ? tracks.find((x) => x.books.includes(book)) : tracks.find((x) => x.id === trackParam)) ?? (lastDoc ? tracks.find((x) => x.books.includes(lastDoc.book)) : undefined) ?? tracks[0];
+  const book0 = bookParam && byBook.has(bookParam) ? bookParam : null;
+  const t = (book0 ? tracks.find((x) => x.books.includes(book0)) : tracks.find((x) => x.id === trackParam)) ?? (lastDoc ? tracks.find((x) => x.books.includes(lastDoc.book)) : undefined) ?? tracks[0];
   const hits = useMemo(() => { const n = q.trim().toLowerCase(); return n.length < 2 ? [] : docs.filter((d) => (d.title + " " + d.book_title).toLowerCase().includes(n)).sort((a, b) => chanceOf(b) - chanceOf(a)).slice(0, 40); }, [q, docs]);
 
   if (!ready || !t) return <div className="skeleton-shimmer h-[70vh]" aria-hidden />;
+  // a role with a single book (Placement Ready) opens straight into that book
+  const book = book0 ?? (t.books.length === 1 ? t.books[0] : null);
 
   const scope = book ? byBook.get(book)! : t.books.flatMap((b) => byBook.get(b)!);
   const lessons = scope.filter((d) => d.kind === "chapter" && (!short || d.meta?.star));
@@ -71,6 +74,12 @@ export function IvLibraryView({ track: trackParam, book: bookParam }: { track?: 
   const readN = scope.filter((d) => d.kind === "chapter" && done.has(d.id)).length, chN = scope.filter((d) => d.kind === "chapter").length;
   const resume = scope.find((d) => reading.has(d.id) && !done.has(d.id)) ?? ranked.find((d) => !done.has(d.id));
   const title = book ? byBook.get(book)![0].book_title : t.title;
+  const parts = grouped ? buildParts(lessons) : [];
+  const showParts = grouped && sort === "order" && q.trim().length < 2 && parts.length > 0;
+  const partNo = partParam != null && partParam !== "" ? Number(partParam) : null;
+  const activePart = showParts && partNo != null ? parts.find((p) => p.n === partNo) : undefined;
+  const partHref = (n: number) => `${libHref(t.id, book ?? undefined)}&part=${n}`;
+  const about = lessons.concat(scope.filter((d) => d.kind === "chapter")).find((d) => d.kind === "chapter" && !d.meta?.part);
   const pctOf = (ds: IvDoc[]) => { const c = ds.filter((d) => d.kind === "chapter"); return c.length ? Math.round((c.filter((d) => done.has(d.id)).length / c.length) * 100) : 0; };
 
   return (
@@ -110,7 +119,7 @@ export function IvLibraryView({ track: trackParam, book: bookParam }: { track?: 
             <p className="ivs-label">{book ? t.title : "Role"}</p>
             <div className="mt-1 flex flex-wrap items-end gap-x-6 gap-y-3">
               <div className="min-w-[min(100%,16rem)] flex-1">
-                <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.018em]">{title}</h1>
+                <h1 className="ivp-title">{title}</h1>
                 {!book && t.blurb && <p className="mt-1 max-w-3xl text-sm text-[var(--iv-ink-2)]">{t.blurb}</p>}
                 <div className="mt-3 flex max-w-md items-center gap-3"><span className="flex-1"><Bar pct={chN ? (readN / chN) * 100 : 0} label={`${readN} of ${chN} lessons read`} /></span><span className="iv-num text-xs text-[var(--iv-ink-3)]">{readN}/{chN} read</span></div>
               </div>
@@ -140,6 +149,11 @@ export function IvLibraryView({ track: trackParam, book: bookParam }: { track?: 
             )
           ) : (
             <>
+              {showParts ? (
+                activePart
+                  ? <PartView parts={parts} part={activePart} done={done} href={partHref} mapHref={libHref(t.id, book ?? undefined)} row={(d, n) => <Row key={d.id} d={d} n={n} status={status(d.id)} />} />
+                  : <PartMap parts={parts} done={done} href={partHref} about={about ? <Link href={lessonHref(about.id)} className="ivp-about"><span className="ed-mono">Before you start</span><b>About this book: how to use the {parts.length} parts</b><ArrowRight className="h-4 w-4" aria-hidden /></Link> : null} />
+              ) : (<>
               <div className="hidden grid-cols-[2.25rem_minmax(0,1fr)_9.5rem_3.5rem_5.5rem] gap-x-4 border-t border-[var(--iv-rule)] px-5 py-2 text-xs font-medium text-[var(--iv-ink-3)] sm:grid"><span>#</span><span>Lesson</span><span>How often asked</span><span className="text-right">Time</span><span className="text-right">You</span></div>
               {ranked.length === 0 ? <p className="border-t border-[var(--iv-rule)] px-5 py-6 text-sm text-[var(--iv-ink-2)]">No lessons on the short path here. Switch off Short path only to see every lesson.</p> : <ol>{ranked.map((d, i) => {
                 const prev = ranked[i - 1], show = grouped && sort === "order";
@@ -151,6 +165,7 @@ export function IvLibraryView({ track: trackParam, book: bookParam }: { track?: 
                   <Row key={d.id} d={d} n={i + 1} status={status(d.id)} />,
                 ];
               })}</ol>}
+              </>)}
               {back.length > 0 && <>
                 <p className="border-t border-[var(--iv-rule)] bg-[var(--iv-rail)] px-5 py-2 text-xs font-medium text-[var(--iv-ink-3)]">Revision pages: summary, traps, snippets and glossary</p>
                 <ol>{back.map((d, i) => <Row key={d.id} d={d} n={ranked.length + i + 1} status={status(d.id)} />)}</ol>

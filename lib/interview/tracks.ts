@@ -26,3 +26,10 @@ export const chanceOf = (d: { meta?: { star?: boolean; likelihood?: string } }):
   return d.meta?.star ? 3 : 0;
 };
 export const CHANCE_WORD = ["Not rated", "Sometimes asked", "Often asked", "Very often asked"] as const;
+
+/** "Part 3 — React, TypeScript and Next.js" → { n: 3, name: "React, TypeScript and Next.js" }. Books without parts return null. */
+export function partOf(part?: string): { n: number; name: string } | null {
+  if (!part) return null;
+  const m = part.match(/^Part\s+(\d+)\s*[^\w\s]?\s*(.*)$/u);
+  return m ? { n: Number(m[1]), name: m[2].trim() || part } : { n: 0, name: part };
+}
