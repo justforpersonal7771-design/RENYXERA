@@ -31,7 +31,7 @@
     { "name": "Build a test", "short_name": "Build test", "description": "Pick questions, length and rules", "url": "/test-centre/build", "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Mock tests", "short_name": "Mocks", "description": "All-India mocks and your results", "url": "/test-centre/mocks", "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Practice", "short_name": "Practice", "description": "Revision, checkpoint and flashcards", "url": "/test-centre/practice", "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "AI Mentor", "short_name": "Mentor", "description": "Ask about your weak topics", "url": "/ai-mentor", "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "AI Mentor", "short_name": "Mentor", "description": "Ask about your weak topics", "url": "/ai-desk", "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "Study planner", "short_name": "Planner", "description": "Today's blocks and calendar", "url": "/calendar", "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

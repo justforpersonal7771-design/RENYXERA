@@ -92,8 +92,8 @@ export function StudyStripMini({ className = "" }: { className?: string }) {
   return (
     <section aria-label="Study" className={`card-pastel relative flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 pr-12 sm:px-5 sm:pr-14 ${className}`} data-tint="lilac">
       <BookOpen className="h-5 w-5 shrink-0 text-[var(--text-primary)]" aria-hidden />
-      <p className="min-w-0 flex-1 text-sm text-[var(--text-secondary)]"><b className="text-[var(--text-primary)]">Study: {step.title}.</b> {step.body}</p>
-      <div className="flex shrink-0 flex-wrap gap-2"><Link href={step.href} className="pill-ink">{step.cta} <ArrowRight className="h-4 w-4" aria-hidden /></Link>{!PACKS.every((p) => access.packs.includes(p.id)) && <button type="button" onClick={() => openStudyShop("Study packs and bundles")} className="btn-study inline-flex h-9 items-center rounded-full px-4 text-sm">Unlock books</button>}</div>
+      <p className="min-w-[13rem] flex-[1_1_13rem] text-sm text-[var(--text-secondary)]"><b className="text-[var(--text-primary)]">Study: {step.title}.</b> {step.body}</p>
+      <div className="flex shrink-0 flex-wrap gap-2 max-sm:w-full"><Link href={step.href} className="pill-ink">{step.cta} <ArrowRight className="h-4 w-4" aria-hidden /></Link>{!PACKS.every((p) => access.packs.includes(p.id)) && <button type="button" onClick={() => openStudyShop("Study packs and bundles")} className="btn-study inline-flex h-9 items-center rounded-full px-4 text-sm">Unlock books</button>}</div>
       <button type="button" aria-label="Hide the study suggestion" onClick={() => { try { localStorage.setItem("renyxera.studystrip.off", String(Date.now())); } catch { /* storage off */ } setGone(true); }} className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full hover:bg-[var(--surface)]"><X className="h-4 w-4" /></button>
     </section>
   );

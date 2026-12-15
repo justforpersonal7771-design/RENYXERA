@@ -60,7 +60,7 @@ export function BottomTabBar() {
     // Four places, Citadel Clash and More: the name shows under the active icon only, so the bar stays calm. Citadel Clash is last, with its own look.
     { label: "Home", short: "Home", href: "/", icon: LayoutDashboard, active: pathname === "/" },
     { label: TEST_CENTRE, short: "Tests", href: TEST_CENTRE_HREF, icon: ClipboardCheck, active: isTestCentrePath(pathname) },
-    { label: HUB_NAME, short: "Desk", href: MENTOR_HOME, icon: BrainCircuit, active: pathname.startsWith("/ai-mentor") },
+    { label: HUB_NAME, short: "Desk", href: MENTOR_HOME, icon: BrainCircuit, active: (pathname.startsWith("/ai-mentor") || pathname.startsWith("/ai-desk") || pathname.startsWith("/ai-tutor")) },
     { label: "Study materials", short: "Study", href: "/study", icon: BookOpenText, active: pathname.startsWith("/study") },
     { label: CITADEL, short: "Clash", href: CITADEL_HREF, icon: Castle, active: isCitadelPath(pathname), citadel: true },
   ];

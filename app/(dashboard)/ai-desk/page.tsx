@@ -1,28 +1,23 @@
 "use client";
 import { PlanUpsellCard } from "@/components/ui/premium-card";
 import { EdHead } from "@/components/ui/editorial";
-import { StudyStripMini } from "@/components/study/study-loop";
 import { istHour } from "@/lib/time/ist";
 
 /**
- * AI Mentor home (R21): what the Mentor knows, today's plan, the next best actions, and a quick-ask box for small questions.
+ * AI desk (/ai-desk): the AI's read of you, not a chat. What it sees, today's plan, the next best actions, practice and your own notes and goals.
+ * The two chatbots (Mentor and Tutor) are one tap away but live on their own full-screen pages. Was: AI Mentor home (R21): what the Mentor knows, today's plan, the next best actions, and a quick-ask box for small questions.
  * Long conversations and the heavy requests (plan, test review, quiz, guided steps, weekly review) open the dedicated chat screen.
  * Everything here that can be computed without AI is rule-based and free. Readiness, mastery, patterns and the timeline live in Analytics > Coach insights.
  */
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { openUpgrade } from "@/store/use-upgrade-modal-store";
 import { useRouter } from "next/navigation";
-import { BookOpen, CalendarPlus, Loader2, Plus, Send, Leaf as Sparkles, Target, Trash2, X, Zap } from "lucide-react";
-import { useEntitlements } from "@/lib/billing/use-entitlements";
-import { AI_DAILY } from "@/lib/billing/plans";
-import { CardView, Voice, clean, useMentorChat } from "@/components/mentor/use-mentor-chat";
+import { ArrowRight, BookOpen, CalendarPlus, GraduationCap, MessageSquare, Plus, Leaf as Sparkles, Target, Trash2, X, Zap } from "lucide-react";
+import { useMentorChat } from "@/components/mentor/use-mentor-chat";
 import { HUB_NAME } from "@/lib/mentor/brand";
-import { RevisionStrip } from "@/components/desk/revision-due-card";
 import { MentorNote, useMentorData } from "@/components/mentor/use-mentor-data";
 import { CheckInPanel, FocusTimer, GoalsPanel, NoticedPanel, RoadmapPanel } from "@/components/mentor/mentor-extras";
 import { AiPracticePanel } from "@/components/mentor/ai-practice";
-import { MentorRich } from "@/components/mentor/mentor-rich";
 import { CoachInsights } from "@/components/analytics/coach-insights";
 
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -31,16 +26,13 @@ export default function AIMentorPage() {
   const router = useRouter();
   const d = useMentorData();
   const c = useMentorChat(d.brief);
-  const { tier, loading: tierLoading } = useEntitlements();
   const [note, setNote] = useState("");
-  const [quick, setQuick] = useState("");
 
   // The hour is read after mount: the server runs in UTC, so reading it while rendering gave a different greeting than the browser (hydration error).
   const [hour, setHour] = useState<number | null>(null);
   useEffect(() => { setHour(istHour()); }, []);
   const greet = hour === null ? "Hello" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const noData = d.ready && d.subjects.every((s) => s.attempted === 0);
-  const locked = !tierLoading && tier === "free";
 
   // One decision for today, rule-based: the first thing that applies.
   const focus = useMemo(() => {
@@ -65,70 +57,48 @@ export default function AIMentorPage() {
   }, [d.open.length, d.weakTopics, d.sessions.length, d.events, d.today]);
 
   const addNote = () => { const t = note.trim(); if (!t) return; void d.saveNotes([...d.notes, { id: uid(), text: t.slice(0, 200), at: new Date().toISOString() }].slice(-20)); setNote(""); };
-  const openChat = (mode?: string) => router.push(mode ? `/ai-mentor/chat?mode=${mode}&auto=1` : "/ai-mentor/chat");
-  const askQuick = () => { const t = quick; setQuick(""); void c.send(t, "Ask", "Concise"); };
-  const last = [...c.msgs].reverse().find((m) => m.role === "model");
-  const lastUser = [...c.msgs].reverse().find((m) => m.role === "user");
-  const quickChips = noData ? ["How should I start?"] : ["What should I study today?", "Why do I keep missing questions?"];
 
   return (
     <div className="space-y-0 pb-6">
-      <EdHead compact meta={["AI desk", "Your tutor, on call"]} line1="Ask once," line2={<>know <em>exactly.</em></>} />
-      <StudyStripMini />
-      <PlanUpsellCard />
-      <RevisionStrip />
+      <EdHead compact meta={["AI desk", "What the AI sees in you"]} line1="AI that studies" line2={<>you <em>back.</em></>} />
       <div className="ed">
-      <section className="ed-hub" aria-label="Your Mentor">
+      <section className="ed-hub" aria-label="What the AI sees">
         <div className="ed-dark">
           <span className="lbl">{HUB_NAME}</span>
           <h2>{greet}{d.firstName ? `, ${d.firstName}` : ""}.</h2>
-          <p>{d.daysToExam != null && d.daysToExam >= 0 ? `${d.daysToExam} days to GATE ${d.targetYear ?? ""}. ` : ""}{focus ? focus.line : "Getting to know your progress..."}</p>
-          <div className="ed-counts" aria-label="What the Mentor sees">
-            <div><b>{d.daysToExam != null && d.daysToExam >= 0 ? d.daysToExam : "·"}</b><small>days to GATE</small></div>
+          <p>{d.daysToExam != null && d.daysToExam >= 0 ? `${d.daysToExam} days to GATE ${d.targetYear ?? ""}. ` : ""}{focus ? focus.line : "Reading your progress..."}</p>
+          <div className="ed-counts" aria-label="Signals">
+            <div><b>{d.readiness && !noData ? Math.round(d.readiness.expectedMarks) : "–"}</b><small>expected marks of 100</small></div>
             <div><b>{d.open.length}</b><small>open mistakes</small></div>
             <div><b>{d.sessions.length}</b><small>tests taken</small></div>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            {focus && <Link href={focus.href} className="ed-btn" data-cur><span>{focus.cta}</span><span aria-hidden>→</span></Link>}
-            <Link href="/ai-mentor/chat" className="ed-btn !bg-transparent !text-[var(--e-bg)] border border-[color-mix(in_srgb,var(--e-bg)_50%,transparent)]" data-cur><span>Open chat</span></Link>
-          </div>
+          {focus && <div className="flex flex-wrap items-center gap-3"><Link href={focus.href} className="ed-btn" data-cur><span>{focus.cta}</span><span aria-hidden>→</span></Link></div>}
         </div>
-        <section className="ed-ask border-l border-[var(--e-ink)] p-6 sm:p-8" aria-label="Quick ask">
-          <span className="ed-mono opacity-60">Quick question</span>
-          <h2 className="mt-3 font-display text-3xl font-extrabold leading-none tracking-[-0.045em]">Ask in a line.</h2>
-          <p className="mt-2 text-sm opacity-70">Short answers right here. Plans, test reviews, quizzes and longer chats open the full chat. {locked ? <>Chat is part of Rank ({AI_DAILY.plus} a day) and Topper ({AI_DAILY.pro}); Free gets a few starter requests. <button type="button" onClick={() => openUpgrade("Rank and Topper plans")} className="cursor-pointer font-bold underline">See plans</button></> : `${AI_DAILY[tier]} chat requests a day on your plan.`}</p>
-          <form className="mt-4 flex" onSubmit={(e) => { e.preventDefault(); askQuick(); }}>
-            <input value={quick} onChange={(e) => setQuick(e.target.value)} maxLength={300} placeholder="Ask in a line" aria-label="Ask your Mentor a quick question" className="ed-search search-bare" />
-            <button type="submit" disabled={c.busy || !quick.trim()} className="ed-btn green !h-[52px] !px-5 disabled:opacity-50" aria-label="Send"><Send className="h-4 w-4" /></button>
-          </form>
-          <div className="ed-chips">
-            {quickChips.map((q) => <button key={q} type="button" onClick={() => void c.send(q, "Ask", "Concise")} className="ed-chip">{q}</button>)}
-          </div>
-          {(c.busy || last) && (
-            <div className="mt-5 space-y-2 border border-[var(--e-ink)] p-4 text-sm">
-              {lastUser && <p className="ed-mono opacity-60">You asked: {clean(lastUser.text).slice(0, 120)}</p>}
-              {c.busy ? <p className="flex items-center gap-2 opacity-70"><Loader2 className="h-4 w-4 animate-spin" /> Thinking about your data...</p> : last && (
-                <>
-                  <MentorRich text={last.text} className="text-[var(--text-primary)]" />
-                  {last.warn && <p className="border border-[var(--e-ink)] px-2 py-1 text-xs">Check these numbers before relying on them: {last.warn.join(", ")}. They are not in your data.</p>}
-                  {last.cards?.map((cd, i) => <CardView key={i} c={cd} added={c.added} onAdd={(it, k) => c.addPlanItem(it, `${last.id}-${k}`)} idKey={last.id} go={(h) => router.push(h)} />)}
-                </>
-              )}
-            </div>
-          )}
-          <p className="ed-mono mt-5 opacity-60">Bigger requests open the full chat</p>
-          <div className="ed-chips">
-            {[["Plan", "Plan my week"], ["Review", "Review my last test"], ["Quiz", "Quiz me"], ["Socratic", "Guide me step by step"], ["Weekly", "Weekly review"]].map(([m, l]) => (
-              <button key={m} type="button" onClick={() => openChat(m)} className="ed-chip">{l}</button>
+        <section className="ed-ask border-l border-[var(--e-ink)] p-6 sm:p-8" aria-label="Talk to the AI">
+          <span className="ed-mono opacity-60">Talk to it</span>
+          <h2 className="mt-3 font-display text-3xl font-extrabold leading-none tracking-[-0.045em]">Two ways to ask.</h2>
+          <p className="mt-2 text-sm opacity-70">Each opens full screen, with room to think.</p>
+          <ul className="mt-5 divide-y divide-[var(--e-ink)] border-y border-[var(--e-ink)]">
+            {[
+              { h: "/ai-mentor/chat?new=1", Ico: MessageSquare, t: "Mentor chat", s: "Ask about your mistakes, plan a week, review a test." },
+              { h: "/ai-tutor", Ico: GraduationCap, t: "AI Tutor", s: "Pick one question. It teaches it step by step." },
+            ].map((x) => (
+              <li key={x.h}>
+                <Link href={x.h} data-cur className="group flex items-center gap-4 py-4 sq-hover">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center border-2 border-[var(--e-ink)]"><x.Ico className="h-5 w-5" aria-hidden /></span>
+                  <span className="min-w-0 flex-1"><span className="block font-display text-lg font-extrabold tracking-[-0.02em]">{x.t}</span><span className="block text-xs opacity-70">{x.s}</span></span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       </section>
 
       <div className="ed-eyebrow"><span>(01) Next best actions</span><Link href="/analytics">Open your analytics</Link></div>
       <section className="ed-grid c5" aria-label="Next best actions">
         {actions.map((a, i) => (
-          <button key={a.t} type="button" data-cur onClick={() => (a.href ? router.push(a.href) : openChat(a.chat))} className="ed-cell !min-h-[190px]">
+          <button key={a.t} type="button" data-cur onClick={() => router.push(a.href ?? "/ai-mentor/chat?mode=Plan&auto=1")} className="ed-cell !min-h-[190px]">
             <small>{String(i + 1).padStart(2, "0")}</small>
             <div><div className="mid !text-[clamp(20px,1.7vw,28px)]">{a.t}</div><p>{a.s}</p></div>
             <span className="tail"><a.icon className="h-4 w-4" aria-hidden /> Go →</span>
@@ -151,8 +121,8 @@ export default function AIMentorPage() {
         )}
       </section>
 
-      <div className="ed-eyebrow"><span>(03) What I know, and your practice</span><span>Free</span></div>
-      <div className="ed-legacy mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:block lg:columns-2 lg:gap-5">
+      <div className="ed-eyebrow"><span>(03) What the AI knows, and your practice</span><span>Free</span></div>
+      <div className="ed-legacy an-flat mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 lg:block lg:columns-2 lg:gap-5">
         <div className="contents lg:[&>section]:mb-5 lg:[&>section]:break-inside-avoid">
           <AiPracticePanel topics={d.weakTopics.map((t) => ({ topic: t.topic, subject: t.subject }))} subjects={d.subjects.map((s) => s.subject)} />
           <RoadmapPanel daysToExam={d.daysToExam} goals={d.goals} />
@@ -160,8 +130,8 @@ export default function AIMentorPage() {
         </div>
 
         <div className="contents lg:[&>section]:mb-5 lg:[&>section]:break-inside-avoid">
-          <section className="card-pastel p-5" data-tint="mint" aria-label="What I know about you">
-            <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">What I know about you</h2>
+          <section className="card-pastel p-5" data-tint="mint" aria-label="What the AI knows about you">
+            <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">What the AI knows about you</h2>
             <ul className="mt-2 space-y-1 text-sm text-[var(--text-secondary)]">
               <li>Target: GATE {d.targetYear ?? "not set"}{d.daysToExam != null ? `, ${d.daysToExam} days to go` : ""}</li>
               {d.weakTopics.length > 0 && <li>Weakest: {d.weakTopics.slice(0, 3).map((t) => t.topic).join(", ")}</li>}
@@ -196,6 +166,7 @@ export default function AIMentorPage() {
       </div>
       {/* Study plan suggestions (moved here from the old Coach insights screen): opt-in, nothing reaches the calendar without a click. */}
       <CoachInsights show={["planner"]} />
+      <PlanUpsellCard />
     </div>
   );
 }

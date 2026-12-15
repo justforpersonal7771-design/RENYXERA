@@ -43,7 +43,7 @@ export function AuthModal() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0e1a14]/70"
       onClick={close}
     >
       <motion.div
@@ -53,18 +53,16 @@ export function AuthModal() {
         initial={{ opacity: 0, scale: 0.94, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 380, damping: 30 }}
-        className="relative w-full max-w-sm overflow-hidden rounded-3xl p-7 sm:p-8 backdrop-blur-2xl bg-gradient-to-br from-white/95 via-[#0f6b4a]/95 to-[#067f58]/95 dark:from-zinc-900/95 dark:via-[#0f6b4a]/95 dark:to-[#067f58]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_30px_80px_-24px_rgba(14,26,20,0.55)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_30px_80px_-24px_rgba(0,0,0,0.8)]"
+        className="relative w-full max-w-md overflow-hidden border-2 border-[var(--text-primary)] bg-[var(--surface)] p-7 shadow-[8px_8px_0_var(--text-primary)] sm:p-9"
       >
         {/* Brand ribbon accent + soft color glows behind the glass */}
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#067f58] via-[#0f6b4a] to-[#4af5bf]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-16 w-56 h-56 rounded-full bg-cyan-400/25 dark:bg-cyan-500/15 blur-3xl" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#0f6b4a]/25 dark:bg-[#0f6b4a]/15 blur-3xl" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-[#0f6b4a]" />
 
         <button
           type="button"
           onClick={close}
           aria-label="Close"
-          className="absolute top-4 right-4 z-10 p-1.5 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          className="absolute top-4 right-4 z-10 p-1.5 border border-[var(--text-primary)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
         >
           <X className="w-4 h-4" />
         </button>

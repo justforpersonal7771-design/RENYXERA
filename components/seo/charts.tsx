@@ -4,7 +4,7 @@ import { TrendingDown, TrendingUp, Minus } from "lucide-react";
 // fast, and the entrance motion is pure CSS (keyframes in globals.css, disabled under
 // prefers-reduced-motion).
 
-export const PALETTE = ["#7c3aed", "#6366f1", "#d946ef", "#0ea5e9", "#10b981", "#f59e0b", "#f43f5e", "#14b8a6", "#8b5cf6", "#ec4899", "#3b82f6", "#84cc16"];
+export const PALETTE = ["#0f6b4a", "#067f58", "#4af5bf", "#0ea5e9", "#10b981", "#f59e0b", "#f43f5e", "#14b8a6", "#0f6b4a", "#f59e0b", "#3b82f6", "#84cc16"];
 
 /** Recent (last 3 points) average vs the earlier average → rising / steady / falling. */
 export function trendOf(values: number[]) {
@@ -123,8 +123,8 @@ export function Sparkline({ values, width = 96, height = 28 }: { values: number[
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="overflow-visible" aria-hidden>
       <polyline points={`0,${height} ${pts} ${width},${height}`} fill="url(#spark)" stroke="none" opacity={0.25} />
-      <polyline points={pts} fill="none" stroke="#8b5cf6" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
-      <defs><linearGradient id="spark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8b5cf6" /><stop offset="1" stopColor="#8b5cf6" stopOpacity="0" /></linearGradient></defs>
+      <polyline points={pts} fill="none" stroke="#0f6b4a" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
+      <defs><linearGradient id="spark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0f6b4a" /><stop offset="1" stopColor="#0f6b4a" stopOpacity="0" /></linearGradient></defs>
     </svg>
   );
 }
@@ -175,17 +175,17 @@ export function LineChart({ series, xTicks, yTicks, log = false, invertY = false
         </g>;
       })}
       {marker && <g>
-        <circle cx={px(marker.x)} cy={py(marker.y)} r={9} fill="#d946ef" opacity={0.2} className="animate-ping origin-center" style={{ transformBox: "fill-box" }} />
-        <circle cx={px(marker.x)} cy={py(marker.y)} r={5.5} fill="#d946ef" stroke="white" strokeWidth={2} />
+        <circle cx={px(marker.x)} cy={py(marker.y)} r={9} fill="#4af5bf" opacity={0.2} className="animate-ping origin-center" style={{ transformBox: "fill-box" }} />
+        <circle cx={px(marker.x)} cy={py(marker.y)} r={5.5} fill="#4af5bf" stroke="white" strokeWidth={2} />
         {(() => {
           const w = marker.label.length * 6.6 + 18, h = 22;
           const cx = px(marker.x), cy = py(marker.y);
           const x = Math.min(Math.max(cx - w / 2, L + 4), W - R - w - 2), y = Math.max(T + 6, cy - 78);
           return (
             <g>
-              <line x1={cx} y1={cy - 7} x2={cx} y2={y + h} stroke="#a21caf" strokeWidth={1.5} strokeDasharray="3 3" />
-              <rect x={x} y={y} width={w} height={h} rx={11} fill="var(--surface)" stroke="#a21caf" strokeWidth={1.5} />
-              <text x={x + w / 2} y={y + 15} textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#7e22ce">{marker.label}</text>
+              <line x1={cx} y1={cy - 7} x2={cx} y2={y + h} stroke="var(--text-primary)" strokeWidth={1.5} strokeDasharray="3 3" />
+              <rect x={x} y={y} width={w} height={h} rx={0} fill="var(--surface)" stroke="var(--text-primary)" strokeWidth={1.5} />
+              <text x={x + w / 2} y={y + 15} textAnchor="middle" fontSize="11.5" fontWeight="800" fill="var(--text-primary)">{marker.label}</text>
             </g>
           );
         })()}
@@ -201,7 +201,7 @@ export function Gauge({ value, max, label, sub }: { value: number; max: number; 
   return (
     <div className="relative w-full max-w-[220px] mx-auto">
       <svg viewBox="0 0 200 116" className="w-full h-auto">
-        <defs><linearGradient id="gauge" x1="0" x2="1"><stop offset="0" stopColor="#6366f1" /><stop offset=".55" stopColor="#8b5cf6" /><stop offset="1" stopColor="#d946ef" /></linearGradient></defs>
+        <defs><linearGradient id="gauge" x1="0" x2="1"><stop offset="0" stopColor="#067f58" /><stop offset=".55" stopColor="#0f6b4a" /><stop offset="1" stopColor="#4af5bf" /></linearGradient></defs>
         <path d="M20,100 A80,80 0 0 1 180,100" fill="none" stroke="var(--surface-secondary)" strokeWidth={16} strokeLinecap="round" />
         <path d="M20,100 A80,80 0 0 1 180,100" fill="none" stroke="url(#gauge)" strokeWidth={16} strokeLinecap="round" strokeDasharray={`${c * f} ${c}`} style={{ transition: "stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)" }} />
       </svg>

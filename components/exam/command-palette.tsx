@@ -150,7 +150,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
       title: "Open AI Mentor",
       category: "Actions",
       icon: BrainCircuit,
-      action: () => { router.push("/ai-mentor"); onClose(); }
+      action: () => { router.push("/ai-desk"); onClose(); }
     },
     {
       id: "action-tutor",

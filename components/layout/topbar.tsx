@@ -296,7 +296,7 @@ export function Topbar() {
             className="main-dock flex items-center gap-0.5"
           >
             {navItems.map((item) => {
-              const isActive = item.label === "Review" ? isReviewPath(pathname) : item.label === TEST_CENTRE ? isTestCentrePath(pathname) : item.label === "Tools" ? isToolPath(pathname) : item.label === "AI Mentor" ? pathname.startsWith("/ai-mentor") : item.label === "Interview" ? pathname.startsWith("/interview") : item.label === CITADEL ? isCitadelPath(pathname) : pathname === item.href;
+              const isActive = item.label === "Review" ? isReviewPath(pathname) : item.label === TEST_CENTRE ? isTestCentrePath(pathname) : item.label === "Tools" ? isToolPath(pathname) : (item.label === "AI Mentor" || item.label === HUB_NAME) ? (pathname.startsWith("/ai-mentor") || pathname.startsWith("/ai-desk") || pathname.startsWith("/ai-tutor")) : item.label === "Interview" ? pathname.startsWith("/interview") : item.label === CITADEL ? isCitadelPath(pathname) : pathname === item.href;
               const link = (
                 <Link
                   key={item.href}

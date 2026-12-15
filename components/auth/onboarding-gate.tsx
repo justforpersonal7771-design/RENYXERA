@@ -26,8 +26,8 @@ const STATUSES = [
   { label: "Working professional", value: "working" },
   { label: "Full-time aspirant / dropper", value: "dropper" },
 ];
-const INPUT = "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]";
-const LABEL = "block text-xs font-bold text-[var(--text-secondary)] mb-1.5";
+const INPUT = "w-full rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]";
+const LABEL = "block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5";
 
 /**
  * Required account setup. A signed-in account whose profile has no `onboarded_at` sees
@@ -155,33 +155,33 @@ export function OnboardingGate() {
   };
 
   return (
-    <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xl overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="onb-title">
+    <div className="fixed inset-0 z-[250] flex items-center justify-center p-4 bg-[#0e1a14]/85 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="onb-title">
       <motion.div initial={{ opacity: 0, y: 24, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 28 }}
-        className="nav-cluster w-full max-w-lg rounded-3xl p-6 sm:p-8 my-auto popover-surface">
+        className="w-full max-w-lg border-2 border-[var(--text-primary)] bg-[var(--surface)] p-6 shadow-[8px_8px_0_var(--text-primary)] sm:p-8 my-auto">
         <AnimatePresence mode="wait">
           {done ? (
             <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-2">
               <motion.div initial={{ rotate: -20, scale: 0.5 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 14 }}
-                className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#0f6b4a] via-[#0f6b4a] to-[#067f58] text-white flex items-center justify-center shadow-lg">
+                className="w-16 h-16 mx-auto bg-[#0f6b4a] text-white flex items-center justify-center">
                 <PartyPopper className="w-8 h-8" />
               </motion.div>
               <h2 className="mt-4 text-xl font-extrabold text-[var(--text-primary)]">You&apos;re all set, {displayName.split(" ")[0]}!</h2>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">Your student ID</p>
-              <p className="mt-1 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] text-lg font-extrabold font-num tracking-wider"><IdCard className="w-5 h-5" /> {done}</p>
+              <p className="mt-1 inline-flex items-center gap-2 px-4 py-2 rounded-none bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] text-lg font-extrabold font-num tracking-wider"><IdCard className="w-5 h-5" /> {done}</p>
               <p className="mt-2 text-xs text-[var(--text-muted)]">It&apos;s permanent and unique to your account — you&apos;ll find it on your profile.</p>
-              <div className="mt-5 text-left rounded-2xl border border-[var(--border)] bg-[var(--surface)]/70 p-3 sm:p-4">
+              <div className="mt-5 text-left rounded-none border border-[var(--border)] bg-[var(--surface)]/70 p-3 sm:p-4">
                 <h3 className="text-sm font-extrabold text-[var(--text-primary)]">Connect Telegram (takes a minute)</h3>
                 <p className="mt-0.5 text-xs text-[var(--text-secondary)]">Link the bot for reminders and mock alerts, join our channel and group, and verify your mobile number.</p>
                 <div className="mt-3 max-h-[42vh] overflow-y-auto pr-1"><TelegramCard /></div>
               </div>
-              <button onClick={() => setDone(null)} className="mt-6 w-full h-11 rounded-xl grad-brand text-white font-semibold shadow-md cursor-pointer">Continue to my dashboard</button>
+              <button onClick={() => setDone(null)} className="mt-6 w-full h-11 btn-main rounded-none font-semibold cursor-pointer">Continue to my dashboard</button>
             </motion.div>
           ) : (
             <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
               <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0f6b4a] to-[#067f58] text-white flex items-center justify-center shadow-md"><Sparkles className="w-5 h-5" /></span>
+                <span className="w-11 h-11 bg-[#0f6b4a] text-white flex items-center justify-center"><Sparkles className="w-5 h-5" /></span>
                 <div>
-                  <h2 id="onb-title" className="text-lg font-extrabold text-[var(--text-primary)] leading-tight">Finish setting up your account</h2>
+                  <h2 id="onb-title" className="text-2xl font-black tracking-tight text-[var(--text-primary)] leading-tight">Finish setting up your account</h2>
                   <p className="text-xs text-[var(--text-secondary)]">Just the essentials — takes 30 seconds.</p>
                 </div>
               </div>
@@ -238,7 +238,7 @@ export function OnboardingGate() {
                     <div role="radiogroup" aria-label="GATE paper" className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {branches.map((b) => (
                         <button key={b.code} type="button" role="radio" aria-checked={branch === b.code} onClick={() => setBranch(b.code)}
-                          className={`text-left rounded-xl border px-3 py-2.5 transition-colors cursor-pointer ${branch === b.code ? "border-[#0f6b4a] bg-[#0f6b4a]/10" : "border-[var(--border-subtle)] hover:border-[#0f6b4a]/60"}`}>
+                          className={`text-left rounded-none border px-3 py-2.5 transition-colors cursor-pointer ${branch === b.code ? "border-[#0f6b4a] bg-[#0f6b4a]/10" : "border-[var(--border-subtle)] hover:border-[#0f6b4a]/60"}`}>
                           <span className="block text-sm font-bold text-[var(--text-primary)]">{b.short}</span>
                           <span className="block text-[11px] text-[var(--text-muted)]">Paper {b.paper}</span>
                         </button>
@@ -256,7 +256,7 @@ export function OnboardingGate() {
                 <div>
                   <label className={LABEL}>Your avatar</label>
                   {avatarOpen ? <AvatarPicker value={avatar} onChange={setAvatar} /> : (
-                    <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] p-2.5">
+                    <div className="flex items-center gap-3 rounded-none border border-[var(--border)] p-2.5">
                       <span className="text-sm text-[var(--text-secondary)] flex-1">A friendly avatar is already picked for you.</span>
                       <button type="button" onClick={() => setAvatarOpen(true)} className="pill-soft">Change avatar</button>
                     </div>
@@ -264,9 +264,9 @@ export function OnboardingGate() {
                 </div>
               </div>
 
-              {error && <p role="alert" className="mt-4 text-xs font-semibold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-lg px-3 py-2">{error}</p>}
+              {error && <p role="alert" className="mt-4 text-xs font-semibold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-none px-3 py-2">{error}</p>}
 
-              <button onClick={save} disabled={!canSave} className="mt-6 w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl grad-brand text-white font-semibold shadow-md disabled:opacity-50 cursor-pointer">
+              <button onClick={save} disabled={!canSave} className="mt-6 w-full h-11 inline-flex items-center justify-center gap-2 btn-main rounded-none font-semibold disabled:opacity-50 cursor-pointer">
                 {saving && <Loader2 className="w-4 h-4 animate-spin" />} Continue
               </button>
               <button onClick={signOut} className="mt-3 w-full inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer">

@@ -20,7 +20,7 @@ import { SignupForm } from "@/components/auth/signup-form";
  */
 export default function SignupPage() {
   return (
-    <div className="card-glass rounded-2xl p-6 sm:p-8">
+    <div>
       <SignupForm />
     </div>
   );

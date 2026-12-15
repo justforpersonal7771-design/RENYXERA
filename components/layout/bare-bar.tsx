@@ -8,6 +8,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { BrandMark } from "@/components/brand/wordmark";
+import { MentorSwitch } from "@/components/mentor/mentor-switch";
+import { AiSettingsButton } from "@/components/layout/ai-settings";
 
 export function BareLogo() {
   return (
@@ -25,17 +27,19 @@ export function BareBack({ href, label }: { href: string; label: string }) {
   );
 }
 
-/** The bar for the AI desk: logo, Back, and the screen's name. */
+/** The bar for the AI desk: logo, the screen's name, the Mentor/Tutor switch and Settings. No Back button: the logo goes Home and the switch moves between the two halves. */
 export function AiBar() {
   const p = usePathname() ?? "";
   const tutor = p.startsWith("/ai-tutor");
   const chat = p.startsWith("/ai-mentor/chat");
-  const back = chat || tutor ? { href: "/ai-mentor", label: "AI desk" } : { href: "/", label: "Home" };
   return (
     <header className="bare-bar">
       <BareLogo />
-      <BareBack href={back.href} label={back.label} />
       <span className="bare-title">{tutor ? "AI Tutor" : chat ? "Mentor chat" : "AI Mentor"}</span>
+      <div className="ml-auto flex items-center gap-2">
+        <MentorSwitch active={tutor ? "tutor" : "mentor"} />
+        <AiSettingsButton />
+      </div>
     </header>
   );
 }

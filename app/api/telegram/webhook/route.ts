@@ -139,7 +139,7 @@ async function ask(db: Db, acct: Account, chatId: number, question: string, allo
   if (!checkRateLimit(`tgask:${acct.user_id}`, { limit: 4, windowMs: 60_000 }).allowed) return void (await send(chatId, "One moment, you're asking quickly. Try again in a minute."));
   await send(chatId, "🤔 Thinking…");
   const r = await askMentor(db, acct.user_id, question);
-  if (r.ok) return void (await send(chatId, html(r.text), [[{ text: "Go deeper in the app", url: appLink("/ai-mentor") }]]));
+  if (r.ok) return void (await send(chatId, html(r.text), [[{ text: "Go deeper in the app", url: appLink("/ai-desk") }]]));
   await send(chatId, r.reason === "quota" ? "You've used today's AI requests. They reset at midnight (IST). You can also earn a few extra with a sponsor break in the app." : "I couldn't get an answer just now. Please try again in a minute.");
 }
 

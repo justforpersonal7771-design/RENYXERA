@@ -10,7 +10,7 @@ import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
  */
 export default function ResetPasswordPage() {
   return (
-    <div className="card-glass rounded-2xl p-6 sm:p-8">
+    <div>
       <ForgotPasswordForm />
     </div>
   );

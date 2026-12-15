@@ -79,7 +79,7 @@ export function GoogleAuthButton({
       type="button"
       onClick={handleClick}
       disabled={loading}
-      className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-secondary)] text-[var(--text-primary)] font-semibold text-sm px-4 py-2.5 transition-colors disabled:opacity-50 disabled:pointer-events-none"
+      className="w-full inline-flex items-center justify-center gap-2.5 rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--surface-secondary)] text-[var(--text-primary)] font-semibold text-sm px-4 py-2.5 transition-colors disabled:opacity-50 disabled:pointer-events-none"
     >
       {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <GoogleGlyph />}
       {label}

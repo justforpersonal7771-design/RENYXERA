@@ -789,3 +789,9 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [x] (me) Unslop treatment of the whole app: colours, glows, honest error copy, labels, focus ring (L-118). Build + smoke running.
 - [ ] (owner) Look at a few screens live in light and dark after the push (sign-in, Analytics, Tools, Mentor, Tutor).
 - [ ] (me) Other applications: owner to say which. Tools dark-mode brown panels; copy rewrite list for em-dashes.
+- [x] (me) AI desk bar relaid out: no Back, Settings modal (theme, motion, reminders) (L-119).
+- [x] (me) Sign-in, sign-up, reset, onboarding redesigned (split poster layout, square fields) (L-119).
+- [x] (me) Plans, Tools hub + tool pages, Analytics restyled (L-119).
+- [ ] (owner) Check live signed in: Analytics, onboarding screen, Plans confirm window.
+- [x] (me) AI Desk moved to /ai-desk with the normal navbar, rebuilt as an insights page (L-120).
+- [ ] (me) Interview module redesign (needs a signed-in account), onboarding steps/progress, "other applications".

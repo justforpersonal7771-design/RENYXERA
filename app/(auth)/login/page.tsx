@@ -28,7 +28,7 @@ export default function LoginPage() {
 }
 
 function LoginFormSkeleton() {
-  return <div className="card-glass rounded-2xl p-6 sm:p-8 h-[420px] animate-pulse" />;
+  return <div className="h-[420px] animate-pulse bg-[var(--surface-secondary)]" />;
 }
 
 function LoginPageContent() {
@@ -54,9 +54,9 @@ function LoginPageContent() {
   }, [searchParams]);
 
   return (
-    <div className="card-glass rounded-2xl p-6 sm:p-8">
+    <div>
       {linkError && (
-        <div role="alert" className="mb-5 flex gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
+        <div role="alert" className="mb-5 flex gap-2.5 border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
           <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
             {linkError}{" "}

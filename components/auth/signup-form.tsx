@@ -97,7 +97,7 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
 
   return (
     <div>
-      <h1 className="text-xl font-display font-bold text-[var(--text-primary)] mb-1">Create your <span className="font-serif italic font-normal text-[1.15em] bg-gradient-to-r from-[#067f58] via-[#0f6b4a] to-[#4af5bf] bg-clip-text text-transparent pr-0.5">account</span></h1>
+      <h1 className="text-3xl font-display font-black tracking-tight text-[var(--text-primary)] mb-1">Create your <span className="text-[#0f6b4a] dark:text-[#4af5bf]">account</span></h1>
       <p className="text-sm text-[var(--text-secondary)] mb-6">Free forever, on the free plan — upgrade only if you want to.</p>
 
       <div onClickCapture={(e) => { if (!agreed) { e.preventDefault(); e.stopPropagation(); setError("Please tick the box to agree to the Terms of Service and Privacy Policy first."); setNudge(true); window.setTimeout(() => setNudge(false), 1400); } }}>
@@ -112,7 +112,7 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
         <div>
-          <label htmlFor="signup-email" className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
+          <label htmlFor="signup-email" className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5">
             Email
           </label>
           <input
@@ -122,14 +122,14 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
             autoComplete="email"
             value={email}
             onChange={(e) => { setEmail(e.target.value); setFieldErrors((f) => ({ ...f, email: null })); }}
-            className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]"
+            className="w-full rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]"
             placeholder="you@example.com"
           />
           <FieldError message={fieldErrors.email} />
         </div>
 
         <div>
-          <label htmlFor="signup-password" className="block text-xs font-bold text-[var(--text-secondary)] mb-1.5">
+          <label htmlFor="signup-password" className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5">
             Password
           </label>
           <div className="relative">
@@ -141,7 +141,7 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
               autoComplete="new-password"
               value={password}
               onChange={(e) => { setPassword(e.target.value); setFieldErrors((f) => ({ ...f, password: null })); }}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]"
+              className="w-full rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] px-3.5 py-2.5 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]"
               placeholder="At least 8 characters"
             />
             <button
@@ -168,19 +168,19 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
         <TurnstileWidget ref={turnstileRef} onToken={setCaptchaToken} />
 
         {error && (
-          <p role="alert" className="text-xs font-semibold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-lg px-3 py-2">
+          <p role="alert" className="text-xs font-semibold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-none px-3 py-2">
             {error}
           </p>
         )}
 
-          <label className={`flex items-start gap-2 rounded-lg text-xs text-[var(--text-secondary)] cursor-pointer transition-shadow ${nudge ? "bg-[#0f6b4a]/15 p-1.5 -m-1.5 animate-[pulse_0.8s_ease-in-out_3]" : ""}`}>
+          <label className={`flex items-start gap-2 rounded-none text-xs text-[var(--text-secondary)] cursor-pointer transition-shadow ${nudge ? "bg-[#0f6b4a]/15 p-1.5 -m-1.5 animate-[pulse_0.8s_ease-in-out_3]" : ""}`}>
             <input type="checkbox" checked={agreed} onChange={(e) => { setAgreed(e.target.checked); setError(null); }} className="mt-0.5 accent-[#0f6b4a]" />
             <span>I agree to the <a href="/terms" target="_blank" className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf] underline">Terms of Service</a> and <a href="/privacy" target="_blank" className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf] underline">Privacy policy</a>.</span>
           </label>
         <button
           type="submit"
           disabled={loading || !captchaToken || !agreed}
-          className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f6b4a] hover:bg-[#0f6b4a] active:bg-[#0f6b4a] text-white font-bold text-sm px-4 py-2.5 transition-colors disabled:opacity-50 disabled:pointer-events-none mt-1"
+          className="w-full inline-flex items-center justify-center gap-2 btn-main rounded-none font-bold text-sm px-4 py-3 disabled:opacity-50 disabled:pointer-events-none mt-1"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           Create account

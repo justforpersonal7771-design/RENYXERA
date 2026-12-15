@@ -134,7 +134,7 @@ export function NextActionHero({ solved, accuracy, streak, pendingMistakes, weak
             ) : (
               <button type="button" onClick={main.onClick} className={MAIN_BTN}>{main.icon}{main.label}<ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" /></button>
             )}
-            <Link href="/ai-mentor" className="pill-soft"><BrainCircuit className="w-4 h-4" /> Ask AI Mentor</Link>
+            <Link href="/ai-desk" className="pill-soft"><BrainCircuit className="w-4 h-4" /> Ask AI Mentor</Link>
             <Link href="/mocks" className="pill-soft"><Trophy className="w-4 h-4" /> Mocks</Link>
           </div>
         </div>

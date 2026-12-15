@@ -167,7 +167,7 @@ export function HeroSection({ streak, solved, accuracy, onNewExam, loading = fal
             <motion.button
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              onClick={() => router.push("/ai-mentor")}
+              onClick={() => router.push("/ai-desk")}
               className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/15 border border-white/15 font-semibold text-sm rounded-xl cursor-pointer transition-colors"
             >
               <BrainCircuit className="w-4 h-4" />
@@ -237,7 +237,7 @@ export function HeroSection({ streak, solved, accuracy, onNewExam, loading = fal
             </div>
           </TiltCard>
 
-          <TiltCard as="button" onClick={() => router.push("/ai-mentor")} ariaLabel="Open your readiness report in AI Mentor" className={`${tile} items-center`}>
+          <TiltCard as="button" onClick={() => router.push("/ai-desk")} ariaLabel="Open your readiness report in AI Mentor" className={`${tile} items-center`}>
             <div className="w-full text-xs font-bold text-[#4af5bf] tracking-normal flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5" />
               <span>Readiness</span>

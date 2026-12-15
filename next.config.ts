@@ -58,6 +58,8 @@ const nextConfig: NextConfig = {
     return [
       // The plans page moved from /pro to /plans (13 Dec 2026); old links, bookmarks and Telegram messages keep working.
       { source: '/pro', destination: '/plans', permanent: true },
+      // The AI hub moved to /ai-desk (15 Dec 2026); the bare /ai-mentor URL now opens the Mentor chat.
+      { source: '/ai-mentor', destination: '/ai-mentor/chat', permanent: false },
       { source: '/setup', destination: '/test-centre/build', permanent: false },
       { source: '/mocks', destination: '/test-centre/mocks', permanent: false },
       { source: '/mocks/results', destination: '/test-centre/mocks/results', permanent: false },

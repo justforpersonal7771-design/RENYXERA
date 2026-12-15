@@ -65,7 +65,7 @@ export function PlansCompare() {
       </div>
       <div>
         <h2 className="text-xl font-extrabold text-[var(--text-primary)]">Questions before you pay</h2>
-        <div className="mt-3 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+        <div className="mt-3 divide-y divide-[var(--border-subtle)] rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)]">
           {FAQ.map((f) => (
             <details key={f.q} className="group px-4 py-3">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-[var(--text-primary)]">{f.q}<span aria-hidden className="text-[var(--text-muted)] transition-transform group-open:rotate-45">+</span></summary>

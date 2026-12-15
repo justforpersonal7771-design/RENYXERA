@@ -3,6 +3,6 @@ export type BareKind = "study" | "ai" | null;
 export function bareKind(p: string | null | undefined): BareKind {
   if (!p) return null;
   if (/^\/study\/[^/]+/.test(p)) return "study";
-  if (p.startsWith("/ai-mentor") || p.startsWith("/ai-tutor")) return "ai";
+  if (p.startsWith("/ai-mentor/chat") || p.startsWith("/ai-tutor")) return "ai";
   return null;
 }

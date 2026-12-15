@@ -110,7 +110,7 @@ export function FocusCenter({
       actionLabel: "Open Mentor",
       icon: BrainCircuit,
       tint: "bg-emerald-500/10 text-emerald-500", btn: "from-emerald-500 to-teal-600 shadow-emerald-500/30", glow: "bg-emerald-500",
-      onClick: () => router.push("/ai-mentor")
+      onClick: () => router.push("/ai-desk")
     }
   ].slice(0, 3); // Always exactly 3 cards: personalised ones first, evergreen ones fill the rest
 

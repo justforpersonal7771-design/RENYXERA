@@ -83,7 +83,7 @@ export function FeatureDeck(p: Props) {
       stats={[{ v: String(p.pendingMistakes), l: "waiting" }, { v: `${p.streak}d`, l: "streak" }]}
       preview={weak.length ? <Bars rows={weak.map((t) => ({ label: t.topic, value: acc(t.correct, t.attempted), tone: "text-rose-600" }))} />
         : <p className="text-sm text-[var(--text-secondary)]">Your weakest topics show up here.</p>} />,
-    <Card key="mentor" tint="sky" label="AI Mentor" title="Ask why, at 1 AM, and get your exact mistake explained" href="/ai-mentor" cta="Ask AI Mentor"
+    <Card key="mentor" tint="sky" label="AI Mentor" title="Ask why, at 1 AM, and get your exact mistake explained" href="/ai-desk" cta="Ask AI Mentor"
       body="Eight expert coaches that read your attempts, explain step by step, and tell you what to do next."
       stats={[{ v: "8", l: "coaches" }, { v: "24×7", l: "available" }]}
       preview={<div className="space-y-2 text-xs">

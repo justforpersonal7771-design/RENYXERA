@@ -23,7 +23,7 @@ const STEPS = [
 const TOOLS = [
   { n: "01", h: "Test centre", p: "Timed mocks in the real exam hall.", t: "65 Q", href: "/setup" },
   { n: "02", h: "Study", p: "Every syllabus item, textbook depth.", t: "74 topics", href: "/study" },
-  { n: "03", h: "AI Mentor", p: "A tutor that reads your mistakes.", t: "1 : 1", href: "/ai-mentor" },
+  { n: "03", h: "AI Mentor", p: "A tutor that reads your mistakes.", t: "1 : 1", href: "/ai-desk" },
   { n: "04", h: "Review", p: "Mistakes come back at the right time.", t: "Fix", href: "/mistakes" },
   { n: "05", h: "Analytics", p: "Weak topics, topic by topic.", t: "Rank", href: "/analytics" },
 ];

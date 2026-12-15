@@ -372,7 +372,7 @@ if (want("tutor")) {
 // ---------- AI Mentor ----------
 if (want("mentor")) {
   const page = await newPage(browser);
-  await go(page, BASE + "/ai-mentor", has(page, "READINESS PREDICTOR"), 60000);
+  await go(page, BASE + "/ai-desk", has(page, "READINESS PREDICTOR"), 60000);
   for (let i = 0; i < 30; i++) { await page.clock.runFor(100); await sleep(50); }
   const t = new Take(page, "mentor");
   t.pos = { x: 700, y: 700 };

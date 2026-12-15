@@ -517,3 +517,38 @@ html.dark :is(a, button, summary, [role="button"], [role="tab"], [role="menuitem
 html.dark :focus-visible { outline-color: #4af5bf; }
 /* forest text on a dark surface lifts to mint so it stays readable (the old violet text classes were mapped to forest) */
 html.dark [class*="text-[#0f6b4a]"]:not([class*="dark:text-"]) { color: #4af5bf; }
+
+/* The AI desk bar carries the Mentor/Tutor switch, so the screens' own copy of it is hidden. */
+#app-scroll[data-bare="ai"] nav[aria-label$="and Tutor"] { display: none !important; }
+
+/* ── Plans: square ink columns; Topper is the inverted one ── */
+.rx-plan { border: 2px solid var(--text-primary); background: var(--surface); box-shadow: 8px 8px 0 var(--text-primary); border-radius: 0; padding: 1.5rem; }
+.rx-plan.is-top { --text-primary: #f0eee3; --text-secondary: rgba(240,238,227,.78); --text-muted: rgba(240,238,227,.58); --surface: #0e1a14; --border: rgba(240,238,227,.2); --border-subtle: rgba(240,238,227,.14);
+  background: #0e1a14; border-color: #0e1a14; box-shadow: 8px 8px 0 #4af5bf; color: #f0eee3; }
+html.dark .rx-plan { border-color: rgba(240,238,227,.55); box-shadow: 8px 8px 0 rgba(240,238,227,.55); }
+html.dark .rx-plan.is-top { background: #0b2a1f; border-color: #4af5bf; box-shadow: 8px 8px 0 #4af5bf; --surface: #0b2a1f; }
+.rx-plan .rx-plan-tag { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.rx-plan .rx-price { font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+.rx-plan ul.rx-list > li { border-top: 1px solid var(--border); padding-top: .65rem; }
+.rx-plan.is-top .btn-main { background: #4af5bf !important; color: #0e1a14 !important; border-color: #4af5bf !important; box-shadow: 4px 4px 0 #f0eee3 !important; }
+.rx-plan-badge { position: absolute; top: -14px; right: 1.5rem; background: #4af5bf; color: #0e1a14; border: 2px solid #0e1a14; padding: 3px 10px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.rx-seg { display: inline-flex; border: 2px solid var(--text-primary); background: var(--surface); }
+.rx-seg button { height: 40px; padding: 0 20px; font-family: var(--font-mono), ui-monospace, monospace; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text-secondary); cursor: pointer; }
+.rx-seg button + button { border-left: 2px solid var(--text-primary); }
+.rx-seg button[aria-checked="true"] { background: var(--text-primary); color: var(--surface); }
+
+/* ── Tool pages: one flat paper system, no pastel patchwork ── */
+html:not([data-look]) .tool-pastel :is(div, section, details, nav)[class*="rounded-"][class*="border"]:not([class*="rounded-full"]) { background: var(--surface) !important; border: 2px solid var(--text-primary) !important; border-radius: 0 !important; box-shadow: 6px 6px 0 var(--text-primary); }
+html:not([data-look]) .tool-pastel :is(div, section, details, nav)[class*="rounded-"][class*="border"]:not([class*="rounded-full"]) :is(div, section, details)[class*="rounded-"][class*="border"]:not([class*="rounded-full"]) { border: 1px solid var(--border) !important; box-shadow: none; }
+html:not([data-look]) .tool-pastel :is(input, select, textarea) { border-radius: 0 !important; border: 2px solid var(--text-primary) !important; }
+html:not([data-look]) .tool-pastel h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 900; letter-spacing: -.045em; line-height: 1; }
+html:not([data-look]) .tool-pastel header > p:first-child { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+
+/* ── Analytics: flat ink cards instead of the pastel patchwork; numbers lead ── */
+.an-flat :is(.card-pastel, .card-well, .card-band) { background: var(--surface) !important; background-image: none !important; border: 2px solid var(--text-primary) !important; border-radius: 0 !important; box-shadow: 6px 6px 0 var(--text-primary) !important; }
+.an-flat .card-pastel.wm-sm { box-shadow: 4px 4px 0 var(--text-primary) !important; }
+.an-flat .card-inset { background: transparent !important; border: 1px solid var(--border) !important; border-radius: 0 !important; }
+.an-flat .section-label { font-family: var(--font-mono), ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; font-size: 11px; }
+.an-flat ul[aria-label="Key numbers"] p:first-child { font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -.04em; font-weight: 900; }
+.an-flat ul[aria-label="Key numbers"] li p:first-child { color: #0f6b4a; }
+html.dark .an-flat ul[aria-label="Key numbers"] li p:first-child { color: #4af5bf; }
