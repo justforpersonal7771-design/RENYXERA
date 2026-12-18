@@ -816,3 +816,7 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-140 · 18 Dec 2026 · Planner phone layout and day empty state
 - The three headline numbers stacked into two rows on a phone and pushed the calendar off the first screen; they are now three columns with short labels and no hints. The "Nothing planned for this day" panel was centred in a tall box so its text sat at the bottom; it now starts at the top (`components/dashboard/study-planner.tsx`, `app/(dashboard)/calendar/page.tsx`). Mentor chat start screen looked fine (one nit: each quick card repeats its title as its subtitle, e.g. "Review my last test"). Not yet looked at: To-do panel, Focus target dark mode.
+
+### L-141 · 18 Dec 2026 · Tools dock brown pill, Test Centre check
+- The active pill in the Tools dock took the tint of its slot (butter, peach), which reads as brown in dark mode (seen on Planner). In dark mode every active pill is now forest green with light text (`app/rx-desk.css`). Tool header lead paragraph is smaller on phones (`components/seo/tool-shell.tsx`). Tools hub, score predictor and syllabus showed no other brown panels in dark desktop.
+- Test Centre hub, Mocks, History and Build looked fine on desktop and phone, light and dark; no edits. Exam hall and results are covered by the smoke run.

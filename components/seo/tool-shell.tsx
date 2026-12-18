@@ -53,7 +53,7 @@ export function ToolHeader({ kicker, title, lead }: { kicker: string; title: str
     <header className="w-full">
       <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Free tool · {kicker}</p>
       <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">{title}</h1>
-      <p className="mt-2 max-w-6xl text-[var(--text-secondary)] leading-relaxed">{lead}</p>
+      <p className="mt-2 max-w-6xl text-[15px] leading-6 text-[var(--text-secondary)] sm:text-base sm:leading-relaxed">{lead}</p>
     </header>
   );
 }
