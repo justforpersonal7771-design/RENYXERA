@@ -842,3 +842,7 @@ html:not([data-look]) .iv-studio h1:not(.ed-title):not(.ivp-title) { font-family
 /* Tools dock: the active pill is forest green in dark mode for every tool (butter and peach tints read as brown there) */
 .dark a[aria-current="page"][data-tint] > .nav-active-pill { background: #0f6b4a !important; border-color: #4af5bf !important; }
 .dark a[aria-current="page"][data-tint]:has(> .nav-active-pill) { color: #f0eee3 !important; }
+
+/* Locked-feature cards (TierGate, PaidScreen): square poster card with an ink edge and offset shadow, metal tint kept */
+.plan-card.plan-gold, .plan-card.plan-silver { border-radius: 0 !important; border: 2px solid var(--text-primary) !important; box-shadow: 4px 4px 0 var(--text-primary) !important; }
+.plan-card .plan-cta { border-radius: 0 !important; }

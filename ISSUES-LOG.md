@@ -826,3 +826,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-143 · 18 Dec 2026 · Avatar corners everywhere
 - Owner screenshot: avatar images are square but the rainbow ring and the preview frame were rounded, so image corners poked out of the ring (profile header, Avatar studio preview), and the selected-style check badge hung off the tile corner. Ring, preview, glow, style tiles, variation tiles and the lock and check badges are now square and sit inside the tile (`app/globals.css` `.hero-avatar-ring`, `components/profile/avatar-picker.tsx`, `components/profile/profile-header.tsx`). The picker is shared with onboarding. Round avatars in Citadel Clash and battles clip their own image, so they were left. Checked Avatar studio on desktop light.
+
+### L-144 · 19 Dec 2026 · Locked-feature cards and season pass label
+- Locked cards (offline downloads, other tier gates) were rounded gradient cards off the poster style. They are now square with a 2px ink edge and offset shadow, the gold or silver tint kept (`app/rx-desk.css`, `.plan-card`). The Plans toggle label "GATE season pass" wrapped on phones; it reads "Season pass" below the sm breakpoint (`components/billing/plans-content.tsx`). Analytics phone greeting is the dashboard header and stays. Open: the pale panel around the Downloads lock card is still tall and rounded.
