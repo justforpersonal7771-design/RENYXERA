@@ -133,7 +133,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
           {(["monthly", "yearly", "season"] as const).map((p) => (
             <button key={p} type="button" role="radio" aria-checked={period === p} onClick={() => setPeriod(p)}
               >
-              <span className="relative">{p === "monthly" ? "Monthly" : p === "yearly" ? "Yearly" : "GATE season pass"}</span>
+              <span className="relative">{p === "monthly" ? "Monthly" : p === "yearly" ? "Yearly" : <><span className="sm:hidden">Season pass</span><span className="hidden sm:inline">GATE season pass</span></>}</span>
             </button>
           ))}
         </div>
