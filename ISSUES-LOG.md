@@ -820,3 +820,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 ### L-141 · 18 Dec 2026 · Tools dock brown pill, Test Centre check
 - The active pill in the Tools dock took the tint of its slot (butter, peach), which reads as brown in dark mode (seen on Planner). In dark mode every active pill is now forest green with light text (`app/rx-desk.css`). Tool header lead paragraph is smaller on phones (`components/seo/tool-shell.tsx`). Tools hub, score predictor and syllabus showed no other brown panels in dark desktop.
 - Test Centre hub, Mocks, History and Build looked fine on desktop and phone, light and dark; no edits. Exam hall and results are covered by the smoke run.
+
+### L-142 · 18 Dec 2026 · Rating doc, Mentor card hints
+- First pass at `docs/design/RATING-2026-12.md`: only screens seen in a browser this month are scored; motion and the unseen screens are listed as not rated. To-do panel and Focus target checked in dark desktop: fine. Mentor start cards now show their own one-line hint instead of repeating the prompt. Desktop profile ring track uses the border colour. Open: phone completeness bar track is still faint in light mode.

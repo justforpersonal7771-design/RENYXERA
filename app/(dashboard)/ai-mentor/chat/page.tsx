@@ -33,11 +33,11 @@ const AUTO: Partial<Record<Mode, string>> = {
   Plan: "Make me a study plan for this week from my data.", Review: "Review my last test.", Weekly: "Give me my weekly review.",
   Quiz: "Quiz me on my weakest topic.", Socratic: "Guide me on my weakest topic. Ask me one question at a time.",
 };
-const STARTERS: { title: string; text: string; mode?: Mode }[] = [
-  { title: "Plan my week", text: AUTO.Plan!, mode: "Plan" },
-  { title: "Review my last test", text: AUTO.Review!, mode: "Review" },
-  { title: "Quiz me", text: AUTO.Quiz!, mode: "Quiz" },
-  { title: "My weekly review", text: AUTO.Weekly!, mode: "Weekly" },
+const STARTERS: { title: string; text: string; hint: string; mode?: Mode }[] = [
+  { title: "Plan my week", hint: "Your weak topics, spread over seven days.", text: AUTO.Plan!, mode: "Plan" },
+  { title: "Review my last test", hint: "Where the marks went and what to fix first.", text: AUTO.Review!, mode: "Review" },
+  { title: "Quiz me", hint: "Short questions on what you miss most.", text: AUTO.Quiz!, mode: "Quiz" },
+  { title: "My weekly review", hint: "What moved this week and what to do next.", text: AUTO.Weekly!, mode: "Weekly" },
 ];
 
 const prefersReduced = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -282,7 +282,7 @@ function ChatScreen() {
         {STARTERS.map((st) => (
           <li key={st.title}>
             <button type="button" onClick={() => { if (st.mode) c.setMode(st.mode); void c.send(st.text, st.mode ?? "Ask"); }} className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-sm text-[var(--text-primary)] hover:bg-[var(--surface)]/70">
-              <MentorLogo className="h-5" /><span className="font-semibold">{st.title}</span><span className="truncate text-[var(--text-muted)]">{st.text}</span>
+              <MentorLogo className="h-5" /><span className="font-semibold">{st.title}</span><span className="truncate text-[var(--text-muted)]">{st.hint}</span>
             </button>
           </li>
         ))}
@@ -331,7 +331,7 @@ function ChatScreen() {
                 <h2 className="mb-3 text-center font-display text-2xl font-extrabold text-[var(--text-primary)]">What shall we work on?</h2>
                 <ul className="space-y-1.5">
                   {STARTERS.map((st) => (
-                    <li key={st.title}><button type="button" onClick={() => { if (st.mode) c.setMode(st.mode); void c.send(st.text, st.mode ?? "Ask"); }} className="flex w-full cursor-pointer flex-col rounded-2xl bg-[var(--surface)] px-4 py-3 text-left"><span className="text-sm font-bold text-[var(--text-primary)]">{st.title}</span><span className="truncate text-xs text-[var(--text-muted)]">{st.text}</span></button></li>
+                    <li key={st.title}><button type="button" onClick={() => { if (st.mode) c.setMode(st.mode); void c.send(st.text, st.mode ?? "Ask"); }} className="flex w-full cursor-pointer flex-col rounded-2xl bg-[var(--surface)] px-4 py-3 text-left"><span className="text-sm font-bold text-[var(--text-primary)]">{st.title}</span><span className="truncate text-xs text-[var(--text-muted)]">{st.hint}</span></button></li>
                   ))}
                 </ul>
               </div>

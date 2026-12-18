@@ -113,7 +113,7 @@ export function ProfileHeader({
         {/* Profile completeness */}
         <div className="hidden md:flex items-center gap-2.5 shrink-0" title="Fill in your details to personalise your plan">
           <svg width="56" height="56" viewBox="0 0 56 56" className="-rotate-90" aria-hidden="true">
-            <circle cx="28" cy="28" r={R} fill="none" stroke="var(--surface)" strokeWidth="5" />
+            <circle cx="28" cy="28" r={R} fill="none" stroke="var(--border)" strokeWidth="5" />
             <motion.circle cx="28" cy="28" r={R} fill="none" stroke="var(--tint-lilac-ink)" strokeWidth="5" strokeLinecap="round" strokeDasharray={C}
               initial={{ strokeDashoffset: C }} animate={{ strokeDashoffset: C * (1 - completeness / 100) }} transition={{ duration: 1, ease: "easeOut" }} />
           </svg>
