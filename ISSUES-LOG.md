@@ -804,3 +804,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 ### L-136 · 18 Dec 2026 · Review screens compacted on phones
 - On a phone the Review page opened with a 3-line headline, a rounded Study strip and a gold upgrade strip before any list. Headline now clamps 28 to 44px (2 lines), the Study strip and upgrade strip are square 2px-ink poster strips with a 2-line text clamp, so the list starts sooner. Rules in `app/rx-desk.css` (the strip needed `.card-pastel` plus `!important` to beat its base style).
 - A hydration-mismatch page error showed on the first desktop load after a dev-server restart only; it did not repeat on a warm server in three further runs. Treated as a dev compile first-load artefact, not reproduced in the built app; re-check in the production smoke run.
+
+### L-137 · 18 Dec 2026 · Profile phone layout
+- On a phone the Profile page repeated the section title, an icon tile and a subtitle, then a second heading and icon inside the card, and the cards were rounded with deep padding. Phone rules in `app/rx-desk.css` hide the repeated icon tiles and subtitle, square the cards and cut padding so the first form field shows sooner. Desktop unchanged. Checked light and dark, desktop and phone, no page errors. Open: the "Profile complete" bar track is faint in light mode.

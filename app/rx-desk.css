@@ -809,3 +809,14 @@ html:not([data-look]) .iv-studio h1:not(.ed-title):not(.ivp-title) { font-family
   .rv-stage section[aria-label="Study"] p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; line-height: 1.35; min-width: 0; flex-basis: 0; flex-grow: 1; }
   .rv-stage section[aria-label="Study"] :is(.pill-ink, .btn-study) { height: 34px; font-size: 12px; }
 }
+
+/* Profile: tighter phone layout, no repeated section heading furniture */
+@media (max-width: 767px) {
+  #profile-scroll > div:first-child > span { display: none; }
+  #profile-scroll > div:first-child { margin-bottom: 8px; }
+  #profile-scroll > div:first-child h2 { font-size: 22px; }
+  #profile-scroll > div:first-child p { display: none; }
+  #profile-scroll .card-glass { padding: 14px; border-radius: 0; }
+  #profile-scroll .card-glass > div:first-child { margin-bottom: 12px; }
+  #profile-scroll .card-glass > div:first-child > div:first-child { display: none; }
+}
