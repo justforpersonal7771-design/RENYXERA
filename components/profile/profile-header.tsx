@@ -38,7 +38,7 @@ export function ProfileHeader({
   if (compact) return (
     <header className="relative flex items-center gap-3 overflow-hidden rounded-2xl grad-brand px-3 py-2 text-white shadow-[0_10px_28px_-16px_rgba(14,26,20,0.6)]">
       <div className={`hero-avatar relative h-9 w-9 shrink-0 ${paidTier ? `tier-${paidTier}` : ""}`}>
-        <div className="h-full w-full overflow-hidden rounded-xl bg-white/15">{/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}<img src={avatarUri} alt="Your avatar" className="h-full w-full" width={36} height={36} /></div>
+        <div className="h-full w-full overflow-hidden rounded-none bg-white/15">{/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}<img src={avatarUri} alt="Your avatar" className="h-full w-full" width={36} height={36} /></div>
       </div>
       <h1 className="min-w-0 truncate text-base font-extrabold">{name}</h1>
       <span className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-black tracking-normal ${paidTier === "pro" ? "bg-gradient-to-b from-amber-200 to-amber-400 text-amber-950 shadow" : paidTier === "plus" ? "bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 shadow" : "bg-white/20 backdrop-blur"}`}>{paidTier ? <Crown className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />} <span className="uppercase">{paidTier ?? "free"}</span></span>
@@ -64,7 +64,7 @@ export function ProfileHeader({
       <div className="relative flex items-center gap-4">
         <div className={`hero-avatar group/av relative w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0 ${paidTier ? `tier-${paidTier}` : ""}`}>
           <span className="hero-avatar-ring" aria-hidden="true" />
-          <div className="relative w-full h-full rounded-2xl overflow-hidden bg-white/15 backdrop-blur-md shadow-xl transition-transform duration-300 group-hover/av:scale-[1.05]">
+          <div className="relative w-full h-full rounded-none overflow-hidden bg-white/15 backdrop-blur-md shadow-xl transition-transform duration-300 group-hover/av:scale-[1.05]">
             {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
             <img src={avatarUri} alt="Your avatar" className="w-full h-full" width={96} height={96} />
             <span className="avatar-sheen hero-avatar-sheen" aria-hidden="true" />

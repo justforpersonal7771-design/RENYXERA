@@ -823,3 +823,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-142 · 18 Dec 2026 · Rating doc, Mentor card hints
 - First pass at `docs/design/RATING-2026-12.md`: only screens seen in a browser this month are scored; motion and the unseen screens are listed as not rated. To-do panel and Focus target checked in dark desktop: fine. Mentor start cards now show their own one-line hint instead of repeating the prompt. Desktop profile ring track uses the border colour. Open: phone completeness bar track is still faint in light mode.
+
+### L-143 · 18 Dec 2026 · Avatar corners everywhere
+- Owner screenshot: avatar images are square but the rainbow ring and the preview frame were rounded, so image corners poked out of the ring (profile header, Avatar studio preview), and the selected-style check badge hung off the tile corner. Ring, preview, glow, style tiles, variation tiles and the lock and check badges are now square and sit inside the tile (`app/globals.css` `.hero-avatar-ring`, `components/profile/avatar-picker.tsx`, `components/profile/profile-header.tsx`). The picker is shared with onboarding. Round avatars in Citadel Clash and battles clip their own image, so they were left. Checked Avatar studio on desktop light.

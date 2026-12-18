@@ -303,7 +303,7 @@
   .hero-avatar-ring {
     position: absolute;
     inset: -5px;
-    border-radius: 20px;
+    border-radius: 0;
     padding: 3px;
     background: conic-gradient(from var(--ang), #67e8f9, #a78bfa, #f0abfc, #fde68a, #67e8f9);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);

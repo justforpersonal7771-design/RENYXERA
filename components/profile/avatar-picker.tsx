@@ -52,10 +52,10 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
       {/* Preview */}
       <div className="flex @3xl:flex-col items-center gap-4 @3xl:w-52 shrink-0">
         <div className="hero-avatar relative w-24 h-24 @md:w-28 @md:h-28 @3xl:w-40 @3xl:h-40 shrink-0">
-          <motion.span aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-cyan-400/40 via-[#0f6b4a]/40 to-[#067f58]/40 blur-2xl"
+          <motion.span aria-hidden="true" className="absolute -inset-3 rounded-none bg-gradient-to-br from-cyan-400/40 via-[#0f6b4a]/40 to-[#067f58]/40 blur-2xl"
             animate={{ opacity: [0.55, 0.9, 0.55] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
-          <span className="hero-avatar-ring" style={{ borderRadius: 30 }} aria-hidden="true" />
-          <div className="relative w-full h-full rounded-[1.6rem] overflow-hidden bg-[var(--surface-secondary)] border border-[var(--border)] shadow-xl">
+          <span className="hero-avatar-ring" style={{ borderRadius: 0 }} aria-hidden="true" />
+          <div className="relative w-full h-full rounded-none overflow-hidden bg-[var(--surface-secondary)] border border-[var(--border)] shadow-xl">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.img key={value.style + value.seed} src={big} alt="Your avatar" width={192} height={192} className="w-full h-full"
                 initial={{ opacity: 0, scale: 0.7, rotate: -12 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 1.15, rotate: 10 }}
@@ -90,14 +90,14 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
                     initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}
                     whileHover={{ y: -4, rotate: -2, scale: 1.04 }} whileTap={{ scale: 0.95 }}
                     className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none">
-                    <span className={`relative w-full aspect-square rounded-2xl overflow-hidden border-2 bg-[var(--surface-secondary)] transition ${selected ? "border-[#0f6b4a] shadow-lg" : p.tier === "pro" ? "border-amber-400/40 group-hover:border-amber-400" : p.tier === "plus" ? "border-slate-400/40 group-hover:border-slate-400" : "border-transparent group-hover:border-[var(--border)]"} group-focus-visible:ring-2 group-focus-visible:ring-[#0f6b4a]`}>
+                    <span className={`relative w-full aspect-square rounded-none overflow-hidden border-2 bg-[var(--surface-secondary)] transition ${selected ? "border-[#0f6b4a] shadow-lg" : p.tier === "pro" ? "border-amber-400/40 group-hover:border-amber-400" : p.tier === "plus" ? "border-slate-400/40 group-hover:border-slate-400" : "border-transparent group-hover:border-[var(--border)]"} group-focus-visible:ring-2 group-focus-visible:ring-[#0f6b4a]`}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
                       <img src={p.dataUri} alt="" aria-hidden="true" className={`w-full h-full ${locked ? "opacity-80" : ""}`} width={96} height={96} />
                       {locked && (
-                        <span className={`absolute bottom-1 right-1 w-5 h-5 rounded-full grid place-items-center shadow ${p.tier === "pro" ? "bg-[var(--tint-butter)] text-[var(--tint-butter-ink)] border border-[color-mix(in_srgb,var(--tint-butter-ink)_25%,transparent)]" : "bg-[var(--tint-sky)] text-[var(--tint-sky-ink)] border border-[color-mix(in_srgb,var(--tint-sky-ink)_25%,transparent)]"}`}><Lock className="w-3 h-3" strokeWidth={2.5} /></span>
+                        <span className={`absolute bottom-0 right-0 w-5 h-5 rounded-none grid place-items-center shadow ${p.tier === "pro" ? "bg-[var(--tint-butter)] text-[var(--tint-butter-ink)] border border-[color-mix(in_srgb,var(--tint-butter-ink)_25%,transparent)]" : "bg-[var(--tint-sky)] text-[var(--tint-sky-ink)] border border-[color-mix(in_srgb,var(--tint-sky-ink)_25%,transparent)]"}`}><Lock className="w-3 h-3" strokeWidth={2.5} /></span>
                       )}
                       {selected && (
-                        <motion.span layoutId="avatar-style-check" className="absolute top-1 right-1 w-5 h-5 rounded-full nav-active-pill">
+                        <motion.span layoutId="avatar-style-check" className="absolute top-0 right-0 w-5 h-5 rounded-none grid place-items-center nav-active-pill">
                           <Check className="w-3 h-3" strokeWidth={3} />
                         </motion.span>
                       )}
@@ -134,7 +134,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
                 <motion.button key={v.seed} type="button" onClick={() => onChange({ ...value, seed: v.seed })} aria-label={`Use variation ${i + 1}`}
                   initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ delay: i * 0.04 }}
                   whileHover={{ y: -4, scale: 1.06 }} whileTap={{ scale: 0.94 }}
-                  className={`aspect-square rounded-2xl overflow-hidden border-2 bg-[var(--surface-secondary)] cursor-pointer ${v.seed === value.seed ? "border-[#0f6b4a]" : "border-transparent hover:border-[var(--border)]"}`}>
+                  className={`aspect-square rounded-none overflow-hidden border-2 bg-[var(--surface-secondary)] cursor-pointer ${v.seed === value.seed ? "border-[#0f6b4a]" : "border-transparent hover:border-[var(--border)]"}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
                   <img src={v.dataUri} alt="" aria-hidden="true" className="w-full h-full" width={96} height={96} />
                 </motion.button>
