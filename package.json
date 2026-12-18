@@ -80,7 +80,7 @@
     "tailwindcss": "4.1.11",
     "tsx": "^4.23.15",
     "typescript": "5.9.3",
-    "wrangler": "^4.153.0"
+    "wrangler": "^4.172.1"
   },
   "overrides": {
     "@tailwindcss/typography": {
