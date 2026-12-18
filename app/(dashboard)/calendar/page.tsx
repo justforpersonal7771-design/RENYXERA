@@ -18,10 +18,10 @@ const StudyPlanner = dynamic(() => import("@/components/dashboard/study-planner"
 /** One number, big, with a small label under it (Swiss poster style). */
 function Fig({ n, label, hint }: { n: string | number; label: string; hint?: string }) {
   return (
-    <div className="border-l-2 border-[var(--rx-ink)] pl-4">
+    <div className="border-l-2 border-[var(--rx-ink)] pl-2.5 sm:pl-4">
       <p className="font-num text-[clamp(30px,4vw,48px)] font-black leading-none tracking-tight text-[var(--rx-ink)]">{n}</p>
-      <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[.14em] text-[var(--text-secondary)]">{label}</p>
-      {hint ? <p className="mt-0.5 text-xs text-[var(--text-muted)]">{hint}</p> : null}
+      <p className="mt-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[.08em] sm:tracking-[.14em] text-[var(--text-secondary)]">{label}</p>
+      {hint ? <p className="mt-0.5 hidden text-xs sm:block text-[var(--text-muted)]">{hint}</p> : null}
     </div>
   );
 }
@@ -48,11 +48,11 @@ export default function CalendarPage() {
     <div className="w-full space-y-8 pb-8">
       <EdHead compact meta={["Planner", `GATE ${year}`]} line1="Plan the day." line2={<><em>Then keep it.</em></>} />
 
-      <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 sm:items-end">
+      <div className="grid grid-cols-3 gap-x-3 gap-y-4 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-5 sm:items-end">
         <Fig n={days ?? "–"} label="Days to your paper" hint="Your branch's paper day" />
         <Fig n={todayTotal === 0 ? "0" : `${todayDone}/${todayTotal}`} label="Blocks today" hint={todayTotal === 0 ? "Nothing planned yet" : todayDone === todayTotal ? "All done" : "Done so far"} />
         <Fig n={weekLeft} label="Left this week" hint="Next 7 days" />
-        <div className="col-span-2 sm:col-span-1 sm:justify-self-end"><TelegramStatusChip /></div>
+        <div className="col-span-3 sm:col-span-1 sm:justify-self-end"><TelegramStatusChip /></div>
       </div>
 
       <StudyPlanner />

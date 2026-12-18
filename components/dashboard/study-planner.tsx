@@ -468,7 +468,7 @@ export function StudyPlanner() {
         {/* Selected date events */}
         <div className="flex-1 overflow-y-auto py-4 pr-1 -mr-1 custom-scrollbar space-y-3">
           {selectedDayEvents.length === 0 ? (
-            <div className="h-full flex flex-col items-start justify-center gap-3 px-1 text-[var(--text-secondary)]">
+            <div className="flex flex-col items-start justify-start gap-3 px-1 pt-2 text-[var(--text-secondary)]">
               <p className="text-base font-extrabold text-[var(--text-primary)]">Nothing planned for this day.</p>
               <p className="text-xs leading-relaxed">Add a block for a revision, a mock or a practice set, or let the planner place them for you from your free times.</p>
               <button type="button" onClick={() => setIsAddOpen(true)} className="inline-flex h-9 cursor-pointer items-center gap-1.5 bg-[var(--rx-ink)] px-3 text-[11px] font-bold uppercase tracking-[.08em] text-[var(--rx-bg)] hover:bg-[var(--rx-acc)]"><Plus className="h-3.5 w-3.5" /> Add a block</button>

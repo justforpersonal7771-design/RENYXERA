@@ -822,7 +822,7 @@ Order is fixed. Do not start a phase before the one above it is signed off.
   - [x] A2 Review: Mistakes and Bookmarks master-detail, Notes, Revision
   - [x] A3 Study chapter reading + Profile phone layout (L-137, L-138); packs screen not re-looked
   - [x] A4 AI desk body phone layout (L-139); Mentor chat check still to do
-  - [ ] A5 Planner: To-do panel, day empty state, Focus target dark mode
+  - [ ] A5 Planner: day empty state + phone numbers done (L-140); To-do panel and Focus target dark mode still to do
   - [ ] A6 Test Centre: Mocks, History, Exam hall, Results review
   - [ ] A7 Tools dark-mode brown panels
 - [ ] **Phase B, rate everything**: score every screen and shared component 1 to 5 on layout, type, colour, motion, states (empty, loading, error), light and dark, desktop and phone. Output `docs/design/RATING-2026-12.md`; anything under 4 gets a fix list.

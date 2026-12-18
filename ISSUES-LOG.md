@@ -813,3 +813,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-139 · 18 Dec 2026 · Dark hub block and poster headline on phones
 - The AI Desk first screen on a phone was a 2-line headline plus a dark hub block whose title, paragraph and rings filled the screen before any action. Phone rules for the shared `.ed-dark` block and `.ed-head .ed-title` (smaller headline, tighter padding, smaller ring) apply to every screen that uses them. Checked AI Desk and Tutor, desktop and phone, light and dark. Mentor chat not re-looked. The dev overlay showed "1 Issue" once on the phone run; the page-error hook saw none, to be confirmed in the production smoke run.
+
+### L-140 · 18 Dec 2026 · Planner phone layout and day empty state
+- The three headline numbers stacked into two rows on a phone and pushed the calendar off the first screen; they are now three columns with short labels and no hints. The "Nothing planned for this day" panel was centred in a tall box so its text sat at the bottom; it now starts at the top (`components/dashboard/study-planner.tsx`, `app/(dashboard)/calendar/page.tsx`). Mentor chat start screen looked fine (one nit: each quick card repeats its title as its subtitle, e.g. "Review my last test"). Not yet looked at: To-do panel, Focus target dark mode.
