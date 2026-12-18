@@ -814,3 +814,19 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] (owner) Look at /interview, the Placement Ready map and /interview/playbook live and say what to change.
 - [x] (me) Interview: Stories, Review, Mock Room redrawn; company-style banks; resume + JD mock (L-134).
 - [ ] (owner) Try a JD round with an account that has AI tries left and check the scoring feels right.
+
+## RELEASE TRACK (set 18 Dec 2026): redesign, rate, performance, sign-off, then videos and study
+Order is fixed. Do not start a phase before the one above it is signed off.
+- [ ] **Phase A, finish the redesign** (one batch = one group of screens, built, smoke-tested, pushed)
+  - [x] A1 Interview: Stories, Review head, Mock Room setup, question and scorecard (L-134, L-135)
+  - [ ] A2 Review: Mistakes and Bookmarks master-detail, Notes, Revision
+  - [ ] A3 Study body (hub already poster; chapter list, packs) and Profile full re-layout
+  - [ ] A4 AI desk body and Mentor chat check
+  - [ ] A5 Planner: To-do panel, day empty state, Focus target dark mode
+  - [ ] A6 Test Centre: Mocks, History, Exam hall, Results review
+  - [ ] A7 Tools dark-mode brown panels
+- [ ] **Phase B, rate everything**: score every screen and shared component 1 to 5 on layout, type, colour, motion, states (empty, loading, error), light and dark, desktop and phone. Output `docs/design/RATING-2026-12.md`; anything under 4 gets a fix list.
+- [ ] **Phase C, performance**: per screen, first load, route change, list scroll, bundle size, images; targets from the rating doc; fix worst first.
+- [ ] **Phase D, sign-off**: exam edge cases (timer expiry, network drop, second tab), full smoke, owner walkthrough, tag a stable release.
+- [ ] **Phase E, content**: GATE 2027 paper-wise dates (needs the official schedule from you), em-dash copy rewrite (about 120 user-facing hits), wordmark pick then OG images, promo poster, footer word and splash; videos; study materials; anything left.
+- [ ] Owner inputs needed: official GATE 2027 dates, wordmark choice, sourced company questions, "other applications" to unslop, exact Study scroll symptom.

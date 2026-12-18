@@ -771,3 +771,11 @@ html:not([data-look]) .iv-studio h1:not(.ed-title):not(.ivp-title) { font-family
 @media (max-width: 640px) { .ivm-config { padding: 16px; } }
 
 .iv-studio [role="tablist"].ivp-parts .ivp-chip span { max-width: none; }
+
+.ivm-q { padding: 22px 28px 30px; }
+.iv-studio .ivm-q h2 { margin: 16px 0 0; max-width: 28ch; font-size: clamp(26px, 3.4vw, 54px); line-height: 1; }
+.ivm-verdict { padding: 16px 4px; border-top: 2px solid var(--e-ink); }
+.ivm-verdict p { margin: 4px 0 0; font-size: 18px; font-weight: 700; line-height: 1.4; max-width: 70ch; }
+.iv-studio .ed-cell[data-tone="good"] .ivs-bar > span { background: var(--e-acc); }
+.iv-studio .ed-cell[data-tone="low"] .ivs-bar > span { background: #b3263e; }
+@media (max-width: 640px) { .ivm-q { padding: 18px 16px 24px; } }

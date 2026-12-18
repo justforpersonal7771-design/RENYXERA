@@ -162,12 +162,13 @@ function Mock({ initialTrack }: { initialTrack: string }) {
   const coverage = res ? (res.good.length + res.missing.length ? Math.round((res.good.length / (res.good.length + res.missing.length)) * 10) : res.score) : 0;
   const timerTone = secs >= 180 ? "text-[var(--iv-critical)]" : secs >= 120 ? "text-[var(--iv-caution)]" : "text-[var(--iv-ink)]";
   const cell = (label: string, value: number, note: string, extra?: string) => (
-    <div className="px-5 py-4">
-      <p className="ivs-label">{label}</p>
-      <p className="mt-1 flex items-baseline gap-1"><span className="iv-num text-[28px] font-semibold leading-none">{value}</span><span className="text-sm text-[var(--iv-ink-3)]">/10</span></p>
-      <span className="mt-2 block"><Bar pct={value * 10} label={`${label} ${value} out of 10`} /></span>
-      <p className="mt-2 text-sm text-[var(--iv-ink-2)]">{note}</p>
-      {extra && <p className="mt-0.5 text-xs text-[var(--iv-ink-3)]">{extra}</p>}
+    <div className="ed-cell !cursor-default !min-h-[190px]" data-tone={value >= 6 ? "good" : "low"}>
+      <small>{label}</small>
+      <div>
+        <div className="mid font-num !text-[clamp(44px,4.4vw,72px)]">{value}<span className="text-[.35em] opacity-50"> /10</span></div>
+        <span className="mt-3 block"><Bar pct={value * 10} label={`${label} ${value} out of 10`} /></span>
+        <p>{note}</p>{extra && <p className="!mt-0.5 !text-xs">{extra}</p>}
+      </div>
     </div>
   );
 
@@ -255,14 +256,16 @@ function Mock({ initialTrack }: { initialTrack: string }) {
           </>
         ) : (
           <>
-            <section className="ivs-sheet" aria-label="The question">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-[var(--iv-rule)] bg-[var(--iv-rail)] px-5 py-2.5 text-sm">
-                <span className="font-medium">{ROUND_INFO[round]?.title} round</span>
-                <span className="text-[var(--iv-ink-3)]">{goal > 1 ? `Question ${Math.min(log.length + (res ? 0 : 1), goal)} of ${goal}` : "One at a time"}</span>
-                {q.bookTitle && round === "tech" && <span className="truncate text-[var(--iv-ink-3)]">{q.bookTitle}</span>}
-                <span className={`iv-num ml-auto text-base font-semibold ${thinking ? timerTone : "text-[var(--iv-ink-3)]"}`} aria-label={`Time on this question ${clock(secs)}`}>{clock(secs)}</span>
+            <section className="ed" aria-label="The question">
+              <div className="ed-dark ivm-q">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span className="lbl">{ROUND_INFO[round]?.title} round</span>
+                  <span className="lbl !text-[var(--e-bg)] opacity-70">{goal > 1 ? `Question ${Math.min(log.length + (res ? 0 : 1), goal)} of ${goal}` : "One at a time"}</span>
+                  {q.bookTitle && !/round$/i.test(q.bookTitle) && <span className="lbl !text-[var(--e-bg)] truncate opacity-70">{q.bookTitle}</span>}
+                  <span className={`font-num ml-auto text-2xl font-extrabold ${thinking ? (secs >= 180 ? "text-[#ff7a8c]" : secs >= 120 ? "text-[#ffc861]" : "text-[var(--e-bright)]") : "opacity-60"}`} aria-label={`Time on this question ${clock(secs)}`}>{clock(secs)}</span>
+                </div>
+                <h2>{q.question}</h2>
               </div>
-              <h2 className="px-5 py-5 text-[22px] font-semibold leading-snug tracking-[-0.012em] sm:px-7 sm:text-[25px]">{q.question}</h2>
             </section>
             {!res ? (
               <section className="ivs-sheet overflow-hidden focus-within:border-[var(--iv-rule-strong)]">
@@ -275,9 +278,9 @@ function Mock({ initialTrack }: { initialTrack: string }) {
               </section>
             ) : (
               <section className="space-y-3" aria-live="polite">
-                <div className="ivs-sheet">
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-5 pb-1 pt-4"><h2 className="ivs-h !text-[17px]">Scorecard</h2><span className="text-[15px] text-[var(--iv-ink-2)]">{res.verdict}</span></div>
-                  <div className="grid divide-y divide-[var(--iv-rule)] md:grid-cols-3 md:divide-x md:divide-y-0">
+                <div className="ed">
+                  <div className="ivm-verdict"><span className="ed-mono opacity-60">Scorecard</span><p>{res.verdict}</p></div>
+                  <div className="ed-grid c3">
                     {cell("Content", res.score, res.score >= 6 ? "You would pass this one." : "Not enough to pass yet.")}
                     {cell("Coverage", coverage, `${res.good.length} of ${res.good.length + res.missing.length || "the"} key points`)}
                     {cell("Delivery", d.score, d.spoken < 45 ? "Too short. Aim for 60 to 90 seconds." : d.spoken > 120 ? "Long. Cut to the main point." : "Good length.", `${d.words} words, ${speech.secs ? `${clock(speech.secs)} spoken${wpm ? `, ${wpm} words a minute${wpm > 170 ? " (fast)" : wpm < 110 ? " (slow)" : ""}` : ""}` : `about ${clock(d.spoken)} spoken`}, ${d.fillers} filler words`)}
