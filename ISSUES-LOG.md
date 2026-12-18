@@ -810,3 +810,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-138 · 18 Dec 2026 · Study chapter reading on phones
 - Lesson paragraphs and lists were justified on phones, which left wide gaps between words on a 390px screen, with 2rem line height. Now left-aligned with a tighter line height on phones (`max-sm:text-left`, `max-sm:leading-7` in `components/study/lesson-renderer.tsx`); justified text stays from the sm breakpoint up. The chapter head card is a flat 2px strip with its note, topics and arrows in one row (`app/rx-desk.css`). Checked Deadlock chapter, desktop and phone.
+
+### L-139 · 18 Dec 2026 · Dark hub block and poster headline on phones
+- The AI Desk first screen on a phone was a 2-line headline plus a dark hub block whose title, paragraph and rings filled the screen before any action. Phone rules for the shared `.ed-dark` block and `.ed-head .ed-title` (smaller headline, tighter padding, smaller ring) apply to every screen that uses them. Checked AI Desk and Tutor, desktop and phone, light and dark. Mentor chat not re-looked. The dev overlay showed "1 Issue" once on the phone run; the page-error hook saw none, to be confirmed in the production smoke run.

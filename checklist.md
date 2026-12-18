@@ -821,7 +821,7 @@ Order is fixed. Do not start a phase before the one above it is signed off.
   - [x] A1 Interview: Stories, Review head, Mock Room setup, question and scorecard (L-134, L-135)
   - [x] A2 Review: Mistakes and Bookmarks master-detail, Notes, Revision
   - [x] A3 Study chapter reading + Profile phone layout (L-137, L-138); packs screen not re-looked
-  - [ ] A4 AI desk body and Mentor chat check
+  - [x] A4 AI desk body phone layout (L-139); Mentor chat check still to do
   - [ ] A5 Planner: To-do panel, day empty state, Focus target dark mode
   - [ ] A6 Test Centre: Mocks, History, Exam hall, Results review
   - [ ] A7 Tools dark-mode brown panels
