@@ -820,3 +820,11 @@ html:not([data-look]) .iv-studio h1:not(.ed-title):not(.ivp-title) { font-family
   #profile-scroll .card-glass > div:first-child { margin-bottom: 12px; }
   #profile-scroll .card-glass > div:first-child > div:first-child { display: none; }
 }
+
+/* Study chapter head: flat, compact poster strip on phones */
+@media (max-width: 767px) {
+  .study-lesson .lesson-topic-head { border-radius: 0; padding: 10px 12px 10px 16px; gap: 8px; border-width: 2px; }
+  .study-lesson .lesson-topic-head::before { top: 0; bottom: 0; border-radius: 0; width: 5px; }
+  .study-lesson .lesson-topic-head > div:last-child { width: 100%; flex-wrap: nowrap; }
+  .study-lesson .lesson-topic-head > div:last-child button { white-space: nowrap; }
+}

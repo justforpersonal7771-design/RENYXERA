@@ -807,3 +807,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-137 · 18 Dec 2026 · Profile phone layout
 - On a phone the Profile page repeated the section title, an icon tile and a subtitle, then a second heading and icon inside the card, and the cards were rounded with deep padding. Phone rules in `app/rx-desk.css` hide the repeated icon tiles and subtitle, square the cards and cut padding so the first form field shows sooner. Desktop unchanged. Checked light and dark, desktop and phone, no page errors. Open: the "Profile complete" bar track is faint in light mode.
+
+### L-138 · 18 Dec 2026 · Study chapter reading on phones
+- Lesson paragraphs and lists were justified on phones, which left wide gaps between words on a 390px screen, with 2rem line height. Now left-aligned with a tighter line height on phones (`max-sm:text-left`, `max-sm:leading-7` in `components/study/lesson-renderer.tsx`); justified text stays from the sm breakpoint up. The chapter head card is a flat 2px strip with its note, topics and arrows in one row (`app/rx-desk.css`). Checked Deadlock chapter, desktop and phone.
