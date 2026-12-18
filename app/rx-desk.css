@@ -779,3 +779,33 @@ html:not([data-look]) .iv-studio h1:not(.ed-title):not(.ivp-title) { font-family
 .iv-studio .ed-cell[data-tone="good"] .ivs-bar > span { background: var(--e-acc); }
 .iv-studio .ed-cell[data-tone="low"] .ivs-bar > span { background: #b3263e; }
 @media (max-width: 640px) { .ivm-q { padding: 18px 16px 24px; } }
+
+
+/* Review (A2, 18 Dec 2026): the upgrade strip joins the poster system and stops eating the first screen on phones */
+.rv-stage [role="note"].plan-gold { max-width: none; width: 100%; margin: 10px 0 0; border-radius: 0; background: var(--surface); background-image: none; border: 2px solid var(--text-primary); box-shadow: 4px 4px 0 var(--text-primary); padding: 10px 14px; }
+.rv-stage [role="note"].plan-gold::before, .rv-stage [role="note"].plan-gold::after { display: none; }
+.rv-stage [role="note"].plan-gold p { color: var(--text-primary); }
+.rv-stage [role="note"].plan-gold .plan-cta { border-radius: 0; background: var(--text-primary); color: var(--surface); }
+@media (max-width: 640px) {
+  .rv-hero .ed-title { font-size: clamp(34px, 11vw, 52px); }
+  .rv-hero .ed-head { padding-bottom: 16px; }
+  .rv-stage [role="note"].plan-gold { align-items: flex-start; }
+  .rv-stage [role="note"].plan-gold p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+
+
+@media (max-width: 640px) {
+  .rv-hero .ed-title { font-size: clamp(28px, 8.6vw, 44px) !important; }
+  .rv-stage .ed-legacy > :is(aside, section):not([data-fill-height]) { padding: 10px 12px !important; gap: 8px !important; }
+  .rv-stage .ed-legacy > :is(aside, section):not([data-fill-height]) p { font-size: 13px; line-height: 1.35; }
+  .rv-stage .ed-legacy > :is(aside, section):not([data-fill-height]) :is(.btn-main, .pill-ink) { height: 36px !important; font-size: 12px !important; }
+  .rv-stage .ed-legacy > :is(aside, section):not([data-fill-height]) p:first-child { display: none; }
+}
+
+
+.rv-stage section[aria-label="Study"].card-pastel { border-radius: 0 !important; box-shadow: 4px 4px 0 var(--text-primary) !important; border: 2px solid var(--text-primary) !important; }
+@media (max-width: 640px) {
+  .rv-stage section[aria-label="Study"] { padding: 10px 40px 10px 12px; gap: 6px 10px; }
+  .rv-stage section[aria-label="Study"] p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; line-height: 1.35; min-width: 0; flex-basis: 0; flex-grow: 1; }
+  .rv-stage section[aria-label="Study"] :is(.pill-ink, .btn-study) { height: 34px; font-size: 12px; }
+}

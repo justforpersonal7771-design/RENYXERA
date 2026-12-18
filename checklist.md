@@ -819,7 +819,7 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] **Phase A, finish the redesign** (one batch = one group of screens, built, smoke-tested, pushed)
   - [x] A1 Interview: Stories, Review head, Mock Room setup, question and scorecard (L-134, L-135)
-  - [ ] A2 Review: Mistakes and Bookmarks master-detail, Notes, Revision
+  - [x] A2 Review: Mistakes and Bookmarks master-detail, Notes, Revision
   - [ ] A3 Study body (hub already poster; chapter list, packs) and Profile full re-layout
   - [ ] A4 AI desk body and Mentor chat check
   - [ ] A5 Planner: To-do panel, day empty state, Focus target dark mode

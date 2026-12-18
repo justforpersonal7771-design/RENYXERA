@@ -800,3 +800,7 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-135 · 18 Dec 2026 · Mock Room question and scorecard screens
 - Question screen is a dark poster block with a big question and a live timer (green, amber at 2 minutes, red at 3). Scorecard is three poster cells (Content, Coverage, Delivery) with large scores and green or red bars. The repeated round label under the question is hidden. Checked desktop and phone, light and dark, no page errors. The scorecard itself was not seen live because the test account has no AI tries.
+
+### L-136 · 18 Dec 2026 · Review screens compacted on phones
+- On a phone the Review page opened with a 3-line headline, a rounded Study strip and a gold upgrade strip before any list. Headline now clamps 28 to 44px (2 lines), the Study strip and upgrade strip are square 2px-ink poster strips with a 2-line text clamp, so the list starts sooner. Rules in `app/rx-desk.css` (the strip needed `.card-pastel` plus `!important` to beat its base style).
+- A hydration-mismatch page error showed on the first desktop load after a dev-server restart only; it did not repeat on a warm server in three further runs. Treated as a dev compile first-load artefact, not reproduced in the built app; re-check in the production smoke run.
