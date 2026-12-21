@@ -14,8 +14,7 @@ r_svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="im
 # petals turn around a small open centre on the deep ink tile; in the app the petals open and turn like an aperture while the Mentor works.
 PET = "M52 48C52 28 66 16 84 16V48Z"
 tree_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="RENYXERA Mentor">
-<rect x="2" y="2" width="96" height="96" fill="none" stroke="#0f6b4a" stroke-width="4"/>
-<path class="mentor-logo-petal p1" style="--dx:1;--dy:-1" transform="rotate(0 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#4af5bf"/><path class="mentor-logo-petal p2" style="--dx:1;--dy:1" transform="rotate(90 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#067f58"/><path class="mentor-logo-petal p3" style="--dx:-1;--dy:1" transform="rotate(180 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#4af5bf"/><path class="mentor-logo-petal p4" style="--dx:-1;--dy:-1" transform="rotate(270 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#067f58"/>
+<path class="mentor-logo-petal p1" style="--dx:1;--dy:-1" transform="rotate(0 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#4af5bf" stroke="#063d2a" stroke-width="3" stroke-linejoin="round"/><path class="mentor-logo-petal p2" style="--dx:1;--dy:1" transform="rotate(90 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#067f58" stroke="#063d2a" stroke-width="3" stroke-linejoin="round"/><path class="mentor-logo-petal p3" style="--dx:-1;--dy:1" transform="rotate(180 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#4af5bf" stroke="#063d2a" stroke-width="3" stroke-linejoin="round"/><path class="mentor-logo-petal p4" style="--dx:-1;--dy:-1" transform="rotate(270 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#067f58" stroke="#063d2a" stroke-width="3" stroke-linejoin="round"/>
 </svg>
 '''
 open(os.path.join(OUT, "renyxera-mark.svg"), "w", encoding="utf-8").write(r_svg)
