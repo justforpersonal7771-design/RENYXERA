@@ -832,3 +832,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-145 · 21 Dec 2026 · Sign-in wordmark invisible on the dark side panel
 - On the desktop login and signup pages the RENYXERA wordmark in the dark left panel was dark green on near-black. `.brand-plate` sets its own text colour, so the colour set on the wrapping link was ignored. The panel now has an `auth-aside` class with a light wordmark (`app/(auth)/layout.tsx`, `app/rx-desk.css`). Checked login on desktop. Login and signup checked in light and dark, desktop and phone, no page errors. Noted for the owner: login shows "Continue as guest instead", which cuts against the never-advertise-no-login rule.
+
+### L-146 · 21 Dec 2026 · Performance baseline; AI Desk layout shift
+- First measurements in `docs/design/PERF-2026-12.md`. AI Desk layout shift 0.229 came from the hub summary, button and a late first name (greeting wrapped to two lines) pushing the page; space is reserved now (`app/rx-desk.css`, `app/(dashboard)/ai-desk/page.tsx`): 0.011 on the production build. Analytics layout shift 0.289 is not fixed (tried a minimum height; no change). Open: Home LCP about 5s on first visit, shared JS 1.2 to 2 MB per page.

@@ -192,7 +192,7 @@ export default function AnalyticsDashboardPage() {
     >
       <div className="ed ed-legacy an-flat">
       {/* The dashboard that used to be Home: today, what needs attention, recent tests. Free for everyone. */}
-      <div className="my-8 w-full"><DashboardSections /></div>
+      <div className="my-8 min-h-[70vh] w-full"><DashboardSections /></div>
       <PaidScreen feature="Analytics" perk="Your mastery, trends, insights and weak-topic analysis — computed from every attempt.">
       <div className="w-full mx-auto space-y-8">
         <SmartUpgrade context="analytics" />

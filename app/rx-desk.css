@@ -848,3 +848,7 @@ html:not([data-look]) .iv-studio h1:not(.ed-title):not(.ivp-title) { font-family
 .plan-card .plan-cta { border-radius: 0 !important; }
 /* Sign-in side panel is always dark, so its wordmark is always light (the plate sets its own colour, so a value on the link is ignored) */
 .auth-aside .brand-plate { --bp-tx: #f0eee3; }
+/* AI Desk hub: reserve the three-line summary so the numbers loading in do not push the page (layout shift) */
+@media (max-width: 767px) { .ed-hub .ed-dark > p { min-height: 4.4em; } }
+@media (min-width: 768px) { .ed-hub .ed-dark > p { min-height: 3.2em; } }
+@media (max-width: 767px) { .ed-hub .ed-dark > h2 { min-height: 1.9em; } }

@@ -72,7 +72,7 @@ export default function AIMentorPage() {
             <div><b>{d.open.length}</b><small>open mistakes</small></div>
             <div><b>{d.sessions.length}</b><small>tests taken</small></div>
           </div>
-          {focus && <div className="flex flex-wrap items-center gap-3"><Link href={focus.href} className="ed-btn" data-cur><span>{focus.cta}</span><span aria-hidden>→</span></Link></div>}
+          <div className="flex min-h-[52px] flex-wrap items-center gap-3">{focus && <Link href={focus.href} className="ed-btn" data-cur><span>{focus.cta}</span><span aria-hidden>→</span></Link>}</div>
         </div>
         <section className="ed-ask border-l border-[var(--e-ink)] p-6 sm:p-8" aria-label="Talk to the AI">
           <span className="ed-mono opacity-60">Talk to it</span>
