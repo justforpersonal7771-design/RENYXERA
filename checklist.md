@@ -834,3 +834,8 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Deeper pass: Focus target on phone checked once more on production; find and fix finer details across screens (in progress).
 - [x] Onboarding poster restyle (steps 1-3 checked, L-154); Study packs window close button + owned banner, bundles view and leaderboard panel checked (L-155).
 - [ ] Remaining rounded/pastel pieces: CustomDropdown, Downloads lock panel, History tooltip, Mentor New chat, Interview older sections, Mocks, Admin, exam hall.
+
+- [x] Onboarding fails closed; guest paper picker in Build a test; dark panels stay dark; poster social/share/result cards; poster 404 (L-160 to L-164).
+- [ ] Look at the share card (referral) and result card as drawn in the browser; fix what looks off.
+- [ ] Sweep remaining screens for pale fills in dark mode and any purple highlight; check dark Home footer.
+- [ ] Phase C performance (Home load time, Analytics layout shift); exam hall and Admin checks.
