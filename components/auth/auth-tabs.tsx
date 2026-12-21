@@ -11,7 +11,7 @@ export function AuthTabs() {
   const signup = p.startsWith("/signup");
   const reset = p.startsWith("/reset-password");
   return (
-    <div className="mb-10 flex items-center justify-between gap-4">
+    <div className="mb-5 flex items-center justify-between gap-4">
       <Link href="/" className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-[10.5px] font-extrabold uppercase tracking-[.14em] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /><span className="max-[420px]:sr-only">Back to site</span></Link>
       {!reset && (
         <div role="tablist" aria-label="Sign in or create an account" className="relative grid grid-cols-2 border-2 border-[var(--text-primary)] bg-[var(--surface)] dark:border-[#4af5bf]">

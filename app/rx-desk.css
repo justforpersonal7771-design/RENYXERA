@@ -936,3 +936,19 @@ html:not([data-look]) main input.onb-field.onb-field::placeholder { color: var(-
 html:not([data-look]) main.auth-main input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; flex: none; border: 2px solid var(--text-primary) !important; border-radius: 0 !important; background: var(--surface); display: inline-grid; place-content: center; cursor: pointer; }
 html:not([data-look]) main.auth-main input[type="checkbox"]:checked { background: #0f6b4a; }
 html:not([data-look]) main.auth-main input[type="checkbox"]:checked::after { content: ""; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+
+/* One screen: the whole sheet fits a laptop or a phone without scrolling. */
+.auth-main { min-height: 100dvh; }
+.auth-main h1 { font-size: clamp(30px, 4.6vw, 44px) !important; margin-bottom: 14px !important; }
+.auth-main h1 br { display: none; }
+.auth-main h1 + p { font-size: 14px; margin-bottom: 16px !important; }
+.auth-main .my-5 { margin-top: 12px !important; margin-bottom: 12px !important; }
+.auth-main form { gap: 10px !important; }
+html:not([data-look]) main input.onb-field.onb-field { padding: 6px 2px !important; font-size: 17px !important; }
+.auth-main button[type="submit"] { height: 46px; margin-top: 2px !important; }
+.auth-main label.block, .auth-main label[for] { margin-bottom: 0 !important; }
+.auth-main form > div:has(input.onb-field) > div.mb-1\.5, .auth-main form > div:has(input.onb-field) > label { margin-bottom: 0 !important; }
+.auth-main p.mt-6 { margin-top: 14px !important; }
+.auth-main p.mt-3 { margin-top: 6px !important; }
+.auth-main [class*="turnstile"], .auth-main form > div:has(> [id*="turnstile"]) { min-height: 0; }
+@media (max-height: 760px) { .auth-main h1 + p { display: none; } }

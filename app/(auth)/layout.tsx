@@ -41,7 +41,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#f0eee3]/50">RENYXERA</p>
         </aside>
 
-        <main className="auth-main mx-auto flex w-full max-w-xl flex-col justify-center px-5 py-8 sm:px-10 lg:max-w-none lg:px-[clamp(40px,7vw,120px)]">
+        <main className="auth-main mx-auto flex w-full max-w-xl flex-col justify-center px-5 py-4 sm:px-10 lg:max-w-none lg:px-[clamp(40px,7vw,120px)]">
           <div className="mx-auto w-full max-w-md">
             <AuthTabs />
             <div className="auth-rise">{children}</div>
