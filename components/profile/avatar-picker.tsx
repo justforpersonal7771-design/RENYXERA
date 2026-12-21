@@ -51,7 +51,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
     <div className={`@container ${className}`}><div className="flex flex-col @3xl:flex-row gap-5 @3xl:gap-8">
       {/* Preview */}
       <div className="flex @3xl:flex-col items-center gap-4 @3xl:w-52 shrink-0">
-        <div className="hero-avatar relative w-24 h-24 @md:w-28 @md:h-28 @3xl:w-40 @3xl:h-40 shrink-0">
+        <div className="hero-avatar on-paper relative w-24 h-24 @md:w-28 @md:h-28 @3xl:w-40 @3xl:h-40 shrink-0">
           <motion.span aria-hidden="true" className="absolute -inset-3 rounded-none bg-gradient-to-br from-cyan-400/40 via-[#0f6b4a]/40 to-[#067f58]/40 blur-2xl"
             animate={{ opacity: [0.55, 0.9, 0.55] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
           <span className="hero-avatar-ring" style={{ borderRadius: 0 }} aria-hidden="true" />

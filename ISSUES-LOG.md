@@ -927,3 +927,15 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** no ring, no glow. Avatar is a die-cut sticker: solid tile in the tier colour (mint free, silver Rank, gold Topper), ink edge, hard offset shadow, a small tape strip and a slight tilt that straightens on hover (profile card and studio preview). Navbar avatar 32 to 40px with the same tile, edge and shadow (tilts on hover). Name forced paper-white, ring mint, Free chip ink with mint text, collapse buttons paper tile with ink icon.
 - **Code:** app/rx-desk.css (end), components/layout/account-button.tsx, components/profile/profile-header.tsx.
 - **Not verified:** mobile, the one-line collapsed card, Rank and Topper tier tiles with a real paid account.
+
+## L-167 · 22 Dec 2026 · Avatar redone as passport plates (sticker look rejected); Mentor logo gets a forest border
+- **Cause:** the sticker look (tilt, tape strip) from L-166 was not liked.
+- **Research:** searches found 2026 guidance on border indicators for gamified avatars, a status badge on the rim, layered frames and reduced-motion care; nothing specific to a premium tier look, so the plate design is mine.
+- **Fix:** profile avatar (96px) sits in a tier-coloured foil mat (mint, silver, gold) with a 2px ink edge, hard offset shadow, four viewfinder corner marks that open on hover, and a START / RANK / TOPPER tag on the bottom edge; straight, no tilt, no glow. Studio preview uses the same plate with ink corner marks. Navbar avatar 44px with the mat, edge, shadow and a live dot. Mentor logo: 4-unit forest-green frame drawn inside the SVG, so it scales at every size and place (navbar, chat, Tutor, lessons, history, thinking state), plus the public SVG/PNG.
+- **Code:** app/rx-desk.css, components/profile/profile-header.tsx, components/profile/avatar-picker.tsx, components/layout/account-button.tsx, components/brand/mentor-logo.tsx, public/brand/mentor-mark.*, scripts/make-brand-svgs.py.
+- **Not verified:** mobile, collapsed one-line card, Rank and Topper foil mats with a real paid account.
+
+## L-168 · 22 Dec 2026 · Dark mode is one deep-green family
+- **Cause:** blue-black page, brown-black header and green panels mixed in dark.
+- **Fix:** all dark surface and border tokens, tints and the old blue-black hexes in globals.css moved to deep greens; theme-color and manifest colours updated. Checked dark Study and Plans.
+- **Code:** app/rx-desk.css, app/globals.css, app/layout.tsx, public/manifest.json.

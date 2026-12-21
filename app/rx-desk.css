@@ -1006,21 +1006,33 @@ html.dark:not([data-look]), html.dark:not([data-look]) body {
 }
 html.dark:not([data-look]) body { background: #08110d; }
 
-/* Avatars as die-cut stickers (22 Dec 2026): no rainbow ring, no glow. A solid tile in the tier colour, a 2px ink edge and a hard offset shadow (neo-brutalist sticker look). */
+/* Avatars as passport plates (22 Dec 2026): the picture sits in a tier-coloured mat (mint foil, silver foil, gold foil) with a 2px ink edge and a hard offset shadow;
+   four viewfinder corner marks frame it and open slightly on hover; a small tier tag sits on the bottom edge. Straight, no tilt, no glow, no rainbow ring. */
 html:not([data-look]) .hero-avatar-ring { display: none !important; }
-html:not([data-look]) .hero-avatar { --tile: #4af5bf; --edge: #0e1a14; --pop: #04170f; }
-html:not([data-look]) .hero-avatar.tier-plus, html:not([data-look]) .avatar-fx.is-plus { --tile: #dfe5e2; }
-html:not([data-look]) .hero-avatar.tier-pro, html:not([data-look]) .avatar-fx.is-pro { --tile: #fcd34d; }
+html:not([data-look]) .hero-avatar, html:not([data-look]) .avatar-fx { --mat: linear-gradient(135deg, #4af5bf, #0f6b4a); --edge: #0e1a14; --pop: #04170f; --brk: #4af5bf; }
+html:not([data-look]) .hero-avatar.tier-plus, html:not([data-look]) .avatar-fx.is-plus { --mat: linear-gradient(135deg, #f4f6f5, #aab4b0 48%, #eef2f0 52%, #8c9792); --brk: #dfe5e2; }
+html:not([data-look]) .hero-avatar.tier-pro, html:not([data-look]) .avatar-fx.is-pro { --mat: linear-gradient(135deg, #fff3b0, #f59e0b 48%, #fde68a 52%, #b45309); --brk: #fcd34d; }
+html:not([data-look]) .hero-avatar.on-paper { --brk: #0e1a14; }
+html.dark:not([data-look]) .hero-avatar, html.dark:not([data-look]) .avatar-fx { --edge: #e8f1ea; --pop: #4af5bf; }
+html.dark:not([data-look]) .hero-avatar.on-paper { --brk: #4af5bf; }
 html:not([data-look]) .hero-avatar > span.blur-2xl { display: none !important; }
-html:not([data-look]) .hero-avatar > div { background: var(--tile) !important; border: 3px solid var(--edge) !important; box-shadow: 5px 5px 0 var(--pop) !important; border-radius: 0 !important; backdrop-filter: none !important; transform: rotate(-3deg); transition: transform .3s cubic-bezier(.23, 1, .32, 1), box-shadow .3s cubic-bezier(.23, 1, .32, 1); }
-html:not([data-look]) .hero-avatar::before { content: ""; position: absolute; z-index: 3; top: -9px; left: 50%; width: 36px; height: 14px; margin-left: -18px; background: rgba(240, 238, 227, .92); border: 1px solid var(--edge); transform: rotate(5deg); pointer-events: none; }
-@media (hover: hover) and (pointer: fine) { html:not([data-look]) .hero-avatar:hover > div { transform: rotate(0) translate(-2px, -2px); box-shadow: 7px 7px 0 var(--pop) !important; } }
-html.dark:not([data-look]) .hero-avatar { --edge: #e8f1ea; --pop: #4af5bf; }
-html:not([data-look]) .hero-avatar.group\/av > div { scale: 1 !important; }
-/* the small sticker in the top bar */
-html:not([data-look]) .avatar-fx { --tile: #4af5bf; --edge: #0e1a14; --pop: #0e1a14; }
-html.dark:not([data-look]) .avatar-fx { --edge: #e8f1ea; --pop: #4af5bf; }
-html:not([data-look]) .avatar-fx .avatar-sq { background: var(--tile) !important; border: 2px solid var(--edge) !important; box-shadow: 3px 3px 0 var(--pop); }
-@media (hover: hover) and (pointer: fine) { html:not([data-look]) .avatar-fx:hover .avatar-sq, html:not([data-look]) .avatar-fx:focus-visible .avatar-sq { transform: rotate(-4deg) translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pop); } }
+html:not([data-look]) .hero-avatar > div { background: var(--mat) !important; padding: 6px; border: 2px solid var(--edge) !important; box-shadow: 6px 6px 0 var(--pop) !important; border-radius: 0 !important; backdrop-filter: none !important; transform: none; transition: transform .3s cubic-bezier(.23, 1, .32, 1), box-shadow .3s cubic-bezier(.23, 1, .32, 1); }
+html:not([data-look]) .hero-avatar > div img { display: block; outline: 2px solid var(--edge); background: #f0eee3; }
+html:not([data-look]) .hero-avatar.h-9 > div { padding: 2px; box-shadow: 3px 3px 0 var(--pop) !important; }
+html:not([data-look]) .hero-avatar:not(.h-9)::before { content: ""; position: absolute; inset: -11px; z-index: 0; pointer-events: none; transition: inset .3s cubic-bezier(.23, 1, .32, 1);
+  background: linear-gradient(var(--brk), var(--brk)) 0 0 / 16px 2px no-repeat, linear-gradient(var(--brk), var(--brk)) 0 0 / 2px 16px no-repeat, linear-gradient(var(--brk), var(--brk)) 100% 0 / 16px 2px no-repeat, linear-gradient(var(--brk), var(--brk)) 100% 0 / 2px 16px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) 0 100% / 16px 2px no-repeat, linear-gradient(var(--brk), var(--brk)) 0 100% / 2px 16px no-repeat, linear-gradient(var(--brk), var(--brk)) 100% 100% / 16px 2px no-repeat, linear-gradient(var(--brk), var(--brk)) 100% 100% / 2px 16px no-repeat; }
+html:not([data-look]) .hero-avatar[class*="tier-"]:not(.h-9)::after { content: "START"; position: absolute; z-index: 4; left: 50%; bottom: -13px; transform: translateX(-50%); font: 700 9px/1 var(--font-mono), monospace; letter-spacing: .14em; padding: 4px 7px 3px; background: #04170f; color: #4af5bf; border: 2px solid var(--brk); white-space: nowrap; }
+html:not([data-look]) .hero-avatar.tier-plus:not(.h-9)::after { content: "RANK"; }
+html:not([data-look]) .hero-avatar.tier-pro:not(.h-9)::after { content: "TOPPER"; }
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-look]) .hero-avatar:hover > div { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--pop) !important; }
+  html:not([data-look]) .hero-avatar:not(.h-9):hover::before { inset: -15px; }
+}
+/* the small plate in the top bar, with a live dot */
+html:not([data-look]) .avatar-fx .avatar-sq { background: var(--mat) !important; padding: 2px; border: 2px solid var(--edge) !important; box-shadow: 3px 3px 0 var(--pop); }
+html:not([data-look]) .avatar-fx .avatar-sq img { display: block; background: #f0eee3; }
+html:not([data-look]) .avatar-fx::after { content: ""; position: absolute; right: -4px; bottom: -4px; width: 10px; height: 10px; z-index: 3; background: #4af5bf; border: 2px solid var(--edge); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { html:not([data-look]) .avatar-fx:hover .avatar-sq, html:not([data-look]) .avatar-fx:focus-visible .avatar-sq { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--pop); } }
 /* profile card: the name stays paper-white on the forest panel (the old shine gradient left it dark) */
 html:not([data-look]) .shine-text { background: none !important; -webkit-text-fill-color: #f0eee3; color: #f0eee3; animation: none !important; }

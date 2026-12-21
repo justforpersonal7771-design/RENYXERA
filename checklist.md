@@ -841,3 +841,4 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Phase C performance (Home load time, Analytics layout shift); exam hall and Admin checks.
 - [x] Mentor logo: dark tile removed, leaves only, everywhere (L-165).
 - [x] Avatars as stickers, bigger navbar avatar, profile card name/ring/buttons (L-166). Open: check mobile + paid tiers.
+- [x] Avatar plates + Mentor logo border (L-167); dark mode one green family (L-168). Open: mobile + paid tiers for avatars.

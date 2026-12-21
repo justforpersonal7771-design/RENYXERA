@@ -149,9 +149,9 @@ export function AccountButton() {
         onMouseEnter={show} onMouseLeave={hideSoon} onFocus={show} onBlur={hideSoon}
         onClick={(e) => { e.preventDefault(); if (open && pinned.current) { pinned.current = false; setOpen(false); } else { pinned.current = true; show(); } }}
         className={`avatar-fx group relative flex items-center rounded-none outline-none shrink-0 ${pro ? "is-pro" : plus ? "is-plus" : ""}`}>
-        <span className="relative block w-10 h-10">
+        <span className="relative block w-11 h-11">
           {frame ? <span aria-hidden="true" className="absolute -inset-[3px] rounded-none" style={{ background: frame }} /> : <span className="avatar-ring" aria-hidden="true" />}
-          <span className="avatar-sq relative block w-10 h-10 overflow-hidden">
+          <span className="avatar-sq relative block w-11 h-11 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
             <img src={avatarUri} alt="Your avatar" className="w-full h-full" width={80} height={80} />
             <span className="avatar-sheen" aria-hidden="true" />

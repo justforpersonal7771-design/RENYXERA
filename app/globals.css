@@ -1521,7 +1521,7 @@ main :is(button, a):is([class*="bg-indigo-600"], [class*="bg-violet-600"], [clas
 .blueprint-stat-label { font-size: 14px !important; font-weight: 700; }
 
 /* Dark mode surfaces. The tints come from the OKLCH block near the top (vivid, same lightness); do not override them here. */
-.dark { --background: #0f1117; --surface: #181b24; --surface-secondary: #20242f; }
+.dark { --background: #08110d; --surface: #0f1c16; --surface-secondary: #14251d; }
 .dark .page-shell[data-section] { background: linear-gradient(165deg, color-mix(in srgb, var(--sec) 70%, var(--background)) 0%, var(--background) 70%) !important; border-color: rgba(255,255,255,.06); }
 .dark .topbar-island { background: linear-gradient(100deg, color-mix(in srgb, var(--nav-sec, var(--tint-lilac)) 90%, var(--surface)) 0%, var(--surface) 55%) !important; }
 /* Focus Target header on pastel: white-on-gradient leftovers read as ink. */
@@ -2041,7 +2041,7 @@ textarea.field-bare, textarea.field-bare:focus, textarea.field-bare:focus-visibl
 .iv-md .iv-table table { width: 100%; font-size: .94rem; border-collapse: collapse; }
 .iv-md .iv-table th { text-align: left; font-weight: 800; padding: .65rem 1rem; background: var(--surface-secondary); color: var(--text-secondary); white-space: nowrap; }
 .iv-md .iv-table td { padding: .6rem 1rem; border-top: 1px solid var(--border); vertical-align: top; }
-.iv-md .iv-codeblock { border-radius: 18px; overflow: hidden; background: #14161f; color: #e8eaf6; box-shadow: 0 14px 34px -22px rgba(0,0,0,.6); }
+.iv-md .iv-codeblock { border-radius: 18px; overflow: hidden; background: #0f1c16; color: #e8eaf6; box-shadow: 0 14px 34px -22px rgba(0,0,0,.6); }
 .iv-md .iv-codeblock__bar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem .9rem; background: #1d2030; font-size: .78rem; font-weight: 800; color: #b9bfd8; }
 .iv-md .iv-codeblock__acts { display: flex; gap: .35rem; flex-wrap: wrap; }
 .iv-md .iv-codeblock__acts button { display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; padding: .28rem .65rem; border-radius: 9999px; background: rgba(255,255,255,.08); color: #e8eaf6; font-weight: 700; transition: background .15s; }
@@ -2050,7 +2050,7 @@ textarea.field-bare, textarea.field-bare:focus, textarea.field-bare:focus-visibl
 .iv-md .iv-codeblock pre code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; background: none; border: 0; padding: 0; }
 .iv-md .iv-codeblock.is-output { background: #f1f3fb; color: #1a1c29; } .iv-md .iv-codeblock.is-output .iv-codeblock__bar { background: #e4e8f6; color: #4a5070; }
 .dark .iv-md .iv-codeblock.is-output { background: #1c2040; color: #e8eaf6; } .dark .iv-md .iv-codeblock.is-output .iv-codeblock__bar { background: #262b52; color: #b9bfd8; }
-.iv-pre { background: #14161f; color: #e8eaf6; border-radius: 14px; padding: 1rem; overflow-x: auto; font-size: .85rem; }
+.iv-pre { background: #0f1c16; color: #e8eaf6; border-radius: 14px; padding: 1rem; overflow-x: auto; font-size: .85rem; }
 .iv-md .iv-flow { margin-top: 1rem; }
 .iv-flow { padding: 1.2rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: .15rem; }
 .iv-flow__layer { display: flex; flex-direction: column; align-items: center; gap: .15rem; width: 100%; }
@@ -2211,7 +2211,7 @@ html.theme-switching * { transition: none !important; }
    never harsh; shadows collapse to a single ring because depth shadows don't read on dark. Four text levels. Colour means identity:
    a 2px top stripe, the title and the watermark carry the card's ink; everything else stays structural. */
 .dark:not([data-dk]), .dark[data-dk="edge"] {
-  --background: #0d0f14; --surface: #15181f; --surface-secondary: #1c2028; --surface-raised: #232833;
+  --background: #08110d; --surface: #15181f; --surface-secondary: #1c2028; --surface-raised: #232833;
   --text-primary: #eef0f5; --text-secondary: #b3b9c6; --text-muted: #8a91a1; --text-faint: #646b7a;
   --border: rgba(255,255,255,.08); --border-subtle: rgba(255,255,255,.05);
   -webkit-font-smoothing: antialiased;
@@ -2232,10 +2232,10 @@ html.theme-switching * { transition: none !important; }
 .dark[data-dk="edge"] :is(.card-pastel, .card-well)[data-tint] :is(.card-pastel, .card-well, .card-inset) { --text-muted: #9aa1b0; }
 /* inputs sit below their surface: darker, so they read as "type here" */
 .dark:not([data-dk]) :is(input, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.field-bare):not(.search-bare):not([class*="bg-transparent"]),
-.dark[data-dk="edge"] :is(input, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.field-bare):not(.search-bare):not([class*="bg-transparent"]) { background-color: #0f1218; }
+.dark[data-dk="edge"] :is(input, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.field-bare):not(.search-bare):not([class*="bg-transparent"]) { background-color: #0b1612; }
 /* the page shell (the big rounded frame around each screen) is barely lifted, so cards lead */
 .dark:not([data-dk]) .page-shell[data-section], .dark[data-dk="edge"] .page-shell[data-section] {
-  background: linear-gradient(180deg, color-mix(in oklab, var(--sec) 22%, #0d0f14) 0%, #0d0f14 55%) !important; border-color: rgba(255,255,255,.05) !important;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--sec) 22%, #08110d) 0%, #08110d 55%) !important; border-color: rgba(255,255,255,.05) !important;
 }
 /* PLAY button: one light sweep every few seconds, the lobby's single attention cue. */
 .play-btn { position: relative; overflow: hidden; }

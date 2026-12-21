@@ -106,7 +106,7 @@ const ORG_JSON_LD = JSON.stringify({
 });
 
 export const viewport = {
-  themeColor: '#4f46e5',
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f0eee3' }, { media: '(prefers-color-scheme: dark)', color: '#08110d' }],
 };
 
 // Dark-mode style (edge | midnight | tinted) set before paint so the page never flashes the wrong style.

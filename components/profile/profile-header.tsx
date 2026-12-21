@@ -37,7 +37,7 @@ export function ProfileHeader({
   const flip = () => setCompact((v) => { try { localStorage.setItem("profile_header_compact", v ? "0" : "1"); } catch { /* private mode */ } return !v; });
   if (compact) return (
     <header className="relative flex items-center gap-3 overflow-hidden rounded-2xl grad-brand px-3 py-2 text-white shadow-[0_10px_28px_-16px_rgba(14,26,20,0.6)]">
-      <div className={`hero-avatar relative h-9 w-9 shrink-0 ${paidTier ? `tier-${paidTier}` : ""}`}>
+      <div className={`hero-avatar relative h-9 w-9 shrink-0 ${paidTier ? `tier-${paidTier}` : "tier-free"}`}>
         <div className="h-full w-full overflow-hidden rounded-none bg-white/15">{/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}<img src={avatarUri} alt="Your avatar" className="h-full w-full" width={36} height={36} /></div>
       </div>
       <h1 className="min-w-0 truncate text-base font-extrabold">{name}</h1>
@@ -62,7 +62,7 @@ export function ProfileHeader({
         animate={reduce ? undefined : { x: [0, 40, 0] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }} />
 
       <div className="relative flex items-center gap-4">
-        <div className={`hero-avatar group/av relative w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0 ${paidTier ? `tier-${paidTier}` : ""}`}>
+        <div className={`hero-avatar group/av relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 ${paidTier ? `tier-${paidTier}` : "tier-free"}`}>
           <span className="hero-avatar-ring" aria-hidden="true" />
           <div className="relative w-full h-full rounded-none overflow-hidden bg-white/15 backdrop-blur-md shadow-xl transition-transform duration-300 group-hover/av:scale-[1.05]">
             {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
