@@ -49,7 +49,7 @@ export default function CalendarPage() {
       <EdHead compact meta={["Planner", `GATE ${year}`]} line1="Plan the day." line2={<><em>Then keep it.</em></>} />
 
       <div className="grid grid-cols-3 gap-x-3 gap-y-4 sm:grid-cols-4 sm:gap-x-6 sm:gap-y-5 sm:items-end">
-        <Fig n={days ?? "–"} label="Days to your paper" hint="Your branch's paper day" />
+        <Fig n={days ?? "–"} label="Days to your paper" hint={year === 2027 ? "IIT Madras schedule, tentative" : "Your branch's paper day"} />
         <Fig n={todayTotal === 0 ? "0" : `${todayDone}/${todayTotal}`} label="Blocks today" hint={todayTotal === 0 ? "Nothing planned yet" : todayDone === todayTotal ? "All done" : "Done so far"} />
         <Fig n={weekLeft} label="Left this week" hint="Next 7 days" />
         <div className="col-span-3 sm:col-span-1 sm:justify-self-end"><TelegramStatusChip /></div>
