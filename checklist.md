@@ -813,7 +813,7 @@ Never advertise "no login"; show value, then gentle gates. No lifetime offers, f
 - [ ] (me) Interview: redraw Stories, Review and Mock Room layouts; company-specific question banks; JD-based mock.
 - [ ] (owner) Look at /interview, the Placement Ready map and /interview/playbook live and say what to change.
 - [x] (me) Interview: Stories, Review, Mock Room redrawn; company-style banks; resume + JD mock (L-134).
-- [ ] (owner) Try a JD round with an account that has AI tries left and check the scoring feels right.
+- [ ] (owner, said they will) Try a JD round with an account that has AI tries left and check the scoring feels right.
 
 ## RELEASE TRACK (set 18 Dec 2026): redesign, rate, performance, sign-off, then videos and study
 Order is fixed. Do not start a phase before the one above it is signed off.
@@ -829,4 +829,4 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] **Phase C, performance** (baseline written 21 Dec, docs/design/PERF-2026-12.md; AI Desk layout shift fixed, Analytics shift and Home LCP open): per screen, first load, route change, list scroll, bundle size, images; targets from the rating doc; fix worst first.
 - [ ] **Phase D, sign-off**: exam edge cases (timer expiry, network drop, second tab), full smoke, owner walkthrough, tag a stable release.
 - [ ] **Phase E, content**: GATE 2027 paper-wise dates (needs the official schedule from you), em-dash copy rewrite (about 120 user-facing hits), wordmark pick then OG images, promo poster, footer word and splash; videos; study materials; anything left.
-- [ ] Owner inputs needed: official GATE 2027 dates, wordmark choice, sourced company questions, "other applications" to unslop, exact Study scroll symptom.
+- [x] Owner answers 21 Dec: official GATE 2027 schedule given (code already matches, see L-147); keep "Continue as guest instead" on login; keep the current wordmark (no change to OG, promo, footer, splash); unslop scope is THIS app only (every component); Study scroll problem was on MOBILE; will supply sourced company questions; will run a JD mock on an account with AI tries.

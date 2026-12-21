@@ -835,3 +835,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-146 · 21 Dec 2026 · Performance baseline; AI Desk layout shift
 - First measurements in `docs/design/PERF-2026-12.md`. AI Desk layout shift 0.229 came from the hub summary, button and a late first name (greeting wrapped to two lines) pushing the page; space is reserved now (`app/rx-desk.css`, `app/(dashboard)/ai-desk/page.tsx`): 0.011 on the production build. Analytics layout shift 0.289 is not fixed (tried a minimum height; no change). Open: Home LCP about 5s on first visit, shared JS 1.2 to 2 MB per page.
+
+### L-147 · 21 Dec 2026 · GATE 2027 paper dates checked against the owner schedule
+- Owner pasted the IIT Madras GATE 2027 paper schedule (tentative): CS1 and CS2 on Sat 6 Feb, CS3 on Sun 7 Feb; EE on 7 Feb; EC1 on 13 Feb, ME on 13 Feb; DA1 on 14 Feb; CE1 and CE2 on 20 Feb. `GATE_2027_PAPER_DATES` in `lib/goals/goal-engine.ts` already holds these first-paper dates per branch, so no change. Open: show the paper code and session (FN 9:30 to 12:30, AN 2:30 to 5:30) next to the date where a branch has more than one paper; the schedule is marked tentative, so the screen should say so.
