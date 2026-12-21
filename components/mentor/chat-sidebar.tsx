@@ -147,9 +147,8 @@ export function ChatSidebar(p: Props) {
       </div>
 
       {p.signedIn && (
-        <button type="button" onClick={p.onNew} className="group/n relative mb-3 flex h-11 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-2xl bg-[var(--ink)] text-sm font-extrabold text-[var(--background)] shadow-[0_10px_24px_-14px_var(--ink)] transition-transform hover:-translate-y-px active:translate-y-0">
-          <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-[linear-gradient(110deg,transparent,rgba(255,255,255,.22),transparent)] transition-transform duration-700 group-hover/n:translate-x-full" />
-          <MessageSquarePlus className="relative h-4 w-4" /><span className="relative">New chat</span>
+        <button type="button" onClick={p.onNew} className="group/n relative mb-3 flex h-11 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-none border-2 border-[var(--text-primary)] bg-[#0f6b4a] font-mono text-[12px] uppercase tracking-[0.1em] font-extrabold text-white shadow-[3px_3px_0_var(--text-primary)] transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_var(--text-primary)] active:translate-x-px active:translate-y-px active:shadow-none">
+                    <MessageSquarePlus className="relative h-4 w-4" /><span className="relative">New chat</span>
         </button>
       )}
 

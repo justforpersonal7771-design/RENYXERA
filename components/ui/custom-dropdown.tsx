@@ -90,10 +90,10 @@ export function CustomDropdown({ options, value, onChange, placeholder = "Select
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         onKeyDown={handleKeyDown}
-        className={`w-full flex items-center justify-between px-4 py-3 border rounded-xl text-left outline-none transition duration-200 cursor-pointer ${
+        className={`w-full flex items-center justify-between px-4 py-3 border-2 rounded-none text-left outline-none transition duration-200 cursor-pointer ${
           isOpen
-            ? "bg-[var(--surface)] border-[#0f6b4a]/70 shadow-[0_0_0_4px_rgba(14,26,20,0.14),0_8px_24px_-12px_rgba(14,26,20,0.45)]"
-            : "bg-[var(--surface-secondary)] border-[var(--border)] hover:border-[#0f6b4a]/60 hover:bg-[var(--surface)] focus-visible:border-[#0f6b4a]/70 focus-visible:shadow-[0_0_0_4px_rgba(14,26,20,0.14),0_8px_24px_-12px_rgba(14,26,20,0.45)]"
+            ? "bg-[var(--surface)] border-[var(--text-primary)] shadow-[3px_3px_0_var(--text-primary)]"
+            : "bg-[var(--surface-secondary)] border-[var(--border)] hover:border-[var(--text-primary)] hover:bg-[var(--surface)] focus-visible:border-[var(--text-primary)] focus-visible:shadow-[3px_3px_0_var(--text-primary)]"
         }`}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -126,7 +126,7 @@ export function CustomDropdown({ options, value, onChange, placeholder = "Select
                 left: Math.max(8, Math.min(rect.left, window.innerWidth - Math.max(rect.width, Math.min(listWidth ?? 0, window.innerWidth - 16)) - 8)),
                 width: Math.max(rect.width, Math.min(listWidth ?? 0, window.innerWidth - 16)),
               }}
-              className="z-[400] bg-[var(--surface)] border border-[var(--border-subtle)] rounded-xl popover-surface max-h-60 overflow-auto custom-scrollbar focus:outline-none"
+              className="z-[400] bg-[var(--surface)] border-2 border-[var(--text-primary)] rounded-none shadow-[4px_4px_0_var(--text-primary)] popover-surface max-h-60 overflow-auto custom-scrollbar focus:outline-none"
               role="listbox"
             >
               {options.map((option) => {

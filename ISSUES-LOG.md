@@ -866,3 +866,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** the window is `.fixed`, so the dialog pill-button rules styled Close (rounded, purple ring); the owned banner used a mint tint pill.
 - **Fix:** `shop-close` square 2px button with offset shadow and press motion; `shop-owned` ink-bordered left-aligned banner. Verified desktop light/dark and phone light.
 - **Code:** components/study/study-shop-modal.tsx, study-plans.tsx, app/rx-desk.css.
+
+## L-156 · 21 Dec 2026 · Dropdown, Mentor New chat and lock panels still soft/rounded
+- **Cause:** CustomDropdown (rounded-xl, blurred glow ring), Mentor "New chat" (pill, sheen, glow shadow) and tier-gate lock panels/cards/buttons (rounded-2xl/3xl, pills, gradient button) predated the poster system.
+- **Fix:** square 2px ink borders, offset shadows, mono uppercase labels, forest buttons. Dropdown and sidebar verified desktop light; lock panels not screenshotted.
+- **Code:** components/ui/custom-dropdown.tsx, components/mentor/chat-sidebar.tsx, components/billing/tier-gate.tsx.
