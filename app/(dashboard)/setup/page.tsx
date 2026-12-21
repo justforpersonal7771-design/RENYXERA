@@ -6,6 +6,7 @@ import { GUEST_MAX_QUESTIONS } from "@/store/use-exam-store";
 import { SourceMixer, useForgeOk, useSourceMix } from "@/components/exam/source-mixer";
 import { useOtherBranchStore } from "@/store/use-other-branch-store";
 import { OtherBranchToggle } from "@/components/branch/other-branch-toggle";
+import { GuestBranchPicker } from "@/components/branch/guest-branch-picker";
 import { PaperChip } from "@/components/branch/paper-chip";
 import { foreignBranch } from "@/lib/branch/other-branch";
 import { getCurrentBranch } from "@/lib/branch/current";
@@ -671,7 +672,7 @@ export default function ExamSetupPage() {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-3"><OtherBranchToggle compact /></div>
+          <div className="flex flex-wrap items-center justify-end gap-3"><GuestBranchPicker /><OtherBranchToggle compact /></div>
 
         </motion.div>
 

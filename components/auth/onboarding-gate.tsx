@@ -66,10 +66,7 @@ export function OnboardingGate() {
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [done, setDone] = useState<string | null>(null); // student id once finished
-  // The "profile is loading" hold never lasts more than 6 s, so a slow or failed profile load can't trap a new account.
-  const [holdExpired, setHoldExpired] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setHoldExpired(true), 6000); return () => clearTimeout(t); }, []);
-  const [name, setName] = useState<{ state: "idle" | "checking" | "ok" | "bad"; reason?: string }>({ state: "idle" });
+    const [name, setName] = useState<{ state: "idle" | "checking" | "ok" | "bad"; reason?: string }>({ state: "idle" });
 
   useEffect(() => {
     if (!needed || !profile) return;
@@ -99,17 +96,28 @@ export function OnboardingGate() {
     return () => { clearTimeout(t); ctrl.abort(); };
   }, [username, profile?.username]);
 
-  // A brand-new account whose profile is still loading: hold the onboarding backdrop now,
-  // so the dashboard doesn't flash in between sign-up and this card.
-  const freshAccount = !holdExpired && !!user && !profile && !!user.created_at && Date.now() - Date.parse(user.created_at) < 15 * 60_000;
-  if (freshAccount) {
-    return (
-      <div className="fixed inset-0 z-[250] grid place-items-center bg-slate-950/60 backdrop-blur-xl" aria-busy="true">
-        <Loader2 className="w-6 h-6 animate-spin text-white/80" />
-      </div>
-    );
-  }
-  if (!needed && !done) return null;
+  // Fail closed: a signed-in account whose profile hasn't loaded is never let into the app unless this
+  // device has already seen it finish setup (a returning user who is offline). Otherwise a slow or failed
+  // profile request (or the moment right after sign-up) would open the dashboard without onboarding.
+  const knownDone = typeof window !== "undefined" && !!user && localStorage.getItem(`renyxera_onboarded:${user.id}`) === "1";
+  useEffect(() => {
+    if (user && profile && profile.onboarded_at) { try { localStorage.setItem(`renyxera_onboarded:${user.id}`, "1"); } catch { /* storage blocked */ } }
+  }, [user, profile]);
+  const [loadTries, setLoadTries] = useState(0);
+  const waitingForProfile = !!user && !profile && !knownDone;
+  useEffect(() => {
+    if (!waitingForProfile || !user) return;
+    let stop = false;
+    const t = setTimeout(async () => {
+      try {
+        const { createClient } = await import("@/lib/supabase/client");
+        const { data } = await createClient().from("profiles").select("*").eq("id", user.id).single();
+        if (!stop && data) setProfile(data as Profile);
+      } catch { /* try again below */ }
+      if (!stop) setLoadTries((n) => n + 1);
+    }, loadTries === 0 ? 400 : 2000);
+    return () => { stop = true; clearTimeout(t); };
+  }, [waitingForProfile, user, loadTries, setProfile]);
 
   const phoneOk = phone === "" || /^[6-9][0-9]{9}$/.test(phone);
   const canSave = displayName.trim().length >= 2 && name.state === "ok" && !!status && phoneOk && (!multiBranch || branchOk) && !saving;
@@ -156,6 +164,26 @@ export function OnboardingGate() {
     await createClient().auth.signOut().catch(() => {});
   };
 
+  if (waitingForProfile) {
+    return (
+      <div className="fixed inset-0 z-[250] grid place-items-center bg-[var(--background)] p-6" aria-busy="true" role="status">
+        <div className="max-w-sm text-center">
+          <Loader2 className="mx-auto h-6 w-6 animate-spin text-[var(--text-primary)]" />
+          <p className="mt-4 font-mono text-[11px] font-extrabold uppercase tracking-[0.14em] text-[var(--text-primary)]">Setting up your account</p>
+          {loadTries >= 3 && (
+            <>
+              <p className="mt-2 text-sm text-[var(--text-secondary)]">This is taking longer than usual. Check your connection, we keep trying.</p>
+              <div className="mt-4 flex justify-center gap-3">
+                <button type="button" onClick={() => setLoadTries(0)} className="h-10 cursor-pointer border-2 border-[var(--text-primary)] px-4 font-mono text-[12px] font-extrabold uppercase tracking-[0.1em] text-[var(--text-primary)]">Try now</button>
+                <button type="button" onClick={signOut} className="h-10 cursor-pointer px-4 font-mono text-[12px] font-extrabold uppercase tracking-[0.1em] text-[var(--text-secondary)] underline">Sign out</button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
+  if (!needed && !done) return null;
   // One question at a time. The paper step only exists when the account can pick between several papers.
   const STEPS = [
     { id: "who", title: "What should we call you?", hint: "Your name and a unique username. Others see the username.", ok: displayName.trim().length >= 2 && name.state === "ok" },

@@ -887,3 +887,19 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** favicons, app/icon.png, favicon.ico, mark-light/dark rebuilt from renyxera-mark-1920.png (the real mark); old lockup/wordmark/tagline files deleted; make-og.py uses the new mark, forest palette and new branch badges, and all social cards regenerated; palette is now a square poster panel with a bare input, forest underline and forest selected row; classic-look overrides make `.grad-brand`, avatar ring and dialog gradients flat forest; flashcard/forge "picked" states and study-loop bar no longer lilac. Palette verified desktop light and dark.
 - **Code:** components/exam/command-palette.tsx, app/rx-desk.css, app/globals.css, scripts/make-og.py, public/brand/*, public/og/*, app/icon.png, app/favicon.ico.
 - **Not done:** the `logo/*.jpeg` source photos still show the old hexagon; they are no longer used by the cards.
+
+## L-160 · 21 Dec 2026 · New account went straight into the app without onboarding
+- **Cause:** the onboarding gate failed open: if the profile had not loaded (slow or failed request, or the moment right after sign-up) it waited 6 s and then returned nothing, so the dashboard opened. Only a loaded profile with no `onboarded_at` showed the setup.
+- **Fix:** fail closed. A signed-in account with no profile is held on a "Setting up your account" screen that re-fetches the profile every 2 s (after 3 tries it offers Try now / Sign out). A device that has already seen the account finish setup (`renyxera_onboarded:<id>`) is let through so a returning user offline is not locked out. Tested with a test account whose profile was forced to onboarded_at=null on /, /study, /test-centre/build, /ai-desk, /interview, /analytics, /profile, /ai-mentor/chat, /exam/session (gate showed on all) and with the profile request forced to 500 on three routes (held, never opened).
+- **Not covered:** /login for an already signed-in unfinished account still shows the login form (no app access).
+- **Code:** components/auth/onboarding-gate.tsx.
+
+## L-161 · 21 Dec 2026 · Guests could not pick a paper in Test Centre
+- **Fix:** `GuestBranchPicker` (square "Paper · GATE CS" button) beside the other-branches switch on Build a test; opens the paper dialog; hidden for signed-in accounts. Paper dialog restyled square. Tested: guest picker visible, switching CS→EE persisted, signed-in test account saw no picker.
+- **Code:** components/branch/guest-branch-picker.tsx, branch-modal.tsx, app/(dashboard)/setup/page.tsx.
+
+## L-162 · 21 Dec 2026 · Dark mode showed pale panels (footer, landing hover cards, marquee, account menu upgrade row)
+- **Cause:** the "hall" and ink fill tokens invert in dark mode, so panels became pale mint with light text (unreadable on the account menu row).
+- **Fix:** dark hall token is a deep forest (#12281e) with light ink; landing/desk hover wipes and the marquee use it; account menu row fixed dark. Verified dark Home and the paper dialog.
+- **Not done:** other places that fill with the inverted ink token (buttons are intentionally pale in dark); sweep more screens.
+- **Code:** app/rx-desk.css, components/layout/account-button.tsx.

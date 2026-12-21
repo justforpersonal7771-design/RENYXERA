@@ -50,7 +50,7 @@ html:not([data-look]) {
   --nb-desk: #e8dcc4; --nb-paper: #fbf6e6; --nb-line: #c9d6e6; --nb-margin: #f0a7a0;
 }
 html.dark:not([data-look]) {
-  --rx-bg: #08110d; --rx-paper: #101c16; --rx-ink: #e8f1ea; --rx-acc: #3fcf95; --rx-acc-ink: #08110d; --rx-hall: #e8f1ea; --rx-hall-ink: #08110d;
+  --rx-bg: #08110d; --rx-paper: #101c16; --rx-ink: #e8f1ea; --rx-acc: #3fcf95; --rx-acc-ink: #08110d; --rx-hall: #12281e; --rx-hall-ink: #e8f1ea;
   --success: #6ee7a0; --danger: #f5a0ae; --warning: #f2c46b;
   --brand-blue: #3fcf95; --brand-cyan: #6fe0b4; --brand-violet: #2fb07c; --brand-magenta: #9ee8c6;
   --color-violet-300: #6fe0b4; --color-violet-400: #3fcf95; --color-violet-500: #2fb07c; --color-violet-600: #1f8f64; --color-violet-700: #0f6b4a;
@@ -983,3 +983,11 @@ html:not([data-look]) .grad-brand, html:not([data-look]) .grad-brand:not(button)
 html:not([data-look]) .avatar-fx .avatar-ring { background: conic-gradient(from var(--ang), #0f6b4a, #4af5bf, #0f6b4a) !important; }
 html:not([data-look]) :is([role="dialog"], .fixed) [class*="bg-gradient-to-"]:is([class*="from-indigo"], [class*="from-violet"], [class*="from-fuchsia"], [class*="from-purple"], [class*="from-blue"], [class*="from-pink"]) { background-image: none !important; background-color: #0f6b4a !important; }
 html:not([data-look]) :is(button, a, li, div).cmd-on.cmd-on.cmd-on { background: #0f6b4a !important; }
+/* Dark mode stays dark: panels, hover wipes and strips use a deep forest fill with light text, never the inverted pale ink. */
+html.dark:not([data-look]) :is(.ld-card, .ld-me-c, .desk-tile)::before { background: #12281e; }
+html.dark:not([data-look]) .ld-card:hover, html.dark:not([data-look]) .ld-card:hover * { color: #e8f1ea; }
+html.dark:not([data-look]) .ld-card:hover i { color: #4af5bf !important; }
+html.dark:not([data-look]) .desk-tile:hover b { color: #4af5bf; }
+html.dark:not([data-look]) .desk-tile:hover small, html.dark:not([data-look]) .desk-tile:hover span:last-child { color: #e8f1ea; }
+html.dark:not([data-look]) .ld-mq { background: #12281e; color: #e8f1ea; }
+html.dark:not([data-look]) .ld-chip::after { background: #12281e; }

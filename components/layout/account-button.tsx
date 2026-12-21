@@ -206,7 +206,7 @@ export function AccountButton() {
                 <ChevronRight className="relative w-4 h-4 text-[var(--text-muted)] opacity-0 -translate-x-2 transition duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
               </Link>
               {!pro && <button type="button" role="menuitem" onClick={() => { setOpen(false); openUpgrade(); }}
-                className="group relative mt-1 flex w-full cursor-pointer items-center gap-3 rounded-none px-2.5 py-2 text-left border border-[var(--text-primary)] bg-[var(--rx-ink,#0e1a14)] text-[#f0eee3] hover:bg-[var(--rx-acc,#0f6b4a)] transition-colors">
+                className="group relative mt-1 flex w-full cursor-pointer items-center gap-3 rounded-none px-2.5 py-2 text-left border border-[var(--text-primary)] bg-[#04170f] dark:bg-[#12281e] dark:border-[#4af5bf] text-[#f0eee3] hover:bg-[var(--rx-acc,#0f6b4a)] transition-colors">
                 <span className="w-8 h-8 bg-[#4af5bf] text-[#04170f] flex items-center justify-center"><Crown className="w-4 h-4" /></span>
                 <span className="flex-1 text-sm font-bold text-[#f0eee3]">{plus ? "You're on Rank" : "Rank & Topper plans"}</span>
                 <span className="text-xs font-black tracking-normal text-[#4af5bf]">More AI</span>
