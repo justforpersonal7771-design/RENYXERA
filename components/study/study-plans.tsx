@@ -83,7 +83,7 @@ export function StudyPlans({ owned, all, onBought, initialView = "bundles" }: { 
         <span className="inline-flex items-center gap-1.5 rounded-full study-chip px-3 py-1 text-xs font-bold"><BookOpenText className="h-3.5 w-3.5" /> Study packs</span>
         <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">Every GATE subject, <span className="study-grad">book by book</span></h2>
         <p className="mx-auto mt-3 max-w-xl text-balance text-[var(--text-secondary)]">Learn it, try it, test it, remember it. Separate from Rank and Topper, open until your GATE season ends. Every book opens with {FREE_TOPICS} free topics.</p>
-        {owned.length > 0 && <p className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-xl bg-emerald-500/10 px-4 py-2 text-sm font-bold text-emerald-700 dark:text-emerald-300"><Check className="h-4 w-4" /> You own {owned.length} pack{owned.length === 1 ? "" : "s"}: {owned.map(packName).join(", ")}</p>}
+        {owned.length > 0 && <p className="shop-owned mx-auto mt-4 flex max-w-3xl items-start gap-2 border-2 border-[var(--text-primary)] bg-[var(--surface)] px-4 py-3 text-left text-sm font-semibold text-[var(--text-primary)]"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0f6b4a]" /> You own {owned.length} pack{owned.length === 1 ? "" : "s"}: {owned.map(packName).join(", ")}</p>}
       </header>
 
       <div>

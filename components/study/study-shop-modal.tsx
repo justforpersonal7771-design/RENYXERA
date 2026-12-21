@@ -32,7 +32,7 @@ export function StudyShopHost() {
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-10 h-1.5" style={{ background: "linear-gradient(90deg, var(--m3), var(--m1) 30%, var(--m2) 60%, var(--m3))" }} />
         <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-5 py-3">
           <p className="inline-flex min-w-0 items-center gap-2 text-sm font-extrabold text-[var(--text-primary)]"><BookOpenText className="plan-kicker h-4 w-4 shrink-0" aria-hidden /> <span className="truncate">{reason ?? "Study packs and bundles"}</span></p>
-          <button type="button" onClick={close} aria-label="Close" className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)] cursor-pointer"><X className="h-4 w-4" /></button>
+          <button type="button" onClick={close} aria-label="Close" className="shop-close grid h-9 w-9 shrink-0 place-items-center text-[var(--text-primary)] cursor-pointer"><X className="h-4 w-4" /></button>
         </div>
         <div className="custom-scrollbar overflow-y-auto overscroll-contain p-4 sm:p-6">
           <StudyPlans key={view} owned={access.packs} all={access.all} initialView={view} onBought={() => { clearChapterCache(); access.refresh(); }} />
