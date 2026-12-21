@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandPlate } from "@/components/brand/wordmark";
+import { AuthTabs } from "@/components/auth/auth-tabs";
 
 const POINTS = [
   ["01", "Practice by topic", "Every question comes with a worked answer."],
@@ -40,12 +41,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#f0eee3]/50">RENYXERA</p>
         </aside>
 
-        <main className="flex flex-col items-center justify-center px-5 py-10 sm:px-10">
-          <Link href="/" aria-label="RENYXERA home" className="mb-8 flex items-center lg:hidden">
-            <BrandPlate size="lg" />
-          </Link>
-          <div className="w-full max-w-md border-2 border-[var(--text-primary)] bg-[var(--surface)] p-6 shadow-[8px_8px_0_var(--text-primary)] sm:p-9">
-            {children}
+        <main className="auth-main mx-auto flex w-full max-w-xl flex-col justify-center px-5 py-8 sm:px-10 lg:max-w-none lg:px-[clamp(40px,7vw,120px)]">
+          <div className="mx-auto w-full max-w-md">
+            <AuthTabs />
+            <div className="auth-rise">{children}</div>
           </div>
         </main>
       </div>

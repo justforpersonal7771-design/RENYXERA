@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { motion } from "motion/react";
 import { useAuthModalStore } from "@/store/use-auth-modal-store";
+import { usePathname, useRouter } from "next/navigation";
 import { LoginForm } from "@/components/auth/login-form";
 import { SignupForm } from "@/components/auth/signup-form";
 import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
@@ -22,6 +23,16 @@ export function AuthModal() {
   const { isOpen, mode, redirectTo, close, setMode } = useAuthModalStore();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  // Signing in is a full-screen page, not a popup: every "Sign in" and "Create account" button lands on /login or /signup and comes back to where it was pressed.
+  const router = useRouter();
+  const here = usePathname() ?? "/";
+  useEffect(() => {
+    if (!isOpen) return;
+    const back = redirectTo && redirectTo !== "/" ? redirectTo : here;
+    const to = mode === "signup" ? "/signup" : mode === "forgot" ? "/reset-password" : "/login";
+    close();
+    router.push(back && back !== "/" && !/^\/(login|signup|reset-password)/.test(back) ? `${to}?redirect=${encodeURIComponent(back)}` : to);
+  }, [isOpen, mode, redirectTo, here, close, router]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -36,6 +47,8 @@ export function AuthModal() {
     };
   }, [isOpen, close]);
 
+  if (true) return null;
+  // eslint-disable-next-line no-unreachable -- the popup below is kept for reference; sign-in now lives on its own pages
   if (!isOpen || !mounted) return null;
 
   return createPortal(

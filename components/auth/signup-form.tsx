@@ -122,7 +122,7 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
             autoComplete="email"
             value={email}
             onChange={(e) => { setEmail(e.target.value); setFieldErrors((f) => ({ ...f, email: null })); }}
-            className="w-full rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]"
+            className="onb-field"
             placeholder="you@example.com"
           />
           <FieldError message={fieldErrors.email} />
@@ -141,7 +141,7 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
               autoComplete="new-password"
               value={password}
               onChange={(e) => { setPassword(e.target.value); setFieldErrors((f) => ({ ...f, password: null })); }}
-              className="w-full rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] px-3.5 py-2.5 pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0f6b4a]"
+              className="onb-field !pr-10"
               placeholder="At least 8 characters"
             />
             <button

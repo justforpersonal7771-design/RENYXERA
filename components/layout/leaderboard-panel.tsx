@@ -215,7 +215,7 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
         role="dialog" aria-label="Leaderboard"
         initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
         transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-        className="lb-panel relative flex max-h-[88dvh] w-full flex-col overflow-hidden border-2 border-[var(--text-primary)] bg-[var(--background)] sm:w-[440px]"
+        className="lb-panel relative flex max-h-[88dvh] w-full flex-col overflow-hidden border-2 border-[var(--text-primary)] bg-[var(--background)] sm:w-[480px]"
       >
         <div className="lb-head relative shrink-0 bg-[#08110d] px-5 pb-4 pt-4 text-[#f0eee3]">
           <div className="flex items-start justify-between gap-3">
@@ -257,8 +257,12 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
         )}
 
         {tab === "mock" && mocks.length > 1 && (
-          <div className="shrink-0 border-b-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-4 py-3">
-            <CustomDropdown value={mockId ?? ""} onChange={setMockId} options={mocks.map((m) => ({ value: m.id, label: m.title }))} placeholder="Choose a mock" />
+          <div role="radiogroup" aria-label="Mock" className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto border-b-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-4 py-3">
+            {mocks.map((m) => {
+              const on = m.id === mockId;
+              const short = /#\s*\d+/.exec(m.title)?.[0] ?? m.title.slice(0, 14);
+              return <button key={m.id} role="radio" aria-checked={on} onClick={() => setMockId(m.id)} title={m.title} className={`shrink-0 cursor-pointer border-2 border-[var(--text-primary)] px-3 py-1.5 font-mono text-[10.5px] font-extrabold uppercase tracking-[.08em] transition-colors ${on ? "bg-[#0f6b4a] text-white" : "bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"}`}>{short}</button>;
+            })}
           </div>
         )}
 
@@ -272,15 +276,33 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
           ) : rows === null ? (
             <ol aria-busy="true" aria-label="Loading the board">{[0, 1, 2, 3, 4].map((i) => <li key={i} className="flex items-center gap-3 border-b border-[color-mix(in_srgb,var(--text-primary)_18%,transparent)] px-4 py-3"><span className="h-5 w-7 animate-pulse bg-[var(--text-primary)]/10" /><span className="h-4 flex-1 animate-pulse bg-[var(--text-primary)]/10" /><span className="h-5 w-10 animate-pulse bg-[var(--text-primary)]/10" /></li>)}</ol>
           ) : rows.length === 0 ? (
-            <p className="px-6 py-10 text-center text-sm text-[var(--text-secondary)]">
+            <div className="px-6 py-10 text-center">
+              <p aria-hidden className="font-display text-[88px] font-extrabold leading-none tracking-[-0.06em] text-[var(--text-primary)]/10">00</p>
+              <p className="-mt-3 text-sm font-semibold text-[var(--text-primary)]">
               {tab === "mock" ? (mocks.length ? "No ranked attempts in this mock." : "Mock ranks appear here when the first results are published.")
                 : tab === "challenge" ? <>Nobody has taken this week&apos;s challenge yet. <Link href="/mocks#challenge" onClick={onClose} className="font-extrabold text-[#0f6b4a] underline underline-offset-4 dark:text-[#4af5bf]">Take it</Link></>
                 : scope === "college" ? "Add your college in Profile → Personal info to see classmates here."
                 : scope === "subject" ? `No marks in ${subject} this week yet. Practise it to get on this board.`
                 : signedIn ? "No practice scored this week yet. Take a test to get on the board." : "Sign in and take a test to join the board."}
-            </p>
+              </p>
+              {signedIn || tab !== "practice" ? null : <Link href="/login" onClick={onClose} className="mt-4 inline-flex h-10 items-center border-2 border-[var(--text-primary)] bg-[#0f6b4a] px-4 font-mono text-[11px] font-extrabold uppercase tracking-[.1em] text-white shadow-[3px_3px_0_var(--text-primary)]">Sign in</Link>}
+            </div>
           ) : (
             <LayoutGroup>
+              {settled && rows.length >= 3 && (
+                <div className="grid grid-cols-3 items-end gap-0 border-b-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-4 pt-4" aria-label="Top three">
+                  {[rows[1], rows[0], rows[2]].map((r, i) => {
+                    const place = [2, 1, 3][i]; const h = place === 1 ? "h-24" : place === 2 ? "h-16" : "h-12";
+                    return (
+                      <div key={r.display_name + place} className="flex min-w-0 flex-col items-center px-1">
+                        <p className="max-w-full truncate text-center text-[12px] font-extrabold text-[var(--text-primary)]">{r.display_name}</p>
+                        <p className="font-display text-lg font-extrabold tabular-nums text-[var(--text-primary)]">{r.score}</p>
+                        <motion.div initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} style={{ transformOrigin: "bottom" }} transition={{ duration: 0.4, delay: 0.06 * i, ease: [0.23, 1, 0.32, 1] }} className={`${h} grid w-full place-items-start border-2 border-b-0 border-[var(--text-primary)] pt-1.5 text-center font-display text-2xl font-extrabold ${place === 1 ? "bg-[#0f6b4a] text-white" : "bg-[var(--surface)] text-[var(--text-primary)]"}`}>{place}</motion.div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
               <ol>
                 {ordered.map((r) => (
                   <motion.li
