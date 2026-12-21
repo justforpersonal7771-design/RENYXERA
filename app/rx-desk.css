@@ -973,3 +973,13 @@ html:not([data-look]) .folder-wrap .folder-tab::before, html:not([data-look]) .f
 html:not([data-look]) .folder-wrap .folder-panel.folder-panel { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
 html:not([data-look]) .folder-wrap .folder-scroll.folder-scroll { padding: 0 !important; }
 html:not([data-look]) .folder-wrap .folder-tab[aria-selected="true"] .folder-tab-stitch.folder-tab-stitch.folder-tab-stitch, html:not([data-look]) .folder-wrap .folder-tab[aria-selected="true"] .folder-tab-stitch.folder-tab-stitch::before, html:not([data-look]) .folder-wrap .folder-tab[aria-selected="true"] .folder-tab-stitch.folder-tab-stitch::after { display: none !important; background: none !important; border: 0 !important; }
+/* Search palette: bare input (no inner box, no ring), forest selected row. */
+html:not([data-look]) input.search-bare.search-bare.search-bare, html:not([data-look]) input.search-bare.search-bare.search-bare:focus, html:not([data-look]) input.search-bare.search-bare.search-bare:focus-visible { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; border-radius: 0 !important; }
+html:not([data-look]) .search-row-line:focus-within { background: var(--surface-secondary) !important; }
+html:not([data-look]) .cmd-on, html:not([data-look]) .cmd-on * { color: #fff !important; }
+html.dark:not([data-look]) .cmd-on { border-color: #4af5bf !important; }
+/* No purple/blue gradients in the classic look: brand surfaces are flat forest or ink. */
+html:not([data-look]) .grad-brand, html:not([data-look]) .grad-brand:not(button):not(a):not(span), html:not([data-look]) :is(button, a).grad-brand { background-image: none !important; background-color: #0f6b4a !important; color: #fff !important; }
+html:not([data-look]) .avatar-fx .avatar-ring { background: conic-gradient(from var(--ang), #0f6b4a, #4af5bf, #0f6b4a) !important; }
+html:not([data-look]) :is([role="dialog"], .fixed) [class*="bg-gradient-to-"]:is([class*="from-indigo"], [class*="from-violet"], [class*="from-fuchsia"], [class*="from-purple"], [class*="from-blue"], [class*="from-pink"]) { background-image: none !important; background-color: #0f6b4a !important; }
+html:not([data-look]) :is(button, a, li, div).cmd-on.cmd-on.cmd-on { background: #0f6b4a !important; }

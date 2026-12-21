@@ -250,7 +250,7 @@ export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: Rend
             {opts.map((o) => {
               const sel = picked.includes(o.id);
               const state = checked ? (o.correct ? "right" : sel ? "wrong" : "idle") : sel ? "picked" : "idle";
-              const look = { right: "border-emerald-500 bg-[var(--tint-mint)]", wrong: "border-rose-500 bg-[var(--tint-rose)]", picked: "border-[var(--tint-lilac-ink)] bg-[var(--tint-lilac)]", idle: "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--text-secondary)]" }[state];
+              const look = { right: "border-emerald-500 bg-[var(--tint-mint)]", wrong: "border-rose-500 bg-[var(--tint-rose)]", picked: "border-[var(--text-primary)] bg-[var(--surface-secondary)]", idle: "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--text-secondary)]" }[state];
               return (
                 <button key={o.id} type="button" disabled={checked} role={qType === "MSQ" ? "checkbox" : "radio"} aria-checked={sel}
                   onClick={() => setPicked((p) => qType === "MSQ" ? (p.includes(o.id) ? p.filter((x) => x !== o.id) : [...p, o.id]) : [o.id])}

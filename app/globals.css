@@ -1098,7 +1098,7 @@ input.search-bare, input.search-bare:focus, input.search-bare:focus-visible { ou
 .search-row { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
 .search-row:focus-within { border-color: rgb(139 92 246 / 0.7); box-shadow: 0 0 0 3px rgb(124 58 237 / 0.16); background-color: var(--surface); }
 .search-row-line { position: relative; }
-.search-row-line::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, #6366f1, #8b5cf6, #d946ef); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+.search-row-line::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #0f6b4a; transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
 .search-row-line:focus-within::after { transform: scaleX(1); }
 
 /* Bottom section dock: lifted off the page so it reads as a menu. */

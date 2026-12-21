@@ -297,7 +297,7 @@ function ItemCard({ q, n, done, taster }: { q: Q; n: number; done?: boolean; tas
             const look = {
               right: "border-emerald-400 bg-[var(--tint-mint)] text-[var(--text-primary)]",
               wrong: "border-rose-400 bg-[var(--tint-rose)] text-[var(--text-primary)]",
-              picked: "border-[var(--tint-lilac-ink)] bg-[var(--tint-lilac)] text-[var(--text-primary)]",
+              picked: "border-[var(--text-primary)] bg-[var(--surface-secondary)] text-[var(--text-primary)]",
               idle: "border-[var(--border)] hover:border-[var(--text-secondary)]",
             }[state];
             return (

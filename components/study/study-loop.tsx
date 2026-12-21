@@ -56,13 +56,13 @@ export function StudyLoopCard({ subjects, stack = false, tight = false, classNam
       <div className="flex min-w-0 flex-col">
         <p className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--text-secondary)]"><BookOpen className="h-4 w-4" aria-hidden /> Study · {last ? "where you stopped" : "start here"}</p>
         <p className="mt-1 line-clamp-2 font-display text-xl font-extrabold leading-tight text-[var(--text-primary)]">{resume ? resume.title : "Open the GATE CS library"}</p>
-        {tight && <><p className="mt-1 text-xs font-semibold text-[var(--text-secondary)]">{read} of {open} open topics read</p><div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--surface)]"><div className="h-full rounded-full bg-[var(--tint-lilac-ink)]" style={{ width: `${pct}%` }} /></div></>}
+        {tight && <><p className="mt-1 text-xs font-semibold text-[var(--text-secondary)]">{read} of {open} open topics read</p><div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--surface)]"><div className="h-full rounded-full bg-[#0f6b4a]" style={{ width: `${pct}%` }} /></div></>}
         <div className="mt-3 flex flex-wrap items-center gap-2"><Link href={resume?.href ?? "/study"} className="btn-main inline-flex !h-10 !text-sm">{last ? "Resume reading" : "Read now"} <ArrowRight className="h-4 w-4" aria-hidden /></Link></div>
       </div>
       <div className={`min-w-0 ${tight ? "hidden" : ""}`}>
         <p className="text-xs font-extrabold text-[var(--text-secondary)]">Your reading</p>
         <p className="mt-1 font-display text-2xl font-extrabold text-[var(--text-primary)]"><span className="font-num">{read}</span><span className="text-base text-[var(--text-secondary)]"> of {open} open topics read</span></p>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--surface)]"><div className="h-full rounded-full bg-[var(--tint-lilac-ink)]" style={{ width: `${pct}%` }} /></div>
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-[var(--surface)]"><div className="h-full rounded-full bg-[#0f6b4a]" style={{ width: `${pct}%` }} /></div>
         {!stack && shown.length > 0 && <ul className="mt-2 space-y-1">{shown.map((r) => <li key={r.id} className="flex items-center justify-between gap-2 text-xs"><span className="min-w-0 truncate font-bold text-[var(--text-primary)]">{r.title}</span><span className={`shrink-0 rounded-full px-2 py-0.5 font-extrabold ${CHIP[r.verdict].cls}`}>{CHIP[r.verdict].text}</span></li>)}</ul>}
       </div>
       <div className="flex min-w-0 flex-col rounded-2xl bg-[var(--surface)] p-3">

@@ -881,3 +881,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** tier-gate lock card used the `plan-gold`/`plan-silver` gradient classes, a crown image and a gold wash over the page.
 - **Fix:** flat paper card, forest top bar, mono kicker, ink-bordered button, no crown, no gradient wash. Verified desktop light.
 - **Code:** components/billing/tier-gate.tsx.
+
+## L-159 · 21 Dec 2026 · Wrong favicon, old logos in share images, purple highlight and gradients
+- **Cause:** favicons were made by deleting the dark body from the icon art, so the tab showed loose leaves, not the in-app mark. Old logo (blue/violet hexagon) still lived in public/brand (mark-light/dark, lockup, wordmark, tagline), in every social card (og/*.png, og/share, branch badges) via scripts/make-og.py. The search palette had a boxed input, a purple gradient underline and a lilac rounded selected row; `.grad-brand`, the avatar ring and some dialog gradients were purple/blue.
+- **Fix:** favicons, app/icon.png, favicon.ico, mark-light/dark rebuilt from renyxera-mark-1920.png (the real mark); old lockup/wordmark/tagline files deleted; make-og.py uses the new mark, forest palette and new branch badges, and all social cards regenerated; palette is now a square poster panel with a bare input, forest underline and forest selected row; classic-look overrides make `.grad-brand`, avatar ring and dialog gradients flat forest; flashcard/forge "picked" states and study-loop bar no longer lilac. Palette verified desktop light and dark.
+- **Code:** components/exam/command-palette.tsx, app/rx-desk.css, app/globals.css, scripts/make-og.py, public/brand/*, public/og/*, app/icon.png, app/favicon.ico.
+- **Not done:** the `logo/*.jpeg` source photos still show the old hexagon; they are no longer used by the cards.

@@ -341,10 +341,10 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
           exit={{ opacity: 0, scale: 0.95, y: -20 }}
           transition={{ duration: 0.15, ease: "easeOut" }}
           ref={containerRef}
-          className="w-full max-w-xl bg-[var(--surface)] border border-[var(--border)] rounded-2xl popover-surface overflow-hidden flex flex-col max-h-[50vh] font-sans"
+          className="w-full max-w-xl bg-[var(--surface)] border-2 border-[var(--text-primary)] rounded-none shadow-[6px_6px_0_var(--text-primary)] overflow-hidden flex flex-col max-h-[50vh] font-sans"
         >
           {/* Search Input Bar */}
-          <div className="search-row-line flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-subtle)] bg-[var(--surface-secondary)]/50">
+          <div className="search-row-line flex items-center gap-3 px-4 py-3.5 border-b-2 border-[var(--text-primary)] bg-[var(--surface)]">
             <Search className="w-5 h-5 text-[var(--text-muted)] shrink-0" />
             <input
               ref={inputRef}
@@ -357,7 +357,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
               }}
               className="search-bare w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
-            <kbd className="hidden sm:inline-flex h-5 select-none items-center gap-0.5 rounded border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-1.5 font-mono text-[10px] font-bold text-[var(--text-muted)] shadow-sm">
+            <kbd className="hidden sm:inline-flex h-5 select-none items-center gap-0.5 rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] px-1.5 font-mono text-[10px] font-extrabold text-[var(--text-primary)]">
               ESC
             </kbd>
           </div>
@@ -375,7 +375,7 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
                     <button
                       key={term + i}
                       onClick={() => setQuery(term)}
-                      className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] transition text-left"
+                      className="w-full flex items-center gap-3 px-3 py-2 rounded-none text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)] transition text-left"
                     >
                       <Clock className="w-3.5 h-3.5" />
                       <span>{term}</span>
@@ -400,21 +400,21 @@ export function CommandPalette({ isOpen, onClose }: { isOpen: boolean; onClose: 
                       addRecentSearch(query);
                       item.action();
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl transition text-left ${
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-none border-2 transition text-left ${
                       isSelected 
-                        ? "bg-[var(--tint-lilac)] text-[var(--tint-lilac-ink)] ring-1 ring-[var(--tint-lilac-ink)]/25" 
-                        : "hover:bg-[var(--surface-secondary)] text-[var(--text-primary)]"
+                        ? "cmd-on border-[var(--text-primary)] text-white" 
+                        : "border-transparent hover:bg-[var(--surface-secondary)] text-[var(--text-primary)]"
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className={`w-4 h-4 ${isSelected ? "text-[var(--tint-lilac-ink)]" : "text-[var(--tint-lilac-ink)]/80"}`} />
+                      <Icon className={`w-4 h-4 ${isSelected ? "text-white" : "text-[#0f6b4a] dark:text-[#4af5bf]"}`} />
                       <div className="flex flex-col">
                         <span className="text-xs font-bold leading-tight">{item.title}</span>
-                        <span className={`text-xs tracking-normal font-extrabold ${isSelected ? "text-[var(--tint-lilac-ink)]/80" : "text-[var(--text-muted)]"}`}>{item.category}</span>
+                        <span className={`text-xs tracking-normal font-extrabold ${isSelected ? "text-white/80" : "text-[var(--text-muted)]"}`}>{item.category}</span>
                       </div>
                     </div>
                     {isSelected && (
-                      <div className="flex items-center gap-1 text-xs font-black tracking-normal text-[var(--tint-lilac-ink)] font-mono">
+                      <div className="flex items-center gap-1 text-xs font-black tracking-normal text-white font-mono">
                         <span>Select</span>
                         <CornerDownLeft className="w-3.5 h-3.5" />
                       </div>
