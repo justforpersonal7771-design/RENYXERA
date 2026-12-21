@@ -952,3 +952,9 @@ html:not([data-look]) main input.onb-field.onb-field { padding: 6px 2px !importa
 .auth-main p.mt-3 { margin-top: 6px !important; }
 .auth-main [class*="turnstile"], .auth-main form > div:has(> [id*="turnstile"]) { min-height: 0; }
 @media (max-height: 760px) { .auth-main h1 + p { display: none; } }
+html:not([data-look]) :is(#exam-root,.fixed) button.onb-cta.onb-cta.onb-cta.onb-cta.onb-cta { background: #0f6b4a !important; color: #fff !important; border: 2px solid var(--text-primary) !important; border-radius: 0 !important; box-shadow: 4px 4px 0 var(--text-primary) !important; }
+html:not([data-look]) :is(#exam-root,.fixed) button.onb-cta.onb-cta.onb-cta.onb-cta.onb-cta:disabled { background: var(--surface-secondary) !important; color: var(--text-secondary) !important; box-shadow: none !important; opacity: 1; }
+html.dark:not([data-look]) :is(#exam-root,.fixed) button.onb-cta.onb-cta.onb-cta.onb-cta.onb-cta { border-color: #4af5bf !important; box-shadow: 4px 4px 0 #4af5bf !important; }
+.auth-main { min-height: 0; }
+html:not([data-look]) :is(#exam-root,.fixed) button.onb-back.onb-back.onb-back.onb-back.onb-back { border-radius: 0 !important; border: 2px solid var(--text-primary) !important; }
+html:not([data-look]) main.auth-main .stepper { border: 2px solid var(--text-primary) !important; border-radius: 0 !important; }

@@ -189,7 +189,7 @@ export function OnboardingGate() {
           <button onClick={signOut} className="relative flex w-fit cursor-pointer items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#f0eee3]/60 hover:text-[#f0eee3]"><LogOut className="h-3.5 w-3.5" /> Sign out, finish later</button>
         </aside>
 
-        <main className="flex flex-col px-5 py-6 sm:px-12 sm:py-10">
+        <main className="auth-main flex flex-col px-5 py-6 sm:px-12 sm:py-10">
           <AnimatePresence mode="wait">
             {done ? (
               <motion.div key="done" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }} className="mx-auto my-auto w-full max-w-xl py-6">
@@ -203,7 +203,7 @@ export function OnboardingGate() {
                   <p className="mt-0.5 text-xs text-[var(--text-secondary)]">Link the bot for reminders and mock alerts, join our channel and group, and verify your mobile number.</p>
                   <div className="mt-3 max-h-[36vh] overflow-y-auto pr-1"><TelegramCard /></div>
                 </div>
-                <button onClick={() => setDone(null)} className="mt-6 inline-flex h-12 w-full cursor-pointer items-center justify-center border-2 border-[var(--text-primary)] bg-[#0f6b4a] font-mono text-[12px] font-extrabold uppercase tracking-[0.12em] text-white shadow-[4px_4px_0_var(--text-primary)] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">Go to my dashboard</button>
+                <button onClick={() => setDone(null)} className="onb-cta mt-6 inline-flex h-12 w-full cursor-pointer items-center justify-center border-2 border-[var(--text-primary)] bg-[#0f6b4a] font-mono text-[12px] font-extrabold uppercase tracking-[0.12em] text-white shadow-[4px_4px_0_var(--text-primary)] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">Go to my dashboard</button>
               </motion.div>
             ) : (
               <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mx-auto flex w-full max-w-xl flex-1 flex-col">
@@ -304,9 +304,9 @@ export function OnboardingGate() {
                 {error && <p role="alert" className="mb-3 border-2 border-rose-500/50 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-300">{error}</p>}
 
                 <div className="flex items-center gap-3">
-                  {step > 0 && <button type="button" onClick={() => go(-1)} className="inline-flex h-12 cursor-pointer items-center border-2 border-[var(--text-primary)] bg-[var(--surface)] px-5 font-mono text-[12px] font-extrabold uppercase tracking-[0.1em] text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]">Back</button>}
+                  {step > 0 && <button type="button" onClick={() => go(-1)} className="onb-back inline-flex h-12 cursor-pointer items-center border-2 border-[var(--text-primary)] bg-[var(--surface)] px-5 font-mono text-[12px] font-extrabold uppercase tracking-[0.1em] text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]">Back</button>}
                   <button type="button" onClick={next} disabled={!cur.ok || (last && !canSave)}
-                    className="inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 border-2 border-[var(--text-primary)] bg-[#0f6b4a] font-mono text-[12px] font-extrabold uppercase tracking-[0.12em] text-white shadow-[4px_4px_0_var(--text-primary)] transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--text-primary)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-45">
+                    className="onb-cta inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 border-2 border-[var(--text-primary)] bg-[#0f6b4a] font-mono text-[12px] font-extrabold uppercase tracking-[0.12em] text-white shadow-[4px_4px_0_var(--text-primary)] transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--text-primary)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-45">
                     {saving && <Loader2 className="h-4 w-4 animate-spin" />}{last ? "Finish setup" : cur.id === "phone" && !phone ? "Skip for now" : "Continue"} <span aria-hidden>→</span>
                   </button>
                 </div>
