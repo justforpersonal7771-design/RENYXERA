@@ -78,7 +78,7 @@ export function StudyPlans({ owned, all, onBought, initialView = "bundles" }: { 
   };
 
   return (
-    <section id="packs" aria-label="Study packs and bundles" className="scroll-mt-24 space-y-8">
+    <section id="packs" aria-label="Study packs and bundles" className="shop-poster scroll-mt-24 space-y-8">
       <header className="mx-auto max-w-3xl text-center">
         <span className="inline-flex items-center gap-1.5 rounded-full study-chip px-3 py-1 text-xs font-bold"><BookOpenText className="h-3.5 w-3.5" /> Study packs</span>
         <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">Every GATE subject, <span className="study-grad">book by book</span></h2>

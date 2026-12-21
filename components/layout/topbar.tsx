@@ -339,7 +339,7 @@ export function Topbar() {
               strokes on hover (.nav-act). */}
           {/* Desktop (lg and up): a labelled, ordered set. Search, Results, Theme, Workspace menu, branch, account. */}
           <div className="nav-desk hidden lg:flex items-center gap-1">
-            <button type="button" onClick={openPalette} className="nav-text-btn" aria-label="Search and commands (Ctrl+K)"><Search className="h-3.5 w-3.5" aria-hidden /><RollText>Search</RollText><kbd>Ctrl K</kbd></button>
+            <button type="button" onClick={openPalette} className="nav-text-btn" aria-label="Search and commands (Ctrl+K)" title="Search and commands (Ctrl+K)"><Search className="h-4 w-4" aria-hidden /></button>
             <MentorNavButton />
             <FocusNavButton active={isFocusTargetActive} open={isGoalSliderOpen} percent={targetPercent} onOpen={openGoalPanel} onWarm={() => { loadGoalPanel().catch(() => {}); }} />
             <div className="relative" ref={calendarRef}>

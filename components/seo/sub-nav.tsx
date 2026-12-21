@@ -64,7 +64,7 @@ export function SubNav({ items, label, home }: { items: Item[]; label: string; h
       className="subnav-host fixed inset-x-0 bottom-[calc(5.4rem+env(safe-area-inset-bottom))] lg:bottom-5 z-40 flex justify-center px-3 pointer-events-none"
     >
       <nav ref={navRef} aria-label={label} onMouseLeave={() => setHover(null)}
-        className={`sub-dock pointer-events-auto max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_14px_36px_-18px_rgba(12,34,75,0.35)] p-1.5`}>
+        className={`sub-dock pointer-events-auto max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-2 border-[var(--text-primary)] bg-[var(--surface)] shadow-[4px_4px_0_var(--text-primary)] dark:border-[#4af5bf] dark:shadow-[4px_4px_0_#4af5bf] p-1.5`}>
         <ul className="flex items-center gap-0.5 w-max">
           <li {...(home ? {} : { "aria-hidden": true })} className="hidden sm:flex items-center gap-1.5 pl-2.5 pr-3 mr-1 border-r border-[var(--border)] text-xs font-black tracking-normal text-[var(--text-muted)]">{home ? <Link href={home} title={`All ${label.toLowerCase()}`} className="hover:text-[var(--text-primary)] hover:underline">{label}</Link> : label}</li>
           {items.map((it, idx) => {
@@ -74,15 +74,15 @@ export function SubNav({ items, label, home }: { items: Item[]; label: string; h
             return (
               <li key={it.href} className="flex items-center">
                 {newGroup && <span aria-hidden className="mx-1.5 h-5 w-px shrink-0 bg-[var(--border)]" />}
-                <Link href={it.href} aria-current={on ? "page" : undefined} title={it.label} data-tint={tint}
+                <Link href={it.href} aria-current={on ? "page" : undefined} data-tint={tint} aria-label={it.label}
                   onMouseEnter={() => setHover(it.href)} onFocus={() => setHover(it.href)} onBlur={() => setHover(null)}
-                  className={`relative flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-colors ${on ? "text-[var(--tint-lilac-ink)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
-                  {on && <span className="absolute inset-0 rounded-xl nav-active-pill" />}
+                  className={`relative flex items-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[.06em] sm:text-[12px] whitespace-nowrap transition-colors ${on ? "text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
+                  {on && <span className="absolute inset-0 border-2 border-[var(--text-primary)] bg-[#0f6b4a]" />}
                   {pill === it.href && !on && (
-                    <motion.span layoutId={`subnav-pill-${label}`} className="absolute inset-0 rounded-xl bg-[var(--surface-secondary)]"
-                      transition={{ type: "spring", stiffness: 520, damping: 14, mass: 0.7 }} />
+                    <motion.span layoutId={`subnav-pill-${label}`} className="absolute inset-0 border-2 border-[var(--text-primary)] bg-[var(--surface-secondary)]"
+                      transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }} />
                   )}
-                  <motion.span className="relative flex items-center gap-1.5" whileHover={{ y: -3, scale: 1.06 }} whileTap={{ scale: 0.94 }} transition={{ type: "spring", stiffness: 600, damping: 11 }}>
+                  <motion.span className="relative flex items-center gap-1.5" whileTap={{ scale: 0.96 }} transition={{ duration: 0.12 }}>
                     <it.icon className="w-4 h-4 shrink-0" />
                     <span>{it.short ?? it.label}</span>
                   </motion.span>

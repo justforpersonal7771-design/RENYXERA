@@ -50,10 +50,10 @@ export function ToolsFrame({ children }: { children: React.ReactNode }) {
 
 export function ToolHeader({ kicker, title, lead }: { kicker: string; title: string; lead: string }) {
   return (
-    <header className="w-full">
-      <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Free tool · {kicker}</p>
-      <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">{title}</h1>
-      <p className="mt-2 max-w-6xl text-[15px] leading-6 text-[var(--text-secondary)] sm:text-base sm:leading-relaxed">{lead}</p>
+    <header className="tool-head w-full border-2 border-[var(--text-primary)] bg-[var(--surface)] px-5 py-6 shadow-[5px_5px_0_var(--text-primary)] sm:px-8 sm:py-8 dark:border-[#4af5bf] dark:shadow-[5px_5px_0_#4af5bf]">
+      <p className="font-mono text-[11px] font-extrabold uppercase tracking-[.18em] text-[#0f6b4a] dark:text-[#4af5bf]">Free tool · {kicker}</p>
+      <h1 className="mt-2 font-display text-[clamp(30px,6vw,52px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]">{title}</h1>
+      <p className="mt-3 max-w-3xl text-[15px] leading-6 text-[var(--text-secondary)] sm:text-base sm:leading-relaxed">{lead}</p>
     </header>
   );
 }

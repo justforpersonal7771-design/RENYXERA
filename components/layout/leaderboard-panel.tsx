@@ -89,8 +89,8 @@ export function LeaderboardButton({ bare = false }: { bare?: boolean } = {}) {
         onClick={openPanel}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.92 }}
-        className={`${bare ? "hidden " : ""}nav-act z-10 relative p-2 rounded-lg transition-colors cursor-pointer group ${
-          open ? "nav-active-pill text-[var(--text-primary)]" : fresh ? "text-[#07120d] bg-[#3fcf95]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+        className={`${bare ? "hidden " : ""}nav-act z-10 relative p-2 transition-colors cursor-pointer group ${
+          open ? "lb-open !bg-[#0f6b4a] text-white" : fresh ? "lb-open !bg-[#0f6b4a] text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         }`}
         aria-label={fresh ? "Leaderboard — new results published" : "Leaderboard"}
         title={fresh ? "New results published" : "Leaderboard"}
@@ -128,7 +128,7 @@ function Movement({ rank, prev, onDark = false }: { rank: number; prev: number |
   if (onDark) {
     const d = prev === null ? null : prev - rank;
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 border border-white/30 text-xs font-black tracking-normal text-white">
+      <span className="inline-flex items-center gap-1 font-mono text-[10px] font-extrabold uppercase tracking-[.08em] text-[#4af5bf]">
         {d === null ? <><Sparkles className="w-3 h-3" /> New entry</> : d > 0 ? <><ArrowUp className="w-3 h-3" /> {d}</> : d < 0 ? <><ArrowDown className="w-3 h-3" /> {-d}</> : "Same"}
       </span>
     );
@@ -204,51 +204,50 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
   const me = rows?.find((r) => r.is_me);
   const mock = mocks.find((m) => m.id === mockId);
 
+  const sub = tab === "practice" ? (scope === "subject" ? `${subject} · marks this week` : scope === "college" ? "Your college · marks this week" : "Marks scored in practice · last 7 days") : tab === "challenge" ? `${challengeTitle()} · best score` : mock ? mock.title : "All-India Mock";
+  const TABS: { id: Tab; label: string }[] = [{ id: "mock", label: "All-India Mock" }, { id: "practice", label: "Practice" }, { id: "challenge", label: "Challenge" }];
+  const SCOPES: { id: Scope; label: string }[] = [{ id: "all", label: "Overall" }, { id: "subject", label: "By subject" }, { id: "college", label: "My college" }];
+
   return (
     <div className="fixed inset-0 z-[300] flex items-end sm:items-start sm:justify-end sm:p-4 sm:pt-20">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="absolute inset-0 bg-transparent" />
       <motion.section
         role="dialog" aria-label="Leaderboard"
-        initial={{ opacity: 0, y: 30, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20, scale: 0.97 }}
-        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-        className="relative w-full sm:w-[420px] max-h-[85dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] popover-surface overflow-hidden"
+        initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
+        transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+        className="lb-panel relative flex max-h-[88dvh] w-full flex-col overflow-hidden border-2 border-[var(--text-primary)] bg-[var(--background)] sm:w-[440px]"
       >
-        <div className="lb-head relative px-5 pt-5 pb-4 bg-[var(--tint-butter)] text-[var(--text-primary)] overflow-hidden">
-          <div className="relative flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <motion.span initial={{ rotate: -20, scale: 0.6 }} animate={{ rotate: 0, scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 12 }} className="w-11 h-11 rounded-2xl bg-[#16123a] flex items-center justify-center shadow-[2px_2px_0_rgba(22,18,58,.35)]">
-                <Trophy className="w-6 h-6 text-[#f3d77a]" strokeWidth={2.4} />
-              </motion.span>
-              <div>
-                <h2 className="text-lg font-extrabold leading-tight">Leaderboard</h2>
-                <p className="text-xs text-[var(--text-secondary)]">{tab === "practice" ? (scope === "subject" ? `${subject} · marks this week` : scope === "college" ? "Your college · marks this week" : "Marks scored in practice · last 7 days") : tab === "challenge" ? `${challengeTitle()} · best score` : mock ? mock.title : "All-India Mock"}</p>
-              </div>
+        <div className="lb-head relative shrink-0 bg-[#08110d] px-5 pb-4 pt-4 text-[#f0eee3]">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 font-mono text-[10.5px] font-extrabold uppercase tracking-[.2em] text-[#4af5bf]"><Trophy className="h-3.5 w-3.5" aria-hidden /> Leaderboard</p>
+              <h2 className="mt-1.5 font-display text-[26px] font-extrabold leading-[1.05] tracking-[-0.03em]">{tab === "mock" ? "All-India rank" : tab === "challenge" ? "Weekly challenge" : "This week's marks"}</h2>
+              <p className="mt-1 truncate text-xs text-[#f0eee3]/70">{sub}</p>
             </div>
-            <button onClick={onClose} aria-label="Close leaderboard" className="btn-soft !p-1.5 !rounded-xl"><X className="w-4 h-4" /></button>
+            {me ? (
+              <div className="shrink-0 border-2 border-[#4af5bf] px-3 py-1.5 text-right" aria-label={`Your rank ${me.rank}`}>
+                <p className="font-mono text-[9.5px] font-extrabold uppercase tracking-[.18em] text-[#4af5bf]">You</p>
+                <p className="font-display text-3xl font-extrabold leading-none tabular-nums">#{me.rank}</p>
+                <div className="mt-1 flex justify-end"><Movement rank={me.rank} prev={me.prev_rank} onDark /></div>
+              </div>
+            ) : null}
+            <button onClick={onClose} aria-label="Close leaderboard" className="lb-x grid h-9 w-9 shrink-0 cursor-pointer place-items-center border-2 border-[#f0eee3]/70 text-[#f0eee3] transition-colors hover:bg-[#f0eee3] hover:text-[#08110d]"><X className="h-4 w-4" /></button>
           </div>
-          <div role="tablist" className="relative mt-4 grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--surface)]">
-            {(["mock", "practice", "challenge"] as Tab[]).map((t) => (
-              <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className="relative py-1.5 text-xs font-bold rounded-lg cursor-pointer">
-                {tab === t && <motion.span layoutId="lb-tab" className="absolute inset-0 rounded-lg bg-[#16123a]" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
-                <span className={`relative ${tab === t ? "" : "text-[var(--text-secondary)]"}`} style={tab === t ? { color: "#fff" } : undefined}>{t === "mock" ? "All-India Mock" : t === "practice" ? "Practice" : "Challenge"}</span>
+          <div role="tablist" aria-label="Board" className="relative mt-4 grid grid-cols-3 border-2 border-[#f0eee3]/70">
+            {TABS.map((t) => (
+              <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)} className="relative cursor-pointer px-1 py-2 font-mono text-[10.5px] font-extrabold uppercase tracking-[.1em]">
+                {tab === t.id && <motion.span layoutId="lb-tab" className="absolute inset-0 bg-[#4af5bf]" transition={{ type: "spring", stiffness: 520, damping: 38 }} />}
+                <span className={`relative ${tab === t.id ? "text-[#08110d]" : "text-[#f0eee3]/80"}`}>{t.label}</span>
               </button>
             ))}
           </div>
-          {me && (
-            <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="relative mt-3 flex items-center justify-between rounded-xl bg-[var(--surface)] px-3 py-2 text-sm border-2 border-[#16123a] shadow-[2px_2px_0_#16123a]">
-              <span className="font-semibold">Your rank</span>
-              <span className="flex items-center gap-2 font-num font-extrabold">#{me.rank}<Movement rank={me.rank} prev={me.prev_rank} onDark /></span>
-            </motion.div>
-          )}
         </div>
 
         {tab === "practice" && (
-          <div className="px-4 pt-3 space-y-2">
-            <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--surface-secondary)]">
-              {(["all", "subject", "college"] as Scope[]).map((sc) => (
-                <button key={sc} onClick={() => setScope(sc)} className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer ${scope === sc ? "bg-[var(--surface)] shadow text-[var(--text-primary)]" : "text-[var(--text-muted)]"}`}>
-                  {sc === "all" ? "Overall" : sc === "subject" ? "By subject" : "My college"}
-                </button>
+          <div className="shrink-0 space-y-2 border-b-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-4 py-3">
+            <div role="radiogroup" aria-label="Scope" className="grid grid-cols-3 border-2 border-[var(--text-primary)] bg-[var(--surface)]">
+              {SCOPES.map((sc) => (
+                <button key={sc.id} role="radio" aria-checked={scope === sc.id} onClick={() => setScope(sc.id)} className={`cursor-pointer py-1.5 font-mono text-[10.5px] font-extrabold uppercase tracking-[.08em] transition-colors ${scope === sc.id ? "bg-[#0f6b4a] text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>{sc.label}</button>
               ))}
             </div>
             {scope === "subject" && subjects.length > 0 && (
@@ -258,48 +257,45 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
         )}
 
         {tab === "mock" && mocks.length > 1 && (
-          <div className="px-4 pt-3">
+          <div className="shrink-0 border-b-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-4 py-3">
             <CustomDropdown value={mockId ?? ""} onChange={setMockId} options={mocks.map((m) => ({ value: m.id, label: m.title }))} placeholder="Choose a mock" />
           </div>
         )}
 
-        <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar px-3 py-3">
+        <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
           {!signedIn && tab === "practice" && scope !== "all" ? (
-            <div className="py-10 text-center">
-              <Lock className="w-7 h-7 mx-auto text-[#4af5bf]" />
-              <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">Sign in to see {scope === "subject" ? "subject" : "college"} boards</p>
-              <p className="text-xs text-[var(--text-muted)]">They rank you among students in the same subject or college.</p>
+            <div className="px-6 py-10 text-center">
+              <Lock className="mx-auto h-7 w-7 text-[#0f6b4a]" />
+              <p className="mt-2 text-sm font-extrabold text-[var(--text-primary)]">Sign in to see {scope === "subject" ? "subject" : "college"} boards</p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">They rank you among students in the same subject or college.</p>
             </div>
           ) : rows === null ? (
-            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 animate-spin text-[#0f6b4a]" /></div>
+            <ol aria-busy="true" aria-label="Loading the board">{[0, 1, 2, 3, 4].map((i) => <li key={i} className="flex items-center gap-3 border-b border-[color-mix(in_srgb,var(--text-primary)_18%,transparent)] px-4 py-3"><span className="h-5 w-7 animate-pulse bg-[var(--text-primary)]/10" /><span className="h-4 flex-1 animate-pulse bg-[var(--text-primary)]/10" /><span className="h-5 w-10 animate-pulse bg-[var(--text-primary)]/10" /></li>)}</ol>
           ) : rows.length === 0 ? (
-            <p className="py-10 text-center text-sm text-[var(--text-muted)]">
+            <p className="px-6 py-10 text-center text-sm text-[var(--text-secondary)]">
               {tab === "mock" ? (mocks.length ? "No ranked attempts in this mock." : "Mock ranks appear here when the first results are published.")
-                : tab === "challenge" ? <>Nobody has taken this week&apos;s challenge yet. <Link href="/mocks#challenge" onClick={onClose} className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf]">Take it</Link></>
+                : tab === "challenge" ? <>Nobody has taken this week&apos;s challenge yet. <Link href="/mocks#challenge" onClick={onClose} className="font-extrabold text-[#0f6b4a] underline underline-offset-4 dark:text-[#4af5bf]">Take it</Link></>
                 : scope === "college" ? "Add your college in Profile → Personal info to see classmates here."
-                : scope === "subject" ? `No marks in ${subject} this week yet — practise it to get on this board.`
-                : signedIn ? "No practice scored this week yet — take a test to get on the board." : "Sign in and take a test to join the board."}
+                : scope === "subject" ? `No marks in ${subject} this week yet. Practise it to get on this board.`
+                : signedIn ? "No practice scored this week yet. Take a test to get on the board." : "Sign in and take a test to join the board."}
             </p>
           ) : (
             <LayoutGroup>
-              <ol className="space-y-1.5">
+              <ol>
                 {ordered.map((r) => (
                   <motion.li
                     layout
                     key={`${r.display_name}-${r.rank}-${r.score}`}
                     transition={{ layout: { type: "spring", stiffness: 260, damping: 30 } }}
                     data-rank={settled && r.rank <= 3 ? r.rank : undefined}
-                    className={`lb-row flex items-center gap-3 rounded-2xl px-3 py-2.5 border-2 ${r.is_me ? "border-[#16123a] bg-[var(--tint-lilac)] shadow-[2px_2px_0_#16123a]" : "border-transparent bg-[var(--surface-secondary)]"}`}
+                    className={`lb-row relative flex items-center gap-3 border-b border-[color-mix(in_srgb,var(--text-primary)_18%,transparent)] px-4 py-2.5 ${r.is_me ? "bg-[color-mix(in_srgb,#4af5bf_22%,var(--surface))] shadow-[inset_4px_0_0_#0f6b4a]" : r.rank <= 3 && settled ? "bg-[var(--surface)]" : ""}`}
                   >
-                    <span className="w-9 shrink-0 font-num font-extrabold text-[var(--text-primary)] inline-flex items-center gap-1">
-                      {settled && r.rank <= 2 ? <ProCrown metal={r.rank === 1 ? "gold" : "silver"} className="is-inline !h-[21px] !w-7" /> : settled && r.rank === 3 ? <Medal className="w-4 h-4" /> : null}
-                      {r.rank}
-                    </span>
-                    <span className="flex-1 min-w-0 truncate text-sm text-[var(--text-primary)]">
-                      {r.display_name}{tiers[r.display_name] && <span title={tiers[r.display_name] === "pro" ? "Topper member" : "Rank member"} className="relative inline-block align-middle ml-1 w-7 h-[21px]"><ProCrown metal={tiers[r.display_name] === "pro" ? "gold" : "silver"} className="is-inline !w-7 !h-[21px]" /></span>}{r.is_me && <span className="ml-1.5 text-[10px] font-bold text-[#0f6b4a] dark:text-[#4af5bf]">You</span>}
+                    <span className={`w-10 shrink-0 font-display text-[22px] font-extrabold leading-none tracking-[-0.03em] tabular-nums ${settled && r.rank === 1 ? "text-[#0f6b4a] dark:text-[#4af5bf]" : "text-[var(--text-primary)]"}`}>{String(r.rank).padStart(2, "0")}</span>
+                    <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--text-primary)]">
+                      {r.display_name}{tiers[r.display_name] && <span title={tiers[r.display_name] === "pro" ? "Topper member" : "Rank member"} className="relative ml-1 inline-block h-[21px] w-7 align-middle"><ProCrown metal={tiers[r.display_name] === "pro" ? "gold" : "silver"} className="is-inline !h-[21px] !w-7" /></span>}{r.is_me && <span className="ml-1.5 border border-[#0f6b4a] px-1 font-mono text-[9px] font-extrabold uppercase tracking-[.1em] text-[#0f6b4a] dark:border-[#4af5bf] dark:text-[#4af5bf]">You</span>}
                     </span>
                     <span className="w-10 text-right">{settled && <Movement rank={r.rank} prev={r.prev_rank} />}</span>
-                    <span className="w-12 text-right font-num font-bold text-sm text-[var(--text-primary)]">{r.score}</span>
+                    <span className="w-14 text-right font-display text-lg font-extrabold tabular-nums text-[var(--text-primary)]">{r.score}</span>
                   </motion.li>
                 ))}
               </ol>
@@ -307,9 +303,9 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
           )}
         </div>
 
-        <div className="px-4 py-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3 text-[11px] text-[var(--text-muted)]">
-          <span>{tab === "mock" ? "On-time, unflagged attempts · equal marks share a rank" : "Your display name is set on any leaderboard page"}</span>
-          {tab === "mock" && mockId && <Link href={`/mocks/results?id=${mockId}`} onClick={onClose} className="shrink-0 font-semibold text-[#0f6b4a] dark:text-[#4af5bf]">Full results</Link>}
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[.08em] text-[var(--text-secondary)]">
+          <span>{tab === "mock" ? "On-time, unflagged attempts · equal marks share a rank" : "Display name is set on any leaderboard page"}</span>
+          {tab === "mock" && mockId && <Link href={`/mocks/results?id=${mockId}`} onClick={onClose} className="shrink-0 font-extrabold text-[#0f6b4a] underline underline-offset-4 dark:text-[#4af5bf]">Full results</Link>}
         </div>
       </motion.section>
     </div>
