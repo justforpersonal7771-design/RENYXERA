@@ -915,3 +915,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** no `app/not-found.tsx`, so the framework default (black text, no theme) showed.
 - **Fix:** poster 404 ("Not here."), theme-aware, two ways out. Verified dark. Dark Study, AI Desk and Analytics checked: panels now dark.
 - **Code:** app/not-found.tsx.
+
+## L-165 · 22 Dec 2026 · Mentor logo had a dark square behind the leaves
+- **Cause:** components/brand/mentor-logo.tsx drew a dark tile (#03241a) under the four leaves, so the navbar button looked like a boxed icon.
+- **Fix:** tile removed everywhere: the component (all places it is used), public/brand/mentor-mark.svg, the 1920px PNG (now transparent) and scripts/make-brand-svgs.py. Both greens read on light and dark pages. Checked in the navbar, light and dark.
+- **Code:** components/brand/mentor-logo.tsx, public/brand/mentor-mark.svg, public/brand/mentor-mark-1920.png, scripts/make-brand-svgs.py.

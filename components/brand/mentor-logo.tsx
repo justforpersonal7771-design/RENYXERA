@@ -1,7 +1,7 @@
 /**
  * The AI Mentor's logo (13 Dec 2026, redesigned after research: AI marks have converged on gradient circles and sparkles, and 2026 branding is moving to flat,
- * layered, motion-ready marks). A four-petal leaf pinwheel drawn from the R mark's two greens: two mint petals, two forest petals, a small open centre, on the
- * deep ink tile. No sparkle, no speech bubble, no gradient. Public copies: /brand/mentor-mark.svg and a 1920px PNG (scripts/make-brand-svgs.py).
+ * layered, motion-ready marks). A four-petal leaf pinwheel drawn from the R mark's two greens: two mint petals, two forest petals, a small open centre, with no background tile.
+ * No sparkle, no speech bubble, no gradient. Public copies: /brand/mentor-mark.svg and a 1920px PNG (scripts/make-brand-svgs.py).
  * Size it by height (for example "h-6"): it is square.
  *
  * Every motion is one real state (named states, honest motion, transform only, static under reduced motion):
@@ -18,7 +18,6 @@ export function MentorLogo({ className = "h-6", mode = "still" }: { className?: 
   return (
     <span aria-hidden className={`mentor-logo relative block shrink-0 aspect-square ${className}`} data-mode={mode}>
       <svg viewBox="0 0 100 100" className="h-full w-full" focusable="false">
-        <rect width="100" height="100" fill="#03241a" />
         {PETALS.map(([r, f, c]) => (
           <g key={c} transform={`rotate(${r} 50 50)`}>
             <g className={`mentor-logo-arm ${c}`}><path className="mentor-logo-petal" d={PET} fill={f} /></g>

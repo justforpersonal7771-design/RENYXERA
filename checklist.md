@@ -839,3 +839,4 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Look at the share card (referral) and result card as drawn in the browser; fix what looks off.
 - [ ] Sweep remaining screens for pale fills in dark mode and any purple highlight; check dark Home footer.
 - [ ] Phase C performance (Home load time, Analytics layout shift); exam hall and Admin checks.
+- [x] Mentor logo: dark tile removed, leaves only, everywhere (L-165).

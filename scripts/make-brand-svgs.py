@@ -14,7 +14,6 @@ r_svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="im
 # petals turn around a small open centre on the deep ink tile; in the app the petals open and turn like an aperture while the Mentor works.
 PET = "M52 48C52 28 66 16 84 16V48Z"
 tree_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="RENYXERA Mentor">
-<rect width="100" height="100" fill="#03241a"/>
 <path class="mentor-logo-petal p1" style="--dx:1;--dy:-1" transform="rotate(0 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#4af5bf"/><path class="mentor-logo-petal p2" style="--dx:1;--dy:1" transform="rotate(90 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#067f58"/><path class="mentor-logo-petal p3" style="--dx:-1;--dy:1" transform="rotate(180 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#4af5bf"/><path class="mentor-logo-petal p4" style="--dx:-1;--dy:-1" transform="rotate(270 50 50)" d="M52 48C52 28 66 16 84 16V48Z" fill="#067f58"/>
 </svg>
 '''
