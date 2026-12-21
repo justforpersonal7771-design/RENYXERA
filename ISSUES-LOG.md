@@ -829,3 +829,6 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-144 · 19 Dec 2026 · Locked-feature cards and season pass label
 - Locked cards (offline downloads, other tier gates) were rounded gradient cards off the poster style. They are now square with a 2px ink edge and offset shadow, the gold or silver tint kept (`app/rx-desk.css`, `.plan-card`). The Plans toggle label "GATE season pass" wrapped on phones; it reads "Season pass" below the sm breakpoint (`components/billing/plans-content.tsx`). Analytics phone greeting is the dashboard header and stays. Open: the pale panel around the Downloads lock card is still tall and rounded.
+
+### L-145 · 21 Dec 2026 · Sign-in wordmark invisible on the dark side panel
+- On the desktop login and signup pages the RENYXERA wordmark in the dark left panel was dark green on near-black. `.brand-plate` sets its own text colour, so the colour set on the wrapping link was ignored. The panel now has an `auth-aside` class with a light wordmark (`app/(auth)/layout.tsx`, `app/rx-desk.css`). Checked login on desktop. Login and signup checked in light and dark, desktop and phone, no page errors. Noted for the owner: login shows "Continue as guest instead", which cuts against the never-advertise-no-login rule.

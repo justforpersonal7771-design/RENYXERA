@@ -16,7 +16,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="h-full overflow-y-auto custom-scrollbar bg-[var(--surface)]">
       <div className="grid min-h-full lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#0e1a14] p-12 text-[#f0eee3] lg:flex">
+        <aside className="auth-aside relative hidden flex-col justify-between overflow-hidden bg-[#0e1a14] p-12 text-[#f0eee3] lg:flex">
           <Link href="/" aria-label="RENYXERA home" className="flex items-center" style={{ ["--bp-tx" as string]: "#f0eee3" }}>
             <BrandPlate size="md" />
           </Link>

@@ -846,3 +846,5 @@ html:not([data-look]) .iv-studio h1:not(.ed-title):not(.ivp-title) { font-family
 /* Locked-feature cards (TierGate, PaidScreen): square poster card with an ink edge and offset shadow, metal tint kept */
 .plan-card.plan-gold, .plan-card.plan-silver { border-radius: 0 !important; border: 2px solid var(--text-primary) !important; box-shadow: 4px 4px 0 var(--text-primary) !important; }
 .plan-card .plan-cta { border-radius: 0 !important; }
+/* Sign-in side panel is always dark, so its wordmark is always light (the plate sets its own colour, so a value on the link is ignored) */
+.auth-aside .brand-plate { --bp-tx: #f0eee3; }
