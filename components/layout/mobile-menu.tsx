@@ -12,7 +12,7 @@ import { TOOLS_HOME } from "@/lib/seo/tools";
 export type MenuTile = { label: string; hint: string; tint: string; href: string; icon: LucideIcon; active: boolean; wide?: boolean };
 
 /**
- * Full-screen phone menu (13 Dec 2026). Opens from the dock's "More" button or the navbar's Workspace button.
+ * Full-screen phone menu (13 Dec 2026). Opens from the dock's "More" button (the navbar no longer has a second Workspace button).
  * Switching it on or off sweeps three flat colour layers (light green, dark green, then the page surface) up the screen one after another, the same three
  * colours as the logo; the content then rises in. Two sections: Workspace (AI chat, planner, to-do, focus target, tools) and More from RENYXERA (the pages
  * that are not in the dock). Planner, to-do and focus target open their normal panels through the `renyxera:ws` event handled by the top bar.

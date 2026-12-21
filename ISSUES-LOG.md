@@ -838,3 +838,15 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 
 ### L-147 · 21 Dec 2026 · GATE 2027 paper dates checked against the owner schedule
 - Owner pasted the IIT Madras GATE 2027 paper schedule (tentative): CS1 and CS2 on Sat 6 Feb, CS3 on Sun 7 Feb; EE on 7 Feb; EC1 on 13 Feb, ME on 13 Feb; DA1 on 14 Feb; CE1 and CE2 on 20 Feb. `GATE_2027_PAPER_DATES` in `lib/goals/goal-engine.ts` already holds these first-paper dates per branch, so no change. The Planner hint now says "IIT Madras schedule, tentative" for 2027 (`app/(dashboard)/calendar/page.tsx`). Open: paper code and session (FN 9:30 to 12:30, AN 2:30 to 5:30) beside the date for branches with several papers.
+
+### L-148 · 21 Dec 2026 · Mentor and Tutor history panels off the poster style
+- The phone history drawer of the Mentor chat is portalled to the page body, so the rules scoped to the AI desk never reached it: it kept the old blue, rounded panel. It now has a `mentor-drawer` class with the same flat paper panel, square corners, 2px ink rules, forest current row (`app/rx-desk.css`, `app/(dashboard)/ai-mentor/chat/page.tsx`; the old `!rounded-r-3xl` utility was removed because an important utility beats the stylesheet). The Tutor History menu and the Tutor chats group were rounded cards; they are square with a 2px ink edge, an offset shadow and a mono header (`components/mentor/tutor-history.tsx`). On phones the History menu opened to the left of its button and ran off screen; it now opens toward the side with room. Checked on phone in light and dark.
+
+### L-149 · 21 Dec 2026 · Mentor to Tutor switch gave no answer while the next half loaded
+- Pressing Tutor left the Mentor screen and the Mentor thumb in place until the Tutor code arrived. I could not reproduce a fully blank screen (the Tutor shows its skeleton, then the question board); the gap with no feedback is what I could see. The switch thumb now moves the instant you press (`components/mentor/mentor-switch.tsx`). Open: confirm on the production build and the owner's device whether a blank still appears.
+
+### L-150 · 21 Dec 2026 · Phone top bar had a second Workspace button
+- On phones the top bar had a Workspace button and the dock had More, and both opened the same full-screen menu. The top bar button is removed (`components/layout/topbar.tsx`); the menu opens from the dock's More only. The Mentor and Focus target buttons stay in the bar.
+
+### L-151 · 21 Dec 2026 · Focus target opened a blank frame, then the panel, late
+- The panel code was loaded on demand and a pulsing empty frame with a different backdrop showed first; the code was prefetched only on fast connections. Now the code is prefetched on idle on every connection except Data Saver, there is no placeholder frame (the button opens the real panel the moment its code is ready), and the chart mounts one frame after the dialog so the title, numbers and presets appear at once (`components/layout/topbar.tsx`, `components/layout/goal-slider-panel.tsx`). Dev timings are not meaningful; to be timed on the production build.

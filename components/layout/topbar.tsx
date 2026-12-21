@@ -14,17 +14,11 @@ import { CalendarQuickPanel } from "./calendar-quick-panel";
 import { TodoQuickPanel } from "./todo-quick-panel";
 import dynamic from "next/dynamic";
 // Loaded only when opened: it pulls in the chart library, which no other top-bar control needs.
-// Focus Target is heavy (charts): its code is fetched in the background once the page is idle, so the
-// click opens it instantly; a placeholder frame shows if it is clicked before that finishes.
-const loadGoalPanel = () => import("./goal-slider-panel").then((m) => m.GoalSliderPanel);
-const GoalSliderPanel = dynamic(loadGoalPanel, {
-  ssr: false,
-  loading: () => (
-    <div className="fixed inset-0 z-[90] grid place-items-center bg-black/40 backdrop-blur-sm">
-      <div className="popover-surface h-[60vh] w-[min(92vw,1100px)] animate-pulse bg-[var(--surface)]" aria-label="Opening Focus Target" />
-    </div>
-  ),
-});
+// Focus Target is heavy (charts): its code is fetched once the page is idle. If it is clicked before that finishes, the button shows it is working
+// and the real panel opens the moment the code is ready: there is no blank placeholder frame, so nothing flashes in between.
+let goalPanelReady = false;
+const loadGoalPanel = () => import("./goal-slider-panel").then((m) => { goalPanelReady = true; return m.GoalSliderPanel; });
+const GoalSliderPanel = dynamic(loadGoalPanel, { ssr: false, loading: () => null });
 import { useToastStore } from "@/store/use-toast-store";
 import { useGoalSliderStore, GOAL_SLIDER_DEFAULT_PERCENT } from "@/store/use-goal-slider-store";
 import { isInsidePortalPopover } from "@/lib/utils";
@@ -90,10 +84,10 @@ export function Topbar() {
     // The goal panel carries the chart library (about 340 KB). Fetch it ahead of time only on a fast, unmetered connection; elsewhere it loads
     // when the student points at or touches the goal button (see onPointerEnter below), which is still before the click lands.
     const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    if (net?.saveData || (net?.effectiveType && net.effectiveType !== "4g")) return;
-    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (net?.saveData) return;
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
     const go = () => { loadGoalPanel().catch(() => {}); };
-    const t = w.requestIdleCallback ? w.requestIdleCallback(go) : window.setTimeout(go, 2500);
+    const t = w.requestIdleCallback ? w.requestIdleCallback(go, { timeout: 6000 }) : window.setTimeout(go, 2500);
     return () => { if (!w.requestIdleCallback) clearTimeout(t); };
   }, []);
   const { setTheme, resolvedTheme } = useTheme();
@@ -174,6 +168,8 @@ export function Topbar() {
   const wsRef = useRef<HTMLDivElement>(null);
   const [wsOpen, setWsOpen] = useState(false);
   const [isGoalSliderOpen, setIsGoalSliderOpen] = useState(false);
+  // Opens the Focus Target: at once when its code is already here, otherwise as soon as it arrives (never an empty frame first).
+  const openGoalPanel = () => { if (goalPanelReady) setIsGoalSliderOpen(true); else loadGoalPanel().then(() => setIsGoalSliderOpen(true)).catch(() => setIsGoalSliderOpen(true)); };
   const { targetPercent, load: loadGoalSlider } = useGoalSliderStore();
   const isFocusTargetActive = targetPercent < GOAL_SLIDER_DEFAULT_PERCENT;
 
@@ -204,7 +200,7 @@ export function Topbar() {
       const w = (e as CustomEvent<string>).detail;
       if (w === "planner") setIsCalendarOpen(true);
       else if (w === "todo") setIsTodoOpen(true);
-      else if (w === "focus") { loadGoalPanel().catch(() => {}); setIsGoalSliderOpen(true); }
+      else if (w === "focus") { openGoalPanel(); }
     };
     window.addEventListener("renyxera:ws", onWs);
     return () => window.removeEventListener("renyxera:ws", onWs);
@@ -345,7 +341,7 @@ export function Topbar() {
           <div className="nav-desk hidden lg:flex items-center gap-1">
             <button type="button" onClick={openPalette} className="nav-text-btn" aria-label="Search and commands (Ctrl+K)"><Search className="h-3.5 w-3.5" aria-hidden /><RollText>Search</RollText><kbd>Ctrl K</kbd></button>
             <MentorNavButton />
-            <FocusNavButton active={isFocusTargetActive} open={isGoalSliderOpen} percent={targetPercent} onOpen={() => setIsGoalSliderOpen(true)} onWarm={() => { loadGoalPanel().catch(() => {}); }} />
+            <FocusNavButton active={isFocusTargetActive} open={isGoalSliderOpen} percent={targetPercent} onOpen={openGoalPanel} onWarm={() => { loadGoalPanel().catch(() => {}); }} />
             <div className="relative" ref={calendarRef}>
               <button type="button" onClick={() => setIsCalendarOpen((p) => !p)} aria-label="Study Planner Quick Access" title="Study Planner" aria-expanded={isCalendarOpen} className={`nav-act ${isCalendarOpen ? "is-on" : ""}`}><CalendarIcon className="h-4 w-4" aria-hidden /></button>
               <AnimatePresence>{isCalendarOpen && <CalendarQuickPanel onClose={() => setIsCalendarOpen(false)} />}</AnimatePresence>
@@ -379,11 +375,8 @@ export function Topbar() {
                    />
                 )}
              </AnimatePresence>
-             <button type="button" data-mobile-menu-toggle onClick={() => window.dispatchEvent(new Event("renyxera:open-more-menu"))} aria-label="Workspace and menu" aria-haspopup="dialog" className="nav-menu-btn nm-mobile">
-                <span className="nm-bars" aria-hidden><i /><i /></span><span>Workspace</span>
-             </button>
              <MentorNavButton />
-             <FocusNavButton active={isFocusTargetActive} open={isGoalSliderOpen} percent={targetPercent} onOpen={() => setIsGoalSliderOpen(true)} onWarm={() => { loadGoalPanel().catch(() => {}); }} />
+             <FocusNavButton active={isFocusTargetActive} open={isGoalSliderOpen} percent={targetPercent} onOpen={openGoalPanel} onWarm={() => { loadGoalPanel().catch(() => {}); }} />
              <button
                 onClick={openPalette}
                 className="nav-act relative z-10 hidden items-center gap-2 p-2 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"

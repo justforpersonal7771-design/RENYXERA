@@ -30,7 +30,7 @@ export function TutorHistory({ limit = 6 }: { limit?: number }) {
       <div className="flex items-center gap-3"><MentorLogo className="h-8" /><div><h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">Tutor chats</h2><p className="text-sm text-[var(--text-secondary)]">Questions you went through with the Tutor. Open one to carry on where you stopped.</p></div></div>
       <ul className="mt-3 space-y-2">
         {shown.map((r) => (
-          <li key={r.questionId} className="group flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] pr-2 transition-colors hover:bg-[var(--surface-secondary)]">
+          <li key={r.questionId} className="group flex items-center gap-2 border-2 border-[var(--text-primary)] bg-[var(--surface)] pr-2 transition-colors hover:bg-[var(--surface-secondary)]">
             <Link href={`/ai-tutor?qid=${encodeURIComponent(r.questionId)}`} className="flex min-w-0 flex-1 items-center gap-3 p-3">
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-2"><span className="truncate text-sm font-extrabold text-[var(--text-primary)]">{nameOf(r.questionId)}</span><span className="shrink-0 text-[11px] text-[var(--text-muted)]">{istDateStr(new Date(r.updatedAt))}</span></span>
@@ -38,7 +38,7 @@ export function TutorHistory({ limit = 6 }: { limit?: number }) {
               </span>
               <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
-            <button type="button" aria-label={`Delete the chat for ${nameOf(r.questionId)}`} title="Delete this chat" onClick={() => { void ConversationMemory.clearConversation(r.questionId).then(load); }} className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-rose-600"><Trash2 className="h-4 w-4" /></button>
+            <button type="button" aria-label={`Delete the chat for ${nameOf(r.questionId)}`} title="Delete this chat" onClick={() => { void ConversationMemory.clearConversation(r.questionId).then(load); }} className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-rose-600"><Trash2 className="h-4 w-4" /></button>
           </li>
         ))}
       </ul>
@@ -55,6 +55,7 @@ export function TutorHistoryMenu({ iconOnly = false }: { iconOnly?: boolean }) {
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<Row[] | null>(null);
   const box = useRef<HTMLDivElement>(null);
+  const [leftSide, setLeftSide] = useState(false);
   const load = useCallback(() => { ConversationMemory.listConversations().then(setRows).catch(() => setRows([])); }, []);
   useEffect(() => {
     if (!open) return;
@@ -66,21 +67,21 @@ export function TutorHistoryMenu({ iconOnly = false }: { iconOnly?: boolean }) {
   }, [open, load]);
   return (
     <div ref={box} className="relative">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open} aria-label="History of Tutor sessions" title="History" className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-black tracking-normal transition ${open ? "border-[var(--text-primary)] bg-[var(--surface-secondary)] text-[var(--text-primary)]" : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
+      <button type="button" onClick={() => { const r = box.current?.getBoundingClientRect(); setLeftSide(!!r && r.left + r.width / 2 < window.innerWidth / 2); setOpen((o) => !o); }} aria-haspopup="dialog" aria-expanded={open} aria-label="History of Tutor sessions" title="History" className={`inline-flex h-10 cursor-pointer items-center gap-1.5 border-2 border-[var(--text-primary)] px-3 text-[12px] font-extrabold uppercase tracking-[.08em] transition ${open ? "bg-[var(--text-primary)] text-[var(--surface)]" : "bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"}`}>
         <HistoryIcon className="h-4 w-4" aria-hidden /><span className={iconOnly ? "max-2xl:hidden" : ""}>History</span>
       </button>
       {open && (
-        <div role="dialog" aria-label="Tutor history" className="absolute right-0 top-full z-[60] mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-2xl">
-          <p className="px-2 pb-1.5 pt-1 text-xs font-black text-[var(--text-muted)]">Your Tutor chats</p>
-          {rows === null ? <p className="px-2 py-3 text-sm text-[var(--text-secondary)]">Loading…</p>
-            : rows.length === 0 ? <p className="px-2 py-3 text-sm text-[var(--text-secondary)]">Nothing yet. Questions you go through with the Tutor will be listed here.</p>
-            : <ul className="max-h-[60vh] space-y-1 overflow-y-auto">{rows.map((r) => (
-              <li key={r.questionId} className="group flex items-center gap-1 rounded-xl hover:bg-[var(--surface-secondary)]">
-                <Link href={`/ai-tutor?qid=${encodeURIComponent(r.questionId)}`} onClick={() => setOpen(false)} className="min-w-0 flex-1 px-2.5 py-2">
+        <div role="dialog" aria-label="Tutor history" className={`absolute ${leftSide ? "left-0" : "right-0"} top-full z-[60] mt-2 w-[min(22rem,calc(100vw-2rem))] border-2 border-[var(--text-primary)] bg-[var(--surface)] shadow-[5px_5px_0_var(--text-primary)]`}>
+          <p className="border-b-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-3 py-2 text-[11px] font-extrabold uppercase tracking-[.1em] text-[var(--text-primary)]">Your Tutor chats</p>
+          {rows === null ? <p className="px-3 py-4 text-sm text-[var(--text-secondary)]">Loading…</p>
+            : rows.length === 0 ? <p className="px-3 py-4 text-sm text-[var(--text-secondary)]">Nothing yet. Questions you go through with the Tutor will be listed here.</p>
+            : <ul className="max-h-[60vh] overflow-y-auto">{rows.map((r) => (
+              <li key={r.questionId} className="group flex items-center gap-1 border-b border-[color-mix(in_srgb,var(--text-primary)_22%,transparent)] last:border-b-0 hover:bg-[var(--surface-secondary)]">
+                <Link href={`/ai-tutor?qid=${encodeURIComponent(r.questionId)}`} onClick={() => setOpen(false)} className="min-w-0 flex-1 px-3 py-2.5">
                   <span className="flex items-baseline justify-between gap-2"><span className="truncate text-sm font-extrabold text-[var(--text-primary)]">{nameOf(r.questionId)}</span><span className="shrink-0 text-[11px] text-[var(--text-muted)]">{istDateStr(new Date(r.updatedAt))}</span></span>
                   <span className="mt-0.5 block truncate text-xs text-[var(--text-secondary)]">{r.lastUser ? `You: ${plain(r.lastUser)}` : plain(r.lastText).slice(0, 120)}</span>
                 </Link>
-                <button type="button" aria-label={`Delete the chat for ${nameOf(r.questionId)}`} title="Delete this chat" onClick={() => { void ConversationMemory.clearConversation(r.questionId).then(load); }} className="mr-1 grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-rose-600"><Trash2 className="h-4 w-4" /></button>
+                <button type="button" aria-label={`Delete the chat for ${nameOf(r.questionId)}`} title="Delete this chat" onClick={() => { void ConversationMemory.clearConversation(r.questionId).then(load); }} className="mr-1 grid h-8 w-8 shrink-0 cursor-pointer place-items-center text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-rose-600"><Trash2 className="h-4 w-4" /></button>
               </li>
             ))}</ul>}
         </div>

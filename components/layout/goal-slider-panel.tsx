@@ -57,6 +57,10 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
   const [launchCount, setLaunchCount] = useState(65);
   const [isLaunching, setIsLaunching] = useState(false);
   const [topicQuery, setTopicQuery] = useState("");
+  // The chart mounts one frame after the dialog, so the frame (title, numbers, presets) is on screen at once instead of waiting for the chart to draw.
+  const [chartReady, setChartReady] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- deliberate: paint the dialog first, then the chart
+  useEffect(() => { const id = requestAnimationFrame(() => setChartReady(true)); return () => cancelAnimationFrame(id); }, []);
 
   // Goals engine (4E-2): when the profile has a target rank, recommend a focus % from it.
   // The slider stays a manual override; "Apply" just moves it to the recommendation.
@@ -359,7 +363,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                 </div>
 
                 <div className="flex-1 min-h-[170px] select-none" style={{ cursor: isDragging ? "grabbing" : "grab" }}>
-                  <ResponsiveContainer width="100%" height="100%">
+                  {chartReady && <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart
                       data={curve}
                       margin={{ top: 10, right: 12, bottom: 4, left: 4 }}
@@ -401,7 +405,7 @@ export function GoalSliderPanel({ onClose }: { onClose: () => void }) {
                         )}
                       />
                     </ComposedChart>
-                  </ResponsiveContainer>
+                  </ResponsiveContainer>}
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 mt-2.5">

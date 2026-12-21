@@ -1,6 +1,7 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { SquarePen } from "lucide-react";
@@ -18,6 +19,12 @@ export const TUTOR_HOME = "/ai-tutor";
  */
 export function MentorSwitch({ active, className = "" }: { active: "mentor" | "tutor"; className?: string }) {
   const thumb = useId();
+  // The thumb moves the instant you press, before the next half has loaded: the switch answers at once, never a dead gap.
+  const path = usePathname();
+  const [pending, setPending] = useState<"mentor" | "tutor" | null>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- clears the optimistic choice once the route has really changed
+  useEffect(() => { setPending(null); }, [path]);
+  const shown = pending ?? active;
   const items = [
     { id: "mentor" as const, label: CHATBOT_NAME, href: MENTOR_CHAT },
     { id: "tutor" as const, label: "Tutor", href: TUTOR_HOME },
@@ -25,9 +32,9 @@ export function MentorSwitch({ active, className = "" }: { active: "mentor" | "t
   return (
     <nav aria-label={`${CHATBOT_NAME} and Tutor`} className={`relative inline-flex h-10 shrink-0 items-center border border-[var(--text-primary)] bg-[var(--surface)] p-1 ${className}`}>
       {items.map((i) => {
-        const on = active === i.id;
+        const on = shown === i.id;
         return (
-          <Link key={i.id} href={i.href} aria-current={on ? "page" : undefined} prefetch
+          <Link key={i.id} href={i.href} onClick={() => { if (i.id !== active) setPending(i.id); }} aria-current={on ? "page" : undefined} prefetch
             className={`relative z-10 inline-flex h-8 items-center gap-1.5 px-3 text-[12px] font-extrabold uppercase tracking-[.08em] transition-colors ${on ? "text-[var(--surface)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
             {on && <motion.span layoutId={thumb} initial={false} transition={{ type: "spring", stiffness: 500, damping: 36 }} className="absolute inset-0 -z-10 bg-[var(--text-primary)]" aria-hidden />}
             {i.label}
