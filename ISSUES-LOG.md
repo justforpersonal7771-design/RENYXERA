@@ -871,3 +871,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** CustomDropdown (rounded-xl, blurred glow ring), Mentor "New chat" (pill, sheen, glow shadow) and tier-gate lock panels/cards/buttons (rounded-2xl/3xl, pills, gradient button) predated the poster system.
 - **Fix:** square 2px ink borders, offset shadows, mono uppercase labels, forest buttons. Dropdown and sidebar verified desktop light; lock panels not screenshotted.
 - **Code:** components/ui/custom-dropdown.tsx, components/mentor/chat-sidebar.tsx, components/billing/tier-gate.tsx.
+
+## L-157 · 21 Dec 2026 · Folder tabs (Forge hub) broken: ghost label on active tab, rounded tabs, tinted wrapper
+- **Cause:** five generations of `.folder-wrap` CSS in globals.css (cut-out corners, dashed stitch, tinted wrapper) still applied to the classic look; the stitch box covered the active label.
+- **Fix:** classic-look overrides at the end of `app/rx-desk.css`: flat framed tab strip, forest active tab with white text, stitch/corners/wrapper removed. Verified desktop light and dark.
+- **Code:** app/rx-desk.css.
