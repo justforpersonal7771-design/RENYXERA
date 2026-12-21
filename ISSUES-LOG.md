@@ -903,3 +903,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** dark hall token is a deep forest (#12281e) with light ink; landing/desk hover wipes and the marquee use it; account menu row fixed dark. Verified dark Home and the paper dialog.
 - **Not done:** other places that fill with the inverted ink token (buttons are intentionally pale in dark); sweep more screens.
 - **Code:** app/rx-desk.css, components/layout/account-button.tsx.
+
+## L-163 · 21 Dec 2026 · Social, share and result cards redesigned (poster look)
+- **Cause:** cards still used the lavender gradient, rounded chips, glow shadows and soft plates; on the lockup the mark's dark body blended into the gradient.
+- **Research:** a quick search found only general quiz-result guidance: put the result in the first view, use a portrait format for stories, keep text short. Applied: big paper code and question count first, portrait result card, short labels.
+- **Fix:** scripts/make-og.py rewritten: paper ground, deep ink panel with the paper code and question count (default card: six square paper tiles), square offset-shadow chips, forest bar; on ink the mark sits on a paper tile so its dark body never merges. Share-card canvas (sender plate with square avatar, ink footer band) and result-card canvas (square score tiles with offset shadow, forest accent) updated to match. All PNGs regenerated.
+- **Code:** scripts/make-og.py, components/growth/share-card.tsx, components/share/share-result-button.tsx, public/og/**, public/brand/branch/*.
+- **Not verified:** the two canvas cards as drawn in the browser (smoke test downloads one result card; not eyeballed).

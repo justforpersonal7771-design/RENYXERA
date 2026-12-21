@@ -119,17 +119,17 @@ async function drawCard({ title, subtitle, stats, who }: { title: string; subtit
   // Social-card style (scripts/make-og.py result_base): branch-tinted background, RENYXERA lockup, glowing
   // branch logo and URL come from the base image; title, branch line and scores are drawn here in the app fonts.
   const fam = (v: string) => { const el = document.createElement("span"); el.style.fontFamily = `var(${v})`; document.body.appendChild(el); const f = getComputedStyle(el).fontFamily; el.remove(); return f || font; };
-  const display = fam("--font-display"), serif = fam("--font-serif");
-  const INK = "#16123a", MUTED = "#58508c";
+  const display = fam("--font-display");
+  const INK = "#0e1a14", MUTED = "#46544c";
   const BR: Record<string, [string, string, string]> = {
-    CS: ["gate-cse", "Computer Science & IT", "#4f46e5"], EC: ["gate-ece", "Electronics & Communication", "#0891b2"], EE: ["gate-ee", "Electrical Engineering", "#d97706"],
-    ME: ["gate-me", "Mechanical Engineering", "#dc2626"], CE: ["gate-ce", "Civil Engineering", "#059669"], DA: ["gate-da", "Data Science & AI", "#7c3aed"],
+    CS: ["gate-cse", "Computer Science & IT", "#0f6b4a"], EC: ["gate-ece", "Electronics & Communication", "#0f6b4a"], EE: ["gate-ee", "Electrical Engineering", "#0f6b4a"],
+    ME: ["gate-me", "Mechanical Engineering", "#0f6b4a"], CE: ["gate-ce", "Civil Engineering", "#0f6b4a"], DA: ["gate-da", "Data Science & AI", "#0f6b4a"],
   };
   const [slug, branchName, accent] = BR[paperLabel()] ?? BR.CS;
   const base = new Image(); base.src = `/og/result/${slug}.png`;
-  try { await base.decode(); g.drawImage(base, 0, 0, W, H); } catch { g.fillStyle = "#faf8ff"; g.fillRect(0, 0, W, H); }
+  try { await base.decode(); g.drawImage(base, 0, 0, W, H); } catch { g.fillStyle = "#f0eee3"; g.fillRect(0, 0, W, H); }
 
-  g.fillStyle = accent; g.font = `italic 600 44px ${serif}`; g.fillText(branchName, 72, 520);
+  g.fillStyle = accent; g.font = `700 40px ${font}`; g.fillText(branchName, 72, 520);
   g.fillStyle = INK; g.font = `800 72px ${display}`; wrap(g, title, 72, 330, 700, 82);
   g.fillStyle = MUTED; g.font = `600 30px ${font}`; g.fillText(subtitle, 72, 580);
 
@@ -137,10 +137,10 @@ async function drawCard({ title, subtitle, stats, who }: { title: string; subtit
   const tw = (W - 144 - 28) / 2, th = 210;
   stats.slice(0, 4).forEach((st, i) => {
     const x = 72 + (i % 2) * (tw + 28), y = 640 + Math.floor(i / 2) * (th + 28);
-    g.save(); g.shadowColor = accent + "40"; g.shadowBlur = 30; g.shadowOffsetY = 10;
-    g.fillStyle = "rgba(255,255,255,0.94)"; round(g, x, y, tw, th, 40); g.fill(); g.restore();
-    g.strokeStyle = accent + "55"; g.lineWidth = 2; round(g, x, y, tw, th, 40); g.stroke();
-    g.fillStyle = MUTED; g.font = `600 28px ${font}`; g.fillText(st.label.charAt(0).toUpperCase() + st.label.slice(1).toLowerCase(), x + 36, y + 64);
+    g.fillStyle = INK; g.fillRect(x + 10, y + 10, tw, th);
+    g.fillStyle = "#fbfaf2"; g.fillRect(x, y, tw, th);
+    g.strokeStyle = INK; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, tw - 3, th - 3);
+    g.fillStyle = MUTED; g.font = `700 24px ui-monospace, "JetBrains Mono", monospace`; g.fillText(st.label.toUpperCase(), x + 36, y + 64);
     g.fillStyle = i === 0 ? accent : INK; g.font = `800 84px ${display}`; g.fillText(st.value, x + 36, y + 162);
   });
 

@@ -53,32 +53,35 @@ export function ShareCard({ link, text }: { link: string; text: string }) {
     const fit = (s: string, max: number) => { let t = s; while (t.length > 1 && g.measureText(t).width > max) t = t.slice(0, -2) + "…"; return t; };
     // The share base has an empty band from y=440 down: sender bar, then one footer band.
     if (custom) {
-      g.save(); g.shadowColor = "rgba(22,18,58,.14)"; g.shadowBlur = 22; g.shadowOffsetY = 6;
-      g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(60, 448, 660, 84, 42); g.fill(); g.restore();
-      let x = 92;
+      // Sender plate: paper box, 2px ink frame, offset ink shadow (the same poster plate as the chips on the card).
+      g.fillStyle = "#0e1a14"; g.fillRect(66, 454, 660, 84);
+      g.fillStyle = "#fbfaf2"; g.fillRect(60, 448, 660, 84);
+      g.strokeStyle = "#0e1a14"; g.lineWidth = 2; g.strokeRect(61, 449, 658, 82);
+      let x = 96;
       if (avatar && onAvatar) {
         const av = new Image(); av.src = avatar; await av.decode();
-        g.save(); g.beginPath(); g.arc(102, 490, 30, 0, Math.PI * 2); g.clip();
+        g.save(); g.beginPath(); g.rect(72, 460, 60, 60); g.clip();
         const m = Math.min(av.width, av.height); g.drawImage(av, (av.width - m) / 2, (av.height - m) / 2, m, m, 72, 460, 60, 60); g.restore();
-        x = 148;
+        g.strokeStyle = "#0e1a14"; g.lineWidth = 2; g.strokeRect(72, 460, 60, 60);
+        x = 150;
       }
       const name = (on.name && f.name.trim()) || "";
       const rest = parts.filter((p) => p !== name).join("   ");
-      g.fillStyle = "#16123a"; g.font = "700 26px Sora, Manrope, system-ui, sans-serif";
-      g.fillText(fit(name || rest || "Preparing on RENYXERA", 690 - x), x, rest && name ? 484 : 499);
-      if (rest && name) { g.fillStyle = "#58508c"; g.font = "500 19px Sora, Manrope, system-ui, sans-serif"; g.fillText(fit(rest, 690 - x), x, 512); }
+      g.fillStyle = "#0e1a14"; g.font = "800 26px 'Bricolage Grotesque', Manrope, system-ui, sans-serif";
+      g.fillText(fit(name || rest || "Preparing on RENYXERA", 700 - x), x, rest && name ? 487 : 502);
+      if (rest && name) { g.fillStyle = "#46544c"; g.font = "600 16px 'JetBrains Mono', ui-monospace, monospace"; g.fillText(fit(rest, 700 - x), x, 514); }
     }
-    // Footer band: referral on the left, other branches as plain names on the right.
-    g.fillStyle = "rgba(255,255,255,.82)"; g.fillRect(0, 556, 1200, 74);
-    g.fillStyle = "rgba(22,18,58,.08)"; g.fillRect(0, 556, 1200, 1);
-    g.fillStyle = "#4c1d95"; g.font = "700 20px Sora, Manrope, system-ui, sans-serif";
-    g.fillText("Join free with my link: bonus AI help for both of us", 60, 586);
-    g.fillStyle = "#58508c"; g.font = "500 16px 'JetBrains Mono', ui-monospace, monospace";
-    g.fillText(fit(link.replace(/^https?:\/\//, ""), 600), 60, 611);
+    // Footer band (ink): referral on the left, other papers on the right.
+    g.fillStyle = "#04170f"; g.fillRect(0, 556, 1200, 74);
+    g.fillStyle = "#0f6b4a"; g.fillRect(0, 556, 1200, 4);
+    g.fillStyle = "#4af5bf"; g.font = "800 20px Manrope, system-ui, sans-serif";
+    g.fillText("Join free with my link: bonus AI help for both of us", 60, 592);
+    g.fillStyle = "#aabeb2"; g.font = "500 16px 'JetBrains Mono', ui-monospace, monospace";
+    g.fillText(fit(link.replace(/^https?:\/\//, ""), 600), 60, 616);
     const others = BRANCH_SLUGS.filter((b) => b.slug !== mySlug).map((b) => b.short);
     g.textAlign = "right";
-    g.fillStyle = "#58508c"; g.font = "600 15px Sora, Manrope, system-ui, sans-serif"; g.fillText("Also on RENYXERA", 1140, 586);
-    g.fillStyle = "#16123a"; g.font = "700 19px Sora, Manrope, system-ui, sans-serif"; g.fillText(others.join("  ·  "), 1140, 611);
+    g.fillStyle = "#aabeb2"; g.font = "600 14px 'JetBrains Mono', ui-monospace, monospace"; g.fillText("ALSO ON RENYXERA", 1150, 590);
+    g.fillStyle = "#f0eee3"; g.font = "800 19px Manrope, system-ui, sans-serif"; g.fillText(others.join("  ·  "), 1150, 616);
     g.textAlign = "left";
     return new Promise((r) => c.toBlob((b) => r(b), "image/png"));
   };
