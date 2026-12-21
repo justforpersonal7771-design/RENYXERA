@@ -920,3 +920,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** components/brand/mentor-logo.tsx drew a dark tile (#03241a) under the four leaves, so the navbar button looked like a boxed icon.
 - **Fix:** tile removed everywhere: the component (all places it is used), public/brand/mentor-mark.svg, the 1920px PNG (now transparent) and scripts/make-brand-svgs.py. Both greens read on light and dark pages. Checked in the navbar, light and dark.
 - **Code:** components/brand/mentor-logo.tsx, public/brand/mentor-mark.svg, public/brand/mentor-mark-1920.png, scripts/make-brand-svgs.py.
+
+## L-166 · 22 Dec 2026 · Avatar frames redesigned as stickers; profile card fixes
+- **Cause:** avatars wore a rotating rainbow outline with a pink glow (and a soft blurred halo behind the studio preview); the navbar avatar was small; on the profile card the name rendered dark on forest (the old shine gradient was removed but the text stayed transparent), the completeness ring was purple, and the collapse button showed a white icon on a white tile.
+- **Research:** a quick search found 2026 UI trend roundups naming neo-brutalism (hard offset shadows, dark outlines) and a scrapbook/sticker style; nothing avatar-specific, so the avatar treatment is my own application of those two.
+- **Fix:** no ring, no glow. Avatar is a die-cut sticker: solid tile in the tier colour (mint free, silver Rank, gold Topper), ink edge, hard offset shadow, a small tape strip and a slight tilt that straightens on hover (profile card and studio preview). Navbar avatar 32 to 40px with the same tile, edge and shadow (tilts on hover). Name forced paper-white, ring mint, Free chip ink with mint text, collapse buttons paper tile with ink icon.
+- **Code:** app/rx-desk.css (end), components/layout/account-button.tsx, components/profile/profile-header.tsx.
+- **Not verified:** mobile, the one-line collapsed card, Rank and Topper tier tiles with a real paid account.

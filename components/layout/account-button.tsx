@@ -126,7 +126,7 @@ export function AccountButton() {
 
   const style = profile && isAvatarStyleId(profile.avatar_style) ? profile.avatar_style : "adventurer";
   const seed = profile?.avatar_seed || user.id;
-  const avatarUri = generateAvatarDataUri(style, seed, { size: 64 });
+  const avatarUri = generateAvatarDataUri(style, seed, { size: 96 });
   const name = profile?.display_name?.trim() || user.email?.split("@")[0] || "You";
 
   const goSection = (id: string) => (e: React.MouseEvent) => {
@@ -149,11 +149,11 @@ export function AccountButton() {
         onMouseEnter={show} onMouseLeave={hideSoon} onFocus={show} onBlur={hideSoon}
         onClick={(e) => { e.preventDefault(); if (open && pinned.current) { pinned.current = false; setOpen(false); } else { pinned.current = true; show(); } }}
         className={`avatar-fx group relative flex items-center rounded-none outline-none shrink-0 ${pro ? "is-pro" : plus ? "is-plus" : ""}`}>
-        <span className="relative block w-8 h-8">
+        <span className="relative block w-10 h-10">
           {frame ? <span aria-hidden="true" className="absolute -inset-[3px] rounded-none" style={{ background: frame }} /> : <span className="avatar-ring" aria-hidden="true" />}
-          <span className="avatar-sq relative block w-8 h-8 overflow-hidden border border-[var(--text-primary)] bg-[var(--surface-secondary)]">
+          <span className="avatar-sq relative block w-10 h-10 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
-            <img src={avatarUri} alt="Your avatar" className="w-full h-full" width={64} height={64} />
+            <img src={avatarUri} alt="Your avatar" className="w-full h-full" width={80} height={80} />
             <span className="avatar-sheen" aria-hidden="true" />
           </span>
           {(pro || plus) && <ProCrown metal={pro ? "gold" : "silver"} />}

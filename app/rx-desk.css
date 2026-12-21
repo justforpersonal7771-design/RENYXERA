@@ -991,3 +991,36 @@ html.dark:not([data-look]) .desk-tile:hover b { color: #4af5bf; }
 html.dark:not([data-look]) .desk-tile:hover small, html.dark:not([data-look]) .desk-tile:hover span:last-child { color: #e8f1ea; }
 html.dark:not([data-look]) .ld-mq { background: #12281e; color: #e8f1ea; }
 html.dark:not([data-look]) .ld-chip::after { background: #12281e; }
+/* Dark mode is one family: deep forest green. No blue-black pages, brown or violet tints anywhere. */
+html.dark:not([data-look]), html.dark:not([data-look]) body {
+  --background: #08110d; --surface: #0f1c16; --surface-secondary: #14251d; --surface-elevated: #183027;
+  --border: rgba(232, 241, 234, .16); --border-subtle: rgba(232, 241, 234, .09); --border-strong: rgba(232, 241, 234, .32);
+  --tint-mint: #163226;  --tint-mint-ink: #8fdcaa;
+  --tint-sky: #123029;   --tint-sky-ink: #86e0c8;
+  --tint-rose: #1a3225;  --tint-rose-ink: #a8e6bf;
+  --tint-lilac: #14301f; --tint-lilac-ink: #9fe6b4;
+  --tint-peach: #19321f; --tint-peach-ink: #b4e69c;
+  --tint-butter: #1c3a26; --tint-butter-ink: #c4ecaa;
+  --tint-peri: #15332c;  --tint-peri-ink: #8ee8d0;
+  --nb-desk: #0c1812; --nb-paper: #12241b; --nb-line: #24402f; --nb-margin: #2f6b4e;
+}
+html.dark:not([data-look]) body { background: #08110d; }
+
+/* Avatars as die-cut stickers (22 Dec 2026): no rainbow ring, no glow. A solid tile in the tier colour, a 2px ink edge and a hard offset shadow (neo-brutalist sticker look). */
+html:not([data-look]) .hero-avatar-ring { display: none !important; }
+html:not([data-look]) .hero-avatar { --tile: #4af5bf; --edge: #0e1a14; --pop: #04170f; }
+html:not([data-look]) .hero-avatar.tier-plus, html:not([data-look]) .avatar-fx.is-plus { --tile: #dfe5e2; }
+html:not([data-look]) .hero-avatar.tier-pro, html:not([data-look]) .avatar-fx.is-pro { --tile: #fcd34d; }
+html:not([data-look]) .hero-avatar > span.blur-2xl { display: none !important; }
+html:not([data-look]) .hero-avatar > div { background: var(--tile) !important; border: 3px solid var(--edge) !important; box-shadow: 5px 5px 0 var(--pop) !important; border-radius: 0 !important; backdrop-filter: none !important; transform: rotate(-3deg); transition: transform .3s cubic-bezier(.23, 1, .32, 1), box-shadow .3s cubic-bezier(.23, 1, .32, 1); }
+html:not([data-look]) .hero-avatar::before { content: ""; position: absolute; z-index: 3; top: -9px; left: 50%; width: 36px; height: 14px; margin-left: -18px; background: rgba(240, 238, 227, .92); border: 1px solid var(--edge); transform: rotate(5deg); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { html:not([data-look]) .hero-avatar:hover > div { transform: rotate(0) translate(-2px, -2px); box-shadow: 7px 7px 0 var(--pop) !important; } }
+html.dark:not([data-look]) .hero-avatar { --edge: #e8f1ea; --pop: #4af5bf; }
+html:not([data-look]) .hero-avatar.group\/av > div { scale: 1 !important; }
+/* the small sticker in the top bar */
+html:not([data-look]) .avatar-fx { --tile: #4af5bf; --edge: #0e1a14; --pop: #0e1a14; }
+html.dark:not([data-look]) .avatar-fx { --edge: #e8f1ea; --pop: #4af5bf; }
+html:not([data-look]) .avatar-fx .avatar-sq { background: var(--tile) !important; border: 2px solid var(--edge) !important; box-shadow: 3px 3px 0 var(--pop); }
+@media (hover: hover) and (pointer: fine) { html:not([data-look]) .avatar-fx:hover .avatar-sq, html:not([data-look]) .avatar-fx:focus-visible .avatar-sq { transform: rotate(-4deg) translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pop); } }
+/* profile card: the name stays paper-white on the forest panel (the old shine gradient left it dark) */
+html:not([data-look]) .shine-text { background: none !important; -webkit-text-fill-color: #f0eee3; color: #f0eee3; animation: none !important; }

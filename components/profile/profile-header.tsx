@@ -41,14 +41,14 @@ export function ProfileHeader({
         <div className="h-full w-full overflow-hidden rounded-none bg-white/15">{/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}<img src={avatarUri} alt="Your avatar" className="h-full w-full" width={36} height={36} /></div>
       </div>
       <h1 className="min-w-0 truncate text-base font-extrabold">{name}</h1>
-      <span className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-black tracking-normal ${paidTier === "pro" ? "bg-gradient-to-b from-amber-200 to-amber-400 text-amber-950 shadow" : paidTier === "plus" ? "bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 shadow" : "bg-white/20 backdrop-blur"}`}>{paidTier ? <Crown className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />} <span className="uppercase">{paidTier ?? "free"}</span></span>
+      <span className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-black tracking-normal ${paidTier === "pro" ? "bg-gradient-to-b from-amber-200 to-amber-400 text-amber-950 shadow" : paidTier === "plus" ? "bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 shadow" : "bg-[#04170f] text-[#4af5bf] border border-[#4af5bf]"}`}>{paidTier ? <Crown className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />} <span className="uppercase">{paidTier ?? "free"}</span></span>
       <span className="hidden truncate text-xs font-semibold text-white/85 sm:inline">{daysLeft != null && daysLeft >= 0 ? `GATE ${targetYear} · ${daysLeft} days left` : `GATE ${targetYear}`}</span>
       <span className="flex-1" />
       <span className="hidden shrink-0 items-center gap-2 sm:flex" title="Profile complete">
-        <svg width="28" height="28" viewBox="0 0 56 56" className="-rotate-90" aria-hidden="true"><circle cx="28" cy="28" r={R} fill="none" stroke="var(--surface)" strokeWidth="6" /><circle cx="28" cy="28" r={R} fill="none" stroke="var(--tint-lilac-ink)" strokeWidth="6" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - completeness / 100)} /></svg>
+        <svg width="28" height="28" viewBox="0 0 56 56" className="-rotate-90" aria-hidden="true"><circle cx="28" cy="28" r={R} fill="none" stroke="rgba(240,238,227,.28)" strokeWidth="6" /><circle cx="28" cy="28" r={R} fill="none" stroke="#4af5bf" strokeWidth="6" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - completeness / 100)} /></svg>
         <span className="text-xs font-bold leading-tight"><span className="font-num text-sm font-extrabold">{completeness}%</span> complete</span>
       </span>
-      <button type="button" onClick={flip} aria-label="Show the full profile card" title="Show the full card" className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-lg bg-white/15 hover:bg-white/25"><ChevronsDown className="h-4 w-4" /></button>
+      <button type="button" onClick={flip} aria-label="Show the full profile card" title="Show the full card" className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-none bg-[#f0eee3] text-[#0e1a14] border-2 border-[#0e1a14] hover:bg-[#4af5bf]"><ChevronsDown className="h-4 w-4" /></button>
       <button type="button" onClick={onSignOut} disabled={signingOut} aria-label="Sign out" className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-lg bg-white/15 hover:bg-white/25 disabled:opacity-50">{signingOut ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogOut className="h-4 w-4" />}</button>
     </header>
   );
@@ -76,7 +76,7 @@ export function ProfileHeader({
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
             <h1 className="shine-text min-w-0 max-sm:basis-full max-sm:line-clamp-2 max-sm:break-words text-xl sm:text-3xl xl:text-[2.1rem] font-extrabold tracking-tight leading-tight sm:truncate">{name}</h1>
-            <span className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-black tracking-normal ${paidTier === "pro" ? "bg-gradient-to-b from-amber-200 to-amber-400 text-amber-950 shadow" : paidTier === "plus" ? "bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 shadow" : "bg-white/20 backdrop-blur"}`}>
+            <span className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-black tracking-normal ${paidTier === "pro" ? "bg-gradient-to-b from-amber-200 to-amber-400 text-amber-950 shadow" : paidTier === "plus" ? "bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 shadow" : "bg-[#04170f] text-[#4af5bf] border border-[#4af5bf]"}`}>
               {paidTier ? <Crown className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />} <span className="uppercase">{paidTier ?? "free"}</span>
             </span>
           </div>
@@ -113,8 +113,8 @@ export function ProfileHeader({
         {/* Profile completeness */}
         <div className="hidden md:flex items-center gap-2.5 shrink-0" title="Fill in your details to personalise your plan">
           <svg width="56" height="56" viewBox="0 0 56 56" className="-rotate-90" aria-hidden="true">
-            <circle cx="28" cy="28" r={R} fill="none" stroke="var(--border)" strokeWidth="5" />
-            <motion.circle cx="28" cy="28" r={R} fill="none" stroke="var(--tint-lilac-ink)" strokeWidth="5" strokeLinecap="round" strokeDasharray={C}
+            <circle cx="28" cy="28" r={R} fill="none" stroke="rgba(240,238,227,.28)" strokeWidth="5" />
+            <motion.circle cx="28" cy="28" r={R} fill="none" stroke="#4af5bf" strokeWidth="5" strokeLinecap="round" strokeDasharray={C}
               initial={{ strokeDashoffset: C }} animate={{ strokeDashoffset: C * (1 - completeness / 100) }} transition={{ duration: 1, ease: "easeOut" }} />
           </svg>
           <div className="leading-tight">
@@ -124,7 +124,7 @@ export function ProfileHeader({
         </div>
 
         <div className="flex shrink-0 flex-col gap-2 self-start sm:flex-row sm:self-center">
-        <button type="button" onClick={flip} aria-label="Shrink the profile card to one line" title="Shrink to one line" className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-xl bg-white/15 hover:bg-white/25"><ChevronsUp className="h-4 w-4" /></button>
+        <button type="button" onClick={flip} aria-label="Shrink the profile card to one line" title="Shrink to one line" className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-none bg-[#f0eee3] text-[#0e1a14] border-2 border-[#0e1a14] hover:bg-[#4af5bf]"><ChevronsUp className="h-4 w-4" /></button>
         <motion.button whileTap={{ scale: 0.95 }} onClick={onSignOut} disabled={signingOut} aria-label="Sign out"
           className="group/so shrink-0 inline-flex h-9 items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 border border-white/15 backdrop-blur transition-colors disabled:opacity-50 cursor-pointer">
           {signingOut ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <LogOut className="w-3.5 h-3.5 transition-transform group-hover/so:translate-x-0.5" />}
