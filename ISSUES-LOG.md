@@ -876,3 +876,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** five generations of `.folder-wrap` CSS in globals.css (cut-out corners, dashed stitch, tinted wrapper) still applied to the classic look; the stitch box covered the active label.
 - **Fix:** classic-look overrides at the end of `app/rx-desk.css`: flat framed tab strip, forest active tab with white text, stitch/corners/wrapper removed. Verified desktop light and dark.
 - **Code:** app/rx-desk.css.
+
+## L-158 · 21 Dec 2026 · Downloads lock panel: gold gradient, crown, purple-black button
+- **Cause:** tier-gate lock card used the `plan-gold`/`plan-silver` gradient classes, a crown image and a gold wash over the page.
+- **Fix:** flat paper card, forest top bar, mono kicker, ink-bordered button, no crown, no gradient wash. Verified desktop light.
+- **Code:** components/billing/tier-gate.tsx.

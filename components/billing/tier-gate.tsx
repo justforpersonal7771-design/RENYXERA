@@ -27,14 +27,13 @@ export function TierGate({ tier, feature, perk, children, className = "" }: { ti
     <div className="relative overflow-hidden rounded-none max-h-[420px]">
       {/* Show only a short preview of what is locked, not the whole section (it can be several screens long). */}
       <div aria-hidden="true" inert className={`max-h-[420px] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] select-none pointer-events-none blur-[6px] opacity-45 saturate-50 ${className}`}>{children}</div>
-      <div className={`absolute inset-0 flex items-start justify-center p-4 pt-8 bg-gradient-to-b from-transparent ${gold ? "via-amber-50/30 to-amber-100/50 dark:via-amber-950/20 dark:to-amber-950/40" : "via-slate-50/30 to-slate-200/50 dark:via-slate-900/20 dark:to-slate-900/40"}`}>
-        <div className={`plan-card sticky top-4 w-full max-w-sm rounded-none border-2 border-[var(--text-primary)] shadow-[4px_4px_0_var(--text-primary)] p-5 text-center ${gold ? "plan-gold" : "plan-silver"}`}>
-          <div className="mx-auto mb-2 flex items-center justify-center"><ProCrown metal={gold ? "gold" : "silver"} className="is-inline" /></div>
-          <p className="plan-kicker text-xs font-black tracking-normal">{gold ? "Topper · Gold" : "Rank · Silver"}</p>
+      <div className={`absolute inset-0 flex items-start justify-center p-4 pt-8 bg-gradient-to-b from-transparent`}>
+        <div className={`sticky top-4 w-full max-w-sm rounded-none border-2 border-[var(--text-primary)] border-t-[6px] border-t-[#0f6b4a] bg-[var(--surface)] shadow-[4px_4px_0_var(--text-primary)] p-5 text-center`}>
+                    <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0f6b4a] dark:text-[#4af5bf]">{gold ? "Topper · Gold" : "Rank · Silver"}</p>
           <h3 className="mt-1 text-base font-extrabold text-[var(--text-primary)] inline-flex items-center gap-1.5"><Lock className="w-4 h-4" /> {feature}</h3>
           <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">{perk}</p>
-          <button type="button" onClick={() => openUpgrade(`${feature} is a ${gold ? "Topper" : "Rank"} feature`)} className={`mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-none px-5 font-mono text-[12px] uppercase tracking-[0.1em] font-extrabold ${gold ? "plan-cta plan-gold" : "plan-cta plan-silver"}`}>
-            Unlock with {gold ? "Topper" : "Rank"}{price ? ` — ${price}/month` : ""}
+          <button type="button" onClick={() => openUpgrade(`${feature} is a ${gold ? "Topper" : "Rank"} feature`)} className={`mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-none px-5 border-2 border-[var(--text-primary)] bg-[#0f6b4a] font-mono text-[12px] uppercase tracking-[0.1em] font-extrabold text-white shadow-[3px_3px_0_var(--text-primary)]`}>
+            Unlock with {gold ? "Topper" : "Rank"}{price ? ` · ${price}/month` : ""}
           </button>
         </div>
       </div>
@@ -64,7 +63,7 @@ export function PaidScreen({ feature, perk, children }: { feature: string; perk:
               { t: "pro" as const, plan: pro, lines: ["Everything in Rank", "Mock analytics, topic ladders, difficulty", "150 AI requests a day · offline downloads"] }].map(({ t, plan, lines }) => (
               <div key={t} className={`plan-card rounded-none border-2 border-[var(--text-primary)] p-4 ${t === "pro" ? "plan-gold" : "plan-silver"}`}>
                 <div className="flex items-center justify-between">
-                  <p className="plan-kicker text-xs font-black tracking-normal">{t === "pro" ? "Topper · Gold" : "Rank · Silver"}</p>
+                  <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0f6b4a] dark:text-[#4af5bf]">{t === "pro" ? "Topper · Gold" : "Rank · Silver"}</p>
                   <ProCrown metal={t === "pro" ? "gold" : "silver"} className="is-inline !w-8 !h-6" />
                 </div>
                 <p className="plan-price mt-1 text-xl font-extrabold">{plan?.pricePaise != null ? `${formatPrice(plan.pricePaise)}/month` : "Coming soon"}</p>
