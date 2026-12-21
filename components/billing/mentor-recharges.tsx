@@ -60,11 +60,11 @@ export function MentorRecharges(_props: { compact?: boolean }) {
   };
 
   return (
-    <section aria-labelledby="recharge-h" className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5">
+    <section aria-labelledby="recharge-h" className="border-2 border-[var(--text-primary)] bg-[var(--surface)] p-5 shadow-[5px_5px_0_var(--text-primary)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="recharge-h" className="inline-flex items-center gap-2 text-lg font-extrabold text-[var(--text-primary)]"><Zap className="h-4 w-4 text-amber-500" aria-hidden /> AI Mentor recharges</h2>
-        {live ? (balance != null && balance > 0 ? <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-black text-emerald-700 dark:text-emerald-300">You have {formatTokens(balance)} tokens</span> : null)
-          : <span className="rounded-full bg-[var(--tint-butter)] px-2.5 py-0.5 text-[11px] font-black text-[var(--tint-butter-ink)]">Coming soon</span>}
+        <h2 id="recharge-h" className="inline-flex items-center gap-2 font-mono text-[13px] font-extrabold uppercase tracking-[0.14em] text-[var(--text-primary)]"><Zap className="h-4 w-4 text-[var(--rx-acc,#0f6b4a)]" aria-hidden /> AI Mentor recharges</h2>
+        {live ? (balance != null && balance > 0 ? <span className="rounded-none bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-black text-emerald-700 dark:text-emerald-300">You have {formatTokens(balance)} tokens</span> : null)
+          : <span className="rounded-none bg-[var(--tint-butter)] px-2.5 py-0.5 text-[11px] font-black text-[var(--tint-butter-ink)]">Coming soon</span>}
       </div>
       <p className="mt-1 text-sm text-[var(--text-secondary)]">Ran out of Mentor messages for today? A recharge adds more, used after your daily allowance. It lasts {TOPUP_EXPIRY_DAYS} days and works on any plan, Free included. A recharge never unlocks Topper features.</p>
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -73,8 +73,8 @@ export function MentorRecharges(_props: { compact?: boolean }) {
           const done = noted.includes(p.id);
           const open = confirm === p.id;
           return (
-            <div key={p.id} className={`relative flex flex-col rounded-2xl border p-4 ${p.tag ? "border-amber-400/60 bg-amber-500/5" : "border-[var(--border)]"}`}>
-              {p.tag && <span className="absolute -top-2.5 left-4 rounded-full bg-[var(--tint-butter)] px-2 py-0.5 text-[10px] font-black text-[var(--tint-butter-ink)]">{p.tag}</span>}
+            <div key={p.id} className={`relative flex flex-col border-2 p-4 ${p.tag ? "border-[var(--text-primary)] bg-[var(--tint-butter)]" : "border-[var(--border-strong,var(--text-primary))]"}`}>
+              {p.tag && <span className="absolute -top-2.5 left-4 rounded-none bg-[var(--tint-butter)] px-2 py-0.5 text-[10px] font-black text-[var(--tint-butter-ink)]">{p.tag}</span>}
               <p className="text-sm font-black text-[var(--text-muted)]">{p.name}</p>
               <p className="mt-1 text-2xl font-extrabold text-[var(--text-primary)]">{formatPrice(p.pricePaise)}</p>
               <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">{formatTokens(p.tokens)} tokens</p>
@@ -94,10 +94,10 @@ export function MentorRecharges(_props: { compact?: boolean }) {
                     </button>
                   </div>
                 ) : (
-                  <button type="button" onClick={() => { setAgreed(false); setConfirm(p.id); track("upgrade_clicked", null, `mentor_pack_${p.id}`); }} className="inline-flex h-9 items-center justify-center rounded-xl border border-[var(--border)] text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">Buy {p.name}</button>
+                  <button type="button" onClick={() => { setAgreed(false); setConfirm(p.id); track("upgrade_clicked", null, `mentor_pack_${p.id}`); }} className="inline-flex h-9 items-center justify-center rounded-none border-2 border-[var(--text-primary)] text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">Buy {p.name}</button>
                 )
               ) : (
-                <button type="button" onClick={() => notify(p.id)} disabled={done} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] disabled:opacity-70 cursor-pointer">
+                <button type="button" onClick={() => notify(p.id)} disabled={done} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-none border-2 border-[var(--text-primary)] text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] disabled:opacity-70 cursor-pointer">
                   {done ? <><Check className="h-4 w-4 text-emerald-500" /> We&apos;ll tell you</> : "Notify me"}
                 </button>
               )}

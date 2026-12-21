@@ -1036,3 +1036,18 @@ html:not([data-look]) .avatar-fx::after { content: ""; position: absolute; right
 @media (hover: hover) and (pointer: fine) { html:not([data-look]) .avatar-fx:hover .avatar-sq, html:not([data-look]) .avatar-fx:focus-visible .avatar-sq { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--pop); } }
 /* profile card: the name stays paper-white on the forest panel (the old shine gradient left it dark) */
 html:not([data-look]) .shine-text { background: none !important; -webkit-text-fill-color: #f0eee3; color: #f0eee3; animation: none !important; }
+
+/* Plans window and plan cards (22 Dec 2026): poster window, short feature lists with "View all", square close */
+html:not([data-look]) [role="dialog"] button.plan-x.plan-x.plan-x.plan-x { border-radius: 0 !important; border: 2px solid var(--text-primary) !important; background: var(--surface) !important; color: var(--text-primary) !important; box-shadow: 3px 3px 0 var(--text-primary) !important; transition: transform .15s, box-shadow .15s; }
+html:not([data-look]) [role="dialog"] button.plan-x.plan-x.plan-x.plan-x:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--text-primary) !important; }
+html:not([data-look]) .rx-more.rx-more.rx-more { font-family: var(--font-mono), ui-monospace, monospace; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--text-primary); background: transparent; border: 0; border-bottom: 2px solid currentColor; padding: 2px 0; border-radius: 0; box-shadow: none; }
+html:not([data-look]) .rx-more:hover { color: var(--rx-acc, #0f6b4a); }
+html:not([data-look]) .rx-plan.is-top .rx-more { color: #4af5bf; }
+html:not([data-look]) .plan-modal .rx-plan { box-shadow: 5px 5px 0 var(--text-primary); }
+html:not([data-look]) .plan-modal .plan-kicker { color: var(--background) !important; letter-spacing: .12em; }
+html:not([data-look]) [role="dialog"] .rx-plan.is-top button.btn-main.btn-main.btn-main { background: #4af5bf !important; color: #0e1a14 !important; border: 2px solid #4af5bf !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #0e1a14 !important; }
+html:not([data-look]) [role="dialog"] .plan-modal button.rounded-none.rounded-none { border-radius: 0 !important; }
+html:not([data-look]) :is(#exam-root, [role="dialog"]) .rx-plan.is-top button.btn-main.btn-main.btn-main.btn-main { background: #4af5bf !important; color: #0e1a14 !important; border: 2px solid #4af5bf !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #04170f !important; }
+html:not([data-look]) :is(#exam-root, [role="dialog"]) .rx-plan:not(.is-top) button.btn-main.btn-main.btn-main.btn-main { border-radius: 0 !important; box-shadow: 4px 4px 0 var(--text-primary) !important; }
+html:not([data-look]) :is(#exam-root, [role="dialog"]) button[class*="rounded-none"][class*="border-2"][class*="rounded-none"] { border-radius: 0 !important; background: var(--surface); color: var(--text-primary); box-shadow: 3px 3px 0 var(--text-primary) !important; }
+html:not([data-look]) :is(#exam-root, [role="dialog"]) button[class*="rounded-none"][class*="border-2"]:hover { background: #4af5bf; color: #0e1a14; }

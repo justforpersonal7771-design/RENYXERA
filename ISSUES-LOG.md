@@ -939,3 +939,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** blue-black page, brown-black header and green panels mixed in dark.
 - **Fix:** all dark surface and border tokens, tints and the old blue-black hexes in globals.css moved to deep greens; theme-color and manifest colours updated. Checked dark Study and Plans.
 - **Code:** app/rx-desk.css, app/globals.css, app/layout.tsx, public/manifest.json.
+
+## L-169 · 22 Dec 2026 · Plans window redesign (in progress, not pushed)
+- **Cause:** plan cards listed every feature, so the buy button sat far down; the Plans window was a rounded gold-gradient sheet with a round purple close button, a pale kicker and rounded recharge cards.
+- **Done:** feature lists show the best 3 to 5 first with a "View all N features" toggle per card, then the buy button; window is now a poster sheet (2px ink edge, offset shadow, forest top bar, mono title, square close); modal heading compacted; recharge section squared. Checked light and dark.
+- **Still wrong (seen in the last screenshot):** the "Get Topper" button on the dark card shows as plain text (no mint fill) and the recharge Buy buttons are still rounded pills; the CSS rules added at the end of app/rx-desk.css did not take effect, probably the dialog selector. Next: inspect the computed style, fix, then build, smoke, push.
+- **Code:** components/billing/plans-content.tsx, upgrade-modal.tsx, mentor-recharges.tsx, app/rx-desk.css.
