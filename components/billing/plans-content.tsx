@@ -201,7 +201,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
               <p className="text-xs text-[var(--text-muted)]">{tier === "pro" ? "Everything in Rank, and:" : "Everything in Start, and:"}</p>
               <FeatureList limit={inModal ? 4 : 5} className="mt-5 mb-5 flex-1" items={TIER_FEATURES[tier].map((f) => ({ key: f.title, node: <><Check className="w-4 h-4 mt-0.5 shrink-0 text-[#0f6b4a] dark:text-[#4af5bf]" /><span><b className="text-[var(--text-primary)]">{f.title}</b><span className="block text-[var(--text-secondary)] text-xs">{f.body}</span></span></> }))} />
               <button type="button" onClick={() => upgrade(plan.id)} disabled={!!busy || done || have}
-                className="btn-main mt-auto w-full rounded-none font-bold disabled:opacity-60 inline-flex items-center justify-center gap-2">
+                className={`rx-cta ${tier === "pro" ? "rx-cta-top" : ""} mt-auto w-full font-bold disabled:opacity-60 inline-flex items-center justify-center gap-2`}>
                 {busy === plan.id && <Loader2 className="w-4 h-4 animate-spin" />}
                 {current ? "Your plan" : have ? "Included in Topper" : done ? "We'll notify you" : upgrading && payments ? `Upgrade to Topper · ${formatPrice(plan.pricePaise! - credit)}` : payments && plan.pricePaise != null ? `Get ${tier === "pro" ? "Topper" : "Rank"}` : `Notify me when ${tier === "pro" ? "Topper" : "Rank"} opens`}
               </button>

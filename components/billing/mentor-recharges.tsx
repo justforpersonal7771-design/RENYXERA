@@ -94,10 +94,10 @@ export function MentorRecharges(_props: { compact?: boolean }) {
                     </button>
                   </div>
                 ) : (
-                  <button type="button" onClick={() => { setAgreed(false); setConfirm(p.id); track("upgrade_clicked", null, `mentor_pack_${p.id}`); }} className="inline-flex h-9 items-center justify-center rounded-none border-2 border-[var(--text-primary)] text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">Buy {p.name}</button>
+                  <button type="button" onClick={() => { setAgreed(false); setConfirm(p.id); track("upgrade_clicked", null, `mentor_pack_${p.id}`); }} className="inline-flex h-9 items-center justify-center rc-buy rounded-none border-2 border-[var(--text-primary)] text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] cursor-pointer">Buy {p.name}</button>
                 )
               ) : (
-                <button type="button" onClick={() => notify(p.id)} disabled={done} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-none border-2 border-[var(--text-primary)] text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] disabled:opacity-70 cursor-pointer">
+                <button type="button" onClick={() => notify(p.id)} disabled={done} className="inline-flex h-9 items-center justify-center gap-1.5 rc-buy rounded-none border-2 border-[var(--text-primary)] text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)] disabled:opacity-70 cursor-pointer">
                   {done ? <><Check className="h-4 w-4 text-emerald-500" /> We&apos;ll tell you</> : "Notify me"}
                 </button>
               )}

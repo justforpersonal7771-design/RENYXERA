@@ -842,4 +842,4 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Mentor logo: dark tile removed, leaves only, everywhere (L-165).
 - [x] Avatars as stickers, bigger navbar avatar, profile card name/ring/buttons (L-166). Open: check mobile + paid tiers.
 - [x] Avatar plates + Mentor logo border (L-167); dark mode one green family (L-168). Open: mobile + paid tiers for avatars.
-- [ ] Plans window: finish the Get Topper button fill and the rounded recharge buy buttons (L-169), then build, smoke, push. Also: avatars on mobile and with paid tiers.
+- [x] Plans window: short feature lists, poster window, square buy buttons (L-169). Open: avatars on mobile + paid tiers.
