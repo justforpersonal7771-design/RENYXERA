@@ -1061,3 +1061,9 @@ html.dark:not([data-look]) body :is(#exam-root, [role="dialog"], main, body) but
 html:not([data-look]) body :is(#exam-root, [role="dialog"], main, body) button.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta-top { background: #4af5bf !important; color: #0e1a14 !important; border-color: #4af5bf !important; box-shadow: 4px 4px 0 #04170f !important; }
 html:not([data-look]) body :is(#exam-root, [role="dialog"], main, body) button.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0f6b4a !important; }
 html:not([data-look]) body :is(#exam-root, [role="dialog"], main, body) button.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta.rx-cta-top:hover:not(:disabled) { box-shadow: 6px 6px 0 #04170f !important; }
+
+/* Profile hero sub-lines: paper-coloured on the forest card (L-170) */
+html:not([data-look]) body main .ph-sub.ph-sub.ph-sub.ph-sub, html:not([data-look]) body main .ph-sub.ph-sub.ph-sub.ph-sub span { color: #f0eee3 !important; }
+
+/* Plans: a shorter headline so the plans show above the fold on desktop (L-171) */
+html:not([data-look]) .plans-hd .ed-title { font-size: clamp(34px, 4.4vw, 64px); }

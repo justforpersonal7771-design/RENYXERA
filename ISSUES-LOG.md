@@ -945,3 +945,14 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Done:** feature lists show the best 3 to 5 first with a "View all N features" toggle per card, then the buy button; window is now a poster sheet (2px ink edge, offset shadow, forest top bar, mono title, square close); modal heading compacted; recharge section squared. Checked light and dark.
 - **Fixed after:** the generic ink and pill button rules out-ranked the buy-button styles, so the plan buy buttons now have their own class (rx-cta, mint on Topper) and the recharge Buy buttons their own (rc-buy), both square with an offset shadow; checked light and dark in the Plans window.
 - **Code:** components/billing/plans-content.tsx, upgrade-modal.tsx, mentor-recharges.tsx, app/rx-desk.css.
+
+## L-170 · 23 Dec 2026 · Profile card sub-lines unreadable on mobile
+- **Cause:** a global rule that recolours white text inside gradient cards turned the username, "GATE 2027, N days left", branch and "Profile complete" lines dark green on the forest card (found in the 390px mobile check).
+- **Fix:** those lines now have their own class (ph-sub) with a high-specificity paper colour. Checked mobile light and dark; avatar plate, tier tag and brackets look right at 390px.
+- **Not verified:** Rank/Topper foil mats with a real paid account.
+- **Code:** components/profile/profile-header.tsx, app/rx-desk.css.
+
+## L-171 · 23 Dec 2026 · Plans page first impression
+- **Cause:** the free Start card came first and the cards wiped in one by one while scrolling, so visitors saw a long free list, a huge headline and blank space before any paid plan.
+- **Fix:** Rank and Topper now lead (two columns); Start is a slim strip at the end with a "View all features" toggle; the pinned wipe-in is off; the Plans headline is smaller and the intro line is hidden on mobile so the first plan shows on screen at 390px and 1440px. Checked light and dark.
+- **Code:** components/billing/plans-content.tsx, app/(dashboard)/plans/page.tsx, app/rx-desk.css.

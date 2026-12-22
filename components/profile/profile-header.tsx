@@ -42,7 +42,7 @@ export function ProfileHeader({
       </div>
       <h1 className="min-w-0 truncate text-base font-extrabold">{name}</h1>
       <span className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-black tracking-normal ${paidTier === "pro" ? "bg-gradient-to-b from-amber-200 to-amber-400 text-amber-950 shadow" : paidTier === "plus" ? "bg-gradient-to-b from-slate-100 to-slate-300 text-slate-900 shadow" : "bg-[#04170f] text-[#4af5bf] border border-[#4af5bf]"}`}>{paidTier ? <Crown className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />} <span className="uppercase">{paidTier ?? "free"}</span></span>
-      <span className="hidden truncate text-xs font-semibold text-white/85 sm:inline">{daysLeft != null && daysLeft >= 0 ? `GATE ${targetYear} · ${daysLeft} days left` : `GATE ${targetYear}`}</span>
+      <span className="ph-sub hidden truncate text-xs font-semibold text-white/85 sm:inline">{daysLeft != null && daysLeft >= 0 ? `GATE ${targetYear} · ${daysLeft} days left` : `GATE ${targetYear}`}</span>
       <span className="flex-1" />
       <span className="hidden shrink-0 items-center gap-2 sm:flex" title="Profile complete">
         <svg width="28" height="28" viewBox="0 0 56 56" className="-rotate-90" aria-hidden="true"><circle cx="28" cy="28" r={R} fill="none" stroke="rgba(240,238,227,.28)" strokeWidth="6" /><circle cx="28" cy="28" r={R} fill="none" stroke="#4af5bf" strokeWidth="6" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - completeness / 100)} /></svg>
@@ -81,9 +81,9 @@ export function ProfileHeader({
             </span>
           </div>
           {/* On small screens the identity block below is hidden — keep the handle here. */}
-          {username && <p className="lg:hidden text-xs font-semibold text-white/80 truncate">@{username}</p>}
-          <p className="sm:hidden mt-1 text-xs font-semibold text-white/90">{daysLeft != null && daysLeft >= 0 ? `GATE ${targetYear}, ${daysLeft} days left` : `GATE ${targetYear}`}<span className="block truncate text-white/75">{branchLabel}</span></p>
-          {bio && <p className="hidden md:block mt-0.5 text-[13px] text-white/80 truncate italic">&ldquo;{bio}&rdquo;</p>}
+          {username && <p className="ph-sub lg:hidden text-xs font-semibold text-white/80 truncate">@{username}</p>}
+          <p className="ph-sub sm:hidden mt-1 text-xs font-semibold text-white/90">{daysLeft != null && daysLeft >= 0 ? `GATE ${targetYear}, ${daysLeft} days left` : `GATE ${targetYear}`}<span className="block truncate ph-sub text-white/75">{branchLabel}</span></p>
+          {bio && <p className="ph-sub hidden md:block mt-0.5 text-[13px] text-white/80 truncate italic">&ldquo;{bio}&rdquo;</p>}
           <div className="hidden sm:flex mt-2.5 gap-1.5 overflow-hidden flex-wrap max-h-[26px]">
             {chips.map((c, i) => (
               <motion.span key={c.text} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.06 }} whileHover={{ y: -2 }}
@@ -133,7 +133,7 @@ export function ProfileHeader({
         </div>
       </div>
       <div className="relative mt-3 md:hidden" title="Fill in your details to personalise your plan">
-        <div className="flex items-center justify-between text-[11px] font-bold text-white/85"><span>Profile complete</span><span className="font-num">{completeness}%</span></div>
+        <div className="ph-sub flex items-center justify-between text-[11px] font-bold text-white/85"><span>Profile complete</span><span className="font-num">{completeness}%</span></div>
         <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/20"><div className="h-full rounded-full bg-white" style={{ width: `${completeness}%` }} /></div>
       </div>
     </motion.header>

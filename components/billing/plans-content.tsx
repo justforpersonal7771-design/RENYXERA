@@ -142,7 +142,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
       <header className="text-center max-w-3xl mx-auto">
         <span className={`hidden items-center gap-1.5 px-3 py-1 rounded-none bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs font-bold tracking-normal`}><Crown className="w-3.5 h-3.5" /> Plans</span>
         <h1 className={`mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]${inModal ? "" : " sr-only"}`}>Prepare smarter with <span>Rank</span> <span className="text-[var(--text-primary)]">&amp;</span> <span>Topper</span></h1>
-        <p className="mx-auto mt-3 max-w-2xl text-balance text-[var(--text-secondary)]">More AI help every day, deeper analytics, offline papers and a premium look. Pick a plan and get more out of every study hour.</p>
+        <p className="mx-auto mt-3 hidden max-w-2xl text-balance sm:block text-[var(--text-secondary)]">More AI help every day, deeper analytics, offline papers and a premium look. Pick a plan and get more out of every study hour.</p>
         <PromoVideo className="mx-auto mt-6 max-w-2xl" />
         {ent.paid && <p className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-none bg-emerald-500/10 px-4 py-2 text-sm font-bold text-emerald-700 dark:text-emerald-300"><Check className="w-4 h-4" /> You&apos;re on {ent.tier === "pro" ? "Topper" : "Rank"}{ent.validUntil ? ` until ${new Date(ent.validUntil).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}` : ""}</p>}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -163,12 +163,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
         </div>
       </header>
 
-      <PinnedPlans enabled={!inModal} className="grid grid-cols-1 items-stretch gap-4 pt-4 lg:grid-cols-3">
-        <section className="rx-plan">
-          <p className="rx-plan-tag text-[var(--text-muted)]">Start · free forever</p>
-          <p className="rx-price mt-3 text-[var(--text-primary)]">₹0</p>
-          <FeatureList limit={inModal ? 3 : 4} className="mt-6" items={FREE_FOREVER.map((f) => ({ key: f, node: <><Check className="w-4 h-4 mt-0.5 text-emerald-500 shrink-0" /><span className="text-[var(--text-secondary)]">{f}</span></> }))} />
-        </section>
+      <PinnedPlans enabled={false} className="grid grid-cols-1 items-stretch gap-4 pt-4 lg:grid-cols-2">
         {(["plus", "pro"] as const).map((tier, i) => {
           const plan = pickPlan(tier);
           const look = LOOK[tier];
@@ -208,6 +203,13 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
             </motion.section>
           );
         })}
+        <section className="rx-plan rx-plan-free lg:col-span-2 max-lg:order-last">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <p className="rx-plan-tag text-[var(--text-muted)]">Start · free forever · ₹0</p>
+            <p className="text-xs text-[var(--text-muted)]">{ent.tier === "free" ? "Your current plan" : "Always free"}</p>
+          </div>
+          <FeatureList limit={0} className="mt-3" items={FREE_FOREVER.map((f) => ({ key: f, node: <><Check className="w-4 h-4 mt-0.5 text-emerald-500 shrink-0" /><span className="text-[var(--text-secondary)]">{f}</span></> }))} />
+        </section>
       </PinnedPlans>
 
       {period === "season" && <p className="text-center text-xs text-[var(--text-muted)]">Covers you until 31 March {seasonYear}, after results. The longer the runway, the lower the monthly cost.</p>}

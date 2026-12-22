@@ -842,4 +842,7 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Mentor logo: dark tile removed, leaves only, everywhere (L-165).
 - [x] Avatars as stickers, bigger navbar avatar, profile card name/ring/buttons (L-166). Open: check mobile + paid tiers.
 - [x] Avatar plates + Mentor logo border (L-167); dark mode one green family (L-168). Open: mobile + paid tiers for avatars.
-- [x] Plans window: short feature lists, poster window, square buy buttons (L-169). Open: avatars on mobile + paid tiers.
+- [x] Plans window: short feature lists, poster window, square buy buttons (L-169).
+- [x] Profile card sub-lines readable on mobile (L-170); avatar plate checked on mobile.
+- [x] Plans page restructured: paid plans first, Start as a slim strip, no wipe-in (L-171).
+- [ ] Avatar foil mats with a real Rank/Topper account; plans modal on mobile.
