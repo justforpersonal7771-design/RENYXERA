@@ -849,4 +849,5 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Analytics layout shift fixed: 0.259 to 0.038 mobile (L-172). Open: load time (LCP) on Home/Study/Analytics, split globals.css.
 - [x] Load-time check: CSS split not worth it; MathJax deferred on Analytics/leaderboard (L-173, committed, push with next batch).
 - [x] Study new tab gap, selected subject, reader scrollbar, dark card greens (L-174). Mobile checked light and dark (390px): New tab, reader, Mocks, AI desk.
+- [x] Exam edge cases: offline and reload resume fine; second tab now locked (L-175). Open: timer expiry auto-submit needs a manual run.
 - [ ] Avatar foil mats with a real Rank/Topper account; plans modal on mobile.

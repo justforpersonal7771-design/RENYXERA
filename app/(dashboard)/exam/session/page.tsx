@@ -23,6 +23,7 @@ import { ImagePrefetcher } from "@/lib/exam/image-prefetcher";
 import { useTheme } from "next-themes";
 import { SectionTabs } from "@/components/exam/section-tabs";
 import { motion, AnimatePresence } from "motion/react";
+import { useSingleExamTab } from "@/lib/exam/single-tab";
 import { QuestionMetaChips } from "@/components/exam/question-meta";
 import { LogoMarkFx } from "@/components/brand/wordmark";
 
@@ -76,6 +77,7 @@ export default function ExamSessionPage() {
     return () => clearInterval(t);
   }, [battleId]);
 
+  const tabLock = useSingleExamTab(sessionId, !!sessionStatus && sessionStatus !== "SUBMITTED");
   const pauseSession = useExamRuntimeStore((state) => state.pauseSession);
   const isMockSession = useExamRuntimeStore((state) => !!state.activeSession?.draftConfig?.config?.mockId);
   // Graded = counts as a real attempt (mock / official paper); everything else is practice.
@@ -210,6 +212,18 @@ export default function ExamSessionPage() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [sessionStatus, currentQId, nextQuestion, previousQuestion, saveResponse, clearResponseAction]);
+
+  if (tabLock.superseded) {
+    return (
+      <div className="flex h-dvh flex-col items-center justify-center p-8 bg-[var(--background)]">
+        <div className="max-w-md space-y-4 border-2 border-[var(--text-primary)] bg-[var(--surface)] p-8 text-center shadow-[6px_6px_0_var(--text-primary)]">
+          <h2 className="text-2xl font-bold text-[var(--text-primary)]">This test is open in another tab</h2>
+          <p className="text-sm text-[var(--text-secondary)]">Only one tab can run a test, so your answers and timer stay correct. Carry on in the other tab, or use this one instead.</p>
+          <button type="button" onClick={tabLock.takeOver} className="btn-main px-6 py-2.5 text-sm font-bold">Use this tab</button>
+        </div>
+      </div>
+    );
+  }
 
   if (!isInitialized || storeError) {
     return (

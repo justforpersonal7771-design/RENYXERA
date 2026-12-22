@@ -973,3 +973,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** /study/new uses the normal navbar; chosen subject is an ink row with paper text, mint bar and offset shadow, others lift on hover; the thumb now follows the lesson column in the reader; dark cards, nested cards and all section tints use the forest-green tokens in every dark style. Checked New tab and a chapter in light and dark at 1440px.
 - **Not checked:** mobile for these screens.
 - **Code:** lib/layout/bare.ts, app/(dashboard)/study/new/page.tsx, components/study/lesson-renderer.tsx, components/ui/app-scrollbar.tsx, app/rx-desk.css.
+
+## L-175 · 23 Dec 2026 · Exam edge cases: second tab
+- **Checked (guest practice test, desktop):** going offline and saving an answer keeps the exam running with no errors; reloading mid-test resumes on the same question.
+- **Cause (second tab):** opening the exam in two tabs ran two timers and two savers on the same session, so the last write would win and could drop answers.
+- **Fix:** the tab opened or reloaded last claims the test (BroadcastChannel); an older tab shows "This test is open in another tab" with a "Use this tab" button and stops drawing the exam, so its timer and saves stop. Tested with two tabs and a take-over.
+- **Not verified:** timer expiry auto-submit. Code reading: remaining time hits 0 and the session is submitted; practice tests count ticks on screen, mocks use a wall-clock deadline. A browser simulation of 45 minutes of ticks crashed the test page, so this needs a manual run with a short limit.
+- **Code:** lib/exam/single-tab.ts, app/(dashboard)/exam/session/page.tsx.
