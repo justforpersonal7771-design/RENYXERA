@@ -61,7 +61,7 @@ export function ShareResultButton({ title, subtitle, stats, getLink, className =
     try {
       const blob = await drawCard({ title, subtitle, stats, who });
       const file = new File([blob], "renyxera-result.png", { type: "image/png" });
-      const text = `${title} — ${stats.map((s) => `${s.label} ${s.value}`).join(" · ")} on RENYXERA`;
+      const text = `${title}, ${stats.map((s) => `${s.label} ${s.value}`).join(" · ")} on RENYXERA`;
       const download = () => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -86,7 +86,7 @@ export function ShareResultButton({ title, subtitle, stats, getLink, className =
         download();
       }
     } catch (e) {
-      if ((e as Error)?.name !== "AbortError") toast("Couldn't create the card — try again.", "error");
+      if ((e as Error)?.name !== "AbortError") toast("Couldn't create the card. Try again.", "error");
     } finally {
       setBusy(false);
     }

@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "About RENYXERA — GATE CSE Exam Preparation",
+  title: "About RENYXERA: GATE CSE Exam Preparation",
   description:
     "RENYXERA is a free, adaptive GATE Computer Science & IT preparation workspace: 15 official GATE CSE papers with answer keys, custom tests, an AI Mentor, weakness analytics, a mistakes bank and a goal-driven study plan.",
 };
@@ -57,8 +57,8 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  { n: "1", title: "Sign in and set your branch", body: "One tap with Google puts your branch, targets and every test you take in one place — so the dashboard knows what to practise next." },
-  { n: "2", title: "Practice and review", body: "Take tests, then review every question against its answer key — signed in, the AI Mentor can explain any of them step by step. Mistakes and bookmarks are collected for you as you go." },
+  { n: "1", title: "Sign in and set your branch", body: "One tap with Google puts your branch, targets and every test you take in one place. So the dashboard knows what to practise next." },
+  { n: "2", title: "Practice and review", body: "Take tests, then review every question against its answer key. Signed in, the AI Mentor can explain any of them step by step. Mistakes and bookmarks are collected for you as you go." },
   { n: "3", title: "Go further with your account", body: "Your progress syncs across devices, and full mock exams, the AI Mentor and advanced analytics build on everything you have practised." },
 ];
 
@@ -170,7 +170,7 @@ export default function AboutPage() {
           <h2 className="mt-4 text-xl font-extrabold text-[var(--text-primary)]">Signing in with Google</h2>
           <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
             If you choose &quot;Continue with Google&quot;, RENYXERA receives only your name, email
-            address and profile picture — it cannot access your Gmail, Drive, Calendar or any other
+            address and profile picture. It cannot access your Gmail, Drive, Calendar or any other
             Google data. We use this solely to create and sign you in to your account. We never sell
             it, never use it for advertising, and never use it to train AI models. You can revoke
             access at any time from your Google Account. Full details are in our{" "}

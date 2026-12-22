@@ -100,8 +100,8 @@ export function useEnsureAnswer(questionId: string | null | undefined) {
     ensureAnswers([questionId]).then((ok) => {
       if (ok || cancelled) return;
       useToastStore.getState().show(mockLocked.has(questionId)
-        ? "This question is in a running All-India Mock — its answer unlocks when results are released."
-        : "This answer couldn't load — check your connection.", mockLocked.has(questionId) ? "info" : "error");
+        ? "This question is in a running All-India Mock. Its answer unlocks when results are released."
+        : "This answer couldn't load: check your connection.", mockLocked.has(questionId) ? "info" : "error");
     });
     return () => { cancelled = true; };
   }, [questionId]);

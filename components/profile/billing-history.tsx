@@ -45,7 +45,7 @@ export function BillingHistoryCard() {
       const r = await fetch("/api/billing/recheck", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderId }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || "Couldn't check right now.");
-      useToastStore.getState().show(j.result === "paid" ? "Found your payment — your plan is active." : "No completed payment found for that attempt. You haven't been charged.", j.result === "paid" ? "success" : "info");
+      useToastStore.getState().show(j.result === "paid" ? "Found your payment: your plan is active." : "No completed payment found for that attempt. You haven't been charged.", j.result === "paid" ? "success" : "info");
       await reload();
     } catch (e) { useToastStore.getState().show((e as Error).message, "error"); }
     finally { setBusy(null); }
@@ -84,21 +84,21 @@ export function BillingHistoryCard() {
                 <span className="min-w-0 flex-1 basis-48">
                   <span className="block text-sm font-bold text-[var(--text-primary)]">{p.plan}{p.mode === "test" && <span className="ml-2 rounded bg-amber-500/15 px-1.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">test</span>}</span>
                   <span className="block text-xs text-[var(--text-muted)]">
-                    {p.status === "paid" ? `Paid ${fmtDate(p.paidAt)} · valid until ${fmtDate(p.validUntil)}${p.method ? ` · ${p.method}${p.methodDetail ? ` ${p.methodDetail}` : ""}` : ""}` : p.status === "failed" ? `Attempt on ${fmtDate(p.createdAt)} failed — you were not charged` : `Started ${fmtDate(p.createdAt)} — not completed`}
+                    {p.status === "paid" ? `Paid ${fmtDate(p.paidAt)} · valid until ${fmtDate(p.validUntil)}${p.method ? ` · ${p.method}${p.methodDetail ? ` ${p.methodDetail}` : ""}` : ""}` : p.status === "failed" ? `Attempt on ${fmtDate(p.createdAt)} failed. You were not charged` : `Started ${fmtDate(p.createdAt)}, not completed`}
                   </span>
                 </span>
                 <span className="text-sm font-extrabold font-num text-[var(--text-primary)]">{formatPrice(p.amountPaise)}</span>
                 {p.status === "paid" && <Link href={`/receipt?id=${p.id}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-xs font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:bg-[#0f6b4a]/10"><FileText className="h-3.5 w-3.5" /> Receipt</Link>}
                 {stale && (
                   <button type="button" disabled={busy === p.orderId} onClick={() => recheck(p.orderId!)} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-amber-500/40 px-3 text-xs font-bold text-amber-700 dark:text-amber-300 hover:bg-amber-500/10 disabled:opacity-60 cursor-pointer">
-                    {busy === p.orderId ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />} I paid — check
+                    {busy === p.orderId ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />} I paid: check
                   </button>
                 )}
               </li>
             );
           })}
         </ul>
-        <p className="mt-3 text-xs text-[var(--text-muted)]">Charged twice or something looks wrong? Email <a className="font-bold text-[#0f6b4a] dark:text-[#4af5bf]" href="mailto:renyxera@gmail.com">renyxera@gmail.com</a> with the receipt number — a failed or duplicate charge is always fixed.</p>
+        <p className="mt-3 text-xs text-[var(--text-muted)]">Charged twice or something looks wrong? Email <a className="font-bold text-[#0f6b4a] dark:text-[#4af5bf]" href="mailto:renyxera@gmail.com">renyxera@gmail.com</a> with the receipt number. A failed or duplicate charge is always fixed.</p>
       </section>
     </div>
   );

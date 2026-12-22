@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
   const years = [...new Set(allPapers(b.code).map((p) => p.year))].sort();
   const span = years.length ? `${years[0]}–${years[years.length - 1]}` : "";
   return {
-    title: `Most Repeated GATE ${b.paper} Topics (${span}) — Data from Every Paper | RENYXERA`,
+    title: `Most Repeated GATE ${b.paper} Topics (${span}), Data from Every Paper | RENYXERA`,
     description: `Which GATE ${b.paper} topics come every year? A ranking of topics by how many years they appeared in and the marks they carried, computed from every official GATE ${b.paper} paper in our bank.`,
     alternates: { canonical: `/articles/most-repeated-topics/${b.paper.toLowerCase()}` },
     openGraph: { title: `Most Repeated GATE ${b.paper} Topics (${span})`, description: "Topics ranked by years appeared and marks, from every official paper.", type: "article" },

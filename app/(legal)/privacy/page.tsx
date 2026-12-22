@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Privacy Policy — RENYXERA",
+  title: "Privacy Policy | RENYXERA",
   description: "How RENYXERA collects, uses, and protects your data.",
 };
 
@@ -34,16 +34,16 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">2. What we collect</h2>
           <p><strong className="text-[var(--text-primary)]">If you use RENYXERA without an account</strong> ("guest mode"), your practice history, bookmarks, mistakes, and preferences are stored only in your browser (IndexedDB), on your device. We do not receive or see this data.</p>
-          <p className="mt-2"><strong className="text-[var(--text-primary)]">If you create an account</strong>, we collect: the email address or Google account you sign up with; a display name and username you choose; an avatar — a short "seed" string used to generate an illustration, never an uploaded photo; your stated exam goals (target year, branch, rank); and your exam attempts, scores, bookmarks, and mistake history, so this can sync across your devices.</p>
-          <p className="mt-2"><strong className="text-[var(--text-primary)]">If you sign in with Google</strong>, we receive your name, email address, and profile picture URL from Google, per Google's own sharing controls — we never receive your Google password.</p>
+          <p className="mt-2"><strong className="text-[var(--text-primary)]">If you create an account</strong>, we collect: the email address or Google account you sign up with; a display name and username you choose; an avatar. A short "seed" string used to generate an illustration, never an uploaded photo; your stated exam goals (target year, branch, rank); and your exam attempts, scores, bookmarks, and mistake history, so this can sync across your devices.</p>
+          <p className="mt-2"><strong className="text-[var(--text-primary)]">If you sign in with Google</strong>, we receive your name, email address, and profile picture URL from Google, per Google's own sharing controls. We never receive your Google password.</p>
           <p className="mt-2"><strong className="text-[var(--text-primary)]">If you use the AI Mentor</strong>, the question you're viewing and relevant context about your learning progress (weak topics, recent mistakes) is sent to Google's Gemini API to generate a personalised explanation. We do not send your name or email as part of this.</p>
-          <p className="mt-2"><strong className="text-[var(--text-primary)]">If you choose to give us your mobile number</strong> (optional, at account setup), we store it with your account. We contact you on it (WhatsApp or SMS) only if you ticked the box allowing it, and only about RENYXERA — mocks, results and product updates. We never sell or share it, and you can remove it or withdraw consent at any time by writing to us (see Contact).</p>
+          <p className="mt-2"><strong className="text-[var(--text-primary)]">If you choose to give us your mobile number</strong> (optional, at account setup), we store it with your account. We contact you on it (WhatsApp or SMS) only if you ticked the box allowing it, and only about RENYXERA. Mocks, results and product updates. We never sell or share it, and you can remove it or withdraw consent at any time by writing to us (see Contact).</p>
           <p className="mt-2"><strong className="text-[var(--text-primary)]">If you link Telegram</strong> (optional), we store your Telegram chat ID, username and first name, whether you have joined our channel and group, your alert settings, and the reminders, timers and alarms you ask for, so the bot can message you. If you verify your mobile number through Telegram, Telegram sends us your own number once; we store it as verified on your account. You can unlink at any time from Profile → Telegram or with /unlink, which deletes the link and any reminders waiting to be sent. Telegram processes messages under its own privacy policy.</p>
           <p className="mt-2">When you first arrive, we note where you came from (for example a link tagged with a campaign name, or the website that referred you) and, if you create an account, save this once with it. We use it only in aggregate to understand which channels help students find us.</p>
           <p className="mt-2"><strong className="text-[var(--text-primary)]">Anonymous usage events.</strong> To learn which steps students use and where they drop off, the browser sends a small event (for example "test started", "upgrade page viewed" or which locked card was tapped) with a random browser id, your branch and the first-touch source above. It contains no answers, no email and no IP address, and if you are signed in it is linked to your account only so we can count paying students.</p>
           <p className="mt-2"><strong className="text-[var(--text-primary)]">Forge and study materials.</strong> We record which Forge questions you attempt and your answers so we can show your progress and calibrate difficulty. When study materials launch we will record which packs you own and your reading progress; lessons are delivered only to the account that bought them.</p>
           <p className="mt-2"><strong className="text-[var(--text-primary)]">Share cards.</strong> A share card is drawn in your browser from details already on your profile (name, username, student ID, avatar) and only the items you tick; it is not uploaded to us, and you share it yourself.</p>
-          <p className="mt-2">We also collect standard technical data automatically — IP address, browser type, and pages visited — for security (rate-limiting abuse) and to understand which parts of the product are used.</p>
+          <p className="mt-2">We also collect standard technical data automatically (IP address, browser type and pages visited) for security (rate-limiting abuse) and to understand which parts of the product are used.</p>
         </section>
 
         <section>
@@ -62,12 +62,12 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">4. Cookies and local storage</h2>
           <p>
             If you sign in, we set one essential cookie (managed by our authentication
-            provider, Supabase) to keep you signed in between visits — this cookie
+            provider, Supabase) to keep you signed in between visits. This cookie
             contains no advertising or tracking identifiers, and we do not use any
             optional/analytics cookies today. Separately, and for every visitor whether
             signed in or not, your browser's own IndexedDB and localStorage are used to
             store your practice history, preferences, and (for a signed-out guest) all
-            of your data, entirely on your device — see §2 above. You can clear this at
+            of your data, entirely on your device. See §2 above. You can clear this at
             any time through your browser's own site-data settings; doing so does not
             affect anything already synced to your account if you're signed in.
           </p>
@@ -77,7 +77,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">5. Graded / competitive attempts</h2>
           <p>
             For graded mock tests and leaderboards, we record behavioural signals to protect the
-            integrity of rankings other users rely on — for example whether the browser tab lost
+            integrity of rankings other users rely on. For example whether the browser tab lost
             focus during the attempt, and whether answer timing is consistent with genuine
             attempts. This is disclosed before a graded attempt begins and is never used in
             practice mode. It is used only to exclude suspicious attempts from leaderboards, not
@@ -95,7 +95,7 @@ export default function PrivacyPolicyPage() {
           <p>
             RENYXERA does not currently display advertising. When it does, ads will never appear
             during an active exam, and paid subscribers will never see ads. Where legally
-            required — including for any user we know or believe to be under 18 — only
+            required (including for any user we know or believe to be under 18), only
             non-personalised advertising will be shown. This section will be updated with
             specifics before advertising goes live.
           </p>
@@ -115,7 +115,7 @@ export default function PrivacyPolicyPage() {
 
         <section>
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">10. Children and minors</h2>
-          <p>Many GATE aspirants are 18 or older, but some are younger. We collect the minimum data necessary regardless of age, and — per §7 above — never show personalised advertising to a user we know to be under 18.</p>
+          <p>Many GATE aspirants are 18 or older, but some are younger. We collect the minimum data necessary regardless of age, and, as set out in §7 above, never show personalised advertising to a user we know to be under 18.</p>
         </section>
 
         <section>
@@ -125,7 +125,7 @@ export default function PrivacyPolicyPage() {
             in-app "delete my account" button, because your exam history is also what makes
             leaderboard rankings and platform integrity trustworthy for everyone. If you want
             your account closed, email{" "}
-            <a href="mailto:renyxera@gmail.com" className="text-[var(--accent)]">renyxera@gmail.com</a> — we
+            <a href="mailto:renyxera@gmail.com" className="text-[var(--accent)]">renyxera@gmail.com</a>: we
             will anonymise your account (removing your name, email, and any other identifying
             information) while retaining anonymised attempt records, consistent with your rights
             under India's Digital Personal Data Protection Act. If you're in the European Economic
@@ -136,7 +136,7 @@ export default function PrivacyPolicyPage() {
 
         <section>
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">12. Data security</h2>
-          <p>We use industry-standard measures to protect your data — encrypted connections (HTTPS) everywhere, database-level access controls (Row Level Security) so your data is only ever readable by you, and secrets are never exposed to the browser. No system is perfectly secure, and we'll notify affected users if a breach affecting their data ever occurs.</p>
+          <p>We use industry-standard measures to protect your data. Encrypted connections (HTTPS) everywhere, database-level access controls (Row Level Security) so your data is only ever readable by you, and secrets are never exposed to the browser. No system is perfectly secure, and we'll notify affected users if a breach affecting their data ever occurs.</p>
         </section>
 
         <section>

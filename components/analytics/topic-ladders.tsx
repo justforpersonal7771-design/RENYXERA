@@ -40,7 +40,7 @@ export function TopicLadders({ topics }: { topics: TopicAnalytics[] }) {
     <section className="card-glass rounded-2xl p-6 shadow-sm">
       <h3 className="font-bold text-sm tracking-tight text-[var(--text-primary)] mb-3 flex items-center gap-2"><Layers className="w-4 h-4 text-[#0f6b4a]" /> Topic ladders</h3>
       {rows.length === 0 ? (
-        <p className="text-sm text-[var(--text-muted)]">Answer at least {MIN_ATTEMPTS} questions in a topic to put it on the ladder — Bronze → Silver → Gold → Platinum → Diamond.</p>
+        <p className="text-sm text-[var(--text-muted)]">Answer at least {MIN_ATTEMPTS} questions in a topic to put it on the ladder. Bronze → Silver → Gold → Platinum → Diamond.</p>
       ) : (
         <>
           <div className="grid grid-cols-5 gap-2 mb-4">

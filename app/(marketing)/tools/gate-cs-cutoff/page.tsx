@@ -105,7 +105,7 @@ export default function CutoffPage() {
             );
           })}
         </ol>
-        <p className="mt-3 text-[11px] text-[var(--text-muted)]">Blended from {CALIBRATION_LABEL}. Institute tiers are rough guides, not admission promises. Ranks move each year with difficulty and the number of candidates — read them as ranges.</p>
+        <p className="mt-3 text-[11px] text-[var(--text-muted)]">Blended from {CALIBRATION_LABEL}. Institute tiers are rough guides, not admission promises. Ranks move each year with difficulty and the number of candidates. Read them as ranges.</p>
       </section>
     </>
   );

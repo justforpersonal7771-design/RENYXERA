@@ -15,7 +15,7 @@ const KEY = "renyxera.goals";
 const COUNT = 20;
 const DAYS = [3, 5, 7];
 const NEXT = [
-  { icon: Play, title: "Sit the 20-question set", body: "Real GATE questions mixed across subjects — about 30 minutes." },
+  { icon: Play, title: "Sit the 20-question set", body: "Real GATE questions mixed across subjects. About 30 minutes." },
   { icon: BarChart3, title: "See where you stand", body: "Accuracy and weak topics appear on your dashboard straight away." },
   { icon: RefreshCw, title: "Get a daily plan", body: "Wrong answers turn into a revision queue and daily missions." },
 ];

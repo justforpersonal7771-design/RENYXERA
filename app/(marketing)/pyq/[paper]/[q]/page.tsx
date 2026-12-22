@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ paper: st
   const f = find(paper, q);
   if (!f) return {};
   const title = `${f.p.label} Q${f.question.question_no}: ${plainText(f.question, 70)} | RENYXERA`;
-  const description = `${plainText(f.question, 120)} — ${f.question.subject}, ${f.question.topic}. Check the official answer and practise the full paper free.`;
+  const description = `${plainText(f.question, 120)}, ${f.question.subject}, ${f.question.topic}. Check the official answer and practise the full paper free.`;
   return { title, description, alternates: { canonical: `/pyq/${f.p.slug}/q${f.question.question_no}` }, openGraph: { title, description, type: "article", images: ["/og/default.png"] } };
 }
 
@@ -61,7 +61,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ paper
         <span className="text-[var(--text-primary)] font-semibold">Q{question.question_no}</span>
       </nav>
 
-      <h1 className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">{p.label} — Question {question.question_no}</h1>
+      <h1 className="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">{p.label}, Question {question.question_no}</h1>
       <p className="mt-2 flex flex-wrap gap-2 text-xs font-bold tracking-normal">
         <Link href={`/topics/${subjectSlug(question.subject || "")}`} className="px-2 py-1 rounded-md bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] hover:bg-[#0f6b4a]/20">{question.subject}</Link>
         <span className="px-2 py-1 rounded-md bg-[var(--surface-secondary)] text-[var(--text-secondary)] normal-case">{question.topic}</span>

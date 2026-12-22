@@ -17,7 +17,7 @@ const ROOF = { terra: ["#c4552f", "#9e4022"], slate: ["#5f6b5a", "#46503f"], gol
 export type Phase = "dawn" | "day" | "dusk" | "night";
 export const phaseNow = (): Phase => { const h = istHour(); return h >= 5 && h < 8 ? "dawn" : h >= 8 && h < 17 ? "day" : h >= 17 && h < 20 ? "dusk" : "night"; };
 const SKY: Record<Phase, [string, string, string]> = {
-  dawn: ["#f6d7b0", "#e9a982", "#b9847a"], day: ["#f3e9d8", "#e8d3b0", "#d9b382"], dusk: ["#e8a849", "#b84a32", "#3d261d"], night: ["#2a1e17", "#1d1613", "#14100d"],
+  dawn: ["#f6d7b0", "#e9a982", "#b9847a"], day: ["#f3e9d8", "#e8d3b0", "#d9b382"], dusk: ["#e8a849", "#b84a32", "#12261c"], night: ["#0e1d17", "#0a1511", "#07100c"],
 };
 
 function House({ x, y, w, h, roof, level, lit, label }: { x: number; y: number; w: number; h: number; roof: readonly [string, string]; level: number; lit: boolean; label?: string }) {
@@ -120,9 +120,9 @@ export function CitadelScene({ buildings, hallLevel, onPick }: { buildings: Buil
       <polygon points={moat.map((c) => `${c.x},${c.y + 20}`).join(" ")} fill="url(#cz-water)" />
       <g className="cz-ripples" stroke={lit ? "#5d8a7c" : "#9cc9b8"} fill="none" strokeWidth="1.4" opacity=".55">{[[-470, 120], [420, 140], [-60, 330], [300, -60]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx="26" ry="9" style={{ animationDelay: `${i * 1.1}s` }} />)}</g>
       {/* island: sandstone cliffs and a terrace */}
-      <polygon points={`${corners[3].x},${corners[3].y} ${corners[2].x},${corners[2].y} ${corners[2].x},${corners[2].y + depth} ${corners[3].x},${corners[3].y + depth}`} fill="#c99a6b" />
-      <polygon points={`${corners[2].x},${corners[2].y} ${corners[1].x},${corners[1].y} ${corners[1].x},${corners[1].y + depth} ${corners[2].x},${corners[2].y + depth}`} fill="#8b6242" />
-      <g stroke="#7b5238" strokeWidth="1" opacity=".5">{[0.3, 0.6].map((f) => <line key={f} x1={corners[3].x + (corners[2].x - corners[3].x) * 0} y1={corners[3].y + depth * f} x2={corners[2].x} y2={corners[2].y + depth * f} />)}</g>
+      <polygon points={`${corners[3].x},${corners[3].y} ${corners[2].x},${corners[2].y} ${corners[2].x},${corners[2].y + depth} ${corners[3].x},${corners[3].y + depth}`} fill="#2d6b50" />
+      <polygon points={`${corners[2].x},${corners[2].y} ${corners[1].x},${corners[1].y} ${corners[1].x},${corners[1].y + depth} ${corners[2].x},${corners[2].y + depth}`} fill="#1f4d39" />
+      <g stroke="#0f2c20" strokeWidth="1" opacity=".5">{[0.3, 0.6].map((f) => <line key={f} x1={corners[3].x + (corners[2].x - corners[3].x) * 0} y1={corners[3].y + depth * f} x2={corners[2].x} y2={corners[2].y + depth * f} />)}</g>
       <polygon points={corners.map((c) => `${c.x},${c.y}`).join(" ")} fill="url(#cz-grass)" stroke="#55703a" strokeWidth="2" />
       {/* paved plaza around the hall */}
       <polygon points={[p(-1.25, -1.25), p(1.25, -1.25), p(1.25, 1.25), p(-1.25, 1.25)].map((c) => `${c.x},${c.y}`).join(" ")} fill="#d9b382" stroke="#a37b4f" strokeWidth="1.5" />

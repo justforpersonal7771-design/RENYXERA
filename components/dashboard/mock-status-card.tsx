@@ -109,7 +109,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
             {view.kind === "in_progress" && (
               <div className="space-y-3">
                 <p className="text-sm font-bold text-[var(--text-primary)]">{view.mock.title}</p>
-                <p className="text-xs text-[var(--text-secondary)]">Your paper is in progress — the clock keeps running.</p>
+                <p className="text-xs text-[var(--text-secondary)]">Your paper is in progress. The clock keeps running.</p>
                 <Link href="/exam/session" className="inline-flex w-full items-center justify-center gap-2 h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-sm font-bold shadow-md shadow-emerald-500/25"><Play className="w-4 h-4 fill-current" /> Continue the mock</Link>
               </div>
             )}
@@ -129,7 +129,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
             {view.kind === "delayed" && (
               <div className="space-y-2">
                 <p className="text-sm font-bold text-[var(--text-primary)] truncate">{view.mock.title}</p>
-                <p className="text-xs text-amber-700 dark:text-amber-300 inline-flex items-start gap-1.5"><CloudOff className="w-4 h-4 shrink-0" /> Results are taking a little longer than expected. They&apos;ll appear here automatically — no need to refresh.</p>
+                <p className="text-xs text-amber-700 dark:text-amber-300 inline-flex items-start gap-1.5"><CloudOff className="w-4 h-4 shrink-0" /> Results are taking a little longer than expected. They&apos;ll appear here automatically. No need to refresh.</p>
                 <p className="text-[11px] text-[var(--text-muted)] inline-flex items-center gap-1.5"><Loader2 className="w-3 h-3 animate-spin" /> Checking again every 30 seconds</p>
               </div>
             )}
@@ -147,7 +147,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-rose-700 dark:text-rose-300 inline-flex items-start gap-1.5"><ShieldAlert className="w-4 h-4 shrink-0" /> {view.r.status === "flagged" ? "Disqualified — not ranked." : view.r.status === "late" ? "Submitted after the paper closed — not ranked." : "You didn't take this mock."}{view.r.marks !== null ? ` You scored ${view.r.marks}.` : ""}</p>
+                  <p className="text-xs text-rose-700 dark:text-rose-300 inline-flex items-start gap-1.5"><ShieldAlert className="w-4 h-4 shrink-0" /> {view.r.status === "flagged" ? "Disqualified, not ranked." : view.r.status === "late" ? "Submitted after the paper closed. Not ranked." : "You didn't take this mock."}{view.r.marks !== null ? ` You scored ${view.r.marks}.` : ""}</p>
                 )}
                 {view.r.gate_score !== null && <p className="text-xs text-[var(--text-secondary)]">GATE score <span className="font-bold font-num text-[var(--text-primary)]">{view.r.gate_score}</span>{view.r.qualified ? " · qualified" : ""}</p>}
                 <div className="flex gap-2">

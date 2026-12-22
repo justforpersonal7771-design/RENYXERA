@@ -90,7 +90,7 @@ export function OnboardingGate() {
         const body = await res.json().catch(() => ({}));
         setName(res.ok && body.available ? { state: "ok" } : { state: "bad", reason: body.reason || body.error || "That username is taken." });
       } catch (e: any) {
-        if (e?.name !== "AbortError") setName({ state: "bad", reason: "Couldn't check right now — try again." });
+        if (e?.name !== "AbortError") setName({ state: "bad", reason: "Couldn't check right now. Try again." });
       }
     }, 400);
     return () => { clearTimeout(t); ctrl.abort(); };
@@ -145,7 +145,7 @@ export function OnboardingGate() {
     if (error) {
       if ((error as any).code === "23505" || /duplicate|unique/i.test(error.message)) {
         setName({ state: "bad", reason: "That username was just taken." });
-        return setError("That username was just taken — pick another.");
+        return setError("That username was just taken. Pick another.");
       }
       return setError("Couldn't save your details. Please try again.");
     }
@@ -158,7 +158,7 @@ export function OnboardingGate() {
   };
 
   const signOut = async () => {
-    if (!(await confirmDialog({ title: "Sign out?", message: "You'll need to sign in again to sync your progress. Your account setup will wait for you — you'll finish it next time.", confirmLabel: "Sign out", cancelLabel: "Stay signed in", tone: "warning", icon: "leave" }))) return;
+    if (!(await confirmDialog({ title: "Sign out?", message: "You'll need to sign in again to sync your progress. Your account setup will wait for you. You'll finish it next time.", confirmLabel: "Sign out", cancelLabel: "Stay signed in", tone: "warning", icon: "leave" }))) return;
     sessionStorage.setItem(SIGNED_OUT_FLAG, "1");
     const { createClient } = await import("@/lib/supabase/client");
     await createClient().auth.signOut().catch(() => {});

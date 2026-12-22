@@ -101,7 +101,7 @@ export function PreferencesCard() {
             <p className="text-xs font-bold text-[var(--text-secondary)] mb-2">Motion</p>
             <Segmented<MotionPref> label="Motion" value={motionPref} onChange={setMotion}
               options={[{ value: "system", label: "System", icon: Monitor }, { value: "reduce", label: "Reduced", icon: Eye }, { value: "full", label: "Full", icon: Sparkles }]} />
-            <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">Reduced turns off animations — easier on the eyes and on older phones.</p>
+            <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">Reduced turns off animations. Easier on the eyes and on older phones.</p>
           </div>
           <div className="flex items-center justify-between gap-4 rounded-2xl bg-[var(--surface-secondary)]/50 p-3.5">
             <div className="flex items-start gap-3 min-w-0">
@@ -173,7 +173,7 @@ export function AccountSecurityCard() {
     const res = await fetch("/api/devices", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "revoke_others", device_id: getDeviceId() }) }).catch(() => null);
     const n = res?.ok ? ((await res.json().catch(() => ({}))) as { count?: number }).count ?? 0 : 0;
     setPw({ next: "", confirm: "", show: false, saving: false, error: "", done: true });
-    toast(n ? `Password updated — signed out ${n} other device${n > 1 ? "s" : ""}` : "Password updated", "success");
+    toast(n ? `Password updated: signed out ${n} other device${n > 1 ? "s" : ""}` : "Password updated", "success");
   };
 
   const exportData = async () => {

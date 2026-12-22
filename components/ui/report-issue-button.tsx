@@ -40,7 +40,7 @@ export function ReportIssueButton({ questionId, source = "app", compact = false 
       const j = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(j.error || "Couldn't send that right now.");
       setDoneFor(questionId); setOpen(false); setDetails("");
-      useToastStore.getState().show("Thanks — we'll check this question within 24 hours.", "success");
+      useToastStore.getState().show("Thanks: we'll check this question within 24 hours.", "success");
     } catch (e) {
       useToastStore.getState().show((e as Error).message, "error");
     } finally { setBusy(false); turnstileRef.current?.reset(); }

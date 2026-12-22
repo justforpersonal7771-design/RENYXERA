@@ -75,7 +75,7 @@ export function SponsorBreakCard() {
           <span className="shrink-0 w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0f6b4a] to-sky-500 text-white grid place-items-center shadow-md"><Sparkles className="w-5 h-5" /></span>
           <div>
             <h2 className="text-lg font-extrabold text-[var(--text-primary)]">Out of AI requests? Take a sponsor break</h2>
-            <p className="text-sm text-[var(--text-secondary)]">A {SECONDS}-second sponsor message adds bonus AI requests for today: +5, then +3, +2, +1 — up to 4 a day.</p>
+            <p className="text-sm text-[var(--text-secondary)]">A {SECONDS}-second sponsor message adds bonus AI requests for today: +5, then +3, +2, +1. Up to 4 a day.</p>
           </div>
         </div>
         <div className="flex items-center gap-4">
@@ -99,7 +99,7 @@ export function SponsorBreakCard() {
                 <SponsorSlot context="ai study tools" seed={used + 7} />
                 <div className="mt-2 h-2 rounded-full bg-[var(--surface-secondary)] overflow-hidden"><div className="h-full bg-gradient-to-r from-[#0f6b4a] to-sky-500 transition-[width] duration-1000 ease-linear" style={{ width: `${((SECONDS - Math.max(0, left)) / SECONDS) * 100}%` }} /></div>
                 <p className="mt-2 text-center text-xs font-semibold text-[var(--text-secondary)] inline-flex w-full justify-center items-center gap-2">
-                  {claiming ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Adding your credits…</> : left > 0 ? `Your credits unlock in ${left}s — keep this tab open` : "Unlocking…"}
+                  {claiming ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Adding your credits…</> : left > 0 ? `Your credits unlock in ${left}s. Keep this tab open` : "Unlocking…"}
                 </p>
               </motion.div>
             </motion.div>

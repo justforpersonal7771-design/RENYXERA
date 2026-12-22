@@ -16,7 +16,7 @@ const bySlug = (slug: string) => subjects().find((s) => s.slug === slug) ?? null
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }): Promise<Metadata> {
   const s = bySlug((await params).subject);
   if (!s) return {};
-  const title = `GATE CS ${s.name} PYQs — Topic-wise Questions & Weightage | RENYXERA`;
+  const title = `GATE CS ${s.name} PYQs. Topic-wise Questions & Weightage | RENYXERA`;
   const description = `${s.count} previous-year GATE CS questions on ${s.name} across ${s.topics.size} topics, with year-wise and topic-wise weightage, trends and official answers. Practise free.`;
   return { title, description, alternates: { canonical: `/topics/${s.slug}` }, openGraph: { title, description, type: "article", images: ["/og/default.png"] } };
 }
@@ -71,7 +71,7 @@ export default async function SubjectHub({ params }: { params: Promise<{ subject
 
       <section aria-labelledby="heat" className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
         <h2 id="heat" className="font-extrabold text-[var(--text-primary)]">Topic × year heatmap</h2>
-        <p className="text-xs text-[var(--text-muted)] mb-4">Marks from each topic in each year — darker is heavier. Topics that light up every column are the safest bets.</p>
+        <p className="text-xs text-[var(--text-muted)] mb-4">Marks from each topic in each year. Darker is heavier. Topics that light up every column are the safest bets.</p>
         <Heatmap cols={years} rows={topics.map(([k]) => ({ label: shortTopic(k), cells: years.map((y) => s.topicYear.get(k)?.get(y) ?? 0) }))} />
       </section>
 

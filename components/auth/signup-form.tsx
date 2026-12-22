@@ -98,7 +98,7 @@ export function SignupForm({ onSwitchToLogin, onDismiss }: SignupFormProps) {
   return (
     <div>
       <h1 className="text-3xl font-display font-black tracking-tight text-[var(--text-primary)] mb-1">Create your <span className="text-[#0f6b4a] dark:text-[#4af5bf]">account</span></h1>
-      <p className="text-sm text-[var(--text-secondary)] mb-6">Free forever, on the free plan — upgrade only if you want to.</p>
+      <p className="text-sm text-[var(--text-secondary)] mb-6">Free forever, on the free plan. Upgrade only if you want to.</p>
 
       <div onClickCapture={(e) => { if (!agreed) { e.preventDefault(); e.stopPropagation(); setError("Please tick the box to agree to the Terms of Service and Privacy Policy first."); setNudge(true); window.setTimeout(() => setNudge(false), 1400); } }}>
         <GoogleAuthButton label="Continue with Google" onError={setError} />

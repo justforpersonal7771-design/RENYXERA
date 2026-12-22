@@ -11,7 +11,7 @@ import { syllabusStats } from "@/lib/seo/weightage";
 import { Donut, ShareBar, Sparkline, StatTile, TrendBadge } from "@/components/seo/charts";
 
 export const metadata: Metadata = {
-  title: "GATE CS Syllabus 2027 (Official, IIT Madras) — Topic-wise Weightage | RENYXERA",
+  title: "GATE CS Syllabus 2027 (Official, IIT Madras), Topic-wise Weightage | RENYXERA",
   description: "The official GATE 2027 Computer Science & IT syllabus from IIT Madras, organised section → subject → topic, with the marks weightage and trend of every subject and topic in GATE CS papers since 2017.",
   alternates: { canonical: "/gate-cs-syllabus" },
   openGraph: { title: "GATE CS 2027 Syllabus with Topic-wise Weightage", description: "Official GATE 2027 syllabus with the real weightage and trend of every subject and topic.", type: "article", images: ["/og/default.png"] },
@@ -30,7 +30,7 @@ export default function SyllabusPage() {
         <div className="min-w-0 flex-1">
         <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">{SYLLABUS_SOURCE.exam} · official · {SYLLABUS_SOURCE.institute}</p>
         <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">GATE CS 2027 syllabus <span className="grad-brand bg-clip-text text-transparent">with weightage</span></h1>
-        <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">The official syllabus, organised into sections, subjects and topics — and next to every one, how many marks it has really carried in GATE CS papers from {span}, and whether it is rising or cooling.</p>
+        <p className="mt-3 text-[var(--text-secondary)] leading-relaxed">The official syllabus, organised into sections, subjects and topics. And next to every one, how many marks it has really carried in GATE CS papers from {span}, and whether it is rising or cooling.</p>
         <div className="mt-4 flex flex-wrap gap-2 text-sm">
           <a href={SYLLABUS_SOURCE.cs} target="_blank" rel="noopener noreferrer" download className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] font-semibold text-[var(--text-primary)] hover:border-[#0f6b4a]/50"><FileText className="w-4 h-4 text-[#0f6b4a]" /> Download official GATE 2027 CS &amp; IT syllabus (PDF) <Download className="w-3.5 h-3.5" /></a>
           <Link href="/gate-updates" className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-[var(--border)] text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]">GATE updates</Link>
@@ -120,7 +120,7 @@ export default function SyllabusPage() {
                         <ul className="mt-3 flex flex-wrap gap-1.5">
                           {u.itemStats.map((it) => {
                             const pct = u.marks ? Math.round((it.marks / u.marks) * 100) : 0;
-                            const tip = it.tag ? `${it.questions} question${it.questions === 1 ? "" : "s"} · ${it.marks} marks in past papers${it.shared > 1 ? ` — counted together with ${it.shared - 1} other item${it.shared > 2 ? "s" : ""} of this unit (tag: ${it.tag})` : ""}` : "Not asked directly yet";
+                            const tip = it.tag ? `${it.questions} question${it.questions === 1 ? "" : "s"} · ${it.marks} marks in past papers${it.shared > 1 ? `: counted together with ${it.shared - 1} other item${it.shared > 2 ? "s" : ""} of this unit (tag: ${it.tag})` : ""}` : "Not asked directly yet";
                             return (
                               <li key={it.name} title={tip} className="relative overflow-hidden inline-flex items-center gap-1.5 pl-2 pr-1.5 py-0.5 rounded-md border border-[var(--border-subtle)] bg-[var(--surface-secondary)] text-[12px] text-[var(--text-secondary)]">
                                 <span aria-hidden className="absolute inset-y-0 left-0 bg-[#0f6b4a]/10" style={{ width: `${pct}%` }} />

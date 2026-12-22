@@ -31,7 +31,7 @@ export function MostRepeatedArticle({ code }: { code: BranchCode }) {
       <header className="w-full">
         <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Data article · {papers.length} official papers</p>
         <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">Most repeated GATE {paper} topics ({years[0]}–{years[years.length - 1]})</h1>
-        <p className="mt-2 text-[var(--text-secondary)] leading-relaxed">We tagged every question of every GATE {paper} paper by subject and topic. These are the topics that come back year after year — the most predictable marks in the paper.</p>
+        <p className="mt-2 text-[var(--text-secondary)] leading-relaxed">We tagged every question of every GATE {paper} paper by subject and topic. These are the topics that come back year after year. The most predictable marks in the paper.</p>
       </header>
 
       <nav aria-label="Choose your paper" className="flex flex-wrap gap-2">
@@ -57,7 +57,7 @@ export function MostRepeatedArticle({ code }: { code: BranchCode }) {
 
       <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
         <h2 className="font-extrabold text-[var(--text-primary)]">Top 15 topics, year by year</h2>
-        <p className="text-xs text-[var(--text-muted)] mb-4">Marks each topic carried in each year — darker is heavier.</p>
+        <p className="text-xs text-[var(--text-muted)] mb-4">Marks each topic carried in each year. Darker is heavier.</p>
         <Heatmap cols={years} rows={top15.map((t) => ({ label: short(t.topic), cells: series(t) }))} />
       </section>
 
@@ -82,7 +82,7 @@ export function MostRepeatedArticle({ code }: { code: BranchCode }) {
       <section className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
         <h2 className="font-extrabold text-[var(--text-primary)]">How to use this</h2>
         <ul className="mt-3 list-disc pl-5 space-y-2 text-[var(--text-secondary)]">
-          <li>Master the green topics first — they appear every year and are the most predictable marks.</li>
+          <li>Master the green topics first. They appear every year and are the most predictable marks.</li>
           <li>Open each subject page to solve that topic&apos;s past questions, then take a timed subject test in the simulator.</li>
           <li>Plan the time with the <Link href="/tools/gate-study-plan" className="font-semibold text-[#0f6b4a] dark:text-[#4af5bf]">study-plan generator</Link>, which uses the same data.</li>
         </ul>

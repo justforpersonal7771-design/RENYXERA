@@ -68,7 +68,7 @@ export function GoalPlan({ targetRank, targetYear, dailyHours, studyDays = 6 }: 
               <p className="text-xs font-bold tracking-normal text-[var(--text-muted)] flex items-center gap-1">
                 AIR <span className="font-num">{targetRank?.toLocaleString()}</span> needs about
                 <InfoTip align="right">
-                  Median of published results ({CALIBRATION_LABEL}, general category). The range shows how much sources and years disagree — real cut-offs move with paper difficulty.
+                  Median of published results ({CALIBRATION_LABEL}, general category). The range shows how much sources and years disagree. Real cut-offs move with paper difficulty.
                 </InfoTip>
               </p>
               <p className="text-2xl font-bold text-[var(--text-primary)] leading-tight">
@@ -213,7 +213,7 @@ function WeeklyPace({ dailyHours, studyDays }: { dailyHours: number; studyDays: 
         <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.8 }} className={`h-full rounded-full ${behind > 0 ? "bg-gradient-to-r from-amber-400 to-orange-500" : "bg-gradient-to-r from-emerald-400 to-teal-500"}`} />
       </div>
       <p className={`mt-1.5 text-[11px] font-semibold ${behind > 0 ? "text-amber-700 dark:text-amber-300" : "text-emerald-700 dark:text-emerald-300"}`}>
-        {behind > 0 ? `You are ${behind} h behind this week's plan — a ${Math.min(3, Math.ceil(behind / Math.max(1, 7 - new Date().getDay())))}-hour session today would help.` : "On track — you've met this week's plan."}
+        {behind > 0 ? `You are ${behind} h behind this week's plan: a ${Math.min(3, Math.ceil(behind / Math.max(1, 7 - new Date().getDay())))}-hour session today would help.` : "On track: you've met this week's plan."}
       </p>
       <p className="text-[10px] text-[var(--text-muted)]">Counts time spent in tests on this device.</p>
     </div>

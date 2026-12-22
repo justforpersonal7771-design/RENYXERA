@@ -1088,7 +1088,7 @@ export default function ExamSetupPage() {
                   thumb rendered right through/behind this bar as if it started at the
                   very top. Same fix as the topbar/main scroll split in client-layout.tsx:
                   the header is now a real, non-scrolling flex child, and only the
-                  content below it (a separate div) owns the scroll — so the scrollbar's
+                  content below it (a separate div) owns the scroll. So the scrollbar's
                   box can never extend up into this region no matter how it's styled.
                   Bleeds to the card's edges (negative margins cancel the card's own
                   padding) and carries its own glass background + blur + shadow, matching
@@ -1099,7 +1099,7 @@ export default function ExamSetupPage() {
                   row's width instead of leaving dead space next to it. The invisible
                   spacer label above the button exists purely so its top edge lines up
                   with the dropdown's top edge (matching the real "Deployment Type"
-                  label's height+margin exactly) — items-end then aligns both controls'
+                  label's height+margin exactly), items-end then aligns both controls'
                   bottom edges too, so the whole row reads as one deliberate unit instead
                   of two mismatched pieces. */}
               {/* 02 Test type: five visible cards (plain names with what each one does) instead of a dropdown. */}
@@ -1248,7 +1248,7 @@ export default function ExamSetupPage() {
                       </div>
                       {isGoalSliderActive && (
                         <p className="text-[10px] text-[var(--text-muted)] font-semibold mt-1.5">
-                          ★ starred topics are prioritized by your Focus Target goal (Topbar) — sorted first.
+                          ★ starred topics are prioritized by your Focus Target goal (Topbar), sorted first.
                         </p>
                       )}
                     </div>
@@ -1278,7 +1278,7 @@ export default function ExamSetupPage() {
                     }`}>
                       {examType === "YEAR_PAPER"
                         ? "Focus Target is on, but an Official Year Paper is an exact replica of that year's paper, so it's never filtered."
-                        : "Focus Target is on — the pickers above only list options that still have in-goal questions."}
+                        : "Focus Target is on. The pickers above only list options that still have in-goal questions."}
                     </p>
                   )}
 

@@ -46,7 +46,7 @@ function LoginPageContent() {
     if (!code && !raw) return;
     setLinkError(
       code === "otp_expired" || /expired|invalid/i.test(raw)
-        ? "That email link has expired or was already used. Request a new one below — links work once, for a limited time, in the same browser you requested them from."
+        ? "That email link has expired or was already used. Request a new one below. Links work once, for a limited time, in the same browser you requested them from."
         : raw === "Missing auth code"
           ? "That link was incomplete. Request a new one and open it from the latest email."
           : raw

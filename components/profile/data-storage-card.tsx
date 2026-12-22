@@ -61,7 +61,7 @@ export function DataStorageCard() {
     if (!(await confirmDialog({ title: "Hard reset this device?", message: "Everything stored in this browser is erased, including settings and downloads, and you'll be signed out here. Your account keeps your synced tests, mistakes and bookmarks, and they come back when you sign in. To delete your practice history, use Clear my practice history instead.", confirmLabel: "Reset this device", tone: "danger" }))) return;
     setBusy("reset");
     const { hardResetDevice } = await import("@/lib/hard-reset");
-    await hardResetDevice().catch(() => { setBusy(null); toast("Reset failed — try again", "error"); });
+    await hardResetDevice().catch(() => { setBusy(null); toast("Reset failed: try again", "error"); });
   };
 
   const pct = usage && usage.quota ? Math.min(100, (usage.used / usage.quota) * 100) : 0;
@@ -135,8 +135,8 @@ const SYNC_TEXT: Record<SyncState, { label: string; tone: string }> = {
   pending: { label: "Changes waiting", tone: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
   syncing: { label: "Syncing…", tone: "bg-sky-500/15 text-sky-700 dark:text-sky-300" },
   synced: { label: "Up to date", tone: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" },
-  offline: { label: "Offline — will sync when you're back", tone: "bg-slate-500/15 text-slate-600 dark:text-slate-300" },
-  failed: { label: "Couldn't sync — retrying", tone: "bg-rose-500/15 text-rose-700 dark:text-rose-300" },
+  offline: { label: "Offline: will sync when you're back", tone: "bg-slate-500/15 text-slate-600 dark:text-slate-300" },
+  failed: { label: "Couldn't sync: retrying", tone: "bg-rose-500/15 text-rose-700 dark:text-rose-300" },
 };
 
 /** 4I: cloud sync status for this account + "Sync now". */

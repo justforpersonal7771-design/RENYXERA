@@ -147,7 +147,7 @@ export default function MistakesPage() {
   const handleValidateAnswer = async () => {
     if (!activeEntry || !question) return;
     if (!answerReady && !(await ensureAnswers([question.question_id]))) {
-      useToastStore.getState().show("Can't check this answer offline — reconnect and try again.", "error");
+      useToastStore.getState().show("Can't check this answer offline. Reconnect and try again.", "error");
       return;
     }
 

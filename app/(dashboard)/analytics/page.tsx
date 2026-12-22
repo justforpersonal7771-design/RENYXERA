@@ -188,12 +188,12 @@ export default function AnalyticsDashboardPage() {
     <EdHead meta={["Analytics", "Your dashboard and the detail behind it"]} line1="Where you stand," line2={<><em>what to fix next.</em></>} />
     <GuestLock
       feature="Advanced Analytics"
-      description="See your mastery score, readiness index, and weak-topic insights — sign in to track them across every attempt."
+      description="See your mastery score, readiness index, and weak-topic insights. Sign in to track them across every attempt."
     >
       <div className="ed ed-legacy an-flat">
       {/* The dashboard that used to be Home: today, what needs attention, recent tests. Free for everyone. */}
       <div className="my-8 min-h-[70vh] w-full"><DashboardSections /></div>
-      <PaidScreen feature="Analytics" perk="Your mastery, trends, insights and weak-topic analysis — computed from every attempt.">
+      <PaidScreen feature="Analytics" perk="Your mastery, trends, insights and weak-topic analysis. Computed from every attempt.">
       <div className="w-full mx-auto space-y-8">
         <SmartUpgrade context="analytics" />
         {/* 1. HUD gauges */}
@@ -525,7 +525,7 @@ export default function AnalyticsDashboardPage() {
         {/* Topper analytics — one combined upgrade for Rank members, at the end of the page */}
         <section className="space-y-4">
           <h2 className="text-xs font-black tracking-normal text-amber-700 dark:text-amber-300 flex items-center gap-2">Topper analytics</h2>
-          <TierGate tier="pro" feature="Topper analytics" perk="Detailed All-India Mock history, topic ladders from strongest to weakest, and difficulty-wise accuracy — all in one upgrade." className="space-y-6">
+          <TierGate tier="pro" feature="Topper analytics" perk="Detailed All-India Mock history, topic ladders from strongest to weakest, and difficulty-wise accuracy. All in one upgrade." className="space-y-6">
             <MockAnalytics />
             <TopicLadders topics={dashboardMetrics.topicPerformance ?? []} />
           <motion.div {...rise} transition={{ ...rise.transition, delay: 0.06 }} className="card-band p-6 pt-7" data-tint="mint">

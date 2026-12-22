@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Cookie Policy — RENYXERA",
+  title: "Cookie Policy | RENYXERA",
   description: "The cookies and browser storage RENYXERA uses, and why.",
 };
 
@@ -59,7 +59,7 @@ export default function CookiePolicyPage() {
           <p>
             We use <strong className="text-[var(--text-primary)]">Cloudflare Web Analytics</strong> to count page visits. It sets no cookies and
             doesn&apos;t track you across sites. When something breaks, an error report (what failed, your browser and an
-            anonymous account id — never your name or email) is sent to <strong className="text-[var(--text-primary)]">Sentry</strong> so we can fix it.
+            anonymous account id: never your name or email) is sent to <strong className="text-[var(--text-primary)]">Sentry</strong> so we can fix it.
             If we add advertising in future, we&apos;ll list it here first and ask for your consent where the law requires it.
           </p>
         </section>
@@ -68,7 +68,7 @@ export default function CookiePolicyPage() {
           <h2 className={H}>4. Your choices</h2>
           <p>
             You can clear or block cookies and site data in your browser settings. Essential items are needed to sign in and
-            use the app — blocking them will sign you out, and clearing site data removes anything stored only on this device
+            use the app. Blocking them will sign you out, and clearing site data removes anything stored only on this device
             (export it first from <Link href="/profile#security" className={A}>Profile → Export my data</Link>).
           </p>
         </section>

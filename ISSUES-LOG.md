@@ -980,3 +980,18 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** the tab opened or reloaded last claims the test (BroadcastChannel); an older tab shows "This test is open in another tab" with a "Use this tab" button and stops drawing the exam, so its timer and saves stop. Tested with two tabs and a take-over.
 - **Not verified:** timer expiry auto-submit. Code reading: remaining time hits 0 and the session is submitted; practice tests count ticks on screen, mocks use a wall-clock deadline. A browser simulation of 45 minutes of ticks crashed the test page, so this needs a manual run with a short limit.
 - **Code:** lib/exam/single-tab.ts, app/(dashboard)/exam/session/page.tsx.
+
+## L-176 · 23 Dec 2026 · Citadel Clash moved to the forest-green family
+- **Cause:** the game screen was brown (walnut panels, brown cliffs and night sky) while the rest of the app is green; owner said it can be changed.
+- **Fix:** panel, wood and felt tokens, ground gradient, gate door, cliffs, night and dusk sky now deep greens; brass gold and cue red kept as the game accents. Checked desktop and mobile.
+- **Code:** app/(dashboard)/citadel-clash/game.css, components/game/citadel-scene.tsx.
+
+## L-177 · 23 Dec 2026 · Em-dash rewrite in screen copy
+- **Cause:** about 180 on-screen sentences used em dashes, which read as machine-written.
+- **Fix:** 71 files in app and components rewritten with plain punctuation (full stops, colons, commas, brackets); page titles use "Name | RENYXERA"; paired dashes reworked by hand in privacy, terms and results copy. Left alone: code comments, server routes, lib prompts, the Telegram messages, plan data and lesson content.
+- **Not done:** em dashes still in lib/ (billing plans, Telegram, AI prompts) and in study content.
+
+## L-178 · 23 Dec 2026 · Toast timing and look
+- **Cause:** every toast vanished after 3.2 s, too fast for a three-line message such as "Results are out"; that one also showed the mock's old date; toasts were rounded and pastel.
+- **Fix:** time on screen now follows message length (3.5 to 10 s, errors a little longer); the mock date is dropped from that message; toasts are square with an ink edge and offset shadow.
+- **Code:** store/use-toast-store.ts, components/layout/leaderboard-panel.tsx, components/ui/toast-container.tsx.

@@ -84,7 +84,7 @@ export function MockResultsLocked({ resultsAt, now, mockId, delayed = false }: {
         </div>
         <h1 className="text-2xl font-extrabold text-[var(--text-primary)]">{delayed ? "Results are on their way" : "Your mock is submitted"}</h1>
         <p className="text-sm text-[var(--text-secondary)]">
-          Like GATE, everyone&apos;s results — score, answers, rank and percentile — are released together
+          Like GATE, everyone&apos;s results (score, answers, rank and percentile) are released together
           {resultsAt ? <> at <span className="font-semibold text-[var(--text-primary)]">{new Date(resultsAt).toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit" })}</span></> : " after the paper closes"}.
         </p>
         {delayed ? (

@@ -328,13 +328,13 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
     if (!weakTopic || pendingCount === 0) {
       return {
         greeting: firstName ? `Good to see you back, ${firstName}.` : "Good to see you back.",
-        body: `${activitySummary} You have no open mistakes right now — solid position. Consider a fresh practice set or revisiting bookmarks to keep momentum.`
+        body: `${activitySummary} You have no open mistakes right now. Solid position. Consider a fresh practice set or revisiting bookmarks to keep momentum.`
       };
     }
 
     return {
       greeting: firstName ? `Good to see you back, ${firstName}.` : "Good to see you back.",
-      body: `${activitySummary} Your concept retention is flagged on "${weakTopic}" — you have ${pendingCount} pending mistake${pendingCount === 1 ? "" : "s"} there. Today, we recommend reviewing "${weakTopic}" before starting any new subject.`
+      body: `${activitySummary} Your concept retention is flagged on "${weakTopic}": you have ${pendingCount} pending mistake${pendingCount === 1 ? "" : "s"} there. Today, we recommend reviewing "${weakTopic}" before starting any new subject.`
     };
   }, [mistakes, dashboardMetrics, firstName]);
 
@@ -380,7 +380,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
   return (
     <GuestLock
       feature="AI Mentor"
-      description="Get personalized explanations, hints, and a revision plan built from your own mistakes — sign in to start."
+      description="Get personalized explanations, hints, and a revision plan built from your own mistakes. Sign in to start."
     >
     <MathJaxContext config={mathJaxConfig}>
       <div className="w-full space-y-6 pb-8">
@@ -737,7 +737,7 @@ export function CoachInsights({ show = ALL_BLOCKS, bare = false }: { show?: Coac
                               </div>
                             </>
                           ) : (
-                            <span className="mt-2 text-[10px] font-semibold text-[var(--text-muted)]">A foundation topic — it has no prerequisites.</span>
+                            <span className="mt-2 text-[10px] font-semibold text-[var(--text-muted)]">A foundation topic: it has no prerequisites.</span>
                           )}
                         </div>
 

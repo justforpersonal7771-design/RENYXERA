@@ -87,7 +87,7 @@ export default function MocksPage() {
 
   const start = async (m: Mock) => {
     if (!user) return openAuth("login", "/mocks");
-    if (!repoReady) return toast("Questions are still loading — try again in a moment.", "info");
+    if (!repoReady) return toast("Questions are still loading. Try again in a moment.", "info");
     setStarting(m.id);
     try {
       // The same attempt id is reused on every retry, so a retry after a lost response is
@@ -96,7 +96,7 @@ export default function MocksPage() {
       const { createClient } = await import("@/lib/supabase/client");
       const { data: paper } = await createClient().rpc("mock_paper", { p_mock: m.id });
       const questionIds = (paper as string[] | null) ?? [];
-      if (!questionIds.length) { toast("Couldn't load the paper — try again in a moment.", "error"); return; }
+      if (!questionIds.length) { toast("Couldn't load the paper. Try again in a moment.", "error"); return; }
       const attemptId = crypto.randomUUID();
       let res: Response | null = null;
       let j: { error?: string; duration_seconds?: number; started_at?: string } = {};
@@ -111,8 +111,8 @@ export default function MocksPage() {
         } catch { res = null; }
         await sleep(Math.min(8000, 800 * 2 ** attempt) + Math.random() * 1200);
       }
-      if (!res) { toast("You seem to be offline — mocks need a connection to start.", "error"); return; }
-      if (!res.ok) { toast(j.error || "The server is busy — please try again in a moment.", "error"); return; }
+      if (!res) { toast("You seem to be offline. Mocks need a connection to start.", "error"); return; }
+      if (!res.ok) { toast(j.error || "The server is busy. Please try again in a moment.", "error"); return; }
       const limit = j.duration_seconds ?? m.duration_seconds;
       const deadlineAt = new Date(Date.parse(j.started_at ?? new Date().toISOString()) + limit * 1000).toISOString();
       await startSession({
@@ -124,14 +124,14 @@ export default function MocksPage() {
       });
       router.push("/exam/session");
     } catch {
-      toast("You seem to be offline — mocks need a connection to start.", "error");
+      toast("You seem to be offline. Mocks need a connection to start.", "error");
     } finally {
       setStarting(null);
     }
   };
 
   const startChallenge = async () => {
-    if (!repoReady) return toast("Questions are still loading — try again in a moment.", "info");
+    if (!repoReady) return toast("Questions are still loading. Try again in a moment.", "info");
     setStarting("challenge");
     try {
       const ids = challengeQuestionIds(QuestionRepository.getAllQuestions().filter((q) => !q.origin_branch).map((q) => q.question_id));

@@ -106,7 +106,7 @@ function Results() {
           ) : myFlags && isDisqualified(myFlags) ? (
             <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-800 dark:text-rose-200 flex gap-2">
               <ShieldAlert className="w-5 h-5 shrink-0" />
-              <p><span className="font-bold">Disqualified — not ranked:</span> {myFlags.filter((f) => (DISQUALIFYING_FLAGS as readonly string[]).includes(f.code)).map((f) => (f as { reason?: string }).reason ?? FLAG_LABELS[f.code] ?? f.code).join("; ")}. Your score still counts in your own analytics.</p>
+              <p><span className="font-bold">Disqualified, not ranked:</span> {myFlags.filter((f) => (DISQUALIFYING_FLAGS as readonly string[]).includes(f.code)).map((f) => (f as { reason?: string }).reason ?? FLAG_LABELS[f.code] ?? f.code).join("; ")}. Your score still counts in your own analytics.</p>
             </div>
           ) : user ? (
             <p className="text-sm text-[var(--text-muted)]">You didn&apos;t take part in this mock.</p>
@@ -133,10 +133,10 @@ function Results() {
                 ))}
               </div>
               <p className={`mt-3 text-sm font-semibold ${mine.qualified ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
-                {mine.qualified ? "Qualified" : "Not qualified"} — cut-offs: General {mine.qualifying_general} · OBC-NCL/EWS {mine.qualifying_obc_ews} · SC/ST/PwD {mine.qualifying_sc_st_pwd}
+                {mine.qualified ? "Qualified" : "Not qualified"}, cut-offs: General {mine.qualifying_general} · OBC-NCL/EWS {mine.qualifying_obc_ews} · SC/ST/PwD {mine.qualifying_sc_st_pwd}
               </p>
               <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)]">
-                As in GATE: one All-India Rank for everyone by marks; equal marks share a rank (no tie-breaker — not age or date of birth). General qualifying mark = higher of 25 and mean + standard deviation ({mine.mean_marks} + {mine.sd_marks}); OBC-NCL/EWS 90% of it, SC/ST/PwD two-thirds. GATE score = 350 + 550 × (marks − qualifying) ÷ (top-candidates mean {mine.topper_mean} − qualifying), shown only when qualified.
+                As in GATE: one All-India Rank for everyone by marks; equal marks share a rank (no tie-breaker. Not age or date of birth). General qualifying mark = higher of 25 and mean + standard deviation ({mine.mean_marks} + {mine.sd_marks}); OBC-NCL/EWS 90% of it, SC/ST/PwD two-thirds. GATE score = 350 + 550 × (marks − qualifying) ÷ (top-candidates mean {mine.topper_mean} − qualifying), shown only when qualified.
                 {!profile?.category && <> <Link href="/profile#personal" className="text-[#0f6b4a] dark:text-[#4af5bf] font-semibold">Set your category</Link> (private) for your own cut-off and category rank.</>}
               </p>
             </div>
@@ -161,7 +161,7 @@ function Results() {
                   );
                 })}
               </div>
-              <p className="mt-2 text-[11px] text-[var(--text-muted)]">Display only — your username and student ID can&apos;t be used to sign in, look you up or change anything.</p>
+              <p className="mt-2 text-[11px] text-[var(--text-muted)]">Display only: your username and student ID can&apos;t be used to sign in, look you up or change anything.</p>
             </div>
           )}
 

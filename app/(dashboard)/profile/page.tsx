@@ -83,7 +83,7 @@ const STUDY_TIMES = [
 
 const SECTIONS = [
   { id: "personal", label: "Personal info", subtitle: "Your identity, background, progress and achievements.", icon: IdCard, tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]" },
-  { id: "avatar", label: "Avatar studio", subtitle: "Your look — free, Silver and Gold styles.", icon: Smile, tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]" },
+  { id: "avatar", label: "Avatar studio", subtitle: "Your look: free, Silver and Gold styles.", icon: Smile, tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]" },
   { id: "design", label: "Design studio", subtitle: "Change the whole look of the app: cards, backgrounds, corners and buttons.", icon: Palette, tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]" },
   { id: "goals", label: "Exam goals", subtitle: "Your target, schedule and the plan it builds.", icon: Target, tint: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400" },
   { id: "preferences", label: "Preferences", subtitle: "Theme, motion and reminders on this device.", icon: SlidersHorizontal, tint: "bg-[#0f6b4a]/10 text-[#0f6b4a]" },
@@ -114,11 +114,11 @@ function suggestBios(f: Form, branchLabel: string, round: number): string[] {
   const exam = `GATE ${f.targetYear} ${branchLabel.includes("Computer") ? "CS" : ""}`.trim();
   const hours = Number(f.dailyHours) || 0;
   const pool = [
-    `${who}${deg ? ` (${deg})` : ""}${at} — aiming for ${goal} in ${exam}.`,
+    `${who}${deg ? ` (${deg})` : ""}${at}, aiming for ${goal} in ${exam}.`,
     `${attempt} at ${exam}. ${hours ? `${hours}h a day, ` : ""}one topic at a time. Target: ${goal}.`,
     `${deg || who}${place}. Preparing for ${exam} with a focus on consistency over cramming.`,
     `On the road to ${exam} 🎯 ${who}${at}, chasing ${goal}.`,
-    `Turning PYQs into progress — ${exam}, target ${goal}.${f.studyTime === "night" ? " Night-owl studier." : f.studyTime?.includes("morning") ? " Early-morning studier." : ""}`,
+    `Turning PYQs into progress for ${exam}, target ${goal}.${f.studyTime === "night" ? " Night-owl studier." : f.studyTime?.includes("morning") ? " Early-morning studier." : ""}`,
     `${who}${place} | ${exam} aspirant | Goal: ${goal}.`,
     `Building strong CS fundamentals for ${exam}${f.college ? ` alongside ${f.college}` : ""}. ${attempt}, all in.`,
     `Mistakes → revision → mastery. ${exam} aspirant aiming for ${goal}.`,
@@ -284,17 +284,17 @@ export default function ProfilePage() {
       if (error) {
         if ((error as any).code === "23505" || /duplicate|unique/i.test(error.message)) {
           setNameStatus({ state: "unavailable", reason: "That username was just taken." });
-          setError("That username was just taken — try another.");
+          setError("That username was just taken. Try another.");
         } else if (/profiles_username_format/.test(error.message)) {
           setError("Usernames can only use lowercase letters, numbers and underscores.");
         } else if (/premium_avatar_requires/.test(error.message)) {
-          setError(/requires_pro/.test(error.message) ? "That avatar style needs Topper — pick another or upgrade on the Plans page." : "That avatar style needs Rank — pick another or upgrade on the Plans page.");
+          setError(/requires_pro/.test(error.message) ? "That avatar style needs Topper. Pick another or upgrade on the Plans page." : "That avatar style needs Rank. Pick another or upgrade on the Plans page.");
         } else if (/phone_locked/.test(error.message)) {
           setError("Your verified mobile number is permanently linked to this account and can't be changed.");
         } else if (/profiles_phone_format/.test(error.message)) {
           setError("Enter a valid 10-digit Indian mobile number, or leave it empty.");
         } else if (/profiles_details_check/.test(error.message)) {
-          setError("One of the details is too long or out of range — please check and try again.");
+          setError("One of the details is too long or out of range. Please check and try again.");
         } else {
           setError(error.message);
         }
@@ -304,7 +304,7 @@ export default function ProfilePage() {
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
     } catch (err: any) {
-      setError(err?.message || "Could not save — please try again.");
+      setError(err?.message || "Could not save: please try again.");
     } finally {
       setSaving(false);
     }
@@ -401,11 +401,11 @@ export default function ProfilePage() {
                         <Sparkles className="w-3.5 h-3.5 transition-transform duration-500 group-hover:rotate-180" /> {bioSuggestions.length ? "More ideas" : "Suggest a bio"}
                       </motion.button>
                     </div>
-                    <textarea value={f.bio} onChange={(e) => set("bio", e.target.value.slice(0, 160))} rows={3} className={`${INPUT} resize-none`} placeholder="A line about you — e.g. Final-year CSE, aiming for IISc." aria-label="A line about you — e.g. Final-year CSE, aiming for IISc." />
+                    <textarea value={f.bio} onChange={(e) => set("bio", e.target.value.slice(0, 160))} rows={3} className={`${INPUT} resize-none`} placeholder="A line about you. E.g. Final-year CSE, aiming for IISc." aria-label="A line about you. E.g. Final-year CSE, aiming for IISc." />
                     <AnimatePresence>
                       {bioSuggestions.length > 0 && (
                         <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-                          <p className="mt-2 mb-1.5 text-xs font-black tracking-normal text-[var(--text-muted)]">Tap one to use it — edit freely after</p>
+                          <p className="mt-2 mb-1.5 text-xs font-black tracking-normal text-[var(--text-muted)]">Tap one to use it. Edit freely after</p>
                           <div className="flex flex-col gap-1.5">
                             {bioSuggestions.map((b, i) => (
                               <motion.button key={b} type="button" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }} whileHover={{ x: 4, scale: 1.01 }}
@@ -444,7 +444,7 @@ export default function ProfilePage() {
                             className="shrink-0 p-1 rounded-md text-[var(--text-muted)] hover:text-[#0f6b4a] hover:bg-[#0f6b4a]/10 transition-colors cursor-pointer"><Copy className="w-3.5 h-3.5" /></button>
                         )}
                       </div>
-                      <p className="text-[10px] text-[var(--text-muted)]">Permanent — can&apos;t be changed</p>
+                      <p className="text-[10px] text-[var(--text-muted)]">Permanent: can&apos;t be changed</p>
                     </div>
                     <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)]/50 px-3.5 py-2.5 min-w-0">
                       <p className="text-xs font-black tracking-normal text-[var(--text-muted)]">Email</p>
@@ -509,7 +509,7 @@ export default function ProfilePage() {
                     </div>
                   </div>
                   <p className="text-[11px] leading-relaxed text-[var(--text-muted)] sm:col-span-2 xl:col-span-1 xl:pt-6">
-                    Private — only you can see it. Used exactly as GATE does: for your qualifying mark and a category rank in mock results. It never changes your All-India Rank or appears on leaderboards.
+                    Private: only you can see it. Used exactly as GATE does: for your qualifying mark and a category rank in mock results. It never changes your All-India Rank or appears on leaderboards.
                   </p>
                 </div>
             </Card>
@@ -538,7 +538,7 @@ export default function ProfilePage() {
                   <div className="sm:col-span-2">
                     <label className={LABEL}><CalendarDays className="w-3.5 h-3.5" /> Your exam date (optional)</label>
                     <DatePicker value={f.examDate} min={`${f.targetYear}-01-01`} max={`${f.targetYear}-03-31`} onChange={(v) => set("examDate", v)} className="sm:max-w-xs" />
-                    <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">Once your admit card is out, set your exact paper date — the countdown and plan use it. Until then we use your branch&apos;s paper day from the IIT Madras schedule ({new Date(examDateFor(Number(f.targetYear) || upcomingYear, null) + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}).</p>
+                    <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">Once your admit card is out, set your exact paper date. The countdown and plan use it. Until then we use your branch&apos;s paper day from the IIT Madras schedule ({new Date(examDateFor(Number(f.targetYear) || upcomingYear, null) + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}).</p>
                   </div>
                 </div>
               </Card>
@@ -568,7 +568,7 @@ export default function ProfilePage() {
                       ))}
                     </div>
                   </div>
-                  <p className="sm:col-span-2 text-[11px] text-[var(--text-muted)]">That&apos;s about <strong className="text-[var(--text-primary)] font-num">{Math.round((Number(f.dailyHours) || 0) * f.studyDays * 10) / 10} hours a week</strong>{daysLeft > 0 ? <> — roughly <strong className="text-[var(--text-primary)] font-num">{Math.round(((Number(f.dailyHours) || 0) * f.studyDays * daysLeft) / 7)}</strong> hours before GATE {f.targetYear}.</> : "."}</p>
+                  <p className="sm:col-span-2 text-[11px] text-[var(--text-muted)]">That&apos;s about <strong className="text-[var(--text-primary)] font-num">{Math.round((Number(f.dailyHours) || 0) * f.studyDays * 10) / 10} hours a week</strong>{daysLeft > 0 ? <>: roughly <strong className="text-[var(--text-primary)] font-num">{Math.round(((Number(f.dailyHours) || 0) * f.studyDays * daysLeft) / 7)}</strong> hours before GATE {f.targetYear}.</> : "."}</p>
                 </div>
               </Card>
             </div>

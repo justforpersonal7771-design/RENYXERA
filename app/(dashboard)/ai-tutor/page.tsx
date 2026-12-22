@@ -1216,7 +1216,7 @@ export default function AITutorWorkspace() {
                     <div className="flex items-center gap-1.5">
                       <span className="text-xs font-black tracking-normal text-[var(--text-muted)]">Dynamic practice set</span>
                       {practiceQuestions.length > 0 && (
-                        <span className="flex items-center gap-1 text-[8px] font-black tracking-normal bg-amber-500/10 text-amber-600 dark:text-amber-400 px-1.5 py-0.5 rounded" title="AI-generated practice — not official GATE questions">
+                        <span className="flex items-center gap-1 text-[8px] font-black tracking-normal bg-amber-500/10 text-amber-600 dark:text-amber-400 px-1.5 py-0.5 rounded" title="AI-generated practice: not official GATE questions">
                           <Sparkles className="w-2.5 h-2.5" />
                           AI Generated
                         </span>

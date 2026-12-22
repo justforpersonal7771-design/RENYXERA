@@ -88,7 +88,7 @@ export default function DownloadsPage() {
 
   const download = async (p: PackDef) => {
     if (!user || busy[p.id] !== undefined) return;
-    if (!online) return toast("You're offline — connect to download.", "error");
+    if (!online) return toast("You're offline: connect to download.", "error");
     setBusy((b) => ({ ...b, [p.id]: 0 }));
     try {
       const k = await getVaultKey(user.id);
@@ -132,7 +132,7 @@ export default function DownloadsPage() {
   const expiresIn = keyInfo?.expiresAt ? Math.max(0, Math.ceil((keyInfo.expiresAt - serverNow()) / 86_400_000)) : null;
 
   return (
-    <TierGate tier="pro" feature="Offline downloads" perk="Save whole papers to this device and practise without internet — on the train, in the library, anywhere.">
+    <TierGate tier="pro" feature="Offline downloads" perk="Save whole papers to this device and practise without internet. On the train, in the library, anywhere.">
     <div className="w-full flex flex-col gap-5 pb-24">
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
@@ -154,7 +154,7 @@ export default function DownloadsPage() {
           <div className="flex items-center gap-2 rounded-xl bg-[var(--surface-secondary)] border border-[var(--border-subtle)] px-3 py-2.5">
             <KeyRound className={`w-4 h-4 shrink-0 ${keyInfo?.error ? "text-amber-500" : "text-emerald-500"}`} />
             <span className="text-[var(--text-secondary)]">
-              {keyInfo?.error === "offline-expired" ? "Offline access expired — connect to renew"
+              {keyInfo?.error === "offline-expired" ? "Offline access expired: connect to renew"
                 : keyInfo?.error ? "Offline access needs a connection"
                 : expiresIn !== null ? <>Offline access for <b className="text-[var(--text-primary)]">{expiresIn} days</b></> : "Checking…"}
             </span>
@@ -201,7 +201,7 @@ export default function DownloadsPage() {
                       {p.questionIds.length} questions
                       {s && <> · {fmtBytes(s.bytes)} · saved {new Date(s.savedAt).toLocaleDateString()}</>}
                     </p>
-                    {stale && <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-amber-600 dark:text-amber-400"><AlertTriangle className="w-3 h-3" /> Updated questions available — download again</p>}
+                    {stale && <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-amber-600 dark:text-amber-400"><AlertTriangle className="w-3 h-3" /> Updated questions available: download again</p>}
                   </div>
                 </div>
                 <div className="mt-3 flex items-center gap-2">

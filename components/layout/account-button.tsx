@@ -145,7 +145,7 @@ export function AccountButton() {
 
   return (
     <>
-      <Link ref={btnRef} href="/profile" aria-label={`${name}${pro ? " (Topper)" : plus ? " (Rank)" : ""} — profile and quick access`} aria-haspopup="menu" aria-expanded={open}
+      <Link ref={btnRef} href="/profile" aria-label={`${name}${pro ? " (Topper)" : plus ? " (Rank)" : ""}, profile and quick access`} aria-haspopup="menu" aria-expanded={open}
         onMouseEnter={show} onMouseLeave={hideSoon} onFocus={show} onBlur={hideSoon}
         onClick={(e) => { e.preventDefault(); if (open && pinned.current) { pinned.current = false; setOpen(false); } else { pinned.current = true; show(); } }}
         className={`avatar-fx group relative flex items-center rounded-none outline-none shrink-0 ${pro ? "is-pro" : plus ? "is-plus" : ""}`}>

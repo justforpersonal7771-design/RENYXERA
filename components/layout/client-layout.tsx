@@ -99,7 +99,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     if (flag) {
       sessionStorage.removeItem(SIGNED_OUT_FLAG);
       useToastStore.getState().show(
-        flag === "remote" ? "This device was signed out from your account settings." : flag === "idle" ? "Signed out after 30 days without use — sign in again to continue." : flag === "everywhere" ? "Signed out on all devices" : "Signed out",
+        flag === "remote" ? "This device was signed out from your account settings." : flag === "idle" ? "Signed out after 30 days without use. Sign in again to continue." : flag === "everywhere" ? "Signed out on all devices" : "Signed out",
         flag === "remote" || flag === "idle" ? "info" : "success"
       );
     }
@@ -276,7 +276,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
           own height (top-16 = 64px, matching header.h-16 in topbar.tsx) and
           run to the bottom. That's a structural fix, not a cosmetic one: the
           native scrollbar a browser renders is always sized to match the
-          scrolling element's own box — as long as that box spanned the full
+          scrolling element's own box: as long as that box spanned the full
           viewport height (the previous h-full + pt-* padding approach), the
           scrollbar necessarily extended up behind the fixed topbar too, no
           matter how the thumb itself was styled. Starting the box below the

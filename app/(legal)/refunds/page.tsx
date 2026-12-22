@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Refund & Cancellation Policy — RENYXERA",
+  title: "Refund & Cancellation Policy | RENYXERA",
   description: "RENYXERA's refund and cancellation policy for paid plans.",
 };
 

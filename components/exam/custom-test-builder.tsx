@@ -224,7 +224,7 @@ export const CustomTestBuilder = forwardRef<CustomTestBuilderHandle, CustomTestB
 
       {focusSet && (
         <div className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 rounded-lg px-3 py-2 leading-relaxed">
-          Focus Target is on ({focusSet.size} in-goal topics) — every block below is restricted to those topics. "Available" counts already reflect this.
+          Focus Target is on ({focusSet.size} in-goal topics), every block below is restricted to those topics. "Available" counts already reflect this.
         </div>
       )}
 
@@ -400,7 +400,7 @@ export const CustomTestBuilder = forwardRef<CustomTestBuilderHandle, CustomTestB
       </button>
 
       {/* "Generate Custom Draft" now lives in the parent's sticky bar, beside the
-          Deployment Type dropdown — triggered via the imperative handle above. */}
+          Deployment Type dropdown: triggered via the imperative handle above. */}
 
     </div>
   );

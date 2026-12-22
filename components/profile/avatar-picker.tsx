@@ -65,7 +65,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
         </div>
         <div className="flex-1 @3xl:flex-none @3xl:text-center min-w-0">
           <p className="text-base font-extrabold text-[var(--text-primary)]">{current.label}</p>
-          <p className="text-[11px] text-[var(--text-muted)] mt-0.5">Generated just for you — never an uploaded photo.</p>
+          <p className="text-[11px] text-[var(--text-muted)] mt-0.5">Generated just for you. Never an uploaded photo.</p>
           <motion.button type="button" onClick={shuffle} whileTap={{ scale: 0.95 }}
             className="mt-3 inline-flex items-center gap-2 h-9 px-4 rounded-xl grad-brand text-white text-sm font-semibold shadow-md cursor-pointer">
             <motion.span animate={{ rotate: spin * 360 }} transition={{ duration: 0.5, ease: "easeOut" }} className="inline-flex"><Shuffle className="w-4 h-4" /></motion.span>
@@ -85,7 +85,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
                 const selected = p.id === value.style;
                 const locked = TIER_RANK[tier] < TIER_RANK[p.tier];
                 return (
-                  <motion.button key={p.id} type="button" role="radio" aria-checked={selected} aria-label={locked ? `${p.label} — needs ${p.tier === "pro" ? "Topper" : "Rank"}` : p.label} title={p.label}
+                  <motion.button key={p.id} type="button" role="radio" aria-checked={selected} aria-label={locked ? `${p.label}, needs ${p.tier === "pro" ? "Topper" : "Rank"}` : p.label} title={p.label}
                     onClick={() => (locked ? setOffer({ label: p.label, tier: p.tier }) : (setOffer(null), onChange({ ...value, style: p.id })))}
                     initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}
                     whileHover={{ y: -4, rotate: -2, scale: 1.04 }} whileTap={{ scale: 0.95 }}

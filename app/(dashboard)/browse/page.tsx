@@ -85,7 +85,7 @@ export default function BrowseTopicsPage() {
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {s.topics.map(([topic, n]) => (
                       <li key={topic} className="max-w-full">
-                        <Link href={`/setup?subject=${encodeURIComponent(s.subject)}&topic=${encodeURIComponent(topic)}`} title={`${n} questions — practise this topic${inFocus && !inFocus.has(topic) ? " (outside your Focus Target)" : ""}`}
+                        <Link href={`/setup?subject=${encodeURIComponent(s.subject)}&topic=${encodeURIComponent(topic)}`} title={`${n} questions: practise this topic${inFocus && !inFocus.has(topic) ? " (outside your Focus Target)" : ""}`}
                           className="card-inset group relative inline-flex max-w-full items-center gap-2 overflow-hidden !rounded-full py-1.5 pl-3 pr-1.5 text-[12.5px] font-medium text-[var(--text-primary)] transition hover:-translate-y-px">
                           <span aria-hidden className="absolute inset-y-0 left-0 bg-[color-mix(in_srgb,var(--tint-ink)_12%,transparent)]" style={{ width: `${(n / max) * 100}%` }} />
                           <span className={`relative min-w-0 truncate ${inFocus && !inFocus.has(topic) ? "opacity-50" : ""}`}>{inFocus?.has(topic) ? "★ " : ""}{topic}</span>

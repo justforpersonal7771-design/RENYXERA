@@ -81,7 +81,7 @@ export function ExamCountdownCard() {
       <div className="relative border-t border-[var(--border-subtle)] pt-3 space-y-1.5">
         <p className="text-xs font-black tracking-normal text-[var(--text-muted)] mb-2">Scheduled ahead</p>
         {upcomingScheduled.length === 0 ? (
-          <p className="text-[11px] font-semibold text-[var(--text-muted)] py-2">Nothing scheduled yet — plan your next session.</p>
+          <p className="text-[11px] font-semibold text-[var(--text-muted)] py-2">Nothing scheduled yet: plan your next session.</p>
         ) : (
           upcomingScheduled.map((e) => (
             <div key={e.id} className="flex items-center gap-2 py-1.5">

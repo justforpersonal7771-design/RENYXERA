@@ -7,7 +7,7 @@ import { SYLLABUS, SYLLABUS_GROUPS } from "@/lib/seo/syllabus";
 import { Sparkline, StatTile, TrendBadge } from "@/components/seo/charts";
 
 export const metadata: Metadata = {
-  title: "GATE CS Previous Year Questions (2017–2026) — Free, Paper-wise & Topic-wise | RENYXERA",
+  title: "GATE CS Previous Year Questions (2017–2026), Free, Paper-wise & Topic-wise | RENYXERA",
   description: "Every official GATE Computer Science paper from 2017 to 2026, question by question, with the official answers and an exam-like practice simulator. Browse paper-wise or subject-wise with weightage trends.",
   alternates: { canonical: "/pyq" },
   openGraph: { title: "GATE CS Previous Year Questions (2017–2026)", description: "Every official GATE CS paper, question by question, with official answers.", type: "website", images: ["/og/default.png"] },
@@ -59,7 +59,7 @@ export default function PyqIndexPage() {
 
       {others.map(({ info, papers: ops }) => (
         <section key={info.code} aria-labelledby={`papers-${info.code}`}>
-          <h2 id={`papers-${info.code}`} className="text-xl font-extrabold text-[var(--text-primary)] mb-4 flex items-center gap-2"><FileText className="w-5 h-5 text-[#0f6b4a]" /> GATE {info.paper} — {info.short}</h2>
+          <h2 id={`papers-${info.code}`} className="text-xl font-extrabold text-[var(--text-primary)] mb-4 flex items-center gap-2"><FileText className="w-5 h-5 text-[#0f6b4a]" /> GATE {info.paper}, {info.short}</h2>
           <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {ops.map((p) => (
               <li key={p.slug}>

@@ -107,7 +107,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
         const r = await fetch("/api/billing/interest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ planId, source: "plans_page" }) });
         if (!r.ok) throw new Error("Couldn't save that right now.");
         setInterested((x) => [...x, planId]);
-        useToastStore.getState().show(`Thanks! ${plan.tier === "pro" ? "Topper" : "Rank"} isn't open yet — we'll let you know the day it launches.`, "success");
+        useToastStore.getState().show(`Thanks! ${plan.tier === "pro" ? "Topper" : "Rank"} isn't open yet: we'll let you know the day it launches.`, "success");
         return;
       }
       if (!signedIn) { useToastStore.getState().show("Sign in first to upgrade.", "info"); return; }
@@ -126,9 +126,9 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
         onFail: (m) => useToastStore.getState().show(m, "error"),
         onPaid: async () => {
           const toast = useToastStore.getState();
-          toast.show("Payment received — activating your plan…", "success");
+          toast.show("Payment received: activating your plan…", "success");
           const ok = await waitForTier(ent.accountKey, plan.tier);
-          toast.show(ok ? `You're on ${plan.tier === "pro" ? "Topper" : "Rank"} — enjoy!` : "Payment received. Your plan will appear within a minute — no need to pay again.", ok ? "success" : "info");
+          toast.show(ok ? `You're on ${plan.tier === "pro" ? "Topper" : "Rank"}, enjoy!` : "Payment received. Your plan will appear within a minute. No need to pay again.", ok ? "success" : "info");
           if (ok) { startPurchaseTour(plan.tier); onDone?.(); }
         },
       });
@@ -298,7 +298,7 @@ export function PlansContent({ onDone, inModal = false }: { onDone?: () => void;
         })()}
       </AnimatePresence>,
         document.body)}
-      <p className="text-center text-[11px] text-[var(--text-muted)]">{payments ? "Payments are processed securely by our payment partner (UPI, cards, net banking). Your plan unlocks once the payment is confirmed." : "Plans aren't on sale yet. Tapping a button only tells us you're interested — no payment is taken."}</p>
+      <p className="text-center text-[11px] text-[var(--text-muted)]">{payments ? "Payments are processed securely by our payment partner (UPI, cards, net banking). Your plan unlocks once the payment is confirmed." : "Plans aren't on sale yet. Tapping a button only tells us you're interested: no payment is taken."}</p>
     </div>
   );
 }

@@ -164,7 +164,7 @@ export function AuthListener() {
             return;
           }
           localStorage.setItem(IDLE_KEY, String(Date.now()));
-        } catch { /* storage blocked — skip */ }
+        } catch { /* storage blocked. Skip */ }
       }
 
       // 7E: an invite link (/r/<code>) opened before signing up — claim it once, then forget it.
@@ -176,7 +176,7 @@ export function AuthListener() {
             const { data } = await supabase.rpc("claim_referral", { p_code: ref });
             if (data === "ok") {
               const { useToastStore } = await import("@/store/use-toast-store");
-              useToastStore.getState().show("Invite applied — practise on 2 different days and you both earn bonus AI requests.", "success");
+              useToastStore.getState().show("Invite applied: practise on 2 different days and you both earn bonus AI requests.", "success");
             }
           }
           const { sendAcquisition } = await import("@/lib/growth/acquisition");

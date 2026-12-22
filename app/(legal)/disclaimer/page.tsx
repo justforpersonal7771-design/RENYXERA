@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Disclaimer — RENYXERA",
+  title: "Disclaimer | RENYXERA",
   description: "RENYXERA's relationship to GATE, how our questions, answers, AI explanations and predictions should be used.",
 };
 
@@ -22,7 +22,7 @@ export default function DisclaimerPage() {
             connected to</strong> the Indian Institutes of Technology (IITs), the Indian Institute of Science (IISc), the
             GATE organising institutes, the National Coordination Board – GATE, or the Ministry of Education.
             &ldquo;GATE&rdquo; is used only to describe the exam our content helps you prepare for. For official information —
-            dates, eligibility, syllabus, results — always rely on the official GATE website of the organising institute.
+            dates, eligibility, syllabus, results. Always rely on the official GATE website of the organising institute.
           </p>
         </section>
 
@@ -32,7 +32,7 @@ export default function DisclaimerPage() {
             Previous-year questions are reproduced from the question papers released publicly by the organising
             institutes, for practice, with the year and session shown. Answers are taken from the official final answer
             keys, including cases where the official key accepts more than one answer or awards marks to everyone.
-            We check carefully, but transcription errors can happen — if something looks wrong, please{" "}
+            We check carefully, but transcription errors can happen. If something looks wrong, please{" "}
             <Link href="/contact" className={A}>tell us</Link>.
           </p>
         </section>

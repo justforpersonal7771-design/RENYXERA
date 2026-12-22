@@ -33,7 +33,7 @@ export function SignedOutWelcome() {
         Practise like the real exam. Let your account remember everything.
       </h2>
       <p className="mt-3 text-sm sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-        Sign in once and your branch, targets, mistakes and scores stay with you — so every session starts exactly where the last one ended.
+        Sign in once and your branch, targets, mistakes and scores stay with you. So every session starts exactly where the last one ended.
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button type="button" onClick={() => openAuth("signup")}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Contact — RENYXERA",
+  title: "Contact | RENYXERA",
   description: "How to reach RENYXERA for support, feedback, data requests and content corrections.",
 };
 
@@ -26,11 +26,11 @@ export default function ContactPage() {
         <section>
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">What to write to us about</h2>
           <ul className="list-disc pl-5 space-y-1.5">
-            <li><strong className="text-[var(--text-primary)]">A wrong answer or typo in a question</strong> — include the paper and question number (for example, &ldquo;GATE CS 2024 FN, Q23&rdquo;). We aim to fix accepted reports within 24 hours.</li>
-            <li><strong className="text-[var(--text-primary)]">Account or sign-in problems</strong> — tell us the email you signed up with. Never send us your password.</li>
-            <li><strong className="text-[var(--text-primary)]">Your data</strong> — you can download everything yourself from <Link href="/profile#security" className={A}>Profile → Account &amp; security → Export my data</Link>. To have your account and data deleted, email us from the address on the account.</li>
-            <li><strong className="text-[var(--text-primary)]">Payments and refunds</strong> — see our <Link href="/refunds" className={A}>Refund policy</Link>. For a billing error or a technical fault, email us from your account address with the payment reference and the reason.</li>
-            <li><strong className="text-[var(--text-primary)]">Feedback, ideas or partnerships</strong> — always welcome.</li>
+            <li><strong className="text-[var(--text-primary)]">A wrong answer or typo in a question</strong>: include the paper and question number (for example, &ldquo;GATE CS 2024 FN, Q23&rdquo;). We aim to fix accepted reports within 24 hours.</li>
+            <li><strong className="text-[var(--text-primary)]">Account or sign-in problems</strong>: tell us the email you signed up with. Never send us your password.</li>
+            <li><strong className="text-[var(--text-primary)]">Your data</strong>: you can download everything yourself from <Link href="/profile#security" className={A}>Profile → Account &amp; security → Export my data</Link>. To have your account and data deleted, email us from the address on the account.</li>
+            <li><strong className="text-[var(--text-primary)]">Payments and refunds</strong>: see our <Link href="/refunds" className={A}>Refund policy</Link>. For a billing error or a technical fault, email us from your account address with the payment reference and the reason.</li>
+            <li><strong className="text-[var(--text-primary)]">Feedback, ideas or partnerships</strong>: always welcome.</li>
           </ul>
         </section>
 

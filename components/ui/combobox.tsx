@@ -130,7 +130,7 @@ export function Combobox({
                 <p className="mt-1.5 px-1 text-[10px] text-[var(--text-muted)]">{filtered.length} match{filtered.length === 1 ? "" : "es"}{onAddCustom ? " · not listed? type it and add it" : ""}</p>
               </div>
               <div role="listbox" className="max-h-72 overflow-y-auto custom-scrollbar p-1.5">
-                {rows.length === 0 && <p className="px-3 py-6 text-center text-xs text-[var(--text-muted)]">Nothing matches — keep typing to add your own.</p>}
+                {rows.length === 0 && <p className="px-3 py-6 text-center text-xs text-[var(--text-muted)]">Nothing matches: keep typing to add your own.</p>}
                 {rows.map((r, i) => {
                   const header = r.kind === "opt" && r.o.group !== lastGroup ? (lastGroup = r.o.group) : null;
                   const selected = r.kind === "opt" && r.o.value === value;

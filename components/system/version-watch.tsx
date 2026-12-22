@@ -40,7 +40,7 @@ export function VersionWatch() {
         const { build } = (await res.json()) as { build: string | null };
         if (!build || build === MINE) return;
         if (window.location.pathname.startsWith("/exam/session")) {
-          useToastStore.getState().show("A newer version is available — it will load after your test.", "info");
+          useToastStore.getState().show("A newer version is available. It will load after your test.", "info");
           return;
         }
         reloadOnce();

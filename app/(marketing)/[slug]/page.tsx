@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const sc = branchOfSyllabusSlug(slug);
   if (sc) {
     const sb = branchByCode(sc)!;
-    const title = `GATE ${sb.paper} Syllabus 2027 (Official) — Topic-wise Weightage | RENYXERA`;
+    const title = `GATE ${sb.paper} Syllabus 2027 (Official), Topic-wise Weightage | RENYXERA`;
     const description = `The official GATE 2027 ${sb.name} syllabus with the marks weightage of every subject and topic in GATE ${sb.paper} papers ${BANK_SUMMARY[sc]?.years ?? ""}, and the most repeated topics.`;
     return { title, description, alternates: { canonical: `/${slug}` }, openGraph: { title, description, type: "article", images: [`/og/${sb.slug}.png`] } };
   }
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!b) return {};
   const title = b.live
     ? `GATE ${b.paper} 2027: Previous Year Questions, Syllabus & AI Mentor | RENYXERA`
-    : `GATE ${b.paper} (${b.short}) Preparation — Coming to RENYXERA`;
+    : `GATE ${b.paper} (${b.short}) Preparation. Coming to RENYXERA`;
   const description = b.live
     ? `Prepare for GATE ${b.name} with every official paper ${BANK_SUMMARY[b.code] ? `from ${BANK_SUMMARY[b.code]!.years.replace("–", " to ")}` : "available"}, an exam-like test simulator, mistake analytics and an AI mentor. Free to start.`
     : `GATE ${b.name} preparation is coming to RENYXERA: past papers with solutions, topic-wise practice and full mocks. Join the waitlist to be notified at launch.`;
@@ -60,8 +60,8 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
       ? { q: `Is there a GATE ${b.paper} Telegram channel?`, a: `Yes. The GATE ${b.paper} channel posts one official previous-year question every morning, with the answer hidden in the same post until you tap it, and the discussion group at ${TELEGRAM_CHAT.replace("https://", "")} has a topic for ${b.paper}. One link joins every channel: ${TELEGRAM_FOLDER.replace("https://", "")}.` }
       : null,
     b.live
-      ? { q: "Is RENYXERA free?", a: "Yes — you can practise official papers, build custom tests and track your progress for free, as a guest or with an account." }
-      : { q: `When will GATE ${b.paper} be available on RENYXERA?`, a: `We're planning to open ${b.short} in ${b.plannedLaunch}. Join the waitlist and we'll email you once — the day it goes live.` },
+      ? { q: "Is RENYXERA free?", a: "Yes: you can practise official papers, build custom tests and track your progress for free, as a guest or with an account." }
+      : { q: `When will GATE ${b.paper} be available on RENYXERA?`, a: `We're planning to open ${b.short} in ${b.plannedLaunch}. Join the waitlist and we'll email you once. The day it goes live.` },
   ].filter((f): f is { q: string; a: string } => f !== null);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -178,7 +178,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-[var(--text-muted)]">Summary for orientation — always check the official GATE {b.paper} syllabus from the organising IIT.</p>
+          <p className="mt-4 text-xs text-[var(--text-muted)]">Summary for orientation: always check the official GATE {b.paper} syllabus from the organising IIT.</p>
         </section>
       )}
 

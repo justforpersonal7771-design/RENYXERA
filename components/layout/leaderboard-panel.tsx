@@ -55,7 +55,7 @@ export function LeaderboardButton({ bare = false }: { bare?: boolean } = {}) {
         setFresh(true);
         // First visit ever: just remember, don't announce old results.
         if (!seen) writeSeen(latest.results_at);
-        else if (!toasted.current) { toasted.current = true; toast(`Results are out: ${latest.title} — open the leaderboard to see your rank.`, "success"); }
+        else if (!toasted.current) { toasted.current = true; toast(`Results are out: ${latest.title.replace(/\s[\u2014\u2013]\s.*/, "")}. Open the leaderboard to see your rank.`, "success"); }
       }
       // Light up the moment the next results are released while the app is open.
       const next = ((data as Mock[]) ?? []).map((m) => Date.parse(m.results_at)).filter((t) => t > now).sort((a, b) => a - b)[0];
@@ -92,7 +92,7 @@ export function LeaderboardButton({ bare = false }: { bare?: boolean } = {}) {
         className={`${bare ? "hidden " : ""}nav-act z-10 relative p-2 transition-colors cursor-pointer group ${
           open ? "lb-open !bg-[#0f6b4a] text-white" : fresh ? "lb-open !bg-[#0f6b4a] text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         }`}
-        aria-label={fresh ? "Leaderboard — new results published" : "Leaderboard"}
+        aria-label={fresh ? "Leaderboard: new results published" : "Leaderboard"}
         title={fresh ? "New results published" : "Leaderboard"}
       >
         <motion.span

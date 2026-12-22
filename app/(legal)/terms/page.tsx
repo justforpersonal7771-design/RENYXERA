@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Terms of Service — RENYXERA",
+  title: "Terms of Service | RENYXERA",
   description: "The terms governing your use of RENYXERA.",
 };
 
@@ -30,7 +30,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">3. Your account</h2>
-          <p>You're responsible for the accuracy of the information you provide and for keeping your login credentials confidential. Free accounts are, as the name says, free — creating one doesn't obligate you to pay for anything. One account is for one person; see §7 on device limits for paid plans.</p>
+          <p>You're responsible for the accuracy of the information you provide and for keeping your login credentials confidential. Free accounts are, as the name says, free. Creating one doesn't obligate you to pay for anything. One account is for one person; see §7 on device limits for paid plans.</p>
         </section>
 
         <section>
@@ -49,7 +49,7 @@ export default function TermsOfServicePage() {
 
         <section>
           <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">5. Intellectual property</h2>
-          <p>The RENYXERA name, logo, and platform (excluding the underlying, publicly-known GATE syllabus and the specific PYQ text itself, which we compile and present but did not originally author) are our property or that of our licensors. Content you submit — notes, bookmarks, forum posts once available — remains yours; by posting it, you grant us a license to store, display, and process it in order to operate the service (e.g. showing your own notes back to you, or surfacing a public forum answer to other users).</p>
+          <p>The RENYXERA name, logo, and platform (excluding the underlying, publicly-known GATE syllabus and the specific PYQ text itself, which we compile and present but did not originally author) are our property or that of our licensors. Content you submit (notes, bookmarks, forum posts once available) remains yours; by posting it, you grant us a license to store, display, and process it in order to operate the service (e.g. showing your own notes back to you, or surfacing a public forum answer to other users).</p>
         </section>
 
         <section>
@@ -85,7 +85,7 @@ export default function TermsOfServicePage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">12. AI Mentor — accuracy disclaimer</h2>
+          <h2 className="text-lg font-bold text-[var(--text-primary)] mb-2">12. AI Mentor: accuracy disclaimer</h2>
           <p><strong className="text-[var(--text-primary)]">Study materials.</strong> The books, lessons, labs, figures and quizzes in Study are copyrighted works owned by RENYXERA. A purchase gives you a personal, non-transferable licence to read them on your own account until your access ends. You may not copy, scrape, download, reproduce, resell, share your account for, or republish any part of them, and you may not use them to train or build another product. Copies are traceable to the account they came from, and we may suspend an account and take legal action for a breach.</p>
           <p>The AI Mentor uses Google's Gemini models to generate explanations and hints. Like any AI system, it can occasionally be wrong. Use it as a study aid, not a substitute for verifying an answer against the official key or your own understanding. We continuously work to improve accuracy but don't guarantee it.</p>
         </section>

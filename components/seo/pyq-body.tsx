@@ -74,8 +74,8 @@ export function PyqBody({ id, type, question, options, paperYearShift }: { id: s
           <Play className="w-4 h-4 fill-current" /> Practise the full {paperYearShift} paper
         </Link>
       </div>
-      {state === "error" && <p className="mt-2 text-sm text-rose-600">Couldn&apos;t load the answer — check your connection.</p>}
-      {state === "limited" && <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">Too many answers checked in a short time — try again in a minute.</p>}
+      {state === "error" && <p className="mt-2 text-sm text-rose-600">Couldn&apos;t load the answer. Check your connection.</p>}
+      {state === "limited" && <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">Too many answers checked in a short time. Try again in a minute.</p>}
     </MathJaxContext>
   );
 }

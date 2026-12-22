@@ -35,7 +35,7 @@ export default function DashboardError({
     <div className="flex flex-col items-center justify-center min-h-[50vh] gap-3 px-4 text-center">
       <h2 className="text-xl font-bold text-[var(--text-primary)]">{stale ? "A new version is available" : "This page did not load"}</h2>
       <p className="text-sm text-[var(--text-secondary)] max-w-md">
-        {stale ? "Reload to continue — your data is saved on this device." : "This page hit an unexpected problem. Your data is safe; try again or reload the page."}
+        {stale ? "Reload to continue: your data is saved on this device." : "This page hit an unexpected problem. Your data is safe; try again or reload the page."}
       </p>
       <div className="flex gap-2">
         {!stale && (

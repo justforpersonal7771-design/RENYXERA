@@ -35,7 +35,7 @@ export function DeviceLimitDialog() {
       if (!r.ok) throw new Error();
       setInfo(null);
       const again = await deviceHeartbeat();
-      if (!again?.deviceLimit) useToastStore.getState().show("Done — Topper now works on this device.", "success");
+      if (!again?.deviceLimit) useToastStore.getState().show("Done: Topper now works on this device.", "success");
     } catch {
       useToastStore.getState().show("Couldn't sign that device out. Please try again.", "error");
     } finally { setBusy(null); }

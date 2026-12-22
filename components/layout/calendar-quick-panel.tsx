@@ -133,7 +133,7 @@ export function CalendarQuickPanel({ onClose }: { onClose: () => void }) {
     >
       {/* Header — clips its own decorative blur + matches the panel's rounded top corners.
           The outer panel itself must NOT clip (overflow-hidden), or the quick-add
-          CustomDropdown's popover list — absolutely positioned within this panel —
+          CustomDropdown's popover list: absolutely positioned within this panel —
           gets cut off and never appears. */}
       <div className="relative overflow-hidden rounded-t-[20px] p-4 flex items-center justify-between gap-2 grad-brand">
         <div className="relative flex items-center gap-2.5">

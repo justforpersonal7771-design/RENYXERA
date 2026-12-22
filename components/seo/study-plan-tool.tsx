@@ -187,7 +187,7 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
       <ScheduleModal open={scheduling} onClose={() => setScheduling(false)} sections={sections} marks={marks} fixedHours={fixed} examDate={examDate} hoursPerDay={hours} daysPerWeek={days} branchLabel={`GATE ${BRANCHES.find((x) => x.code === code)?.paper ?? ""}`} />
 
       <div className="flex flex-col sm:flex-row gap-3">
-        <Link href="/" className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white font-bold shadow-lg">Track this plan in RENYXERA — free</Link>
+        <Link href="/" className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white font-bold shadow-lg">Track this plan in RENYXERA. Free</Link>
         <Link href={syllabusHref(code)} className="inline-flex items-center justify-center h-11 px-5 rounded-xl border border-[var(--border)] font-semibold text-[var(--text-primary)]">See the syllabus with weightage</Link>
       </div>
     </div>

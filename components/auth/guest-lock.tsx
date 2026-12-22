@@ -47,7 +47,7 @@ export function GuestLock({ feature, description, children }: GuestLockProps) {
     // unlock card ended up below the fold, leaving guests a blurred page to scroll.
     <div data-fill-height="always" className="relative w-full h-full overflow-hidden">
       {/* `inert` (not just pointer-events-none) also pulls this out of keyboard/
-          screen-reader focus — a blurred, non-interactive preview shouldn't be
+          screen-reader focus: a blurred, non-interactive preview shouldn't be
           tabbable. */}
       <div aria-hidden="true" inert className="select-none blur-md opacity-40 saturate-50">
         {children}

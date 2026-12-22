@@ -29,7 +29,7 @@ export function TodayCard({ pendingMistakes, streak, sessions = [] }: { pendingM
         <div>
           <p className="text-xs font-black tracking-normal text-[#0f6b4a] dark:text-[#4af5bf]">Today</p>
           <p className="mt-1 text-lg font-extrabold text-[var(--text-primary)]">
-            {n > 0 ? `Revise ${n} question${n === 1 ? "" : "s"} you got wrong · about ${n * MIN_PER_QUESTION} min` : "Your revision queue is clear — take a fresh practice set"}
+            {n > 0 ? `Revise ${n} question${n === 1 ? "" : "s"} you got wrong · about ${n * MIN_PER_QUESTION} min` : "Your revision queue is clear. Take a fresh practice set"}
           </p>
         </div>
         {streak > 0 && (

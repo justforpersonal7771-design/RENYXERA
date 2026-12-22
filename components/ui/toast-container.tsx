@@ -32,7 +32,7 @@ export function ToastContainer() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: 40, scale: 0.96, transition: { duration: 0.15 } }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
-              className={`pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-xl border shadow-lg backdrop-blur-md bg-[var(--surface)]/95 ${COLORS[toast.type]}`}
+              className={`pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-none border-2 !border-[var(--text-primary)] shadow-[4px_4px_0_var(--text-primary)] bg-[var(--surface)]/95 ${COLORS[toast.type]}`}
             >
               <Icon className="w-4 h-4 shrink-0 mt-0.5" />
               <span className="text-xs font-semibold text-[var(--text-primary)] leading-relaxed">

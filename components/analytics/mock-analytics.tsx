@@ -57,7 +57,7 @@ export function MockAnalytics() {
         <div className="rounded-xl border border-dashed border-[var(--border)] p-6 text-center">
           <Medal className="w-8 h-8 mx-auto text-[#4af5bf]" />
           <p className="mt-2 text-sm font-semibold text-[var(--text-primary)]">No mock results yet</p>
-          <p className="text-xs text-[var(--text-muted)]">Take a Sunday All-India Mock — your rank, percentile and GATE score trend will build up here.</p>
+          <p className="text-xs text-[var(--text-muted)]">Take a Sunday All-India Mock. Your rank, percentile and GATE score trend will build up here.</p>
         </div>
       ) : (
         <>

@@ -265,7 +265,7 @@ export default function ExamSessionPage() {
           </motion.div>
           <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">{isMockSession ? "Disqualified from this mock" : "Test disqualified"}</h2>
           <p className="text-sm text-[var(--text-secondary)]">{disqualifiedReason} Your paper was submitted automatically and won&apos;t count on the leaderboard. Your answers are saved and you can still review them{isMockSession ? " when results are released" : ""}.</p>
-          <p className="text-[11px] text-[var(--text-muted)]">Other candidates are not affected. Keep the exam window open during a test — you&apos;ll get a warning each time you leave.</p>
+          <p className="text-[11px] text-[var(--text-muted)]">Other candidates are not affected. Keep the exam window open during a test. You&apos;ll get a warning each time you leave.</p>
           <button onClick={() => router.push(`/exam/results?id=${sessionId}`)} className="mt-2 h-12 w-full rounded-xl bg-[var(--surface-secondary)] border border-[var(--border)] font-semibold text-[var(--text-primary)] cursor-pointer">Continue</button>
         </motion.div>
       </div>
@@ -399,7 +399,7 @@ export default function ExamSessionPage() {
                  <button
                    onClick={async () => {
                      if (isMockSession) {
-                       if (await confirmDialog({ title: "Leave the mock?", message: "The All-India Mock clock keeps running — like the real exam, it can't be paused. Come back from the Mocks page to continue before time runs out.", confirmLabel: "Leave anyway", cancelLabel: "Keep going", tone: "warning", icon: "leave" })) {
+                       if (await confirmDialog({ title: "Leave the mock?", message: "The All-India Mock clock keeps running. Like the real exam, it can't be paused. Come back from the Mocks page to continue before time runs out.", confirmLabel: "Leave anyway", cancelLabel: "Keep going", tone: "warning", icon: "leave" })) {
                          router.push("/mocks");
                        }
                      } else if (await confirmDialog({ title: "Leave this exam?", message: "It will be paused and saved, so you can resume it later from the dashboard.", confirmLabel: "Pause & leave", cancelLabel: "Keep going", tone: "warning", icon: "leave" })) {
@@ -631,7 +631,7 @@ export default function ExamSessionPage() {
                             else setLastPrompt(true);
                           });
                         }}
-                        title={(currentResponse?.selectedOptions?.length || currentResponse?.natValue) ? "Mark for review — your answer will be counted" : "Mark for review"}
+                        title={(currentResponse?.selectedOptions?.length || currentResponse?.natValue) ? "Mark for review: your answer will be counted" : "Mark for review"}
                         className="btn-soft btn-peri relative group flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold"
                       >
                         <Flag className="w-3.5 h-3.5 transition-transform group-hover:-rotate-12" /> Mark &amp; next
@@ -776,7 +776,7 @@ export default function ExamSessionPage() {
                 <AlertTriangle className="w-7 h-7" />
               </motion.div>
               <h2 id="tab-warn-title" className="mt-3 text-xl font-extrabold text-[var(--text-primary)]">Warning {tabWarning} of {MOCK_TAB_SWITCH_LIMIT - 1}</h2>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">You left the exam window. That isn&apos;t allowed during a test — {MOCK_TAB_SWITCH_LIMIT - tabWarning === 1 ? "one more time and" : `after ${MOCK_TAB_SWITCH_LIMIT - tabWarning} more times`} your paper is submitted automatically and disqualified from ranking.</p>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">You left the exam window. That isn&apos;t allowed during a test, {MOCK_TAB_SWITCH_LIMIT - tabWarning === 1 ? "one more time and" : `after ${MOCK_TAB_SWITCH_LIMIT - tabWarning} more times`} your paper is submitted automatically and disqualified from ranking.</p>
               <div className="mt-4 flex justify-center gap-1.5" aria-hidden="true">
                 {Array.from({ length: MOCK_TAB_SWITCH_LIMIT }).map((_, i) => (
                   <span key={i} className={`h-2 w-8 rounded-full ${i < tabWarning ? "bg-[var(--tint-butter-ink)]" : "bg-[var(--surface)]"}`} />
