@@ -848,4 +848,5 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Dark mobile sweep: Home, Test Centre, Analytics all one green family, no purple (23 Dec).
 - [x] Analytics layout shift fixed: 0.259 to 0.038 mobile (L-172). Open: load time (LCP) on Home/Study/Analytics, split globals.css.
 - [x] Load-time check: CSS split not worth it; MathJax deferred on Analytics/leaderboard (L-173, committed, push with next batch).
+- [x] Study new tab gap, selected subject, reader scrollbar, dark card greens (L-174). Open: check on mobile.
 - [ ] Avatar foil mats with a real Rank/Topper account; plans modal on mobile.

@@ -82,7 +82,7 @@ export default function StudyNewTab() {
         <section aria-label="Section and subject" className="card-pastel flex min-h-0 flex-col p-4" data-tint="peri">
           <div className="flex shrink-0 flex-wrap gap-1.5">{SECTIONS.map((s) => <button key={s.id} type="button" aria-pressed={section === s.id} onClick={() => { setSection(s.id); setBookId(CS_SHELF.find((b) => b.band === s.id)!.id); }} className={`${section === s.id ? "pill-ink" : "pill-soft"} !h-9 !px-3 text-sm`}>{s.label}</button>)}</div>
           <ul className="custom-scrollbar mt-3 min-h-0 flex-1 space-y-1.5 overflow-y-auto p-1.5 pr-2">{books.map((b) => (
-            <li key={b.id}><button type="button" aria-pressed={book?.id === b.id} onClick={() => setBookId(b.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left ${book?.id === b.id ? "bg-[var(--surface)] shadow-sm ring-2 ring-[var(--tint-ink)]" : "bg-[var(--surface)]/60 hover:bg-[var(--surface)]"}`}>
+            <li key={b.id}><button type="button" aria-pressed={book?.id === b.id} onClick={() => setBookId(b.id)} className={`sb-row flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left ${book?.id === b.id ? "sb-on bg-[var(--surface)] shadow-sm ring-2 ring-[var(--tint-ink)]" : "bg-[var(--surface)]/60 hover:bg-[var(--surface)]"}`}>
               <span aria-hidden className="h-8 w-1.5 shrink-0 rounded-full" style={{ background: `var(--tint-${b.tint ?? "peri"}-ink)` }} />
               <span className="min-w-0 flex-1 text-sm font-bold text-[var(--text-primary)]">{b.title}</span>
               <span className="shrink-0 text-xs font-semibold text-[var(--text-secondary)]">{b.chapters.length} chapters</span>

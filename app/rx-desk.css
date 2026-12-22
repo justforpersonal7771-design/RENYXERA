@@ -1067,3 +1067,26 @@ html:not([data-look]) body main .ph-sub.ph-sub.ph-sub.ph-sub, html:not([data-loo
 
 /* Plans: a shorter headline so the plans show above the fold on desktop (L-171) */
 html:not([data-look]) .plans-hd .ed-title { font-size: clamp(34px, 4.4vw, 64px); }
+
+/* Study new tab: the chosen subject reads as selected, the others lift on hover (L-174) */
+html:not([data-look]) body main button.sb-row.sb-row.sb-row { border: 2px solid transparent; border-radius: 0 !important; transition: transform .2s cubic-bezier(.23,1,.32,1), box-shadow .2s, background-color .2s; }
+@media (hover: hover) and (pointer: fine) { html:not([data-look]) body main button.sb-row.sb-row.sb-row:not(.sb-on):hover { border-color: var(--text-primary); transform: translate(-2px,-2px); box-shadow: 3px 3px 0 var(--text-primary); } }
+html:not([data-look]) body main button.sb-row.sb-on.sb-on.sb-on { background: var(--text-primary) !important; border-color: var(--text-primary); box-shadow: 4px 4px 0 var(--rx-acc, #0f6b4a) !important; --tw-ring-shadow: 0 0 #0000; }
+html:not([data-look]) body main button.sb-row.sb-on.sb-on.sb-on :is(span, span.font-bold) { color: var(--background) !important; }
+html:not([data-look]) body main button.sb-row.sb-on.sb-on.sb-on > span[aria-hidden] { background: #4af5bf !important; }
+
+/* Dark mode, second pass (L-174): the older "edge" dark style (blue-black cards) and the per-section tints derived from the violet card accent
+   still painted brown and navy on card panels. Every dark card now uses the same forest-green tokens. */
+html.dark:not([data-look])[data-dk], html.dark:not([data-look]) { --background: #08110d; --surface: #0f1c16; --surface-secondary: #14251d; }
+html.dark:not([data-look]) [data-section] :is(.card-pastel, .card-band, .card-well, .card-glass, .card-inset),
+html.dark:not([data-look]) .study-lesson :is(.card-pastel, .card-band, .card-well, .card-glass, .card-inset) {
+  --tint-mint: #163226;  --tint-mint-ink: #8fdcaa; --tint-sky: #123029; --tint-sky-ink: #86e0c8; --tint-rose: #1a3225; --tint-rose-ink: #a8e6bf;
+  --tint-lilac: #14301f; --tint-lilac-ink: #9fe6b4; --tint-peach: #19321f; --tint-peach-ink: #b4e69c; --tint-butter: #1c3a26; --tint-butter-ink: #c4ecaa;
+  --tint-peri: #15332c;  --tint-peri-ink: #8ee8d0;
+}
+html.dark:not([data-look])[data-dk] :is(.card-pastel, .card-well, .card-band)[data-tint] {
+  background: #0f1c16 !important; border: 2px solid rgba(232,241,234,.22) !important; box-shadow: inset 0 3px 0 var(--tint-ink, #4af5bf), 4px 4px 0 rgba(74,245,191,.35) !important;
+}
+html.dark:not([data-look])[data-dk] :is(.card-pastel, .card-well)[data-tint] :is(.card-pastel, .card-well)[data-tint] { background: #14251d !important; box-shadow: inset 0 2px 0 var(--tint-ink, #4af5bf) !important; }
+html.dark:not([data-look])[data-dk="midnight"] :is(.card-pastel, .card-well, .card-band)[data-tint] { background: #0f1c16 !important; }
+html.dark:not([data-look])[data-dk] .study-lesson :is(.card-pastel, .card-well, .card-band)[data-tint] { box-shadow: inset 0 3px 0 var(--tint-ink, #4af5bf) !important; border-width: 1px !important; }

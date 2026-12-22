@@ -967,3 +967,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Measured:** CSS is about 83 KB compressed in total, so splitting it is not worth the risk to the many override rules. The 3.4 MB of JavaScript seen on Home is mostly background prefetch of other pages (recharts is in a prefetched chunk), not blocking.
 - **Fix:** MathJax (970 KB) no longer starts at once on Analytics, Analytics coach and the leaderboard (they have no formulas); it waits for idle time like the other formula-free screens.
 - **Code:** components/layout/lazy-mathjax.tsx.
+
+## L-174 · 23 Dec 2026 · Study new tab, reader scrollbar, dark card colours
+- **Cause:** (1) /study/new was treated as a "bare" chapter screen, so the navbar was hidden but the page still left a 48px empty strip. (2) The chosen subject on the New tab had only a thin ring that the poster look hides. (3) The app scrollbar thumb only followed the page, but the study reader scrolls inside its own lesson column, so no bar showed. (4) Dark card panels were still blue-black (older "edge" dark style, the default) with brown and navy tints taken from a violet accent.
+- **Fix:** /study/new uses the normal navbar; chosen subject is an ink row with paper text, mint bar and offset shadow, others lift on hover; the thumb now follows the lesson column in the reader; dark cards, nested cards and all section tints use the forest-green tokens in every dark style. Checked New tab and a chapter in light and dark at 1440px.
+- **Not checked:** mobile for these screens.
+- **Code:** lib/layout/bare.ts, app/(dashboard)/study/new/page.tsx, components/study/lesson-renderer.tsx, components/ui/app-scrollbar.tsx, app/rx-desk.css.

@@ -19,6 +19,9 @@ export function AppScrollbar() {
     const layout = () => {
       raf = 0;
       sc = document.getElementById("app-scroll");
+      // the study reader scrolls in its own lesson column while the page itself is fixed: the thumb follows that column then
+      const inner = document.querySelector<HTMLElement>("[data-study-scroll]");
+      if (sc && inner && sc.scrollHeight - sc.clientHeight < 4 && inner.scrollHeight - inner.clientHeight >= 4) sc = inner;
       const root = document.documentElement;
       if (!sc || !classic()) { root.classList.remove("app-sb-on"); t.style.display = "none"; return; }
       root.classList.add("app-sb-on");
@@ -36,7 +39,7 @@ export function AppScrollbar() {
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(layout); };
     const poke = () => { ask(); t.classList.add("live"); window.clearTimeout(hideT); hideT = window.setTimeout(() => t.classList.remove("live"), 1100); };
-    const onScroll = (e: Event) => { if ((e.target as HTMLElement | null)?.id === "app-scroll") poke(); };
+    const onScroll = (e: Event) => { if (((e.target as HTMLElement | null)?.id === "app-scroll" || (e.target as HTMLElement | null)?.hasAttribute?.("data-study-scroll"))) poke(); };
     const down = (e: PointerEvent) => { if (!sc) return; t.setPointerCapture(e.pointerId); drag = { y: e.clientY, top: sc.scrollTop }; t.classList.add("drag"); e.preventDefault(); };
     const mv = (e: PointerEvent) => { if (!drag || !sc) return; const r = sc.getBoundingClientRect(); const h = t.offsetHeight; sc.scrollTop = drag.top + ((e.clientY - drag.y) / Math.max(1, r.height - h)) * (sc.scrollHeight - sc.clientHeight); };
     const up = () => { drag = null; t.classList.remove("drag"); };
