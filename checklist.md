@@ -850,4 +850,5 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Load-time check: CSS split not worth it; MathJax deferred on Analytics/leaderboard (L-173, committed, push with next batch).
 - [x] Study new tab gap, selected subject, reader scrollbar, dark card greens (L-174). Mobile checked light and dark (390px): New tab, reader, Mocks, AI desk.
 - [x] Exam edge cases: offline and reload resume fine; second tab now locked (L-175). Open: timer expiry auto-submit needs a manual run.
+- [x] Dark sweep (desktop): Interview, Tools green; Battles Citadel is brown on purpose (game art), owner to decide. Admin skipped: needs an admin login and the console is on hold.
 - [ ] Avatar foil mats with a real Rank/Topper account; plans modal on mobile.
