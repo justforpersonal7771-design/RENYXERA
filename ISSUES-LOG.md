@@ -1000,3 +1000,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** the subject list was read from the question bank once, when the panel mounted. If the bank was still loading, the list stayed empty for good: no subject picker, a subtitle of " · marks this week" and a board stuck on its loading skeleton. The first subject was also chosen alphabetically (Verbal Aptitude), so the board was often empty. The picker itself kept a rounded pill look from an old dialog rule.
 - **Fix:** the list is read again when the bank finishes loading; the default is the subject the student has practised most; with no subject the board says "Subjects are still loading" instead of a skeleton; the picker is square with an ink edge and offset shadow (needed an id-strength selector to beat the dialog pill rule). Checked light and dark.
 - **Code:** components/layout/leaderboard-panel.tsx, app/rx-desk.css.
+
+## L-180 · 23 Dec 2026 · Em-dash rewrite, lib copy
+- **Done:** on-screen copy in lib (house promos, sign-in messages, plan text, branch lock text, test names such as "Year Paper: ...", exam integrity reason, the AI Mentor report export) now uses plain punctuation. Type-check clean. Test names already saved keep their old text.
+- **Left:** Telegram messages and tiers (Telegram is deferred), AI prompt text, server-only messages and the study lesson content.
+- **Code:** lib/ads/house-promos.ts, lib/auth-messages.ts, lib/billing/plans.ts, lib/branch/account.ts, lib/exam/describe-test-config.ts, lib/exam/integrity-rules.ts, lib/export/markdown-export.ts.

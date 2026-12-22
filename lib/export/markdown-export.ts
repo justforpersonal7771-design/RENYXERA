@@ -47,7 +47,7 @@ export interface StudyReportInput {
 export function buildStudyReportMarkdown(input: StudyReportInput): string {
   const lines: string[] = [];
 
-  lines.push(`# RENYXERA — AI Mentor Study Report`);
+  lines.push(`# RENYXERA: AI Mentor Study Report`);
   lines.push(``);
   lines.push(`_Generated ${input.generatedAt}_`);
   lines.push(``);
@@ -119,7 +119,7 @@ export function buildStudyReportMarkdown(input: StudyReportInput): string {
     lines.push(`_No active suggestions._`);
   } else {
     input.studyPlanSuggestions.forEach(s => {
-      lines.push(`- **[${s.priority}] ${s.title}** (${s.suggestedDate}) — ${s.reason}`);
+      lines.push(`- **[${s.priority}] ${s.title}** (${s.suggestedDate}), ${s.reason}`);
     });
   }
   lines.push(``);
@@ -143,7 +143,7 @@ export function buildStudyReportMarkdown(input: StudyReportInput): string {
     lines.push(`_No timeline milestones yet._`);
   } else {
     input.timeline.slice(0, 30).forEach(t => {
-      lines.push(`- **${new Date(t.timestamp).toLocaleDateString()}** — ${t.title}: ${t.description}`);
+      lines.push(`- **${new Date(t.timestamp).toLocaleDateString()}**: ${t.title}: ${t.description}`);
     });
   }
   lines.push(``);

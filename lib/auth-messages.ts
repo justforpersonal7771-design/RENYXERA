@@ -32,11 +32,11 @@ export const PASSWORD_RULES = [
 export function friendlyAuthError(message: string): string {
   const m = message.toLowerCase();
   if (m.includes("rate limit") && m.includes("email"))
-    return "We can't send more emails right now — our email service has an hourly limit. Please try again in a little while, or continue with Google.";
+    return "We can't send more emails right now. Our email service has an hourly limit. Please try again in a little while, or continue with Google.";
   if (m.includes("rate limit") || m.includes("too many"))
     return "Too many attempts. Please wait a minute and try again.";
   if (m.includes("invalid login credentials")) return "Email or password is incorrect.";
-  if (m.includes("email not confirmed")) return "Please confirm your email first — check your inbox for the link.";
+  if (m.includes("email not confirmed")) return "Please confirm your email first. Check your inbox for the link.";
   if (m.includes("already registered") || m.includes("already been registered"))
     return "An account with this email already exists. Try signing in instead.";
   if (m.includes("captcha")) return "The security check expired. Please wait for \"Verified\" and try again.";

@@ -18,7 +18,7 @@ export const isDisqualified = (flags: IntegrityFlag[] | null | undefined) =>
   (flags ?? []).some((f) => (DISQUALIFYING_FLAGS as readonly string[]).includes(f.code));
 
 export const FLAG_TEXT: Record<string, string> = {
-  disqualified: "left the exam window too many times — the paper was submitted automatically",
+  disqualified: "left the exam window too many times. The paper was submitted automatically",
   tab_switches: `left the exam window ${MOCK_TAB_SWITCH_LIMIT} or more times`,
   over_time: "submitted after the time limit",
   question_set_mismatch: "answers outside the mock's paper",

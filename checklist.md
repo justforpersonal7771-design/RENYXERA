@@ -853,4 +853,5 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Dark sweep (desktop): Interview, Tools green; Battles Citadel is brown on purpose (game art), owner to decide. Admin skipped: needs an admin login and the console is on hold.
 - [x] Citadel green (L-176); em-dash rewrite in app and components (L-177, lib and study content still to do); toast timing and look (L-178).
 - [x] Leaderboard By-subject bug (list never reloaded, default subject) and square picker (L-179).
+- [x] Em-dash rewrite in lib screen copy (L-180, committed, push with next batch). Left: Telegram, AI prompts, lesson content.
 - [ ] Avatar foil mats with a real Rank/Topper account; plans modal on mobile.

@@ -25,7 +25,7 @@ const book = (q: string) => `https://www.amazon.in/s?k=${encodeURIComponent(q)}$
 const BOOKS: Omit<Promo, "kind" | "tone">[] = [
   { id: "clrs", title: "Introduction to Algorithms (CLRS)", blurb: "The standard reference behind most GATE algorithm questions.", cta: "View the book", href: book("Introduction to Algorithms Cormen"), subjects: ["algorithm", "data structure", "graph", "sorting"] },
   { id: "rosen", title: "Discrete Mathematics and Its Applications (Rosen)", blurb: "Logic, sets, relations, combinatorics and graph theory, with worked examples.", cta: "View the book", href: book("Discrete Mathematics and Its Applications Rosen"), subjects: ["discrete", "graph theory", "combinator", "logic", "set theory"] },
-  { id: "korth", title: "Database System Concepts (Korth)", blurb: "Normalisation, SQL, transactions and indexing — the DBMS syllabus in one book.", cta: "View the book", href: book("Database System Concepts Korth"), subjects: ["database", "dbms", "sql", "normal", "transaction"] },
+  { id: "korth", title: "Database System Concepts (Korth)", blurb: "Normalisation, SQL, transactions and indexing. The DBMS syllabus in one book.", cta: "View the book", href: book("Database System Concepts Korth"), subjects: ["database", "dbms", "sql", "normal", "transaction"] },
   { id: "galvin", title: "Operating System Concepts (Galvin)", blurb: "Scheduling, synchronisation, deadlocks, memory and file systems.", cta: "View the book", href: book("Operating System Concepts Galvin"), subjects: ["operating system", "scheduling", "deadlock", "paging", "memory"] },
   { id: "tanenbaum", title: "Computer Networks (Tanenbaum)", blurb: "Layers, routing, TCP/IP and error control, explained clearly.", cta: "View the book", href: book("Computer Networks Tanenbaum"), subjects: ["network", "tcp", "routing", "ip "] },
   { id: "dragon", title: "Compilers: Principles, Techniques & Tools", blurb: "The \"Dragon Book\" for parsing, syntax-directed translation and code generation.", cta: "View the book", href: book("Compilers Principles Techniques and Tools Aho"), subjects: ["compiler", "parsing", "lexical", "syntax"] },
@@ -37,9 +37,9 @@ const BOOKS: Omit<Promo, "kind" | "tone">[] = [
 ];
 
 const HOUSE: Promo[] = [
-  { id: "mock", kind: "house", title: "Free All-India Mock — every Sunday", blurb: "A full GATE CS paper, exactly 180 minutes, ranked across India with your GATE score.", cta: "See the schedule", href: "/mocks", subjects: [], tone: "violet" },
+  { id: "mock", kind: "house", title: "Free All-India Mock: every Sunday", blurb: "A full GATE CS paper, exactly 180 minutes, ranked across India with your GATE score.", cta: "See the schedule", href: "/mocks", subjects: [], tone: "violet" },
   { id: "calculator", kind: "house", title: "What rank do your marks get?", blurb: "GATE score, likely All-India Rank and qualifying marks for your category.", cta: "Try the calculator", href: "/tools/gate-score-calculator", subjects: [], tone: "emerald" },
-  { id: "challenge", kind: "house", title: "This week's 10-question challenge", blurb: "Same 10 past-GATE questions for everyone this week — see where you stand.", cta: "Take the challenge", href: "/mocks#challenge", subjects: [], tone: "amber" },
+  { id: "challenge", kind: "house", title: "This week's 10-question challenge", blurb: "Same 10 past-GATE questions for everyone this week. See where you stand.", cta: "Take the challenge", href: "/mocks#challenge", subjects: [], tone: "amber" },
   { id: "practice", kind: "house", title: "Practise this subject in the exam simulator", blurb: "Timed, GATE-style tests with analytics that find your weak topics.", cta: "Start practising", href: "/setup", subjects: [], tone: "sky" },
 ];
 

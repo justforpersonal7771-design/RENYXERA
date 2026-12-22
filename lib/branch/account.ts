@@ -9,7 +9,7 @@ import type { BranchCode } from "@/lib/branches";
 type Rpc = { rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<{ data: unknown; error: { code?: string; message: string } | null }>; from: (t: string) => any };
 
 const MESSAGES: Record<string, string> = {
-  locked: "Your branch is already final — the one change has been used.",
+  locked: "Your branch is already final. The one change has been used.",
   same_branch: "That is already your branch.",
   branch_not_open: "That branch isn't open yet.",
   mock_in_progress: "Finish your live All-India mock first, then change branch.",
