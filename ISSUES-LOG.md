@@ -995,3 +995,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** every toast vanished after 3.2 s, too fast for a three-line message such as "Results are out"; that one also showed the mock's old date; toasts were rounded and pastel.
 - **Fix:** time on screen now follows message length (3.5 to 10 s, errors a little longer); the mock date is dropped from that message; toasts are square with an ink edge and offset shadow.
 - **Code:** store/use-toast-store.ts, components/layout/leaderboard-panel.tsx, components/ui/toast-container.tsx.
+
+## L-179 · 23 Dec 2026 · Leaderboard "By subject" bug and rounded picker
+- **Cause:** the subject list was read from the question bank once, when the panel mounted. If the bank was still loading, the list stayed empty for good: no subject picker, a subtitle of " · marks this week" and a board stuck on its loading skeleton. The first subject was also chosen alphabetically (Verbal Aptitude), so the board was often empty. The picker itself kept a rounded pill look from an old dialog rule.
+- **Fix:** the list is read again when the bank finishes loading; the default is the subject the student has practised most; with no subject the board says "Subjects are still loading" instead of a skeleton; the picker is square with an ink edge and offset shadow (needed an id-strength selector to beat the dialog pill rule). Checked light and dark.
+- **Code:** components/layout/leaderboard-panel.tsx, app/rx-desk.css.

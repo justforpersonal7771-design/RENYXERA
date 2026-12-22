@@ -1090,3 +1090,6 @@ html.dark:not([data-look])[data-dk] :is(.card-pastel, .card-well, .card-band)[da
 html.dark:not([data-look])[data-dk] :is(.card-pastel, .card-well)[data-tint] :is(.card-pastel, .card-well)[data-tint] { background: #14251d !important; box-shadow: inset 0 2px 0 var(--tint-ink, #4af5bf) !important; }
 html.dark:not([data-look])[data-dk="midnight"] :is(.card-pastel, .card-well, .card-band)[data-tint] { background: #0f1c16 !important; }
 html.dark:not([data-look])[data-dk] .study-lesson :is(.card-pastel, .card-well, .card-band)[data-tint] { box-shadow: inset 0 3px 0 var(--tint-ink, #4af5bf) !important; border-width: 1px !important; }
+
+/* Leaderboard subject picker: square poster control inside the panel (L-179) */
+html:not([data-look]):not(#lb-id) body :is([role="dialog"], main, body) .lb-sub.lb-sub.lb-sub.lb-sub.lb-sub.lb-sub.lb-sub.lb-sub > div > button.w-full.w-full.w-full.w-full { border-radius: 0 !important; border: 2px solid var(--text-primary) !important; box-shadow: 3px 3px 0 var(--text-primary) !important; background: var(--surface) !important; }

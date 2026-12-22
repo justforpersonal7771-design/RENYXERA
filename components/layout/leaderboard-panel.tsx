@@ -8,6 +8,8 @@ import { QuestionRepository } from "@/lib/repository/question-repository";
 import { challengeTitle } from "@/lib/exam/weekly-challenge";
 import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
+import { useAnalyticsStore } from "@/store/use-analytics-store";
+import { useDataStore } from "@/store/use-data-store";
 import { ProCrown } from "@/components/brand/pro-crown";
 import { Trophy, X, ArrowUp, ArrowDown, Leaf as Sparkles, Medal, Loader2, Lock } from "lucide-react";
 import { useAuthStore } from "@/store/use-auth-store";
@@ -156,9 +158,17 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
   const [tiers, setTiers] = useState<Record<string, "plus" | "pro">>({});
   const [settled, setSettled] = useState(false);
   const [scope, setScope] = useState<Scope>("all");
-  const subjects = useMemo(() => { try { return QuestionRepository.getAvailableSubjects(); } catch { return []; } }, []);
+  // The subject list comes from the question bank, which may still be loading when the panel first opens: recompute once it is ready.
+  const bankReady = useDataStore((s) => s.isInitialized);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const subjects = useMemo(() => { try { return QuestionRepository.getAvailableSubjects(); } catch { return []; } }, [bankReady]);
   const [subject, setSubject] = useState<string>("");
-  useEffect(() => { if (!subject && subjects.length) setSubject(subjects[0]); }, [subjects, subject]);
+  // Start on the subject the student has practised most (not the first one alphabetically), so the board is not empty by default.
+  const mostPractised = useAnalyticsStore((s) => s.dashboardMetrics?.subjectPerformance?.slice().sort((a, b) => b.attempted - a.attempted)[0]?.subject);
+  useEffect(() => {
+    if (subject || !subjects.length) return;
+    setSubject(mostPractised && subjects.includes(mostPractised) ? mostPractised : subjects[0]);
+  }, [subjects, subject, mostPractised]);
 
   useEffect(() => {
     let cancelled = false;
@@ -172,7 +182,7 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
       } else if (tab === "challenge") {
         data = (await sb.rpc("board", { p_scope: "challenge", p_key: challengeTitle(), p_days: 7, p_limit: 50, p_branch: getCurrentBranch() })).data;
       } else {
-        if (scope === "subject" && !subject) return;
+        if (scope === "subject" && !subject) { setRows([]); return; }
         const r = await sb.rpc("board", { p_scope: scope, p_key: scope === "subject" ? subject : null, p_days: 7, p_limit: 50, p_branch: getCurrentBranch() });
         // Before migration 0016 only the overall board exists.
         data = r.error && scope === "all" ? (await sb.rpc("practice_leaderboard", { p_days: 7, p_limit: 50, p_branch: getCurrentBranch() })).data : r.data;
@@ -251,7 +261,7 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
               ))}
             </div>
             {scope === "subject" && subjects.length > 0 && (
-              <CustomDropdown value={subject} onChange={setSubject} options={subjects.map((sb) => ({ value: sb, label: sb }))} placeholder="Choose a subject" />
+              <div className="lb-sub"><CustomDropdown value={subject} onChange={setSubject} options={subjects.map((sb) => ({ value: sb, label: sb }))} placeholder="Choose a subject" /></div>
             )}
           </div>
         )}
@@ -282,7 +292,7 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
               {tab === "mock" ? (mocks.length ? "No ranked attempts in this mock." : "Mock ranks appear here when the first results are published.")
                 : tab === "challenge" ? <>Nobody has taken this week&apos;s challenge yet. <Link href="/mocks#challenge" onClick={onClose} className="font-extrabold text-[#0f6b4a] underline underline-offset-4 dark:text-[#4af5bf]">Take it</Link></>
                 : scope === "college" ? "Add your college in Profile → Personal info to see classmates here."
-                : scope === "subject" ? `No marks in ${subject} this week yet. Practise it to get on this board.`
+                : scope === "subject" ? (subject ? `No marks in ${subject} this week yet. Practise it to get on this board.` : "Subjects are still loading. Try again in a moment.")
                 : signedIn ? "No practice scored this week yet. Take a test to get on the board." : "Sign in and take a test to join the board."}
               </p>
               {signedIn || tab !== "practice" ? null : <Link href="/login" onClick={onClose} className="mt-4 inline-flex h-10 items-center border-2 border-[var(--text-primary)] bg-[#0f6b4a] px-4 font-mono text-[11px] font-extrabold uppercase tracking-[.1em] text-white shadow-[3px_3px_0_var(--text-primary)]">Sign in</Link>}
