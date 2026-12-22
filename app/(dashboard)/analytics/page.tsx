@@ -198,7 +198,7 @@ export default function AnalyticsDashboardPage() {
         <SmartUpgrade context="analytics" />
         {/* 1. HUD gauges */}
         {loadingIntel ? (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             {[0, 1, 2, 3].map((i) => <div key={i} className="skeleton-shimmer h-[124px] rounded-2xl" />)}
           </div>
         ) : intel && (
@@ -227,6 +227,7 @@ export default function AnalyticsDashboardPage() {
 
         <SectionHead title="What to do next" hint="From your latest attempts" />
         {/* 2. Insights + adaptive path */}
+        {loadingIntel && <div className="skeleton-shimmer h-[420px] rounded-2xl lg:h-[340px]" aria-hidden />}
         {!loadingIntel && intel && (
           <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

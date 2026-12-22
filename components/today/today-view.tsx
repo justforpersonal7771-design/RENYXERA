@@ -66,7 +66,7 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
           <h1 className="today-greet font-display text-[28px] font-medium leading-tight tracking-[-0.03em] sm:text-[32px]">{greet}{first ? <>, <em>{first}</em></> : ""}</h1>
           <p className="mt-0.5 text-sm text-[var(--text-muted)]">{date} · IST</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex min-h-[34px] flex-wrap gap-2">
           {days !== null && <span className="today-chip today-count"><CalendarClock className="h-3.5 w-3.5" aria-hidden /><span className="font-num today-count__n">{days}</span> days to GATE {year}</span>}
           {streak > 0 && <span className="today-chip"><Flame className="h-3.5 w-3.5" aria-hidden /><span className="font-num">{streak}</span>-day streak</span>}
         </div>

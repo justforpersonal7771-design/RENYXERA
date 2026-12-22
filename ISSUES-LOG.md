@@ -956,3 +956,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** the free Start card came first and the cards wiped in one by one while scrolling, so visitors saw a long free list, a huge headline and blank space before any paid plan.
 - **Fix:** Rank and Topper now lead (two columns); Start is a slim strip at the end with a "View all features" toggle; the pinned wipe-in is off; the Plans headline is smaller and the intro line is hidden on mobile so the first plan shows on screen at 390px and 1440px. Checked light and dark.
 - **Code:** components/billing/plans-content.tsx, app/(dashboard)/plans/page.tsx, app/rx-desk.css.
+
+## L-172 · 23 Dec 2026 · Analytics layout shift
+- **Cause:** the loading placeholder used a 2-column grid on mobile (the real cards are 1 column), nothing held the space of the insights block, and the "days to GATE / streak" chips appeared late and pushed the page down.
+- **Fix:** placeholder grid matches the real one, an insights-sized placeholder while loading, and a reserved row for the chips. Measured on a production build with 4x CPU slowdown: Analytics CLS 0.259 to 0.038 on mobile; all four screens under 0.1.
+- **Not fixed:** load time (LCP) is still 4 to 7 s under that slowdown on Home, Study and Analytics; needs a bundle and CSS split.
+- **Code:** app/(dashboard)/analytics/page.tsx, components/today/today-view.tsx.
