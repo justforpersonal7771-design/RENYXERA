@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
       const title = parsed.data.title ?? "";
       if (title.startsWith(CHALLENGE_PREFIX)) {
         const key = title.slice(CHALLENGE_PREFIX.length);
-        if (key !== challengeWeekKey()) return NextResponse.json({ error: "This week's challenge has changed — open it again." }, { status: 400 });
+        if (key !== challengeWeekKey()) return NextResponse.json({ error: "This week's challenge has changed. Open it again." }, { status: 400 });
         const { data: all } = await db.from("questions").select("id").eq("branch_code", branch);
         const want = new Set(challengeQuestionIds((all ?? []).map((q) => q.id as string), key));
         if (ids.length !== want.size || ids.some((id) => !want.has(id))) return NextResponse.json({ error: "Question set doesn't match this week's challenge." }, { status: 400 });

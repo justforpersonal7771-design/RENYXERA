@@ -421,7 +421,7 @@ export default function ProfilePage() {
                     <p className="mt-1 text-right text-[11px] text-[var(--text-muted)] font-num">{f.bio.length}/160</p>
                   </div>
                   <div className="sm:col-span-2">
-                    <label className={LABEL}><Phone className="w-3.5 h-3.5" /> Mobile number <span className="font-normal normal-case tracking-normal text-[var(--text-muted)]">— optional</span></label>
+                    <label className={LABEL}><Phone className="w-3.5 h-3.5" /> Mobile number <span className="font-normal normal-case tracking-normal text-[var(--text-muted)]">(optional)</span></label>
                     <div className="relative max-w-sm">
                       <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-[var(--text-muted)]">+91</span>
                       <input type="tel" inputMode="numeric" autoComplete="tel-national" value={f.phone} onChange={(e) => set("phone", e.target.value.replace(/\D/g, "").slice(0, 10))} readOnly={phoneLocked} aria-readonly={phoneLocked} className={`${INPUT} pl-12 ${phoneLocked ? "opacity-70 cursor-not-allowed" : ""}`} placeholder="10-digit mobile number" aria-label="10-digit mobile number" />

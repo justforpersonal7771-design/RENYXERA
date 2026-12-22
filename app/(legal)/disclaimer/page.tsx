@@ -21,7 +21,7 @@ export default function DisclaimerPage() {
             RENYXERA is an independent study tool. It is <strong className="text-[var(--text-primary)]">not affiliated with, endorsed by or
             connected to</strong> the Indian Institutes of Technology (IITs), the Indian Institute of Science (IISc), the
             GATE organising institutes, the National Coordination Board – GATE, or the Ministry of Education.
-            &ldquo;GATE&rdquo; is used only to describe the exam our content helps you prepare for. For official information —
+            &ldquo;GATE&rdquo; is used only to describe the exam our content helps you prepare for. For official information:
             dates, eligibility, syllabus, results. Always rely on the official GATE website of the organising institute.
           </p>
         </section>

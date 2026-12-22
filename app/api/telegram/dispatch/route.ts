@@ -151,7 +151,7 @@ export async function POST(req: NextRequest) {
       const { error } = await db.from("telegram_sent").insert({ key: `weak:${a.user_id}:${t.date}` });
       if (error) continue;
       const top = w.weak_topics.slice(0, 3);
-      const text = ["🎯 <b>Your weakest topics right now</b>", ...top.map((x) => `• ${html(x.topic)} — ${x.pct}% correct`), "", "A short set on the first one is the quickest win."].join("\n");
+      const text = ["🎯 <b>Your weakest topics right now</b>", ...top.map((x) => `• ${html(x.topic)}: ${x.pct}% correct`), "", "A short set on the first one is the quickest win."].join("\n");
       if (await deliver(a, text, [[{ text: `Practise ${top[0].topic.slice(0, 28)}`, url: appLink(`/setup?topic=${encodeURIComponent(top[0].topic)}`) }]])) out.weak++;
     }
   }

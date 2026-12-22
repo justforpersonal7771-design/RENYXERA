@@ -35,7 +35,7 @@ export function UpgradeModalHost() {
       <div role="dialog" aria-modal="true" aria-label="Choose a plan" className="plan-modal relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden border-2 border-[var(--text-primary)] bg-[var(--background)] shadow-[8px_8px_0_var(--text-primary)]">
         <span aria-hidden className="block h-2 shrink-0" style={{ background: "var(--rx-acc, #0f6b4a)" }} />
         <div className="flex items-center justify-between gap-3 border-b-2 border-[var(--text-primary)] bg-[var(--surface)] px-5 py-3">
-          <p className="inline-flex min-w-0 items-center gap-2.5 font-mono text-[12px] font-extrabold uppercase tracking-[0.16em] text-[var(--text-primary)]"><Sparkles className="h-4 w-4 shrink-0 text-[var(--rx-acc,#0f6b4a)]" aria-hidden /> <span className="truncate">{reason ?? "Choose your plan"}</span></p>
+          <p className="inline-flex min-w-0 items-start sm:items-center gap-2.5 font-mono text-[12px] font-extrabold uppercase tracking-[0.16em] text-[var(--text-primary)]"><Sparkles className="h-4 w-4 shrink-0 text-[var(--rx-acc,#0f6b4a)]" aria-hidden /> <span className="min-w-0 break-words leading-snug">{reason ?? "Choose your plan"}</span></p>
           <button type="button" onClick={close} aria-label="Close" className="plan-x grid h-9 w-9 shrink-0 cursor-pointer place-items-center"><X className="h-4 w-4" /></button>
         </div>
         {plus && pro && <p className="plan-kicker bg-[var(--text-primary)] px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--background)]">Rank is about {plus} a day · Topper about {pro} a day</p>}

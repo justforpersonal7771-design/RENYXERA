@@ -142,6 +142,8 @@ export function AuthListener() {
 
       const user = session?.user ? { id: session.user.id, email: session.user.email ?? null, created_at: session.user.created_at ?? null } : null;
       setSession(user);
+      // Start the profile request now so it runs alongside the storage switch instead of after it.
+      const profileRequest = user ? fetchProfile(user.id) : null;
       await applyUserChange(user?.id ?? null, true);
       IDBManager.markNamespaceResolved();
 
@@ -167,23 +169,6 @@ export function AuthListener() {
         } catch { /* storage blocked. Skip */ }
       }
 
-      // 7E: an invite link (/r/<code>) opened before signing up — claim it once, then forget it.
-      if (user) {
-        try {
-          const ref = localStorage.getItem("renyxera:ref");
-          if (ref) {
-            localStorage.removeItem("renyxera:ref");
-            const { data } = await supabase.rpc("claim_referral", { p_code: ref });
-            if (data === "ok") {
-              const { useToastStore } = await import("@/store/use-toast-store");
-              useToastStore.getState().show("Invite applied: practise on 2 different days and you both earn bonus AI requests.", "success");
-            }
-          }
-          const { sendAcquisition } = await import("@/lib/growth/acquisition");
-          await sendAcquisition(supabase);
-        } catch { /* non-fatal */ }
-      }
-
       const checkIn = async () => {
         if (cancelled || document.hidden || !useAuthStore.getState().user) return;
         try { localStorage.setItem(IDLE_KEY, String(Date.now())); } catch { /* ignore */ }
@@ -201,7 +186,7 @@ export function AuthListener() {
       document.addEventListener("visibilitychange", onVisible);
       stopHeartbeat = () => { clearInterval(beat); document.removeEventListener("visibilitychange", onVisible); };
       if (user) {
-        const profile = await fetchProfile(user.id);
+        const profile = await profileRequest;
         setProfile(profile);
         // The account's branch is profiles.target_branch; if this device opened another
         // branch's data (first visit, or changed on another device), reload into it.
@@ -211,6 +196,25 @@ export function AuthListener() {
         }
       }
       setLoading(false);
+      // Invite claim and acquisition stamp need the network but nothing on screen waits for them, so they run after the app is shown.
+      void (async () => {
+        // 7E: an invite link (/r/<code>) opened before signing up — claim it once, then forget it.
+        if (user) {
+          try {
+            const ref = localStorage.getItem("renyxera:ref");
+            if (ref) {
+              localStorage.removeItem("renyxera:ref");
+              const { data } = await supabase.rpc("claim_referral", { p_code: ref });
+              if (data === "ok") {
+                const { useToastStore } = await import("@/store/use-toast-store");
+                useToastStore.getState().show("Invite applied: practise on 2 different days and you both earn bonus AI requests.", "success");
+              }
+            }
+            const { sendAcquisition } = await import("@/lib/growth/acquisition");
+            await sendAcquisition(supabase);
+          } catch { /* non-fatal */ }
+        }
+      })();
       stopBranchListener = listenForBranchChanges();
 
       const {

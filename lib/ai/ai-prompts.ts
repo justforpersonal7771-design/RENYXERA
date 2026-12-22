@@ -94,7 +94,7 @@ ${repeatedMistakesStr || "No repeated mistakes registered yet."}
       ? `
 ### Student's Actual Attempt
 - Selected option(s) / answer: ${JSON.stringify(context.currentResponse.selectedOptions?.length ? context.currentResponse.selectedOptions : (context.currentResponse.natValue ?? "None recorded"))}
-- Result: ${context.currentResponse.isCorrect ? "Correct" : "INCORRECT — this was a recorded mistake"}
+- Result: ${context.currentResponse.isCorrect ? "Correct" : "INCORRECT: this was a recorded mistake"}
 `
       : "";
 
@@ -311,7 +311,7 @@ Provide the time-saving shortcut trick in JSON format.
 
     let currentQuestionContext = "";
     if (currentQuestion) {
-      currentQuestionContext = `\n\nSTYLE REFERENCE ONLY — the student was viewing this specific question just before asking for practice; use it only to calibrate difficulty/style, it does NOT change what topic to generate about:\n` +
+      currentQuestionContext = `\n\nSTYLE REFERENCE ONLY: the student was viewing this specific question just before asking for practice; use it only to calibrate difficulty/style, it does NOT change what topic to generate about:\n` +
         `Question Text: ${currentQuestion.questionTextRaw || currentQuestion.question_text}\n` +
         `Difficulty: ${currentQuestion.difficulty}\n`;
     }
@@ -325,9 +325,9 @@ Provide the time-saving shortcut trick in JSON format.
 You are the advanced RENYXERA Question Generator. ${PromptBuilder.paperLine(context)}
 Create ${count} custom practice questions STRICTLY on the subject "${subject}", topic "${topic}".
 The generated questions must:
-1. Stay entirely within "${topic}" (within "${subject}") — do not drift into other subjects or only-loosely-related topics. Every question must be unambiguously about this exact topic.
+1. Stay entirely within "${topic}" (within "${subject}"), do not drift into other subjects or only-loosely-related topics. Every question must be unambiguously about this exact topic.
 2. Represent DIFFERENT question types across the set (mix of MCQ, MSQ, NAT) and different difficulty angles, so the set feels varied, not eight versions of the same question.
-3. Be precise, technically rigorous, and unique from any "standard textbook" phrasing of this topic — do not simply reformat a well-known canonical example; construct a genuinely new scenario, dataset, or parameter set each time (variety seed: ${varietyNonce}).
+3. Be precise, technically rigorous, and unique from any "standard textbook" phrasing of this topic. Do not simply reformat a well-known canonical example; construct a genuinely new scenario, dataset, or parameter set each time (variety seed: ${varietyNonce}).
 4. Maintain the technical rigor, mathematical depth, and LaTeX formatting (using inline LaTeX \\\\( ... \\\\) where appropriate) typical of GATE ${PromptBuilder.paperName(context)} questions.${focusRule}
 
 Output JSON matching:
@@ -349,7 +349,7 @@ Output JSON matching:
     }
   ]
 }
-CRITICAL: "correctOptionIds" is REQUIRED for every MCQ (exactly one id) and MSQ (one or more ids) question —
+CRITICAL: "correctOptionIds" is REQUIRED for every MCQ (exactly one id) and MSQ (one or more ids) question.
 it must match the option(s) actually justified as correct in "explanation". Never omit it and never default
 to a fixed option; determine it fresh for each question. For NAT type, leave options and correctOptionIds as
 null and provide "natAnswerRange": { "min": 10.5, "max": 10.5 }.
@@ -360,7 +360,7 @@ ${profile}
 ${currentQuestionContext}
 
 Generate ${count} practice questions strictly on subject "${subject}", topic "${topic}". Every question must be
-clearly and specifically about this topic — not a general subject overview, not a different topic in the same
+clearly and specifically about this topic, not a general subject overview, not a different topic in the same
 subject, and not mixed in with unrelated subjects.
 ${samplesText}
 `;

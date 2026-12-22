@@ -1093,3 +1093,24 @@ html.dark:not([data-look])[data-dk] .study-lesson :is(.card-pastel, .card-well, 
 
 /* Leaderboard subject picker: square poster control inside the panel (L-179) */
 html:not([data-look]):not(#lb-id) body :is([role="dialog"], main, body) .lb-sub.lb-sub.lb-sub.lb-sub.lb-sub.lb-sub.lb-sub.lb-sub > div > button.w-full.w-full.w-full.w-full { border-radius: 0 !important; border: 2px solid var(--text-primary) !important; box-shadow: 3px 3px 0 var(--text-primary) !important; background: var(--surface) !important; }
+
+
+/* Laptop widths: the nav links plus the Citadel Clash button ran into the action icons (L-181).
+   Below 1400px the game button keeps its icon and hides the word (the link keeps its aria-label). */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  html:not([data-look]) .topbar-island .main-dock a.citadel-nav { padding: 8px 12px !important; margin-left: 6px; }
+  html:not([data-look]) .topbar-island .main-dock a.citadel-nav .cit-ico { display: block !important; color: #ffd68c; }
+  html:not([data-look]) .topbar-island .main-dock a.citadel-nav .cit-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 1024px) and (max-width: 1299px) {
+  html:not([data-look]) .topbar-island .topbar-nav { padding-left: 8px; }
+  html:not([data-look]) .topbar-island .main-dock a { padding-inline: 6px; letter-spacing: .02em; font-size: 11px; }
+}
+@media (min-width: 1024px) and (max-width: 1179px) {
+  html:not([data-look]) .topbar-island .main-dock a { padding-inline: 4px; letter-spacing: 0; font-size: 10px; }
+  html:not([data-look]) .topbar-island .main-dock a.citadel-nav { padding: 8px 8px !important; margin-left: 2px; }
+}
+@media (min-width: 1024px) and (max-width: 1179px) {
+  html:not([data-look]) .topbar-island .brand-chip { zoom: .72; }
+  html:not([data-look]) .topbar-island .nav-desk > button.nav-text-btn:first-child { display: none; }
+}

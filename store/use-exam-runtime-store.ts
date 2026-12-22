@@ -23,7 +23,7 @@ interface RuntimeState {
   ) => Promise<void>;
   toggleMarkForReview: (questionId: string) => Promise<void>;
   clearResponse: (questionId: string) => Promise<void>;
-  tickTimer: () => void;
+  tickTimer: (seconds?: number) => void;
   recordSignal: (kind: "blur" | "fullscreen_exit") => void;
   /** Mock integrity limit reached: record why, then submit immediately. */
   disqualifyAndSubmit: (reason: string) => Promise<string | null>;
@@ -282,10 +282,10 @@ export const useExamRuntimeStore = create<RuntimeState>((set, get) => ({
     await SessionManager.serializeSession(updated);
   },
 
-  tickTimer: () => {
+  tickTimer: (seconds = 1) => {
      const { activeSession } = get();
      if (activeSession && activeSession.status === "IN_PROGRESS") {
-        set({ activeSession: { ...activeSession, elapsedSeconds: activeSession.elapsedSeconds + 1 } });
+        set({ activeSession: { ...activeSession, elapsedSeconds: activeSession.elapsedSeconds + Math.max(1, Math.floor(seconds)) } });
      }
   },
 

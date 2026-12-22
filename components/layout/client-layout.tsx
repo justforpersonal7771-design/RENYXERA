@@ -170,7 +170,10 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    loadRepository();
+    // The question bank is about 1.3 MB. On Home it is not needed to paint the page, so load it when the browser is idle
+    // (a signed-in Home asks for it itself). Every other first page loads it straight away.
+    if (window.location.pathname === "/" && "requestIdleCallback" in window) (window as any).requestIdleCallback(() => loadRepository(), { timeout: 2500 });
+    else loadRepository();
     // Register PWA Service Worker. This effect runs after hydration, by which point the
     // window's "load" event has typically already fired — a window.addEventListener("load",
     // ...) registered here would never receive it, meaning registration silently never ran

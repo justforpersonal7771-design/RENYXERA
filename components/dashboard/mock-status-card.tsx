@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { plainTitle } from "@/lib/text/plain-title";
 import { getCurrentBranch } from "@/lib/branch/current";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
@@ -108,7 +109,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
 
             {view.kind === "in_progress" && (
               <div className="space-y-3">
-                <p className="text-sm font-bold text-[var(--text-primary)]">{view.mock.title}</p>
+                <p className="text-sm font-bold text-[var(--text-primary)]">{plainTitle(view.mock.title)}</p>
                 <p className="text-xs text-[var(--text-secondary)]">Your paper is in progress. The clock keeps running.</p>
                 <Link href="/exam/session" className="inline-flex w-full items-center justify-center gap-2 h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-sm font-bold shadow-md shadow-emerald-500/25"><Play className="w-4 h-4 fill-current" /> Continue the mock</Link>
               </div>
@@ -116,7 +117,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
 
             {view.kind === "waiting" && (
               <div className="space-y-2">
-                <p className="text-sm font-bold text-[var(--text-primary)] truncate">{view.mock.title}</p>
+                <p className="text-sm font-bold text-[var(--text-primary)] truncate">{plainTitle(view.mock.title)}</p>
                 <p className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1.5"><Hourglass className="w-3.5 h-3.5 text-[#0f6b4a]" /> Submitted · results in</p>
                 <p className="text-3xl font-extrabold font-num text-[var(--text-primary)]" aria-live="polite">{fmt(Date.parse(view.mock.results_at) - now)}</p>
                 <div className="h-1.5 rounded-full bg-[var(--surface-secondary)] overflow-hidden">
@@ -128,7 +129,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
 
             {view.kind === "delayed" && (
               <div className="space-y-2">
-                <p className="text-sm font-bold text-[var(--text-primary)] truncate">{view.mock.title}</p>
+                <p className="text-sm font-bold text-[var(--text-primary)] truncate">{plainTitle(view.mock.title)}</p>
                 <p className="text-xs text-amber-700 dark:text-amber-300 inline-flex items-start gap-1.5"><CloudOff className="w-4 h-4 shrink-0" /> Results are taking a little longer than expected. They&apos;ll appear here automatically. No need to refresh.</p>
                 <p className="text-[11px] text-[var(--text-muted)] inline-flex items-center gap-1.5"><Loader2 className="w-3 h-3 animate-spin" /> Checking again every 30 seconds</p>
               </div>
@@ -136,7 +137,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
 
             {view.kind === "result" && (
               <div className="space-y-3">
-                <p className="text-sm font-bold text-[var(--text-primary)] truncate">{view.mock.title}</p>
+                <p className="text-sm font-bold text-[var(--text-primary)] truncate">{plainTitle(view.mock.title)}</p>
                 {view.r.status === "ranked" ? (
                   <div className="grid grid-cols-3 gap-2 text-center">
                     {([["AIR", `#${view.r.air}`], ["Percentile", `${view.r.percentile}`], ["Marks", `${view.r.marks}`]] as const).map(([k, v], i) => (
@@ -159,7 +160,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
 
             {view.kind === "next" && (
               <div className="space-y-2">
-                <p className="text-sm font-bold text-[var(--text-primary)] truncate">{view.mock.title}</p>
+                <p className="text-sm font-bold text-[var(--text-primary)] truncate">{plainTitle(view.mock.title)}</p>
                 <p className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1.5"><CalendarDays className="w-3.5 h-3.5" /> {Date.parse(view.mock.starts_at) <= now ? "Live now" : `Starts in ${fmt(Date.parse(view.mock.starts_at) - now)}`}</p>
                 {facts}<Link href="/mocks" className="inline-flex w-full items-center justify-center gap-1 h-9 rounded-xl border border-[var(--border)] text-xs font-bold text-[var(--text-primary)] hover:border-[#0f6b4a]/50">Open All-India Mock <ChevronRight className="w-3.5 h-3.5" /></Link>
               </div>
@@ -169,7 +170,7 @@ export function MockStatusCard({ withUpcoming = false }: { withUpcoming?: boolea
               <ul className="mt-3 space-y-1.5" aria-label="More upcoming mocks">
                 {view.more.map((m) => (
                   <li key={m.id} className="flex items-center justify-between gap-3 rounded-xl bg-[var(--surface)]/70 px-3 py-2 text-xs">
-                    <span className="min-w-0 truncate font-bold text-[var(--text-primary)]">{m.title}</span>
+                    <span className="min-w-0 truncate font-bold text-[var(--text-primary)]">{plainTitle(m.title)}</span>
                     <span className="shrink-0 text-[var(--text-secondary)]">{new Date(m.starts_at).toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}</span>
                   </li>
                 ))}

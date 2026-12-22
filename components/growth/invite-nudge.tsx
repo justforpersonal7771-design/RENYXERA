@@ -37,7 +37,7 @@ export function InviteNudge({ accuracy, fallback }: { accuracy: number; fallback
       ? `I scored ${pct}% accuracy on a real GATE paper on RENYXERA. Think you can beat it? Try with my link (we both get bonus AI requests):`
       : `I got ${pct}% on a real GATE paper on RENYXERA, free practice. Join me with my link and we both get bonus AI requests:`;
     if (navigator.share) { try { await navigator.share({ title: "RENYXERA", text, url: link }); return; } catch { /* fall back to copy */ } }
-    try { await navigator.clipboard.writeText(`${text} ${link}`); setDone(true); setTimeout(() => setDone(false), 2000); } catch {}
+    try { await navigator.clipboard.writeText(`${text} ${link}`); setDone(true); setTimeout(() => setDone(false), 3000); } catch {}
   };
 
   return (

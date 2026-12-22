@@ -88,7 +88,7 @@ export function RecTraceLab() {
   return (
     <Shell title="Recursion trace lab" note="Follow the calls, the output and the deepest stack." tint="rose">
       <div className="mt-3 flex flex-wrap items-center gap-2">{(["print-around", "sum-digits", "power"] as const).map((x) => <Pill key={x} on={p === x} onClick={() => setP(x)}>{x === "print-around" ? "print before and after" : x === "sum-digits" ? "sum of digits" : "fast power 2^k"}</Pill>)}<Step label="n" v={n} set={setN} min={0} max={8} /></div>
-      <p className="mt-3 overflow-x-auto rounded-xl bg-[var(--surface)] px-3 py-2 font-num text-sm">{code[p]}{"  "}<span className="text-[var(--text-secondary)]">— called with {arg}</span></p>
+      <p className="mt-3 overflow-x-auto rounded-xl bg-[var(--surface)] px-3 py-2 font-num text-sm">{code[p]}{"  "}<span className="text-[var(--text-secondary)]">called with {arg}</span></p>
       <div className="mt-3 grid gap-2 sm:grid-cols-3"><Stat label={r.result === null ? "Output" : "Returns"} value={r.result === null ? r.out || "(nothing)" : r.result} /><Stat label="Calls" value={r.calls} /><Stat label="Max stack depth" value={r.maxDepth} /></div>
     </Shell>
   );

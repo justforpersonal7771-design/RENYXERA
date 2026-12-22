@@ -150,7 +150,7 @@ async function timer(db: Db, acct: Account, chatId: number, arg: string, cap: nu
   const { count } = await db.from("telegram_reminders").select("id", { count: "exact", head: true }).eq("user_id", acct.user_id).eq("kind", "timer").is("sent_at", null);
   if ((count ?? 0) >= cap) return void (await send(chatId, `Your ${tier} plan allows ${cap} timer${cap === 1 ? "" : "s"} at a time. Send <code>/cancel timers</code> first${tier === "pro" ? "." : ", or upgrade for more."}`, tier === "pro" ? undefined : [[{ text: "See plans", url: appLink("/plans") }]]));
   await db.from("telegram_reminders").insert({ user_id: acct.user_id, kind: "timer", remind_at: new Date(Date.now() + mins * 60_000).toISOString(), title: `Timer finished: ${mins} min`, body: m[2] ?? null });
-  await send(chatId, `⏱ Timer set for <b>${mins} min</b>${m[2] ? ` — ${html(m[2])}` : ""}. I'll message you when it's done.`);
+  await send(chatId, `⏱ Timer set for <b>${mins} min</b>${m[2] ? `: ${html(m[2])}` : ""}. I'll message you when it's done.`);
 }
 
 async function alarm(db: Db, acct: Account, chatId: number, arg: string, cap: number, tier: string) {
@@ -164,13 +164,13 @@ async function alarm(db: Db, acct: Account, chatId: number, arg: string, cap: nu
   let at = istToMs(today, hhmm);
   if (at <= now) at += 86400_000;
   await db.from("telegram_reminders").insert({ user_id: acct.user_id, kind: "alarm", remind_at: new Date(at).toISOString(), title: `⏰ Alarm ${hhmm}`, body: m[3] ?? null, repeat: "daily" });
-  await send(chatId, `⏰ Daily alarm set for <b>${hhmm} IST</b>${m[3] ? ` — ${html(m[3])}` : ""}.`);
+  await send(chatId, `⏰ Daily alarm set for <b>${hhmm} IST</b>${m[3] ? `: ${html(m[3])}` : ""}.`);
 }
 
 async function listAlarms(db: Db, acct: Account, chatId: number) {
   const { data } = await db.from("telegram_reminders").select("kind, remind_at, title, body").eq("user_id", acct.user_id).in("kind", ["alarm", "timer"]).is("sent_at", null).order("remind_at");
   if (!data?.length) return void (await send(chatId, "No timers or alarms waiting. Try <code>/timer 25</code>."));
-  await send(chatId, ["<b>Waiting</b>", ...data.map((r) => `${r.kind === "alarm" ? "⏰" : "⏱"} ${istParts(Date.parse(r.remind_at)).hhmm} IST — ${html(r.body ?? r.title)}`)].join("\n"));
+  await send(chatId, ["<b>Waiting</b>", ...data.map((r) => `${r.kind === "alarm" ? "⏰" : "⏱"} ${istParts(Date.parse(r.remind_at)).hhmm} IST: ${html(r.body ?? r.title)}`)].join("\n"));
 }
 
 async function cancel(db: Db, acct: Account, chatId: number, arg: string) {

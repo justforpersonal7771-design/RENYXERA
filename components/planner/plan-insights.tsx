@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { plainTitle } from "@/lib/text/plain-title";
 import { CalendarDays, Download, Gauge, Loader2, Lock, Leaf as Sparkles, Timer } from "lucide-react";
 import { useCalendarStore } from "@/store/use-calendar-store";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
@@ -87,9 +88,9 @@ export function PlanInsights() {
       const made: CalendarEvent[] = [];
       for (const m of data ?? []) {
         const s = istParts(Date.parse(m.starts_at)), e = istParts(Date.parse(m.ends_at));
-        if (!have.has(`mock-${m.id}`)) made.push({ id: `mock-${m.id}`, title: m.title, description: "All-India mock. Entry closes 30 minutes after the start.", category: "Mock Test", date: s.date, color: "#e11d48", priority: "High", completed: false, studyType: "Mock Test", timeRangeType: "start_end", startTime: s.hhmm, endTime: e.hhmm, revisionCycle: "One Time", status: "Pending" });
+        if (!have.has(`mock-${m.id}`)) made.push({ id: `mock-${m.id}`, title: plainTitle(m.title), description: "All-India mock. Entry closes 30 minutes after the start.", category: "Mock Test", date: s.date, color: "#e11d48", priority: "High", completed: false, studyType: "Mock Test", timeRangeType: "start_end", startTime: s.hhmm, endTime: e.hhmm, revisionCycle: "One Time", status: "Pending" });
         const next = new Date(Date.parse(`${s.date}T00:00:00Z`) + 86400_000).toISOString().slice(0, 10);
-        if (!have.has(`mock-${m.id}-a`)) made.push({ id: `mock-${m.id}-a`, title: `Analyse: ${m.title}`, description: "Review every question; fix one leak per mock.", category: "Revision", date: next, color: "#f59e0b", priority: "High", completed: false, studyType: "Revision", timeRangeType: "date_only", estimatedDurationMin: 60, revisionCycle: "One Time", status: "Pending" });
+        if (!have.has(`mock-${m.id}-a`)) made.push({ id: `mock-${m.id}-a`, title: `Analyse: ${plainTitle(m.title)}`, description: "Review every question; fix one leak per mock.", category: "Revision", date: next, color: "#f59e0b", priority: "High", completed: false, studyType: "Revision", timeRangeType: "date_only", estimatedDurationMin: 60, revisionCycle: "One Time", status: "Pending" });
       }
       if (!made.length) return toast(data?.length ? "Your upcoming mocks are already in the planner." : "No upcoming mocks to add yet.", "info");
       await addEvents(made);

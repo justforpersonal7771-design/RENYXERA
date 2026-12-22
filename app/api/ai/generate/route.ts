@@ -302,7 +302,7 @@ export async function POST(req: NextRequest) {
       const pack = row && !row.allowed && !bonus ? (((await db.rpc("spend_ai_pack", { p_user: userId, p_tokens: PACK_REQUEST_TOKENS })).data as number | null) ?? -1) >= 0 : false;
       if (row && !row.allowed && !bonus && !pack) {
         return NextResponse.json(
-          { error: row.day_limit === 0 ? "You've used your free AI tries. Take a short sponsor break on the Plans page for a few more today, invite a friend, or upgrade to Rank (75 a day) or Topper (150 a day)." : `You've used today's ${row.day_limit} AI requests. They reset at midnight (IST).${row.day_limit < PRO_DAILY_LIMIT ? ` Topper gives ${PRO_DAILY_LIMIT} a day — see the Plans page.` : ""} You can also earn a few extra today with a short sponsor break on the Plans page.`, quotaExceeded: true, upgrade: row.day_limit < PRO_DAILY_LIMIT },
+          { error: row.day_limit === 0 ? "You've used your free AI tries. Take a short sponsor break on the Plans page for a few more today, invite a friend, or upgrade to Rank (75 a day) or Topper (150 a day)." : `You've used today's ${row.day_limit} AI requests. They reset at midnight (IST).${row.day_limit < PRO_DAILY_LIMIT ? ` Topper gives ${PRO_DAILY_LIMIT} a day. See the Plans page.` : ""} You can also earn a few extra today with a short sponsor break on the Plans page.`, quotaExceeded: true, upgrade: row.day_limit < PRO_DAILY_LIMIT },
           { status: 429, headers: { "X-AI-Quota-Remaining": "0" } }
         );
       }

@@ -47,13 +47,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Payment signature mismatch." }, { status: 400 });
     }
     const { data, error } = await db.rpc("apply_paid_order", { p_order: orderId, p_payment: paymentId });
-    if (error) { console.error("apply_paid_order (verify) failed", error); return NextResponse.json({ error: "Couldn't activate yet — it will appear shortly." }, { status: 500 }); }
+    if (error) { console.error("apply_paid_order (verify) failed", error); return NextResponse.json({ error: "Couldn't activate yet: it will appear shortly." }, { status: 500 }); }
     if (data === true) await notifyPayment(db, userId, orderId);
     return NextResponse.json({ ok: true, activated: data === true });
   }
   const was = order.status;
   const r = await reconcileOrder(db, provider, orderId);
-  if (r === "error") return NextResponse.json({ error: "Couldn't confirm yet — it will appear shortly." }, { status: 502 });
+  if (r === "error") return NextResponse.json({ error: "Couldn't confirm yet: it will appear shortly." }, { status: 502 });
   if (r === "paid" && was !== "paid") await notifyPayment(db, userId, orderId);
   return NextResponse.json({ ok: true, activated: r === "paid" });
 }

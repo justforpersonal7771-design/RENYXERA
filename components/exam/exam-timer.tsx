@@ -27,8 +27,15 @@ export function ExamTimer({ compact = false }: { compact?: boolean }) {
     let intervalId: NodeJS.Timeout;
 
     if (status === "IN_PROGRESS") {
+      // Count real elapsed time, not interval calls: a hidden tab slows setInterval, which would
+      // otherwise make a practice test run longer than its limit. A single catch-up is capped at
+      // 5 minutes so a sleeping laptop does not burn the whole paper.
+      let last = Date.now();
       intervalId = setInterval(() => {
-        tickTimer(); // updates the store
+        const now = Date.now();
+        const secs = Math.min(300, Math.round((now - last) / 1000));
+        last += Math.max(1, secs) * 1000;
+        tickTimer(secs); // updates the store
       }, 1000);
     }
 

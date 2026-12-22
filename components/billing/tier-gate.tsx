@@ -32,7 +32,7 @@ export function TierGate({ tier, feature, perk, children, className = "" }: { ti
                     <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0f6b4a] dark:text-[#4af5bf]">{gold ? "Topper · Gold" : "Rank · Silver"}</p>
           <h3 className="mt-1 text-base font-extrabold text-[var(--text-primary)] inline-flex items-center gap-1.5"><Lock className="w-4 h-4" /> {feature}</h3>
           <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">{perk}</p>
-          <button type="button" onClick={() => openUpgrade(`${feature} is a ${gold ? "Topper" : "Rank"} feature`)} className={`mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-none px-5 border-2 border-[var(--text-primary)] bg-[#0f6b4a] font-mono text-[12px] uppercase tracking-[0.1em] font-extrabold text-white shadow-[3px_3px_0_var(--text-primary)]`}>
+          <button type="button" onClick={() => openUpgrade(`${feature}: a ${gold ? "Topper" : "Rank"} feature`)} className={`mt-4 inline-flex h-10 items-center justify-center gap-1.5 rounded-none px-5 border-2 border-[var(--text-primary)] bg-[#0f6b4a] font-mono text-[12px] uppercase tracking-[0.1em] font-extrabold text-white shadow-[3px_3px_0_var(--text-primary)]`}>
             Unlock with {gold ? "Topper" : "Rank"}{price ? ` · ${price}/month` : ""}
           </button>
         </div>

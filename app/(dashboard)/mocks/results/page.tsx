@@ -1,6 +1,7 @@
 "use client";
 
 import { ShareResultButton } from "@/components/share/share-result-button";
+import { plainTitle } from "@/lib/text/plain-title";
 import { DISQUALIFYING_FLAGS, FLAG_TEXT, isDisqualified } from "@/lib/exam/integrity-rules";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -83,7 +84,7 @@ function Results() {
     <div className="w-full pb-10 space-y-5">
       <Link href="/mocks" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"><ArrowLeft className="w-4 h-4" /> All mocks</Link>
       <div>
-        <h1 className="text-2xl font-extrabold text-[var(--text-primary)]">{mock?.title}</h1>
+        <h1 className="text-2xl font-extrabold text-[var(--text-primary)]">{plainTitle(mock?.title)}</h1>
         <p className="text-sm text-[var(--text-secondary)] inline-flex items-center gap-1.5"><Users className="w-4 h-4" /> {state === "ready" ? `${total.toLocaleString("en-IN")} ranked aspirants` : "Results not released yet"}</p>
       </div>
 

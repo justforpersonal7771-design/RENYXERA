@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
   if (uid !== userId || sig !== (await sign(payload))) return NextResponse.json({ error: "Invalid token." }, { status: 400 });
   const age = Date.now() - Number(ts);
   if (!(age >= SPONSOR_SECONDS * 1000 - 500)) return NextResponse.json({ error: "Please watch the whole break." }, { status: 409 });
-  if (age > MAX_AGE_MS) return NextResponse.json({ error: "That break expired — start a new one." }, { status: 409 });
+  if (age > MAX_AGE_MS) return NextResponse.json({ error: "That break expired: start a new one." }, { status: 409 });
 
   const { data, error } = await createServiceRoleClient().rpc("claim_sponsor_break", { p_user: userId, p_nonce: nonce });
   if (error) {

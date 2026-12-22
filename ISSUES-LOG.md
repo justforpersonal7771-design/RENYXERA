@@ -1005,3 +1005,34 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Done:** on-screen copy in lib (house promos, sign-in messages, plan text, branch lock text, test names such as "Year Paper: ...", exam integrity reason, the AI Mentor report export) now uses plain punctuation. Type-check clean. Test names already saved keep their old text.
 - **Left:** Telegram messages and tiers (Telegram is deferred), AI prompt text, server-only messages and the study lesson content.
 - **Code:** lib/ads/house-promos.ts, lib/auth-messages.ts, lib/billing/plans.ts, lib/branch/account.ts, lib/exam/describe-test-config.ts, lib/exam/integrity-rules.ts, lib/export/markdown-export.ts.
+
+## L-181 · 22 Dec 2026 · Em-dash rewrite round 3
+- **Done:** server error messages (answers, billing, report, sponsor, exam start, AI limit), Telegram bot replies and command list, AI prompt text, env error text, five lesson lines, the disclaimer, gate-updates, a few labels. Saved mock titles that still hold a long dash now show a colon through `plainTitle` (leaderboard, mocks, results, status card, upcoming, planner, analytics).
+- **Kept on purpose:** a lone dash used as an empty value ("—" in tables and stats, and the plan-table marker the code compares against), and code comments.
+- **Code:** `lib/text/plain-title.ts`, the files above.
+
+## L-182 · 22 Dec 2026 · Navbar: links ran into the icons at laptop widths
+- **Cause:** at 1024 to 1440 px the nav links plus the wide Citadel Clash button needed more room than was left; the game button sat under the Mentor and target icons.
+- **Fix:** tighter link spacing below 1300 px, the game button keeps its castle icon and hides the word below 1400 px, smaller wordmark and no search icon below 1180 px. Measured at 1024, 1100, 1280, 1366, 1440, 1600: no overlap.
+- **Code:** `components/layout/topbar.tsx`, `app/rx-desk.css`.
+
+## L-183 · 22 Dec 2026 · Plan names: PRO / PLUS showed on the profile and account menu
+- **Cause:** the badge printed the stored id. **Fix:** shows Topper / Rank / Start. Plan bullet "PRO badge" now says Topper badge. Checked with a Rank and a Topper view (billing answer faked in the browser, nothing saved): silver and gold plates and crowns show correctly.
+- **Code:** `components/profile/profile-header.tsx`, `components/layout/account-button.tsx`, `lib/billing/plans.ts`.
+
+## L-184 · 22 Dec 2026 · Plans pop-up: title cut off on mobile
+- **Fix:** the heading wraps instead of ending in "…". Wording is "X: a Topper feature".
+- **Code:** `components/billing/upgrade-modal.tsx`, `components/billing/tier-gate.tsx`.
+
+## L-185 · 22 Dec 2026 · Practice-test timer counted ticks, not time
+- **Cause:** time went up by one per timer call, so a hidden or busy tab (timers slow down) made a practice test last longer than its limit. Mocks already used the clock.
+- **Fix:** each tick adds the real seconds passed (capped at 5 minutes per catch-up). Real-time check: 20.0 s wait showed 20 s used. Expiry itself (0 left submits) was read in code; a browser run to zero could not be done because the fake clock tool does not drive the app's timers.
+- **Code:** `components/exam/exam-timer.tsx`, `store/use-exam-runtime-store.ts`.
+
+## L-186 · 22 Dec 2026 · Short confirmations
+- "Saved", "Done", "Copied" labels that vanished in under 2 s now stay 2.5 to 3 s (mentor edit, invite nudge, referral copy). Toast timing was already length-based (L-178).
+
+## L-187 · 22 Dec 2026 · Start-up speed
+- **Cause 1:** after sign-in the app stayed on the blank loading screen until the invite claim and the acquisition request finished (two network calls), and the profile request started late. **Fix:** profile request starts at once, the invite and acquisition calls run after the app is shown.
+- **Cause 2:** every first page downloaded the 1.3 MB question bank straight away. **Fix:** on Home it loads when the browser is idle (a signed-in Home asks for it itself).
+- **Code:** `components/system/auth-listener.tsx`, `components/layout/client-layout.tsx`.

@@ -853,5 +853,10 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Dark sweep (desktop): Interview, Tools green; Battles Citadel is brown on purpose (game art), owner to decide. Admin skipped: needs an admin login and the console is on hold.
 - [x] Citadel green (L-176); em-dash rewrite in app and components (L-177, lib and study content still to do); toast timing and look (L-178).
 - [x] Leaderboard By-subject bug (list never reloaded, default subject) and square picker (L-179).
+- [x] Em-dash round 3: server errors, Telegram, AI prompts, lessons, saved titles (L-181)
+- [x] Navbar overlap at laptop widths (L-182); plan names PRO/PLUS to Topper/Rank (L-183); plans pop-up title wrap (L-184)
+- [ ] BLOCKER before push: smoke shows React hydration error #418 on /revision (check if from today's edits or older); LCP unchanged at ~8 s after L-187, needs a deeper look
+- [x] Timer counts real time (L-185); short confirmations (L-186); start-up speed (L-187)
+- [x] Checked: Rank/Topper avatar plates, plans pop-up (mobile+desktop), Review dark, Interview/Battles/leaderboard mobile
 - [x] Em-dash rewrite in lib screen copy (L-180, committed, push with next batch). Left: Telegram, AI prompts, lesson content.
 - [ ] Avatar foil mats with a real Rank/Topper account; plans modal on mobile.

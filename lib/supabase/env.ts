@@ -20,7 +20,7 @@ export function getSupabasePublicEnv(): { url: string; publishableKey: string } 
   if (!url || !publishableKey) {
     throw new Error(
       "Missing Supabase env vars: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY " +
-        "(or the legacy NEXT_PUBLIC_SUPABASE_ANON_KEY) — see .env.example."
+        "(or the legacy NEXT_PUBLIC_SUPABASE_ANON_KEY), see .env.example."
     );
   }
 

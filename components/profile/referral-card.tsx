@@ -38,7 +38,7 @@ export function ReferralCard() {
 
   if (!signedIn) return null;
   const link = stats?.code ? `${window.location.origin}/r/${stats.code}` : "";
-  const copy = async () => { track("invite_shared"); try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {} };
+  const copy = async () => { track("invite_shared"); try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch {} };
   const share = async () => {
     const text = `I'm preparing for GATE CS on RENYXERA. Every official paper, real weightage and free All-India mocks. Join with my link and we both get bonus AI requests:`;
     track("invite_shared");

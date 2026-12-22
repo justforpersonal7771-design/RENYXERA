@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
       const { data: used, error: capErr } = await db.rpc("consume_answer_fetch", { p_user: userId, p_ids: ids.length, p_cap: DAILY_ANSWER_CAP });
       if (!capErr && used === -1) {
         console.warn(JSON.stringify({ event: "answer_cap_reached", user: userId, requested: ids.length, cap: DAILY_ANSWER_CAP }));
-        return NextResponse.json({ error: "Daily answer limit reached — it resets at midnight." }, { status: 429 });
+        return NextResponse.json({ error: "Daily answer limit reached. It resets at midnight." }, { status: 429 });
       }
     }
     const { data, error } = await db

@@ -27,7 +27,7 @@ export async function blocksOn(db: Db, userId: string, date: string): Promise<Bl
   return (data ?? []) as Block[];
 }
 
-export const blockLine = (b: Block) => `${b.done_at ? "✅" : "▫️"} ${html(b.title)}${b.body ? ` — <i>${html(b.body)}</i>` : ""}`;
+export const blockLine = (b: Block) => `${b.done_at ? "✅" : "▫️"} ${html(b.title)}${b.body ? `: <i>${html(b.body)}</i>` : ""}`;
 
 export async function todayMessage(db: Db, userId: string, tier: Tier, limits: TgLimits): Promise<{ text: string; buttons?: Button[][] }> {
   const now = Date.now();
@@ -46,15 +46,15 @@ export function helpMessage(tier: Tier, limits: TgLimits): string {
   const rows = [
     `<b>RENYXERA bot</b> · your plan: <b>${tierName(tier)}</b>`,
     "",
-    "/today — countdown" + (limits.blockReminders ? " and today's blocks" : ""),
-    `/timer 25 [label] — a timer (${limits.timers} at a time)`,
-    limits.alarms ? `/alarm 06:00 [label] — a daily alarm, IST (${limits.alarms} max) · /alarms to list` : "/alarm — daily alarms (Rank and Topper)",
-    limits.digest ? "/digest 07:30 — when the morning digest arrives (IST)" : "/digest — morning digest (Rank and Topper)",
-    "/cancel timers | alarms — cancel what's waiting",
-    limits.askMentor ? "/ask your doubt — a short answer from the AI Mentor" : "/ask — ask the AI Mentor (Topper)",
-    "/verify — verify your mobile number",
-    "/status — your link and channel membership",
-    "/unlink — disconnect this chat",
+    "/today: countdown" + (limits.blockReminders ? " and today's blocks" : ""),
+    `/timer 25 [label]: a timer (${limits.timers} at a time)`,
+    limits.alarms ? `/alarm 06:00 [label]: a daily alarm, IST (${limits.alarms} max) · /alarms to list` : "/alarm: daily alarms (Rank and Topper)",
+    limits.digest ? "/digest 07:30: when the morning digest arrives (IST)" : "/digest: morning digest (Rank and Topper)",
+    "/cancel timers | alarms: cancel what's waiting",
+    limits.askMentor ? "/ask your doubt: a short answer from the AI Mentor" : "/ask: ask the AI Mentor (Topper)",
+    "/verify: verify your mobile number",
+    "/status: your link and channel membership",
+    "/unlink: disconnect this chat",
   ];
   if (!limits.rollPrompt) rows.push("", "<i>Topper adds an evening “roll unfinished blocks forward?” prompt, re-planning and a weekly review.</i>");
   return rows.join("\n");

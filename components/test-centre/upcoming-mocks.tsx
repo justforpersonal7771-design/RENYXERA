@@ -2,6 +2,7 @@
 
 /** The next All-India mocks for the student's paper: when each starts (India time) and how long until it does. Fills the hub's right card. */
 import Link from "next/link";
+import { plainTitle } from "@/lib/text/plain-title";
 import { useEffect, useState } from "react";
 import { CalendarClock, ChevronRight } from "lucide-react";
 import { getCurrentBranch } from "@/lib/branch/current";
@@ -43,7 +44,7 @@ export function UpcomingMocks() {
             <li key={m.id}>
               <Link href="/test-centre/mocks" className="group flex items-center gap-3 rounded-xl bg-[var(--surface)]/70 px-3 py-2 transition-colors hover:bg-[var(--surface)]">
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-[var(--text-primary)]">{m.title}</span>
+                  <span className="block truncate text-sm font-bold text-[var(--text-primary)]">{plainTitle(m.title)}</span>
                   <span className="block text-xs text-[var(--text-secondary)]">{new Date(m.starts_at).toLocaleString("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}{now ? ` · ${until(Date.parse(m.starts_at) - now)}` : ""}</span>
                 </span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5" aria-hidden />

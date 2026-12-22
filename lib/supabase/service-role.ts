@@ -28,7 +28,7 @@ export function createServiceRoleClient() {
   if (!url || !serviceRoleKey) {
     throw new Error(
       "Missing Supabase env vars: set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY " +
-        "(server-only — see .env.example). Never expose SUPABASE_SERVICE_ROLE_KEY as a NEXT_PUBLIC_* var."
+        "(server-only: see .env.example). Never expose SUPABASE_SERVICE_ROLE_KEY as a NEXT_PUBLIC_* var."
     );
   }
 

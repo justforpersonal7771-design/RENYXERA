@@ -43,7 +43,7 @@ const erBasics: Topic = {
       ],
       answer: "1 table (citizen columns plus passport columns).",
       check: "If passports could exist unassigned (partial), we would need 2 tables with a foreign key." },
-    { type: "example", id: "ex3", level: "edge", title: "Which side gets the foreign key?", given: "Department 1 — N Employee, each employee in exactly one department.", find: "Where does the foreign key go, and can it be NULL?",
+    { type: "example", id: "ex3", level: "edge", title: "Which side gets the foreign key?", given: "Department 1 to N Employee, each employee in exactly one department.", find: "Where does the foreign key go, and can it be NULL?",
       steps: [
         { say: "On the N side: Employee gets dept_id." },
         { say: "Total participation of Employee means every employee has a department.", result: "dept_id NOT NULL" },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { plainTitle } from "@/lib/text/plain-title";
 import { getCurrentBranch } from "@/lib/branch/current";
 import Link from "next/link";
 import { createPortal } from "react-dom";
@@ -214,7 +215,7 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
   const me = rows?.find((r) => r.is_me);
   const mock = mocks.find((m) => m.id === mockId);
 
-  const sub = tab === "practice" ? (scope === "subject" ? `${subject} · marks this week` : scope === "college" ? "Your college · marks this week" : "Marks scored in practice · last 7 days") : tab === "challenge" ? `${challengeTitle()} · best score` : mock ? mock.title : "All-India Mock";
+  const sub = tab === "practice" ? (scope === "subject" ? `${subject} · marks this week` : scope === "college" ? "Your college · marks this week" : "Marks scored in practice · last 7 days") : tab === "challenge" ? `${challengeTitle()} · best score` : mock ? plainTitle(mock.title) : "All-India Mock";
   const TABS: { id: Tab; label: string }[] = [{ id: "mock", label: "All-India Mock" }, { id: "practice", label: "Practice" }, { id: "challenge", label: "Challenge" }];
   const SCOPES: { id: Scope; label: string }[] = [{ id: "all", label: "Overall" }, { id: "subject", label: "By subject" }, { id: "college", label: "My college" }];
 
@@ -270,8 +271,8 @@ function LeaderboardPanel({ mocks, signedIn, onClose }: { mocks: Mock[]; signedI
           <div role="radiogroup" aria-label="Mock" className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto border-b-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-4 py-3">
             {mocks.map((m) => {
               const on = m.id === mockId;
-              const short = /#\s*\d+/.exec(m.title)?.[0] ?? m.title.slice(0, 14);
-              return <button key={m.id} role="radio" aria-checked={on} onClick={() => setMockId(m.id)} title={m.title} className={`shrink-0 cursor-pointer border-2 border-[var(--text-primary)] px-3 py-1.5 font-mono text-[10.5px] font-extrabold uppercase tracking-[.08em] transition-colors ${on ? "bg-[#0f6b4a] text-white" : "bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"}`}>{short}</button>;
+              const short = /#\s*\d+/.exec(m.title)?.[0] ?? plainTitle(m.title).slice(0, 14);
+              return <button key={m.id} role="radio" aria-checked={on} onClick={() => setMockId(m.id)} title={plainTitle(m.title)} className={`shrink-0 cursor-pointer border-2 border-[var(--text-primary)] px-3 py-1.5 font-mono text-[10.5px] font-extrabold uppercase tracking-[.08em] transition-colors ${on ? "bg-[#0f6b4a] text-white" : "bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"}`}>{short}</button>;
             })}
           </div>
         )}

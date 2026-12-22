@@ -97,7 +97,7 @@ export const zombies: Topic = {
       { id: "zo1", kind: "MCQ", marks: 1, q: "A process that has exited but whose parent has not called wait is", options: ["An orphan", "A zombie", "A daemon", "Swapped out"], answer: "B", solution: "Definition." },
       { id: "zo2", kind: "NAT", marks: 1, q: "for (i = 0; i < 3; i++) fork(); printf(\"x\"); How many x?", answer: "8", solution: "2³." },
       { id: "zo3", kind: "MCQ", marks: 1, q: "An orphan on UNIX is", options: ["Killed", "Adopted by init", "Made a zombie", "Swapped"], answer: "B", solution: "Re-parented." },
-      { id: "zo4", kind: "NAT", marks: 2, q: "fork(); fork(); fork(); — number of child processes created?", answer: "7", solution: "2³ − 1." },
+      { id: "zo4", kind: "NAT", marks: 2, q: "fork(); fork(); fork(); How many child processes created?", answer: "7", solution: "2³ − 1." },
       { id: "zo5", kind: "MSQ", marks: 2, q: "Which prevent zombies?", options: ["Calling wait for each child", "Ignoring SIGCHLD", "Double fork", "Calling sleep"], answer: "A, B, C", solution: "sleep does nothing." },
     ] },
     { type: "practice", links: [{ label: "Real GATE questions on Operating Systems", sub: "fork", href: OS }, { label: "Processes", sub: "fork and exec", href: "/study/processes" }, { label: "Topic: schedulers", sub: "Queues", href: "/study/processes" }] },

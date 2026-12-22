@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { plainTitle } from "@/lib/text/plain-title";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Trophy, Medal, TrendingUp, Target, ChevronRight, ShieldAlert } from "lucide-react";
@@ -80,7 +81,7 @@ export function MockAnalytics() {
               const pct = Math.max(0, Math.min(100, Number(r.marks ?? 0)));
               return (
                 <li key={r.mock.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 items-center">
-                  <Link href={`/mocks/results?id=${r.mock.id}`} className="text-xs font-semibold text-[var(--text-primary)] truncate hover:text-[#0f6b4a]">{r.mock.title}</Link>
+                  <Link href={`/mocks/results?id=${r.mock.id}`} className="text-xs font-semibold text-[var(--text-primary)] truncate hover:text-[#0f6b4a]">{plainTitle(r.mock.title)}</Link>
                   <span className="text-xs font-num text-[var(--text-secondary)] text-right">
                     {r.status === "ranked" ? <>#{r.air} · {r.percentile}%ile · <b className="text-[var(--text-primary)]">{r.marks}</b></> : r.status === "flagged" ? <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400"><ShieldAlert className="w-3 h-3" /> Disqualified</span> : "Not ranked"}
                   </span>

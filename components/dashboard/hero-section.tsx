@@ -132,7 +132,7 @@ export function HeroSection({ streak, solved, accuracy, onNewExam, loading = fal
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/10 backdrop-blur-md rounded-full text-xs sm:text-[13px] font-semibold border border-white/10 text-[#4af5bf]">
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               <span suppressHydrationWarning>
-                {greetingLine ?? <>Welcome to <BrandName onDark /></>} <span className="text-[#4af5bf]/80 font-medium">— ready for today&apos;s session?</span>
+                {greetingLine ?? <>Welcome to <BrandName onDark /></>} <span className="text-[#4af5bf]/80 font-medium">ready for today&apos;s session?</span>
               </span>
             </div>
 

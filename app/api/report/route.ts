@@ -24,7 +24,7 @@ const schema = z.object({
 export async function POST(req: NextRequest) {
   if (isCrossOriginRequest(req)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   if (!checkRateLimit(`report:${getClientKey(req)}`, { limit: 10, windowMs: 10 * 60_000 }).allowed) {
-    return NextResponse.json({ error: "You've sent a lot of reports — please try again in a few minutes." }, { status: 429 });
+    return NextResponse.json({ error: "You've sent a lot of reports. Please try again in a few minutes." }, { status: 429 });
   }
   let body: unknown;
   try { body = await req.json(); } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }); }
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   // Guests must pass Turnstile; signed-in members are already verified.
   if (!userId && !(await verifyTurnstile(parsed.data.captcha, getClientKey(req) === "unknown" ? null : getClientKey(req)))) return NextResponse.json({ error: "Security check failed. Please try again." }, { status: 400 });
   if (userId && !checkRateLimit(`report:u:${userId}`, { limit: 30, windowMs: 24 * 60 * 60_000 }).allowed) {
-    return NextResponse.json({ error: "Daily report limit reached — thank you for all the help!" }, { status: 429 });
+    return NextResponse.json({ error: "Daily report limit reached. Thank you for all the help!" }, { status: 429 });
   }
 
   try {

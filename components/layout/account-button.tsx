@@ -176,7 +176,7 @@ export function AccountButton() {
                   <img src={avatarUri} alt="" className="w-full h-full" width={64} height={64} />
                 </span>
                 <span className="relative min-w-0 flex-1">
-                  <span className="flex items-center gap-1.5"><span className="block min-w-0 truncate text-sm font-bold text-[var(--text-primary)]">{name}</span>{(pro || plus) && <span className={`pro-badge shrink-0 ${plus ? "is-silver" : ""}`}>{pro ? "PRO" : "PLUS"}</span>}</span>
+                  <span className="flex items-center gap-1.5"><span className="block min-w-0 truncate text-sm font-bold text-[var(--text-primary)]">{name}</span>{(pro || plus) && <span className={`pro-badge shrink-0 ${plus ? "is-silver" : ""}`}>{pro ? "TOPPER" : "RANK"}</span>}</span>
                   <span className="block text-[11px] text-[var(--text-muted)] truncate">{profile?.username ? `@${profile.username}` : user.email}</span>
                   {profile?.student_id && <span className="mt-0.5 inline-block font-mono text-[10px] font-semibold text-[var(--rx-acc,#0f6b4a)]">{profile.student_id}</span>}
                 </span>

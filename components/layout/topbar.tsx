@@ -323,7 +323,7 @@ export function Topbar() {
                   )}
                   <span className="relative">
                     {item.label === CITADEL && pendingChallenges > 0 ? <span className="absolute -right-2 -top-2 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-extrabold leading-none text-white" aria-label={`${pendingChallenges} challenges waiting`}>{pendingChallenges}</span> : null}
-                    <RollText>{item.label}</RollText>
+                    {item.label === CITADEL ? <><Castle className="cit-ico hidden h-4 w-4" aria-hidden /><span className="cit-label"><RollText>{item.label}</RollText></span></> : <RollText>{item.label}</RollText>}
                   </span>
                 </Link>
               );

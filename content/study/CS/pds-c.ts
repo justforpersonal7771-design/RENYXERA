@@ -270,7 +270,7 @@ const circular: Topic = {
     { type: "figure", id: "dl", for: "ex2", caption: "Deleting x from a doubly linked list.", alt: "Two pointer writes.", fig: { kind: "strip", items: [{ label: "x->prev->next = x->next", sub: "", state: "done" }, { label: "x->next->prev = x->prev", sub: "", state: "done" }, { label: "free(x)", sub: "O(1)", state: "now" }] } },
     { type: "example", id: "ex2", level: "gate", title: "Doubly linked deletion", given: "A pointer x to a middle node of a doubly linked list.", find: "Statements and cost to delete x.",
       steps: [{ say: "Bypass x in both directions." }, { say: "Two writes plus free.", result: "O(1)" }],
-      answer: "x->prev->next = x->next; x->next->prev = x->prev; free(x); — O(1).",
+      answer: "x->prev->next = x->next; x->next->prev = x->prev; free(x); this is O(1).",
       check: "A singly linked list would need O(n) to find x's predecessor." },
     { type: "example", id: "ex3", level: "edge", title: "Circular list with a tail pointer", given: "Circular singly linked list accessed only through tail.", find: "Cost of insert at front, insert at back, delete front, delete back.",
       steps: [{ say: "Front is tail->next: insert or delete there in O(1)." }, { say: "Insert at back: insert at front then advance tail: O(1). Delete back: need tail's predecessor.", result: "O(n)" }],

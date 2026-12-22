@@ -124,7 +124,7 @@ export function CheckInPanel({ checkins, setCheckins }: { checkins: CheckIn[]; s
     const entry: CheckIn = { date, time, energy: e, hours: Math.max(0, Math.min(16, +h || 0)) };
     // Editing may move an entry to another day: drop the old one, and replace any entry already on the new day.
     setCheckins([...checkins.filter((c) => c.date !== date && c.date !== editing), entry].sort((a, b) => a.date.localeCompare(b.date)).slice(-120));
-    setEditing(null); setDone(true); setTimeout(() => setDone(false), 1800);
+    setEditing(null); setDone(true); setTimeout(() => setDone(false), 3000);
   };
   const edit = (c: CheckIn) => { setEditing(c.date); setDate(c.date); setTime(c.time ?? nowTime()); setE(c.energy); setH(String(c.hours)); };
   const remove = (d: string) => { setCheckins(checkins.filter((c) => c.date !== d)); if (editing === d) setEditing(null); };

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { plainTitle } from "@/lib/text/plain-title";
 import { getCurrentBranch } from "@/lib/branch/current";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -196,7 +197,7 @@ export default function MocksPage() {
                   <span className="inline-flex items-center gap-1.5 bg-[#4af5bf] px-2.5 py-1 text-xs font-black uppercase tracking-wider text-[#04170f]">
                     <motion.span animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.4, repeat: Infinity }}><Radio className="h-3.5 w-3.5" aria-hidden /></motion.span> Live now
                   </span>
-                  <h2 className="mt-3 text-2xl font-extrabold leading-tight text-[var(--text-primary)] sm:text-3xl">{live.title}</h2>
+                  <h2 className="mt-3 text-2xl font-extrabold leading-tight text-[var(--text-primary)] sm:text-3xl">{plainTitle(live.title)}</h2>
                   <p className="mt-1 text-sm text-[var(--text-secondary)]">{now < entryCloses(live) ? <>Entry closes in <span className="font-num font-bold text-[var(--text-primary)]">{fmtCountdown(entryCloses(live) - now)}</span></> : <>Entry closed · results {fmtWhen(live.results_at)}</>}</p>
                 </div>
                 {a ? (a.status === "submitted" ? (
@@ -216,7 +217,7 @@ export default function MocksPage() {
             <div className="mt-5 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div className="min-w-0">
                 <span className="inline-block border border-[var(--text-primary)] px-2.5 py-1 text-xs font-black uppercase tracking-wider text-[var(--text-primary)]">Next mock</span>
-                <h2 className="mt-3 text-2xl font-extrabold leading-tight text-[var(--text-primary)] sm:text-3xl">{next.title}</h2>
+                <h2 className="mt-3 text-2xl font-extrabold leading-tight text-[var(--text-primary)] sm:text-3xl">{plainTitle(next.title)}</h2>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)]"><CalendarDays className="h-4 w-4" aria-hidden /> {fmtWhen(next.starts_at)} IST</p>
               </div>
               <CountdownTiles ms={Date.parse(next.starts_at) - now} />
@@ -307,7 +308,7 @@ export default function MocksPage() {
               return (
                 <li key={m.id} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 bg-[var(--surface)] px-4 py-3 sm:grid-cols-[1fr_180px_auto]">
                   <div className="min-w-0">
-                    <p className="font-semibold text-[var(--text-primary)] sm:truncate">{m.title}</p>
+                    <p className="font-semibold text-[var(--text-primary)] sm:truncate">{plainTitle(m.title)}</p>
                     <p className="truncate text-xs text-[var(--text-secondary)]">{a?.status === "submitted" ? (released ? `You scored ${a.server_score ?? "-"} / ${a.server_max ?? 100}` : "Submitted. Your score is released with the results") : "You did not attempt this one"}</p>
                   </div>
                   <span className="hidden h-2 bg-[var(--border)] sm:block" aria-hidden>{released && a?.status === "submitted" ? <span className="block h-full bg-[var(--text-primary)]" style={{ width: `${pct}%` }} /> : null}</span>
