@@ -962,3 +962,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** placeholder grid matches the real one, an insights-sized placeholder while loading, and a reserved row for the chips. Measured on a production build with 4x CPU slowdown: Analytics CLS 0.259 to 0.038 on mobile; all four screens under 0.1.
 - **Not fixed:** load time (LCP) is still 4 to 7 s under that slowdown on Home, Study and Analytics; needs a bundle and CSS split.
 - **Code:** app/(dashboard)/analytics/page.tsx, components/today/today-view.tsx.
+
+## L-173 · 23 Dec 2026 · Load-time check (no big win found)
+- **Measured:** CSS is about 83 KB compressed in total, so splitting it is not worth the risk to the many override rules. The 3.4 MB of JavaScript seen on Home is mostly background prefetch of other pages (recharts is in a prefetched chunk), not blocking.
+- **Fix:** MathJax (970 KB) no longer starts at once on Analytics, Analytics coach and the leaderboard (they have no formulas); it waits for idle time like the other formula-free screens.
+- **Code:** components/layout/lazy-mathjax.tsx.

@@ -17,7 +17,7 @@ import { MATHJAX_CONFIG } from "@/lib/mathjax-config";
 
 const SRC = "https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-mml-chtml.js";
 /** Screens with no formulas: the download waits for idle time here. */
-const NO_MATHS = new Set(["/", "/test-centre", "/test-centre/history", "/mocks", "/calendar", "/profile", "/plans"]);
+const NO_MATHS = new Set(["/", "/test-centre", "/test-centre/history", "/mocks", "/calendar", "/profile", "/plans", "/analytics", "/analytics/coach", "/leaderboard"]);
 
 let begin: (() => void) | null = null;
 let started = false;
