@@ -202,9 +202,12 @@ def build_reel(spec, num):
     open(os.path.join(d, "index.html"), "w", encoding="utf8").write(page)
     return dur
 
+def fname(num, spec):
+    return f"{num:02d}-" + re.sub(r"[^a-z0-9]+", "-", spec["title"].lower()).strip("-")
+
 def write_script(spec, num, dur):
     L = [f"# Reel {num:02d}: {spec['title']}", "",
-         f"- File: `reels/final/{num:02d}-{spec['slug']}.mp4` (1080x1920, {dur:.0f} s, silent master). Source: `reels/{spec['slug']}/`.",
+         f"- File: `reels/final/{fname(num, spec)}.mp4` (1080x1920, {dur:.0f} s, silent master). Source: `reels/{spec['slug']}/`.",
          f"- Series: {spec['series']}   Comment word: **{spec['kw']}**   Benefit promised: {spec['benefit_plain']}",
          "- Language: Roman Hindi. Technical words stay in English.", ""]
     L += ["## Voice-over (read this if you record your own voice; one block per scene, about the time shown)", ""]
@@ -220,7 +223,7 @@ def write_script(spec, num, dur):
           "## DM reply (set this in your comment-to-DM tool)", "", spec["dm"], "",
           "## Where every number comes from", "", spec["source"], ""]
     os.makedirs(os.path.join(ROOT, "scripts"), exist_ok=True)
-    open(os.path.join(ROOT, "scripts", f"{num:02d}-{spec['slug']}.md"), "w", encoding="utf8").write("\n".join(L))
+    open(os.path.join(ROOT, "scripts", f"{fname(num, spec)}.md"), "w", encoding="utf8").write("\n".join(L))
 
 if __name__ == "__main__":
     sys.path.insert(0, ROOT)

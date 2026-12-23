@@ -1,6 +1,6 @@
 # RENYXERA reels
 
-- `final/`: the ten finished reels (1080x1920 MP4, silent masters). Names `NN-slug.mp4`.
+- `final/`: the ten finished reels (1080x1920 MP4, silent masters). File names are `NN-title.mp4` where NN is the posting number (see `POSTING-ORDER.md`).
 - `scripts/`: one file per reel: voice-over transcript (Roman Hindi, timed per scene), text on screen, Instagram caption, DM reply, and where every number comes from.
 - `build.py` + `specs.py`: the generator. Edit a reel's text in `specs.py`, run `python reels/build.py`, then `bash reels/render-all.sh`.
 - `_shared/`: logo mark, wordmark, font. `shots/`: real app screens used in the feature reels (dark theme, 390 px wide, test account).
