@@ -874,3 +874,4 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Reel 1 (cache memory, 29 s, Roman Hindi, real counts) made: reels/cache-memory-reel.mp4 + caption in reels/cache-memory/CAPTION.md; owner to post
 - [ ] Reels 2 to 7 (TOPICS, TRACE, TRAP, PLAN, APP, FORMULA) after the owner reviews reel 1
 - [ ] Admin check: needs the owner to run the SQL that makes a test account an admin (no DB writes by me)
+- [ ] F-1 syllabus freeze: cause is first style/layout of 3,400 elements; content-visibility tried and reverted (links landed off target). Needs owner OK to collapse subjects behind a tap, see report section 9

@@ -137,3 +137,9 @@ To finish this check I need one thing from you: tell me whether to prepare the o
 6. F-10, F-11: first-image and chat-shell loading.
 
 Raw data for every run is in `.tmp-c/audit.json` (pass 1) and `.tmp-c/audit2.json` (pass 2) on the working machine; both are untracked.
+
+## 9. Follow-up on F-1 (syllabus freeze), same day
+- Took a CPU profile of the page (dev server, not throttled). The time is not in the page's own scripts. It is spent when the browser first works out styles and layout for the page's 3,400 elements; whichever code asks for a measurement first (the sub-navigation, the smooth-scroll library, the scrollbar) is charged for it.
+- Ruled out: the progress badges, a loop of repeated resizes or scrolls (none), running animations (a handful, one-shot), the 340 class-attribute rules in the global CSS (removing them saves about 30% of a fresh style pass, so they are a part, not the cause).
+- Tried and reverted: skipping off-screen sections with `content-visibility: auto` cut the page's style time by about a quarter, but the section links then landed 30 to 100 px off target. Not worth it. The SubNav attribute write is also harmless to leave but made no measurable difference.
+- Next try, needs a production profile (a 10-minute build): split each subject on this page into a collapsed list that opens on tap, so the first load draws about 17 headings instead of 3,400 elements. That changes the design (items hidden until opened), so it needs your OK.
