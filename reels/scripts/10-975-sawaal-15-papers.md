@@ -1,6 +1,6 @@
 # Reel 10: 975 sawaal, 15 papers
 
-- File: `reels/final/10-pyq.mp4` (1080x1920, 21 s, silent master). Source: `reels/pyq/`.
+- File: `reels/final/10-975-sawaal-15-papers.mp4` (1080x1920, 21 s, silent master). Source: `reels/pyq/`.
 - Series: App in 20 seconds   Comment word: **PYQ**   Benefit promised: PYQ library ka link DM mein aa jayega.
 - Language: Roman Hindi. Technical words stay in English.
 

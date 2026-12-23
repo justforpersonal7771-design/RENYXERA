@@ -1,6 +1,6 @@
 # Reel 05: Study materials: padho, phir lab
 
-- File: `reels/final/05-study.mp4` (1080x1920, 22 s, silent master). Source: `reels/study/`.
+- File: `reels/final/05-study-materials-padho-phir-lab.mp4` (1080x1920, 22 s, silent master). Source: `reels/study/`.
 - Series: App in 20 seconds   Comment word: **STUDY**   Benefit promised: study books ka link DM mein aa jayega.
 - Language: Roman Hindi. Technical words stay in English.
 

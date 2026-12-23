@@ -1,6 +1,6 @@
 # Reel 01: Cache memory, 10 saal
 
-- File: `reels/final/01-cache.mp4` (1080x1920, 32 s, silent master). Source: `reels/cache/`.
+- File: `reels/final/01-cache-memory-10-saal.mp4` (1080x1920, 32 s, silent master). Source: `reels/cache/`.
 - Series: Repeat PYQs   Comment word: **CACHE**   Benefit promised: cache ke saare 27 sawaal ka practice link DM mein aa jayega.
 - Language: Roman Hindi. Technical words stay in English.
 

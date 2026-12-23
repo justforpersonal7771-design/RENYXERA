@@ -1,6 +1,6 @@
 # Reel 09: Battles: sawaal solve karo, citadel banao
 
-- File: `reels/final/09-battles.mp4` (1080x1920, 22 s, silent master). Source: `reels/battles/`.
+- File: `reels/final/09-battles-sawaal-solve-karo-citadel-banao.mp4` (1080x1920, 22 s, silent master). Source: `reels/battles/`.
 - Series: App in 20 seconds   Comment word: **BATTLE**   Benefit promised: Battles ka link DM mein aa jayega.
 - Language: Roman Hindi. Technical words stay in English.
 

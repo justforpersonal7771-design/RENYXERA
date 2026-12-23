@@ -16,3 +16,20 @@ Post in this number order. The number is the first part of every video and scrip
 | 10 | 975 sawaal, 15 papers | PYQ | `final/10-975-sawaal-15-papers.mp4` | `scripts/10-975-sawaal-15-papers.md` |
 
 Why this order: start with the data reels (they earn comments and saves), put the formula and trap reels between, then the app reels so new followers see the product after they have seen the value.
+
+## Earlier reels (updated to the same look and the real logo)
+
+In `final-older/`. Post these after the ten above, or whenever you like.
+
+| Reel | Comment word | Video | Sound |
+|---|---|---|---|
+| Seven topics, 10 saal | PYQ | `final-older/seven-topics-with-voice-over.mp4` | voice-over (script in `seven-topics/VOICE-SCRIPT.md`) |
+| Cache tag | CACHE | `final-older/cache-tag-test.mp4` | silent |
+| DFA | DFA | `final-older/dfa.mp4` | silent |
+| Parsing | PARSING | `final-older/parsing.mp4` | silent |
+| IEEE 754 | IEEE | `final-older/ieee.mp4` | silent |
+| Heap and BST | HEAP | `final-older/heap.mp4` | silent |
+| Paging | PAGING | `final-older/paging.mp4` | silent |
+| CPU scheduling | GANTT | `final-older/gantt.mp4` | silent |
+
+Logo note: the mark now sits on a paper tile, so its dark body never blends into the dark background. Colours are the real ones from `public/brand/renyxera-mark.svg`.

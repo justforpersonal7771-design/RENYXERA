@@ -1,6 +1,6 @@
 # Reel 03: Cache tag: ek formula
 
-- File: `reels/final/03-formula.mp4` (1080x1920, 25 s, silent master). Source: `reels/formula/`.
+- File: `reels/final/03-cache-tag-ek-formula.mp4` (1080x1920, 25 s, silent master). Source: `reels/formula/`.
 - Series: Formula card   Comment word: **TAG**   Benefit promised: cache ke formula card aur practice link DM mein aa jayega.
 - Language: Roman Hindi. Technical words stay in English.
 

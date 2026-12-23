@@ -1,6 +1,6 @@
 # Reel 02: Sabse zyada poochhe gaye 6 topics
 
-- File: `reels/final/02-topics.mp4` (1080x1920, 26 s, silent master). Source: `reels/topics/`.
+- File: `reels/final/02-sabse-zyada-poochhe-gaye-6-topics.mp4` (1080x1920, 26 s, silent master). Source: `reels/topics/`.
 - Series: Top topics   Comment word: **TOPICS**   Benefit promised: top topics ki poori list aur practice link DM mein aa jayega.
 - Language: Roman Hindi. Technical words stay in English.
 

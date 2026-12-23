@@ -1,6 +1,6 @@
 # Reel 07: Apna test khud banao
 
-- File: `reels/final/07-test.mp4` (1080x1920, 22 s, silent master). Source: `reels/test/`.
+- File: `reels/final/07-apna-test-khud-banao.mp4` (1080x1920, 22 s, silent master). Source: `reels/test/`.
 - Series: App in 20 seconds   Comment word: **TEST**   Benefit promised: Test Centre ka link DM mein aa jayega.
 - Language: Roman Hindi. Technical words stay in English.
 

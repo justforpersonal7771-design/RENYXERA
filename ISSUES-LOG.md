@@ -1071,3 +1071,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - Cause: footer links were 21 px tall, Back to top 18 px, "Try a sample test" 21 px (audit F-7).
 - Fix: footer.tsx links get py-3; landing.css adds a touch-only block giving footer links, Back to top and .ld-sub a 44 px tap area with negative margins so the layout does not move.
 - Checked: measured on dev at 390 px, all now 44 to 46 px; hero looks unchanged. Header icon buttons (28 to 34 px) still to do. No production build run yet.
+
+## L-194 · 23 Dec 2026 · Reel logo looked different and its dark body vanished on the dark background
+- Cause: I had recoloured the dark body of the mark to paper, so it no longer matched the real logo; the real body (#04170f) is almost the background colour.
+- Fix: reels now use the real mark colours on a paper tile (reels/_shared/assets/mark.svg); all 10 new and 8 earlier reels rebuilt and re-rendered. Earlier reels (navy and purple look) re-skinned to the Forest palette with the real logo and wordmark.
+- Checked: end-card and header snapshots for three reels; seven-topics render has its audio track (40.6 s).

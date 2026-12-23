@@ -2,3 +2,4 @@
 node_modules/
 renders/
 final/*.log
+final-older/*.log

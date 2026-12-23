@@ -100,34 +100,35 @@ def build(r):
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>{CSS}
-      .tile {{ position:relative; width:150px; height:84px; border-radius:18px; background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; }}
+      .tile {{ position:relative; width:150px; height:84px; border-radius:0; background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; }}
       .tile span {{ position:relative; font-family:"Space Mono",monospace; font-weight:700; font-size:30px; }}
-      .tile .on {{ position:absolute; inset:-2px; border-radius:18px; background:linear-gradient(135deg,var(--cyan),var(--blue)); opacity:0; }}
+      .tile .on {{ position:absolute; inset:-2px; border-radius:0; background:linear-gradient(135deg,var(--cyan),var(--blue)); opacity:0; }}
       #tiles {{ top:1010px; display:flex; flex-wrap:wrap; gap:18px 17px; }}
-      #bignum {{ top:400px; font-weight:800; font-size:430px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#fff,#7fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }}
+      #bignum {{ top:400px; font-weight:800; font-size:430px; line-height:1; letter-spacing:-0.05em; background:linear-gradient(180deg,#f0eee3,#4af5bf); -webkit-background-clip:text; background-clip:text; color:transparent; }}
       #bignum small {{ font-size:110px; -webkit-text-fill-color:var(--mute); letter-spacing:-0.02em; margin-left:12px; font-weight:700; }}
       #hook {{ top:860px; font-weight:700; font-size:50px; line-height:1.25; }}
       #hook em, .cap em {{ font-style:normal; font-weight:800; color:var(--cyan); }}
       .scene {{ position:absolute; left:100px; top:0; width:850px; height:1920px; }}
-      #rulecard {{ top:430px; background:rgba(255,255,255,.06); border:2px solid rgba(6,194,251,.45); border-radius:36px; padding:44px 46px; box-shadow:0 0 70px rgba(6,194,251,.18); }}
+      #rulecard {{ top:430px; background:rgba(255,255,255,.06); border:2px solid rgba(74,245,191,.45); border-radius:0; padding:44px 46px; box-shadow:0 0 70px rgba(74,245,191,.18); }}
       #rulecard h3 {{ font-weight:800; font-size:56px; letter-spacing:-0.02em; margin-bottom:26px; }}
       .rl {{ font-family:"Space Mono",monospace; font-weight:700; font-size:40px; line-height:1.4; padding:16px 0; border-top:2px solid rgba(255,255,255,.1); color:var(--ink); }}
       .qtag {{ position:absolute; left:0; top:400px; font-family:"Space Mono",monospace; font-weight:700; font-size:30px; color:var(--cyan); }}
       .qtext {{ position:absolute; left:0; top:460px; width:850px; font-weight:700; font-size:46px; line-height:1.3; }}
       .steps {{ position:absolute; left:0; top:710px; width:850px; }}
-      .st {{ font-family:"Space Mono",monospace; font-weight:700; font-size:36px; padding:18px 24px; margin-bottom:12px; border-radius:18px; background:rgba(255,255,255,.07); border-left:6px solid var(--blue); white-space:nowrap; }}
-      .ans {{ position:absolute; left:0; top:1190px; width:850px; font-weight:800; font-size:46px; padding:20px 28px; border-radius:22px; color:var(--navy); background:linear-gradient(90deg,var(--cyan),#8ad8ff); text-align:center; }}
-      #cta {{ top:470px; background:var(--card); color:var(--navy); border-radius:40px; padding:46px 46px 40px; box-shadow:0 30px 80px rgba(6,194,251,.25); }}
-      #cta .badge {{ position:absolute; right:36px; top:34px; background:var(--navy); color:#fff; font-weight:800; font-size:28px; padding:8px 18px; border-radius:14px; }}
+      .st {{ font-family:"Space Mono",monospace; font-weight:700; font-size:36px; padding:18px 24px; margin-bottom:12px; border-radius:0; background:rgba(255,255,255,.07); border-left:6px solid var(--blue); white-space:nowrap; }}
+      .ans {{ position:absolute; left:0; top:1190px; width:850px; font-weight:800; font-size:46px; padding:20px 28px; border-radius:0; color:var(--navy); background:linear-gradient(90deg,var(--cyan),#8ad8ff); text-align:center; }}
+      #cta {{ top:470px; background:var(--card); color:var(--navy); border-radius:0; padding:46px 46px 40px; box-shadow:0 30px 80px rgba(74,245,191,.25); }}
+      #cta .badge {{ position:absolute; right:36px; top:34px; background:var(--navy); color:#fff; font-weight:800; font-size:28px; padding:8px 18px; border-radius:0; }}
       #cta h2 {{ font-weight:800; font-size:70px; letter-spacing:-0.03em; margin-top:34px; }}
       #cta p {{ font-weight:600; font-size:42px; line-height:1.35; margin-top:16px; opacity:.85; }}
-      #cta .field {{ margin-top:30px; background:var(--navy); border-radius:26px; height:120px; display:flex; align-items:center; padding:0 18px 0 24px; gap:16px; }}
+      #cta .field {{ margin-top:30px; background:var(--navy); border-radius:0; height:120px; display:flex; align-items:center; padding:0 18px 0 24px; gap:16px; }}
       #cta .av {{ width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),var(--mag)); }}
       #cta .typed {{ color:#fff; font-weight:700; font-size:44px; flex:1; letter-spacing:.02em; }}
       #cta .typed i {{ font-style:normal; opacity:0; }}
-      #cta .post {{ background:var(--blue); color:#fff; font-weight:800; font-size:34px; padding:16px 30px; border-radius:18px; }}
+      #cta .post {{ background:var(--blue); color:#fff; font-weight:800; font-size:34px; padding:16px 30px; border-radius:0; }}
       #cbrand {{ top:1130px; display:flex; align-items:center; gap:20px; }}
-      #cbrand img {{ height:84px; width:auto; }}
+      #cbrand .mk {{ height:96px; width:96px; }}
+      #cbrand .wm {{ height:50px; width:auto; }}
       #cbrand b {{ font-family:"Bruno Ace SC",sans-serif; font-weight:400; font-size:52px; letter-spacing:.04em; }}
     </style>
   </head>
@@ -137,7 +138,7 @@ def build(r):
       <div id="ghost">{r["word"]}</div>
       <div id="top" class="clip" data-start="0" data-duration="{total}" data-track-index="2">
         <div class="tag">GATE CS · 2017-2026</div>
-        <div class="brand"><img src="assets/mark.png" alt=""/><b>RENYXERA</b></div>
+        <div class="brand"><img class="mk" src="assets/mark.svg" alt=""/><img class="wm" src="assets/wordmark.svg" alt="RENYXERA"/></div>
       </div>
 
       <div id="bignum" class="blk clip" data-start="0" data-duration="{t_intro}" data-track-index="3">{n_in}<small>/ 15</small></div>
@@ -157,7 +158,7 @@ def build(r):
         <p>Is topic ke saare GATE PYQs RENYXERA pe free practice karo.</p>
         <div class="field"><div class="av"></div><div class="typed">{letters}</div><div class="post" id="post">Post</div></div>
       </div>
-      <div id="cbrand" class="blk clip" data-start="{t_cta+.9:.2f}" data-duration="{cta_dur-.9:.2f}" data-track-index="4"><img src="assets/mark.png" alt=""/><b>RENYXERA</b></div>
+      <div id="cbrand" class="blk clip" data-start="{t_cta+.9:.2f}" data-duration="{cta_dur-.9:.2f}" data-track-index="4"><img class="mk" src="assets/mark.svg" alt=""/><img class="wm" src="assets/wordmark.svg" alt="RENYXERA"/></div>
 
 {caphtml}    </div>
     <script>
@@ -194,7 +195,8 @@ def build(r):
     os.makedirs(os.path.join(out, "assets", "fonts"), exist_ok=True)
     for f in ("AGENTS.md", "CLAUDE.md", "hyperframes.json", "package.json", ".gitignore"):
         shutil.copy(os.path.join("reels", "seven-topics", f), os.path.join(out, f))
-    shutil.copy(os.path.join("reels", "seven-topics", "assets", "mark.png"), os.path.join(out, "assets", "mark.png"))
+    shutil.copy(os.path.join("reels", "_shared", "assets", "mark.svg"), os.path.join(out, "assets", "mark.svg"))
+    shutil.copy(os.path.join("reels", "_shared", "assets", "wordmark.svg"), os.path.join(out, "assets", "wordmark.svg"))
     shutil.copy(os.path.join("reels", "seven-topics", "assets", "fonts", "BrunoAceSC-Regular.ttf"), os.path.join(out, "assets", "fonts"))
     json.dump({"id": r["slug"], "name": r["slug"]}, open(os.path.join(out, "meta.json"), "w"), indent=2)
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(html)

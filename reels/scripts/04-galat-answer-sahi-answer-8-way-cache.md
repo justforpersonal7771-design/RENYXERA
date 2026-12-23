@@ -1,6 +1,6 @@
 # Reel 04: Galat answer, sahi answer: 8-way cache
 
-- File: `reels/final/04-trap.mp4` (1080x1920, 24 s, silent master). Source: `reels/trap/`.
+- File: `reels/final/04-galat-answer-sahi-answer-8-way-cache.mp4` (1080x1920, 24 s, silent master). Source: `reels/trap/`.
 - Series: Galat answer, sahi answer   Comment word: **TRAP**   Benefit promised: is tarah ke traps ki list aur practice link DM mein aa jayega.
 - Language: Roman Hindi. Technical words stay in English.
 

@@ -1,6 +1,6 @@
 # Reel 08: Analytics: kahan khade ho
 
-- File: `reels/final/08-stats.mp4` (1080x1920, 22 s, silent master). Source: `reels/stats/`.
+- File: `reels/final/08-analytics-kahan-khade-ho.mp4` (1080x1920, 22 s, silent master). Source: `reels/stats/`.
 - Series: App in 20 seconds   Comment word: **STATS**   Benefit promised: Analytics ka link DM mein aa jayega.
 - Language: Roman Hindi. Technical words stay in English.
 

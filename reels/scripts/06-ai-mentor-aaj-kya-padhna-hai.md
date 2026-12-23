@@ -1,6 +1,6 @@
 # Reel 06: AI Mentor: aaj kya padhna hai
 
-- File: `reels/final/06-mentor.mp4` (1080x1920, 22 s, silent master). Source: `reels/mentor/`.
+- File: `reels/final/06-ai-mentor-aaj-kya-padhna-hai.mp4` (1080x1920, 22 s, silent master). Source: `reels/mentor/`.
 - Series: App in 20 seconds   Comment word: **MENTOR**   Benefit promised: AI Mentor ka link DM mein aa jayega.
 - Language: Roman Hindi. Technical words stay in English.
 
