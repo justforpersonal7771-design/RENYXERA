@@ -40,7 +40,7 @@ export default function ArenaPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="g-title text-4xl sm:text-5xl">Arena</h1>
-          {data?.season && <p className="mt-1 font-bold text-[var(--g-signal)]">Season {data.season.number}, {data.season.daysLeft} days left</p>}
+          <p className="mt-1 min-h-6 font-bold text-[var(--g-signal)]">{data?.season ? `Season ${data.season.number}, ${data.season.daysLeft} days left` : ""}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Segment items={SCOPES} value={scope} onChange={setScope} label="Who" />
@@ -51,7 +51,7 @@ export default function ArenaPage() {
       {err ? (
         <p className="rounded-2xl border border-[var(--g-line)] bg-[var(--g-surface)] p-5 g-text-2" role="alert">Couldn&apos;t load the Arena. Try again in a moment.</p>
       ) : !data ? (
-        <div className="h-64 animate-pulse rounded-[28px] bg-[var(--g-surface)] motion-reduce:animate-none" aria-label="Loading the Arena" />
+        <div className="h-[23rem] animate-pulse rounded-[28px] bg-[var(--g-surface)] motion-reduce:animate-none" aria-label="Loading the Arena" />
       ) : data.rows.every((r) => r.points === 0) ? (
         <div className="g-stage grid place-items-center p-10 text-center">
           <div>

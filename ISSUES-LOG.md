@@ -1054,3 +1054,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** The three charts moved to `components/analytics/page-charts.tsx`, loaded after the page text with `next/dynamic`.
 - **Result:** Charts draw in light and dark, no errors, smoke passes. LCP did not move (6.6 s to 6.8 s, noise): the charts were not what the page waits for.
 - **Code:** L-190
+
+## L-191 | 23 Dec 2026 | Battles arena jumped on phones; study chapters had no page heading
+- **What:** On a phone the Arena content moved down about 200 px when the page finished loading (layout shift 0.31). Study chapters had no page heading (screen readers and search saw none).
+- **Cause:** The generic dashboard skeleton showed first and the Battles shell then appeared above it; the "Season" line and the board were also added late.
+- **Fix:** `app/(dashboard)/citadel-clash/loading.tsx` shows a skeleton inside the Battles shell; the Arena keeps a fixed-height line for the Season text and a skeleton the height of the final block; `components/study/chapter-view.tsx` adds a visually hidden page heading (subject and chapter).
+- **Check:** type-check, production build and smoke test pass. The shift value was measured on the dev server only (noisy); re-measure on the live site.
+- **Code:** L-191
