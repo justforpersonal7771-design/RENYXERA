@@ -864,3 +864,6 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Avatar foil mats with a real Rank/Topper account; plans modal on mobile.
 
 - [x] Analytics charts split into a lazy file (L-190); LCP unchanged, so the wait is elsewhere (data fetch or the shared app frame)
+- [x] Load time measured for a returning user (device remembers onboarding): Home 2.3 s, Study 2.1 s under throttling. The earlier 7 s was a fresh device waiting on the profile, behind the 'Setting up your account' cover
+- [ ] Analytics is still 7.6 s for a returning user (slowest paint is a small image, so the page body is late); profile its data calls next
+- [ ] Fresh-device sign-in: the profile request starts only after about 5 s of script work; consider showing the page behind the cover or fetching the profile earlier
