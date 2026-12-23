@@ -869,3 +869,8 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Fresh-device sign-in: the profile request starts only after about 5 s of script work; consider showing the page behind the cover or fetching the profile earlier
 - [ ] Timer expiry to zero: cannot be driven in a test browser (the fake clock does not move the app's timers, and the exam state is not exposed). Logic read and the real-seconds count checked; do one real run in the owner walkthrough with a short practice test
 - [x] Load time: stopped here. Returning users get Home 2.3 s and Study 2.1 s; Analytics 7.6 s and fresh-device sign-in 7 s stay on the list as lower priority
+- [x] Screen-by-screen report written: docs/reports/SCREEN-REPORT-2026-12-23.md (18 screens measured one at a time, 58 in a relative pass)
+- [ ] Fix F-1 to F-4 from the report: GATE CS syllabus freezes 22 s, previous papers 9 s, study plan tool and hub 5 to 6 s, study chapters slow with no heading
+- [x] Reel 1 (cache memory, 29 s, Roman Hindi, real counts) made: reels/cache-memory-reel.mp4 + caption in reels/cache-memory/CAPTION.md; owner to post
+- [ ] Reels 2 to 7 (TOPICS, TRACE, TRAP, PLAN, APP, FORMULA) after the owner reviews reel 1
+- [ ] Admin check: needs the owner to run the SQL that makes a test account an admin (no DB writes by me)

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Bricolage";
+        src: url("assets/fonts/BricolageGrotesque.ttf");
+        font-weight: 200 800;
+      }
+      :root {
+        --deep: #04170f;
+        --paper: #f0eee3;
+        --ink: #0e1a14;
+        --forest: #0f6b4a;
+        --mint: #4af5bf;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+      #root { position: relative; width: 1080px; height: 1920px; background: var(--deep); font-family: "JetBrains Mono", monospace; color: var(--paper); }
+      /* texture outside the safe area only: faint ruled lines */
+      #rules { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, rgba(240,238,227,0.05) 0 2px, transparent 2px 96px); }
+      /* every scene fills the safe band: 120 to 888 across, 288 to 1248 down */
+      .scene { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
+      .mono { font-family: "JetBrains Mono", monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 28px; color: var(--mint); }
+      .disp { font-family: "Bricolage", sans-serif; font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; }
+
+      /* A: hook */
+      #a .mono { position: absolute; top: 0; left: 0; }
+      #a-1 { position: absolute; top: 180px; left: 0; font-size: 104px; }
+      #a-2 { position: absolute; top: 300px; left: 0; font-size: 214px; color: var(--paper); }
+      #a-3 { position: absolute; top: 600px; left: 0; font-size: 92px; color: var(--mint); }
+      #a-rule { position: absolute; top: 560px; left: 0; width: 768px; height: 4px; background: var(--paper); transform-origin: left; }
+
+      /* B: years */
+      #b-top { position: absolute; top: 0; left: 0; }
+      #b-num { position: absolute; top: 56px; left: 0; font-size: 260px; line-height: 1; color: var(--paper); }
+      #b-unit { position: absolute; top: 140px; left: 330px; font-size: 76px; color: var(--mint); line-height: 1; }
+      #b-unit small { display: block; font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper); margin-top: 14px; font-weight: 700; }
+      #chart { position: absolute; left: 0; top: 380px; width: 768px; height: 470px; }
+      .col { position: absolute; bottom: 44px; width: 58px; background: var(--mint); transform-origin: bottom; }
+      .cnt { position: absolute; width: 58px; text-align: center; font-weight: 700; font-size: 32px; color: var(--paper); }
+      .yr { position: absolute; bottom: 0; width: 58px; text-align: center; font-weight: 700; font-size: 28px; color: var(--paper); opacity: 0.8; }
+      #axis { position: absolute; left: 0; bottom: 36px; width: 768px; height: 3px; background: var(--paper); }
+      #b-src { position: absolute; top: 880px; left: 0; width: 768px; font-size: 28px; color: var(--paper); opacity: 0.8; font-weight: 500; letter-spacing: 0.02em; text-transform: none; }
+
+      /* C: two questions */
+      #c-title { position: absolute; top: 0; left: 0; width: 768px; font-size: 84px; }
+      #c-title span { color: var(--mint); }
+      .card { position: absolute; left: 0; width: 768px; background: var(--paper); color: var(--ink); border: 3px solid var(--paper); padding: 26px 30px 30px; box-shadow: 12px 12px 0 var(--forest); }
+      .card .tag { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--forest); }
+      .card p { margin-top: 14px; font-family: "Bricolage", sans-serif; font-weight: 600; font-size: 40px; line-height: 1.18; letter-spacing: -0.01em; }
+      .card b { background: var(--mint); padding: 0 6px; font-weight: 800; }
+      #c-q1 { top: 250px; }
+      #c-q2 { top: 600px; }
+
+      /* D: the rule */
+      #d-lab { position: absolute; top: 0; left: 0; }
+      #d-main { position: absolute; top: 60px; left: 0; width: 768px; font-size: 100px; }
+      #d-main span { color: var(--mint); }
+      .row { position: absolute; left: 0; width: 768px; border-top: 3px solid var(--paper); padding-top: 18px; font-size: 56px; font-family: "JetBrains Mono", monospace; font-weight: 700; }
+      .row i { font-style: normal; color: var(--mint); }
+      .row em { font-style: normal; font-size: 28px; opacity: 0.8; display: block; margin-top: 6px; letter-spacing: 0.04em; }
+      #d-r1 { top: 430px; }
+      #d-r2 { top: 590px; }
+      #d-note { position: absolute; top: 770px; left: 0; width: 768px; font-size: 34px; font-weight: 500; line-height: 1.4; color: var(--paper); }
+      #d-note b { color: var(--mint); }
+
+      /* E: end */
+      #e-1 { position: absolute; top: 120px; left: 0; width: 768px; font-size: 118px; }
+      #e-1 span { color: var(--mint); }
+      #e-box { position: absolute; top: 600px; left: 0; width: 768px; border: 3px solid var(--paper); padding: 34px 30px; box-shadow: 12px 12px 0 var(--forest); background: var(--deep); }
+      #e-name { font-family: "Bricolage", sans-serif; font-weight: 800; font-size: 92px; letter-spacing: 0.04em; line-height: 1; }
+      #e-sub { margin-top: 16px; font-size: 32px; font-weight: 500; text-transform: none; letter-spacing: 0.01em; color: var(--paper); line-height: 1.35; }
+      #e-link { position: absolute; top: 880px; left: 0; width: 768px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29" data-width="1080" data-height="1920">
+      <div id="rules"></div>
+
+      <!-- A: hook -->
+      <div id="a" class="scene clip" data-start="0" data-duration="3.6" data-track-index="1">
+        <div class="mono" id="a-lab">GATE CSE &middot; 2017 se 2026</div>
+        <div class="disp" id="a-1">Cache memory.</div>
+        <div id="a-rule"></div>
+        <div class="disp" id="a-2">10 saal.</div>
+        <div class="disp" id="a-3">Har saal sawaal.</div>
+      </div>
+
+      <!-- B: the count per year -->
+      <div id="b" class="scene clip" data-start="3.6" data-duration="7" data-track-index="1">
+        <div class="mono" id="b-top">Cache mapping, saal ke hisaab se</div>
+        <div class="disp" id="b-num">0</div>
+        <div class="disp" id="b-unit">sawaal<small>10 saal mein</small></div>
+        <div id="chart"><div id="axis"></div></div>
+        <div class="mono" id="b-src">Hamare 975 sawaal ke GATE CS bank se gina hai.</div>
+      </div>
+
+      <!-- C: the same trick, two years -->
+      <div id="c" class="scene clip" data-start="10.6" data-duration="8" data-track-index="1">
+        <div class="disp" id="c-title">Numbers alag.<br /><span>Trick ek hi.</span></div>
+        <div class="card" id="c-q1">
+          <div class="tag">GATE CS 2017 &middot; Q36 &middot; 2 marks</div>
+          <p>Memory <b>2&sup3;&sup2;</b> bytes, block <b>32 B</b>, direct-mapped, <b>512</b> lines. Tag kitne bit?</p>
+        </div>
+        <div class="card" id="c-q2">
+          <div class="tag">GATE CS 2021 &middot; Q51 &middot; 1 mark</div>
+          <p>Memory <b>2&sup3;&sup2;</b> bytes, direct-mapped <b>32 KB</b> cache, block <b>64 B</b>. Tag kitne bit?</p>
+        </div>
+      </div>
+
+      <!-- D: the rule -->
+      <div id="d" class="scene clip" data-start="18.6" data-duration="6.6" data-track-index="1">
+        <div class="mono" id="d-lab">Direct-mapped cache</div>
+        <div class="disp" id="d-main">Tag = address bits <span>&minus; log&#8322;(cache size)</span></div>
+        <div class="row" id="d-r1">2021: <i>32 &minus; 15 = 17</i> bit<em>cache 32 KB = 2&sup1;&#8309; bytes</em></div>
+        <div class="row" id="d-r2">2017: <i>32 &minus; 14 = 18</i> bit<em>512 &times; 32 B = 2&sup1;&#8308; bytes</em></div>
+        <div id="d-note">Set-associative mein cache size ko <b>ways</b> se divide karo, phir wahi formula.</div>
+      </div>
+
+      <!-- E: end -->
+      <div id="e" class="scene clip" data-start="25.2" data-duration="3.8" data-track-index="1">
+        <div class="disp" id="e-1">Is topic ke saare <span>27 sawaal.</span></div>
+        <div id="e-box">
+          <div id="e-name">RENYXERA</div>
+          <div id="e-sub">GATE CSE PYQ practice, topic ke hisaab se.</div>
+        </div>
+        <div class="mono" id="e-link">Link bio mein</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const out = "expo.out";
+
+      /* fromTo only, every value a function of time */
+      const rise = (sel, t, d = 0.45, y = 40) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: out }, t);
+      const fade = (sel, t, d = 0.25) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d, ease: "power2.in" }, t);
+
+      /* A 0 to 3.6 */
+      /* the hook is already on screen at frame 0 (it is the thumbnail); only the motion starts at 0 */
+      tl.fromTo("#a-1", { y: 30 }, { y: 0, duration: 0.5, ease: out }, 0);
+      tl.fromTo("#a-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: out }, 0.2);
+      tl.fromTo("#a-2", { y: 50 }, { y: 0, duration: 0.6, ease: out }, 0);
+      rise("#a-3", 1.25, 0.5);
+      fade("#a", 3.3);
+
+      /* B 3.6 to 10.6 */
+      const t0 = 3.6;
+      rise("#b-top", t0 + 0.0, 0.3, 20);
+      rise("#b-num", t0 + 0.1, 0.4, 30);
+      rise("#b-unit", t0 + 0.2, 0.4, 30);
+      const counter = { v: 0 };
+      tl.fromTo(counter, { v: 0 }, { v: 27, duration: 2.6, ease: "power2.out", onUpdate: () => { document.getElementById("b-num").textContent = Math.round(counter.v); } }, t0 + 0.9);
+      const data = [["17", 6], ["18", 1], ["19", 2], ["20", 2], ["21", 3], ["22", 3], ["23", 1], ["24", 2], ["25", 4], ["26", 3]];
+      const chart = document.getElementById("chart");
+      const unit = 62; // px per question (tallest bar, 6, is 372 px)
+      data.forEach(([y, n], i) => {
+        const x = i * 71 + 3;
+        const col = document.createElement("div"); col.className = "col"; col.id = "col" + i; col.style.left = x + "px"; col.style.height = n * unit + "px";
+        const c = document.createElement("div"); c.className = "cnt"; c.id = "cnt" + i; c.style.left = x + "px"; c.style.bottom = 44 + n * unit + 8 + "px"; c.textContent = n;
+        const l = document.createElement("div"); l.className = "yr"; l.id = "yr" + i; l.style.left = x + "px"; l.textContent = "'" + y;
+        chart.append(col, c, l);
+        const at = t0 + 0.9 + i * 0.22;
+        tl.fromTo("#col" + i, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: out }, at);
+        tl.fromTo("#cnt" + i, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: out }, at + 0.25);
+        tl.fromTo("#yr" + i, { opacity: 0 }, { opacity: 0.8, duration: 0.3, ease: out }, at);
+      });
+      rise("#b-src", t0 + 3.4, 0.4, 16);
+      fade("#b", t0 + 6.7);
+
+      /* C 10.6 to 18.6 */
+      const c0 = 10.6;
+      rise("#c-title", c0 + 0.05, 0.5);
+      tl.fromTo("#c-q1", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: out }, c0 + 0.9);
+      tl.fromTo("#c-q2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: out }, c0 + 2.6);
+      fade("#c", c0 + 7.7);
+
+      /* D 18.6 to 25.2 */
+      const d0 = 18.6;
+      rise("#d-lab", d0, 0.3, 20);
+      rise("#d-main", d0 + 0.15, 0.55);
+      rise("#d-r1", d0 + 1.7, 0.45, 30);
+      rise("#d-r2", d0 + 3.0, 0.45, 30);
+      rise("#d-note", d0 + 4.4, 0.45, 20);
+      fade("#d", d0 + 6.3);
+
+      /* E 25.2 to 29 */
+      const e0 = 25.2;
+      rise("#e-1", e0, 0.5);
+      tl.fromTo("#e-box", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: out }, e0 + 0.5);
+      rise("#e-link", e0 + 1.0, 0.4, 20);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
