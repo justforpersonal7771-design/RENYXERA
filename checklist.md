@@ -856,7 +856,8 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Em-dash round 3: server errors, Telegram, AI prompts, lessons, saved titles (L-181)
 - [x] Navbar overlap at laptop widths (L-182); plan names PRO/PLUS to Topper/Rank (L-183); plans pop-up title wrap (L-184)
 - [x] /revision hydration error fixed (L-188), smoke passes
-- [ ] Load time: LCP still ~8 s on Home/Study/Analytics under throttling; needs JS bundle work
+- [x] Load time, first step: pop-up hosts lazy-loaded (L-189); LCP now Home 7.0 s, Study 2.3 s, Analytics 6.6 s under throttling
+- [ ] Load time, next: Home and Analytics still 6-7 s; find the biggest first-load chunks (motion, charts)
 - [x] Timer counts real time (L-185); short confirmations (L-186); start-up speed (L-187)
 - [x] Checked: Rank/Topper avatar plates, plans pop-up (mobile+desktop), Review dark, Interview/Battles/leaderboard mobile
 - [x] Em-dash rewrite in lib screen copy (L-180, committed, push with next batch). Left: Telegram, AI prompts, lesson content.

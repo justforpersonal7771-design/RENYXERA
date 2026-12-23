@@ -1041,3 +1041,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** the page read today's date and the exam day while rendering, but the page is built ahead of time. A visitor on any later day got React error #418 (hydration mismatch) and a forced re-render. The smoke test caught it because a build ran across midnight IST.
 - **Fix:** both are read once after the page loads; a blank placeholder shows until then.
 - **Code:** `app/(dashboard)/(review)/revision/page.tsx`.
+
+## L-189 | 23 Dec 2026 | Pop-up hosts loaded before first paint
+- **What:** Upgrade, Study shop, Challenge prompt, Post-purchase tour, Device limit, Branch and Auth pop-up hosts were imported straight into the app frame, so their code was downloaded and run before the first screen.
+- **Cause:** Static imports in `components/layout/client-layout.tsx`; each host draws nothing until something opens it.
+- **Fix:** Loaded with `next/dynamic` (`ssr: false`), same as the command palette and toasts.
+- **Result (production build, signed in, 4x CPU, 1.6 Mbps, 150 ms):** LCP Home 7.0 s, Study 2.3 s, Analytics 6.6 s (before: about 8, 8, 10 s; the test script was rewritten, so treat it as a rough gain).
+- **Code:** L-189

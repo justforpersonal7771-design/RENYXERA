@@ -5,7 +5,6 @@ import "@/lib/time/install-ist";
 
 import { SmoothScroll } from "@/components/system/smooth-scroll";
 import { useEffect } from "react";
-import { BranchModalHost } from "@/components/branch/branch-modal";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Topbar } from "./topbar";
@@ -15,17 +14,11 @@ import { AppScrollbar } from "@/components/ui/app-scrollbar";
 import { BottomTabBar } from "./bottom-tab-bar";
 import { startTimeSync } from "@/lib/time/server-time";
 import { PlanExpiryNotice } from "@/components/billing/plan-expiry-notice";
-import { UpgradeModalHost } from "@/components/billing/upgrade-modal";
-import { StudyShopHost } from "@/components/study/study-shop-modal";
-import { ChallengePromptHost } from "@/components/battles/challenge-prompt";
-import { PostPurchaseTour } from "@/components/billing/post-purchase-tour";
 import { SpacedRevisionSync } from "@/components/planner/spaced-revision-sync";
 import { TelegramActionsSync } from "@/components/planner/telegram-actions-sync";
 import { LaunchIntro } from "./launch-intro";
 import { useDataStore } from "@/store/use-data-store";
 import { checkDueReminders } from "@/lib/notifications/reminder-scheduler";
-import { AuthModal } from "@/components/auth/auth-modal";
-import { DeviceLimitDialog } from "@/components/system/device-limit-dialog";
 import { ConfirmHost } from "@/components/ui/confirm-dialog";
 import { useToastStore } from "@/store/use-toast-store";
 import { SIGNED_OUT_FLAG } from "@/lib/utils";
@@ -41,6 +34,15 @@ import { DeskSync } from "@/components/desk/desk-sync";
 import { testCentreTint } from "@/lib/test-centre/brand";
 import { useAuthStore } from "@/store/use-auth-store";
 import { OnboardingGate } from "@/components/auth/onboarding-gate";
+
+// Pop-up hosts draw nothing until something opens them, so their code loads after first paint, not before it.
+const UpgradeModalHost = dynamic(() => import("@/components/billing/upgrade-modal").then((m) => m.UpgradeModalHost), { ssr: false });
+const StudyShopHost = dynamic(() => import("@/components/study/study-shop-modal").then((m) => m.StudyShopHost), { ssr: false });
+const ChallengePromptHost = dynamic(() => import("@/components/battles/challenge-prompt").then((m) => m.ChallengePromptHost), { ssr: false });
+const PostPurchaseTour = dynamic(() => import("@/components/billing/post-purchase-tour").then((m) => m.PostPurchaseTour), { ssr: false });
+const DeviceLimitDialog = dynamic(() => import("@/components/system/device-limit-dialog").then((m) => m.DeviceLimitDialog), { ssr: false });
+const BranchModalHost = dynamic(() => import("@/components/branch/branch-modal").then((m) => m.BranchModalHost), { ssr: false });
+const AuthModal = dynamic(() => import("@/components/auth/auth-modal").then((m) => m.AuthModal), { ssr: false });
 
 const CommandPalette = dynamic(
   () => import("../exam/command-palette").then(m => m.CommandPalette),
