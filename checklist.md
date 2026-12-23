@@ -875,3 +875,6 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Reels 2 to 7 (TOPICS, TRACE, TRAP, PLAN, APP, FORMULA) after the owner reviews reel 1
 - [ ] Admin check: needs the owner to run the SQL that makes a test account an admin (no DB writes by me)
 - [ ] F-1 syllabus freeze: cause is first style/layout of 3,400 elements; content-visibility tried and reverted (links landed off target). Needs owner OK to collapse subjects behind a tap, see report section 9
+- [x] Ten reels made in reels/final (cache, topics, formula, trap, study, mentor, test, stats, battles, pyq) with logo, wordmark and a comment-keyword end card; scripts, captions and DM text in reels/scripts; design research in docs/reports/REELS-DESIGN-RESEARCH.md
+- [ ] Owner: watch the ten reels, pick the posting order, set up the keyword replies (one per reel) in the comment-to-DM tool, record voice-over from the scripts if wanted
+- [ ] Reel ideas not yet made: Interview studio, Calendar and planner, Forge questions, Notes and Mistakes review, more PYQ patterns by subject
