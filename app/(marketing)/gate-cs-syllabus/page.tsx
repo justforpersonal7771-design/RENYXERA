@@ -68,7 +68,7 @@ export default function SyllabusPage() {
           <ol className="space-y-3">
             {ranked.map((s, i) => (
               <li key={s.title}>
-                <a href={`#${s.slug}`} className="group grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-3">
+                <a href={`#${s.slug}`} className="group grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-3 py-1.5">
                   <span className="font-num text-xs font-bold text-[var(--text-muted)]">{i + 1}</span>
                   <ShareBar label={s.title} value={s.share} max={ranked[0].share} right={`${s.perPaper.toFixed(1)} m`} />
                   <TrendBadge values={s.byYear} className="hidden sm:inline-flex" />

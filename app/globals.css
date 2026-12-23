@@ -2825,3 +2825,9 @@ body:has([aria-modal="true"]) :is(.lesson-dock, .lesson-float) { opacity: 0 !imp
 
 /* Square hover fill for flat buttons inside dialogs (the old dialog button rule keys on the class name bg-[var(--surface-secondary)], so flat buttons use this instead). */
 .sq-hover:hover { background: var(--surface-secondary); }
+
+/* touch: header icon buttons get a 44px tap area without changing their look or position */
+@media (pointer: coarse) {
+  .topbar-island :is(.nav-act, .ai-nav-btn, .focus-nav, .brand-chip) { position: relative; }
+  .topbar-island :is(.nav-act, .ai-nav-btn, .focus-nav, .brand-chip)::after { content: ""; position: absolute; inset: -7px; }
+}
