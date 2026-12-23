@@ -862,3 +862,5 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Checked: Rank/Topper avatar plates, plans pop-up (mobile+desktop), Review dark, Interview/Battles/leaderboard mobile
 - [x] Em-dash rewrite in lib screen copy (L-180, committed, push with next batch). Left: Telegram, AI prompts, lesson content.
 - [ ] Avatar foil mats with a real Rank/Topper account; plans modal on mobile.
+
+- [x] Analytics charts split into a lazy file (L-190); LCP unchanged, so the wait is elsewhere (data fetch or the shared app frame)

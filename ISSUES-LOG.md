@@ -1048,3 +1048,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** Loaded with `next/dynamic` (`ssr: false`), same as the command palette and toasts.
 - **Result (production build, signed in, 4x CPU, 1.6 Mbps, 150 ms):** LCP Home 7.0 s, Study 2.3 s, Analytics 6.6 s (before: about 8, 8, 10 s; the test script was rewritten, so treat it as a rough gain).
 - **Code:** L-189
+
+## L-190 | 23 Dec 2026 | Analytics charts in their own lazy file
+- **What:** The chart library (about 300 KB) was part of the Analytics page's first download.
+- **Fix:** The three charts moved to `components/analytics/page-charts.tsx`, loaded after the page text with `next/dynamic`.
+- **Result:** Charts draw in light and dark, no errors, smoke passes. LCP did not move (6.6 s to 6.8 s, noise): the charts were not what the page waits for.
+- **Code:** L-190

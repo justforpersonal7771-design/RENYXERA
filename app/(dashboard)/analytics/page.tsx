@@ -7,10 +7,11 @@ import { useRouter } from "next/navigation";
 import { useAnalyticsStore } from "@/store/use-analytics-store";
 import { useDataStore } from "@/store/use-data-store";
 import { useStudyStore } from "@/store/use-study-store";
-import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend, ResponsiveContainer,
-  AreaChart, Area, Cell, ReferenceLine,
-} from "recharts";
+import dynamic from "next/dynamic";
+const chartSlot = <div className="h-full w-full" aria-busy />;
+const SubjectChart = dynamic(() => import("@/components/analytics/page-charts").then((m) => m.SubjectChart), { ssr: false, loading: () => chartSlot });
+const TrendChart = dynamic(() => import("@/components/analytics/page-charts").then((m) => m.TrendChart), { ssr: false, loading: () => chartSlot });
+const DiffChart = dynamic(() => import("@/components/analytics/page-charts").then((m) => m.DiffChart), { ssr: false, loading: () => chartSlot });
 import {
   Loader2, TrendingUp, Target, BookOpen, Leaf as Sparkles, Flame, CheckCircle, Lightbulb, Compass, Award,
   Search, ArrowUpDown, ArrowRight, X, ChevronUp, ChevronDown,
@@ -49,24 +50,6 @@ function ChartEmptyState({ label }: { label: string }) {
       <TrendingUp className="w-8 h-8 text-[var(--text-muted)] opacity-40" />
       <p className="text-xs font-bold text-[var(--text-secondary)]">No data yet</p>
       <p className="text-[11px] text-[var(--text-muted)] max-w-[220px]">{label}</p>
-    </div>
-  );
-}
-
-function ChartTooltip({ active, payload, label, unit }: any) {
-  if (!active || !payload?.length) return null;
-  return (
-    <div className="bg-[var(--surface-elevated)] border border-[var(--border)] px-3 py-2.5 rounded-xl shadow-xl">
-      <p className="font-bold text-[var(--text-primary)] mb-1 text-xs">{payload[0]?.payload?.full || label}</p>
-      {payload.map((p: any, idx: number) => {
-        const u = unit ?? (/accuracy/i.test(String(p.name)) ? "%" : "");
-        return (
-          <p key={idx} className="text-xs font-semibold flex items-center gap-1.5" style={{ color: p.color }}>
-            <span className="w-2 h-2 rounded-full" style={{ background: p.color }} />
-            {p.name}: <span className="font-num">{p.value}{u}</span>
-          </p>
-        );
-      })}
     </div>
   );
 }
@@ -329,31 +312,7 @@ export default function AnalyticsDashboardPage() {
             {subjectData.length === 0 ? (
               <ChartEmptyState label="Subject-wise comparisons will appear once you complete a mock test or subject-wise practice." />
             ) : (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={subjectData} layout="vertical" margin={{ top: 5, right: 30, left: 10, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" opacity={0.1} horizontal={false} />
-                  <XAxis type="number" stroke="var(--text-muted)" fontSize={10} tickLine={false} axisLine={false} domain={subjectMetric === "accuracy" ? [0, 100] : [0, "auto"]} />
-                  <YAxis dataKey="name" type="category" width={120} stroke="var(--text-muted)" fontSize={10} tickLine={false} axisLine={false} />
-                  <RechartsTooltip cursor={{ fill: "var(--surface-secondary)" }} content={<ChartTooltip unit={metricUnit} />} />
-                  {subjectMetric === "time" && <ReferenceLine x={108} stroke="#f43f5e" strokeDasharray="4 4" />}
-                  <Bar
-                    dataKey={subjectMetric}
-                    name={metricName}
-                    radius={[0, 6, 6, 0]}
-                    maxBarSize={18}
-                    cursor="pointer"
-                    animationDuration={700}
-                    onClick={(d: any) => {
-                      const full = d?.full ?? d?.payload?.full;
-                      if (full) { setSubjectFilter((cur) => (cur === full ? null : full)); setTopicTab("all"); }
-                    }}
-                  >
-                    {subjectData.map((s) => (
-                      <Cell key={s.full} fill={metricColor} fillOpacity={!subjectFilter || subjectFilter === s.full ? 1 : 0.25} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+              <SubjectChart subjectData={subjectData} subjectMetric={subjectMetric} metricName={metricName} metricColor={metricColor} metricUnit={metricUnit} subjectFilter={subjectFilter} onPick={(full) => { setSubjectFilter((cur) => (cur === full ? null : full)); setTopicTab("all"); }} />
             )}
           </div>
         </motion.div>
@@ -488,30 +447,7 @@ export default function AnalyticsDashboardPage() {
               {trendData.length === 0 ? (
                 <ChartEmptyState label="Complete a mock test to start tracking your trend across exams." />
               ) : (
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={trendData}>
-                    <defs>
-                      <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor={trendMetric === "accuracy" ? "#6366f1" : "#ec4899"} stopOpacity={0.4} />
-                        <stop offset="95%" stopColor={trendMetric === "accuracy" ? "#6366f1" : "#ec4899"} stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" opacity={0.1} vertical={false} />
-                    <XAxis dataKey="session" stroke="var(--text-muted)" fontSize={10} tickLine={false} axisLine={false} interval="equidistantPreserveStart" />
-                    <YAxis stroke="var(--text-muted)" fontSize={10} tickLine={false} axisLine={false} />
-                    <RechartsTooltip content={<ChartTooltip unit={trendMetric === "accuracy" ? "%" : ""} />} cursor={{ stroke: "var(--border)", strokeWidth: 1, strokeDasharray: "4 4" }} />
-                    <Area
-                      key={trendMetric}
-                      type="monotone"
-                      dataKey={trendMetric}
-                      name={trendMetric === "accuracy" ? "Accuracy" : "Score"}
-                      stroke={trendMetric === "accuracy" ? "#6366f1" : "#ec4899"}
-                      strokeWidth={3}
-                      fill="url(#trendFill)"
-                      activeDot={{ r: 6, stroke: "var(--surface)", strokeWidth: 2 }}
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
+                <TrendChart trendData={trendData} trendMetric={trendMetric} />
               )}
             </div>
           </motion.div>
@@ -537,18 +473,7 @@ export default function AnalyticsDashboardPage() {
               {diffData.length === 0 ? (
                 <ChartEmptyState label="Difficulty-wise performance will appear once you attempt questions across difficulty levels." />
               ) : (
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={diffData}>
-                    <CartesianGrid strokeDasharray="3 3" opacity={0.1} vertical={false} />
-                    <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={10} tickLine={false} axisLine={false} />
-                    <YAxis yAxisId="left" stroke="var(--text-muted)" fontSize={10} tickLine={false} axisLine={false} />
-                    <YAxis yAxisId="right" orientation="right" stroke="var(--text-muted)" fontSize={10} tickLine={false} axisLine={false} />
-                    <RechartsTooltip cursor={{ fill: "var(--surface-secondary)" }} content={<ChartTooltip />} />
-                    <Legend iconType="circle" wrapperStyle={{ paddingTop: "16px", fontSize: "11px" }} formatter={(v) => <span style={{ color: "var(--text-secondary)" }}>{v}</span>} />
-                    <Bar yAxisId="left" dataKey="Attempted" name="Questions solved" fill="#cbd5e1" radius={[6, 6, 0, 0]} maxBarSize={30} />
-                    <Bar yAxisId="right" dataKey="Accuracy" name="Accuracy" fill="#10b981" radius={[6, 6, 0, 0]} maxBarSize={30} />
-                  </BarChart>
-                </ResponsiveContainer>
+                <DiffChart diffData={diffData} />
               )}
             </div>
           </motion.div>
