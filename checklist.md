@@ -855,7 +855,8 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Leaderboard By-subject bug (list never reloaded, default subject) and square picker (L-179).
 - [x] Em-dash round 3: server errors, Telegram, AI prompts, lessons, saved titles (L-181)
 - [x] Navbar overlap at laptop widths (L-182); plan names PRO/PLUS to Topper/Rank (L-183); plans pop-up title wrap (L-184)
-- [ ] BLOCKER before push: smoke shows React hydration error #418 on /revision (check if from today's edits or older); LCP unchanged at ~8 s after L-187, needs a deeper look
+- [x] /revision hydration error fixed (L-188), smoke passes
+- [ ] Load time: LCP still ~8 s on Home/Study/Analytics under throttling; needs JS bundle work
 - [x] Timer counts real time (L-185); short confirmations (L-186); start-up speed (L-187)
 - [x] Checked: Rank/Topper avatar plates, plans pop-up (mobile+desktop), Review dark, Interview/Battles/leaderboard mobile
 - [x] Em-dash rewrite in lib screen copy (L-180, committed, push with next batch). Left: Telegram, AI prompts, lesson content.

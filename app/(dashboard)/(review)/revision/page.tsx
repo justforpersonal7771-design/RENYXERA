@@ -26,7 +26,11 @@ export default function RevisionPage() {
   useEffect(() => { try { const v = Number(localStorage.getItem(PER_DAY_KEY)); if (v >= 3 && v <= 40) setPerDay(v); } catch { /* default */ } }, []);
   useRevisionSeed(perDay);
   const items = useRevision((s) => s.items); const loaded = useRevision((s) => s.loaded);
-  const today = todayIst(); const exam = examDay();
+  // The date and the exam day come from the clock and this device, so they are read after the page loads. Reading them while rendering made the server page (built days earlier) disagree with the browser.
+  const [clock, setClock] = useState<{ today: string; exam: ReturnType<typeof examDay> } | null>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the clock once on the client
+  useEffect(() => { setClock({ today: todayIst(), exam: examDay() }); }, []);
+  const today = clock?.today ?? "2000-01-01"; const exam = clock?.exam ?? null;
   const live = useMemo(() => items.filter((i) => !i.suspended), [items]);
   const due = useMemo(() => live.filter((i) => isDue(i, today)), [live, today]);
   const subjects = useMemo(() => [...new Set(live.map((i) => i.subject).filter(Boolean) as string[])].sort(), [live]);
@@ -48,6 +52,8 @@ export default function RevisionPage() {
 
   const card = "rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5";
   const empty = loaded && live.length === 0;
+
+  if (!clock) return <div className="min-h-[60vh]" aria-busy />;
 
   return (
     <div className="w-full space-y-4 pb-8">

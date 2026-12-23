@@ -1036,3 +1036,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause 1:** after sign-in the app stayed on the blank loading screen until the invite claim and the acquisition request finished (two network calls), and the profile request started late. **Fix:** profile request starts at once, the invite and acquisition calls run after the app is shown.
 - **Cause 2:** every first page downloaded the 1.3 MB question bank straight away. **Fix:** on Home it loads when the browser is idle (a signed-in Home asks for it itself).
 - **Code:** `components/system/auth-listener.tsx`, `components/layout/client-layout.tsx`.
+
+## L-188 · 23 Dec 2026 · Revision page: server and browser disagreed on the date
+- **Cause:** the page read today's date and the exam day while rendering, but the page is built ahead of time. A visitor on any later day got React error #418 (hydration mismatch) and a forced re-render. The smoke test caught it because a build ran across midnight IST.
+- **Fix:** both are read once after the page loads; a blank placeholder shows until then.
+- **Code:** `app/(dashboard)/(review)/revision/page.tsx`.
