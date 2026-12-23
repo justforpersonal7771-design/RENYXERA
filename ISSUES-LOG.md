@@ -1061,3 +1061,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Fix:** `app/(dashboard)/citadel-clash/loading.tsx` shows a skeleton inside the Battles shell; the Arena keeps a fixed-height line for the Season text and a skeleton the height of the final block; `components/study/chapter-view.tsx` adds a visually hidden page heading (subject and chapter).
 - **Check:** type-check, production build and smoke test pass. The shift value was measured on the dev server only (noisy); re-measure on the live site.
 - **Code:** L-191
+
+## L-192 · 23 Dec 2026 · Fresh mock screen had no h1
+- Cause: the loading/sign-in status screen rendered only a spinner and text, so screen readers found no page heading (audit F-8).
+- Fix: added a screen-reader-only h1 "Fresh full-length mock" in app/(dashboard)/fresh-mock/page.tsx.
+- Checked: tsc clean. Interview, Battles hub and Downloads already render an h1 in code; the audit saw them mid-load, so they are left as they are.

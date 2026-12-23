@@ -52,7 +52,7 @@ export default function FreshMockPage() {
   }
   return (
     <div className="flex items-center justify-center gap-3 py-24 text-[var(--text-secondary)]" role="status">
-      <Loader2 className="h-5 w-5 animate-spin" /> {user ? "Building a fresh full-length mock…" : "Sign in to start a full-length mock."}
+      <h1 className="sr-only">Fresh full-length mock</h1><Loader2 className="h-5 w-5 animate-spin" /> {user ? "Building a fresh full-length mock…" : "Sign in to start a full-length mock."}
     </div>
   );
 }
