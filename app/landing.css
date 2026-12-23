@@ -167,3 +167,9 @@ html[data-in-exam] .ld-mq > div { animation: none; }
 a.ld-btn, a.ld-btn:visited { color: var(--rx-bg) !important; }
 a.ld-btn.on-ink { color: var(--rx-acc-ink) !important; }
 @media (hover: hover) and (pointer: fine) { a.ld-btn:hover { color: var(--rx-acc-ink) !important; } a.ld-btn.on-ink:hover { color: #3fcf95 !important; } }
+/* touch: footer links and Back to top get a 44px tap area without moving the layout */
+@media (pointer: coarse) {
+  .ld-ft .fcols a { padding: 12px 0; margin: -8px 0 -6px; position: relative; }
+  .ld-fbot button { padding: 14px 0; margin: -14px 0; }
+  .ld-sub { padding: 14px 0 10px; margin-top: -14px; border-bottom: 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 100% 1px no-repeat; }
+}

@@ -13,7 +13,7 @@ export function Footer() {
   return (
     <footer className="mt-10 pt-6 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
       <p>© {year} RENYXERA. All rights reserved.</p>
-      <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-0">
         {[
           ["/about", "About"],
           ["/pyq", "Previous year questions"],
@@ -26,13 +26,13 @@ export function Footer() {
           ["/disclaimer", "Disclaimer"],
           ["/contact", "Contact"],
         ].map(([href, label]) => (
-          <Link key={href} href={href} className="hover:text-[var(--text-secondary)] transition-colors">
+          <Link key={href} href={href} className="inline-block py-3 hover:text-[var(--text-secondary)] transition-colors">
             <RollText>{label}</RollText>
           </Link>
         ))}
-        <a href={TELEGRAM_FOLDER} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-secondary)] transition-colors"><RollText>Telegram</RollText></a>
-        <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-secondary)] transition-colors"><RollText>YouTube</RollText></a>
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text-secondary)] transition-colors"><RollText>Instagram</RollText></a>
+        <a href={TELEGRAM_FOLDER} target="_blank" rel="noopener noreferrer" className="inline-block py-3 hover:text-[var(--text-secondary)] transition-colors"><RollText>Telegram</RollText></a>
+        <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-3 hover:text-[var(--text-secondary)] transition-colors"><RollText>YouTube</RollText></a>
+        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-3 hover:text-[var(--text-secondary)] transition-colors"><RollText>Instagram</RollText></a>
       </nav>
     </footer>
   );

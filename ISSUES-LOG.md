@@ -1066,3 +1066,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - Cause: the loading/sign-in status screen rendered only a spinner and text, so screen readers found no page heading (audit F-8).
 - Fix: added a screen-reader-only h1 "Fresh full-length mock" in app/(dashboard)/fresh-mock/page.tsx.
 - Checked: tsc clean. Interview, Battles hub and Downloads already render an h1 in code; the audit saw them mid-load, so they are left as they are.
+
+## L-193 · 23 Dec 2026 · Small tap targets on public pages (mobile)
+- Cause: footer links were 21 px tall, Back to top 18 px, "Try a sample test" 21 px (audit F-7).
+- Fix: footer.tsx links get py-3; landing.css adds a touch-only block giving footer links, Back to top and .ld-sub a 44 px tap area with negative margins so the layout does not move.
+- Checked: measured on dev at 390 px, all now 44 to 46 px; hero looks unchanged. Header icon buttons (28 to 34 px) still to do. No production build run yet.
