@@ -16,6 +16,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Flag, History, Maximize2, Minimize2, MessageSquarePlus, MessageSquareText, Square, PanelLeftClose, PanelLeftOpen, Pencil, RefreshCw, Send, ThumbsUp } from "lucide-react";
 import { confirmDialog } from "@/components/ui/confirm-dialog";
 import { MentorLogo } from "@/components/brand/mentor-logo";
+import { RollText } from "@/components/ui/roll-text";
+import { istHour } from "@/lib/time/ist";
 import { MentorSwitch } from "@/components/mentor/mentor-switch";
 import { AiDeskSkeleton } from "@/components/desk/ai-skeleton";
 import { CHATBOT_NAME } from "@/lib/mentor/brand";
@@ -273,20 +275,31 @@ function ChatScreen() {
     </div>
   );
 
-  // A new chat opens like Gemini's: a greeting, the box in the middle, suggestions under it. After the first message the box docks at the bottom.
+  // A new chat opens as a poster: a greeting for the hour, the box, then four numbered starters. One mark on the screen (the side panel), none repeated per row.
+  const [greet, setGreet] = useState("");
+  useEffect(() => { const h = istHour(); setGreet(h < 5 ? "Still up?" : h < 12 ? "Good morning." : h < 17 ? "Good afternoon." : h < 21 ? "Good evening." : "Late session."); }, []);
+  const startTile = (st: (typeof STARTERS)[number]) => { if (st.mode) c.setMode(st.mode); void c.send(st.text, st.mode ?? "Ask"); };
+  const tiles = (
+    <ul className="mentor-tiles" aria-label="Ways to start">
+      {STARTERS.map((st, i) => (
+        <motion.li key={st.title} initial={prefersReduced() ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.06, duration: 0.35, ease: [0.23, 1, 0.32, 1] }}>
+          <button type="button" onClick={() => startTile(st)} className="mentor-tile">
+            <span className="mentor-tile-no" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+            <span className="mentor-tile-title"><RollText>{st.title}</RollText></span>
+            <span className="mentor-tile-hint">{st.hint}</span>
+            <span className="mentor-tile-go" aria-hidden>Go <span>→</span></span>
+          </button>
+        </motion.li>
+      ))}
+    </ul>
+  );
   const centred = (
-    <div className="mentor-stage mx-auto flex h-full w-full max-w-3xl flex-col justify-center px-1">
-      <h2 className="mb-5 text-center font-display text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl">What shall we work on?</h2>
+    <div className="mentor-stage mx-auto flex h-full w-full max-w-4xl flex-col justify-center px-1">
+      <p className="mentor-eyebrow"><span>Mentor</span><span>Knows your plan, tests and notes</span></p>
+      <h2 className="mentor-hello"><span className="block min-h-[1em]">{greet}</span><em>What shall we work on?</em></h2>
       {composerBlock}
-      <ul className="mx-auto mt-4 w-full max-w-xl space-y-1">
-        {STARTERS.map((st) => (
-          <li key={st.title}>
-            <button type="button" onClick={() => { if (st.mode) c.setMode(st.mode); void c.send(st.text, st.mode ?? "Ask"); }} className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-sm text-[var(--text-primary)] hover:bg-[var(--surface)]/70">
-              <MentorLogo className="h-5" /><span className="font-semibold">{st.title}</span><span className="truncate text-[var(--text-muted)]">{st.hint}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {tiles}
+      <p className="mentor-keys" aria-hidden><kbd>Enter</kbd> send <kbd>Shift</kbd>+<kbd>Enter</kbd> new line</p>
     </div>
   );
 
@@ -314,7 +327,6 @@ function ChatScreen() {
           <button type="button" onClick={() => setDrawer(true)} className="btn-soft !h-10 !px-3 text-sm lg:hidden" aria-label="Chat history"><History className="h-4 w-4" /></button>
           {!sideOpen && <span className="hidden lg:block"><LogoToggle open={false} label="Show chat history" onClick={toggleSide} /></span>}
           <div className="flex min-w-0 flex-1 items-center gap-3">
-            <MentorLogo className="h-11 shrink-0" mode="blink" />
             <div className="min-w-0">
               <h1 className="truncate font-display text-lg font-extrabold leading-tight tracking-tight text-[var(--text-primary)]" title={c.title}>{c.activeId ? c.title : `Chat with ${CHATBOT_NAME}`}</h1>
               <p className="truncate text-xs font-semibold text-[var(--text-secondary)] max-sm:hidden">{c.activeId ? `${CHATBOT_NAME} · knows your plan, tests and notes` : "Ask anything about your preparation"}</p>
@@ -328,12 +340,9 @@ function ChatScreen() {
           <div ref={listRef} hidden={empty && !narrow} style={{ paddingBottom: composerH + 24 }} className="custom-scrollbar mentor-col absolute inset-0 space-y-5 overflow-y-auto" aria-live="polite">
             {empty && narrow && (
               <div className="pt-2">
-                <h2 className="mb-3 text-center font-display text-2xl font-extrabold text-[var(--text-primary)]">What shall we work on?</h2>
-                <ul className="space-y-1.5">
-                  {STARTERS.map((st) => (
-                    <li key={st.title}><button type="button" onClick={() => { if (st.mode) c.setMode(st.mode); void c.send(st.text, st.mode ?? "Ask"); }} className="flex w-full cursor-pointer flex-col rounded-2xl bg-[var(--surface)] px-4 py-3 text-left"><span className="text-sm font-bold text-[var(--text-primary)]">{st.title}</span><span className="truncate text-xs text-[var(--text-muted)]">{st.hint}</span></button></li>
-                  ))}
-                </ul>
+                <p className="mentor-eyebrow"><span>Mentor</span><span>Knows your plan</span></p>
+                <h2 className="mentor-hello"><span className="block min-h-[1em]">{greet}</span><em>What shall we work on?</em></h2>
+                {tiles}
               </div>
             )}
             {c.msgs.map((m) => (

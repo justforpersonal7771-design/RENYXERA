@@ -1086,3 +1086,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - Cause: tooltip-layer used a navy rounded box with an arrow; header icons hovered in six different pastel tints; three spinners and the lock panel top bar used violet or indigo.
 - Fix: tooltip is now a square ink box (paper in dark) with mono caps, hard forest or mint offset shadow, a wipe-open mask and slide-up text; header icon hover is one rule (invert to ink, lift 1 px on a hard shadow); spinners and lock bar use forest or mint. Reduced motion respected; hover only on fine pointers.
 - Checked: light and dark screenshots of the To-Do tooltip; tsc clean; production build OK; e2e-smoke passed.
+
+## L-197 · 24 Dec 2026 · AI Mentor and Tutor landing screens redesigned from scratch
+- Cause: Mentor landing showed the mark up to 7 times (side panel, page header, four starter rows, top bar) with a small centred heading; Tutor header repeated the mark and used rounded pastel panels.
+- Fix: Mentor: one mark kept (side panel), mono eyebrow, hour-based greeting (IST) over the green question, full-width square composer, four numbered poster tiles (staggered reveal, slide-up title on hover, arrow nudge, hard shadow lift), keyboard hint on desktop. Tutor: poster heading, square ink-bordered board and topic tiles, no pastel fills, numbered empty preview. Reduced motion and fine-pointer hover respected. Research: UX Design "death of the empty state" (2026), setproduct chat UI states, Midoo and Duolingo home screens.
+- Checked: light and dark, desktop and 390 px screenshots; tsc clean; production build OK; e2e-smoke passed.

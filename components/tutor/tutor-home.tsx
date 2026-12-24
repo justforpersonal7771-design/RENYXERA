@@ -13,7 +13,6 @@ import { PanelLeftOpen, Bookmark, ClipboardX, Filter, GraduationCap, LayoutGrid,
 import { MentorSwitch } from "@/components/mentor/mentor-switch";
 import { TutorHistoryMenu } from "@/components/mentor/tutor-history";
 import { HistoryRail, type RailRow } from "@/components/desk/history-rail";
-import { MentorLogo } from "@/components/brand/mentor-logo";
 import { DeskModal } from "@/components/desk/modal";
 import { motion } from "motion/react";
 import { ItemActions } from "@/components/desk/item-actions";
@@ -171,7 +170,7 @@ export function TutorHome() {
       </div>
     </div>
   ) : (
-    <div className="grid h-full place-items-center p-4 text-center"><div><GraduationCap className="mx-auto h-8 w-8 text-[var(--text-secondary)]" aria-hidden /><p className="mt-3 font-display text-lg font-extrabold text-[var(--text-primary)]">Pick a question</p><p className="mt-1 text-sm text-[var(--text-secondary)]">It shows here first. The Tutor starts only when you press “Teach me this question”.</p><ul className="mx-auto mt-4 max-w-[16rem] space-y-1 text-left text-xs text-[var(--text-secondary)]">{["The idea behind it", "Every step, with the rule used", "Formulas worth remembering", "A shortcut, plus harder and simpler versions"].map((t) => <li key={t} className="flex gap-2"><span aria-hidden>·</span>{t}</li>)}</ul></div></div>
+    <div className="flex h-full flex-col justify-center p-5 text-left"><p className="mentor-eyebrow !mb-3"><span>Preview</span><span>Nothing picked</span></p><p className="font-display text-3xl font-extrabold leading-none tracking-tight text-[var(--text-primary)]">Pick a question on the left.</p><p className="mt-3 text-sm text-[var(--text-secondary)]">It shows here first. The Tutor starts only when you press “Teach me this question”.</p><ol className="mt-5 space-y-2">{["The idea behind it", "Every step, with the rule used", "Formulas worth remembering", "A shortcut, plus harder and simpler versions"].map((t, i) => <li key={t} className="flex items-baseline gap-3 border-t-2 border-[var(--text-primary)] pt-2 text-sm font-semibold text-[var(--text-primary)]"><span aria-hidden className="font-mono text-[11px] font-bold tracking-widest text-[#0f6b4a] dark:text-[#4af5bf]">{String(i + 1).padStart(2, "0")}</span>{t}</li>)}</ol></div>
   );
 
   return (
@@ -181,13 +180,13 @@ export function TutorHome() {
           <motion.aside aria-label="Tutor sessions" aria-hidden={!sideOpen} initial={false} animate={{ width: sideOpen ? 284 : 0, opacity: sideOpen ? 1 : 0, marginRight: sideOpen ? 0 : -12 }} transition={{ type: "spring", stiffness: 360, damping: 38 }} style={{ pointerEvents: sideOpen ? "auto" : "none" }} className="mentor-side hidden shrink-0 overflow-hidden lg:block"><div className="h-full w-[284px] p-3"><HistoryRail title="Tutor" rows={railRows} onCollapse={toggleSide} onNew={newQuestion} newLabel="New question" note="Kept on this device" today={istDateStr()} empty="Questions you go through with the Tutor will be listed here." onDelete={(id) => { void ConversationMemory.clearConversation(id).then(() => ConversationMemory.listConversations().then(setRows)); }}
             footer={queues.length > 0 ? <section aria-label="Saved queues"><p className="px-2 pb-1 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">Saved queues</p><ul className="space-y-0.5">{queues.map((s) => <li key={s.id} className="group flex items-center rounded-lg hover:bg-[var(--surface-secondary)]"><button type="button" onClick={() => setQueue(s.ids)} className="min-w-0 flex-1 cursor-pointer px-2.5 py-2 text-left"><span className="block truncate text-sm font-bold text-[var(--text-primary)]">{s.name}</span><span className="block text-xs text-[var(--text-secondary)]">{s.ids.length} questions</span></button><button type="button" aria-label={`Delete ${s.name}`} onClick={() => useQueues.getState().remove(s.id)} className="mr-1 grid h-8 w-8 cursor-pointer place-items-center rounded-full text-[var(--text-muted)] hover:text-rose-600"><X className="h-4 w-4" /></button></li>)}</ul></section> : null} /></div></motion.aside>
 
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
+          <div className="tutor-desk flex min-h-0 min-w-0 flex-1 flex-col gap-2">
           <header className="flex flex-wrap items-center gap-2">
             <div className="lg:hidden"><TutorHistoryMenu iconOnly /></div>
             {!sideOpen && <button type="button" onClick={toggleSide} aria-label="Show history" title="Show history" className="btn-soft !h-10 !px-3 max-lg:hidden"><PanelLeftOpen className="h-4 w-4" /></button>}
-            <div className="flex min-w-0 flex-1 items-center gap-3">
-              <MentorLogo className="h-10 shrink-0" mode="blink" />
-              <div className="min-w-0"><h1 className="truncate font-display text-xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">Pick a question</h1><p className="truncate text-xs font-semibold text-[var(--text-secondary)] max-sm:hidden">Preview it first. The Tutor starts only when you press Teach me.</p></div>
+            <div className="min-w-0 flex-1">
+              <p className="mentor-eyebrow !mb-1.5 !pt-1.5"><span>Tutor</span><span className="max-sm:hidden">Preview first, then Teach me</span></p>
+              <h1 className="tutor-title">Pick a question.</h1>
             </div>
             <MentorSwitch active="tutor" />
           </header>

@@ -1114,3 +1114,46 @@ html:not([data-look]):not(#lb-id) body :is([role="dialog"], main, body) .lb-sub.
   html:not([data-look]) .topbar-island .brand-chip { zoom: .72; }
   html:not([data-look]) .topbar-island .nav-desk > button.nav-text-btn:first-child { display: none; }
 }
+
+/* ===== Mentor and Tutor landing (24 Dec): poster greeting, numbered starter tiles, one mark ===== */
+.mentor-stage.mentor-stage::before { background: radial-gradient(55% 45% at 30% 40%, color-mix(in srgb, #0f6b4a 12%, transparent), transparent 70%); }
+.dark .mentor-stage.mentor-stage::before { background: radial-gradient(55% 45% at 30% 40%, color-mix(in srgb, #4af5bf 9%, transparent), transparent 70%); }
+.mentor-eyebrow { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 18px; padding-top: 10px; border-top: 2px solid var(--text-primary); font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); }
+.mentor-hello { margin: 0 0 22px; text-align: left; font-family: var(--font-display), sans-serif; font-weight: 800; font-size: clamp(38px, 6.2vw, 78px); line-height: .96; letter-spacing: -.04em; color: var(--text-primary); }
+.mentor-hello em { font-style: normal; color: #0f6b4a; }
+.dark .mentor-hello em { color: #4af5bf; }
+.mentor-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+@media (max-width: 599px) { .mentor-tiles { grid-template-columns: 1fr; } .mentor-hello { font-size: clamp(34px, 11vw, 48px); } }
+.mentor-tile { position: relative; display: grid; align-content: start; gap: 4px; width: 100%; min-height: 112px; padding: 14px 16px 36px; text-align: left; cursor: pointer; background: var(--surface); color: var(--text-primary); border: 2px solid var(--text-primary); border-radius: 0; box-shadow: 3px 3px 0 var(--text-primary); transition: transform .16s cubic-bezier(.23,1,.32,1), box-shadow .16s cubic-bezier(.23,1,.32,1), background .12s; }
+.mentor-tile-no { font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: #0f6b4a; }
+.dark .mentor-tile-no { color: #4af5bf; }
+.mentor-tile-title { font-family: var(--font-display), sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.mentor-tile-hint { font-size: 13px; line-height: 1.35; color: var(--text-secondary); }
+.mentor-tile-go { position: absolute; right: 14px; bottom: 10px; display: inline-flex; gap: 6px; font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.mentor-tile-go span { display: inline-block; transition: transform .2s cubic-bezier(.23,1,.32,1); }
+.mentor-tile:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--text-primary); }
+@media (hover: hover) and (pointer: fine) {
+  .mentor-tile:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0f6b4a; }
+  .dark .mentor-tile:hover { box-shadow: 5px 5px 0 #4af5bf; }
+  .mentor-tile:hover .mentor-tile-go span { transform: translateX(5px); }
+}
+.mentor-tile:focus-visible { outline: 3px solid #0f6b4a; outline-offset: 3px; }
+.dark .mentor-tile:focus-visible { outline-color: #4af5bf; }
+.mentor-keys { margin: 14px 0 0; font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.mentor-keys kbd { padding: 1px 6px; margin: 0 2px; border: 1.5px solid currentColor; font: inherit; }
+@media (pointer: coarse) { .mentor-keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mentor-tile, .mentor-tile-go span { transition: none; } }
+
+.mentor-stage > [class*="max-w-3xl"] { max-width: none; margin-inline: 0; }
+@media (max-width: 599px) { .mentor-tile { min-height: 0; padding-bottom: 34px; } }
+/* Tutor desk: same Swiss language as the Mentor landing. Square everywhere, ink lines, no pastel fills, mono labels. */
+.tutor-title { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 52px); line-height: .98; letter-spacing: -.04em; color: var(--text-primary); }
+.tutor-desk, .tutor-desk * { --card-radius: 0px; }
+.tutor-desk :is(div, section, aside, button, label, input, li, span, ul):not(.rounded-none) { border-radius: 0 !important; }
+.tutor-desk > div.flex { border: 2px solid var(--text-primary) !important; background: var(--surface) !important; }
+.tutor-desk [aria-label="Preview"] { background: var(--surface-secondary) !important; }
+.tutor-desk [aria-label="Topics"] > li > button { border: 2px solid var(--text-primary) !important; background: var(--surface) !important; box-shadow: 3px 3px 0 var(--text-primary); transition: transform .16s cubic-bezier(.23,1,.32,1), box-shadow .16s cubic-bezier(.23,1,.32,1); }
+@media (hover: hover) and (pointer: fine) { .tutor-desk [aria-label="Topics"] > li > button:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #0f6b4a; } .dark .tutor-desk [aria-label="Topics"] > li > button:hover { box-shadow: 5px 5px 0 #4af5bf; } }
+.tutor-desk [class*="bg-[var(--tint-"], .tutor-desk [class*="tint-peri"] { background: transparent !important; color: var(--text-primary) !important; box-shadow: inset 0 0 0 1.5px var(--text-primary); }
+.tutor-desk [aria-pressed="true"] { background: var(--text-primary) !important; color: var(--surface) !important; }
+@media (prefers-reduced-motion: reduce) { .tutor-desk [aria-label="Topics"] > li > button { transition: none; } }
