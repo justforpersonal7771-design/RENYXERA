@@ -1107,3 +1107,7 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** paper chips and per-section hour boxes were 36 px, section chips about 30 px, all rounded pills; tools dock tabs 35 px on phones.
 - **Fix:** paper chips, section chips and hour boxes now 44 px with square 2px ink borders; "Set exact hours" summary padded; dock tabs get py-3 on phones. Small controls on the page went from 32 to a handful (sliders, a date button at 42 px).
 - **Code:** components/seo/study-plan-tool.tsx, components/seo/sub-nav.tsx. Checked on a 390 px phone. Blocking time (6.5 s at 4x CPU) not yet re-measured.
+
+## L-201 — Perf re-measure: study plan tool and /study are at the site baseline (24 Dec 2026)
+- **Measured (prod build, CPU 4x, signed out):** study plan tool 2.0 s longest / 6.4 s total desktop, 1.3 / 5.4 phone; /study 1.8 / 6.6 desktop, 1.4 / 5.4 phone. Plain pages (/terms, /about) give 1.4 / 5.5 desktop, 0.7-1.2 / 4.6-5.0 phone.
+- **Finding:** the earlier "5.3 s" and "6.5 s" were mostly the shared app shell (layout, stores, hydration), not these pages. Nothing page-specific to fold. The remaining cost is global and belongs to the Phase C shell work. Profiler kept at .tmp-c/keep/zz-perf.mjs.
