@@ -1157,3 +1157,12 @@ html:not([data-look]):not(#lb-id) body :is([role="dialog"], main, body) .lb-sub.
 .tutor-desk [class*="bg-[var(--tint-"], .tutor-desk [class*="tint-peri"] { background: transparent !important; color: var(--text-primary) !important; box-shadow: inset 0 0 0 1.5px var(--text-primary); }
 .tutor-desk [aria-pressed="true"] { background: var(--text-primary) !important; color: var(--surface) !important; }
 @media (prefers-reduced-motion: reduce) { .tutor-desk [aria-label="Topics"] > li > button { transition: none; } }
+
+/* Syllabus and long lists: each subject folds its unit list behind a tap. Closed content is skipped by the browser (no style or layout work). */
+.syl-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 20px; cursor: pointer; list-style: none; font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-primary); }
+.syl-sum::-webkit-details-marker { display: none; }
+.syl-chev { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--text-primary); font-size: 18px; line-height: 1; transition: transform .2s cubic-bezier(.23,1,.32,1); }
+.syl-units[open] .syl-chev { transform: rotate(45deg); }
+.syl-sum:focus-visible { outline: 3px solid #0f6b4a; outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) { .syl-sum:hover { background: color-mix(in srgb, #0f6b4a 8%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .syl-chev { transition: none; } }

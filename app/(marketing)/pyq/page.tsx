@@ -58,8 +58,9 @@ export default function PyqIndexPage() {
       </section>
 
       {others.map(({ info, papers: ops }) => (
-        <section key={info.code} aria-labelledby={`papers-${info.code}`}>
-          <h2 id={`papers-${info.code}`} className="text-xl font-extrabold text-[var(--text-primary)] mb-4 flex items-center gap-2"><FileText className="w-5 h-5 text-[#0f6b4a]" /> GATE {info.paper}, {info.short}</h2>
+        <details key={info.code} className="syl-units border-2 border-[var(--text-primary)]">
+          <summary className="syl-sum"><span className="flex items-center gap-2 !normal-case !tracking-normal text-base font-extrabold" id={`papers-${info.code}`}><FileText className="w-5 h-5 text-[#0f6b4a]" /> GATE {info.paper}, {info.short} <span className="font-mono text-[11px] font-bold tracking-widest text-[var(--text-muted)]">{ops.length} PAPERS</span></span><span aria-hidden className="syl-chev">+</span></summary>
+          <div className="p-4">
           <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {ops.map((p) => (
               <li key={p.slug}>
@@ -70,18 +71,20 @@ export default function PyqIndexPage() {
               </li>
             ))}
           </ul>
-        </section>
+          </div>
+        </details>
       ))}
 
       <section aria-labelledby="subjects">
         <h2 id="subjects" className="text-xl font-extrabold text-[var(--text-primary)] mb-4 flex items-center gap-2"><Layers className="w-5 h-5 text-[#0f6b4a]" /> Subject-wise</h2>
         <div className="space-y-6">
-          {SYLLABUS_GROUPS.map((g) => {
+          {SYLLABUS_GROUPS.map((g, gi) => {
             const list = subs.filter((s) => groupOf.get(s.name) === g.name);
             if (!list.length) return null;
             return (
-              <div key={g.name}>
-                <p className="mb-2 text-xs font-black tracking-normal text-[var(--text-muted)]">{g.name} <span className="normal-case tracking-normal font-semibold">· {g.blurb}</span></p>
+              <details key={g.name} open={gi === 0} className="syl-units border-2 border-[var(--text-primary)]">
+                <summary className="syl-sum"><span className="!normal-case !tracking-normal text-sm font-extrabold">{g.name} <span className="font-semibold text-[var(--text-muted)]">· {g.blurb}</span></span><span aria-hidden className="syl-chev">+</span></summary>
+                <div className="p-4">
                 <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {list.map((s) => {
                     const series = years.map((y) => s.byYear.get(y) ?? 0);
@@ -101,7 +104,8 @@ export default function PyqIndexPage() {
                     );
                   })}
                 </ul>
-              </div>
+                </div>
+              </details>
             );
           })}
         </div>

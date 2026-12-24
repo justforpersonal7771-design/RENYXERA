@@ -1091,3 +1091,9 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - Cause: Mentor landing showed the mark up to 7 times (side panel, page header, four starter rows, top bar) with a small centred heading; Tutor header repeated the mark and used rounded pastel panels.
 - Fix: Mentor: one mark kept (side panel), mono eyebrow, hour-based greeting (IST) over the green question, full-width square composer, four numbered poster tiles (staggered reveal, slide-up title on hover, arrow nudge, hard shadow lift), keyboard hint on desktop. Tutor: poster heading, square ink-bordered board and topic tiles, no pastel fills, numbered empty preview. Reduced motion and fine-pointer hover respected. Research: UX Design "death of the empty state" (2026), setproduct chat UI states, Midoo and Duolingo home screens.
 - Checked: light and dark, desktop and 390 px screenshots; tsc clean; production build OK; e2e-smoke passed.
+
+## L-198 · 24 Dec 2026 · Syllabus and /pyq froze the page (owner approved folding long lists)
+- Cause: first style and layout pass over about 3,400 elements on the syllabus, and all other-branch paper lists and subject groups on /pyq.
+- Fix: each syllabus subject folds its unit list behind a tap (native details, closed content is skipped by the browser; a link like #subject opens it); /pyq folds the other-branch paper lists and every subject group except the first. New OpenOnHash client helper.
+- Measured on production, CPU 4x: syllabus longest task 21.7 s to 5.1 s desktop and 13.1 s to 2.1 s phone; /pyq 9.4 s to 1.0 s desktop and 1.2 s phone. Smoke passed. Study plan tool and study hub still to do.
+- Also: docs/open-work/ADMIN-GRANT.sql added with a placeholder (owner pastes the admin email and runs it; the email is never committed).

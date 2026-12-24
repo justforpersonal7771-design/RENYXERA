@@ -8,6 +8,7 @@ import { WhereToStart } from "@/components/seo/where-to-start";
 import { SyllabusNavigator } from "@/components/seo/syllabus-navigator";
 import { SYLLABUS_SOURCE } from "@/lib/seo/syllabus";
 import { syllabusStats } from "@/lib/seo/weightage";
+import { OpenOnHash } from "@/components/seo/open-on-hash";
 import { Donut, ShareBar, Sparkline, StatTile, TrendBadge } from "@/components/seo/charts";
 
 export const metadata: Metadata = {
@@ -82,6 +83,7 @@ export default function SyllabusPage() {
       <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_270px] xl:gap-6 items-start">
       <div className="min-w-0">
       {/* Sections → subjects → units */}
+      <OpenOnHash />
       <TopicProgressNote practiseHref="/setup?branch=CSE" />
       {groups.map((g, gi) => (
         <section key={g.name} id={g.slug} className="pt-4 first:pt-0 scroll-mt-4">
@@ -109,6 +111,8 @@ export default function SyllabusPage() {
                       <div className="text-right"><p className="text-2xl font-extrabold font-num text-[#0f6b4a] dark:text-[#4af5bf] leading-none">{s.share.toFixed(1)}%</p><TrendBadge values={s.byYear} className="mt-1" /></div>
                     </div>
                   </header>
+                  <details className="syl-units">
+                  <summary className="syl-sum"><span>Show the {s.units.length} units and their topics</span><span aria-hidden className="syl-chev">+</span></summary>
                   <ol className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[var(--border-subtle)]">
                     {s.units.map((u, ui) => (
                       <li key={u.name} className="bg-[var(--surface)] p-4 sm:p-5">
@@ -136,6 +140,7 @@ export default function SyllabusPage() {
                       </li>
                     ))}
                   </ol>
+                  </details>
                   {s.links.length > 0 && (
                     <footer className="flex flex-wrap gap-x-5 gap-y-2 px-5 sm:px-6 py-3 border-t border-[var(--border-subtle)]">
                       {s.links.map((l) => <Link key={l.slug} href={`/topics/${l.slug}`} className="inline-flex items-center gap-1 text-xs font-bold text-[#0f6b4a] dark:text-[#4af5bf] hover:underline">{l.name} · {l.count} PYQs &amp; analysis <ArrowRight className="w-3 h-3" /></Link>)}
