@@ -1307,7 +1307,12 @@ button.grad-brand:hover, a.grad-brand:hover { background-color: #4c1d95; filter:
 @keyframes pop-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .popover-surface { animation: none; } }
 /* Tooltips: solid ink, small radius. */
-.tooltip-ink { background: #0c224b; color: #fff; }
+/* Swiss poster tooltip: square ink box, mono caps, hard offset shadow, text slides up inside a wipe-open mask */
+.tooltip-ink { background: #0e1a14; color: #f0eee3; border: 2px solid #0e1a14; box-shadow: 3px 3px 0 #0f6b4a; font-family: var(--font-mono), monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+.dark .tooltip-ink { background: #f0eee3; color: #0e1a14; border-color: #f0eee3; box-shadow: 3px 3px 0 #4af5bf; }
+.tooltip-ink .tip-text { display: block; animation: tip-up .22s cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes tip-up { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tooltip-ink .tip-text { animation: none; } }
 /* Current page / open panel in the navbar: a pastel chip with an ink label (no gradient). */
 .nav-active-pill { background: var(--tint-lilac); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint-lilac-ink) 18%, transparent); }
 .topbar-island [aria-current="page"] { color: var(--tint-lilac-ink) !important; }
@@ -2831,3 +2836,11 @@ body:has([aria-modal="true"]) :is(.lesson-dock, .lesson-float) { opacity: 0 !imp
   .topbar-island :is(.nav-act, .ai-nav-btn, .focus-nav, .brand-chip) { position: relative; }
   .topbar-island :is(.nav-act, .ai-nav-btn, .focus-nav, .brand-chip)::after { content: ""; position: absolute; inset: -7px; }
 }
+
+/* Header icon hover, one Swiss rule for all: the button inverts to ink (paper in dark) and lifts on a hard forest shadow */
+@media (hover: hover) and (pointer: fine) {
+  .topbar-island .nav-act:not(.ai-nav-btn):hover, .topbar-island .focus-nav:hover { background: #0e1a14 !important; color: #f0eee3 !important; transform: translate(-1px, -1px); box-shadow: 2px 2px 0 #0f6b4a; }
+  .dark .topbar-island .nav-act:not(.ai-nav-btn):hover, .dark .topbar-island .focus-nav:hover { background: #f0eee3 !important; color: #0e1a14 !important; box-shadow: 2px 2px 0 #4af5bf; }
+}
+.topbar-island .nav-act { transition: background .12s, color .12s, transform .14s cubic-bezier(0.23, 1, 0.32, 1), box-shadow .14s cubic-bezier(0.23, 1, 0.32, 1); }
+@media (prefers-reduced-motion: reduce) { .topbar-island .nav-act:hover { transform: none; } }

@@ -1081,3 +1081,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - Cause: header icon buttons were 28 to 34 px, syllabus subject rows 32 px (audit F-7).
 - Fix: globals.css touch-only block adds a 44 to 48 px invisible tap area to header buttons; syllabus rows get py-1.5 (44 px).
 - Checked: measured on dev at 390 px; tsc clean; production build OK; e2e-smoke all passed (covers L-192, L-193 too).
+
+## L-196 · 23 Dec 2026 · Tooltip and header hover were off-system (navy rounded pill, rainbow pastel hovers); stray indigo spinners
+- Cause: tooltip-layer used a navy rounded box with an arrow; header icons hovered in six different pastel tints; three spinners and the lock panel top bar used violet or indigo.
+- Fix: tooltip is now a square ink box (paper in dark) with mono caps, hard forest or mint offset shadow, a wipe-open mask and slide-up text; header icon hover is one rule (invert to ink, lift 1 px on a hard shadow); spinners and lock bar use forest or mint. Reduced motion respected; hover only on fine pointers.
+- Checked: light and dark screenshots of the To-Do tooltip; tsc clean; production build OK; e2e-smoke passed.

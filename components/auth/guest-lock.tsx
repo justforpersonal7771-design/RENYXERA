@@ -33,7 +33,7 @@ export function GuestLock({ feature, description, children }: GuestLockProps) {
   if (authLoading) {
     return (
       <div className="w-full h-full min-h-[50vh] flex items-center justify-center">
-        <div className="w-6 h-6 rounded-full border-2 border-[var(--border)] border-t-indigo-500 animate-spin" />
+        <div className="w-6 h-6 rounded-full border-2 border-[var(--border)] border-t-[#0f6b4a] dark:border-t-[#4af5bf] animate-spin" />
       </div>
     );
   }

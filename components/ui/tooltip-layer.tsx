@@ -57,7 +57,7 @@ export function TooltipLayer() {
         if (current.current !== el || !el.isConnected) return;
         const r = el.getBoundingClientRect();
         const below = r.top < 56;
-        setTip({ text, x: r.left + r.width / 2, y: below ? r.bottom + 10 : r.top - 10, below, key: ++seq.current });
+        setTip({ text, x: r.left + r.width / 2, y: below ? r.bottom + 8 : r.top - 8, below, key: ++seq.current });
       }, 320);
     };
 
@@ -91,17 +91,15 @@ export function TooltipLayer() {
         <motion.div
           key={tip.key}
           role="tooltip"
-          initial={{ opacity: 0, y: tip.below ? -6 : 6, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.1 } }}
-          transition={{ type: "spring", stiffness: 500, damping: 32 }}
+          initial={{ opacity: 0, clipPath: tip.below ? "inset(0 0 100% 0)" : "inset(100% 0 0 0)" }}
+          animate={{ opacity: 1, clipPath: "inset(0 0 0 0)" }}
+          exit={{ opacity: 0, transition: { duration: 0.08 } }}
+          transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
           ref={box}
           style={{ position: "fixed", left: ready ? place!.left : tip.x, top: tip.y, maxWidth: maxW, translateY: tip.below ? "0%" : "-100%", visibility: ready ? "visible" : "hidden" }}
-          className="pointer-events-none z-[500] w-max rounded-xl px-3 py-2 text-[12px] font-medium leading-snug tooltip-ink border border-white/10 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.55)]"
+          className="pointer-events-none z-[500] w-max rounded-none px-3 py-1.5 text-[11px] font-bold leading-snug tooltip-ink"
         >
-          <span aria-hidden="true" className="absolute -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-inherit border-white/10"
-            style={{ left: ready ? place!.arrow : "50%", ...(tip.below ? { top: -5, borderLeftWidth: 1, borderTopWidth: 1 } : { bottom: -5, borderRightWidth: 1, borderBottomWidth: 1 }) }} />
-          <span className="relative">{tip.text}</span>
+          <span key={tip.key} className="relative tip-text">{tip.text}</span>
         </motion.div>
       )}
     </AnimatePresence>,
