@@ -1102,3 +1102,8 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 - **Cause:** the install card only lived on the Analytics page, so new returning users never saw it; it had no iPhone path and a rounded generic look.
 - **Fix:** card rebuilt in the Swiss style; shows from the 2nd visit, only when signed in and not dismissed; Android/Chrome gets an Install button, iPhone Safari gets "Tap Share, then Add to Home Screen" steps; mounted on signed-in Home as a floating card (above the bottom bar on phones, bottom-left on desktop); removed from Analytics.
 - **Code:** components/growth/install-prompt.tsx, app/(dashboard)/page.tsx, components/dashboard/dashboard-sections.tsx. Checked phone light and dark with an iPhone Safari user agent.
+
+## L-200 — Study plan tool: small tap targets, rounded look (24 Dec 2026)
+- **Cause:** paper chips and per-section hour boxes were 36 px, section chips about 30 px, all rounded pills; tools dock tabs 35 px on phones.
+- **Fix:** paper chips, section chips and hour boxes now 44 px with square 2px ink borders; "Set exact hours" summary padded; dock tabs get py-3 on phones. Small controls on the page went from 32 to a handful (sliders, a date button at 42 px).
+- **Code:** components/seo/study-plan-tool.tsx, components/seo/sub-nav.tsx. Checked on a 390 px phone. Blocking time (6.5 s at 4x CPU) not yet re-measured.

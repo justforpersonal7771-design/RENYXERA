@@ -82,7 +82,7 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Your paper">
           {BRANCHES.filter((x) => byBranch[x.code]).map((x) => (
             <button key={x.code} type="button" role="radio" aria-checked={x.code === code} onClick={() => setCode(x.code)}
-              className={`h-9 rounded-full border px-4 text-sm font-bold cursor-pointer ${x.code === code ? "border-[#0f6b4a] bg-[#0f6b4a] text-white" : "border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]"}`}>GATE {x.paper}</button>
+              className={`h-11 border-2 px-4 text-sm font-bold cursor-pointer ${x.code === code ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--surface)]" : "border-[var(--text-primary)]/30 text-[var(--text-secondary)] hover:border-[var(--text-primary)]"}`}>GATE {x.paper}</button>
           ))}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -100,7 +100,7 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
               const m = marks[s.title] ?? "normal";
               return (
                 <button key={s.title} type="button" onClick={() => cycle(s.title)} aria-pressed={m !== "normal"}
-                  className={`px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer transition-colors ${m === "weak" ? "border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-300" : m === "strong" ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "border-[var(--border)] text-[var(--text-secondary)]"}`}>
+                  className={`min-h-11 px-3 py-2 border-2 text-xs font-semibold cursor-pointer transition-colors ${m === "weak" ? "border-rose-500/50 bg-rose-500/10 text-rose-700 dark:text-rose-300" : m === "strong" ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "border-[var(--border)] text-[var(--text-secondary)]"}`}>
                   {s.title}{m !== "normal" ? ` · ${m}` : ""}
                 </button>
               );
@@ -110,15 +110,15 @@ export function StudyPlanTool({ byBranch }: { byBranch: Partial<Record<BranchCod
       </div>
 
       <details className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
-        <summary className="cursor-pointer text-sm font-extrabold text-[var(--text-primary)]">Set exact hours for a section <span className="ml-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">Rank &amp; Topper</span></summary>
+        <summary className="cursor-pointer py-2 text-sm font-extrabold text-[var(--text-primary)]">Set exact hours for a section <span className="ml-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:text-amber-300">Rank &amp; Topper</span></summary>
         <p className="mt-2 text-xs text-[var(--text-muted)]">Leave a box empty to let the weightage decide. Hours are for the learning phase when the plan goes into your Study Planner; the other sections share what is left.</p>
         <ul className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
           {sections.map((s) => (
-            <li key={s.title} className="flex min-w-0 items-center gap-2 rounded-xl bg-[var(--surface-secondary)]/60 py-2 pl-3 pr-2">
+            <li key={s.title} className="flex min-w-0 items-center gap-2 bg-[var(--surface-secondary)]/60 py-1 pl-3 pr-2">
               <span className="min-w-0 flex-1 truncate text-sm text-[var(--text-primary)]" title={s.title}>{s.title}</span>
               <input type="number" min={0} max={400} inputMode="numeric" aria-label={`Hours for ${s.title}`} value={fixed[s.title] ?? ""} placeholder="auto"
                 onChange={(e) => setFixed((f) => { const n = { ...f }; if (e.target.value === "") delete n[s.title]; else n[s.title] = Math.max(0, Math.min(400, Number(e.target.value))); return n; })}
-                className="h-9 w-16 shrink-0 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 text-right text-sm font-num text-[var(--text-primary)] outline-none focus:border-[#0f6b4a]" />
+                className="h-11 w-16 shrink-0 border-2 border-[var(--text-primary)]/30 bg-[var(--surface)] px-2 text-right text-sm font-num text-[var(--text-primary)] outline-none focus:border-[#0f6b4a]" />
               <span className="shrink-0 text-xs text-[var(--text-muted)]">h</span>
             </li>
           ))}

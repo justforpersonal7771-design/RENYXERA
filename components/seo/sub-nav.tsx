@@ -76,7 +76,7 @@ export function SubNav({ items, label, home }: { items: Item[]; label: string; h
                 {newGroup && <span aria-hidden className="mx-1.5 h-5 w-px shrink-0 bg-[var(--border)]" />}
                 <Link href={it.href} aria-current={on ? "page" : undefined} data-tint={tint} aria-label={it.label}
                   onMouseEnter={() => setHover(it.href)} onFocus={() => setHover(it.href)} onBlur={() => setHover(null)}
-                  className={`relative flex items-center gap-1.5 px-3 sm:px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[.06em] sm:text-[12px] whitespace-nowrap transition-colors ${on ? "text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
+                  className={`relative flex items-center gap-1.5 px-3 sm:px-3.5 py-3 sm:py-2 text-[11px] font-extrabold uppercase tracking-[.06em] sm:text-[12px] whitespace-nowrap transition-colors ${on ? "text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"}`}>
                   {on && <span className="absolute inset-0 border-2 border-[var(--text-primary)] bg-[#0f6b4a]" />}
                   {pill === it.href && !on && (
                     <motion.span layoutId={`subnav-pill-${label}`} className="absolute inset-0 border-2 border-[var(--text-primary)] bg-[var(--surface-secondary)]"
