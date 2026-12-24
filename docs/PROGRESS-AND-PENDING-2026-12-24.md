@@ -1,4 +1,4 @@
-# RENYXERA: progress and pending work, 24 Dec 2026
+# RENYXERA: progress and pending work, 24 Dec 2026 (updated later the same day)
 
 Built from `checklist.md` (about 340 ticked, 319 open), `docs/open-work/` (open items, owner tasks, decisions), the roadmap files R09 to R29, the study, forge and growth docs, and this week's work. Open items are grouped by area, and each group says who must act: **(you)**, **(me)** or **(both)**. Detail for any line is in `checklist.md` and `ISSUES-LOG.md` (last entry L-195).
 
@@ -14,8 +14,30 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 | Reels | 18 rendered in `reels/ALL-REELS/`, waiting for you to post (section 8) |
 | Study books | 14 deep-pass docs written; OS, COA, Databases, P&DS books live; Networks next; paused 3 Dec for reels (section 5) |
 | Forge | CS 329 of 800 live; other branches on hold (section 6) |
-| Admin console | ⏸ on hold until the non-negotiables are done; admin-lite exists (section 7) |
+| Admin console | ⏸ on hold until the non-negotiables are done; admin-lite exists; admin account chosen, SQL template ready for you to run (section 7) |
+| Mobile, Android and stores | The installed web app is the phone app today; install prompt, iPhone card, web push, Play Store and Microsoft Store are open (section 4b) |
+| Looks (Design Studio) | Six per-screen looks planned, none signed off (section 4c) |
 | Security, privacy | Headers and RLS done; 2FA, CSP enforce, DPDP records open (section 9) |
+
+## Status by group (counted from the boxes below)
+
+| Section | Group | Done | Open |
+|---|---|---|---|
+| 1 | Release track | 5 | 25 |
+| 2 | Owner-only actions | 0 | 19 |
+| 3 | Revenue and trust: the non-negotiable set | 0 | 11 |
+| 4 | Product features | 1 | 11 |
+| 4b | Mobile, Android and stores | 2 | 23 |
+| 4c | Design Studio looks and design system | 0 | 5 |
+| 4d | Community, trust and business ideas awaiting your pick | 0 | 3 |
+| 5 | Study materials and books | 1 | 8 |
+| 6 | Forge and the question bank | 1 | 6 |
+| 7 | Admin console | 2 | 4 |
+| 8 | Marketing and growth | 0 | 8 |
+| 9 | Security and privacy | 1 | 4 |
+| 10 | Performance toolkit | 1 | 1 |
+| 11 | Bugs and tech debt | 0 | 3 |
+| 12 | Later: waiting on revenue or a trigger | 0 | 0 |
 
 **Decisions already made (do not re-ask):** Forge F2 to F6 (Free does not see Forge Mock solutions, one teaser per channel, CS weekly and others fortnightly, order CS then EC EE ME CE DA, keep the name); Study S1 subject packs Rs 99 to 149 plus bundles, S3, S5, S6, S7; study materials no refunds; share cards show profile details only; GST and licences later; Battles seasons, badges and speed scoring approved; keep the original logo and the current wordmark; keep "Continue as guest"; plan names Start, Rank, Topper; unslop scope is this app only.
 
@@ -40,7 +62,8 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 
 ### C. Performance (me, one item needs you)
 - [x] Pop-ups load lazily (L-189), Analytics charts split (L-190), layout shifts fixed (L-172, L-191), returning users get first paint in about 2 s (Home 2.3 s, Study 2.1 s).
-- [ ] 🔒 **F-1 GATE CS syllabus freezes 22 s (13 s on phone), F-2 `/pyq` 9 s, F-4 study plan tool and hub 5 to 6 s:** needs your OK to collapse the long lists behind a tap.
+- [x] **F-1 syllabus and F-2 `/pyq` folded behind a tap (you said yes, L-198):** syllabus longest task 21.7 s to 5.1 s desktop and 13.1 s to 2.1 s phone; `/pyq` 9.4 s to about 1 s.
+- [ ] F-4 study plan tool and study hub: same fold still to do (5 to 6 s). Syllabus desktop is still 5 s: next cut is rendering the unit lists only when opened.
 - [ ] F-3 Study chapters 5 to 6.5 s: heading added; slow render still open.
 - [ ] Analytics 7.6 s for returning users; profile its data calls.
 - [ ] Fresh-device sign-in waits about 7 s behind the setup cover.
@@ -69,7 +92,7 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 ### Database
 - [ ] Run `supabase/migrations/0067_bank_corrections.sql` once (text fixes, plus 2021_AN_Q17 key C to A).
 - [ ] Confirm whether `0054_season_awards.sql` and `0055_mentor_topups.sql` were run; they are still unticked in `OWNER-TASKS.md` (E11, E12). Run 0054 before 0055.
-- [ ] Admin account: name the test account and run the SQL I write (section 7).
+- [ ] Admin account: run `docs/open-work/ADMIN-GRANT.sql` with the email filled in (section 7).
 
 ### Accounts and setup
 - [ ] 2FA on GitHub, Cloudflare, Supabase, Google, Razorpay, Meta, Telegram (steps from me).
@@ -136,11 +159,70 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 ### Depth and community (R9)
 - [ ] Spaced repetition (FSRS) with a daily adaptive set, freeze tokens, XP, daily goals, moderated community, AI depth, flashcard leftovers, Telegram phone verification and weekly report.
 
-### Mobile and stores (R17, R24)
-- [ ] Window-controls overlay, share target, taskbar badge; PWABuilder package, sideload test, submit; install prompt moments; iPhone Add-to-Home-Screen card; web push; 🟡 Android TWA and Play Store (Rs 2,100).
 
 ### Other releases (4 to 8 leftovers)
 - [ ] Readiness predictor reads calibration; opt-in anonymised scorecards; recent-year PYQ weighting; upstream timeouts; second exam picker.
+
+---
+
+## 4b. Mobile, Android and stores (plan: `docs/roadmap/R24-MOBILE-APP.md` and `R17-MICROSOFT-STORE.md`)
+
+The phone app today is the installed web app (PWA): one codebase, zero cost. iPhone stays a PWA (Apple rejects thin web wrappers). Android Play Store and native features wait for revenue or for a feature that needs them.
+
+### Phase 0: make the installed app excellent (me, ₹0)
+- [x] Manifest and icons fixed (31 Oct): name, separate maskable icon, shortcuts, screenshots.
+- [ ] Install prompt at the right moments (Android Chrome): an "Install app" item in the account menu, and a small card after the second visit or the first finished test, never on the first screen.
+- [ ] iPhone guidance card: a short, dismissible "Share, then Add to Home Screen" for iPhone Safari users after the second visit.
+- [ ] Offline in the exam: a started test must survive airplane mode and resume (reload resume is checked; an airplane-mode run is not); paid downloads read offline.
+- [ ] Safe areas and keyboard: notch and gesture-bar insets on the tab bar and exam footer; the keyboard must not cover the NAT answer box or Submit.
+- [ ] Deep links: Telegram, Instagram and share links open the installed app, not a browser tab (scope and `launch_handler` are set; verify on a phone).
+- [ ] Web push (free, own VAPID keys): daily question, revision due, mock starts; ask after a finished test; Telegram stays the main channel. 🔒 needs your yes.
+
+### Phase 1: phones first, screen by screen (me)
+- [ ] Single-screen audit on a 390 x 844 phone (`scripts/zz-fit.mjs`, add a phone size); fix screens that scroll the page for no reason.
+- [x] Touch targets: public pages and header icons now 44 px (23 to 24 Dec). Still to do: remaining app screens.
+- [ ] Speed on a ₹15,000 phone on 4G: LCP under 2.5 s, INP under 200 ms on the exam screen.
+- [ ] Wide formulas scroll inside their own box; a data-saver setting (no animations or heavy effects).
+- [ ] Storage safety on iPhone: Safari clears site data after about 7 days; nudge sign-in after the first finished test.
+
+### Phase 2: Android on Google Play 🟡 (you pay, I build)
+- [ ] (you) Decide when to pay the one-time fee (about ₹2,100; recommended: wait for revenue). New personal accounts must run a closed test with a minimum number of testers for a set number of days.
+- [ ] (you) Create the Play Console developer account and finish identity verification (I give click-by-click steps).
+- [ ] (me) Build the Android package (Trusted Web Activity) from the live site, test it, then the store listing, screenshots, privacy and data-safety forms.
+- [ ] (me) Keep checkout on the website (Razorpay); no purchases inside the shell until Google's billing policy is read.
+- [ ] Optional: Samsung Galaxy Store and other Android stores after Play.
+
+### Phase 3: native features, only when one is worth it
+- [ ] Photo doubts (works through the file picker today), home-screen widgets, notification actions, share extension. These need a Capacitor wrapper.
+
+### Windows: Microsoft Store (R17)
+- [ ] (me) Manifest leftovers: window-controls overlay, share target, taskbar badge; desktop polish and a keyboard-shortcuts help sheet; store policies and age rating.
+- [ ] (you) Partner Center individual account, reserve the name "RENYXERA", send Package ID, Publisher ID and publisher name.
+- [ ] (me) PWABuilder MSIX package, sideload test (sign-in, Turnstile, payments, MathJax, offline), submit, then the "Get it from Microsoft" badge on the site. A future custom domain changes the start URL and needs a new package.
+
+### Real-device checks (you)
+- [ ] Chrome menu, Install app: the dialog shows the new name and screenshots; long-press shows the five shortcuts; the maskable icon is not clipped.
+- [ ] iPhone: Share, Add to Home Screen; check name, icon and full-screen look.
+- [ ] Each release: Android Chrome mid-range, Samsung Internet, iPhone Safari (current and previous), installed app on both, light and dark, online and offline, portrait plus rotation on the exam screen.
+- [ ] Numbers to watch: phone share of sessions, install rate (target 10 %), day-7 return of installed vs browser users, store rating 4.3 or better after Play.
+
+---
+
+## 4c. Design Studio looks and design system (me)
+
+- [ ] Looks recomposition (`docs/design/LOOKS-RECOMPOSE-PLAN-AND-CHECKLIST.md`, started 12 Dec): six looks (Sticker Bento, Liquid Glass, Acid Mono, Tactile Console, Terminal, Manuscript), each screen rebuilt per look with research, design skills, per-look CSS generated by `scripts/gen-looks-studio.py`, then a test matrix (24 views per screen, contrast, empty and error states, keyboard, reduced motion, smoke with `LOOK=<id>`). Not started: navbar edge cases, results review, exam diagnostics and mocks, Review tabs, Study hub and lesson reader and labs, Browse, Calendar and onboarding, AI Mentor and Tutor.
+- [ ] 🔒 You said the other ten Looks wait until you say go: confirm whether this recomposition continues or pauses behind the release track.
+- [ ] Save a Look to the account, per-screen audit of every Look, server-side trial record.
+- [ ] Apply the remaining entries of `docs/design/UIUX-COVERAGE-MATRIX.md` and `MOTION-INTERACTION-CATALOGUE.md` using one motion language (slide-up text, hard-shadow lift, reduced motion respected).
+- [ ] Final WCAG AA audit of public pages (R18 U8); run the contrast audit every UI turn.
+
+---
+
+## 4d. Community, trust and business ideas awaiting your pick (`docs/open-work/FEATURE-IDEAS.md`, `docs/roadmap/FEATURES.md`)
+
+- [ ] Report-a-mistake on any question or lesson with a visible "fixed" note; reviewer badges for trusted toppers; community Question of the week to Forge.
+- [ ] Commute mode (audio recall cards, one-handed swipe quiz); referral squads; college and coaching mode (class heatmap, possible paid tier); bundle suggestions at the right moments.
+- [ ] Pick numbers from the 56 ideas, or say "none yet".
 
 ---
 
@@ -173,7 +255,8 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 ## 7. Admin console (⏸ until the non-negotiables are done)
 
 - [x] Admin-lite exists (Overview, Funnel, Links); one admin registered; server-side check via `admin_users`.
-- [ ] (you) Name the test account to make admin; (me) write the SQL; (you) run it.
+- [x] You named the account (kept out of the repo on purpose).
+- [ ] (you) Open `docs/open-work/ADMIN-GRANT.sql`, paste the account email where it says PUT_THE_ADMIN_EMAIL_HERE, run it in the Supabase SQL editor, do not commit the edited file, then tell me "admin done".
 - [ ] (me) Admin checks once an admin login exists: screens, mobile, permissions.
 - [ ] (me) Full spec R10 (`docs/roadmap/R10-ADMIN-SPEC.md`), stays at `/admin`, after your go.
 - [ ] Admin has no page heading and some rounded pieces (Phase A list).
