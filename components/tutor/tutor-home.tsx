@@ -92,8 +92,9 @@ export function TutorHome() {
   const tiles = useMemo(() => {
     const m = new Map<string, { subject: string; topic: string; n: number; wrong: number }>();
     filtered.forEach((x) => { const k = `${x.subject}|${x.topic}`; const e = m.get(k) ?? { subject: x.subject, topic: x.topic, n: 0, wrong: 0 }; e.n += 1; if (miss.has(x.question_id)) e.wrong += 1; m.set(k, e); });
-    return [...m.values()].sort((a, b) => (acc.get(a.topic) ?? 2) - (acc.get(b.topic) ?? 2) || b.wrong - a.wrong || b.n - a.n);
-  }, [filtered, miss, acc]);
+    // order never depends on the analytics that load later (acc only tints), so tiles do not jump when they arrive
+    return [...m.values()].sort((a, b) => b.wrong - a.wrong || b.n - a.n || a.topic.localeCompare(b.topic));
+  }, [filtered, miss]);
   const grouped = useMemo(() => {
     if (group === "none") return [{ h: "", items: sorted }];
     const m = new Map<string, RenderableQuestion[]>(); sorted.forEach((x) => { const k = group === "subject" ? x.subject : group === "topic" ? x.topic : group === "year" ? String(x.year) : group === "difficulty" ? norm(String(x.difficulty)) : `${x.marks} ${x.marks === 1 ? "mark" : "marks"}`; (m.get(k) ?? m.set(k, []).get(k)!).push(x); });

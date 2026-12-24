@@ -28,7 +28,7 @@ export function HistoryRail({ title, rows, today, onDelete, onNew, newLabel, emp
     return [...m.entries()].sort((a, b) => (order ? order.indexOf(a[0]) - order.indexOf(b[0]) : group === "year" ? b[0].localeCompare(a[0]) : a[0].localeCompare(b[0])));
   }, [rows, term, group, sort, today]);
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="history-rail flex h-full min-h-0 flex-col">
       <div className="mb-3 flex items-center gap-2 px-1">
         <MentorLogo className="h-9" mode="blink" />
         <span className="min-w-0 flex-1 truncate font-display text-base font-extrabold text-[var(--text-primary)]">{title}</span>

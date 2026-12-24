@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { LogIn, IdCard, Palette, Smile, Target, SlidersHorizontal, ShieldCheck, Laptop, HardDrive, LogOut, ChevronRight, Crown, Send, Swords } from "lucide-react";
+import { Download, LogIn, IdCard, Palette, Smile, Target, SlidersHorizontal, ShieldCheck, Laptop, HardDrive, LogOut, ChevronRight, Crown, Send, Swords } from "lucide-react";
 import { ProCrown } from "@/components/brand/pro-crown";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
 import { shopItem } from "@/lib/coins/shop";
@@ -17,6 +17,7 @@ import { SIGNED_OUT_FLAG } from "@/lib/utils";
 import { confirmDialog } from "@/components/ui/confirm-dialog";
 import { openUpgrade } from "@/store/use-upgrade-modal-store";
 import { hasJoinedChannel, useTelegramState } from "@/components/growth/use-telegram-state";
+import { isIosSafariBrowser, runInstall, useInstallEvent } from "@/lib/growth/install";
 import { SocialDot } from "@/components/friends/social-dot";
 
 const ITEMS = [
@@ -70,6 +71,15 @@ export function AccountButton() {
   const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const tg = useTelegramState();
+  const installEv = useInstallEvent();
+  const [iosInstall, setIosInstall] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- platform is known only in the browser
+  useEffect(() => { setIosInstall(isIosSafariBrowser()); }, []);
+  const install = async () => {
+    setOpen(false);
+    if (installEv) await runInstall(installEv);
+    else await confirmDialog({ title: "Add RENYXERA to your Home Screen", message: "In Safari, tap the Share button, then Add to Home Screen. It opens full screen like an app.", confirmLabel: "Got it", cancelLabel: "Close", icon: "question" });
+  };
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // A click pins the menu open: hover-leave no longer closes it (outside click, Esc or another click does).
   const pinned = useRef(false);
@@ -205,6 +215,10 @@ export function AccountButton() {
                 <span className="relative flex-1 text-sm font-semibold text-[var(--text-primary)]">Citadel Clash</span><SocialDot className="relative" />
                 <ChevronRight className="relative w-4 h-4 text-[var(--text-muted)] opacity-0 -translate-x-2 transition duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
               </Link>
+              {(installEv || iosInstall) && <button type="button" role="menuitem" onClick={install} className="group relative mt-1 flex w-full cursor-pointer items-center gap-3 rounded-none px-2.5 py-2 text-left hover:bg-[var(--surface-secondary)] focus-visible:bg-[var(--surface-secondary)] outline-none">
+                <span className="relative w-8 h-8 border border-[var(--text-primary)] bg-[var(--surface)] text-[var(--text-primary)] flex items-center justify-center"><Download className="w-4 h-4" /></span>
+                <span className="relative flex-1 text-sm font-semibold text-[var(--text-primary)]">Install app</span>
+              </button>}
               {!pro && <button type="button" role="menuitem" onClick={() => { setOpen(false); openUpgrade(); }}
                 className="group relative mt-1 flex w-full cursor-pointer items-center gap-3 rounded-none px-2.5 py-2 text-left border border-[var(--text-primary)] bg-[#04170f] dark:bg-[#12281e] dark:border-[#4af5bf] text-[#f0eee3] hover:bg-[var(--rx-acc,#0f6b4a)] transition-colors">
                 <span className="w-8 h-8 bg-[#4af5bf] text-[#04170f] flex items-center justify-center"><Crown className="w-4 h-4" /></span>

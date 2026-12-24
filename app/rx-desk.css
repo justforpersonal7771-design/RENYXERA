@@ -1166,3 +1166,7 @@ html:not([data-look]):not(#lb-id) body :is([role="dialog"], main, body) .lb-sub.
 .syl-sum:focus-visible { outline: 3px solid #0f6b4a; outline-offset: -3px; }
 @media (hover: hover) and (pointer: fine) { .syl-sum:hover { background: color-mix(in srgb, #0f6b4a 8%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .syl-chev { transition: none; } }
+
+/* Square corners for the history rail and the exam hall (pills and round dots stay round) */
+html:not([data-look]) .history-rail :is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-md"]),
+html:not([data-look])[data-in-exam] main :is([class*="rounded-md"], [class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-3xl"]) { border-radius: 0 !important; }

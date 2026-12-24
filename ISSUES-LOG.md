@@ -1111,3 +1111,10 @@ const num = sp > 0 && /^[A-Za-z]{0,2}\d/.test(sec.label) ? sec.label.slice(0, sp
 ## L-201 — Perf re-measure: study plan tool and /study are at the site baseline (24 Dec 2026)
 - **Measured (prod build, CPU 4x, signed out):** study plan tool 2.0 s longest / 6.4 s total desktop, 1.3 / 5.4 phone; /study 1.8 / 6.6 desktop, 1.4 / 5.4 phone. Plain pages (/terms, /about) give 1.4 / 5.5 desktop, 0.7-1.2 / 4.6-5.0 phone.
 - **Finding:** the earlier "5.3 s" and "6.5 s" were mostly the shared app shell (layout, stores, hydration), not these pages. Nothing page-specific to fold. The remaining cost is global and belongs to the Phase C shell work. Profiler kept at .tmp-c/keep/zz-perf.mjs.
+
+## L-202 — Startup cost, Tutor tile shift, Install app menu item, square history rail and exam hall (24 Dec 2026)
+- **Startup:** profile at CPU 4x shows the shell's JS is about 3 s, mostly the first style/layout pass (forced by the scroll reset and scrollbar gutter code); MathJax (500 ms) was loading on public pages with no formulas. Those pages (about, terms, privacy, refund, contact, compare, gate-updates, gate-2027-changes, syllabus, gate-cs-syllabus, tools) now wait for idle like the app screens do. /about total blocking 5.5 s to 4.4 s desktop. Remaining cost is style/layout of the large CSS and DOM, not scripts; further gains need CSS splitting (open).
+- **Tutor tile shift:** topic tiles were sorted by accuracy that loads later, so they reordered when analytics arrived. Order now uses only missed count, size and name; accuracy only tints.
+- **Install app:** account menu now has "Install app" (Android/Chrome install prompt, iPhone Safari shows the Share, Add to Home Screen steps). The install event is captured once in lib/growth/install.ts and shared with the Home card.
+- **Look:** history rail and exam hall corners squared (pills and dots stay round), scoped in app/rx-desk.css.
+- **Code:** lib/growth/install.ts, components/layout/account-button.tsx, components/growth/install-prompt.tsx, components/tutor/tutor-home.tsx, components/layout/lazy-mathjax.tsx, components/desk/history-rail.tsx, app/rx-desk.css. Production build and smoke passed.

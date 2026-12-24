@@ -17,6 +17,8 @@ import { MATHJAX_CONFIG } from "@/lib/mathjax-config";
 
 const SRC = "https://cdn.jsdelivr.net/npm/mathjax@4.1.0/tex-mml-chtml.js";
 /** Screens with no formulas: the download waits for idle time here. */
+/** Public pages with no formulas at all (by first path segment). */
+const NO_MATHS_PREFIX = new Set(["about", "terms", "privacy", "refund", "refunds", "contact", "compare", "gate-updates", "gate-2027-changes", "syllabus", "gate-cs-syllabus", "tools"]);
 const NO_MATHS = new Set(["/", "/test-centre", "/test-centre/history", "/mocks", "/calendar", "/profile", "/plans", "/analytics", "/analytics/coach", "/leaderboard"]);
 
 let begin: (() => void) | null = null;
@@ -43,7 +45,8 @@ export function LazyMathJax({ children }: { children: ReactNode }) {
   const pathname = usePathname() ?? "/";
   const value = useMemo(() => ({ version: 4 as const, promise, renderMode: "post" as const, hideUntilTypeset: undefined }), []);
   useEffect(() => {
-    if (!NO_MATHS.has(pathname.replace(/\/$/, "") || "/")) { begin?.(); return; }
+    const clean = pathname.replace(/\/$/, "") || "/";
+    if (!NO_MATHS.has(clean) && !NO_MATHS_PREFIX.has(clean.split("/")[1] ?? "")) { begin?.(); return; }
     const ric = (window as any).requestIdleCallback as undefined | ((cb: () => void, o?: { timeout: number }) => number);
     const t = window.setTimeout(() => { if (ric) ric(() => begin?.(), { timeout: 4000 }); else begin?.(); }, 8000);
     return () => window.clearTimeout(t);

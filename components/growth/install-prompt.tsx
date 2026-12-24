@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { Download, Share, SquarePlus, X } from "lucide-react";
 import { useAuthStore } from "@/store/use-auth-store";
+import { isIosSafariBrowser, runInstall, useInstallEvent } from "@/lib/growth/install";
 
-type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 const DISMISS = "renyxera.install-dismissed";
 const VISITS = "renyxera.visits";
 
@@ -15,7 +15,7 @@ const VISITS = "renyxera.visits";
  */
 export function InstallPrompt() {
   const user = useAuthStore((s) => s.user);
-  const [ev, setEv] = useState<InstallEvent | null>(null);
+  const ev = useInstallEvent();
   const [hidden, setHidden] = useState(true);
   const [ios, setIos] = useState(false);
   const [seasoned, setSeasoned] = useState(false);
@@ -28,16 +28,7 @@ export function InstallPrompt() {
       if (!sessionStorage.getItem(VISITS)) { sessionStorage.setItem(VISITS, "1"); localStorage.setItem(VISITS, String(Number(localStorage.getItem(VISITS) ?? "0") + 1)); }
       setSeasoned(Number(localStorage.getItem(VISITS) ?? "0") >= 2);
     } catch { setSeasoned(true); }
-    const ua = navigator.userAgent;
-    const standalone = window.matchMedia?.("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
-    const isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    const safari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-    setIos(isIos && safari && !standalone);
-    const onPrompt = (e: Event) => { e.preventDefault(); setEv(e as InstallEvent); };
-    const onInstalled = () => setEv(null);
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    window.addEventListener("appinstalled", onInstalled);
-    return () => { window.removeEventListener("beforeinstallprompt", onPrompt); window.removeEventListener("appinstalled", onInstalled); };
+    setIos(isIosSafariBrowser());
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
@@ -55,7 +46,7 @@ export function InstallPrompt() {
         )}
       </div>
       {ev && (
-        <button type="button" onClick={async () => { await ev.prompt(); const r = await ev.userChoice; if (r.outcome === "accepted") setEv(null); else dismiss(); }}
+        <button type="button" onClick={async () => { if (!(await runInstall(ev))) dismiss(); }}
           className="h-10 shrink-0 cursor-pointer border-2 border-[var(--text-primary)] bg-[var(--text-primary)] px-4 font-mono text-xs font-bold uppercase tracking-widest text-[var(--surface)]">Install</button>
       )}
       <button type="button" onClick={dismiss} aria-label="Dismiss" className="-m-1.5 shrink-0 cursor-pointer p-2.5 text-[var(--text-muted)] hover:text-[var(--text-primary)]"><X className="h-4 w-4" /></button>
