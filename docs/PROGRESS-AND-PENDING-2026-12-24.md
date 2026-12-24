@@ -171,8 +171,8 @@ The phone app today is the installed web app (PWA): one codebase, zero cost. iPh
 
 ### Phase 0: make the installed app excellent (me, ₹0)
 - [x] Manifest and icons fixed (31 Oct): name, separate maskable icon, shortcuts, screenshots.
-- [ ] Install prompt at the right moments (Android Chrome): an "Install app" item in the account menu, and a small card after the second visit or the first finished test, never on the first screen.
-- [ ] iPhone guidance card: a short, dismissible "Share, then Add to Home Screen" for iPhone Safari users after the second visit.
+- [ ] Install prompt (card after second visit done 24 Dec, L-199; still open: an "Install app" item in the account menu, and a small card after the second visit or the first finished test, never on the first screen.
+- [x] iPhone guidance card: a short, dismissible "Share, then Add to Home Screen" for iPhone Safari users after the second visit.
 - [ ] Offline in the exam: a started test must survive airplane mode and resume (reload resume is checked; an airplane-mode run is not); paid downloads read offline.
 - [ ] Safe areas and keyboard: notch and gesture-bar insets on the tab bar and exam footer; the keyboard must not cover the NAT answer box or Submit.
 - [ ] Deep links: Telegram, Instagram and share links open the installed app, not a browser tab (scope and `launch_handler` are set; verify on a phone).
