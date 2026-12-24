@@ -26,7 +26,6 @@ import { WeeklyBenchmarkCard } from "@/components/dashboard/weekly-benchmark-car
 import { TodayBlocksCard } from "@/components/planner/today-blocks-card";
 import { MissedBlocksCard } from "@/components/planner/missed-blocks-card";
 import { StudyTimer } from "@/components/dashboard/study-timer";
-import { InstallPrompt } from "@/components/growth/install-prompt";
 import { TodayCard } from "@/components/dashboard/today-card";
 import { MockStatusCard } from "@/components/dashboard/mock-status-card";
 import { FeatureDeck } from "@/components/dashboard/feature-deck";
@@ -170,7 +169,6 @@ export function DashboardSections() {
               <Reveal><GithubHeatmap snapshots={snapshots} /></Reveal>
             </div>
           </div>
-          <InstallPrompt />
         </>
       )}
     </div>

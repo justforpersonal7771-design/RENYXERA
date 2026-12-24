@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Landing } from "@/components/landing/landing";
+import { InstallPrompt } from "@/components/growth/install-prompt";
 import { useAuthStore, useDisplayName } from "@/store/use-auth-store";
 import { useDataStore } from "@/store/use-data-store";
 import { useExamRuntimeStore } from "@/store/use-exam-runtime-store";
@@ -36,10 +37,13 @@ export default function Home() {
   const o = dashboardMetrics?.overview;
   const weakest = (dashboardMetrics?.topicPerformance ?? []).filter((t) => t.attempted >= 2).sort((a, b) => a.correct / a.attempted - b.correct / b.attempted)[0] ?? null;
   return (
+    <>
     <Landing me={{
       first: first ?? "", solved: o?.totalQuestionsSolved ?? 0, accuracy: o?.overallAccuracy ?? 0, streak: o?.currentStreak ?? 0,
       weakest: weakest?.topic ?? null, hasActiveSession: !!activeSession && activeSession.status !== "SUBMITTED", daysToGate,
       onResume: () => router.push("/exam/session"),
     }} />
+    <div className="fixed inset-x-3 bottom-24 z-40 md:inset-x-auto md:bottom-6 md:left-6 md:w-[400px]"><InstallPrompt /></div>
+    </>
   );
 }
