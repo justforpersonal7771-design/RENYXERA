@@ -21,6 +21,7 @@ Rule: a chapter is Done only when every gate G1 to G11 in that file is ticked, w
 - [x] **(me)** 23 Dec: 10 reels built and rendered in reels/final, named with posting number first (01 to 10); scripts in reels/scripts; order in reels/POSTING-ORDER.md.
 - [ ] **(you)** Watch the 10 reels, set the comment words in your comment-to-DM tool, record voice-over if wanted, post in number order.
 - [x] **(me)** 23 Dec: tap targets (footer, sample-test link, header icons, syllabus rows) and fresh-mock heading fixed, build and smoke passed.
+- [x] **(me)** 24 Dec: all 18 reels in reels/ALL-REELS (one folder, numbered, scripts beside); progress doc docs/PROGRESS-AND-PENDING-2026-12-24.md.
 - [ ] **(me)** Solve and check the 18 chosen questions; build reels 2 to 7; add voice when recorded; calendar entries.
 - [x] **(me)** Vetted video-shotcraft, editar-video, setor-reels, Scenario skills: none installed (reasons in doc 04). Installed: HyperFrames, 13 ig-* skills.
 - [ ] **(me)** Count repeats per subject from our own bank; test render one 9:16 reel with HyperFrames and Roman Hindi captions; draft week-1 (7 reels); add to content/calendar.json; check Meta app permissions for comment-to-DM.
