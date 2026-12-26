@@ -16,6 +16,7 @@ function anonId(): string | null {
 
 export function track(event: TrackEvent, branch?: string | null, detail?: string) {
   try {
+    if (navigator.webdriver) return; // automated test browsers are not learners
     const anon = anonId();
     if (!anon) return;
     if (event === "visit") {

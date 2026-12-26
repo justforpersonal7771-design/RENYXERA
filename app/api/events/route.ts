@@ -18,6 +18,8 @@ const schema = z.object({
 export async function POST(req: NextRequest) {
   const done = new NextResponse(null, { status: 204 });
   if (isCrossOriginRequest(req)) return done;
+  // A server on this machine shares the live database: its traffic is testing, not learners.
+  if (/^(localhost|127\.0\.0\.1|\[::1\])(:|$)/.test(req.headers.get("host") ?? "")) return done;
   if (!checkRateLimit(`events:${getClientKey(req)}`, { limit: 120, windowMs: 10 * 60_000 }).allowed) return done;
   let parsed;
   try { parsed = schema.safeParse(JSON.parse(await req.text())); } catch { return done; }
