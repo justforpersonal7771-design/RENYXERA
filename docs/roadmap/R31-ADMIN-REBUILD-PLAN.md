@@ -2,7 +2,7 @@
 
 [← Docs index](../README.md) · builds on [R10 Admin spec](R10-ADMIN-SPEC.md) · [Progress and pending](../PROGRESS-AND-PENDING-2026-12-24.md)
 
-Status: **phases 1 to 3 are built (26 Dec 2026). Phases 4 to 8 are not.** The owner has run `0075_admin_roles.sql`; `0076_admin_learners.sql` adds support notes. Differences from this plan in phase 1:
+Status: **phases 1 to 4 are built (26 Dec 2026). Phases 5 to 8 are not.** The owner has run `0075_admin_roles.sql`; `0076_admin_learners.sql` adds support notes. Differences from this plan in phase 1:
 - What each role may do is kept in code (`lib/admin/roles.ts`, tested by `scripts/check-admin-roles.ts`), not in database tables; who holds a role is in the database. This keeps rights under code review.
 - The approvals table is created by 0075, but the inbox arrives in phase 2 with the first action that needs approval (none of the phase 1 actions do).
 - The admin command palette is not built yet.
@@ -17,6 +17,10 @@ Differences in phase 3:
 - No migration was needed.
 - The console changes answer keys and Forge status only. Question wording, figures and study text live in the repo, so those reports are marked Accepted and fixed in code. Study "publish" and chapter comments are not built.
 - A key change does not re-mark past tests or rewrite the written solution.
+
+Differences in phase 4:
+- No nightly job or rollup tables: at the current size the numbers are computed live (`0077_admin_insights.sql`). Add rollups when a view takes more than a second or two.
+- Not built: session length, streak spread, time per question (not recorded well), content-quality ages, platform health meters (phase 7), branch and tier filters, CSV export.
 
 Before this rebuild the admin was "admin-lite": one page (`app/(dashboard)/admin/page.tsx`, 149 lines), one API (`/api/admin/overview`), a yes/no gate (`public.admin_users`, checked in `lib/server/admin.ts`). There are no roles, no audit trail, no way to act on anything. R10 already specifies the modules. This plan keeps R10's modules and adds what R10 lacks: the design language, the role model with a permission matrix, how admins reach it (More menu), and a build order that gives something usable after every phase.
 

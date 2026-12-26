@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * The admin console (docs/roadmap/R31-ADMIN-REBUILD-PLAN.md, phases 1 to 3). A rail of sections, only those the role may open.
+ * The admin console (docs/roadmap/R31-ADMIN-REBUILD-PLAN.md, phases 1 to 4). A rail of sections, only those the role may open.
  * The server checks every request again; anyone who is not staff sees "Page not found".
  */
 import { useEffect, useState } from "react";
-import { BookOpen, Filter, Flag, Home, Link2, Inbox, ScrollText, ShieldCheck, UserSearch, Users, type LucideIcon } from "lucide-react";
+import { BarChart3, BookOpen, Filter, Flag, Home, Link2, Inbox, ScrollText, ShieldCheck, UserSearch, Users, type LucideIcon } from "lucide-react";
 import { ROLES, isRole, needsSecondFactor } from "@/lib/admin/roles";
 import { LABEL, Note, type Me } from "@/components/admin/ui";
 import { Insights, LinkBuilder } from "@/components/admin/insights";
@@ -15,10 +15,12 @@ import { Approvals } from "@/components/admin/approvals";
 import { Reports } from "@/components/admin/reports";
 import { Content } from "@/components/admin/content";
 import { Audit, Security } from "@/components/admin/records";
+import { Analytics } from "@/components/admin/analytics";
 
-type Id = "home" | "reports" | "content" | "learners" | "approvals" | "funnel" | "links" | "staff" | "audit" | "security";
+type Id = "home" | "insights" | "reports" | "content" | "learners" | "approvals" | "funnel" | "links" | "staff" | "audit" | "security";
 const SECTIONS: { id: Id; label: string; icon: LucideIcon; needs: string | null }[] = [
   { id: "home", label: "Home", icon: Home, needs: "insights.view" },
+  { id: "insights", label: "Insights", icon: BarChart3, needs: "content.view" },
   { id: "reports", label: "Reports", icon: Flag, needs: "reports.view" },
   { id: "content", label: "Content", icon: BookOpen, needs: "content.view" },
   { id: "learners", label: "Learners", icon: UserSearch, needs: "learners.view" },
@@ -68,6 +70,7 @@ export default function AdminPage() {
       <div className="min-w-0 space-y-4">
         {me.legacy && current !== "staff" && current !== "audit" && <Note>Roles are not switched on yet: run <b>supabase/migrations/0075_admin_roles.sql</b> in the Supabase SQL editor.</Note>}
         {(current === "home" || current === "funnel") && <Insights key={current} view={current} />}
+        {current === "insights" && <Analytics me={me} openQuestion={(id) => { go("content"); setQuestion(id); }} />}
         {current === "reports" && <Reports me={me} goSecurity={() => go("security")} openQuestion={(id) => { go("content"); setQuestion(id); }} />}
         {current === "content" && <Content me={me} goSecurity={() => go("security")} id={question} open={setQuestion} />}
         {current === "learners" && <Learners me={me} goSecurity={() => go("security")} />}

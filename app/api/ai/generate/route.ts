@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { getGoogleGenAIClient, GEMINI_MODEL, AI_ROUTE } from "@/lib/ai/gemini";
 import { sharedCacheKey } from "@/lib/ai/shared-cache";
 import { generateJson } from "@/lib/ai/llm";
@@ -53,6 +53,15 @@ const GEMINI_TIMEOUT_MS = 30_000;
 /** Writing a whole question or a full explanation takes longer than a short chat answer. */
 const SLOW_TIMEOUT_MS = 55_000;
 const SLOW_TYPES = new Set(["PRACTICE", "EXPLAIN", "REVISION"]);
+
+/** One timing row per request for the admin's AI view (migration 0077): no prompt, no answer, no user. Sent after the reply. */
+function logAi(type: string, tier: string | null, status: "ok" | "cached" | "error" | "timeout" | "quota", startedAt: number) {
+  const ms = Date.now() - startedAt;
+  after(async () => {
+    // Without the table or the service key this does nothing; the reply has already gone.
+    try { await createServiceRoleClient().from("ai_request_log").insert({ type, tier, status, ms }); } catch {}
+  });
+}
 
 function extractErrorMessage(err: any): string {
   let message = err?.message || "Failed to contact Gemini API";
@@ -228,6 +237,7 @@ export async function POST(req: NextRequest) {
 
   const startedAt = Date.now();
   let remainingQuota: number | null = null;
+  let tier: string | null = null;
   const shared = shareAcrossStudents(parsed.data);
   await attachServerAnswers(parsed.data);
   let systemInstruction: string, prompt: string;
@@ -278,6 +288,7 @@ export async function POST(req: NextRequest) {
     if (cached?.response) {
       await db.from("ai_response_cache").update({ hits: (cached.hits ?? 0) + 1 }).eq("prompt_hash", promptHash);
       console.log(`[ai/generate] type=${parsed.data.type} user=${userId} status=200 cache=hit shared=${shared}`);
+      logAi(parsed.data.type, tier, "cached", startedAt);
       return NextResponse.json({ text: cached.response, cached: true });
     }
 
@@ -288,6 +299,7 @@ export async function POST(req: NextRequest) {
       const { data: dev } = sid ? await db.from("device_sessions").select("id").eq("user_id", userId).eq("session_id", sid).is("revoked_at", null).maybeSingle() : { data: null };
       if (!dev) tierHere = "free";
     }
+    tier = tierHere;
     const dailyLimit = tierHere === "pro" ? PRO_DAILY_LIMIT : tierHere === "plus" ? AI_DAILY.plus : AI_DAILY_LIMIT;
     if (tierHere === "free") await db.rpc("ensure_welcome_ai", { p_user: userId });
     const { data: quota, error: quotaErr } = await db.rpc("consume_ai_call", { p_user: userId, p_limit: dailyLimit });
@@ -301,6 +313,7 @@ export async function POST(req: NextRequest) {
       // Then a recharge pack (migration 0055): about 1.5K tokens for a typical request, taken only if the packs hold that much.
       const pack = row && !row.allowed && !bonus ? (((await db.rpc("spend_ai_pack", { p_user: userId, p_tokens: PACK_REQUEST_TOKENS })).data as number | null) ?? -1) >= 0 : false;
       if (row && !row.allowed && !bonus && !pack) {
+        logAi(parsed.data.type, tier, "quota", startedAt);
         return NextResponse.json(
           { error: row.day_limit === 0 ? "You've used your free AI tries. Take a short sponsor break on the Plans page for a few more today, invite a friend, or upgrade to Rank (75 a day) or Topper (150 a day)." : `You've used today's ${row.day_limit} AI requests. They reset at midnight (IST).${row.day_limit < PRO_DAILY_LIMIT ? ` Topper gives ${PRO_DAILY_LIMIT} a day. See the Plans page.` : ""} You can also earn a few extra today with a short sponsor break on the Plans page.`, quotaExceeded: true, upgrade: row.day_limit < PRO_DAILY_LIMIT },
           { status: 429, headers: { "X-AI-Quota-Remaining": "0" } }
@@ -316,12 +329,14 @@ export async function POST(req: NextRequest) {
   try {
     const text = await generateJson({ geminiModel: route.model, systemInstruction, prompt, maxOutputTokens: route.maxOutputTokens, signal: controller.signal, quick: !SLOW_TYPES.has(parsed.data.type) });
     if (!text) {
+      logAi(parsed.data.type, tier, "error", startedAt);
       return NextResponse.json({ error: "Empty response received from Gemini API" }, { status: 502 });
     }
 
     console.log(
       `[ai/generate] type=${parsed.data.type} client=${clientKey} status=200 latencyMs=${Date.now() - startedAt}`
     );
+    logAi(parsed.data.type, tier, "ok", startedAt);
     // Must be awaited: supabase-js builders are lazy and never send an un-awaited query.
     if (db) await db.from("ai_response_cache").upsert({ prompt_hash: promptHash, response: text }).then(({ error }) => { if (error) console.warn("[ai/generate] cache write failed", error.code); });
     return NextResponse.json(
@@ -333,6 +348,7 @@ export async function POST(req: NextRequest) {
       `[ai/generate] type=${parsed.data.type} client=${clientKey} status=error latencyMs=${Date.now() - startedAt}`,
       err
     );
+    logAi(parsed.data.type, tier, controller.signal.aborted ? "timeout" : "error", startedAt);
     if (controller.signal.aborted) {
       return NextResponse.json({ error: "AI request timed out." }, { status: 504 });
     }

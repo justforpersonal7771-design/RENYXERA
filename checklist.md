@@ -917,4 +917,6 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Owner: try one real action on /admin → Learners after two-factor (real writes not exercised by me)
 - [x] Admin phase 3: report queue, answer key corrections, Forge retire/restore, Study status
 - [ ] Owner: try one key fix or report action on /admin after two-factor
-- [ ] Admin phase 4: insights and analytics (rollups, nightly job, needs a migration)
+- [x] Admin phase 4: insights and analytics (live queries, no nightly job; needs `0077_admin_insights.sql`)
+- [ ] Owner: run `0077_admin_insights.sql` in the Supabase SQL editor, then open /admin → Insights
+- [ ] Admin phase 5: money (orders, coupons, failed payments, plan expiries)
