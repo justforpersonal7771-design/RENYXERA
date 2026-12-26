@@ -8,12 +8,13 @@
  */
 import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Bot, BookOpenText, Check, FlaskConical, Highlighter, History, ListChecks, ScrollText, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpenText, Check, FlaskConical, Highlighter, History, ListChecks, ScrollText, type LucideIcon } from "lucide-react";
 import { CS_SHELF } from "@/lib/study/catalog";
 import { BUILD_YOUR_OWN_OFF, BUNDLES, FREE_TOPICS, PACKS, bestBundleFor, bundleSum, customPrice, packTotal, perPack, rupees, type Bundle } from "@/lib/study/packs";
 import { useStudyCheckout } from "@/components/study/pack-checkout";
 import { PriceRoll } from "@/components/ui/price-roll";
 import type { ShopView } from "@/store/use-study-shop-store";
+import { MentorGlyph } from "@/components/brand/mentor-logo";
 
 const LOOK = {
   silver: { deco: "var(--tint-sky-ink)", ring: "border-transparent bg-[var(--tint-sky)]", kicker: "text-slate-600 dark:text-slate-300", btn: "bg-[var(--btn)] text-[var(--btn-fg)]" },
@@ -29,11 +30,11 @@ const readyOf = (id: string) => { const p = PACKS.find((x) => x.id === id)!; con
 const booksOf = (ids: readonly string[]) => ids.flatMap((id) => PACKS.find((p) => p.id === id)?.books ?? []).map((b) => CS_SHELF.find((x) => x.id === b)?.title ?? b);
 const pct = (sum: number, price: number) => Math.round(((sum - price) / sum) * 100);
 /** What a pack really is: a study room, not a PDF. Every line is something the reader already has today. */
-const FEATURES: { I: LucideIcon; t: string; d: string; tint: string }[] = [
+const FEATURES: { I: LucideIcon | (({ className }: { className?: string }) => React.ReactElement); t: string; d: string; tint: string }[] = [
   { I: FlaskConical, t: "Labs you can break", d: "Drag, step and tweak a live model in every topic. See the algorithm fail, then fix it.", tint: "mint" },
   { I: ListChecks, t: "Quiz after every topic", d: "Check yourself with GATE-style questions. Instant answers, and the traps explained.", tint: "butter" },
   { I: Highlighter, t: "Highlights and notes", d: "Select any line to save it. Your notes sit beside the lesson and stay with you.", tint: "sky" },
-  { I: Bot, t: "Ask the Mentor", d: "Stuck on a line? Ask without leaving the page. It knows what you are reading.", tint: "lilac" },
+  { I: MentorGlyph, t: "Ask the Mentor", d: "Stuck on a line? Ask without leaving the page. It knows what you are reading.", tint: "lilac" },
   { I: ScrollText, t: "Past GATE questions", d: "The real PYQs for the topic, one tap away. Learn it, then see how GATE asked it.", tint: "rose" },
   { I: History, t: "Remembers everything", d: "Resumes where you stopped, tracks what you read, and splits two chapters side by side.", tint: "peach" },
 ];

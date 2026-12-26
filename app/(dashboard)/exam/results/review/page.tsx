@@ -13,7 +13,7 @@ import { QuestionRepository } from "@/lib/repository/question-repository";
 import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
 import { MathJaxContext } from "better-react-mathjax";
 import { useStudyStore } from "@/store/use-study-store";
-import { Bookmark, BookmarkCheck, Sun, Moon, ArrowLeft, ArrowRight, Home, StickyNote, Activity, RefreshCw, CheckCircle2, XCircle, MinusCircle, Leaf as Sparkles, LayoutGrid, X } from "lucide-react";
+import { Bookmark, BookmarkCheck, Sun, Moon, ArrowLeft, ArrowRight, Home, StickyNote, Activity, RefreshCw, CheckCircle2, XCircle, MinusCircle, Leaf as LayoutGrid, X } from "lucide-react";
 import { FullscreenToggle } from "@/components/ui/fullscreen-toggle";
 import { FullscreenNavigation } from "@/components/ui/fullscreen-navigation";
 import { useTheme } from "next-themes";
@@ -25,6 +25,45 @@ import { useDataStore } from "@/store/use-data-store";
 import { AnswersPendingBanner } from "@/components/exam/answers-pending-banner";
 import { useMockResultsGate, MockResultsLocked } from "@/components/exam/mock-results-gate";
 import { LogoMarkFx } from "@/components/brand/wordmark";
+import { MentorLogo } from "@/components/brand/mentor-logo";
+/** Question grid header: where this question sits (topic first) and how the whole test went (one bar, three counts). Desktop panel and phone sheet. */
+function QuestionSummary({ info, status, summary }: {
+  info?: { section?: string; subject?: string; topic?: string }; status: "Correct" | "Wrong" | "Skipped" | "Pending";
+  summary: { correct: number; wrong: number; skipped: number };
+}) {
+  const parts = [
+    { label: "Correct", v: summary.correct, fill: "bg-[#0f6b4a]", ink: "text-[#0f6b4a] dark:text-[#3fcf95]" },
+    { label: "Wrong", v: summary.wrong, fill: "bg-[#c0213f]", ink: "text-[#c0213f] dark:text-[#ff7b93]" },
+    { label: "Skipped", v: summary.skipped, fill: "bg-[color-mix(in_srgb,var(--text-primary)_22%,transparent)]", ink: "text-[var(--text-primary)]" },
+  ];
+  const tag = status === "Correct" ? "bg-[#0f6b4a] text-white" : status === "Wrong" ? "bg-[#c0213f] text-white" : "bg-[var(--surface)] text-[var(--text-primary)]";
+  return (
+    <div className="mb-3 border-2 border-[var(--text-primary)] bg-[var(--surface)] shadow-[4px_4px_0_var(--text-primary)] mr-1">
+      {info && (
+        <div className="border-b-2 border-[var(--text-primary)] p-3">
+          <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-wider">
+            <span className="min-w-0 truncate bg-[var(--text-primary)] px-2 py-1 text-[var(--surface)]">{info.section}</span>
+            <span className={`shrink-0 border-2 border-[var(--text-primary)] px-2 py-0.5 ${tag}`}>{status}</span>
+          </div>
+          <p className="text-[11px] font-semibold leading-snug text-[var(--text-muted)]">{info.subject}</p>
+          <p className="mt-0.5 font-display text-[15px] font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">{info.topic}</p>
+        </div>
+      )}
+      <div className="flex h-2" aria-hidden>
+        {parts.map((c) => (c.v ? <span key={c.label} className={c.fill} style={{ flexGrow: c.v }} /> : null))}
+      </div>
+      <dl className="grid grid-cols-3 divide-x-2 divide-[var(--text-primary)] border-t-2 border-[var(--text-primary)]">
+        {parts.map((c) => (
+          <div key={c.label} className="flex flex-col-reverse px-2.5 py-1.5">
+            <dt className="font-mono text-[9px] font-bold uppercase tracking-wider text-[var(--text-muted)]">{c.label}</dt>
+            <dd className={`font-display text-2xl font-extrabold leading-none tabular-nums ${c.ink}`}>{c.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 export default function ReviewPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -249,7 +288,7 @@ export default function ReviewPage() {
                   className="group relative overflow-hidden flex items-center gap-1.5 h-8 px-2.5 sm:px-3 text-xs font-semibold grad-brand text-white rounded-lg shadow-md cursor-pointer"
                   title="Explain this question with the AI Tutor"
                 >
-                  <Sparkles className="relative w-3.5 h-3.5 transition-transform group-hover:rotate-12" />
+                  <MentorLogo className="relative h-5 w-5" />
                   <span className="relative hidden xl:inline">Explain with AI</span>
                 </button>
                 <button
@@ -409,6 +448,7 @@ export default function ReviewPage() {
           {/* Navigator + notes. Desktop: side panel, grid gets most of the height and
               keeps the current question in view. Phones: a bottom sheet from the header. */}
           {(() => {
+            const qStatus = isPending ? "Pending" : !isAttempted ? "Skipped" : isCorrect ? "Correct" : "Wrong";
             const renderGrid = (_layoutKey: string) => (
                 <div className="grid grid-cols-5 gap-2 p-1">
                   {draftQuestions.map((qRef, idx) => {
@@ -436,6 +476,7 @@ export default function ReviewPage() {
                         transition={{ delay: Math.min(idx * 0.012, 0.35), type: "spring", stiffness: 400, damping: 24 }}
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.93 }}
+                        data-no-wipe
                         aria-current={isCurrent ? "step" : undefined}
                         className={`relative aspect-square w-full rounded-none flex items-center justify-center font-num font-bold text-sm transition-colors border focus:outline-none cursor-pointer ${colorClass} ${isCurrent ? "outline outline-[3px] -outline-offset-[3px] outline-[var(--text-primary)] ring-2 ring-inset ring-[var(--surface)]" : ""}`}
                       >
@@ -450,19 +491,7 @@ export default function ReviewPage() {
               <>
                 <div className="exam-side q-palette hidden lg:flex w-[340px] flex-none z-20 flex-col h-full overflow-hidden">
                   <div className="flex-[3] min-h-0 flex flex-col p-4 pb-3 overflow-hidden">
-                    <div className="font-bold text-xs tracking-normal text-[var(--text-muted)] mb-3 px-1">Review navigator</div>
-              <div className="grid grid-cols-3 gap-2 mb-3">
-                {[
-                  { label: "Correct", v: reviewSummary.correct, cls: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10" },
-                  { label: "Wrong", v: reviewSummary.wrong, cls: "text-rose-600 dark:text-rose-400 bg-rose-500/10" },
-                  { label: "Skipped", v: reviewSummary.skipped, cls: "text-[var(--text-secondary)] bg-[var(--surface-secondary)]" },
-                ].map((c) => (
-                  <div key={c.label} className={`rounded-xl px-2.5 py-1.5 text-center ${c.cls}`}>
-                    <div className="text-base font-bold font-num leading-tight">{c.v}</div>
-                    <div className="text-[10px] font-semibold">{c.label}</div>
-                  </div>
-                ))}
-              </div>
+                    <QuestionSummary info={q} status={qStatus} summary={reviewSummary} />
                     <div ref={navGridRef} className="grid-snap flex-1 min-h-0 overflow-y-auto overflow-x-hidden custom-scrollbar">
                       {renderGrid("review-current")}
                     </div>
@@ -505,25 +534,7 @@ export default function ReviewPage() {
                           </div>
                         </div>
                         <div className="p-4 pb-2 shrink-0">
-              {q && (
-                <div className="mb-3 space-y-1.5 rounded-xl bg-[var(--surface-secondary)]/60 px-3 py-2.5">
-                  {[["Section", q.section], ["Subject", q.subject], ["Topic", q.topic]].filter(([, v]) => v).map(([k, v]) => (
-                    <div key={k}><span className="block text-xs font-black tracking-normal text-[var(--text-muted)]">{k}</span><span className="text-xs font-semibold text-[var(--text-primary)]">{v}</span></div>
-                  ))}
-                </div>
-              )}
-              <div className="grid grid-cols-3 gap-2 mb-3">
-                {[
-                  { label: "Correct", v: reviewSummary.correct, cls: "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10" },
-                  { label: "Wrong", v: reviewSummary.wrong, cls: "text-rose-600 dark:text-rose-400 bg-rose-500/10" },
-                  { label: "Skipped", v: reviewSummary.skipped, cls: "text-[var(--text-secondary)] bg-[var(--surface-secondary)]" },
-                ].map((c) => (
-                  <div key={c.label} className={`rounded-xl px-2.5 py-1.5 text-center ${c.cls}`}>
-                    <div className="text-base font-bold font-num leading-tight">{c.v}</div>
-                    <div className="text-[10px] font-semibold">{c.label}</div>
-                  </div>
-                ))}
-              </div>
+              <QuestionSummary info={q} status={qStatus} summary={reviewSummary} />
                         </div>
                         <div ref={navSheetGridRef} className="grid-snap px-4 max-h-[34vh] overflow-y-auto overflow-x-hidden custom-scrollbar">
                           {renderGrid("review-current-sheet")}

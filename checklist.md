@@ -883,3 +883,13 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Ten reels made in reels/final (cache, topics, formula, trap, study, mentor, test, stats, battles, pyq) with logo, wordmark and a comment-keyword end card; scripts, captions and DM text in reels/scripts; design research in docs/reports/REELS-DESIGN-RESEARCH.md
 - [ ] Owner: watch the ten reels, pick the posting order, set up the keyword replies (one per reel) in the comment-to-DM tool, record voice-over from the scripts if wanted
 - [ ] Reel ideas not yet made: Interview studio, Calendar and planner, Forge questions, Notes and Mistakes review, more PYQ patterns by subject
+
+### 26 Dec 2026 (evening)
+- [x] Home showcase with playable Study, Citadel Clash, Mentor and Test demos
+- [x] Header hover fixes, headline snap, scrollbar only at the edge
+- [x] Review grid: correct cells green, info card redesigned
+- [x] Study report button, Mentor logo everywhere, square study dock
+- [x] Admin rebuild plan written
+- [ ] Owner: approve the admin plan (R31) and answer its 8 questions
+- [ ] Owner: try the snap with a real mouse and trackpad on the live site
+- [ ] Owner: Cloudflare 1102 log lookup, run ADMIN-GRANT.sql

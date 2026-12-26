@@ -363,11 +363,11 @@ function ChatScreen() {
                       <div className="rounded-2xl bg-[var(--btn)] px-4 py-3 text-sm text-[var(--btn-fg)]"><p className="whitespace-pre-wrap leading-relaxed">{clean(m.text)}</p></div>
                     )}
                     {editing?.id !== m.id && (
-                      <div className="flex items-center gap-0.5 text-[var(--text-muted)]">
+                      <div className="act-bar">
                         <Pager m={m} onStep={c.stepVersion} />
-                        <span className="flex items-center gap-0.5 lg:opacity-0 lg:transition-opacity lg:group-focus-within/msg:opacity-100 lg:group-hover/msg:opacity-100">
-                          <button type="button" onClick={() => setEditing({ id: m.id, text: m.text })} disabled={c.busy} aria-label="Edit message" title="Edit" className="cursor-pointer rounded p-1 hover:bg-[var(--surface-secondary)] disabled:opacity-40"><Pencil className="h-3.5 w-3.5" /></button>
-                          <button type="button" onClick={() => void copy(m.id, m.text)} aria-label="Copy message" title="Copy" className="cursor-pointer rounded p-1 hover:bg-[var(--surface-secondary)]">{copied === m.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}</button>
+                        <span className="act-bar lg:opacity-0 lg:transition-opacity lg:group-focus-within/msg:opacity-100 lg:group-hover/msg:opacity-100">
+                          <button type="button" onClick={() => setEditing({ id: m.id, text: m.text })} disabled={c.busy} aria-label="Edit message" title="Edit" className="act-btn"><Pencil className="h-3.5 w-3.5" /></button>
+                          <button type="button" onClick={() => void copy(m.id, m.text)} aria-label="Copy message" title="Copy" className="act-btn">{copied === m.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}</button>
                         </span>
                       </div>
                     )}
@@ -386,12 +386,12 @@ function ChatScreen() {
                           </>
                         )}
                       </div>
-                      <div className="mt-1 flex items-center gap-0.5 text-[var(--text-muted)]">
+                      <div className="act-bar mt-1">
                         <Pager m={m} onStep={c.stepVersion} />
-                        <button type="button" onClick={() => void copy(m.id, m.text)} aria-label="Copy answer" title="Copy" className="cursor-pointer rounded p-1 hover:bg-[var(--surface-secondary)]">{copied === m.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}</button>
-                        <button type="button" onClick={() => void c.regenerate(m.id)} disabled={c.busy} aria-label="Answer again" title="Answer again" className="cursor-pointer rounded p-1 hover:bg-[var(--surface-secondary)] disabled:opacity-40"><RefreshCw className="h-3.5 w-3.5" /></button>
-                        <button type="button" aria-label="Helpful" title="Helpful" onClick={() => c.mark(m.id, "liked")} className="cursor-pointer rounded p-1 hover:bg-[var(--surface-secondary)]"><ThumbsUp className={`h-3.5 w-3.5 ${m.liked ? "text-[var(--tint-mint-ink)]" : ""}`} /></button>
-                        <button type="button" aria-label="This was wrong" title="This was wrong" onClick={() => c.mark(m.id, "flagged")} className="cursor-pointer rounded p-1 hover:bg-[var(--surface-secondary)]"><Flag className={`h-3.5 w-3.5 ${m.flagged ? "text-[var(--tint-rose-ink)]" : ""}`} /></button>
+                        <button type="button" onClick={() => void copy(m.id, m.text)} aria-label="Copy answer" title="Copy" className="act-btn">{copied === m.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}</button>
+                        <button type="button" onClick={() => void c.regenerate(m.id)} disabled={c.busy} aria-label="Answer again" title="Answer again" className="act-btn"><RefreshCw className="h-3.5 w-3.5" /></button>
+                        <button type="button" aria-label="Helpful" title="Helpful" onClick={() => c.mark(m.id, "liked")} className="act-btn"><ThumbsUp className={`h-3.5 w-3.5 ${m.liked ? "text-[var(--tint-mint-ink)]" : ""}`} /></button>
+                        <button type="button" aria-label="This was wrong" title="This was wrong" onClick={() => c.mark(m.id, "flagged")} className="act-btn"><Flag className={`h-3.5 w-3.5 ${m.flagged ? "text-[var(--tint-rose-ink)]" : ""}`} /></button>
                       </div>
                     </div>
                   </div>

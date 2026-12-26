@@ -34,20 +34,32 @@ export function ReviewSnap() {
       }
       return false;
     };
+    // Lenis owns the wheel on desktop. A native smooth scroll here left Lenis with a stale target, so the next wheel pulled the page back
+    // or stuck it between the headline and the workspace. The snap now goes through the same Lenis instance, and the trackpad's tail is swallowed.
+    let lockStart = 0;
     const go = (e: WheelEvent, top: number) => {
       e.preventDefault(); e.stopImmediatePropagation();
-      lock = performance.now() + 750;
-      sc.scrollTo({ top, behavior: "smooth" });
+      lockStart = performance.now();
+      lock = lockStart + 900;
+      const l = (window as unknown as { __lenis?: { scrollTo: (t: number, o: object) => void } }).__lenis;
+      if (l) l.scrollTo(top, { duration: 0.75, force: true, lock: true });
+      else sc.scrollTo({ top, behavior: "smooth" });
     };
     const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey || Math.abs(e.deltaY) < 4) return;
+      if (e.ctrlKey || Math.abs(e.deltaY) < 1) return;
       const top = stageTop();
       if (top <= 0 || sc.scrollHeight - sc.clientHeight < top - 4) return; // nothing to snap to (the page is shorter than the headline)
-      if (performance.now() < lock) { e.preventDefault(); e.stopImmediatePropagation(); return; } // swallow the trackpad's tail while it settles
+      const now = performance.now();
+      if (now < lock) {
+        // still settling: swallow, and keep swallowing while the same trackpad gesture keeps firing (up to 1.6 s), so its tail can't start a second snap
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (now - lockStart < 1600) lock = Math.max(lock, now + 140);
+        return;
+      }
       const dir = e.deltaY > 0 ? 1 : -1;
       const y = sc.scrollTop;
       if (dir > 0 && y < top - 4) go(e, top);
-      else if (dir < 0 && y > 0 && y <= top + 4 && !innerCan(e.target, -1)) go(e, 0);
+      else if (dir < 0 && y > 2 && y <= top + 4 && !innerCan(e.target, -1)) go(e, 0);
     };
     sc.addEventListener("wheel", onWheel, { passive: false, capture: true });
     return () => sc.removeEventListener("wheel", onWheel, { capture: true });

@@ -31,6 +31,7 @@ import { useSolvedIds } from "@/components/dashboard/bento";
 import { istDateStr } from "@/lib/time/ist";
 import { nameOf, plain } from "@/components/mentor/tutor-history";
 import type { RenderableQuestion } from "@/types/question.types";
+import { MentorLogo } from "@/components/brand/mentor-logo";
 
 const QUEUE_KEY = "renyxera.tutor.queue";
 const mathJax = { loader: { load: ["input/tex", "output/chtml"] }, tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] } };
@@ -165,7 +166,7 @@ export function TutorHome() {
         {(selQ.question_type === "MCQ" || selQ.question_type === "MSQ") && <ul className="mt-1.5 space-y-1.5">{selQ.options?.map((o) => <li key={o.option_id} className="flex items-start gap-2 rounded-xl bg-[var(--surface-secondary)] px-3 py-2 text-sm text-[var(--text-primary)]"><b className="w-4 shrink-0">{o.option_id}.</b><span className="min-w-0 overflow-hidden break-words"><AstNodeRenderer nodes={o.contentAst} /></span></li>)}</ul>}
       </div>
       <div className="mt-3 space-y-2 border-t border-[var(--border)] pt-3">
-        <button type="button" disabled={locked} onClick={() => open(selQ.question_id)} className="btn-main !h-12 w-full justify-center disabled:opacity-50"><GraduationCap className="h-4 w-4" /> {taught.has(selQ.question_id) ? "Continue with the Tutor" : "Teach me this question"}</button>
+        <button type="button" disabled={locked} onClick={() => open(selQ.question_id)} className="btn-main !h-12 w-full justify-center disabled:opacity-50"><MentorLogo className="h-4 w-4" /> {taught.has(selQ.question_id) ? "Continue with the Tutor" : "Teach me this question"}</button>
         {locked && <p className="text-center text-xs text-[var(--text-secondary)]">Tutor explanations come with Rank and Topper. <button type="button" onClick={() => openUpgrade("Rank and Topper plans")} className="cursor-pointer font-bold underline">See plans</button></p>}
         <div className="flex items-center gap-2"><button type="button" onClick={() => toggleQ(selQ.question_id)} className="btn-soft !h-10 flex-1 justify-center text-sm"><ListPlus className="h-4 w-4" /> {inQ(selQ.question_id) ? "In the queue" : "Add to queue"}</button><ItemActions questionId={selQ.question_id} subject={selQ.subject} topic={selQ.topic} source="tutor" align="right" label /></div>
       </div>

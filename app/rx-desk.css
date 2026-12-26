@@ -1170,3 +1170,18 @@ html:not([data-look]):not(#lb-id) body :is([role="dialog"], main, body) .lb-sub.
 /* Square corners for the history rail and the exam hall (pills and round dots stay round) */
 html:not([data-look]) .history-rail :is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-md"]),
 html:not([data-look])[data-in-exam] :is([class*="rounded-md"], [class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-3xl"]) { border-radius: 0 !important; }
+
+/* Small action buttons (copy, edit, answer again, helpful, report): square ghost buttons that fill with ink on hover, 36 px (44 on touch) */
+.act-bar { display: inline-flex; align-items: center; gap: 2px; color: var(--text-muted); }
+.act-btn { position: relative; display: inline-grid; place-items: center; gap: 6px; height: 32px; min-width: 32px; padding: 0 6px; border: 1.5px solid transparent; border-radius: 0; background: transparent; color: inherit; cursor: pointer; font-family: var(--font-mono, ui-monospace), monospace; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: background-color .16s cubic-bezier(.23,1,.32,1), color .16s, border-color .16s, transform .12s; }
+.act-btn:active { transform: translateY(1px); }
+.act-btn:disabled { opacity: .4; cursor: not-allowed; }
+.act-btn:focus-visible { outline: 2px solid var(--rx-acc, #0f6b4a); outline-offset: 2px; }
+.act-btn[aria-pressed="true"], .act-btn[data-on="true"] { color: var(--rx-acc, #0f6b4a); border-color: currentColor; }
+.act-btn--label { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; height: 40px; border-color: var(--text-primary); color: var(--text-primary); background: var(--surface); }
+@media (hover: hover) and (pointer: fine) {
+  .act-btn:hover:not(:disabled) { background: var(--text-primary); color: var(--surface); border-color: var(--text-primary); }
+  .act-btn--label:hover:not(:disabled) { box-shadow: 3px 3px 0 var(--rx-acc, #0f6b4a); transform: translate(-1px, -1px); }
+}
+@media (pointer: coarse) { .act-btn { height: 40px; min-width: 40px; } }
+@media (prefers-reduced-motion: reduce) { .act-btn { transition: none; } }

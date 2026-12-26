@@ -16,7 +16,7 @@ const SCROLLERS = '.custom-scrollbar, [class*="overflow-y-auto"], [class*="overf
  * the whole show/hide decision into one JS listener, checked directly against real
  * pointer/scroll activity, removes that ambiguity rather than debugging it further.
  *
- * Reveals on either signal, on whichever scrollable element it happens on:
+ * Reveals only while the pointer is on the scroller's own bar edge (see below).
  *  - an actual scroll gesture (wheel, trackpad, thumb drag)
  *  - the pointer moving over the scrollable area (not just sitting still over it)
  * and hides again ~900ms after the last of either. A single pair of document-level,
@@ -28,31 +28,44 @@ const SCROLLERS = '.custom-scrollbar, [class*="overflow-y-auto"], [class*="overf
 export function ScrollbarActivity() {
   useEffect(() => {
     const timers = new WeakMap<Element, ReturnType<typeof setTimeout>>();
+    const pt = { x: -1, y: -1 };
+    /** How close (px) the pointer must be to a scroller's own edge for its bar to show. */
+    const EDGE = 22;
 
     const reveal = (target: Element) => {
       target.setAttribute(REVEAL_ATTR, "true");
       const existing = timers.get(target);
       if (existing) clearTimeout(existing);
-      const timer = setTimeout(() => {
-        target.removeAttribute(REVEAL_ATTR);
-        timers.delete(target);
-      }, HIDE_DELAY_MS);
-      timers.set(target, timer);
+      timers.set(target, setTimeout(() => { target.removeAttribute(REVEAL_ATTR); timers.delete(target); }, HIDE_DELAY_MS));
+    };
+    const hide = (target: Element) => {
+      const t = timers.get(target);
+      if (t) { clearTimeout(t); timers.delete(target); }
+      target.removeAttribute(REVEAL_ATTR);
+    };
+    /** The pointer is on the bar's own edge of this scroller (right edge for vertical, bottom for horizontal). */
+    const atEdge = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      const e = el as HTMLElement;
+      const v = e.scrollHeight > e.clientHeight + 1 && pt.x >= r.right - EDGE && pt.x <= r.right && pt.y >= r.top && pt.y <= r.bottom;
+      const h = e.scrollWidth > e.clientWidth + 1 && pt.y >= r.bottom - EDGE && pt.y <= r.bottom && pt.x >= r.left && pt.x <= r.right;
+      return v || h;
     };
 
+    // Wheel or key scrolling alone no longer shows the bar. It shows only while the pointer sits on the edge where the bar lives, for the one scroller
+    // that edge belongs to (never a parent or a sibling), and for a moment after a thumb drag.
     const handleScroll = (event: Event) => {
-      if (event.target instanceof Element) reveal(event.target);
+      if (event.target instanceof Element && atEdge(event.target)) reveal(event.target);
     };
-
-    // mousemove doesn't need capture to find the scrollable element itself — it fires
-    // directly on whatever's under the cursor — but a scrollable container's own
-    // children (cards, buttons inside it) are what's actually under the pointer most of
-    // the time, so walk up to the nearest `.custom-scrollbar` ancestor.
     const handleMouseMove = (event: MouseEvent) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const scrollable = target.closest(SCROLLERS);
-      if (scrollable) reveal(scrollable);
+      pt.x = event.clientX; pt.y = event.clientY;
+      const t = event.target;
+      if (!(t instanceof Element)) return;
+      let n: Element | null = t.closest(SCROLLERS);
+      while (n) {
+        if (atEdge(n)) reveal(n); else if (n.hasAttribute(REVEAL_ATTR)) hide(n);
+        n = n.parentElement ? n.parentElement.closest(SCROLLERS) : null;
+      }
     };
 
     document.addEventListener("scroll", handleScroll, { capture: true, passive: true });

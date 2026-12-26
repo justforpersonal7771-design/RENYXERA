@@ -8,7 +8,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BrainCircuit, CalendarClock, RotateCcw, Leaf as Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowRight, CalendarClock, RotateCcw, Leaf as Sparkles, Target, Trophy } from "lucide-react";
 import { istHour } from "@/lib/time/ist";
 import { useDisplayName, useTargetYear } from "@/store/use-auth-store";
 import { useDaysToGate } from "@/lib/goals/use-days-to-gate";
@@ -16,6 +16,7 @@ import { AnimatedNumber } from "@/components/ui/animated-number";
 import { ReadinessGauge } from "./readiness-gauge";
 import { MENTOR_NEW_CHAT } from "@/lib/mentor/links";
 import type { TopicAnalytics } from "@/types/analytics.types";
+import { MentorLogo } from "@/components/brand/mentor-logo";
 
 const noop = () => () => {};
 const greeting = () => { const h = istHour(); return h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; };
@@ -81,7 +82,7 @@ export function DashboardHero({ solved, accuracy, streak, pendingMistakes, weake
           <div className="mt-6 flex flex-wrap gap-2.5">
             {"href" in main && main.href ? <Link href={main.href} className={btn}>{main.icon}{main.label}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></Link>
               : <button type="button" onClick={"onClick" in main ? main.onClick : undefined} className={btn}>{main.icon}{main.label}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></button>}
-            <Link href={MENTOR_NEW_CHAT} className="pill-soft"><BrainCircuit className="h-4 w-4" /> Ask AI Mentor</Link>
+            <Link href={MENTOR_NEW_CHAT} className="pill-soft"><MentorLogo className="h-4 w-4" /> Ask AI Mentor</Link>
             <Link href="/mocks" className="pill-soft"><Trophy className="h-4 w-4" /> Mocks</Link>
           </div>
         </div>

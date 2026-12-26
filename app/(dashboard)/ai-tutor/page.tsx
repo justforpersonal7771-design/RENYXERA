@@ -701,17 +701,14 @@ export default function AITutorWorkspace() {
 
           <div className="flex w-full flex-wrap items-center gap-2 md:w-auto md:shrink-0 md:flex-nowrap">
             {qid && <ItemActions questionId={qid} subject={question?.subject} topic={question?.topic} source="tutor" hideTeach />}
-            <button type="button" onClick={() => setNotesOpen(true)} title="Notes on this question" aria-label="Notes on this question" className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-black tracking-normal text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] ${generatingNotes ? "gen-working" : notesReady ? "gen-ready" : ""}`}>{generatingNotes ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <NotebookPen className="h-4 w-4" aria-hidden />}<span className="max-xl:hidden">{generatingNotes ? "Drafting…" : notesReady ? "Notes ready" : "Notes"}</span>{notesReady && !generatingNotes ? <span className="gen-dot" aria-hidden /> : null}</button>
-            <button type="button" onClick={() => setPracticeOpen(true)} title="Practice set" aria-label="Practice set" className={`inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-black tracking-normal text-[var(--text-secondary)] transition hover:text-[var(--text-primary)] ${generatingPractice ? "gen-working" : practiceReady ? "gen-ready" : ""}`}>{generatingPractice ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Sparkles className="h-4 w-4" aria-hidden />}<span className="max-xl:hidden">{generatingPractice ? "Generating…" : practiceReady ? "Set ready" : "Practice set"}</span>{practiceQuestions.length > 0 && !generatingPractice ? <span className="font-num">{practiceQuestions.length}</span> : null}{practiceReady && !generatingPractice ? <span className="gen-dot" aria-hidden /> : null}</button>
+            <button type="button" onClick={() => setNotesOpen(true)} title="Notes on this question" aria-label="Notes on this question" className={`act-btn act-btn--label ${generatingNotes ? "gen-working" : notesReady ? "gen-ready" : ""}`}>{generatingNotes ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <NotebookPen className="h-4 w-4" aria-hidden />}<span className="max-xl:hidden">{generatingNotes ? "Drafting…" : notesReady ? "Notes ready" : "Notes"}</span>{notesReady && !generatingNotes ? <span className="gen-dot" aria-hidden /> : null}</button>
+            <button type="button" onClick={() => setPracticeOpen(true)} title="Practice set" aria-label="Practice set" className={`act-btn act-btn--label ${generatingPractice ? "gen-working" : practiceReady ? "gen-ready" : ""}`}>{generatingPractice ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Sparkles className="h-4 w-4" aria-hidden />}<span className="max-xl:hidden">{generatingPractice ? "Generating…" : practiceReady ? "Set ready" : "Practice set"}</span>{practiceQuestions.length > 0 && !generatingPractice ? <span className="font-num">{practiceQuestions.length}</span> : null}{practiceReady && !generatingPractice ? <span className="gen-dot" aria-hidden /> : null}</button>
 
             {/* Bookmark button */}
             <button
               onClick={handleToggleBookmark}
               title={isRealBookmark ? "Remove the bookmark" : "Bookmark this question"} aria-label={isRealBookmark ? "Remove the bookmark" : "Bookmark this question"}
-              className={`h-10 px-3 border rounded-lg transition flex items-center gap-1.5 text-xs font-black tracking-normal ${isRealBookmark
-                ? "bg-amber-500/10 border-amber-500/30 text-amber-500"
-                : "bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)] hover:text-amber-500"
-                }`}
+              data-on={isRealBookmark ? "true" : undefined} className="act-btn act-btn--label"
             >
               <Bookmark className={`w-4 h-4 ${isRealBookmark ? "fill-amber-500" : ""}`} />
               <span className="max-xl:hidden">{isRealBookmark ? "Bookmarked" : "Bookmark"}</span>

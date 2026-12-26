@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BarChart3, BrainCircuit, CloudUpload, RefreshCw } from "lucide-react";
+import { ArrowRight, BarChart3, CloudUpload, RefreshCw } from "lucide-react";
 import { useAuthStore } from "@/store/use-auth-store";
 import { useAuthModalStore } from "@/store/use-auth-modal-store";
 import { BANK_SUMMARY } from "@/lib/branches";
 import { PromoVideo } from "@/components/marketing/promo-video";
+import { MentorGlyph } from "@/components/brand/mentor-logo";
 
 const TOTAL_QUESTIONS = Object.values(BANK_SUMMARY).reduce((n, b) => n + (b?.questions ?? 0), 0);
 const PAPERS = Object.keys(BANK_SUMMARY).length;
@@ -13,7 +14,7 @@ const PAPERS = Object.keys(BANK_SUMMARY).length;
 const PERKS = [
   { icon: BarChart3, title: "See your weak topics", body: "Every attempt feeds analytics by subject and topic." },
   { icon: RefreshCw, title: "Mistakes become revision", body: "Wrong answers come back at the right time, automatically." },
-  { icon: BrainCircuit, title: "AI Mentor on every question", body: "Step-by-step explanations tied to your own mistakes." },
+  { icon: MentorGlyph, title: "AI Mentor on every question", body: "Step-by-step explanations tied to your own mistakes." },
   { icon: CloudUpload, title: "Pick up on any device", body: "Your progress follows you from laptop to phone." },
 ];
 

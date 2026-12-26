@@ -1135,3 +1135,17 @@ Each screenshot treated as a bug. Date 26 Dec 2026.
 - **L-214 Tutor chats list cut off at the left edge on phones:** 22 rem panel anchored to the button. **Fix:** on phones the panel is fixed, 1 rem from both edges, below the button. `components/mentor/tutor-history.tsx`.
 - **Also this turn (L-202 follow-up):** Design Studio Looks CSS (about 110 KB, all scoped to data-look) now loads only when a Look is applied or previewed (`lib/looks/load-look-css.ts`), Build a test source cards no longer pastel, history rail and exam hall corners squared. A Look user may see a split-second of Classic styling before the Look CSS arrives.
 - **Checked:** production build and smoke passed; submit dialog, results bar and review grid viewed on a 390 px phone. Not viewed on screen: Tutor menus, billing retry, Mentor speed (need real device or live data).
+
+## L-215 to L-224 - 26 Dec 2026 (evening, IST)
+
+- **L-215 Review grid: correct answers looked black, not green.** Cause: a global rule in `app/rx-desk.css` repaints every `bg-[#0f6b4a]` button as an ink primary button. The earlier check read class names, not screen colour, so it missed this. **Fix:** `data-no-wipe` on grid cells. Checked on screen, light and dark.
+- **L-216 Review grid info panel was dull.** **Fix:** one card (section and status tags, topic headline, score bar, three counts) on desktop and phone. `app/(dashboard)/exam/results/review/page.tsx`.
+- **L-217 Blue box on hovering the Mentor and Search buttons.** Cause: `nth-of-type(1)` and `aria-label*=Search` tint rules. **Fix:** removed; Search gets the ink hover, Mentor logo lifts with a shadow. `app/globals.css`.
+- **L-218 Tools and Calendar icons left half drawn on hover.** Cause: a draw animation left `stroke-dasharray` on. **Fix:** removed.
+- **L-219 Headline snap got stuck between positions.** Cause: ReviewSnap scrolled natively while Lenis kept a stale target. **Fix:** snap goes through Lenis and swallows the trackpad tail. `components/layout/review-snap.tsx`, `components/system/smooth-scroll.tsx`.
+- **L-220 Scrollbar showed on every mouse scroll.** **Fix:** it shows only when the pointer is on that scroller's own edge. `components/system/scrollbar-activity.tsx`.
+- **L-221 Study had no way to report a mistake; report dialog claimed 24 hours.** **Fix:** report row per topic; claim removed. Toolbar buttons on Mentor and Tutor restyled; Next/Previous cards and the sticky chapter bar fixed; study dock buttons square on phones.
+- **L-222 AI Mentor logo** now used wherever the Mentor or Tutor is referred to.
+- **L-223 Home showcase (new):** pinned "Inside the app" section with playable demos for Study, Citadel Clash, AI Mentor, Test centre. `components/landing/showcase.tsx`.
+- **L-224 Admin rebuild plan** written, not built: `docs/roadmap/R31-ADMIN-REBUILD-PLAN.md` (waiting for owner approval).
+- **Checked:** snap and scrollbar cases on 9 screens (desktop, mouse); grid on desktop and phone; showcase light and dark. Not checked: snap with a real trackpad, Firefox, Safari.

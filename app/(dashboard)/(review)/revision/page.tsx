@@ -11,6 +11,7 @@ import { examDay, readReviewDays, streakOf, todayIst, useDeskLoad, useRevisionSe
 import { daysBetween, estimateMinutes, forecast, isDue, isLeech, strengthBySubject } from "@/lib/revision/scheduler";
 import { studyHrefFor, tutorHref, tutorQueueHref } from "@/lib/desk/links";
 import { useStudyStore } from "@/store/use-study-store";
+import { MentorLogo } from "@/components/brand/mentor-logo";
 
 const PER_DAY_KEY = "renyxera.rev.perday";
 const SRC_LABEL: Record<string, string> = { mistake: "Mistakes", bookmark: "Bookmarks", test: "Tests", tutor: "Tutor", note: "Notes", revision: "Revision" };
@@ -111,10 +112,10 @@ export default function RevisionPage() {
             <section className={`${card} lg:col-span-2`} aria-label="Items that keep failing">
               <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">Needs teaching, not repeating</h2>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">You have missed these four times or more. Reading the explanation helps more than another attempt.</p>
-              {leeches.filter((l) => l.kind === "question").length > 1 && <button type="button" onClick={() => router.push(tutorQueueHref(leeches.filter((l) => l.kind === "question").map((l) => l.refId)))} className="btn-main mt-3 !h-10 !px-4 text-sm"><GraduationCap className="h-4 w-4" /> Teach me all {leeches.filter((l) => l.kind === "question").length}</button>}
+              {leeches.filter((l) => l.kind === "question").length > 1 && <button type="button" onClick={() => router.push(tutorQueueHref(leeches.filter((l) => l.kind === "question").map((l) => l.refId)))} className="btn-main mt-3 !h-10 !px-4 text-sm"><MentorLogo className="h-4 w-4" /> Teach me all {leeches.filter((l) => l.kind === "question").length}</button>}
               <ul className="mt-3 grid gap-2 md:grid-cols-2">{leeches.map((l) => (
                 <li key={l.id} className="flex items-center gap-3 rounded-2xl bg-[var(--surface-secondary)] px-4 py-3"><span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold text-[var(--text-primary)]">{l.title}</span><span className="block truncate text-xs text-[var(--text-secondary)]">{l.subject}{l.topic ? ` · ${l.topic}` : ""} · missed {l.lapses}×</span></span>
-                  {l.kind === "question" ? <Link href={tutorHref(l.refId)} className="pill-ink text-xs"><GraduationCap className="mr-1 inline h-3.5 w-3.5" />Teach me</Link> : <Link href={studyHrefFor(l.topic, l.subject)} className="pill-ink text-xs"><BookOpen className="mr-1 inline h-3.5 w-3.5" />Lesson</Link>}
+                  {l.kind === "question" ? <Link href={tutorHref(l.refId)} className="pill-ink text-xs"><MentorLogo className="mr-1 inline-block align-[-2px] h-4 w-4" />Teach me</Link> : <Link href={studyHrefFor(l.topic, l.subject)} className="pill-ink text-xs"><BookOpen className="mr-1 inline h-3.5 w-3.5" />Lesson</Link>}
                   {l.kind === "question" && <ItemActions questionId={l.refId} subject={l.subject} topic={l.topic} title={l.title} source="test" />}</li>
               ))}</ul>
             </section>

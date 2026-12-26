@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpen, Check, GraduationCap, MessageCircle, MoreHorizontal, NotebookPen, Repeat } from "lucide-react";
+import { BookOpen, Check, MessageCircle, MoreHorizontal, NotebookPen, Repeat } from "lucide-react";
 import { NoteEditor } from "@/components/desk/note-editor";
 import { addToRevision } from "@/lib/desk/revision";
 import { useRevision } from "@/lib/desk/stores";
@@ -11,6 +11,7 @@ import { hasStudyChapter, mentorAskHref, studyHrefFor, tutorHref } from "@/lib/d
 import { QuestionRepository } from "@/lib/repository/question-repository";
 import { useToastStore } from "@/store/use-toast-store";
 import type { Note } from "@/lib/desk/types";
+import { MentorLogo } from "@/components/brand/mentor-logo";
 
 /**
  * One menu on every question, note and card, so the pieces of the app can be reached from each other: Teach me (Tutor), Add note, Add to revision,
@@ -37,12 +38,12 @@ export function ItemActions({ questionId, subject, topic, title, source = "test"
   return (
     <div ref={ref} className="relative inline-block" onClick={(e) => e.stopPropagation()}>
       <button type="button" onClick={() => { if (!open) { const r = ref.current?.getBoundingClientRect(); setUp(!!r && window.innerHeight - r.bottom < 300 && r.top > 300); if (r) { const room = 224 + 8; setLeftEdge(align === "right" ? r.right < room : window.innerWidth - r.left < room); } } setOpen((v) => !v); }} aria-haspopup="menu" aria-expanded={open} aria-label="More actions for this question" title="Teach me, note, revise…"
-        className={`inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] ${label ? "px-3" : "w-9"}`}>
+        className={`act-btn act-btn--label ${label ? "" : "!px-0 w-10"}`}>
         <MoreHorizontal className="h-4 w-4" />{label && "More"}
       </button>
       {open && (
         <div role="menu" aria-label="Actions" className={`absolute z-50 w-56 rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] p-1 shadow-[4px_4px_0_var(--text-primary)] ${up ? "bottom-full mb-1.5" : "top-full mt-1.5"} ${(align === "right") !== leftEdge ? "right-0" : "left-0"}`}>
-          {!hideTeach && <Link role="menuitem" href={tutorHref(questionId)} className={item} onClick={() => setOpen(false)}><GraduationCap className="h-4 w-4" /> Teach me this</Link>}
+          {!hideTeach && <Link role="menuitem" href={tutorHref(questionId)} className={item} onClick={() => setOpen(false)}><MentorLogo className="h-4 w-4" /> Teach me this</Link>}
           <button role="menuitem" type="button" className={item} onClick={() => { setOpen(false); setNote(true); }}><NotebookPen className="h-4 w-4" /> Add a note</button>
           <button role="menuitem" type="button" className={item} onClick={() => { setOpen(false); const made = addToRevision({ kind: "question", refId: questionId, source, title: text.slice(0, 110), subject: sub, topic: top }); useToastStore.getState().show(made ? "Added to your revision queue" : "Already in your revision queue", "success"); }}>
             {inRev ? <Check className="h-4 w-4 text-[var(--tint-mint-ink)]" /> : <Repeat className="h-4 w-4" />}{inRev ? "In revision" : "Add to revision"}

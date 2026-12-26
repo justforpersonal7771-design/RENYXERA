@@ -12,13 +12,14 @@ import { istHour } from "@/lib/time/ist";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BookOpen, CalendarPlus, GraduationCap, MessageSquare, Plus, Leaf as Sparkles, Target, Trash2, X, Zap } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarPlus, MessageSquare, Plus, Leaf as Sparkles, Target, Trash2, X, Zap } from "lucide-react";
 import { useMentorChat } from "@/components/mentor/use-mentor-chat";
 import { HUB_NAME } from "@/lib/mentor/brand";
 import { MentorNote, useMentorData } from "@/components/mentor/use-mentor-data";
 import { CheckInPanel, FocusTimer, GoalsPanel, NoticedPanel, RoadmapPanel } from "@/components/mentor/mentor-extras";
 import { AiPracticePanel } from "@/components/mentor/ai-practice";
 import { CoachInsights } from "@/components/analytics/coach-insights";
+import { MentorGlyph } from "@/components/brand/mentor-logo";
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
@@ -81,7 +82,7 @@ export default function AIMentorPage() {
           <ul className="mt-5 divide-y divide-[var(--e-ink)] border-y border-[var(--e-ink)]">
             {[
               { h: "/ai-mentor/chat?new=1", Ico: MessageSquare, t: "Mentor chat", s: "Ask about your mistakes, plan a week, review a test." },
-              { h: "/ai-tutor", Ico: GraduationCap, t: "AI Tutor", s: "Pick one question. It teaches it step by step." },
+              { h: "/ai-tutor", Ico: MentorGlyph, t: "AI Tutor", s: "Pick one question. It teaches it step by step." },
             ].map((x) => (
               <li key={x.h}>
                 <Link href={x.h} data-cur className="group flex items-center gap-4 py-4 sq-hover">

@@ -15,7 +15,7 @@ import { useDaysToGate } from "@/lib/goals/use-days-to-gate";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BrainCircuit, CalendarClock, Flame, RotateCcw, Leaf as Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowRight, CalendarClock, Flame, RotateCcw, Leaf as Sparkles, Target, Trophy } from "lucide-react";
 import { CountUp } from "@/components/ui/interactive";
 import { useDisplayName, useTargetYear } from "@/store/use-auth-store";
 import { QuestionRepository } from "@/lib/repository/question-repository";
@@ -25,6 +25,7 @@ import { IDBManager } from "@/lib/repository/storage/idb-manager";
 import type { ExamSession, QuestionResponse } from "@/types/exam-runtime.types";
 import { isResponseCorrect } from "@/lib/grading";
 import { hasAnswer } from "@/lib/repository/answer-keys";
+import { MentorLogo } from "@/components/brand/mentor-logo";
 
 /** Ids of every question this student has answered correctly in any finished test (local data). */
 export function useSolvedIds(ready: boolean): Set<string> {
@@ -134,7 +135,7 @@ export function NextActionHero({ solved, accuracy, streak, pendingMistakes, weak
             ) : (
               <button type="button" onClick={main.onClick} className={MAIN_BTN}>{main.icon}{main.label}<ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" /></button>
             )}
-            <Link href="/ai-desk" className="pill-soft"><BrainCircuit className="w-4 h-4" /> Ask AI Mentor</Link>
+            <Link href="/ai-desk" className="pill-soft"><MentorLogo className="h-4 w-4" /> Ask AI Mentor</Link>
             <Link href="/mocks" className="pill-soft"><Trophy className="w-4 h-4" /> Mocks</Link>
           </div>
         </div>

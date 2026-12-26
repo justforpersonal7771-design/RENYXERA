@@ -5,9 +5,10 @@ import Link from "next/link";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { openLeaderboard } from "@/components/layout/leaderboard-panel";
-import { BrainCircuit, CalendarDays, ListTodo, Target, Trophy, Wrench, X, type LucideIcon } from "lucide-react";
+import { CalendarDays, ListTodo, Target, Trophy, Wrench, X, type LucideIcon } from "lucide-react";
 import { SocialDot } from "@/components/friends/social-dot";
 import { TOOLS_HOME } from "@/lib/seo/tools";
+import { MentorGlyph } from "@/components/brand/mentor-logo";
 
 export type MenuTile = { label: string; hint: string; tint: string; href: string; icon: LucideIcon; active: boolean; wide?: boolean };
 
@@ -26,7 +27,7 @@ export function MobileMenu({ open, onClose, rest }: { open: boolean; onClose: ()
   if (!mounted) return null;
   const ws = (what: string) => () => { onClose(); window.setTimeout(() => window.dispatchEvent(new CustomEvent("renyxera:ws", { detail: what })), 380); };
   const wsTiles = [
-    { k: "chat", label: "AI Mentor chat", hint: "Ask about any question or topic", icon: BrainCircuit, tint: "peri", href: "/ai-mentor/chat?new=1&from=bar" },
+    { k: "chat", label: "AI Mentor chat", hint: "Ask about any question or topic", icon: MentorGlyph, tint: "peri", href: "/ai-mentor/chat?new=1&from=bar" },
     { k: "planner", label: "Study planner", hint: "Today's blocks and your calendar", icon: CalendarDays, tint: "sky", onClick: ws("planner") },
     { k: "todo", label: "To-do list", hint: "Quick tasks beside your plan", icon: ListTodo, tint: "butter", onClick: ws("todo") },
     { k: "focus", label: "Focus target", hint: "Study only part of the syllabus", icon: Target, tint: "rose", onClick: ws("focus") },

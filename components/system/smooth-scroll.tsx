@@ -21,8 +21,9 @@ export function SmoothScroll() {
     const lenis = new Lenis({ wrapper, content: wrapper.firstElementChild as HTMLElement, lerp: 0.1, smoothWheel: true, allowNestedScroll: true, anchors: { offset: -16 } });
     // Fix (19 Nov): Lenis measures the page's first content element, which is replaced on every navigation, so it must be
     // rebuilt per page (with its frame loop running), or the mouse wheel stops after the first page change. Phones skip it.
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis; // ReviewSnap drives its page snaps through this instance
     let raf = requestAnimationFrame(function loop(t) { lenis.raf(t); raf = requestAnimationFrame(loop); });
-    return () => { cancelAnimationFrame(raf); lenis.destroy(); };
+    return () => { cancelAnimationFrame(raf); (window as unknown as { __lenis?: Lenis }).__lenis = undefined; lenis.destroy(); };
   }, [off, pathname]);
   // Every screen change starts at the top (tools, tabs, any link). One-screen pages (data-fill-height)
   // mark the scroll box so it doesn't scroll on desktop (set here instead of a costly CSS :has rule).

@@ -27,3 +27,6 @@ export function MentorLogo({ className = "h-6", mode = "still" }: { className?: 
     </span>
   );
 }
+
+/** The logo as an icon component, for lists that take a lucide-style `icon` (Ask the Mentor, AI Tutor, Teach me). */
+export function MentorGlyph({ className = "h-4 w-4" }: { className?: string }) { return <MentorLogo className={className} />; }

@@ -261,6 +261,7 @@ import { LessonTools, type InterviewDock } from "@/components/study/lesson-tools
 import { useLessonHighlights } from "@/components/study/lesson-highlights";
 import Link from "next/link";
 import { chapterTagKey, taggedQuestionIds } from "@/lib/study/pyq-tags";
+import { ReportIssueButton } from "@/components/ui/report-issue-button";
 
 type B<T extends Block["type"]> = Extract<Block, { type: T }>;
 const card = (tint: string, extra = "") => ({ className: `card-pastel p-5 sm:p-6 ${extra}`, "data-tint": tint });
@@ -711,12 +712,24 @@ function BookTopicView({ t, index, topics, href }: { t: Topic; index: number; to
           </Sect>
         )}
         {(links || practice) && <div className="mt-8 space-y-5">{links && <Links b={links} />}{practice && <Practice b={practice} />}</div>}
-        <nav aria-label="Topic navigation" className="mt-8 grid gap-3 sm:grid-cols-2">
-          {topics[index - 1] ? <button type="button" onClick={() => goTo(topics[index - 1].id)} className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-left hover:bg-[var(--surface-secondary)]"><span className="text-xs font-bold text-[var(--text-muted)]">Previous</span><span className="font-bold text-[var(--text-primary)]">{topics[index - 1].title}</span></button> : <span />}
-          {topics[index + 1] && <button type="button" onClick={() => goTo(topics[index + 1].id)} className="flex items-center justify-end gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-right hover:bg-[var(--surface-secondary)]"><span className="font-bold text-[var(--text-primary)]">{topics[index + 1].title}</span><span className="text-xs font-bold text-[var(--text-muted)]">Next</span></button>}
+        <StudyReport t={t} href={href} />
+      <nav aria-label="Topic navigation" className="mt-8 grid gap-3 sm:grid-cols-2">
+          {topics[index - 1] ? <button type="button" onClick={() => goTo(topics[index - 1].id)} className="flex min-w-0 flex-col gap-1 rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] p-4 text-left transition-colors hover:bg-[var(--surface-secondary)]"><span className="font-mono text-[11px] font-bold uppercase tracking-[.14em] text-[var(--text-muted)]">← Previous</span><span className="font-bold leading-snug text-[var(--text-primary)]">{topics[index - 1].title}</span></button> : <span />}
+          {topics[index + 1] && <button type="button" onClick={() => goTo(topics[index + 1].id)} className="flex min-w-0 flex-col gap-1 rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] p-4 text-right transition-colors hover:bg-[var(--surface-secondary)]"><span className="font-mono text-[11px] font-bold uppercase tracking-[.14em] text-[var(--text-muted)]">Next →</span><span className="font-bold leading-snug text-[var(--text-primary)]">{topics[index + 1].title}</span></button>}
         </nav>
       </div>
     </article>
+  );
+}
+
+/** End of every topic: one calm line to tell us about a mistake, tied to this chapter and topic. */
+function StudyReport({ t, href }: { t: Topic; href?: string }) {
+  const id = `study:${(href ?? "chapter").replace(/^\/study\//, "").replace(/[^A-Za-z0-9_.:-]+/g, ".")}.${t.id}`.replace(/[^A-Za-z0-9_.:-]/g, "-").slice(0, 80);
+  return (
+    <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t-2 border-[var(--text-primary)] pt-3 text-sm text-[var(--text-secondary)]">
+      <span className="min-w-0">Spotted a mistake in <b className="text-[var(--text-primary)]">{t.title}</b>?</span>
+      <ReportIssueButton questionId={id} study={{ context: `${href ?? ""} · ${t.title}` }} />
+    </div>
   );
 }
 
@@ -750,9 +763,10 @@ function TopicView({ t, index, topics, href }: { t: Topic; index: number; topics
       {(gate || recall) && <Sect t={t} k="gate" className="grid gap-5 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">{gate && <Gate b={gate} />}{recall && <Recall b={recall} meta={recallMeta} />}</Sect>}
       {qs.length > 0 && <Sect t={t} k="check"><h3 className="lesson-h flex items-center gap-2"><Check className="h-5 w-5" aria-hidden /> Check yourself</h3><ol className="mt-2 grid gap-4 @5xl:grid-cols-2">{qs.map((q, i) => <CheckQuestion key={q.id} q={q} n={i + 1} />)}</ol></Sect>}
       {(links || practice) && <Sect t={t} k="next" className="space-y-5">{links && <Links b={links} />}{practice && <Practice b={practice} />}</Sect>}
+      <StudyReport t={t} href={href} />
       <nav aria-label="Topic navigation" className="grid gap-3 sm:grid-cols-2">
-        {topics[index - 1] ? <button type="button" onClick={() => goTo(topics[index - 1].id)} className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-left hover:bg-[var(--surface-secondary)]"><ChevronLeft className="h-5 w-5 shrink-0" aria-hidden /><span className="min-w-0"><span className="block text-xs font-bold text-[var(--text-secondary)]">Previous topic</span><span className="block font-bold">{topics[index - 1].title}</span></span></button> : <span />}
-        {topics[index + 1] && <button type="button" onClick={() => goTo(topics[index + 1].id)} className="flex items-center justify-end gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-right hover:bg-[var(--surface-secondary)]"><span className="min-w-0"><span className="block text-xs font-bold text-[var(--text-secondary)]">Next topic</span><span className="block font-bold">{topics[index + 1].title}</span></span><ChevronRight className="h-5 w-5 shrink-0" aria-hidden /></button>}
+        {topics[index - 1] ? <button type="button" onClick={() => goTo(topics[index - 1].id)} className="flex items-center gap-3 rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] p-4 text-left hover:bg-[var(--surface-secondary)]"><ChevronLeft className="h-5 w-5 shrink-0" aria-hidden /><span className="min-w-0"><span className="block text-xs font-bold text-[var(--text-secondary)]">Previous topic</span><span className="block font-bold">{topics[index - 1].title}</span></span></button> : <span />}
+        {topics[index + 1] && <button type="button" onClick={() => goTo(topics[index + 1].id)} className="flex items-center justify-end gap-3 rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] p-4 text-right hover:bg-[var(--surface-secondary)]"><span className="min-w-0"><span className="block text-xs font-bold text-[var(--text-secondary)]">Next topic</span><span className="block font-bold">{topics[index + 1].title}</span></span><ChevronRight className="h-5 w-5 shrink-0" aria-hidden /></button>}
       </nav>
     </article>
   );
@@ -989,8 +1003,8 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref, href
       {!focus && !header && bareStudy && <header className="bare-bar"><BareLogo /><BareBack href={backHref} label={backLabel} /><div className="min-w-0 flex-1"><StudyTabs current={tab} home={backHref} /></div></header>}
       {!focus && !header && !bareStudy && <div className="flex min-w-0 items-end gap-2 lg:col-span-2"><Link href={backHref} aria-label="Back to all books" title="Back to all books" className="pill-ink mb-1 inline-flex !h-9 shrink-0 items-center gap-1.5 !px-2.5 sm:!h-10 sm:!px-4" style={{ ["--btn" as string]: "var(--st-accent)" }}><ArrowLeft className="h-4 w-4" aria-hidden /><span className="hidden sm:inline">{backLabel}</span></Link><div className="min-w-0 flex-1"><StudyTabs current={tab} home={backHref} /></div></div>}
       {/* phones: a sticky bar shows where you are; the outline opens as a bottom sheet */}
-      <div className={`sticky ${bareStudy ? "top-12" : "top-0"} z-30 -mx-1 flex items-center gap-2 rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] px-3 py-2 shadow-[0_8px_20px_-14px_rgba(0,0,0,.4)] lg:hidden`}>
-        <span className="min-w-0 flex-1"><span className="block text-[10px] font-extrabold uppercase tracking-[.14em] text-[var(--st-accent)]">{chapter.subject} · {chapter.title}</span><span className="block truncate text-sm font-bold text-[var(--text-primary)]">{(() => { const t = chapter.topics.find((x) => current.startsWith(`${x.id}--`)) ?? chapter.topics[0]; const sec = t ? sectionsOf(t).find((x) => secId(t, x.key) === current) : null; return sec ? sec.label : t?.title; })()}</span></span>
+      <div className={`sticky ${bareStudy ? "top-[3.25rem]" : "top-0"} z-30 -mx-1 flex items-center gap-2 rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] px-3 py-2 shadow-[0_8px_20px_-14px_rgba(0,0,0,.4)] lg:hidden`}>
+        <span className="min-w-0 flex-1"><span className="block truncate text-[10px] font-extrabold uppercase tracking-[.14em] text-[var(--st-accent)]">{chapter.subject} · {chapter.title}</span><span className="block truncate text-sm font-bold text-[var(--text-primary)]">{(() => { const t = chapter.topics.find((x) => current.startsWith(`${x.id}--`)) ?? chapter.topics[0]; const sec = t ? sectionsOf(t).find((x) => secId(t, x.key) === current) : null; return sec ? sec.label : t?.title; })()}</span></span>
         <button type="button" onClick={() => setSheet(true)} className="pill-ink !h-9 shrink-0 !px-3" style={{ ["--btn" as string]: "var(--st-accent)" }}>Contents</button>
       </div>
       {folded && (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { RollText } from "@/components/ui/roll-text";
+import { Showcase } from "./showcase";
 import { useAuthModalStore } from "@/store/use-auth-modal-store";
 import { BANK_SUMMARY } from "@/lib/branches";
 import { INSTAGRAM_URL, TELEGRAM_FOLDER, YOUTUBE_URL } from "@/lib/social";
@@ -291,8 +292,10 @@ export function Landing({ me }: { me?: LandingMe }) {
           </div>
         </section>
 
+        <Showcase />
+
         <section className="ld-stack">
-          <div className="eyebrow mono">(03) How a week goes</div>
+          <div className="eyebrow mono">(04) How a week goes</div>
           {WEEK.map((w) => (
             <div key={w.c} data-sc className={`ld-sc ${w.c}`}><div><span className="tag">{w.tag}</span><h3>{w.h}</h3></div><p>{w.p}</p></div>
           ))}

@@ -180,16 +180,6 @@
     to { --ang: 360deg; }
   }
 
-  /* Icons in the cluster re-draw their own strokes on hover, like a quick sketch. */
-  .nav-act:hover svg :is(path, line, circle, rect, polyline, polygon) {
-    stroke-dasharray: 64;
-    animation: icon-draw 0.7s ease-out;
-  }
-  @keyframes icon-draw {
-    from { stroke-dashoffset: 64; }
-    to { stroke-dashoffset: 0; }
-  }
-
   /* Avatar: gradient ring sweeping round, glossy sheen, synced dot with a ripple. */
   .avatar-fx .avatar-ring {
     position: absolute;
@@ -1564,14 +1554,7 @@ main :is(button, a):is([class*="bg-indigo-600"], [class*="bg-violet-600"], [clas
 .topbar-island { background: linear-gradient(90deg, var(--nav-sec, var(--tint-lilac)) 0%, color-mix(in srgb, var(--surface) 92%, var(--nav-sec, var(--tint-lilac))) 30%, color-mix(in srgb, var(--surface) 92%, var(--nav-sec, var(--tint-lilac))) 70%, var(--nav-sec, var(--tint-lilac)) 100%) !important; }
 /* Icon group: every icon has its own colour on hover; the leaderboard trophy is clearly visible. */
 .topbar-island .nav-act { transition: background .15s, color .15s; }
-.topbar-island .nav-act:nth-of-type(1):hover, .topbar-island [aria-label*="Search"]:hover { background: var(--tint-sky); color: var(--tint-sky-ink) !important; }
-.topbar-island [aria-label="Study Planner Quick Access"]:hover { background: var(--tint-peach); color: var(--tint-peach-ink) !important; }
-.topbar-island [aria-label="To-Do List Quick Access"]:hover { background: var(--tint-mint); color: var(--tint-mint-ink) !important; }
-.topbar-island [aria-label="Focus Target"]:hover { background: var(--tint-rose); color: var(--tint-rose-ink) !important; }
 .topbar-island [aria-label^="Leaderboard"] { color: var(--tint-butter-ink) !important; }
-.topbar-island [aria-label^="Leaderboard"]:hover { background: var(--tint-butter); }
-.topbar-island [aria-label="Tools"]:hover { background: var(--tint-peri); color: var(--tint-peri-ink) !important; }
-.topbar-island [aria-label="Toggle Theme"]:hover { background: var(--tint-lilac); color: var(--tint-lilac-ink) !important; }
 
 /* Folder tabs: padded section with a stitched frame; the active tab is stitched on three sides so the
    stitch runs continuously into the panel's stitch. Panels use the themed scrollbar. */
@@ -2839,8 +2822,11 @@ body:has([aria-modal="true"]) :is(.lesson-dock, .lesson-float) { opacity: 0 !imp
 
 /* Header icon hover, one Swiss rule for all: the button inverts to ink (paper in dark) and lifts on a hard forest shadow */
 @media (hover: hover) and (pointer: fine) {
-  .topbar-island .nav-act:not(.ai-nav-btn):hover, .topbar-island .focus-nav:hover { background: #0e1a14 !important; color: #f0eee3 !important; transform: translate(-1px, -1px); box-shadow: 2px 2px 0 #0f6b4a; }
-  .dark .topbar-island .nav-act:not(.ai-nav-btn):hover, .dark .topbar-island .focus-nav:hover { background: #f0eee3 !important; color: #0e1a14 !important; box-shadow: 2px 2px 0 #4af5bf; }
+  .topbar-island .nav-act:not(.ai-nav-btn):hover, .topbar-island .focus-nav:hover, .topbar-island .nav-text-btn:hover { background: #0e1a14 !important; color: #f0eee3 !important; transform: translate(-1px, -1px); box-shadow: 2px 2px 0 #0f6b4a; }
+  .dark .topbar-island .nav-act:not(.ai-nav-btn):hover, .dark .topbar-island .focus-nav:hover, .dark .topbar-island .nav-text-btn:hover { background: #f0eee3 !important; color: #0e1a14 !important; box-shadow: 2px 2px 0 #4af5bf; }
+  .topbar-island .ai-nav-btn:hover { background: transparent !important; transform: translate(-1px, -1px); }
+  .topbar-island .ai-nav-btn:hover svg { filter: drop-shadow(2px 2px 0 #0f6b4a); }
+  .dark .topbar-island .ai-nav-btn:hover svg { filter: drop-shadow(2px 2px 0 #4af5bf); }
 }
-.topbar-island .nav-act { transition: background .12s, color .12s, transform .14s cubic-bezier(0.23, 1, 0.32, 1), box-shadow .14s cubic-bezier(0.23, 1, 0.32, 1); }
-@media (prefers-reduced-motion: reduce) { .topbar-island .nav-act:hover { transform: none; } }
+.topbar-island :is(.nav-act, .nav-text-btn, .ai-nav-btn) { transition: background .12s, color .12s, transform .14s cubic-bezier(0.23, 1, 0.32, 1), box-shadow .14s cubic-bezier(0.23, 1, 0.32, 1); }
+@media (prefers-reduced-motion: reduce) { .topbar-island :is(.nav-act, .nav-text-btn, .ai-nav-btn):hover { transform: none; } }
