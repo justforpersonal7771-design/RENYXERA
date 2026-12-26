@@ -12,6 +12,7 @@ import { Check, Flame, Loader2, Lock, X } from "lucide-react";
 import { ForgeText } from "@/components/forge/forge-text";
 import { NatInput } from "@/components/exam/nat-input";
 import { getCurrentBranch } from "@/lib/branch/current";
+import { Loading } from "@/components/ui/states";
 
 export type ForgeItem = { id: string; subject: string; topic: string; difficulty: "E" | "M" | "H" | "X"; question_type: "MCQ" | "MSQ" | "NAT"; marks: number; question_text: string; options: { option_id: string; text: string }[] };
 type Key = { c: string[]; n: [number, number][] | null; s?: { steps?: string[]; shortcut?: string; trap?: string } };
@@ -39,7 +40,7 @@ export function useForgeChapter(key: { book: string; chapter: string } | null, e
 const plain = (t: string) => t.replace(/```[\s\S]*?```/g, " code ").replace(/\\\(|\\\)|\\\[|\\\]|\$\$/g, "").replace(/\\[a-zA-Z]+/g, " ").replace(/[{}^_]/g, "").replace(/\s+/g, " ").trim();
 
 export function ForgeSection({ data, onOpen }: { data: ReturnType<typeof useForgeChapter>; onOpen: (q: ForgeItem) => void }) {
-  if (!data) return <p className="p-2 text-sm text-[var(--text-secondary)]">Loading Forge questions…</p>;
+  if (!data) return <Loading label="Loading Forge questions" rows={3} className="p-2" />;
   if (!data.signedIn) return <p className="p-2 text-sm text-[var(--text-secondary)]">Sign in to see the Forge questions for this chapter.</p>;
   if (!data.items.length && !data.locked) return null;
   return (

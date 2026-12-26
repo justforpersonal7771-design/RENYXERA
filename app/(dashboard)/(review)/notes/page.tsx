@@ -13,6 +13,7 @@ import { studyHrefFor, tutorHref } from "@/lib/desk/links";
 import { useStudyStore } from "@/store/use-study-store";
 import { QuestionRepository } from "@/lib/repository/question-repository";
 import { useDataStore } from "@/store/use-data-store";
+import { Loading } from "@/components/ui/states";
 
 /** One row of the notebook. `live` notes are stored in the desk collection; the others are read from where they were written (a test review, a bookmark, a Study lesson) and edited there. */
 type Row = { key: string; source: NoteSource; title: string; body: string; quote?: string; subject?: string; topic?: string; tags: string[]; pinned: boolean; revise: boolean; at: string; href: string; hrefLabel: string; note?: Note; edit?: (text: string) => Promise<void> | void; refId?: string };
@@ -114,7 +115,7 @@ export default function NotesPage() {
           <button type="button" onClick={() => setEditor({ source: "mine" })} className="btn-main !h-10 !px-4 text-sm"><Plus className="h-4 w-4" /> New note</button>
         </div>
         <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto pb-6 pr-1">
-          {!loadedNotes && rows.length === 0 ? <p className="p-6 text-sm text-[var(--text-secondary)]">Loading your notes…</p>
+          {!loadedNotes && rows.length === 0 ? <Loading label="Loading your notes" rows={3} className="p-6" />
             : shown.length === 0 ? (
               <div className="mx-auto mt-10 max-w-md rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-8 text-center">
                 <NotebookPen className="mx-auto h-8 w-8 text-[var(--text-secondary)]" aria-hidden />

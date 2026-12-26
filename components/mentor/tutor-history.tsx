@@ -6,6 +6,7 @@ import { ArrowRight, History as HistoryIcon, Trash2 } from "lucide-react";
 import { MentorLogo } from "@/components/brand/mentor-logo";
 import { ConversationMemory } from "@/lib/ai/memory/ConversationMemory";
 import { istDateStr } from "@/lib/time/ist";
+import { Loading } from "@/components/ui/states";
 
 export type Row = Awaited<ReturnType<typeof ConversationMemory.listConversations>>[number];
 
@@ -74,7 +75,7 @@ export function TutorHistoryMenu({ iconOnly = false }: { iconOnly?: boolean }) {
       {open && (
         <div role="dialog" aria-label="Tutor history" style={{ "--pop-top": `${popTop}px` } as React.CSSProperties} className={`sm:absolute max-sm:fixed max-sm:inset-x-4 max-sm:top-[var(--pop-top)] ${leftSide ? "sm:left-0" : "sm:right-0"} sm:top-full sm:mt-2 z-[60] sm:w-[22rem] border-2 border-[var(--text-primary)] bg-[var(--surface)] shadow-[5px_5px_0_var(--text-primary)]`}>
           <p className="border-b-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-3 py-2 text-[11px] font-extrabold uppercase tracking-[.1em] text-[var(--text-primary)]">Your Tutor chats</p>
-          {rows === null ? <p className="px-3 py-4 text-sm text-[var(--text-secondary)]">Loading…</p>
+          {rows === null ? <Loading label="Loading" className="px-3 py-4" />
             : rows.length === 0 ? <p className="px-3 py-4 text-sm text-[var(--text-secondary)]">Nothing yet. Questions you go through with the Tutor will be listed here.</p>
             : <ul className="max-h-[60vh] overflow-y-auto">{rows.map((r) => (
               <li key={r.questionId} className="group flex items-center gap-1 border-b border-[color-mix(in_srgb,var(--text-primary)_22%,transparent)] last:border-b-0 hover:bg-[var(--surface-secondary)]">

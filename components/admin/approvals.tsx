@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { BTN_MAIN, BTN_SOFT, FIELD, LABEL, Panel, type Me } from "@/components/admin/ui";
 import { useSend } from "@/components/admin/use-send";
 import { actionLine, when } from "@/components/admin/format";
+import { Loading } from "@/components/ui/states";
 
 type Req = { id: number; at: string; expiresAt: string; action: string; reason: string; status: string; note: string | null; decidedAt: string | null; by: string | null; decidedBy: string | null; subject: string | null; canDecide: boolean; detail: Record<string, unknown> };
 const STATUS: Record<string, string> = { pending: "Waiting", approved: "Approved", rejected: "Rejected", expired: "Expired", failed: "Not done" };
@@ -35,7 +36,7 @@ export function Approvals({ me, goSecurity }: { me: Me; goSecurity: () => void }
   );
 
   if (failed) return <p className="text-[13px] text-[var(--text-secondary)]">Could not load the requests.</p>;
-  if (!rows) return <p className="text-[13px] text-[var(--text-secondary)]">Loading.</p>;
+  if (!rows) return <Loading label="Loading requests" rows={3} />;
   return (
     <div className="space-y-4">
       {notice}

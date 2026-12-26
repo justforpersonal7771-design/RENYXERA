@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { IDBManager } from "@/lib/repository/storage/idb-manager";
 import { Segmented } from "@/components/ui/folder-tabs";
 import { Attempt, KIND_LABEL, TestKind, summarizeSession } from "@/features/test-centre/model";
+import { Loading } from "@/components/ui/states";
 
 type Filter = "all" | TestKind;
 
@@ -58,7 +59,7 @@ export default function HistoryPage() {
       </dl>
 
       <section aria-label="Attempts">
-        {attempts === null ? <p className="text-sm text-[var(--text-secondary)]">Loading your attempts...</p>
+        {attempts === null ? <Loading label="Loading your attempts" rows={3} />
           : shown.length === 0 ? (
             <div className="border border-dashed border-[var(--border-strong)] py-10 text-center">
               <p className="font-bold text-[var(--text-primary)]">{filter === "all" ? "No submitted tests yet." : "Nothing here yet."}</p>

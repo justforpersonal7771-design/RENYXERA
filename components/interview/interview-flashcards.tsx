@@ -7,10 +7,11 @@
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Check, ChevronLeft, ChevronRight, Eye, Keyboard, Loader2, RotateCcw, Shuffle, Trophy } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Eye, Keyboard, RotateCcw, Shuffle, Trophy } from "lucide-react";
 import { CustomDropdown } from "@/components/ui/custom-dropdown";
 import { Segmented } from "@/components/ui/folder-tabs";
 import { IvMarkdown } from "@/components/interview/iv-markdown";
+import { Loading } from "@/components/ui/states";
 
 type Card = { id: string; book: string; bookTitle: string; type: "Term" | "Question" | "Check"; ch: string; star: boolean; front: string; back: string; more: string };
 
@@ -102,7 +103,7 @@ export function InterviewFlashcards() {
   );
 
   if (failed) return <div className="card-pastel p-8 text-center" data-tint="rose"><p className="font-bold text-[var(--text-primary)]">The interview cards could not load</p><p className="mt-1 text-sm text-[var(--text-secondary)]">Check your connection and reload the page.</p></div>;
-  if (!cards) return <div className="flex items-center justify-center gap-2 p-10 text-[var(--text-secondary)]" role="status"><Loader2 className="h-5 w-5 animate-spin" /> Loading cards</div>;
+  if (!cards) return <Loading label="Loading cards" rows={3} className="p-10" />;
 
   if (!deck.length) return (
     <div className="space-y-4">{filters}

@@ -8,6 +8,7 @@ import { useToastStore } from "@/store/use-toast-store";
 import { formatPrice } from "@/lib/billing/plans";
 import { serverNow } from "@/lib/time/server-time";
 import { openUpgrade } from "@/store/use-upgrade-modal-store";
+import { Loading } from "@/components/ui/states";
 
 export type PaymentRow = {
   id: number; receiptNo: string; plan: string; planId: string; status: "created" | "paid" | "failed"; mode: string;
@@ -72,7 +73,7 @@ export function BillingHistoryCard() {
           {paid.length > 0 && <p className="text-xs text-[var(--text-muted)]">{paid.length} paid · {formatPrice(total)} in total</p>}
         </div>
         {error && <p className="mt-3 text-sm text-rose-500">{error} <button type="button" onClick={() => void reload()} className="ml-1 min-h-11 cursor-pointer font-bold underline">Try again</button></p>}
-        {!data && !error && <p className="mt-3 flex items-center gap-2 text-sm text-[var(--text-muted)]"><Loader2 className="h-4 w-4 animate-spin" /> Loading…</p>}
+        {!data && !error && <Loading label="Loading" className="mt-3" />}
         {data && data.payments.length === 0 && <p className="mt-3 text-sm text-[var(--text-secondary)]">No payments yet. When you buy a plan, its receipt appears here.</p>}
         <ul className="mt-3 divide-y divide-[var(--border-subtle)]">
           {data?.payments.map((p) => {

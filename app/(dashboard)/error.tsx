@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, RefreshCw } from "lucide-react";
+import { RefreshCw } from "lucide-react";
+import { PageLoading, PageState, STATE_MAIN, STATE_SOFT } from "@/components/ui/states";
 import { isStaleDeployError, reloadForNewVersion } from "@/lib/stale-deploy";
 import { reportError } from "@/lib/monitoring";
 
@@ -24,30 +25,14 @@ export default function DashboardError({
     if (reloadForNewVersion()) setReloading(true);
   }, [error, stale]);
 
-  if (reloading) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] gap-3 text-center">
-        <Loader2 className="w-6 h-6 animate-spin text-[#0f6b4a]" />
-        <p className="text-sm font-semibold text-[var(--text-primary)]">{stale ? "Updating to the latest version…" : "Loading the page again…"}</p>
-      </div>
-    );
-  }
+  if (reloading) return <PageLoading title={stale ? "Updating." : "One moment."} line={stale ? "Loading the latest version." : "Loading the page again."} />;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[50vh] gap-3 px-4 text-center">
-      <h2 className="text-xl font-bold text-[var(--text-primary)]">{stale ? "A new version is available" : "This page did not load"}</h2>
-      <p className="text-sm text-[var(--text-secondary)] max-w-md">
-        {stale ? "Reload to continue: your data is saved on this device." : "This page hit an unexpected problem. Your data is safe; try again or reload the page."}
-      </p>
-      {!stale && <p className="font-mono text-[11px] text-[var(--text-muted)] max-w-md break-words">{(error.digest || error.message || error.name).slice(0, 160)}</p>}
-      <div className="flex gap-2">
-        {!stale && (
-          <button onClick={() => reset()} className="px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm font-semibold text-[var(--text-primary)] cursor-pointer">Try again</button>
-        )}
-        <button data-no-wipe onClick={() => window.location.reload()} className="inline-flex items-center gap-1.5 px-4 py-2 border border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--background)] text-sm font-semibold cursor-pointer">
-          <RefreshCw className="w-4 h-4" /> Reload
-        </button>
-      </div>
-    </div>
+    <PageState mark="!" kicker={stale ? "New version" : "Something broke"} title={stale ? "Time to" : "Did not"} accent={stale ? "reload." : "load."}
+      line={stale ? "Reload to continue. Your data is saved on this device." : "This page hit an unexpected problem. Your data is safe. Try again, or reload the page."}
+      detail={stale ? undefined : (error.digest || error.message || error.name).slice(0, 160)}>
+      <button data-no-wipe onClick={() => window.location.reload()} className={STATE_MAIN}><RefreshCw className="h-4 w-4" /> Reload</button>
+      {!stale && <button data-no-wipe onClick={() => reset()} className={STATE_SOFT}>Try again</button>}
+    </PageState>
   );
 }

@@ -6,6 +6,7 @@ import { confirmDialog } from "@/components/ui/confirm-dialog";
 import { ROLES, type Role } from "@/lib/admin/roles";
 import { istDateStr } from "@/lib/time/ist";
 import { BTN_MAIN, BTN_SOFT, CodeForm, FIELD, LABEL, Note, Panel, type Me } from "@/components/admin/ui";
+import { Loading } from "@/components/ui/states";
 
 type Person = { id: string; role: Role; name: string; username: string | null; email: string | null; lastSignIn: string | null; addedAt: string; editable: boolean };
 type Change = { method: "POST" | "PATCH" | "DELETE"; body: Record<string, unknown> };
@@ -27,10 +28,80 @@ function RolePicker({ roles, value, onChange, name }: { roles: Role[]; value: Ro
   );
 }
 
+type Candidate = { id: string; email: string | null; name: string | null; username: string | null };
+const who = (c: Candidate) => c.name || (c.username ? `@${c.username}` : c.email) || "No name yet";
+
+/** Search accounts by name, username or email and choose one. */
+function PersonPicker({ value, onChange }: { value: Candidate | null; onChange: (c: Candidate | null) => void }) {
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const [got, setGot] = useState<{ q: string; people: Candidate[]; more: number } | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    let alive = true;
+    const t = setTimeout(() => {
+      fetch(`/api/admin/staff?find=${encodeURIComponent(q)}`, { cache: "no-store" })
+        .then(async (r) => { const j = r.ok ? await r.json() : { people: [], more: 0 }; if (alive) { setGot({ q, people: j.people, more: j.more }); setActive(0); } })
+        .catch(() => { if (alive) setGot({ q, people: [], more: 0 }); });
+    }, 250);
+    return () => { alive = false; clearTimeout(t); };
+  }, [q, open]);
+
+  const people = got?.people ?? [];
+  const pick = (c: Candidate) => { onChange(c); setOpen(false); setQ(""); };
+
+  if (value) return (
+    <div>
+      <span className={LABEL}>Person</span>
+      <div className="mt-1 flex items-center gap-3 border-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-3 py-2">
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[13px] font-extrabold text-[var(--text-primary)]">{who(value)}{value.username && value.name && <span className="ml-2 font-mono text-[11px] font-bold text-[var(--text-secondary)]">@{value.username}</span>}</span>
+          <span className="block truncate text-[12px] text-[var(--text-secondary)]">{value.email ?? "No email"}</span>
+        </span>
+        <button type="button" data-no-wipe onClick={() => { onChange(null); setOpen(true); }} className={`${BTN_SOFT} !h-8 !px-3`}>Change</button>
+      </div>
+    </div>
+  );
+  return (
+    <div onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+      <label className="block">
+        <span className={LABEL}>Person</span>
+        <input role="combobox" aria-expanded={open} aria-controls="staff-people" aria-autocomplete="list" autoComplete="off" autoFocus={open} className={`${FIELD} mt-1`}
+          placeholder="Search by name, username or email" value={q} onFocus={() => setOpen(true)} onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, people.length - 1)); }
+            else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+            else if (e.key === "Enter") { e.preventDefault(); if (open && people[active]) pick(people[active]); }
+            else if (e.key === "Escape") setOpen(false);
+          }} />
+      </label>
+      {open && (
+        <ul id="staff-people" role="listbox" className="max-h-72 overflow-y-auto border-2 border-t-0 border-[var(--text-primary)] bg-[var(--surface)]">
+          {!got || got.q !== q ? <li className="p-3"><Loading label="Searching" /></li>
+            : !people.length ? <li className="p-3 text-[13px] text-[var(--text-secondary)]">No account matches.</li>
+              : people.map((c, i) => (
+                <li key={c.id} role="option" aria-selected={i === active}>
+                  <button type="button" data-no-wipe tabIndex={-1} onMouseEnter={() => setActive(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(c)}
+                    className={`block w-full cursor-pointer border-b border-[var(--border)] px-3 py-2 text-left ${i === active ? "bg-[var(--surface-secondary)] shadow-[inset_5px_0_0_#0f6b4a]" : ""}`}>
+                    <span className="block truncate text-[13px] font-extrabold text-[var(--text-primary)]">{who(c)}{c.username && c.name && <span className="ml-2 font-mono text-[11px] font-bold text-[var(--text-secondary)]">@{c.username}</span>}</span>
+                    <span className="block truncate text-[12px] text-[var(--text-secondary)]">{c.email ?? "No email"}</span>
+                  </button>
+                </li>
+              ))}
+          {!!got?.more && got.q === q && <li className={`px-3 py-2 ${LABEL}`}>{got.more} more. Type to narrow the list.</li>}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function Staff({ me, goSecurity }: { me: Me; goSecurity: () => void }) {
   const [people, setPeople] = useState<Person[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [email, setEmail] = useState("");
+  const [person, setPerson] = useState<Candidate | null>(null);
   const [role, setRole] = useState<Role | "">("");
   const [reason, setReason] = useState("");
   const [editing, setEditing] = useState<{ id: string; role: Role; reason: string } | null>(null);
@@ -51,7 +122,7 @@ export function Staff({ me, goSecurity }: { me: Me; goSecurity: () => void }) {
     const res = await fetch("/api/admin/staff", { method: change.method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(change.body) });
     const out = await res.json().catch(() => ({}));
     setBusy(false);
-    if (res.ok) { setPending(null); setEditing(null); setEmail(""); setRole(""); setReason(""); void load(); return; }
+    if (res.ok) { setPending(null); setEditing(null); setEmail(""); setPerson(null); setRole(""); setReason(""); void load(); return; }
     if (out.need === "code") {
       const factor = (await createClient().auth.mfa.listFactors()).data?.totp?.[0];
       if (factor) setPending({ change, factorId: factor.id });
@@ -68,7 +139,7 @@ export function Staff({ me, goSecurity }: { me: Me; goSecurity: () => void }) {
       {pending && <Panel title="Confirm it is you"><CodeForm factorId={pending.factorId} onCancel={() => setPending(null)} onDone={() => { const c = pending.change; setPending(null); void send(c); }} /></Panel>}
 
       <Panel title={`Staff${people ? ` · ${people.length}` : ""}`}>
-        {!people ? <p className="text-[13px] text-[var(--text-secondary)]">Loading.</p> : (
+        {!people ? <Loading label="Loading staff" rows={3} /> : (
           <ul className="divide-y divide-[var(--border)]">
             {people.map((p) => (
               <li key={p.id} className="py-3 first:pt-0 last:pb-0">
@@ -99,13 +170,18 @@ export function Staff({ me, goSecurity }: { me: Me; goSecurity: () => void }) {
 
       {canAdd && (
         <Panel title="Add a person">
-          <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (email && role && reason.trim().length >= 5) void send({ method: "POST", body: { email, role, reason } }); }}>
+          <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if ((person || email) && role && reason.trim().length >= 5) void send({ method: "POST", body: person ? { userId: person.id, role, reason } : { email, role, reason } }); }}>
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="block"><span className={LABEL}>Their account email</span><input type="email" autoComplete="off" className={`${FIELD} mt-1`} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+              <div className="space-y-3">
+                <PersonPicker value={person} onChange={(c) => { setPerson(c); if (c) setEmail(""); }} />
+                {me.role === "owner" && !person && (
+                  <label className="block"><span className={LABEL}>Or type their email (Owner only)</span><input type="email" autoComplete="off" className={`${FIELD} mt-1`} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+                )}
+              </div>
               <label className="block"><span className={LABEL}>Reason (kept in the log)</span><input className={`${FIELD} mt-1`} maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
             </div>
             <RolePicker name="role-new" roles={me.assignable as Role[]} value={role} onChange={setRole} />
-            <button type="submit" data-no-wipe disabled={busy || !email || !role || reason.trim().length < 5} className={BTN_MAIN}>Add to staff</button>
+            <button type="submit" data-no-wipe disabled={busy || !(person || email) || !role || reason.trim().length < 5} className={BTN_MAIN}>Add to staff</button>
           </form>
         </Panel>
       )}

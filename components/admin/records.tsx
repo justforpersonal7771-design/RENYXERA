@@ -7,6 +7,7 @@ import { ROLES, isRole } from "@/lib/admin/roles";
 import { istDateStr } from "@/lib/time/ist";
 import { actionLine, when } from "@/components/admin/format";
 import { BTN_MAIN, CodeForm, LABEL, Note, Panel } from "@/components/admin/ui";
+import { Loading } from "@/components/ui/states";
 
 type Entry = { id: number; at: string; actor: string | null; actor_role: string; action: string; target: string | null; detail: Record<string, unknown> & { role?: string; from?: string; to?: string | null; action?: string; question?: string }; reason: string | null };
 
@@ -33,7 +34,7 @@ export function Audit({ legacy }: { legacy: boolean }) {
       {legacy && <Note>The log starts once <b>0075_admin_roles.sql</b> has been run.</Note>}
       <Panel title="Audit log · newest first">
         {failed ? <p className="text-[13px] text-[var(--text-secondary)]">Could not load the log.</p>
-          : !rows ? <p className="text-[13px] text-[var(--text-secondary)]">Loading.</p>
+          : !rows ? <Loading rows={3} />
           : !rows.length ? <p className="text-[13px] text-[var(--text-secondary)]">Nothing has been changed from this console yet.</p>
           : <ul className="divide-y divide-[var(--border)]">
               {rows.map((e) => (
@@ -78,7 +79,7 @@ export function Security({ required }: { required: boolean }) {
       {required && factorId === null && !setup && <Note>Your role needs two-factor before it can change anything.</Note>}
       {error && <p role="alert" className="text-[13px] font-semibold text-rose-700 dark:text-rose-300">{error}</p>}
       <Panel title="Two-factor (authenticator app)">
-        {factorId === undefined ? <p className="text-[13px] text-[var(--text-secondary)]">Loading.</p>
+        {factorId === undefined ? <Loading rows={3} />
           : factorId ? (
             <div className="space-y-3">
               <p className="text-[13px] text-[var(--text-primary)]">Two-factor is <b>on</b> for this account.</p>

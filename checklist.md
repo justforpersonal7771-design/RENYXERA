@@ -918,5 +918,9 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Admin phase 3: report queue, answer key corrections, Forge retire/restore, Study status
 - [ ] Owner: try one key fix or report action on /admin after two-factor
 - [x] Admin phase 4: insights and analytics (live queries, no nightly job; needs `0077_admin_insights.sql`)
-- [ ] Owner: run `0077_admin_insights.sql` in the Supabase SQL editor, then open /admin → Insights
+- [x] Owner ran `0077_admin_insights.sql` (26 Dec); five views checked against the real database
+- [x] Owner set up two-factor on the owner account (26 Dec)
+- [x] Loading, not-found and error screens redesigned; staff picker from accounts; dependency fixes
+- [ ] Owner: run `0078_hide_test_activity.sql` to take old test runs out of the numbers
+- [ ] Dependency findings that need major upgrades (tar, terser via OpenNext)
 - [ ] Admin phase 5: money (orders, coupons, failed payments, plan expiries)

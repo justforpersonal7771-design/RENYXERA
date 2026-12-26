@@ -7,6 +7,7 @@ import { reportTarget } from "@/lib/admin/content";
 import { BTN_MAIN, BTN_SOFT, FIELD, LABEL, Note, Panel, type Me } from "@/components/admin/ui";
 import { useSend } from "@/components/admin/use-send";
 import { when } from "@/components/admin/format";
+import { Loading } from "@/components/ui/states";
 
 export type Report = { id: string; status: string; since: string; notes: { at: string; reason: string; details: string | null; member: boolean }[] };
 const REASON: Record<string, string> = { wrong_answer: "Answer or fact looks wrong", solution: "Solution is wrong or unclear", figure: "Figure or table is broken", typo: "Typo or formatting", other: "Something else" };
@@ -37,7 +38,7 @@ export function Reports({ me, goSecurity, openQuestion }: { me: Me; goSecurity: 
         aside={<button type="button" onClick={() => { setRows(null); setClosed(!closed); }} className={BTN_SOFT}>{closed ? "Show waiting" : "Show closed"}</button>}
       >
         {failed ? <p className="text-[13px] text-[var(--text-secondary)]">Could not load the reports.</p>
-          : !rows ? <p className="text-[13px] text-[var(--text-secondary)]">Loading.</p>
+          : !rows ? <Loading label="Loading reports" rows={3} />
           : !rows.length ? <p className="text-[13px] text-[var(--text-secondary)]">{closed ? "No report has been closed yet." : "No report is waiting."}</p>
           : <ul className="divide-y divide-[var(--border)]">
               {rows.map((r) => {

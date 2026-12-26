@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { BTN_MAIN, BTN_SOFT, FIELD, LABEL, Note, Panel } from "@/components/admin/ui";
+import { Loading } from "@/components/ui/states";
 
 type Overview = {
   visitors: number; tested: number; users_total: number; users_new: number; paid_orders: number; revenue_paise: number;
@@ -56,7 +57,7 @@ export function Insights({ view }: { view: "home" | "funnel" }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2"><Range days={days} set={setDays} />{got && <span className={LABEL}>{asOf(got.at)}</span>}</div>
-      {!got ? <p className="text-[13px] text-[var(--text-secondary)]">Loading.</p> : !data ? <Note>Could not load the numbers. It tries again every minute.</Note> : (
+      {!got ? <Loading label="Counting" rows={4} /> : !data ? <Note>Could not load the numbers. It tries again every minute.</Note> : (
         <>
           {data.errors.length > 0 && <Note>Some data could not load: {data.errors.join("; ")}</Note>}
           {view === "home" && o && (

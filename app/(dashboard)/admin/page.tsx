@@ -2,9 +2,10 @@
 
 /**
  * The admin console (docs/roadmap/R31-ADMIN-REBUILD-PLAN.md, phases 1 to 4). A rail of sections, only those the role may open.
- * The server checks every request again; anyone who is not staff sees "Page not found".
+ * The server checks every request again; anyone who is not staff sees the app's "not found" screen.
  */
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { BarChart3, BookOpen, Filter, Flag, Home, Link2, Inbox, ScrollText, ShieldCheck, UserSearch, Users, type LucideIcon } from "lucide-react";
 import { ROLES, isRole, needsSecondFactor } from "@/lib/admin/roles";
 import { LABEL, Note, type Me } from "@/components/admin/ui";
@@ -16,6 +17,7 @@ import { Reports } from "@/components/admin/reports";
 import { Content } from "@/components/admin/content";
 import { Audit, Security } from "@/components/admin/records";
 import { Analytics } from "@/components/admin/analytics";
+import { PageLoading, PageState, STATE_MAIN } from "@/components/ui/states";
 
 type Id = "home" | "insights" | "reports" | "content" | "learners" | "approvals" | "funnel" | "links" | "staff" | "audit" | "security";
 const SECTIONS: { id: Id; label: string; icon: LucideIcon; needs: string | null }[] = [
@@ -34,17 +36,31 @@ const SECTIONS: { id: Id; label: string; icon: LucideIcon; needs: string | null 
 
 export default function AdminPage() {
   const [me, setMe] = useState<Me | null | undefined>(undefined);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [picked, setPicked] = useState<Id | null>(null);
   const [question, setQuestion] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/admin/me", { cache: "no-store" }).then(async (r) => setMe(r.ok ? await r.json() : null)).catch(() => setMe(null));
+    // Only a 404 means "not staff". A server error or a dropped connection must not look like a missing page.
+    fetch("/api/admin/me", { cache: "no-store" })
+      .then(async (r) => { if (r.ok) setMe(await r.json()); else if (r.status === 404) setMe(null); else setFailed(true); })
+      .catch(() => setFailed(true));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the address bar names the section
     setPicked((window.location.hash.slice(1) as Id) || null);
-  }, []);
+  }, [attempt]);
 
-  if (me === undefined) return <p className="p-8 text-[13px] text-[var(--text-secondary)]">Loading.</p>;
-  if (!me) return <p className="p-8 text-[13px] text-[var(--text-secondary)]">Page not found.</p>;
+  if (failed) return (
+    <PageState mark="!" kicker="Could not open" title="No answer" accent="yet." line="The server did not reply. Check your connection and try again.">
+      <button type="button" data-no-wipe className={STATE_MAIN} onClick={() => { setFailed(false); setAttempt((n) => n + 1); }}>Try again</button>
+    </PageState>
+  );
+  if (me === undefined) return <PageLoading title="Admin" line="Checking your access." />;
+  if (!me) return (
+    <PageState mark="404" kicker="Error 404" title="Not" accent="here." line="This page does not exist, or it moved. Your progress is safe.">
+      <Link href="/" className={STATE_MAIN}>Go home</Link>
+    </PageState>
+  );
 
   const open = SECTIONS.filter((s) => !s.needs || me.permissions.includes(s.needs));
   const current = open.find((s) => s.id === picked)?.id ?? open[0].id;

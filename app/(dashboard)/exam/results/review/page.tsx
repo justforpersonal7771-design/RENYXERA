@@ -26,6 +26,7 @@ import { AnswersPendingBanner } from "@/components/exam/answers-pending-banner";
 import { useMockResultsGate, MockResultsLocked } from "@/components/exam/mock-results-gate";
 import { LogoMarkFx } from "@/components/brand/wordmark";
 import { MentorLogo } from "@/components/brand/mentor-logo";
+import { PageLoading, PageState } from "@/components/ui/states";
 /** Question grid header: where this question sits (topic first) and how the whole test went (one bar, three counts). Desktop panel and phone sheet. */
 function QuestionSummary({ info, status, summary }: {
   info?: { section?: string; subject?: string; topic?: string }; status: "Correct" | "Wrong" | "Skipped" | "Pending";
@@ -133,11 +134,9 @@ export default function ReviewPage() {
     </div>
   );
   if (loading || (session && !repoReady)) return (
-    <div className="flex h-dvh w-full items-center justify-center bg-[var(--background)]">
-      <div className="font-bold tracking-normal animate-pulse text-[#0f6b4a] dark:text-[#4af5bf]">Loading Review Engine...</div>
-    </div>
+    <PageLoading title="Opening your review." />
   );
-  if (!session) return <div className="p-8 text-center text-rose-500 font-bold bg-[var(--background)] h-dvh">Result not found.</div>;
+  if (!session) return <PageState mark="?" kicker="Result" title="Not" accent="found." line="This result is not saved on this device. Your test history lists every attempt." />;
 
   const draftQuestions = session.draftConfig.questions;
   const currentQRef = draftQuestions[currentIndex] || draftQuestions[0];

@@ -20,6 +20,7 @@ const StudyLoopCard = dynamic(() => import("@/components/study/study-loop").then
 const PlanUpsellCard = dynamic(() => import("@/components/ui/premium-card").then((m) => m.PlanUpsellCard), { ssr: false, loading: () => <div className="min-h-[220px]" aria-hidden /> });
 const StudyBuyCard = dynamic(() => import("@/components/ui/premium-card").then((m) => m.StudyBuyCard), { ssr: false, loading: () => <div className="min-h-[220px]" aria-hidden /> });
 import { useAnalyticsStore } from "@/store/use-analytics-store";
+import { Loading } from "@/components/ui/states";
 
 export default function TestCentrePage() {
   const { mistakes, loadStudyData } = useStudyStore();
@@ -93,7 +94,7 @@ export default function TestCentrePage() {
         <div className="min-w-0">
         <EdEyebrow a="(01) Recent attempts" b={<Link href="/test-centre/history">See all →</Link>} />
         <div className="ed-pad">
-          {attempts == null ? <p className="ed-sub">Loading your attempts…</p> : attempts.length === 0 ? <p className="ed-sub">No attempts yet. Build your first test to see it here.</p> : (
+          {attempts == null ? <Loading label="Loading your attempts" rows={3} /> : attempts.length === 0 ? <p className="ed-sub">No attempts yet. Build your first test to see it here.</p> : (
             <table className="ed-table"><tbody>
               {attempts.slice(0, 6).map((at) => (
                 <tr key={at.id}><td><Link href="/test-centre/history">{KIND_LABEL[at.kind]} · {at.answered}/{at.total} answered</Link></td><td>{when(at.startedAt)}</td><td>{at.marks != null && at.maxMarks ? `${at.marks} / ${at.maxMarks}` : "-"}</td></tr>

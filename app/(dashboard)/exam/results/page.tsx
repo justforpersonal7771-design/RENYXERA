@@ -31,6 +31,7 @@ import { challengeUrl } from "@/lib/growth/challenge";
 import { useAuthStore } from "@/store/use-auth-store";
 import { useToastStore } from "@/store/use-toast-store";
 import { track } from "@/lib/growth/track";
+import { PageLoading, PageState } from "@/components/ui/states";
 /** Animated count-up for a numeric value, e.g. marks or accuracy percentage. */
 function CountUp({ value, decimals = 0 }: { value: number; decimals?: number }) {
   const motionValue = useMotionValue(0);
@@ -239,13 +240,11 @@ export default function ResultSummaryPage() {
     </div>
   );
   if (loading || (session && !repoReady)) return (
-    <div className="flex h-dvh w-full items-center justify-center bg-[var(--background)]">
-       <div className="font-bold tracking-normal animate-pulse text-[#0f6b4a] dark:text-[#4af5bf]">Loading Result Summary...</div>
-    </div>
+    <PageLoading title="Marking your paper." />
   );
   
   if (session && (gate.locked || gate.delayed)) return <MockResultsLocked resultsAt={gate.resultsAt} now={gate.now} mockId={gate.mockId} delayed={gate.delayed} />;
-  if (!session || !statsCalculations) return <div className="p-8 text-center text-rose-500 font-bold bg-[var(--background)] h-dvh">Result not found.</div>;
+  if (!session || !statsCalculations) return <PageState mark="?" kicker="Result" title="Not" accent="found." line="This result is not saved on this device. Your test history lists every attempt." />;
 
   const {
     marks,

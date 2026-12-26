@@ -50,7 +50,7 @@ try {
   await asGuest();
   if (!/exam\/session/.test(p.url())) { const d = p.getByRole("button", { name: /deploy session/i }); if (await d.count()) await d.first().click(); }
   await p.waitForURL(/exam\/session/, { timeout: 60_000 });
-  await p.waitForFunction(() => !document.body.innerText.includes("Loading Exam Engine"), null, { timeout: 60_000 });
+  await p.waitForFunction(() => !document.body.innerText.includes("Setting your paper"), null, { timeout: 60_000 });
   if (process.env.SHOTS) { await p.waitForTimeout(2500); await p.screenshot({ path: `${process.env.SHOTS}/exam-timer.png`, clip: { x: 0, y: 0, width: 390, height: 120 } }); }
   // Calculator: opens from the header, 30 then cos = 0.866 in degrees, closes again.
   await p.getByRole("button", { name: "Calculator", exact: true }).click();

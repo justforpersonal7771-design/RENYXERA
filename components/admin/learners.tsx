@@ -8,6 +8,7 @@ import { BRANCHES } from "@/lib/branches";
 import { BTN_MAIN, BTN_SOFT, FIELD, LABEL, Note, Panel, type Me } from "@/components/admin/ui";
 import { useSend } from "@/components/admin/use-send";
 import { day, planName, when } from "@/components/admin/format";
+import { Loading } from "@/components/ui/states";
 
 type Hit = { id: string; username: string | null; name: string | null; email: string | null; paper: string; joined: string; plan: string };
 type Profile = {
@@ -47,7 +48,7 @@ export function Learners({ me, goSecurity }: { me: Me; goSecurity: () => void })
       </label>
       <div className="mt-3" aria-live="polite">
         {failed ? <p className={QUIET}>Could not search. Try again.</p>
-          : !hits ? <p className={QUIET}>Loading.</p>
+          : !hits ? <Loading label="Loading learners" rows={3} />
           : !hits.length ? <p className={QUIET}>No learner matches that.</p>
           : <ul className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
               {hits.map((h) => (
@@ -89,7 +90,7 @@ function LearnerView({ id, me, goSecurity, back }: { id: string; me: Me; goSecur
 
   const backBtn = <button type="button" onClick={back} className={BTN_SOFT}><ArrowLeft className="h-4 w-4" aria-hidden />All learners</button>;
   if (failed) return <div className="space-y-3">{backBtn}<p className={QUIET}>Could not open that account.</p></div>;
-  if (!p) return <div className="space-y-3">{backBtn}<p className={QUIET}>Loading.</p></div>;
+  if (!p) return <div className="space-y-3">{backBtn}<Loading label="Loading learners" rows={3} /></div>;
 
   const acts = !me.legacy && ["learners.plan", "learners.ban", "learners.credits"].some((x) => me.permissions.includes(x));
   return (

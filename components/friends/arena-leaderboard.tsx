@@ -5,7 +5,8 @@
  * Win 30 AP, draw 15, loss 8. Weekly board resets Monday 12:00 am IST. Everyone-board shows usernames only.
  */
 import { useCallback, useEffect, useState } from "react";
-import { Trophy, Loader2 } from "lucide-react";
+import { Trophy } from "lucide-react";
+import { Loading } from "@/components/ui/states";
 
 type Row = { rank: number; id: string; name: string; points: number; battles: number; wins: number; rating: number; you: boolean; badges?: { season: number; badge: string }[] };
 type Data = { rows: Row[]; me: Row; season?: { number: number; daysLeft: number; endsAt: string } };
@@ -44,7 +45,7 @@ export function ArenaLeaderboard() {
       </div>
       <p className="mt-1 text-xs text-[var(--text-muted)]">Win 30 points, draw 15, loss 8, so playing always pays. {period === "week" ? "Resets Monday 12:00 am IST. " : period === "season" && data?.season ? `Season ${data.season.number} runs 4 weeks and ends in ${data.season.daysLeft} ${data.season.daysLeft === 1 ? "day" : "days"} (Monday 12:00 am IST). A new season starts at zero. ` : ""}Up to 10 battles a day earn points.</p>
 
-      {data === null && !error ? <p className="mt-4 text-sm text-[var(--text-secondary)]" role="status"><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Loading…</p> : null}
+      {data === null && !error ? <Loading label="Loading" className="mt-4" /> : null}
       {error && !data ? <p className="mt-4 text-sm text-[var(--text-secondary)]" role="alert">Couldn&apos;t load the leaderboard right now.</p> : null}
       {data ? (
         <>

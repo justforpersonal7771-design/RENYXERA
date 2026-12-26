@@ -13,6 +13,7 @@ import { PLAN_EVENT_PREFIX, forgetPlanSet, loadPlanOptions, loadPlanSets, planSt
 import { serverDate } from "@/lib/time/server-time";
 import { toLocalDateStr } from "@/lib/utils";
 import { openUpgrade } from "@/store/use-upgrade-modal-store";
+import { Loading } from "@/components/ui/states";
 
 /** Telegram state at a glance: Active / Linked but paused / Not linked. */
 export function TelegramStatusChip() {
@@ -111,7 +112,7 @@ export function PlanManager() {
           <h2 className="font-extrabold text-[var(--text-primary)]">My plans</h2>
           <Link href="/tools/gate-study-plan" className="text-xs font-bold text-[var(--rx-acc)] hover:underline">New plan →</Link>
         </div>
-        {!loaded ? <p className="mt-3 flex items-center gap-2 text-sm text-[var(--text-muted)]"><Loader2 className="h-4 w-4 animate-spin" /> Loading…</p>
+        {!loaded ? <Loading label="Loading" className="mt-3" />
           : groups.length === 0 ? <p className="mt-3 text-sm text-[var(--text-secondary)]">No automatic plan yet. Make one in the study-plan tool and it will appear here, ready to manage.</p> : (
           <ul className="mt-3 space-y-3">
             {groups.map((g) => {

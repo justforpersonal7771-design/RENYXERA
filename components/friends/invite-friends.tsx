@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Send, Loader2, Check } from "lucide-react";
 import { useToastStore } from "@/store/use-toast-store";
+import { Loading } from "@/components/ui/states";
 
 type Friend = { id: string; name: string; username: string | null; presence: "active" | "away" | "offline" | "hidden" };
 const DOT = { active: "bg-emerald-500", away: "bg-amber-400", offline: "bg-slate-400", hidden: "bg-slate-300" } as const;
@@ -44,7 +45,7 @@ export function InviteFriends({ battleId }: { battleId: string }) {
     setBusy(false);
   };
 
-  if (friends === null) return <p className="mt-4 text-sm text-[var(--text-secondary)]" role="status"><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Loading friends…</p>;
+  if (friends === null) return <Loading label="Loading friends" rows={3} className="mt-4" />;
   if (friends.length === 0) return <p className="mt-4 text-sm text-[var(--text-secondary)]">Add friends on the <Link href="/citadel-clash" className="font-bold underline">Battles</Link> screen to challenge them here, or send them the link.</p>;
   return (
     <div className="mt-5 text-left">

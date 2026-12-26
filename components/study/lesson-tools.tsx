@@ -36,6 +36,7 @@ import { QuestionRepository } from "@/lib/repository/question-repository";
 import { ensureAnswers } from "@/lib/repository/answer-keys";
 import { isResponseCorrect } from "@/lib/grading";
 import type { RenderableQuestion } from "@/types/question.types";
+import { Loading } from "@/components/ui/states";
 
 type Tool = "notes" | "pyqs" | null;
 type Anchor = { right: number; bottom: number } | null;
@@ -319,7 +320,7 @@ export function LessonTools({ lesson, section, pyqTopic, pyqIds = null, forgeKey
           <FloatPanel key="pyqs" title="Real GATE questions" icon={<ScrollText className="h-4 w-4" aria-hidden />} anchor={at.pyqs} z={z("pyqs")} onRaise={() => raise("pyqs")} onClose={() => close("pyqs")}
             tools={pyqs && pyqs.length > 0 ? <p className="shrink-0 border-b border-[var(--border)] px-4 py-2 text-sm text-[var(--text-secondary)]"><b className="text-[var(--text-primary)]">{pyqs.length}</b> official GATE questions ({pyqs.filter((x) => !foreignBranch(x, "CSE")).length} from CS papers{pyqs.some((x) => foreignBranch(x, "CSE")) ? `, ${pyqs.filter((x) => foreignBranch(x, "CSE")).length} from other branches' papers on the same topics` : ""}), {twoMark} of them 2-mark. Tap one to try it here.</p> : null}>
             <div className="px-1 pb-2"><OtherBranchToggle compact /></div>
-            {pyqs === null ? <p className="p-2 text-sm text-[var(--text-secondary)]">Loading…</p> : pyqs.length === 0 ? <p className="p-2 text-sm text-[var(--text-secondary)]">No past questions tagged to this topic yet.</p> : (
+            {pyqs === null ? <Loading label="Loading" className="p-2" /> : pyqs.length === 0 ? <p className="p-2 text-sm text-[var(--text-secondary)]">No past questions tagged to this topic yet.</p> : (
               <ul className="divide-y divide-[var(--text-primary)]/20 border-y-2 border-[var(--text-primary)]">
                 {pyqs.map((x) => (
                   <li key={x.question_id}><button type="button" onClick={() => setQ(x)} className="flex w-full items-center gap-3 rounded-none px-3 py-2.5 text-left hover:bg-[var(--surface-secondary)]">

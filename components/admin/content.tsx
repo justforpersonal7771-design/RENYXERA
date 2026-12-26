@@ -12,6 +12,7 @@ import { ForgeText } from "@/components/forge/forge-text";
 import { BTN_MAIN, BTN_SOFT, FIELD, LABEL, Note, Panel, type Me } from "@/components/admin/ui";
 import { useSend } from "@/components/admin/use-send";
 import type { Report } from "@/components/admin/reports";
+import { Loading } from "@/components/ui/states";
 
 type Question = {
   id: string; bank: "pyq" | "forge"; type: QType; branch: string; subject: string; topic: string; marks: number; text: string;
@@ -91,7 +92,7 @@ function QuestionView({ id, me, goSecurity, back }: { id: string; me: Me; goSecu
 
   const backBtn = <button type="button" onClick={back} className={BTN_SOFT}><ArrowLeft className="h-4 w-4" aria-hidden />Back to search</button>;
   if (failed) return <div className="space-y-3">{backBtn}<p className={QUIET}>No question with that id.</p></div>;
-  if (!q) return <div className="space-y-3">{backBtn}<p className={QUIET}>Loading.</p></div>;
+  if (!q) return <div className="space-y-3">{backBtn}<Loading label="Loading the question" rows={3} /></div>;
 
   const run = (body: Record<string, unknown>) => {
     setSaid(null);

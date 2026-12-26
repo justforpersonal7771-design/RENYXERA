@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { UserPlus, Check, X, Loader2, Users, Eye, EyeOff, Swords } from "lucide-react";
 import { useToastStore } from "@/store/use-toast-store";
+import { Loading } from "@/components/ui/states";
 
 type Presence = "active" | "away" | "offline" | "hidden";
 type Person = { id: string; name: string; username: string | null; presence: Presence };
@@ -91,7 +92,7 @@ export function FriendsPanel() {
       </form>
       {data && !data.username ? <p className="mt-2 text-xs text-[var(--text-muted)]">Pick a username in your profile so friends can find you.</p> : data ? <p className="mt-2 text-xs text-[var(--text-muted)]">Your username: <b>{data.username}</b></p> : null}
 
-      {data === null && !error ? <p className="mt-4 text-sm text-[var(--text-secondary)]" role="status"><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Loading friends…</p> : null}
+      {data === null && !error ? <Loading label="Loading friends" rows={3} className="mt-4" /> : null}
       {error && !data ? <p className="mt-4 text-sm text-[var(--text-secondary)]" role="alert">Couldn&apos;t load friends right now. Try again in a moment.</p> : null}
 
       {data && data.incoming.length > 0 ? (

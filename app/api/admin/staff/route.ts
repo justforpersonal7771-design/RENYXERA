@@ -11,8 +11,35 @@ const reason = z.string().trim().min(5).max(300);
 const role = z.enum(ROLE_IDS as [Role, ...Role[]]);
 const bad = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
-/** The staff list. Emails only for people below your own level (section 4 of the plan). */
-export async function GET() {
+/** Accounts that can be given a role, for the picker: match on name, username or email. Staff are left out. */
+async function candidates(db: ReturnType<typeof createServiceRoleClient>, find: string) {
+  const users: { id: string; email?: string }[] = [];
+  for (let page = 1; page <= 25; page++) {
+    const { data, error } = await db.auth.admin.listUsers({ page, perPage: 200 });
+    if (error) return bad("Could not look up accounts.", 500);
+    users.push(...data.users);
+    if (data.users.length < 200) break;
+  }
+  const [{ data: profiles }, { data: staff }] = await Promise.all([
+    db.from("profiles").select("id, username, display_name").order("created_at", { ascending: false }).limit(1000),
+    db.from("admin_users").select("user_id"),
+  ]);
+  const byId = new Map((profiles ?? []).map((p) => [p.id as string, p]));
+  const taken = new Set((staff ?? []).map((s) => s.user_id as string));
+  const q = find.trim().toLowerCase().slice(0, 100);
+  const people = users
+    .filter((u) => !taken.has(u.id))
+    .map((u) => ({ id: u.id, email: u.email ?? null, name: (byId.get(u.id)?.display_name as string | null) ?? null, username: (byId.get(u.id)?.username as string | null) ?? null }))
+    .filter((p) => !q || [p.name, p.username, p.email].some((v) => v?.toLowerCase().includes(q)))
+    .sort((a, b) => (a.name ?? a.username ?? a.email ?? "").localeCompare(b.name ?? b.username ?? b.email ?? ""));
+  return NextResponse.json({ people: people.slice(0, 20), more: Math.max(0, people.length - 20) }, { headers: { "Cache-Control": "private, no-store" } });
+}
+
+/** The staff list. Emails only for people below your own level (section 4 of the plan). With ?find=, accounts to add. */
+export async function GET(req: NextRequest) {
+  const find = req.nextUrl.searchParams.get("find");
+  // Only those who can add people may search accounts (Owner and Admin, who may see learner emails).
+  if (find !== null) return (await requireStaff("staff.manage")) ? candidates(createServiceRoleClient(), find) : notFound();
   const me = await requireStaff("staff.view");
   if (!me) return notFound();
   const db = createServiceRoleClient();
@@ -39,18 +66,20 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const g = await requireWrite(req, "staff.manage");
   if ("res" in g) return g.res;
-  const body = z.object({ email: z.string().trim().toLowerCase().email().max(200), role, reason }).safeParse(await req.json().catch(() => null));
-  if (!body.success) return bad("Give an email, a role and a reason (5 letters or more).");
+  const body = z.object({ userId: z.string().uuid().optional(), email: z.string().trim().toLowerCase().email().max(200).optional(), role, reason }).safeParse(await req.json().catch(() => null));
+  if (!body.success || (!body.data.userId && !body.data.email)) return bad("Choose a person, a role and a reason (5 letters or more).");
+  // Typing an address is the Owner's alone; everyone else picks from the list.
+  if (body.data.email && g.staff.role !== "owner") return bad("Choose a person from the list.", 403);
   if (!assignableRoles(g.staff.role).includes(body.data.role)) return bad("You cannot give that role.", 403);
   const db = createServiceRoleClient();
-  let id: string | null = null;
-  for (let page = 1; page <= 25 && !id; page++) {
+  let id: string | null = body.data.userId ? (await db.auth.admin.getUserById(body.data.userId)).data.user?.id ?? null : null;
+  for (let page = 1; page <= 25 && !id && body.data.email; page++) {
     const { data, error } = await db.auth.admin.listUsers({ page, perPage: 200 });
     if (error) return bad("Could not look up accounts.", 500);
     id = data.users.find((u) => u.email?.toLowerCase() === body.data.email)?.id ?? null;
     if (data.users.length < 200) break;
   }
-  if (!id) return bad("No account uses that email. Ask them to sign up first.", 404);
+  if (!id) return bad("No such account. Ask them to sign up first.", 404);
   const { data: had } = await db.from("admin_users").select("user_id").eq("user_id", id).maybeSingle();
   if (had) return bad("That person is already staff. Change the role in the list instead.", 409);
   // Written to the log first: a change that cannot be logged does not happen.

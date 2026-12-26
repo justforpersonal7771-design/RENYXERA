@@ -5,6 +5,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { PanelLeftClose, Search, SquarePen, Trash2 } from "lucide-react";
 import { MentorLogo } from "@/components/brand/mentor-logo";
+import { Loading } from "@/components/ui/states";
 
 /**
  * The left rail of the AI Desk, drawn exactly like the Mentor's chat list (same header, same New button, same search, same group labels and rows) so the two halves
@@ -49,7 +50,7 @@ export function HistoryRail({ title, rows, today, onDelete, onNew, newLabel, emp
         <DeskSelect label="Sort by" prefix="Sort: " value={sort} options={SORTS.map((s) => ({ id: s.id, label: s.label }))} onChange={(v) => setSort(v as typeof sort)} align="right" />
       </div>
       <nav aria-label={`${title} history`} className="custom-scrollbar -mr-1 min-h-0 flex-1 overflow-y-auto pr-1">
-        {rows === null ? <p className="px-2 py-3 text-sm text-[var(--text-muted)]">Loading…</p> : groups.length === 0 ? <p className="px-2 py-3 text-sm text-[var(--text-muted)]">{term.trim() ? "Nothing matches." : empty}</p> : groups.map(([h, items]) => (
+        {rows === null ? <Loading label="Loading" className="px-2 py-3" /> : groups.length === 0 ? <p className="px-2 py-3 text-sm text-[var(--text-muted)]">{term.trim() ? "Nothing matches." : empty}</p> : groups.map(([h, items]) => (
           <section key={h} aria-label={h} className="mb-1">
             <p className="sticky top-0 z-10 bg-[color-mix(in_srgb,var(--surface)_70%,transparent)] px-2.5 pb-1 pt-2 text-[10.5px] font-extrabold uppercase tracking-[.09em] text-[var(--text-muted)] backdrop-blur">{h}</p>
             <ul>{items.map((r) => (

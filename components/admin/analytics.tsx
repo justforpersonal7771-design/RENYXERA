@@ -6,6 +6,7 @@
  */
 import { useEffect, useState, type ReactNode } from "react";
 import { BTN_MAIN, BTN_SOFT, LABEL, Note, Panel, type Me } from "@/components/admin/ui";
+import { Loading } from "@/components/ui/states";
 
 type Daily = { day: string };
 type Engagement = {
@@ -300,7 +301,7 @@ export function Analytics({ me, openQuestion }: { me: Me; openQuestion: (id: str
         ) : <span className={LABEL}>Last 8 weeks</span>}
         {now && <span className={LABEL}>As of {now.at.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" })} IST</span>}
       </div>
-      {!now ? <Empty>Loading.</Empty> : !data ? <Note>{now.error}</Note> : (
+      {!now ? <Loading label="Counting" rows={4} /> : !data ? <Note>{now.error}</Note> : (
         <>
           {view === "engagement" && <EngagementView d={data as Engagement} days={days} />}
           {view === "retention" && <RetentionView d={data as Retention} />}

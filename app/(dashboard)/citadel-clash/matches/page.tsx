@@ -6,12 +6,13 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Hourglass, Trophy, Link2, Loader2, RotateCcw, ChevronDown } from "lucide-react";
+import { Hourglass, Trophy, Link2, RotateCcw, ChevronDown } from "lucide-react";
 import { PlanCompare } from "@/components/preview/plan-compare";
 import { useAuthStore } from "@/store/use-auth-store";
 import { useAuthModalStore } from "@/store/use-auth-modal-store";
 import { useToastStore } from "@/store/use-toast-store";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
+import { Loading } from "@/components/ui/states";
 
 type Entry = { userId: string; name: string; status: "opened" | "started" | "submitted" | "abandoned"; answered: number; total: number; score: number | null; maxScore: number | null; submittedAt: string | null; lastSeenAt: string; you: boolean; attemptId?: string | null };
 type Battle = { invite?: { at: string | null; playNow: boolean; scheduledAt: string | null } | null; id: string; title: string; ownerName: string; ownerScore: number | null; maxScore: number | null; questions: number; createdAt: string; expiresAt: string; expired: boolean; mine: boolean; invited?: boolean; entries: Entry[] };
@@ -68,7 +69,7 @@ export default function BattlesPage() {
           <button type="button" onClick={() => openAuth("signup")} className="btn-main mt-4">Sign in</button>
         </section>
       ) : battles === null && !error ? (
-        <p className="card-inset p-6 text-center text-sm text-[var(--text-secondary)]" role="status"><Loader2 className="mr-2 inline h-4 w-4 animate-spin" />Loading your battles…</p>
+        <Loading label="Loading your battles" rows={3} className="p-6" />
       ) : error && battles === null ? (
         <p className="card-inset p-6 text-center text-sm text-[var(--text-secondary)]" role="alert">Couldn&apos;t load battles right now. Try again in a moment.</p>
       ) : battles!.length === 0 ? (
@@ -189,7 +190,7 @@ function Compare({ battleId, entry, owner, ownerName }: { battleId: string; entr
       </button>
       {open && (
         err ? <p className="mt-2 text-sm text-[var(--text-secondary)]" role="alert">Couldn&apos;t load the comparison. Try again later.</p>
-        : !data ? <p className="mt-2 text-sm text-[var(--text-secondary)]" role="status">Loading…</p>
+        : !data ? <Loading label="Loading" className="mt-2" />
         : data.subjects.length === 0 ? <p className="mt-2 text-sm text-[var(--text-secondary)]">No subject data for this battle.</p>
         : (
           <ul className="mt-3 space-y-3">

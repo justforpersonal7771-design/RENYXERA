@@ -3,9 +3,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, Loader2, Printer } from "lucide-react";
+import { ArrowLeft, Printer } from "lucide-react";
 import { fmtDate, useBillingHistory } from "@/components/profile/billing-history";
 import { formatPrice } from "@/lib/billing/plans";
+import { Loading } from "@/components/ui/states";
 
 // Optional seller details for the receipt header (set in the deploy environment; nothing is invented).
 const SELLER = process.env.NEXT_PUBLIC_SELLER_NAME || "RENYXERA";
@@ -27,7 +28,7 @@ function ReceiptInner() {
         <Link href="/profile#billing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f6b4a] dark:text-[#4af5bf]"><ArrowLeft className="h-4 w-4" /> Back to payments</Link>
         {p && <button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] px-4 text-sm font-bold text-white cursor-pointer"><Printer className="h-4 w-4" /> Print / Save as PDF</button>}
       </div>
-      {!data && !error && <p className="flex items-center gap-2 text-sm text-[var(--text-muted)]"><Loader2 className="h-4 w-4 animate-spin" /> Loading receipt…</p>}
+      {!data && !error && <Loading label="Loading receipt" />}
       {error && <p className="text-sm text-rose-500">{error}</p>}
       {data && !p && <p className="text-sm text-[var(--text-secondary)]">We couldn&apos;t find a paid order with that number on your account.</p>}
       {p && (

@@ -27,6 +27,7 @@ import { getCurrentBranch } from "@/lib/branch/current";
 import { UPCOMING } from "@/lib/preview/features";
 import { BranchSoon } from "@/components/branch/branch-soon";
 import { PyqSolution } from "@/components/exam/pyq-solution";
+import { Loading } from "@/components/ui/states";
 
 export type FlashSource = "pyq" | "forge" | "ai" | "mix";
 type Opt = { option_id: string; is_correct?: boolean; contentAst?: RenderableQuestion["contentAst"] };
@@ -193,7 +194,7 @@ export function Flashcards({ source, pyq, ai }: { source: FlashSource; pyq: Rend
 
   if (source === "forge" && FORGE_LIVE && !live.cards.length) return (
     <div className="space-y-4">
-      {live.state === "loading" ? <div className="card-pastel flex items-center justify-center gap-2 p-8 text-sm" data-tint="lilac"><Loader2 className="h-4 w-4 animate-spin" /> Loading Forge questions</div>
+      {live.state === "loading" ? <Loading label="Loading Forge questions" rows={3} className="p-8" />
         : live.state === "error" ? <div className="card-pastel p-8 text-center text-sm" data-tint="rose">Couldn&apos;t load Forge questions. Please try again in a moment.</div>
         : getCurrentBranch() !== "CSE" ? <BranchSoon feature="forge" />
         : <div className="card-pastel p-8 text-center text-sm" data-tint="lilac">No Forge questions are released to your plan yet.</div>}

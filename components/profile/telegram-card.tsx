@@ -10,6 +10,7 @@ import type { Tier } from "@/lib/billing/plans";
 import { openUpgrade } from "@/store/use-upgrade-modal-store";
 import { TelegramBadge, TelegramRooms } from "@/components/growth/telegram-join";
 import { TELEGRAM_CHANGED } from "@/components/growth/use-telegram-state";
+import { Loading } from "@/components/ui/states";
 
 
 type Status = {
@@ -98,7 +99,7 @@ export function TelegramCard() {
   };
 
   if (error) return <p className="text-sm text-rose-500">{error}</p>;
-  if (!s) return <p className="flex items-center gap-2 text-sm text-[var(--text-muted)]"><Loader2 className="h-4 w-4 animate-spin" /> Loading…</p>;
+  if (!s) return <Loading label="Loading" />;
   if (!s.configured) return <p className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-sm text-[var(--text-secondary)]">Telegram reminders aren&apos;t switched on yet. They&apos;re coming soon.</p>;
 
   const a = s.account;

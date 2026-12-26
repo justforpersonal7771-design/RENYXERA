@@ -8,8 +8,9 @@
  */
 import { useEffect, useState } from "react";
 import { MathJax } from "better-react-mathjax";
-import { Check, ChevronDown, Lightbulb, Loader2, TriangleAlert, Zap } from "lucide-react";
+import { Check, ChevronDown, Lightbulb, TriangleAlert, Zap } from "lucide-react";
 import { useAuthStore } from "@/store/use-auth-store";
+import { Loading } from "@/components/ui/states";
 
 type Solution = { answer?: string; idea?: string; steps?: string[]; options?: Record<string, string>; shortcut?: string; trap?: string; formulas?: string[] };
 
@@ -75,7 +76,7 @@ export function PyqSolution({ questionId, className = "" }: { questionId: string
       </button>
       {open && (
         <section aria-label="Solution" className="mt-3 space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm leading-relaxed text-[var(--text-primary)] sm:p-5">
-          {state === "loading" && <p className="inline-flex items-center gap-2 text-[var(--text-secondary)]"><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Loading the solution</p>}
+          {state === "loading" && <Loading label="Loading the solution" rows={3} />}
           {state === "error" && <p className="text-rose-700 dark:text-rose-300">Couldn&apos;t load the solution. Please try again.</p>}
           {sol && (
             <>

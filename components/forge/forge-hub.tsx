@@ -19,6 +19,7 @@ import { UPCOMING } from "@/lib/preview/features";
 import { track } from "@/lib/growth/track";
 import { FORGE, type Tier } from "@/lib/billing/plans";
 import { FORGE_DAILY, FORGE_ITEMS, FORGE_MOCKS, KIND_LABEL, type SampleForgeItem } from "@/lib/preview/sample-data";
+import { Loading } from "@/components/ui/states";
 
 /** A Forge question as the hub shows it. Preview items carry their answer; live items don't until the student checks (answers stay on the server). */
 type Q = Omit<SampleForgeItem, "answer" | "solution" | "solvedBy" | "accuracy" | "difficulty" | "type"> & {
@@ -192,7 +193,7 @@ function Taster({ data }: { data: FeedData }) {
 }
 
 function Feed({ data, empty, children }: { data: FeedData; empty: string; children: (q: Q, i: number) => React.ReactNode }) {
-  if (data.state === "loading") return <p className="card-inset p-6 text-center text-sm text-[var(--text-secondary)]" role="status">Loading questions…</p>;
+  if (data.state === "loading") return <Loading label="Loading questions" rows={3} className="p-6" />;
   if (data.state === "error") return <p className="card-inset p-6 text-center text-sm text-[var(--text-secondary)]" role="alert">Couldn&apos;t load Forge questions. Check your connection and reopen this tab.</p>;
   if (!data.items.length) return <p className="card-inset p-6 text-center text-sm text-[var(--text-secondary)]">{empty}</p>;
   return <>{data.items.map(children)}</>;
@@ -389,7 +390,7 @@ function Practice({ tier, archive }: { tier: Tier; archive?: boolean }) {
         </div>
         {archive && <span className="ml-auto text-sm text-[var(--text-muted)]">{tier === "pro" ? "Includes X questions" : ""}</span>}
       </div>
-      <div className="space-y-3">{state === "loading" ? <p className="card-inset p-6 text-center text-sm text-[var(--text-secondary)]" role="status">Loading questions…</p> : list.map((q, i) => <ItemCard key={q.id} q={q} n={i + 1} />)}</div>
+      <div className="space-y-3">{state === "loading" ? <Loading label="Loading questions" rows={3} className="p-6" /> : list.map((q, i) => <ItemCard key={q.id} q={q} n={i + 1} />)}</div>
       {state === "ready" && list.length === 0 && <p className="card-inset p-6 text-center text-sm text-[var(--text-secondary)]">No questions match these filters. Try another difficulty.</p>}
     </div>
   );
