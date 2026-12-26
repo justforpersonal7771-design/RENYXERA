@@ -1149,3 +1149,13 @@ Each screenshot treated as a bug. Date 26 Dec 2026.
 - **L-223 Home showcase (new):** pinned "Inside the app" section with playable demos for Study, Citadel Clash, AI Mentor, Test centre. `components/landing/showcase.tsx`.
 - **L-224 Admin rebuild plan** written, not built: `docs/roadmap/R31-ADMIN-REBUILD-PLAN.md` (waiting for owner approval).
 - **Checked:** snap and scrollbar cases on 9 screens (desktop, mouse); grid on desktop and phone; showcase light and dark. Not checked: snap with a real trackpad, Firefox, Safari.
+- **L-225 (26 Dec, night) "This page did not load" on opening the Mentor.** Not reproduced locally or live afterwards; likely an old tab or a one-off server limit. **Fix:** the dashboard error screen reloads once by itself, shows the error text, and its Reload button is readable again (it was white on nothing). `app/(dashboard)/error.tsx`, `lib/stale-deploy.ts`.
+- **L-226 Selected Tutor row was a black bar.** Cause: `.tutor-desk [aria-pressed="true"]` painted the row button. **Fix:** the row uses `aria-current` with its own mint highlight.
+- **L-227 History collapse played on every Mentor/Tutor switch.** Cause: each screen started open, then read the saved choice. **Fix:** shared `useSideOpen`, no animation until the choice is applied. Logo history button now on the Tutor too.
+- **L-228 Mentor layout:** chat title moved into the top bar; chat uses the full width.
+- **L-229 Scrollbar did not appear on cursor movement.** Cause: the page thumb (`app-scrollbar.tsx`) listened to scroll only, and L-220 limited inner bars to the edge. **Fix:** both appear on pointer movement, scroll and keyboard focus.
+- **L-230 Home showcase:** action buttons sit under each demo, reset buttons and cursor glow removed, Clash has five different questions and ends after one round.
+- **L-231 Guests** get 30 minutes of app time, then sign up or sign in (`components/auth/guest-limit.tsx`). Client-side only: clearing site data resets it. A running test is not cut off.
+- **L-232 Required setup** now also applies to accounts missing status or a confirmed paper (13 of 30 accounts on 26 Dec, 6 never onboarded). A confirmed paper is not asked again.
+- **L-233 Admin plan v2:** owner's answers, seven roles, approval layer for critical actions, more features. Not built.
+- **Seen, not fixed:** `/api/answers` returns 429 on several page loads for the test account.

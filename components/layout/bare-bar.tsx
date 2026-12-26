@@ -40,7 +40,9 @@ export function AiBar() {
   return (
     <header className="bare-bar">
       <BareLogo />
-      <span className="bare-title">{tutor ? "AI Tutor" : chat ? "Mentor chat" : "AI Mentor"}</span>
+      {/* The chat names the open conversation here, and both halves put their history button here (BarSlot). */}
+      <div id="bare-slot" className="bare-slot" />
+      {!chat && <span className="bare-title">{tutor ? "AI Tutor" : "AI Mentor"}</span>}
       <div className="ml-auto flex items-center gap-2">
         {!loading && tier !== "pro" && <button type="button" onClick={() => openUpgrade(tier === "free" ? "Rank and Topper plans" : "Topper plan")} className="bare-upgrade">{tier === "free" ? "Upgrade" : "Go Topper"}</button>}
         <MentorSwitch active={tutor ? "tutor" : "mentor"} />

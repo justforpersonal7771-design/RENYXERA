@@ -34,6 +34,7 @@ import { DeskSync } from "@/components/desk/desk-sync";
 import { testCentreTint } from "@/lib/test-centre/brand";
 import { useAuthStore } from "@/store/use-auth-store";
 import { OnboardingGate } from "@/components/auth/onboarding-gate";
+import { GuestLimit } from "@/components/auth/guest-limit";
 
 // Pop-up hosts draw nothing until something opens them, so their code loads after first paint, not before it.
 const UpgradeModalHost = dynamic(() => import("@/components/billing/upgrade-modal").then((m) => m.UpgradeModalHost), { ssr: false });
@@ -236,6 +237,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
         <ConfirmHost />
         <BranchModalHost />
         <OnboardingGate />
+        <GuestLimit />
       </div>
       </LazyMathJax></MotionPrefs>
     );
@@ -253,6 +255,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
         <DeviceLimitDialog />
         <ConfirmHost />
         <OnboardingGate />
+        <GuestLimit />
       </div>
       </LazyMathJax></MotionPrefs>
     );
@@ -318,6 +321,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       <ConfirmHost />
         <BranchModalHost />
         <OnboardingGate />
+        <GuestLimit />
     </div>
     </LazyMathJax></MotionPrefs>
   );

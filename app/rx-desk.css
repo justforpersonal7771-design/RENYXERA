@@ -476,7 +476,11 @@ html:not([data-look]) :is(button, a):is(.btn-main, .pill-ink, .grad-brand, [clas
 .bare-back svg { transition: transform .3s cubic-bezier(.23, 1, .32, 1); }
 @media (hover: hover) and (pointer: fine) { .bare-back:hover { background: var(--rx-ink); color: #f0eee3; } .bare-back:hover svg { transform: translateX(-3px); } }
 html.dark .bare-back:hover { background: var(--rx-acc); color: #07120d; }
-.bare-title { margin-left: 4px; font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--text-primary); }
+.bare-slot { display: flex; align-items: center; align-self: center; gap: 8px; min-width: 0; }
+.bare-slot:empty { display: none; }
+@media (max-width: 639px) { .bare-bar { gap: 6px; padding-left: 8px; padding-right: 8px; } .bare-slot > div { display: none; } .bare-slot { gap: 4px; flex: none; } }
+#app-scroll[data-bare="ai"] .tutor-desk li > div:has(> button[aria-current="true"]) { background: color-mix(in srgb, #4af5bf 24%, var(--surface)) !important; box-shadow: inset 5px 0 0 #0f6b4a !important; }
+.bare-title { align-self: center; margin-left: 4px; font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--text-primary); }
 #app-scroll[data-bare] { padding: 0 !important; scrollbar-gutter: auto !important; }
 #app-scroll[data-bare] .page-shell { background: var(--surface) !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; min-height: 100%; }
 #app-scroll[data-bare] .page-shell::before, #app-scroll[data-bare] .page-shell::after { display: none !important; }
@@ -585,8 +589,8 @@ html.dark .rx-sw[aria-checked="true"]::after, html.dark input[type="checkbox"][r
 /* header badge: forest square instead of the lilac gradient circle */
 #app-scroll[data-bare="ai"] span[aria-hidden][style*="linear-gradient"] { border-radius: 0 !important; background: #0f6b4a !important; color: #fff !important; box-shadow: none !important; }
 /* answers get an ink hairline; your messages are solid */
-/* the chat is one centred reading column; answers are plain text with a forest rule, not boxes */
-#app-scroll[data-bare="ai"] .mentor-col { padding: 8px max(10px, calc((100% - 46rem) / 2)) 0; }
+/* the chat uses the full width; answers are plain text with a forest rule, not boxes */
+#app-scroll[data-bare="ai"] .mentor-col { padding: 8px clamp(10px, 3vw, 48px) 0; }
 #app-scroll[data-bare="ai"] [aria-label="Conversation"] .group\/msg div.rounded-2xl.bg-\[var\(--surface\)\] { border: 0; border-left: 3px solid #0f6b4a; background: transparent !important; padding: 2px 0 2px 14px; }
 #app-scroll[data-bare="ai"] [aria-label="Conversation"] div.bg-\[var\(--btn\)\] { border: 2px solid var(--text-primary); box-shadow: 4px 4px 0 var(--text-primary); }
 /* composer: ink box with an offset shadow, like the Home buttons */
@@ -615,7 +619,7 @@ html.dark .rx-sw[aria-checked="true"]::after, html.dark input[type="checkbox"][r
 #app-scroll[data-bare="ai"] [aria-label="Conversation"] li > button.flex-col { border: 2px solid var(--text-primary); background: var(--surface) !important; }
 .bare-upgrade { height: 36px; padding: 0 14px; border: 2px solid var(--text-primary); background: #0f6b4a; color: #fff; font: 800 11px/1 var(--font-mono), ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; box-shadow: 3px 3px 0 var(--text-primary); transition: transform .12s, box-shadow .12s; }
 .bare-upgrade:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--text-primary); }
-@media (max-width: 480px) { .bare-upgrade { padding: 0 10px; } }
+@media (max-width: 480px) { .bare-upgrade { padding: 0 7px; letter-spacing: .04em; } }
 #app-scroll[data-bare="ai"] [aria-label="Conversation"] div.bg-\[var\(--btn\)\] { background: #0f6b4a !important; color: #fff !important; }
 
 /* ── Notebook index tabs in the top bar (Study chapters and Interview places). Hand-lettered titles in the app's own handwriting face (--font-hand, the same as the lesson headings). ── */

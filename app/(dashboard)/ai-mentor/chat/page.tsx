@@ -13,12 +13,12 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Flag, History, Maximize2, Minimize2, MessageSquarePlus, MessageSquareText, Square, PanelLeftClose, PanelLeftOpen, Pencil, RefreshCw, Send, ThumbsUp } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, Copy, Flag, History, Maximize2, Minimize2, MessageSquarePlus, MessageSquareText, Square, Pencil, RefreshCw, Send, ThumbsUp } from "lucide-react";
 import { confirmDialog } from "@/components/ui/confirm-dialog";
 import { MentorLogo } from "@/components/brand/mentor-logo";
 import { RollText } from "@/components/ui/roll-text";
 import { istHour } from "@/lib/time/ist";
-import { MentorSwitch } from "@/components/mentor/mentor-switch";
+import { BarSlot, LogoToggle, useSideOpen } from "@/components/mentor/side-history";
 import { AiDeskSkeleton } from "@/components/desk/ai-skeleton";
 import { CHATBOT_NAME } from "@/lib/mentor/brand";
 import { ChatSidebar } from "@/components/mentor/chat-sidebar";
@@ -122,17 +122,6 @@ function Pager({ m, onStep }: { m: Msg; onStep: (id: string, d: -1 | 1) => void 
   );
 }
 
-/** The logo doubles as the history toggle, like Gemini's: it shows the logo, and on hover or focus it turns into the collapse (or expand) icon. */
-function LogoToggle({ open, onClick, label }: { open: boolean; onClick: () => void; label: string }) {
-  return (
-    <button type="button" onClick={onClick} aria-label={label} title={label} className="group/logo relative grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl transition-colors hover:bg-[var(--surface)]/70 focus-visible:bg-[var(--surface)]/70">
-      <MentorLogo className="h-9 transition duration-200 group-hover/logo:scale-75 group-hover/logo:opacity-0 group-focus-visible/logo:scale-75 group-focus-visible/logo:opacity-0" mode="blink" />
-      {open ? <PanelLeftClose className="absolute h-5 w-5 scale-75 text-[var(--text-primary)] opacity-0 transition duration-200 group-hover/logo:scale-100 group-hover/logo:opacity-100 group-focus-visible/logo:scale-100 group-focus-visible/logo:opacity-100" />
-        : <PanelLeftOpen className="absolute h-5 w-5 scale-75 text-[var(--text-primary)] opacity-0 transition duration-200 group-hover/logo:scale-100 group-hover/logo:opacity-100 group-focus-visible/logo:scale-100 group-focus-visible/logo:opacity-100" />}
-    </button>
-  );
-}
-
 function ChatScreen() {
   const router = useRouter();
   const params = useSearchParams();
@@ -143,7 +132,7 @@ function ChatScreen() {
   const [input, setInput] = useState("");
   const [drawer, setDrawer] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [sideOpen, setSideOpen] = useState(true);      // history panel on desktop
+  const { open: sideOpen, toggle: toggleSide, animate: sideAnim } = useSideOpen(); // history panel on desktop
   const wide = false;
   const [big, setBig] = useState(false);                // taller composer
   const [stacked, setStacked] = useState(false);       // tools under the text (from the second line)
@@ -162,7 +151,6 @@ function ChatScreen() {
 
   useEffect(() => {
     setMounted(true);
-    setSideOpen(store.get("mentor_side", "1") === "1");
   }, []);
   const newFired = useRef(false);
   useEffect(() => {
@@ -189,7 +177,6 @@ function ChatScreen() {
     else if (!c.activeId && cur) router.replace(fromBar ? "/ai-mentor/chat?from=bar" : "/ai-mentor/chat");
     // eslint-disable-next-line react-hooks/exhaustive-deps -- follows the open chat
   }, [c.activeId, c.loaded]);
-  const toggleSide = () => { setSideOpen((v) => { store.set("mentor_side", v ? "0" : "1"); return !v; }); };
 
   const scrollDown = useCallback(() => { const el = listRef.current; if (el) el.scrollTo({ top: el.scrollHeight, behavior: prefersReduced() ? "auto" : "smooth" }); }, []);
   useEffect(() => { scrollDown(); }, [c.msgs.length, c.busy, c.activeId, scrollDown]);
@@ -239,7 +226,7 @@ function ChatScreen() {
   }, [empty, narrow]);
   const showExpand = false;
   const composerBlock = (
-    <div ref={composerRef} className="pointer-events-auto mx-auto w-full max-w-3xl">
+    <div ref={composerRef} className={`pointer-events-auto mx-auto w-full ${c.msgs.length ? "" : "max-w-3xl"}`}>
       {!c.signedIn && !c.guestLocked && (
         <p className="mb-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl bg-[var(--tint-butter)] px-3 py-2 text-center text-xs text-[var(--tint-butter-ink)]">
           Temporary chat: 2 free messages, not saved. <button type="button" onClick={() => openAuth("signup")} className="cursor-pointer font-bold underline">Sign in to save it</button>
@@ -306,7 +293,7 @@ function ChatScreen() {
   const body = (
     <div className={`flex w-full gap-3 ${wide ? "h-full" : "min-h-0 flex-1"}`} data-fill-height="always">
       <motion.aside aria-label="Chats" aria-hidden={!sideOpen} initial={false}
-        animate={{ width: sideOpen ? 284 : 0, opacity: sideOpen ? 1 : 0, marginRight: sideOpen ? 0 : -12 }} transition={{ type: "spring", stiffness: 360, damping: 38 }}
+        animate={{ width: sideOpen ? 284 : 0, opacity: sideOpen ? 1 : 0, marginRight: sideOpen ? 0 : -12 }} transition={sideAnim ? { type: "spring", stiffness: 360, damping: 38 } : { duration: 0 }}
         style={{ pointerEvents: sideOpen ? "auto" : "none" }} className="mentor-side hidden shrink-0 overflow-hidden lg:block">
         <div className="h-full w-[284px] p-3">{sidebar(false)}</div>
       </motion.aside>
@@ -323,17 +310,14 @@ function ChatScreen() {
       </AnimatePresence>, document.body)}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="mb-2 flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => setDrawer(true)} className="btn-soft !h-10 !px-3 text-sm lg:hidden" aria-label="Chat history"><History className="h-4 w-4" /></button>
+        <BarSlot>
+          <button type="button" onClick={() => setDrawer(true)} className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center border border-[var(--text-primary)] text-[var(--text-primary)] lg:hidden" aria-label="Chat history"><History className="h-4 w-4" /></button>
           {!sideOpen && <span className="hidden lg:block"><LogoToggle open={false} label="Show chat history" onClick={toggleSide} /></span>}
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <div className="min-w-0">
-              <h1 className="truncate font-display text-lg font-extrabold leading-tight tracking-tight text-[var(--text-primary)]" title={c.title}>{c.activeId ? c.title : `Chat with ${CHATBOT_NAME}`}</h1>
-              <p className="truncate text-xs font-semibold text-[var(--text-secondary)] max-sm:hidden">{c.activeId ? `${CHATBOT_NAME} · knows your plan, tests and notes` : "Ask anything about your preparation"}</p>
-            </div>
+          <div className="min-w-0">
+            <h1 className="truncate font-display text-base font-extrabold leading-tight tracking-tight text-[var(--text-primary)]" title={c.title}>{c.activeId ? c.title : `Chat with ${CHATBOT_NAME}`}</h1>
+            <p className="truncate text-[11px] font-semibold leading-tight text-[var(--text-secondary)] max-sm:hidden">{c.activeId ? `${CHATBOT_NAME} · knows your plan, tests and notes` : "Ask anything about your preparation"}</p>
           </div>
-          <MentorSwitch active="mentor" />
-        </div>
+        </BarSlot>
 
         <section className="relative min-h-0 flex-1" aria-label="Conversation">
           {empty && !narrow && <div className="absolute inset-0">{centred}</div>}

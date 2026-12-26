@@ -893,3 +893,14 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Owner: approve the admin plan (R31) and answer its 8 questions
 - [ ] Owner: try the snap with a real mouse and trackpad on the live site
 - [ ] Owner: Cloudflare 1102 log lookup, run ADMIN-GRANT.sql
+
+### 26 Dec 2026 (night)
+- [x] Mentor error screen recovers by itself; Tutor black row; history toggle effect; Mentor/Tutor layout
+- [x] Scrollbar appears on cursor movement
+- [x] Home demo buttons moved, no reset, no cursor glow, five Clash questions
+- [x] Guest 30-minute limit; required setup for incomplete accounts
+- [x] Admin grant SQL run by the owner
+- [x] Admin plan v2 (answers, helper roles, approvals, features)
+- [ ] Owner: say "start admin phase 1", and confirm whether Admin may see learner emails
+- [ ] Find why /api/answers hits its limit on page load
+- [ ] Check the critical dependency alerts on GitHub

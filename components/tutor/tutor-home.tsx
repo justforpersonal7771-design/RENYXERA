@@ -9,8 +9,9 @@ import { DeskSelect } from "@/components/desk/desk-select";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MathJaxContext } from "better-react-mathjax";
-import { PanelLeftOpen, Bookmark, ClipboardX, Filter, GraduationCap, LayoutGrid, List, ListPlus, NotebookPen, Search, Leaf as Sparkles, Target, X } from "lucide-react";
+import { Bookmark, ClipboardX, Filter, GraduationCap, LayoutGrid, List, ListPlus, NotebookPen, Search, Leaf as Sparkles, Target, X } from "lucide-react";
 import { MentorSwitch } from "@/components/mentor/mentor-switch";
+import { BarSlot, LogoToggle, useSideOpen } from "@/components/mentor/side-history";
 import { TutorHistoryMenu } from "@/components/mentor/tutor-history";
 import { HistoryRail, type RailRow } from "@/components/desk/history-rail";
 import { DeskModal } from "@/components/desk/modal";
@@ -110,10 +111,7 @@ export function TutorHome() {
   const startQueue = (ids: string[]) => { if (!ids.length) return; try { sessionStorage.setItem(QUEUE_KEY, JSON.stringify({ ids, at: 0 })); } catch { /* ignore */ } router.push(tutorHref(ids[0])); };
   const saveQueue = () => { if (!queue.length) return; useQueues.getState().upsert({ id: newId("q"), updatedAt: nowIso(), createdAt: nowIso(), name: qname.trim() || `${queue.length} questions · ${istDateStr()}`, ids: queue }); setQname(""); };
   const reset = () => { setSrc("all"); setSubject("all"); setTopic("all"); setDiff("all"); setType("all"); setMarks("all"); setYear("all"); setQ(""); };
-  const [sideOpen, setSideOpen] = useState(true); // the Mentor's own setting, so the history rail opens and closes the same way on both halves
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the saved choice once after mount
-  useEffect(() => { try { setSideOpen(localStorage.getItem("mentor_side") !== "0"); } catch { /* default open */ } }, []);
-  const toggleSide = () => setSideOpen((v) => { try { localStorage.setItem("mentor_side", v ? "0" : "1"); } catch { /* private mode */ } return !v; });
+  const { open: sideOpen, toggle: toggleSide, animate: sideAnim } = useSideOpen(); // the Mentor's own setting, so the rail opens and closes the same way on both halves
   const newQuestion = () => { reset(); setView("topics"); setSel(null); document.getElementById("tutor-board-search")?.focus(); };
   const active = src !== "all" || subject !== "all" || topic !== "all" || diff !== "all" || type !== "all" || marks !== "all" || year !== "all" || q.trim() !== "";
 
@@ -143,7 +141,7 @@ export function TutorHome() {
     const on = sel === x.question_id; const m = miss.get(x.question_id); const d = norm(String(x.difficulty)); const tint = d === "Easy" ? "mint" : d === "Hard" ? "rose" : "butter";
     return (
       <li key={x.question_id}><div className={`flex items-center gap-2 border-b border-[var(--border)] px-3 py-2.5 ${on ? "bg-[color-mix(in_srgb,var(--tint-sky)_55%,var(--surface))] shadow-[inset_3px_0_0_var(--tint-sky-ink)]" : "hover:bg-[color-mix(in_srgb,var(--tint-sky)_28%,var(--surface))]"}`}>
-        <button type="button" onClick={() => pick(x.question_id)} aria-pressed={on} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left">
+        <button type="button" onClick={() => pick(x.question_id)} aria-current={on ? "true" : undefined} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left">
           <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold text-[var(--text-primary)]">{short(x.questionTextRaw, 120)}</span>
             <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-secondary)]"><span>{x.subject} · {x.topic}</span><span>{x.year}</span><span>{x.question_type}</span><span>{x.marks}m</span>
               <span className="rounded-full px-2 py-0.5 font-bold" style={{ background: `var(--tint-${tint})`, color: `var(--tint-${tint}-ink)` }}>{d}</span>
@@ -179,13 +177,13 @@ export function TutorHome() {
     <MathJaxContext config={mathJax}>
       <div className="mentor-fill-slot"><div className="flex min-h-0 flex-1 flex-col">
       <div className="flex min-h-0 w-full flex-1 gap-3">
-          <motion.aside aria-label="Tutor sessions" aria-hidden={!sideOpen} initial={false} animate={{ width: sideOpen ? 284 : 0, opacity: sideOpen ? 1 : 0, marginRight: sideOpen ? 0 : -12 }} transition={{ type: "spring", stiffness: 360, damping: 38 }} style={{ pointerEvents: sideOpen ? "auto" : "none" }} className="mentor-side hidden shrink-0 overflow-hidden lg:block"><div className="h-full w-[284px] p-3"><HistoryRail title="Tutor" rows={railRows} onCollapse={toggleSide} onNew={newQuestion} newLabel="New question" note="Kept on this device" today={istDateStr()} empty="Questions you go through with the Tutor will be listed here." onDelete={(id) => { void ConversationMemory.clearConversation(id).then(() => ConversationMemory.listConversations().then(setRows)); }}
+          <motion.aside aria-label="Tutor sessions" aria-hidden={!sideOpen} initial={false} animate={{ width: sideOpen ? 284 : 0, opacity: sideOpen ? 1 : 0, marginRight: sideOpen ? 0 : -12 }} transition={sideAnim ? { type: "spring", stiffness: 360, damping: 38 } : { duration: 0 }} style={{ pointerEvents: sideOpen ? "auto" : "none" }} className="mentor-side hidden shrink-0 overflow-hidden lg:block"><div className="h-full w-[284px] p-3"><HistoryRail title="Tutor" rows={railRows} onCollapse={toggleSide} onNew={newQuestion} newLabel="New question" note="Kept on this device" today={istDateStr()} empty="Questions you go through with the Tutor will be listed here." onDelete={(id) => { void ConversationMemory.clearConversation(id).then(() => ConversationMemory.listConversations().then(setRows)); }}
             footer={queues.length > 0 ? <section aria-label="Saved queues"><p className="px-2 pb-1 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">Saved queues</p><ul className="space-y-0.5">{queues.map((s) => <li key={s.id} className="group flex items-center rounded-lg hover:bg-[var(--surface-secondary)]"><button type="button" onClick={() => setQueue(s.ids)} className="min-w-0 flex-1 cursor-pointer px-2.5 py-2 text-left"><span className="block truncate text-sm font-bold text-[var(--text-primary)]">{s.name}</span><span className="block text-xs text-[var(--text-secondary)]">{s.ids.length} questions</span></button><button type="button" aria-label={`Delete ${s.name}`} onClick={() => useQueues.getState().remove(s.id)} className="mr-1 grid h-8 w-8 cursor-pointer place-items-center rounded-full text-[var(--text-muted)] hover:text-rose-600"><X className="h-4 w-4" /></button></li>)}</ul></section> : null} /></div></motion.aside>
 
           <div className="tutor-desk flex min-h-0 min-w-0 flex-1 flex-col gap-2">
           <header className="flex flex-wrap items-center gap-2">
             <div className="lg:hidden"><TutorHistoryMenu iconOnly /></div>
-            {!sideOpen && <button type="button" onClick={toggleSide} aria-label="Show history" title="Show history" className="btn-soft !h-10 !px-3 max-lg:hidden"><PanelLeftOpen className="h-4 w-4" /></button>}
+            {!sideOpen && <BarSlot><span className="hidden lg:block"><LogoToggle open={false} label="Show Tutor history" onClick={toggleSide} /></span></BarSlot>}
             <div className="min-w-0 flex-1">
               <p className="mentor-eyebrow !mb-1.5 !pt-1.5"><span>Tutor</span><span className="max-sm:hidden">Preview first, then Teach me</span></p>
               <h1 className="tutor-title">Pick a question.</h1>

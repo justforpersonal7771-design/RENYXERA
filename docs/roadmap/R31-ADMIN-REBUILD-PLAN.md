@@ -1,8 +1,8 @@
-# R31: Admin rebuild, plan for approval (26 Dec 2026)
+# R31: Admin rebuild, plan v2 for approval (26 Dec 2026)
 
 [← Docs index](../README.md) · builds on [R10 Admin spec](R10-ADMIN-SPEC.md) · [Progress and pending](../PROGRESS-AND-PENDING-2026-12-24.md)
 
-Status: **plan only. Nothing here is built. Waiting for the owner's yes and answers to section 11.**
+Status: **plan only. Nothing here is built. v2 includes the owner's answers (section 11). Waiting for the go-ahead to start phase 1.** The admin grant SQL has been run by the owner.
 
 Today's admin is "admin-lite": one page (`app/(dashboard)/admin/page.tsx`, 149 lines), one API (`/api/admin/overview`), a yes/no gate (`public.admin_users`, checked in `lib/server/admin.ts`). There are no roles, no audit trail, no way to act on anything. R10 already specifies the modules. This plan keeps R10's modules and adds what R10 lacks: the design language, the role model with a permission matrix, how admins reach it (More menu), and a build order that gives something usable after every phase.
 
@@ -18,9 +18,9 @@ Sources: [SaaS UI design trends 2026](https://saasui.design/blog/7-saas-ui-desig
 | **Command palette** | Fastest way around an internal tool | `Ctrl/Cmd+K`: jump to a learner by username, open a queue, run a safe action |
 | **Tables that work** | Filter, sort, saved views, bulk actions, sticky header, density toggle | One shared table component used everywhere |
 | **Permission UX** | A matrix nobody can read gives false control; warn before removing your own access or the last owner; show why something is disabled | Plain-words role cards, a "what can this role do" preview, last-owner guard, disabled buttons explain themselves |
-| **Least privilege, few roles** | Too few roles breaks least privilege; too many ("role explosion") is unmaintainable | Three roles plus one optional read-only role (section 4) |
+| **Least privilege, few roles** | Too few roles breaks least privilege; too many ("role explosion") is unmaintainable | Four main roles plus three narrow helper roles (section 4) |
 | **Audit everything that matters** | Log every significant action, and someone must read the log | Append-only audit log, a weekly digest to the owner, alert on any role or money change |
-| **Segregation of duties** | RBAC plus approvals for sensitive actions | Refunds, plan grants above a limit and role changes need Owner, with a reason; optional second approver later |
+| **Segregation of duties** | RBAC plus approvals for sensitive actions | A short list of critical actions needs approval from someone higher (section 4.3) |
 
 ## 2. Principles for this build
 
@@ -41,14 +41,23 @@ Sources: [SaaS UI design trends 2026](https://saasui.design/blog/7-saas-ui-desig
 
 ## 4. Roles and rights
 
-Three working roles, from limited to complete, plus one optional read-only role. One person can hold one role. Roles are stored in the database, not in code, so adding a helper never needs a deploy.
+Seven roles in four levels. A person holds one role. Roles and their rights are stored in the database, so adding a helper or changing a right never needs a deploy.
 
-| Role | Who it is for | In one line |
-|---|---|---|
-| **Viewer** (optional) | A mentor, a partner, an advisor who should see numbers | Look at dashboards and reports. Cannot change anything. Learner emails and names are masked. |
-| **Editor** | A content helper: question checker, study writer, social poster | Works the content queues and the content calendar. No learner data, no money. |
-| **Admin** | A trusted operator: support and community | Everything an Editor does, plus learners, support, community and switches. No money, no roles. |
-| **Owner** | You | Complete control, including money, plans, roles, kill switches and the audit log. Only role that can create or remove other staff. |
+| Level | Role | In one line | Who can give this role |
+|---|---|---|---|
+| 4 | **Owner** | Complete control: money, plans, roles, kill switches, audit log | Owner |
+| 3 | **Admin** | Runs the product: learners, support, content, community, switches | Owner |
+| 2 | **Editor** | All content: questions, study, mocks prep, social drafts | Owner, Admin |
+| 2 | **Content checker** (helper) | Only the report queue, question and study corrections | Owner, Admin |
+| 2 | **Support** (helper) | Only learner lookup, support notes and the report replies | Owner, Admin |
+| 2 | **Social and marketing** (helper) | Only the content calendar, campaigns, tagged links, funnel | Owner, Admin |
+| 1 | **Viewer** | Reads dashboards and reports, changes nothing | Owner, Admin |
+
+Rules of the hierarchy:
+- The Owner can give any role to anyone. An Admin can give, change or remove only level 1 and 2 roles.
+- Nobody can change their own role. Nobody can act on a person at their level or above. The last Owner cannot be removed.
+- **Email visibility:** a staff member sees the email of staff in levels **below** their own only. Viewers see no emails. Owner sees every email.
+- **Learner emails:** Owner and Admin see them; everyone else sees usernames only. *(My reading of your answer: tell me if Admin should not see learner emails.)*
 
 ### Permission matrix (✓ allowed, 👁 read only, · none, ◐ needs a reason and is logged)
 
@@ -78,14 +87,41 @@ Three working roles, from limited to complete, plus one optional read-only role.
 | **Staff and roles** | · | · | 👁 list | ✓ create, change, remove (last-owner guard) |
 | **Settings** (site text versions, legal, branches) | · | · | · | ✓ |
 
+Helper roles in this matrix: **Content checker** has the Editor's rights in the Question reports, Question bank and Study rows only. **Support** has the Admin's rights in Learners (search, profile, notes) and reports, with no credits, plans or bans. **Social and marketing** has the Editor's rights in the Social and Marketing rows only. Admin may also *request* the Owner-only actions in 4.3.
+
 Rules around the matrix:
 - **Least privilege:** a new staff member starts as Viewer or Editor and is promoted on purpose.
 - **Last-owner guard:** the last Owner cannot be removed or demoted, and nobody can change their own role.
-- **Caps for Admin:** e.g. at most 20 AI credit top-ups a day, each with a reason; going over needs the Owner.
+- **Caps for Admin:** at most 20 AI credit top-ups a day, each with a reason; going over becomes an approval request.
 - **Reason box** on every ◐ action; it is saved with the audit entry.
 - **Fresh sign-in** (re-enter password or magic link within 10 minutes) before any ◐ action.
 - **Quarterly review:** a screen lists staff, role and last active, with a "still needed?" button, so access does not pile up.
 - Roles are plain-words cards in the UI, each with a "what this role can do" preview, rather than a 30-column checkbox grid.
+
+### 4.3 Approval by a higher level (only for critical actions)
+
+Everything else happens at once. Only these wait for approval:
+
+| Action | Who can ask | Who approves |
+|---|---|---|
+| Grant, extend or revoke a paid plan by hand | Admin | Owner |
+| Ban a learner or delete a learner's data | Admin | Owner |
+| Create or raise a coupon | Admin | Owner |
+| Turn off sign-ups or payments, or start maintenance mode | Admin | Owner |
+| Change the answer key of a live question | Editor, Content checker | Admin or Owner |
+| Send an announcement or message to all learners | Editor, Social | Admin or Owner |
+| Export a list that contains learner emails | Admin | Owner |
+| Refunds (when added later) | Admin | Owner |
+
+How it works:
+1. The person presses the action, writes a reason, and it becomes a **request** showing exactly what will change (before and after).
+2. The approver gets it in an **Approvals** inbox and a Telegram alert from the existing bot, with no learner details in the message.
+3. Approve or reject, with a note. Nobody can approve their own request.
+4. Approval runs the action once, after checking again that nothing changed meanwhile. An unanswered request expires after 48 hours.
+5. The request, the decision and the result all go to the audit log.
+
+The Owner has nobody above, so the Owner's own critical actions need two-factor, a reason and typing the action name to confirm.
+
 
 ## 5. Information architecture
 
@@ -117,6 +153,10 @@ Each metric has one definition, written next to it ("DAU = signed-in people with
 
 Computation: nightly rollup tables (`admin_daily_metrics`, `admin_cohorts`) built by one scheduled job; the dashboard reads the rollups, so opening it is instant and never loads the main database. Live numbers (today, queue sizes) come from small indexed queries.
 
+**Live, not sample data.** Every number comes from the real database. "Today", queue sizes and errors refresh on their own every 60 seconds, each card shows "as of HH:MM IST", and a card with no data says so instead of showing zero.
+
+**Added for the guest limit:** guests who reached 30 minutes, how many of them signed up, time from first visit to sign-up, sign-ups by branch, and accounts that still have not finished setup.
+
 ## 7. Screens (first versions)
 
 - **Home (Owner)**: KPI strip (Revenue 30 d, New learners, DAU, Activation, Open reports, AI p95 latency), "Needs you" list (refund requests, reports older than 3 days, failing jobs, plans expiring), one growth line chart, one health strip.
@@ -126,45 +166,71 @@ Computation: nightly rollup tables (`admin_daily_metrics`, `admin_cohorts`) buil
 - **Staff and roles**: role cards, add by email (invites by magic link, never shown in chat or docs), last active, "still needed?" review.
 - **Audit log**: filter by person, area, date; row opens before/after.
 
+## 7b. More features
+
+**Must have**
+- Approvals inbox (4.3) and a "Needs you" list on Home.
+- Global search across learners, questions, orders and reports.
+- **View as learner**, read-only, with a reason, logged, and a visible banner while on.
+- Announcements: banner or in-app message, by branch and plan, with a schedule and an end time.
+- Feature switches, to turn a feature off without a deploy.
+- Data requests tracker: export or delete my data, with due dates (DPDP).
+- Alerts to the Owner: error spike, AI failures, free-tier meter above 80%, new staff, any role change.
+- Staff sessions: see who is signed in and end a session at once.
+- Error log view: the latest app errors by page, so a "this page did not load" report can be traced.
+- Undo for reversible actions, and a preview ("this changes 42 rows") before any bulk action.
+
+**Nice to have**
+- Daily summary to the Owner on Telegram: sign-ups, active learners, revenue, open reports.
+- Suspicious activity: many accounts on one device, unusual answer-fetch volume.
+- Saved views and scheduled CSV reports.
+- Learner timeline: everything one learner did, in order.
+- Content freshness board: chapters and questions not reviewed for a long time.
+- Release log: what changed in each deploy, next to the error chart.
+
 ## 8. Security design
 
 - Gate order on every page and API: signed in → in `admin_users` → role has the permission → (for ◐ actions) fresh sign-in within 10 minutes and a reason.
-- Optional second wall: Cloudflare Access (free for few people), only if it works on the `workers.dev` address; Turnstile on the admin sign-in is already in place.
-- Optional two-factor for Owner and Admin (Supabase TOTP) before money and role changes. Recommended.
+- Cloudflare Access is skipped while the app is on `workers.dev`; revisit with a custom domain. Turnstile on sign-in is already in place.
+- **Two-factor is required** for Owner and Admin (Supabase TOTP), from phase 1.
 - Rate limits per staff member; session length 12 hours; sign-in alerts to the Owner.
 - Audit log is append-only: inserts only through a security-definer function, no update or delete for any role. Weekly digest to the Owner.
 - Service-role key never reaches the browser; admin API runs on the server only; the existing CI check "no service-role key in the bundle" must keep passing.
-- Privacy: Viewer sees masked learner data; exports mask email unless Owner. Support notes never contain passwords or card data.
+- Privacy: emails follow the visibility rules in section 4; exports mask email unless approved. Support notes never contain passwords or card data.
 - The admin email you gave is never written into any file; the grant SQL keeps the placeholder.
 
 ## 9. Data model (each a migration the owner runs, one per phase)
 
-- Phase 1: `admin_users` gets `role text check in ('viewer','editor','admin','owner')`, `added_by`, `added_at`, `last_active_at`; `admin_audit_log` (append-only); `app_settings` (switches, banners).
+- Phase 1: `admin_roles` and `admin_role_permissions` (seven seeded roles with their levels), `admin_approvals`; `admin_users` gets `role`, `added_by`, `added_at`, `last_active_at`; `admin_audit_log` (append-only); `app_settings` (switches, banners).
 - Phase 2: `admin_notes`, `admin_credit_grants` (cap tracking), views for learner search.
 - Phase 3: `admin_daily_metrics`, `admin_cohorts` and the nightly job.
-- Later: `campaigns`, `social_posts`, `approvals` (second-person approval).
+- Later: `campaigns`, `social_posts`.
 - The current `admin_users` rows (the owner's) become role `owner` in the same migration, so nothing breaks.
 
 ## 10. Build order (each phase ends with something usable)
 
-1. **Foundation** (1 session): roles column and migration, permission helper `can(role, permission)`, `/api/admin/me`, More-menu Admin item, new `/admin` shell (left rail, command palette, role-aware Home), audit log writer, Staff and roles screen. *Owner: run migration 1.*
+1. **Foundation** (2 sessions): seven roles and migration, permission helper `can(person, permission, target)`, two-factor, `/api/admin/me`, More-menu Admin item, new `/admin` shell (left rail, command palette, role-aware Home), audit log, Staff and roles screen, Approvals inbox. *Owner: run migration 1.*
 2. **Learners and support** (1 session): search, profile, notes, plan grant/extend/revoke with reason, AI credits with cap. *Owner: migration 2.*
 3. **Reports and content** (1 session): reports queue (questions and Study), correction flow, Forge review, Study status.
 4. **Insights** (2 sessions): rollups and the nightly job, Growth/Engagement/Retention/Outcomes/Revenue/AI views. *Owner: migration 3.*
-5. **Money** (1 session): orders, refunds, coupons, reconciliation, failed payments, plan expiries.
+5. **Money** (1 session): orders, coupons, reconciliation, failed payments, plan expiries. Refunds come later.
 6. **Growth and social** (1–2 sessions): campaigns, content calendar, approvals, Telegram and Instagram controls.
 7. **Operations** (1 session): automations with Run now (GitHub token secret), kill switches, health and free-tier meters, security view.
-8. **Governance polish**: quarterly access review, second-approver option, exports.
+8. **Governance polish**: quarterly access review, exports, the nice-to-have features.
 
 Each phase: build, check on desktop and phone in light and dark, run the build and smoke test, push, log in `ISSUES-LOG.md`.
 
-## 11. Questions for the owner (answer these and I start phase 1)
+## 11. The owner's answers (26 Dec 2026)
 
-1. **Roles**: are four roles (Viewer, Editor, Admin, Owner) right, or do you want only three (drop Viewer)?
-2. **Helpers**: do you plan to add other people soon, and what would each do (content checking, support, social)? This decides how much of Editor and Admin to build first.
-3. **Two-factor** for Owner and Admin before money and role changes: yes (recommended) or later?
-4. **Refunds** from the console (calls Razorpay through the existing refund script logic): yes now, or view-only until live payments are on?
-5. **Admin caps**: is 20 AI top-ups a day per Admin a good limit?
-6. **Privacy**: should Viewer and Editor see learner usernames only (recommended), never emails?
-7. **First insights to build**: which three matter most to you right now (suggested: Funnel by source, Learning outcomes by topic, AI latency)?
-8. **Cloudflare Access** wall in front of `/admin`: try it, or skip while on workers.dev?
+| Question | Answer |
+|---|---|
+| Roles | The four roles, plus helper roles; Owner assigns any, Admin assigns the levels below |
+| Two-factor | Yes |
+| Refunds from the console | Later |
+| Admin cap of 20 AI top-ups a day | Agreed |
+| Who sees emails | Each level sees the levels below; Viewers see none; Owner sees all |
+| First insights (funnel, learning outcomes, AI latency) | Yes, real and live, and more |
+| Cloudflare Access | My choice: skipped for now |
+| Approval layer | Yes, for a few critical actions only |
+
+Still to confirm: whether **Admin** may see learner emails (planned: yes).

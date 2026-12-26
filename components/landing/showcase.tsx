@@ -19,9 +19,16 @@ const FEATURES = [
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const prefersReduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Where to go after trying a demo: quiet while you play, filled once you have finished it. */
+function Go({ n, done }: { n: number; done?: boolean }) {
+  const f = FEATURES[n];
+  return <Link href={f.href} data-no-wipe className={done ? "sc-go" : "sc-next"}>{f.cta} →</Link>;
+}
+
 /* 1 · Study lab: two's complement bits */
 function StudyDemo() {
   const [bits, setBits] = useState([1, 1, 1, 1, 0, 1, 1, 0]);
+  const [tried, setTried] = useState(false);
   const u = bits.reduce((n, b) => n * 2 + b, 0);
   const s = bits[0] ? u - 256 : u;
   return (
@@ -31,11 +38,12 @@ function StudyDemo() {
       <div className="sc-bits" role="group" aria-label="Eight bits">
         {bits.map((b, i) => (
           <button key={i} type="button" className={b ? "on" : ""} aria-pressed={!!b} aria-label={`Bit ${7 - i}`}
-            onClick={() => setBits((x) => x.map((v, j) => (j === i ? 1 - v : v)))}>{b}<i>{i === 0 ? "-128" : 2 ** (7 - i)}</i></button>
+            onClick={() => { setTried(true); setBits((x) => x.map((v, j) => (j === i ? 1 - v : v))); }}>{b}<i>{i === 0 ? "-128" : 2 ** (7 - i)}</i></button>
         ))}
       </div>
       <div className="sc-read"><div><b>{u}</b><small>unsigned</small></div><div><b className={s < 0 ? "neg" : ""}>{s}</b><small>two&apos;s complement</small></div></div>
       <p className="sc-hint">Try flipping the left-most bit: it carries a negative weight.</p>
+      <Go n={0} done={tried} />
     </div>
   );
 }
@@ -45,6 +53,8 @@ const QS = [
   { q: "Which sort is NOT stable?", o: ["Merge sort", "Heap sort", "Insertion sort"], a: 1 },
   { q: "Worst case of binary search?", o: ["O(n)", "O(log n)", "O(n log n)"], a: 1 },
   { q: "Which needs a stack?", o: ["DFS", "BFS", "Dijkstra"], a: 0 },
+  { q: "Which layer routes packets?", o: ["Transport", "Data link", "Network"], a: 2 },
+  { q: "Which normal form removes partial dependency?", o: ["2NF", "1NF", "BCNF"], a: 0 },
 ];
 function ClashDemo() {
   const [qi, setQi] = useState(0);
@@ -52,7 +62,7 @@ function ClashDemo() {
   const [foe, setFoe] = useState(100);
   const [fx, setFx] = useState<"" | "hit" | "miss">("");
   const [end, setEnd] = useState<"" | "win" | "lose">("");
-  const q = QS[qi % QS.length];
+  const q = QS[Math.min(qi, QS.length - 1)]; // a round ends within five questions, so none repeats
   const pick = (i: number) => {
     if (fx || end) return;
     const ok = i === q.a;
@@ -64,7 +74,6 @@ function ClashDemo() {
       setFx("");
       if (nf === 0 || nm === 0) {
         setEnd(nf === 0 ? "win" : "lose");
-        window.setTimeout(() => { setFoe(100); setMe(100); setEnd(""); setQi((n) => n + 1); }, 1700);
       } else setQi((n) => n + 1);
     }, prefersReduced() ? 80 : 650);
   };
@@ -76,11 +85,12 @@ function ClashDemo() {
         <span className="sc-shot" />
         <div className="sc-tower foe"><svg viewBox="0 0 60 80"><path d="M6 80V30h8v8h8v-8h8v8h8v-8h8v8h8V30h0v50z" /><path d="M24 80V58a6 6 0 0 1 12 0v22" className="gate" /></svg><i style={{ ["--hp" as string]: `${foe}%` }}><b /></i><em>Rival</em></div>
       </div>
-      {end ? <p className="sc-end">{end === "win" ? "Citadel broken. You win." : "Your citadel fell. Rematch?"}</p> : (
+      {end ? <><p className="sc-end">{end === "win" ? "Citadel broken. You win." : "Your citadel fell. Take it back in the arena."}</p><Go n={1} done /></> : (
         <>
           <h4 key={qi}>{q.q}</h4>
           <div className="sc-opts">{q.o.map((o, i) => <button key={o} type="button" onClick={() => pick(i)}>{String.fromCharCode(65 + i)}<span>{o}</span></button>)}</div>
           <div className="sc-clock" key={`c${qi}`} aria-hidden><b /></div>
+          <Go n={1} />
         </>
       )}
     </div>
@@ -108,7 +118,7 @@ function MentorDemo() {
       {on ? (
         <p className="ai"><MentorLogo className="h-7" mode="still" /><span>{REPLY.slice(0, n)}{n < REPLY.length && <u />}</span></p>
       ) : <button type="button" className="sc-go" onClick={ask}>Ask the Mentor →</button>}
-      {on && n >= REPLY.length && <button type="button" className="sc-again" onClick={() => { setOn(false); setN(0); }}>Reset</button>}
+      {!on || n >= REPLY.length ? <Go n={2} done={on} /> : null}
     </div>
   );
 }
@@ -122,7 +132,8 @@ function HallDemo() {
       <small className="sc-kick">GATE CSE · 65 questions · 3 hours</small>
       <div className="sc-pal" role="img" aria-label={`${done} of 65 answered`}>{Array.from({ length: 65 }, (_, i) => <span key={i} className={st(i)}>{i + 1}</span>)}</div>
       <div className="sc-row"><div><b>{done}</b><small>/ 65 answered</small></div>
-        <button type="button" className="sc-go" onClick={() => setDone((d) => (d >= 65 ? 0 : Math.min(65, d + 6)))}>{done >= 65 ? "Reset palette" : "Answer 6 more →"}</button></div>
+        {done < 65 ? <button type="button" data-no-wipe className="sc-go" onClick={() => setDone((d) => Math.min(65, d + 12))}>Answer more →</button> : <Go n={3} done />}</div>
+      {done < 65 && <Go n={3} />}
     </div>
   );
 }
@@ -170,14 +181,6 @@ export function Showcase() {
     if (r.doc) window.scrollTo({ top: to, behavior: "smooth" }); else r.sc.scrollTo({ top: to, behavior: "smooth" });
   };
 
-  // Cursor light on the stage (fine pointers only; CSS reads --mx/--my).
-  const light = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") return;
-    const b = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - b.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - b.top}px`);
-  };
-
   const f = FEATURES[i];
   return (
     <section className="ld-show" ref={sec} data-show>
@@ -190,9 +193,9 @@ export function Showcase() {
                 <i>{x.k}</i><span>{x.h}</span>
               </button>
             ))}
-            <div className="sc-copy" key={f.k}><p>{f.p}</p><Link href={f.href} className="ld-sub">{f.cta} →</Link></div>
+            <div className="sc-copy" key={f.k}><p>{f.p}</p></div>
           </div>
-          <div className="sc-stage" onPointerMove={light}>
+          <div className="sc-stage">
             <div className="sc-pane" data-on={i === 0}><StudyDemo /></div>
             <div className="sc-pane" data-on={i === 1}><ClashDemo /></div>
             <div className="sc-pane" data-on={i === 2}><MentorDemo /></div>

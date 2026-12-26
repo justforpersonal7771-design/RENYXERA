@@ -40,10 +40,23 @@ export function AppScrollbar() {
     const ask = () => { if (!raf) raf = requestAnimationFrame(layout); };
     const poke = () => { ask(); t.classList.add("live"); window.clearTimeout(hideT); hideT = window.setTimeout(() => t.classList.remove("live"), 1100); };
     const onScroll = (e: Event) => { if (((e.target as HTMLElement | null)?.id === "app-scroll" || (e.target as HTMLElement | null)?.hasAttribute?.("data-study-scroll"))) poke(); };
+    // A moving pointer or keyboard focus inside the page shows the bar too, unless an inner area with its own scroll is in use.
+    const inPage = (from: EventTarget | null) => {
+      let n = from instanceof Element ? from : null;
+      while (n && n !== sc) {
+        if (n.scrollHeight > n.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) return false;
+        n = n.parentElement;
+      }
+      return !!n;
+    };
+    let last = 0;
+    const move = (e: Event) => { const now = performance.now(); if (now - last < 120) return; last = now; if (inPage(e.target)) poke(); };
     const down = (e: PointerEvent) => { if (!sc) return; t.setPointerCapture(e.pointerId); drag = { y: e.clientY, top: sc.scrollTop }; t.classList.add("drag"); e.preventDefault(); };
     const mv = (e: PointerEvent) => { if (!drag || !sc) return; const r = sc.getBoundingClientRect(); const h = t.offsetHeight; sc.scrollTop = drag.top + ((e.clientY - drag.y) / Math.max(1, r.height - h)) * (sc.scrollHeight - sc.clientHeight); };
     const up = () => { drag = null; t.classList.remove("drag"); };
     document.addEventListener("scroll", onScroll, true);
+    document.addEventListener("mousemove", move, { passive: true });
+    document.addEventListener("focusin", move);
     window.addEventListener("resize", ask);
     t.addEventListener("pointerdown", down); t.addEventListener("pointermove", mv); t.addEventListener("pointerup", up); t.addEventListener("pointercancel", up);
     const iv = window.setInterval(ask, 500); // content height changes as pages load; a light poll keeps the thumb honest
@@ -51,6 +64,8 @@ export function AppScrollbar() {
     return () => {
       document.documentElement.classList.remove("app-sb-on");
       document.removeEventListener("scroll", onScroll, true);
+      document.removeEventListener("mousemove", move);
+      document.removeEventListener("focusin", move);
       window.removeEventListener("resize", ask);
       window.clearInterval(iv); window.clearTimeout(hideT); cancelAnimationFrame(raf);
     };

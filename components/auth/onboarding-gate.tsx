@@ -42,8 +42,13 @@ export function OnboardingGate() {
   const setProfile = useAuthStore((s) => s.setProfile);
   const upcoming = upcomingExamYear();
 
-  // Only once migration 0007 exists (the column is present) and the account isn't set up.
-  const needed = !!user && !!profile && "onboarded_at" in profile && !profile.onboarded_at;
+  // Only once migration 0007 exists (the column is present) and the account isn't set up: never onboarded, a required
+  // detail still empty (older accounts), or no paper confirmed (its save can fail after the rest was saved).
+  const p = profile as (Profile & { branch_confirmed_at?: string | null }) | null;
+  const needed = !!user && !!p && "onboarded_at" in p && (
+    !p.onboarded_at || !p.username || !p.display_name || !p.aspirant_status ||
+    (availableBranches().length > 1 && "branch_confirmed_at" in p && !p.branch_confirmed_at)
+  );
 
   const [displayName, setDisplayName] = useState("");
   const [phone, setPhone] = useState("");
@@ -61,7 +66,8 @@ export function OnboardingGate() {
     return branches.some((b) => b.code === g) ? g : branches[0]?.code ?? "CSE";
   });
   const [branchOk, setBranchOk] = useState(false);
-  const multiBranch = branches.length > 1;
+  // A paper already confirmed is not asked again (it changes only from Profile).
+  const multiBranch = branches.length > 1 && !(profile as { branch_confirmed_at?: string | null } | null)?.branch_confirmed_at;
   const [error, setError] = useState<string | null>(null);
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
@@ -73,6 +79,7 @@ export function OnboardingGate() {
     setDisplayName((d) => d || profile.display_name || user?.email?.split("@")[0]?.replace(/[._\d]+/g, " ").trim() || "");
     setUsername((u) => u || (profile.username ?? ""));
     if (profile.target_year && profile.target_year >= upcoming) setYear(profile.target_year);
+    if (profile.aspirant_status) setStatus((s) => s || profile.aspirant_status!);
     if (isAvatarStyleId(profile.avatar_style) && profile.avatar_seed) setAvatar({ style: profile.avatar_style, seed: profile.avatar_seed });
   }, [needed, profile, user, upcoming]);
 
@@ -136,7 +143,7 @@ export function OnboardingGate() {
       aspirant_status: status,
       avatar_style: avatar.style,
       avatar_seed: avatar.seed,
-      onboarded_at: new Date().toISOString(),
+      onboarded_at: profile.onboarded_at ?? new Date().toISOString(),
       // Only sent when entered, so onboarding never depends on the phone columns' grant.
       ...(phone ? { phone: `+91${phone}`, contact_opt_in: optIn } : {}),
     };
@@ -150,11 +157,12 @@ export function OnboardingGate() {
       return setError("Couldn't save your details. Please try again.");
     }
     // Branch: set through set_initial_branch (target_branch is not client-writable after 0026).
-    const br = await setAccountBranch(supabase, "initial", branch, user.id);
+    const confirmed = (profile as { branch_confirmed_at?: string | null }).branch_confirmed_at;
+    const br = confirmed ? { ok: true as const } : await setAccountBranch(supabase, "initial", branch, user.id);
     if (!br.ok) return setError(br.message);
     setDone((data as Profile)?.student_id || profile.student_id || "—");
-    setProfile({ ...profile, ...(data as Profile), target_branch: branch });
-    if (branch !== getCurrentBranch()) setTimeout(() => applyAccountBranch(user.id, branch), 2500); // after the welcome card
+    setProfile({ ...profile, ...(data as Profile), ...(confirmed ? {} : { target_branch: branch, branch_confirmed_at: new Date().toISOString() }) } as Profile);
+    if (!confirmed && branch !== getCurrentBranch()) setTimeout(() => applyAccountBranch(user.id, branch), 2500); // after the welcome card
   };
 
   const signOut = async () => {
