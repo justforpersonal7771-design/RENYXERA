@@ -11,6 +11,7 @@ import { getVerifiedClaims } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getEntitlement } from "@/lib/billing/server";
 import { AI_DAILY, FREE_AI_DAILY, PRO_AI_DAILY, PLUS_PRACTICE_SETS_DAILY, FREE_PRACTICE_SETS_TASTER } from "@/lib/billing/plans";
+import { isSwitchedOff } from "@/lib/server/switches";
 
 export const runtime = "nodejs";
 
@@ -291,6 +292,9 @@ export async function POST(req: NextRequest) {
       logAi(parsed.data.type, tier, "cached", startedAt);
       return NextResponse.json({ text: cached.response, cached: true });
     }
+
+    // Switched off in the admin console: saved answers above still open, new ones wait.
+    if (await isSwitchedOff("ai")) return NextResponse.json({ error: "The AI Mentor is paused for a short while. Please try again later." }, { status: 503 });
 
     // 7D: a paid tier's allowance applies only on one of the account's registered devices.
     let tierHere = (await getEntitlement(userId)).tier;

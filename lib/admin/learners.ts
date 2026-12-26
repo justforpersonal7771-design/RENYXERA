@@ -2,15 +2,15 @@
  * Rules for actions on a learner (docs/roadmap/R31-ADMIN-REBUILD-PLAN.md sections 4 and 4.3). Pure, no path imports,
  * so the server, the screen (preview) and scripts/check-admin-roles.ts share them.
  */
-export type ActionKind = "plan" | "ban" | "credits" | "branch";
+export type ActionKind = "plan" | "study" | "ban" | "credits" | "branch";
 export const CREDIT_DAILY_CAP = 20;
 export const MAX_CREDITS = 100;
 export const MAX_DAYS = 730;
 export const CREDIT_DAYS = 30;
 
-/** The Owner acts at once. An Admin's plan and ban changes always wait; credits and paper moves wait once today's cap is used. */
+/** The Owner acts at once. An Admin's plan, study and ban changes always wait; credits and paper moves wait once today's cap is used. */
 export const needsApproval = (role: string, kind: ActionKind, usedToday: number) =>
-  role !== "owner" && (kind === "plan" || kind === "ban" || usedToday >= CREDIT_DAILY_CAP);
+  role !== "owner" && (kind === "plan" || kind === "study" || kind === "ban" || usedToday >= CREDIT_DAILY_CAP);
 
 export type PlanRow = { plan: string; validUntil: string | null; branch: string | null };
 export type PlanChange = { op: "grant"; tier: "plus" | "pro"; days: number } | { op: "revoke" };

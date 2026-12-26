@@ -3,6 +3,7 @@ import { getGoogleGenAIClient, AI_ROUTE } from "@/lib/ai/gemini";
 import { PromptBuilder } from "@/lib/ai/ai-prompts";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { PREGEN_KINDS, sharedCacheKey } from "@/lib/ai/shared-cache";
+import { logged } from "@/lib/server/jobs";
 
 export const runtime = "nodejs";
 
@@ -38,7 +39,7 @@ function isQuotaError(err: unknown) {
   return /429|RESOURCE_EXHAUSTED|quota/i.test(s);
 }
 
-export async function POST(req: NextRequest) {
+async function run(req: NextRequest): Promise<NextResponse> {
   const secret = process.env.PREGEN_SECRET || "";
   if (!secret || !safeEqual(req.headers.get("x-pregen-secret") ?? "", secret)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   const body = await req.json().catch(() => ({}));
@@ -139,3 +140,5 @@ export async function POST(req: NextRequest) {
   await db.from("ai_pregen_control").update({ cursor, pass, paused_until: null, last_run_at: new Date().toISOString(), last_message: message || `Processed up to item ${cursor} of ${total} (pass ${pass}).`, updated_at: new Date().toISOString() }).eq("id", 1);
   return NextResponse.json({ ok: true, state: message ? "complete" : "running", cursor, total, pass, done });
 }
+
+export const POST = logged("ai-pregen", run);

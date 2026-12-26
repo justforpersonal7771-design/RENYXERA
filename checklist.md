@@ -921,6 +921,11 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Owner ran `0077_admin_insights.sql` (26 Dec); five views checked against the real database
 - [x] Owner set up two-factor on the owner account (26 Dec)
 - [x] Loading, not-found and error screens redesigned; staff picker from accounts; dependency fixes
-- [ ] Owner: run `0078_hide_test_activity.sql` to take old test runs out of the numbers
+- [x] Owner ran `0078_hide_test_activity.sql` (26 Dec); test events moved to `events_test`
 - [ ] Dependency findings that need major upgrades (tar, terser via OpenNext)
-- [ ] Admin phase 5: money (orders, coupons, failed payments, plan expiries)
+- [x] Admin phases 5 to 8: money, growth, operations, access review, CSV, Ctrl+K, daily summary
+- [x] Study materials can be given or revoked by hand; Topper and Rank were already there
+- [x] Admin section list regrouped for phones and desktop
+- [ ] Owner: run `0079_admin_operations.sql`
+- [ ] Owner: try one hand-given study pack and one announcement on the live site
+- [ ] Later: refunds, community moderation, view as learner, data-request tracker

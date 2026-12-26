@@ -12,6 +12,7 @@ import { evaluateCoupon } from "@/lib/billing/coupons";
 import { branchByCode } from "@/lib/branches";
 import { BUNDLES } from "@/lib/study/packs";
 import { ownedPacks, studyValidUntil } from "@/lib/study/server";
+import { isSwitchedOff } from "@/lib/server/switches";
 
 export const runtime = "nodejs";
 
@@ -36,6 +37,7 @@ const schema = z.object({
 export async function POST(req: NextRequest) {
   if (isCrossOriginRequest(req)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   if (BILLING_MODE === "interest") return NextResponse.json({ error: "Payments aren't open yet." }, { status: 409 });
+  if (await isSwitchedOff("checkout")) return NextResponse.json({ error: "Payments are paused for a short while. Please try again later." }, { status: 503 });
   const provider = activeProvider();
   if (!provider) return NextResponse.json({ error: "Payments aren't configured yet." }, { status: 503 });
   if (!checkRateLimit(`order:ip:${getClientKey(req)}`, { limit: 5, windowMs: 10 * 60_000 }).allowed) {

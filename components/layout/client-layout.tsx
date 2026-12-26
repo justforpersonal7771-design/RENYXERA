@@ -35,6 +35,7 @@ import { testCentreTint } from "@/lib/test-centre/brand";
 import { useAuthStore } from "@/store/use-auth-store";
 import { OnboardingGate } from "@/components/auth/onboarding-gate";
 import { GuestLimit } from "@/components/auth/guest-limit";
+import { AnnouncementBar } from "@/components/system/announcement-bar";
 
 // Pop-up hosts draw nothing until something opens them, so their code loads after first paint, not before it.
 const UpgradeModalHost = dynamic(() => import("@/components/billing/upgrade-modal").then((m) => m.UpgradeModalHost), { ssr: false });
@@ -301,6 +302,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
             data-section={sectionTint(pathname)}
           >
             {!focus && <PlanExpiryNotice />}
+            {!focus && !bare && <AnnouncementBar />}
             {!focus && <TestCentreBar />}
             {children}
           </motion.div>

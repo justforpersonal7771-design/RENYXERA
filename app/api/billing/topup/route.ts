@@ -9,6 +9,7 @@ import { isDisposableEmail, customerPhone } from "@/lib/billing/server";
 import { activeProvider } from "@/lib/billing/providers";
 import { getUserBranch } from "@/lib/server/branch";
 import { TOPUP_EXPIRY_DAYS, TOPUP_PACKS } from "@/lib/billing/ai-topups";
+import { isSwitchedOff } from "@/lib/server/switches";
 
 export const runtime = "nodejs";
 
@@ -34,6 +35,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   if (isCrossOriginRequest(req)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   if (BILLING_MODE === "interest") return NextResponse.json({ error: "Payments aren't open yet." }, { status: 409 });
+  if (await isSwitchedOff("checkout")) return NextResponse.json({ error: "Payments are paused for a short while. Please try again later." }, { status: 503 });
   const provider = activeProvider();
   if (!provider) return NextResponse.json({ error: "Payments aren't configured yet." }, { status: 503 });
   if (!checkRateLimit(`topup:ip:${getClientKey(req)}`, { limit: 5, windowMs: 10 * 60_000 }).allowed) {

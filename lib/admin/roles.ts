@@ -38,7 +38,18 @@ export type Permission =
   | "reports.triage"     // accept, reject and close reports
   | "content.view"       // look up questions with their answer keys
   | "content.key"        // change an answer key (Editor, Content checker: asks an Admin)
-  | "content.publish";   // retire or restore a Forge question
+  | "content.publish"    // retire or restore a Forge question
+  | "money.view"         // orders, coupons, plans ending
+  | "money.check"        // ask the payment company about an unfinished order
+  | "coupons.create"     // make a coupon (Admin: asks the Owner)
+  | "coupons.manage"     // pause or resume a coupon
+  | "growth.view"        // announcements, campaign links, social calendar, referrals
+  | "campaigns.edit"     // save and delete campaign links
+  | "announce.draft"     // write an announcement
+  | "announce.publish"   // put it in front of learners, or take it down
+  | "ops.view"           // switches, jobs, health, errors
+  | "ops.jobs"           // run a background job now
+  | "ops.switch";        // turn a feature off or on (payments: Admin asks the Owner)
 
 const GRANTS: Record<Permission, Role[]> = {
   "insights.view": ["owner", "admin", "viewer"],
@@ -62,6 +73,17 @@ const GRANTS: Record<Permission, Role[]> = {
   "content.view": ["owner", "admin", "editor", "checker", "viewer"],
   "content.key": ["owner", "admin", "editor", "checker"],
   "content.publish": ["owner", "admin", "editor"],
+  "money.view": ["owner", "admin"],
+  "money.check": ["owner", "admin"],
+  "coupons.create": ["owner", "admin"],
+  "coupons.manage": ["owner"],
+  "growth.view": ["owner", "admin", "editor", "marketer", "viewer"],
+  "campaigns.edit": ["owner", "admin", "editor", "marketer"],
+  "announce.draft": ["owner", "admin", "editor", "marketer"],
+  "announce.publish": ["owner", "admin"],
+  "ops.view": ["owner", "admin", "viewer"],
+  "ops.jobs": ["owner", "admin"],
+  "ops.switch": ["owner", "admin"],
 };
 
 export const can = (role: Role, p: Permission) => GRANTS[p].includes(role);

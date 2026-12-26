@@ -18,7 +18,11 @@ export default function DashboardError({
 
   useEffect(() => {
     console.error(error);
-    if (!stale) reportError(error, { digest: error.digest, boundary: "dashboard" });
+    if (!stale) {
+      reportError(error, { digest: error.digest, boundary: "dashboard" });
+      // The admin console's error list (Operations): path and message only.
+      void fetch("/api/client-error", { method: "POST", keepalive: true, body: JSON.stringify({ page: window.location.pathname.slice(0, 120), message: `${error.name}: ${error.message}`.slice(0, 500) }) }).catch(() => {});
+    }
     // A new version was deployed while this tab was open — load it instead of erroring.
     if (stale) { if (!reloadForNewVersion()) setReloading(false); return; }
     // Most other load errors clear on a fresh page (a slow or overloaded server, an old tab): reload once, then show the screen.

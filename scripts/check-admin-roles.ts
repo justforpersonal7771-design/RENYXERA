@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { ROLE_IDS, ROLES, assignableRoles, can, canDecide, canManage, canSeeEmail, needsSecondFactor, permissionsOf } from "../lib/admin/roles.ts";
 import { CREDIT_DAILY_CAP, needsApproval, planAfter } from "../lib/admin/learners.ts";
 import { checkKey, keyText, reportTarget } from "../lib/admin/content.ts";
+import { checkCoupon, switchNeedsApproval, toCsv } from "../lib/admin/ops.ts";
 
 const who = (role: (typeof ROLE_IDS)[number], id: string = role) => ({ id, role });
 
@@ -81,3 +82,27 @@ assert.deepEqual(planAfter(running("pro", 10), { op: "revoke" }, "CSE", now), { 
 assert.ok("error" in planAfter(running("pro", -1), { op: "revoke" }, "CSE", now));
 assert.equal(needsSecondFactor("admin") && needsSecondFactor("owner") && !needsSecondFactor("editor"), true);
 console.log("admin role rules: all checks passed");
+
+// phases 5 to 8: money is Owner and Admin, only the Owner pauses a coupon or flips payments without asking
+assert.deepEqual(ROLE_IDS.filter((r) => can(r, "money.view")), ["owner", "admin"]);
+assert.deepEqual(ROLE_IDS.filter((r) => can(r, "coupons.manage")), ["owner"]);
+assert.deepEqual(ROLE_IDS.filter((r) => can(r, "announce.publish")), ["owner", "admin"]);
+assert.deepEqual(ROLE_IDS.filter((r) => can(r, "ops.switch")), ["owner", "admin"]);
+assert.deepEqual(ROLE_IDS.filter((r) => canDecide(r, "money.coupon")), ["owner"]);
+assert.deepEqual(ROLE_IDS.filter((r) => canDecide(r, "ops.switch")), ["owner"]);
+assert.equal(switchNeedsApproval("admin", "checkout"), true);
+assert.equal(switchNeedsApproval("admin", "ai"), false);
+assert.equal(switchNeedsApproval("owner", "checkout"), false);
+
+const coupon = { code: "FRIEND20", percentOff: 20, amountOffPaise: null, maxUses: 100, expiresOn: "2027-01-31", note: "" };
+assert.equal(checkCoupon(coupon, "2026-12-26"), null);
+assert.ok(checkCoupon({ ...coupon, percentOff: 61 }, "2026-12-26"));
+assert.ok(checkCoupon({ ...coupon, amountOffPaise: 1000 }, "2026-12-26"), "one kind of discount only");
+assert.ok(checkCoupon({ ...coupon, code: "a b" }, "2026-12-26"));
+assert.ok(checkCoupon({ ...coupon, expiresOn: "2026-12-25" }, "2026-12-26"));
+
+// spreadsheet formulas in names are defused, commas and quotes are kept
+assert.equal(toCsv([["=1+1", 'say "hi", ok', -5, null]]), `'=1+1,"say ""hi"", ok",-5,`);
+console.log("phase 5 to 8 rules ok");
+assert.equal(needsApproval("admin", "study", 0), true);
+assert.equal(needsApproval("owner", "study", 0), false);

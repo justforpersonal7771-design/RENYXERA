@@ -8,8 +8,8 @@ import { istDateStr } from "@/lib/time/ist";
 import { BTN_MAIN, BTN_SOFT, CodeForm, FIELD, LABEL, Note, Panel, type Me } from "@/components/admin/ui";
 import { Loading } from "@/components/ui/states";
 
-type Person = { id: string; role: Role; name: string; username: string | null; email: string | null; lastSignIn: string | null; addedAt: string; editable: boolean };
-type Change = { method: "POST" | "PATCH" | "DELETE"; body: Record<string, unknown> };
+type Person = { id: string; role: Role; name: string; username: string | null; email: string | null; lastSignIn: string | null; addedAt: string; reviewedAt: string | null; editable: boolean };
+type Change = { method: "POST" | "PATCH" | "DELETE" | "PUT"; body: Record<string, unknown> };
 
 function RolePicker({ roles, value, onChange, name }: { roles: Role[]; value: Role | ""; onChange: (r: Role) => void; name: string }) {
   return (
@@ -108,6 +108,7 @@ export function Staff({ me, goSecurity }: { me: Me; goSecurity: () => void }) {
   const [pending, setPending] = useState<{ change: Change; factorId: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const canAdd = me.assignable.length > 0 && !me.legacy;
+  const [openedAt] = useState(() => Date.now());
 
   const load = useCallback(async () => {
     const res = await fetch("/api/admin/staff", { cache: "no-store" });
@@ -150,6 +151,7 @@ export function Staff({ me, goSecurity }: { me: Me; goSecurity: () => void }) {
                   </div>
                   <span className="border border-[var(--text-primary)] px-2 py-0.5 font-mono text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-[var(--text-primary)]">{ROLES[p.role].name}</span>
                   <span className="w-40 text-[12px] tabular-nums text-[var(--text-secondary)]">{p.lastSignIn ? `Last sign-in ${istDateStr(new Date(p.lastSignIn))}` : "Never signed in"}</span>
+                  {p.editable && openedAt - Date.parse(p.reviewedAt ?? p.addedAt) > 90 * 86400_000 && <button type="button" disabled={busy} onClick={() => void send({ method: "PUT", body: { id: p.id } })} className={BTN_SOFT}>Still needed</button>}
                   {p.editable && <button type="button" onClick={() => setEditing(editing?.id === p.id ? null : { id: p.id, role: p.role, reason: "" })} aria-expanded={editing?.id === p.id} className={BTN_SOFT}>Change</button>}
                 </div>
                 {editing?.id === p.id && (

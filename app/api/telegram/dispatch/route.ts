@@ -6,6 +6,8 @@ import { TG_LIMITS, isQuiet, istParts, istToMs, quietEndMs } from "@/lib/telegra
 import { refreshMembership, type Account, type Db } from "@/lib/telegram/server";
 import { appLink, blockLine, blocksOn, countdownLine } from "@/lib/telegram/messages";
 import type { Tier } from "@/lib/billing/plans";
+import { logged } from "@/lib/server/jobs";
+import { ownerSummary } from "@/lib/server/owner-summary";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -17,7 +19,7 @@ type Reminder = { id: number; user_id: string; kind: "block" | "timer" | "alarm"
  * due: reminders, timers, alarms, the morning digest, the evening roll-forward prompt, the weekly review, mock
  * alerts, plan-ending alerts, and re-checks channel membership. Every send checks the member's plan again.
  */
-export async function POST(req: NextRequest) {
+async function run(req: NextRequest): Promise<NextResponse> {
   const secret = process.env.PREGEN_SECRET || "";
   if (!secret || req.headers.get("x-pregen-secret") !== secret) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   if (!process.env.TELEGRAM_BOT_TOKEN) return NextResponse.json({ error: "Bot not configured" }, { status: 503 });
@@ -156,6 +158,9 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  // Once a day after 9 pm IST: the Owner's summary (admin console). Numbers only, no learner details.
+  if (t.hhmm >= "21:00") await ownerSummary(db, t.date, out);
+
   // 3 · Mock alerts for everyone, on every plan: 1 day before, 5 PM the evening before (revise), 30 minutes before, and results published
   const { data: mocks } = await db.from("mock_events").select("id, title, starts_at, results_at, branch_code").or(`and(starts_at.gt.${new Date(now).toISOString()},starts_at.lt.${new Date(now + 25 * 3600_000).toISOString()}),and(results_at.lte.${new Date(now).toISOString()},results_at.gt.${new Date(now - 6 * 3600_000).toISOString()})`);
   if (mocks?.length && linked.length) {
@@ -204,3 +209,5 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json(out);
 }
+
+export const POST = logged("telegram-dispatch", run);

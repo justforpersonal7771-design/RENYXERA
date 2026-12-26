@@ -7,9 +7,10 @@ import { ROLES, isRole } from "@/lib/admin/roles";
 import { istDateStr } from "@/lib/time/ist";
 import { actionLine, when } from "@/components/admin/format";
 import { BTN_MAIN, CodeForm, LABEL, Note, Panel } from "@/components/admin/ui";
+import { CsvButton } from "@/components/admin/extra";
 import { Loading } from "@/components/ui/states";
 
-type Entry = { id: number; at: string; actor: string | null; actor_role: string; action: string; target: string | null; detail: Record<string, unknown> & { role?: string; from?: string; to?: string | null; action?: string; question?: string }; reason: string | null };
+type Entry = { id: number; at: string; actor: string | null; actor_role: string; action: string; target: string | null; detail: Record<string, unknown> & { role?: string; from?: string; to?: string | null; action?: string; question?: string; code?: string }; reason: string | null };
 
 const roleName = (r?: string | null) => (r && isRole(r) ? ROLES[r].name : r ?? "");
 const say = (e: Entry) =>
@@ -17,22 +18,30 @@ const say = (e: Entry) =>
   : e.action === "staff.remove" ? `removed ${e.target} (was ${roleName(e.detail.from)})`
   : e.action === "staff.role" ? `changed ${e.target} from ${roleName(e.detail.from)} to ${roleName(e.detail.to)}`
   : e.action === "learner.note" ? `wrote a support note on ${e.target}`
-  : e.action === "approval.request" ? `asked to: ${actionLine(String(e.detail.action), e.detail)} · ${e.target ?? e.detail.question}`
-  : e.action === "approval.approve" || e.action === "approval.reject" ? `${e.action === "approval.reject" ? "rejected" : "approved"}: ${actionLine(String(e.detail.action), {})} · ${e.target ?? e.detail.question}`
+  : e.action === "approval.request" ? `asked to: ${actionLine(String(e.detail.action), e.detail)} · ${e.target ?? e.detail.question ?? e.detail.code ?? e.detail.name}`
+  : e.action === "approval.approve" || e.action === "approval.reject" ? `${e.action === "approval.reject" ? "rejected" : "approved"}: ${actionLine(String(e.detail.action), {})} · ${e.target ?? e.detail.question ?? e.detail.code}`
   : e.action === "question.key" ? `changed the answer key of ${e.detail.question} from ${e.detail.from} to ${e.detail.to}`
   : e.action === "question.status" ? `${e.detail.to === "retired" ? "retired" : "approved"} ${e.detail.question}`
   : e.action.startsWith("report.") ? `marked the reports on ${e.detail.question} as ${e.action === "report.open" ? "open again" : e.action === "report.accepted" ? "to be fixed" : e.action.slice(7)}`
+  : e.action === "money.check" ? `checked an order of ${e.target} with the payment company`
+  : e.action === "money.coupon" ? `created the coupon ${e.detail.code}`
+  : e.action === "money.coupon.active" ? `${e.detail.on ? "resumed" : "paused"} the coupon ${e.detail.code}`
+  : e.action === "ops.switch" ? `turned ${e.detail.off ? "off" : "on"} ${e.detail.name}`
+  : e.action === "ops.run" ? `ran the job: ${e.detail.job}`
+  : e.action === "announce.save" ? `wrote an announcement: ${e.detail.text}`
+  : e.action === "announce.status" ? `${e.detail.to === "live" ? "published" : "took down"} an announcement: ${e.detail.text}`
+  : e.action === "staff.review" ? `confirmed that ${e.target} is still needed`
   : e.action.startsWith("learner.") ? `${actionLine(e.action, e.detail)} · ${e.target}`
   : `${e.action} ${e.target ?? ""}`;
 
-export function Audit({ legacy }: { legacy: boolean }) {
+export function Audit({ legacy, canExport }: { legacy: boolean; canExport: boolean }) {
   const [rows, setRows] = useState<Entry[] | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => { fetch("/api/admin/audit", { cache: "no-store" }).then(async (r) => (r.ok ? setRows((await r.json()).entries) : setFailed(true))).catch(() => setFailed(true)); }, []);
   return (
     <div className="space-y-4">
       {legacy && <Note>The log starts once <b>0075_admin_roles.sql</b> has been run.</Note>}
-      <Panel title="Audit log · newest first">
+      <Panel title="Audit log · newest first" aside={canExport ? <CsvButton name="audit-log" rows={[["Time (IST)", "Who", "Role", "What", "Reason"], ...(rows ?? []).map((e) => [when(e.at), e.actor, roleName(e.actor_role), say(e), e.reason])]} /> : undefined}>
         {failed ? <p className="text-[13px] text-[var(--text-secondary)]">Could not load the log.</p>
           : !rows ? <Loading rows={3} />
           : !rows.length ? <p className="text-[13px] text-[var(--text-secondary)]">Nothing has been changed from this console yet.</p>

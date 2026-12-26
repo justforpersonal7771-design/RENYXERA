@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { CREDIT_DAILY_CAP, CREDIT_DAYS, MAX_CREDITS, MAX_DAYS, needsApproval, planAfter, type ActionKind } from "@/lib/admin/learners";
 import { BRANCHES } from "@/lib/branches";
+import { BUNDLES, PACKS } from "@/lib/study/packs";
 import { BTN_MAIN, BTN_SOFT, FIELD, LABEL, Note, Panel, type Me } from "@/components/admin/ui";
 import { useSend } from "@/components/admin/use-send";
 import { day, planName, when } from "@/components/admin/format";
@@ -17,6 +18,7 @@ type Profile = {
   plan: { plan: string; validUntil: string | null; branch: string | null; source: string | null } | null;
   credits: number; tests: { total: number; recent: { id: string; server_started_at: string; status: string; server_score: number | null; server_max: number | null; mode: string }[] };
   orders: { id: string; plan_id: string; amount_paise: number; status: string; mode: string; created_at: string }[] | null;
+  study: { pack: string; until: string; bought: boolean }[] | null;
   notes: { id: number; at: string; author: string; body: string }[] | null; notesReady: boolean;
 };
 
@@ -24,11 +26,11 @@ const title = (x: { name: string | null; username: string | null }) => x.name ||
 const planRunning = (p: Profile["plan"]) => !!p?.validUntil && Date.parse(p.validUntil) > Date.now() && p.plan !== "free";
 const QUIET = "text-[13px] text-[var(--text-secondary)]";
 
-export function Learners({ me, goSecurity }: { me: Me; goSecurity: () => void }) {
+export function Learners({ me, goSecurity, first = null }: { me: Me; goSecurity: () => void; first?: string | null }) {
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<Hit[] | null>(null);
   const [failed, setFailed] = useState(false);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(first);
 
   useEffect(() => {
     const t = setTimeout(async () => {
@@ -128,6 +130,20 @@ function LearnerView({ id, me, goSecurity, back }: { id: string; me: Me; goSecur
             </ul>
           )}
         </Panel>
+        {p.study && (
+          <Panel title="Study materials">
+            {!p.study.length ? <p className={QUIET}>No study packs.</p> : (
+              <ul className="divide-y divide-[var(--border)]">
+                {p.study.map((s) => (
+                  <li key={s.pack} className="flex flex-wrap justify-between gap-2 py-2 text-[13px] text-[var(--text-primary)] first:pt-0">
+                    <span className="font-bold">{PACKS.find((x) => x.id === s.pack)?.name ?? s.pack}</span>
+                    <span className="tabular-nums">until {day(s.until)} · {s.bought ? "bought" : "given"}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+        )}
         {p.orders && (
           <Panel title="Payments">
             {!p.orders.length ? <p className={QUIET}>No orders.</p> : (
@@ -188,7 +204,7 @@ function Choices<T extends string>({ legend, name, value, onChange, options }: {
 function Actions({ p, me, busy, run }: { p: Profile; me: Me; busy: boolean; run: (body: Record<string, unknown>, done: () => void) => void }) {
   const has = (x: string) => me.permissions.includes(x);
   const kinds: [ActionKind, string][] = [
-    ...(has("learners.plan") ? [["plan", "Plan"] as [ActionKind, string]] : []),
+    ...(has("learners.plan") ? [["plan", "Plan"], ["study", "Study materials"]] as [ActionKind, string][] : []),
     ...(has("learners.credits") ? [["credits", "AI credits"], ["branch", "Paper"]] as [ActionKind, string][] : []),
     ...(has("learners.ban") && !p.isStaff ? [["ban", p.banned ? "Unblock" : "Block"] as [ActionKind, string]] : []),
   ];
@@ -200,18 +216,23 @@ function Actions({ p, me, busy, run }: { p: Profile; me: Me; busy: boolean; run:
   const [to, setTo] = useState("");
   const [reason, setReason] = useState("");
   const [typed, setTyped] = useState("");
+  const [packs, setPacks] = useState<string[]>([]);
+  const [term, setTerm] = useState<"season" | "days">("season");
 
   const [now] = useState(() => Date.now());
   const owner = me.role === "owner";
   const asks = needsApproval(me.role, kind, 0);
-  const mustType = owner && (kind === "plan" || kind === "ban");
+  const mustType = owner && (kind === "plan" || kind === "study" || kind === "ban");
   const word = kind.toUpperCase();
   const change = op === "grant" ? { op, tier, days: Number(days) } : { op };
   const next = kind === "plan" ? planAfter(p.plan && { plan: p.plan.plan, validUntil: p.plan.validUntil, branch: p.plan.branch }, change, p.paper, now) : null;
   const numberOk = (v: string, max: number) => Number.isInteger(Number(v)) && Number(v) >= 1 && Number(v) <= max;
-  const valid = kind === "plan" ? !("error" in next!) && (op === "revoke" || numberOk(days, MAX_DAYS)) : kind === "credits" ? numberOk(amount, MAX_CREDITS) : kind === "branch" ? !!to : true;
+  const termOk = op === "revoke" || term === "season" || numberOk(days, MAX_DAYS);
+  const valid = kind === "study" ? packs.length > 0 && termOk : kind === "plan" ? !("error" in next!) && (op === "revoke" || numberOk(days, MAX_DAYS)) : kind === "credits" ? numberOk(amount, MAX_CREDITS) : kind === "branch" ? !!to : true;
+  const packNames = packs.map((id) => PACKS.find((x) => x.id === id)?.name).join(", ");
   const preview =
-    kind === "plan" ? ("error" in next! ? next!.error : op === "revoke" ? `${planName(next!.plan)} ends now.` : numberOk(days, MAX_DAYS) ? `${planName(next!.plan)} until ${day(next!.validUntil)}.` : `Days: 1 to ${MAX_DAYS}.`)
+    kind === "study" ? (!packs.length ? "Pick at least one pack." : op === "revoke" ? `Ends now: ${packNames}.` : !termOk ? `Days: 1 to ${MAX_DAYS}.` : `${packs.length} pack${packs.length === 1 ? "" : "s"} ${term === "season" ? "to the end of their GATE season" : `for ${days} days`}. A pack running longer keeps its date.`)
+    : kind === "plan" ? ("error" in next! ? next!.error : op === "revoke" ? `${planName(next!.plan)} ends now.` : numberOk(days, MAX_DAYS) ? `${planName(next!.plan)} until ${day(next!.validUntil)}.` : `Days: 1 to ${MAX_DAYS}.`)
     : kind === "credits" ? `${amount || 0} AI credits, usable for ${CREDIT_DAYS} days.${owner ? "" : ` Admins get ${CREDIT_DAILY_CAP} top-ups and paper moves a day; after that the Owner decides.`}`
     : kind === "branch" ? (to ? `${p.paper} to ${to}. A running plan moves with it, and their own free change is not used up.` : "Pick the new paper.")
     : p.banned ? "They can sign in again." : "They cannot sign in again. A screen already open can keep working for up to an hour.";
@@ -220,7 +241,7 @@ function Actions({ p, me, busy, run }: { p: Profile; me: Me; busy: boolean; run:
     <Panel title="Actions">
       <form className="space-y-3" onSubmit={(e) => {
         e.preventDefault();
-        const body = kind === "plan" ? { kind, change, reason, confirm: typed } : kind === "ban" ? { kind, on: !p.banned, reason, confirm: typed } : kind === "credits" ? { kind, amount: Number(amount), reason } : { kind, to, reason };
+        const body = kind === "study" ? { kind, change: { op, packs, days: op === "grant" && term === "days" ? Number(days) : null }, reason, confirm: typed } : kind === "plan" ? { kind, change, reason, confirm: typed } : kind === "ban" ? { kind, on: !p.banned, reason, confirm: typed } : kind === "credits" ? { kind, amount: Number(amount), reason } : { kind, to, reason };
         run(body, () => { setReason(""); setTyped(""); });
       }}>
         <Choices legend="What to do" name="action" value={kind} onChange={(v) => { setKind(v); setTyped(""); }} options={kinds} />
@@ -231,6 +252,29 @@ function Actions({ p, me, busy, run }: { p: Profile; me: Me; busy: boolean; run:
               <Choices legend="Plan" name="tier" value={tier} onChange={setTier} options={[["plus", "Rank"], ["pro", "Topper"]]} />
               <label className="block"><span className={`block ${LABEL}`}>Days</span><input inputMode="numeric" className={`${FIELD} mt-1 !w-28`} value={days} onChange={(e) => setDays(e.target.value.replace(/\D/g, ""))} /></label>
             </>}
+          </div>
+        )}
+        {kind === "study" && (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-end gap-3">
+              <Choices legend="Change" name="op" value={op} onChange={setOp} options={[["grant", "Give or extend"], ["revoke", "Revoke"]]} />
+              {op === "grant" && <Choices legend="How long" name="term" value={term} onChange={setTerm} options={[["season", "Till season end"], ["days", "Number of days"]]} />}
+              {op === "grant" && term === "days" && <label className="block"><span className={`block ${LABEL}`}>Days</span><input inputMode="numeric" className={`${FIELD} mt-1 !w-28`} value={days} onChange={(e) => setDays(e.target.value.replace(/\D/g, ""))} /></label>}
+            </div>
+            <fieldset>
+              <legend className={LABEL}>Packs · {packs.length} picked</legend>
+              <div className="mt-1 flex flex-wrap gap-2">
+                {PACKS.map((x) => (
+                  <label key={x.id} className={`${CHOICE} has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#0f6b4a] ${packs.includes(x.id) ? "border-[var(--text-primary)] bg-[var(--surface-secondary)] shadow-[inset_0_-4px_0_#0f6b4a]" : "border-[var(--border)]"}`}>
+                    <input type="checkbox" className="sr-only" checked={packs.includes(x.id)} onChange={(e) => setPacks(e.target.checked ? [...packs, x.id] : packs.filter((i) => i !== x.id))} />{x.name}
+                  </label>
+                ))}
+              </div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {BUNDLES.filter((b) => ["core", "maths", "everything"].includes(b.id)).map((b) => <button key={b.id} type="button" onClick={() => setPacks(b.packs)} className={`${BTN_SOFT} !h-8 !px-3`}>{b.name}</button>)}
+                <button type="button" onClick={() => setPacks([])} className={`${BTN_SOFT} !h-8 !px-3`}>Clear</button>
+              </div>
+            </fieldset>
           </div>
         )}
         {kind === "credits" && <label className="block"><span className={`block ${LABEL}`}>Credits (1 to {MAX_CREDITS})</span><input inputMode="numeric" className={`${FIELD} mt-1 !w-28`} value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} /></label>}

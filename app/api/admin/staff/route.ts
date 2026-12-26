@@ -47,6 +47,8 @@ export async function GET(req: NextRequest) {
   if (error) return bad("Could not load the staff list.", 500);
   const rows = data as unknown as Row[];
   const { data: profiles } = await db.from("profiles").select("id, username, display_name").in("id", rows.map((r) => r.user_id));
+  // The last time someone confirmed each person is still needed (quarterly access review).
+  const { data: reviews } = me.legacy ? { data: [] } : await db.from("admin_audit_log").select("target, at").eq("action", "staff.review").order("at", { ascending: false }).limit(200);
   const staff = await Promise.all(rows.map(async (r) => {
     const rl: Role = isRole(r.role) ? r.role : "owner";
     const target = { id: r.user_id, role: rl };
@@ -56,6 +58,7 @@ export async function GET(req: NextRequest) {
       id: r.user_id, role: rl, name: p?.display_name || p?.username || "No name yet", username: p?.username ?? null,
       email: canSeeEmail(me, target) ? user?.email ?? null : null,
       lastSignIn: user?.last_sign_in_at ?? null, addedAt: r.created_at,
+      reviewedAt: (reviews?.find((x) => x.target === r.user_id)?.at as string | undefined) ?? null,
       editable: !me.legacy && canManage(me, target),
     };
   }));
@@ -102,6 +105,19 @@ async function change(req: NextRequest, remove: boolean) {
   const q = db.from("admin_users");
   const { error } = remove ? await q.delete().eq("user_id", body.data.id) : await q.update({ role: body.data.role }).eq("user_id", body.data.id);
   if (error) return bad(/last_owner/.test(error.message) ? "The last Owner cannot be removed or demoted." : "Could not save the change.", 409);
+  return NextResponse.json({ ok: true });
+}
+
+/** "Still needed": written to the log, which is where the last review date comes from. */
+export async function PUT(req: NextRequest) {
+  const g = await requireWrite(req, "staff.manage");
+  if ("res" in g) return g.res;
+  const body = z.object({ id: z.string().uuid() }).safeParse(await req.json().catch(() => null));
+  if (!body.success) return bad("Check the fields.");
+  const { data: row } = await createServiceRoleClient().from("admin_users").select("role").eq("user_id", body.data.id).maybeSingle();
+  if (!row || !isRole(row.role)) return bad("That person is not staff.", 404);
+  if (!canManage(g.staff, { id: body.data.id, role: row.role })) return bad("You cannot change this person.", 403);
+  await audit(g.staff, "staff.review", body.data.id, { role: row.role }, "Still needed");
   return NextResponse.json({ ok: true });
 }
 

@@ -69,6 +69,10 @@ async function postTelegram(p) {
   return String(j.result.message_id);
 }
 
+// Admin console, Operations: "Social posting" switch.
+const paused = await fetch(`${(process.env.SITE_URL || "https://gate.renyxera.workers.dev").replace(/\/$/, "")}/api/status`).then((r) => r.json()).then((j) => j.socialPaused === true).catch(() => false);
+if (paused) { console.log("social posting is paused in the admin console"); process.exit(0); }
+
 const posts = JSON.parse(readFileSync(FILE, "utf8"));
 const nowIst = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 16); // "YYYY-MM-DDTHH:MM" in IST
 let changed = false;

@@ -3,6 +3,9 @@ import { z } from "zod";
 import { audit, notFound, requireStaff, requireWrite } from "@/lib/server/admin";
 import { actionSchema, detailOf, PERMISSION, perform, refuse, snapshot } from "@/lib/server/admin-learners";
 import { applyKey, keyDetail, keySchema, loadQuestion } from "@/lib/server/admin-content";
+import { couponSchema, createCoupon, setSwitch } from "@/lib/server/admin-money";
+import { SWITCHES, SWITCH_KEYS, checkCoupon, type SwitchKey } from "@/lib/admin/ops";
+import { istDateStr } from "@/lib/time/ist";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { can, canDecide, isRole } from "@/lib/admin/roles";
 import { checkKey, keyText, type Key } from "@/lib/admin/content";
@@ -30,9 +33,11 @@ export async function GET() {
   return NextResponse.json({
     requests: rows.map((r) => ({
       id: r.id, at: r.created_at, expiresAt: r.expires_at, action: r.action, reason: r.reason, status: r.status, note: r.note, decidedAt: r.decided_at,
-      by: name(r.requested_by), decidedBy: name(r.decided_by), subject: r.action === "content.key" ? r.payload.target : name(r.payload.target), target: r.payload.target,
+      by: name(r.requested_by), decidedBy: name(r.decided_by), subject: r.action === "content.key" ? r.payload.target : r.action === "money.coupon" ? r.payload.target : r.action === "ops.switch" ? SWITCHES[r.payload.target as SwitchKey]?.label ?? r.payload.target : name(r.payload.target), target: r.payload.target,
       canDecide: canDecide(me.role, r.action) && r.requested_by !== me.id,
       detail: (() => {
+        if (r.action === "money.coupon") { const c = couponSchema.safeParse(r.payload.input); return c.success ? { off: c.data.percentOff !== null ? `${c.data.percentOff}%` : `₹${c.data.amountOffPaise! / 100}` } : {}; }
+        if (r.action === "ops.switch") return { off: (r.payload.input as { off?: boolean }).off };
         if (r.action === "content.key") return { from: keyText(r.payload.before as Key), to: keyText(r.payload.input as Key) };
         const a = actionSchema.safeParse(r.payload.input); return a.success ? detailOf(a.data) : {};
       })(),
@@ -65,8 +70,8 @@ export async function POST(req: NextRequest) {
 
   if (!body.data.approve) {
     if (!(await decide("rejected", body.data.note))) return gone();
-    const content = row.action.startsWith("content.");
-    await audit(g.staff, "approval.reject", content ? null : row.payload.target, { action: row.action, request: row.id, ...(content ? { question: row.payload.target } : {}) }, body.data.note || row.reason);
+    const content = row.action.startsWith("content."), person = row.action.startsWith("learner.");
+    await audit(g.staff, "approval.reject", person ? row.payload.target : null, { action: row.action, request: row.id, ...(content ? { question: row.payload.target } : person ? {} : { code: row.payload.target }) }, body.data.note || row.reason);
     return NextResponse.json({ ok: true });
   }
 
@@ -82,6 +87,30 @@ export async function POST(req: NextRequest) {
     if (!(await decide("approved", body.data.note))) return gone();
     await audit(g.staff, "question.key", null, { ...keyDetail(q, checked.key), request: row.id, requestedBy: row.requested_by }, row.reason);
     if (await applyKey(db, q, checked.key)) return NextResponse.json({ ok: true });
+    await db.from("admin_approvals").update({ status: "failed", note: "The change could not be saved." }).eq("id", row.id);
+    return bad("Could not save the change.", 500);
+  }
+
+  if (row.action === "money.coupon" || row.action === "ops.switch") {
+    const { data: by } = await db.from("admin_users").select("role").eq("user_id", row.requested_by).maybeSingle();
+    if (!by || !isRole(by.role) || !can(by.role, row.action === "money.coupon" ? "coupons.create" : "ops.switch")) return fail("The person who asked no longer has that right.");
+    let run: () => Promise<boolean>, detail: Record<string, unknown>;
+    if (row.action === "money.coupon") {
+      const c = couponSchema.safeParse(row.payload.input);
+      if (!c.success) return fail("This request can no longer be read.");
+      const why = checkCoupon(c.data, istDateStr());
+      if (why) return fail(why);
+      run = () => createCoupon(db, c.data);
+      detail = { code: c.data.code };
+    } else {
+      const key = row.payload.target as SwitchKey, off = (row.payload.input as { off?: unknown }).off;
+      if (!SWITCH_KEYS.includes(key) || typeof off !== "boolean") return fail("This request can no longer be read.");
+      run = () => setSwitch(db, key, off, row.reason, g.staff.id);
+      detail = { key, name: SWITCHES[key].label, off };
+    }
+    if (!(await decide("approved", body.data.note))) return gone();
+    await audit(g.staff, row.action, null, { ...detail, request: row.id, requestedBy: row.requested_by }, row.reason);
+    if (await run()) return NextResponse.json({ ok: true });
     await db.from("admin_approvals").update({ status: "failed", note: "The change could not be saved." }).eq("id", row.id);
     return bad("Could not save the change.", 500);
   }

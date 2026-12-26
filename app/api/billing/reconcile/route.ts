@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { activeProvider } from "@/lib/billing/providers";
 import { reconcileOrder } from "@/lib/billing/receipts";
+import { logged } from "@/lib/server/jobs";
 
 export const runtime = "nodejs";
 
@@ -9,7 +10,7 @@ export const runtime = "nodejs";
  * Hourly safety net (GitHub Action, same PREGEN_SECRET header as the other jobs): every order still "created"
  * after 3 minutes and younger than 3 days is checked with Razorpay, and paid ones are applied. Idempotent.
  */
-export async function POST(req: NextRequest) {
+async function run(req: NextRequest): Promise<NextResponse> {
   const secret = process.env.PREGEN_SECRET || "";
   if (!secret || req.headers.get("x-pregen-secret") !== secret) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   const provider = activeProvider();
@@ -28,3 +29,5 @@ export async function POST(req: NextRequest) {
   }
   return NextResponse.json(out);
 }
+
+export const POST = logged("billing-reconcile", run);

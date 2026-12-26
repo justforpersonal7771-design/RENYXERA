@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getEntitlement } from "@/lib/billing/server";
 import { battleCtx, isCtx, FREE_ACTIVE_BATTLES, gradedAttempt, nameOf } from "@/lib/server/battles";
+import { isSwitchedOff } from "@/lib/server/switches";
 
 export const runtime = "nodejs";
 
@@ -19,6 +20,7 @@ const createSchema = z.union([
 export async function POST(req: NextRequest) {
   const c = await battleCtx(req, { bucket: "create", limit: 10, needUser: true });
   if (!isCtx(c)) return c;
+  if (await isSwitchedOff("battles")) return NextResponse.json({ error: "New challenges are paused for a short while." }, { status: 503 });
   const { db, userId } = c;
   const body = createSchema.safeParse(await req.json().catch(() => null));
   if (!body.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });

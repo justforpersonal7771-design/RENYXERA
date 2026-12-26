@@ -29,6 +29,7 @@ export async function GET(_req: NextRequest, { params }: Ctx) {
   ]);
   if (!auth.user || !p) return notFound();
   const orders = money ? (await db.from("billing_orders").select("id, plan_id, amount_paise, status, mode, created_at").eq("user_id", id).order("created_at", { ascending: false }).limit(10)).data ?? [] : null;
+  const study = money ? ((await db.from("study_access").select("pack_id, valid_until, order_id").eq("user_id", id).gt("valid_until", new Date().toISOString()).order("pack_id")).data ?? []).map((r) => ({ pack: r.pack_id as string, until: r.valid_until as string, bought: r.order_id !== null })) : null;
   let notes: { id: number; at: string; author: string; body: string }[] | null = null;
   let notesReady = true;
   if (notable) {
@@ -44,7 +45,7 @@ export async function GET(_req: NextRequest, { params }: Ctx) {
     plan: ent ? { plan: ent.plan, validUntil: ent.valid_until, branch: ent.branch_code, source: ent.source } : null,
     credits: (credits ?? []).reduce((n, c) => n + c.remaining, 0),
     tests: { total: count ?? 0, recent: tests ?? [] },
-    orders, notes, notesReady,
+    orders, study, notes, notesReady,
   }, { headers: { "Cache-Control": "private, no-store" } });
 }
 
@@ -92,7 +93,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
   }
 
   // The Owner has nobody above, so a plan or a ban is typed out as well.
-  if ((a.kind === "plan" || a.kind === "ban") && a.confirm !== a.kind.toUpperCase()) return bad(`Type ${a.kind.toUpperCase()} to confirm.`);
+  if ((a.kind === "plan" || a.kind === "study" || a.kind === "ban") && a.confirm !== a.kind.toUpperCase()) return bad(`Type ${a.kind.toUpperCase()} to confirm.`);
   await audit(g.staff, `learner.${a.kind}`, id, detailOf(a), a.reason);
-  return (await perform(db, id, a, s)) ? NextResponse.json({ ok: true }) : bad("Could not save the change.", 500);
+  return (await perform(db, id, a, s)) ? NextResponse.json({ ok: true }) : bad(a.kind === "study" ? "Could not save it. Run 0079_admin_operations.sql if you have not." : "Could not save the change.", 500);
 }

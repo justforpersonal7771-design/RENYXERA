@@ -45,6 +45,8 @@ if (dow === 6 && state.mock !== today) {
   posts.push({ key: "mock", text: `🏆 <b>Tomorrow: the free All-India mock.</b> Same paper for everyone, live rank after you submit.\n👉 <a href="${utm("/mocks", "mock_reminder")}">Open the mock</a>` });
 }
 if (!posts.length) { console.log("hub: nothing new"); process.exit(0); }
+// Admin console, Operations: "Social posting" switch.
+if (await fetch(`${SITE}/api/status`).then((r) => r.json()).then((j) => j.socialPaused === true).catch(() => false)) { console.log("social posting is paused in the admin console"); process.exit(0); }
 const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHANNEL;
 for (const p of posts) {
   if (DRY || !token || !chat) { console.log(`[${p.key}]\n${p.text}\n`); continue; }

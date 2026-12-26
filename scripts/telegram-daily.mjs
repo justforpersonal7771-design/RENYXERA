@@ -134,6 +134,8 @@ const footer = [
 const text = [header, body.join("\n\n"), footer].join("\n\n");
 
 if (DRY) { console.log(`${photoUrl ? `[photo: ${photoUrl}]\n` : ""}${text}\n\n[branch ${q.code}, ${q.question_id}${prev ? `, yesterday ${prev.question_id}` : ""}]`); process.exit(0); }
+// Admin console, Operations: "Social posting" switch.
+if (await fetch(`${SITE}/api/status`).then((r) => r.json()).then((j) => j.socialPaused === true).catch(() => false)) { console.log("social posting is paused in the admin console"); process.exit(0); }
 const token = process.env.TELEGRAM_BOT_TOKEN, chat = FORCE ? process.env[`TELEGRAM_CHANNEL_${FORCE}`] : process.env.TELEGRAM_CHANNEL;
 if (!token || !chat) { console.log("TELEGRAM_BOT_TOKEN / TELEGRAM_CHANNEL not set — skipping (dry run below)\n\n" + text); process.exit(0); }
 const api = (m, payload) => fetch(`https://api.telegram.org/bot${token}/${m}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: chat, ...payload }) }).then((r) => r.json());
