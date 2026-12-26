@@ -1169,4 +1169,4 @@ html:not([data-look]):not(#lb-id) body :is([role="dialog"], main, body) .lb-sub.
 
 /* Square corners for the history rail and the exam hall (pills and round dots stay round) */
 html:not([data-look]) .history-rail :is([class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-md"]),
-html:not([data-look])[data-in-exam] main :is([class*="rounded-md"], [class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-3xl"]) { border-radius: 0 !important; }
+html:not([data-look])[data-in-exam] :is([class*="rounded-md"], [class*="rounded-lg"], [class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-3xl"]) { border-radius: 0 !important; }

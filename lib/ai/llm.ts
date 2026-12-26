@@ -24,12 +24,12 @@ function extractJson(text: string): string | null {
   try { JSON.parse(cut); return cut; } catch { return null; }
 }
 
-async function viaOpenRouter(fast: boolean, o: { systemInstruction: string; prompt: string; maxOutputTokens: number; signal?: AbortSignal }): Promise<string | null> {
+async function viaOpenRouter(fast: boolean, o: { systemInstruction: string; prompt: string; maxOutputTokens: number; signal?: AbortSignal; quick?: boolean }): Promise<string | null> {
   const keys = list(process.env.OPENROUTER_API_KEYS || process.env.OPENROUTER_API_KEY);
   if (!keys.length) return null;
   const models = await pickModels(fast ? "fast" : "smart");
   if (!models.length) return null;
-  const deadline = Date.now() + 22_000; // leave room for the Gemini fallback inside the route timeout
+  const deadline = Date.now() + (o.quick ? 10_000 : 22_000); // leave room for the Gemini fallback inside the route timeout; chat-style calls give a slow free model less time
   for (const model of models) {
     for (let k = 0; k < keys.length; k++) {
       if (Date.now() > deadline) return null;
@@ -37,7 +37,7 @@ async function viaOpenRouter(fast: boolean, o: { systemInstruction: string; prom
       try {
         const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
           method: "POST",
-          signal: o.signal,
+          signal: o.quick ? (o.signal ? AbortSignal.any([o.signal, AbortSignal.timeout(6_000)]) : AbortSignal.timeout(6_000)) : o.signal, // one slow free model must not hold a chat answer for half a minute
           headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "X-Title": "RENYXERA" },
           body: JSON.stringify({
             model,
@@ -58,13 +58,18 @@ async function viaOpenRouter(fast: boolean, o: { systemInstruction: string; prom
   return null;
 }
 
-export async function generateJson(opts: { geminiModel: string; systemInstruction: string; prompt: string; maxOutputTokens: number; signal?: AbortSignal }): Promise<string> {
+export async function generateJson(opts: { geminiModel: string; systemInstruction: string; prompt: string; maxOutputTokens: number; signal?: AbortSignal; quick?: boolean }): Promise<string> {
   const viaOr = await viaOpenRouter(opts.geminiModel === GEMINI_LITE_MODEL, opts);
   if (viaOr) return viaOr;
-  const response = await getGoogleGenAIClient().models.generateContent({
-    model: opts.geminiModel,
-    contents: opts.prompt,
-    config: { systemInstruction: opts.systemInstruction, responseMimeType: "application/json", maxOutputTokens: opts.maxOutputTokens },
-  });
+  const ai = getGoogleGenAIClient();
+  const base = { systemInstruction: opts.systemInstruction, responseMimeType: "application/json", maxOutputTokens: opts.maxOutputTokens };
+  if (opts.quick) {
+    // chat-style answers do not need a long hidden thinking phase; some models refuse a zero budget, so fall back to the default
+    try {
+      const fast = await ai.models.generateContent({ model: opts.geminiModel, contents: opts.prompt, config: { ...base, thinkingConfig: { thinkingBudget: 0 } } });
+      if (fast.text) return fast.text;
+    } catch (e) { if (opts.signal?.aborted) throw e; }
+  }
+  const response = await ai.models.generateContent({ model: opts.geminiModel, contents: opts.prompt, config: base });
   return response.text ?? "";
 }

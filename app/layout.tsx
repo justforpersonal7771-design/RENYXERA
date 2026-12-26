@@ -3,14 +3,9 @@ import type {Metadata} from 'next';
 import { Caveat, Manrope, Sora, Fraunces, JetBrains_Mono, Playball, Cinzel, Bruno_Ace_SC, Jersey_15, Plus_Jakarta_Sans, Urbanist, DM_Sans, Inter, Bowlby_One, Lilita_One, Rubik, Work_Sans, Orbitron, Rajdhani, Audiowide, Exo_2, Share_Tech_Mono, Space_Mono, Playfair_Display, Lora, Silkscreen, DotGothic16, VT323, Chakra_Petch, Space_Grotesk, Archivo_Black, Outfit, Bricolage_Grotesque } from 'next/font/google';
 import './globals.css'; // Global styles
 import './rx-desk.css'; // redesign v5: Swiss Poster base in Forest, Notebook reading areas (Classic look)
-import './looks.css';
-import './looks-pro2.css'; // Design Studio Looks, batch 2
-import './looks-clay.css'; // Design Studio Look: Clay (claymorphism)
-import './looks-details.css'; // fonts, motion, full Pixel treatment
 import './motion-fx.css'; // slide-up text hover, button fills, scroll reveals, link-card lift
 import './landing.css'; // signed-out Home landing: pinned story, curtain footer
 import './editorial.css'; // shared editorial pieces for the redesigned screens
-import './looks-studio.css'; // Design Studio Looks: Sticker Bento, Liquid Glass, Acid Mono, Tactile Console, Terminal, Manuscript
 import { ScrollbarActivity } from '@/components/system/scrollbar-activity';
 import { CardHover } from '@/components/system/card-hover';
 import { AuthListener } from '@/components/system/auth-listener';

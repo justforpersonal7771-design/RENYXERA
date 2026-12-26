@@ -314,7 +314,7 @@ export async function POST(req: NextRequest) {
   const timeout = setTimeout(() => controller.abort(), SLOW_TYPES.has(parsed.data.type) ? SLOW_TIMEOUT_MS : GEMINI_TIMEOUT_MS);
 
   try {
-    const text = await generateJson({ geminiModel: route.model, systemInstruction, prompt, maxOutputTokens: route.maxOutputTokens, signal: controller.signal });
+    const text = await generateJson({ geminiModel: route.model, systemInstruction, prompt, maxOutputTokens: route.maxOutputTokens, signal: controller.signal, quick: !SLOW_TYPES.has(parsed.data.type) });
     if (!text) {
       return NextResponse.json({ error: "Empty response received from Gemini API" }, { status: 502 });
     }

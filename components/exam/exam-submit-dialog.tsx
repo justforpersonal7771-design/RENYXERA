@@ -63,7 +63,7 @@ export function ExamSubmitDialog({ isOpen, onConfirm, onCancel, stats }: ExamSub
         transition={{ type: "spring", stiffness: 320, damping: 26 }}
         className="nav-cluster w-full max-w-md overflow-hidden rounded-3xl popover-surface"
       >
-        <div className="relative overflow-hidden grad-brand p-6 text-white">
+        <div className="relative overflow-hidden bg-[#0f6b4a] p-6 text-white">
           <motion.div aria-hidden="true" className="absolute -top-16 -right-10 w-48 h-48 rounded-full bg-cyan-300/25 blur-3xl" animate={{ x: [0, -20, 0] }} transition={{ duration: 8, repeat: Infinity }} />
           <div className="relative flex items-center gap-4">
             <RadialGauge value={pct} size={72} stroke={7} from="#a7f3d0" to="#fde68a" track="#fff" trackOpacity={0.2}>
@@ -112,16 +112,16 @@ export function ExamSubmitDialog({ isOpen, onConfirm, onCancel, stats }: ExamSub
           <div className="flex gap-2.5 pt-1">
             <button
               onClick={onCancel}
-              className="btn-soft flex-1 !h-11 !px-3 justify-center text-sm whitespace-nowrap"
+              className="btn-soft min-w-0 flex-1 !h-11 !px-2 justify-center text-sm whitespace-nowrap"
             >
               Keep going
             </button>
             <motion.button
               whileTap={{ scale: 0.97 }}
               onClick={onConfirm}
-              className="btn-main group flex-1 !h-11 !px-3 justify-center !text-sm whitespace-nowrap"
+              className="btn-main group min-w-0 flex-1 !h-11 !px-2 justify-center !text-sm whitespace-nowrap"
             >
-              <Send className="relative w-4 h-4" />
+              <Send className="relative w-4 h-4 max-[420px]:hidden" />
               <span className="relative">Confirm submit</span>
             </motion.button>
           </div>

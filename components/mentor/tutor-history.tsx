@@ -55,6 +55,7 @@ export function TutorHistoryMenu({ iconOnly = false }: { iconOnly?: boolean }) {
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<Row[] | null>(null);
   const box = useRef<HTMLDivElement>(null);
+  const [popTop, setPopTop] = useState(120);
   const [leftSide, setLeftSide] = useState(false);
   const load = useCallback(() => { ConversationMemory.listConversations().then(setRows).catch(() => setRows([])); }, []);
   useEffect(() => {
@@ -67,11 +68,11 @@ export function TutorHistoryMenu({ iconOnly = false }: { iconOnly?: boolean }) {
   }, [open, load]);
   return (
     <div ref={box} className="relative">
-      <button type="button" onClick={() => { const r = box.current?.getBoundingClientRect(); setLeftSide(!!r && r.left + r.width / 2 < window.innerWidth / 2); setOpen((o) => !o); }} aria-haspopup="dialog" aria-expanded={open} aria-label="History of Tutor sessions" className={`inline-flex h-10 cursor-pointer items-center gap-1.5 border-2 border-[var(--text-primary)] px-3 text-[12px] font-extrabold uppercase tracking-[.08em] transition ${open ? "bg-[var(--text-primary)] text-[var(--surface)]" : "bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"}`}>
+      <button type="button" onClick={() => { const r = box.current?.getBoundingClientRect(); setLeftSide(!!r && r.left + r.width / 2 < window.innerWidth / 2); setPopTop(r ? r.bottom + 8 : 120); setOpen((o) => !o); }} aria-haspopup="dialog" aria-expanded={open} aria-label="History of Tutor sessions" className={`inline-flex h-10 cursor-pointer items-center gap-1.5 border-2 border-[var(--text-primary)] px-3 text-[12px] font-extrabold uppercase tracking-[.08em] transition ${open ? "bg-[var(--text-primary)] text-[var(--surface)]" : "bg-[var(--surface)] text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]"}`}>
         <HistoryIcon className="h-4 w-4" aria-hidden /><span className={iconOnly ? "max-2xl:hidden" : ""}>History</span>
       </button>
       {open && (
-        <div role="dialog" aria-label="Tutor history" className={`absolute ${leftSide ? "left-0" : "right-0"} top-full z-[60] mt-2 w-[min(22rem,calc(100vw-2rem))] border-2 border-[var(--text-primary)] bg-[var(--surface)] shadow-[5px_5px_0_var(--text-primary)]`}>
+        <div role="dialog" aria-label="Tutor history" style={{ "--pop-top": `${popTop}px` } as React.CSSProperties} className={`sm:absolute max-sm:fixed max-sm:inset-x-4 max-sm:top-[var(--pop-top)] ${leftSide ? "sm:left-0" : "sm:right-0"} sm:top-full sm:mt-2 z-[60] sm:w-[22rem] border-2 border-[var(--text-primary)] bg-[var(--surface)] shadow-[5px_5px_0_var(--text-primary)]`}>
           <p className="border-b-2 border-[var(--text-primary)] bg-[var(--surface-secondary)] px-3 py-2 text-[11px] font-extrabold uppercase tracking-[.1em] text-[var(--text-primary)]">Your Tutor chats</p>
           {rows === null ? <p className="px-3 py-4 text-sm text-[var(--text-secondary)]">Loading…</p>
             : rows.length === 0 ? <p className="px-3 py-4 text-sm text-[var(--text-secondary)]">Nothing yet. Questions you go through with the Tutor will be listed here.</p>

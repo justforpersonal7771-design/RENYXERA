@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { Sparkles } from "lucide-react";
 import { useEntitlements } from "@/lib/billing/use-entitlements";
 import { LOOKS, canUseLook, lookById } from "@/lib/looks/looks";
+import { loadLookCss } from "@/lib/looks/load-look-css";
 import { effectiveLookId, useLookStore } from "@/store/use-look-store";
 
 export function LookApplier() {
@@ -41,7 +42,7 @@ export function LookApplier() {
   useEffect(() => {
     const root = document.documentElement;
     if (!hydrated) return;
-    if (id === "classic") root.removeAttribute("data-look"); else root.setAttribute("data-look", id);
+    if (id === "classic") root.removeAttribute("data-look"); else { void loadLookCss(); root.setAttribute("data-look", id); }
   }, [id, hydrated]);
 
   // Liquid Glass and Tactile Console: a light that follows the pointer over a card (sets --mx / --my in percent on the card under the pointer). Off on touch, in exams and with reduced motion.

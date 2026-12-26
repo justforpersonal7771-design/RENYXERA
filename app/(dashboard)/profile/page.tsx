@@ -247,7 +247,8 @@ export default function ProfilePage() {
   useEffect(() => {
     const row = navRow.current, el = row?.querySelector<HTMLElement>('[aria-current="page"]');
     if (!row || !el || row.scrollWidth <= row.clientWidth) return;
-    row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
+    const rr = row.getBoundingClientRect(), er = el.getBoundingClientRect(); // offsetLeft is measured from a different parent here, so measure on screen
+    row.scrollTo({ left: Math.max(0, row.scrollLeft + (er.left - rr.left) - (row.clientWidth - er.width) / 2), behavior: "smooth" });
   }, [tab]);
   const selectTab = (id: SectionId) => {
     setTab(id);
@@ -643,8 +644,8 @@ export default function ProfilePage() {
       {typeof document !== "undefined" && createPortal(<AnimatePresence>
         {(dirty || saving || saved || error) && (
           <motion.div initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 40, scale: 0.96 }} transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] lg:bottom-4 inset-x-0 mx-auto z-[60] w-[calc(100%-2rem)] max-w-xl">
-            <div className="nav-cluster rounded-2xl px-4 py-3 flex items-center gap-3 shadow-[0_20px_50px_-15px_rgba(14,26,20,0.45)]">
+            className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] [html[data-dock-hidden]_&]:bottom-[calc(.75rem+env(safe-area-inset-bottom))] transition-[bottom] duration-300 lg:bottom-4 inset-x-0 mx-auto z-[60] w-[calc(100%-2rem)] max-w-xl">
+            <div className="nav-cluster rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] px-4 py-3 flex items-center gap-3 shadow-[4px_4px_0_var(--text-primary)]">
               {error ? (
                 <p role="alert" className="flex-1 min-w-0 text-xs font-semibold text-rose-500">{error}</p>
               ) : saved && !dirty ? (

@@ -11,7 +11,7 @@ import { LayoutGrid } from "lucide-react";
 import { TEST_CENTRE, TEST_CENTRE_HREF, isTestCentrePath } from "@/lib/test-centre/brand";
 
 const ITEMS = [
-  { href: "/test-centre/build", label: "Build a test", on: (p: string) => p.startsWith("/test-centre/build") || p.startsWith("/setup") || p.startsWith("/exam") },
+  { href: "/test-centre/build", label: "Build a test", on: (p: string) => p.startsWith("/test-centre/build") || p.startsWith("/setup") },
   { href: "/test-centre/mocks", label: "Mocks", on: (p: string) => p.startsWith("/test-centre/mocks") || p.startsWith("/mocks") || p.startsWith("/fresh-mock") },
   { href: "/test-centre/history", label: "History", on: (p: string) => p.startsWith("/test-centre/history") },
 ];
@@ -23,7 +23,7 @@ export function TestCentreBar() {
   useEffect(() => {
     const el = row.current?.querySelector<HTMLElement>('[aria-current="page"]');
     const r = row.current;
-    if (el && r) r.scrollTo({ left: el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2, behavior: "auto" });
+    if (r) r.scrollTo({ left: el ? Math.max(0, el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2) : 0, behavior: "auto" });
   }, [p]);
   if (p === TEST_CENTRE_HREF || !isTestCentrePath(p)) return null;
   return (

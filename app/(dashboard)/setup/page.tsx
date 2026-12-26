@@ -690,7 +690,7 @@ export default function ExamSetupPage() {
               return (
                 <button key={opt.key} type="button" role="radio" aria-checked={active}
                   onClick={() => { setSourceType(opt.value); if (opt.mode) setSourceMix({ ...sourceMix, mode: opt.mode }); }}
-                  style={{ background: `var(--tint-${opt.tint})`, color: `var(--tint-${opt.tint}-ink)` }}
+                  style={{ background: active ? "var(--surface-secondary)" : "var(--surface)" }}
                   className={`group relative flex min-w-0 cursor-pointer items-start gap-3 border p-3.5 text-left transition-[transform,box-shadow] duration-200 active:scale-[.985] ${active ? "border-[var(--text-primary)] shadow-[inset_0_0_0_2px_var(--text-primary)]" : "border-[color-mix(in_srgb,currentColor_18%,transparent)] hover:-translate-y-px"}`}>
                   <span className="grid h-9 w-9 shrink-0 place-items-center bg-[var(--surface)] text-[var(--text-primary)]"><opt.icon className="h-4.5 w-4.5" aria-hidden /></span>
                   <span className="min-w-0">

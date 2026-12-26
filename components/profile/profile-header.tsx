@@ -36,7 +36,7 @@ export function ProfileHeader({
   useEffect(() => { try { setCompact(localStorage.getItem("profile_header_compact") === "1"); } catch { /* private mode */ } }, []);
   const flip = () => setCompact((v) => { try { localStorage.setItem("profile_header_compact", v ? "0" : "1"); } catch { /* private mode */ } return !v; });
   if (compact) return (
-    <header className="relative flex items-center gap-3 overflow-hidden rounded-2xl grad-brand px-3 py-2 text-white shadow-[0_10px_28px_-16px_rgba(14,26,20,0.6)]">
+    <header className="relative flex items-center gap-3 overflow-hidden rounded-none bg-[#0f6b4a] px-3 py-2 text-[#f0eee3]">
       <div className={`hero-avatar relative h-9 w-9 shrink-0 ${paidTier ? `tier-${paidTier}` : "tier-free"}`}>
         <div className="h-full w-full overflow-hidden rounded-none bg-white/15">{/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}<img src={avatarUri} alt="Your avatar" className="h-full w-full" width={36} height={36} /></div>
       </div>
@@ -49,7 +49,7 @@ export function ProfileHeader({
         <span className="text-xs font-bold leading-tight"><span className="font-num text-sm font-extrabold">{completeness}%</span> complete</span>
       </span>
       <button type="button" onClick={flip} aria-label="Show the full profile card" title="Show the full card" className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-none bg-[#f0eee3] text-[#0e1a14] border-2 border-[#0e1a14] hover:bg-[#4af5bf]"><ChevronsDown className="h-4 w-4" /></button>
-      <button type="button" onClick={onSignOut} disabled={signingOut} aria-label="Sign out" className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-lg bg-white/15 hover:bg-white/25 disabled:opacity-50">{signingOut ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogOut className="h-4 w-4" />}</button>
+      <button type="button" onClick={onSignOut} disabled={signingOut} aria-label="Sign out" className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-none border-2 border-[#0e1a14] bg-[#f0eee3] text-[#0e1a14] hover:bg-[#4af5bf] disabled:opacity-50">{signingOut ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogOut className="h-4 w-4" />}</button>
     </header>
   );
 

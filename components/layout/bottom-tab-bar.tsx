@@ -41,6 +41,8 @@ export function BottomTabBar() {
     return () => document.removeEventListener("scroll", onScroll, true);
   }, []);
   useEffect(() => { setHidden(false); }, [pathname]);
+  // other floating bars (the profile's save bar) sit lower while the dock is tucked away, instead of hovering over a gap
+  useEffect(() => { const d = document.documentElement; if (hidden) d.setAttribute("data-dock-hidden", ""); else d.removeAttribute("data-dock-hidden"); return () => d.removeAttribute("data-dock-hidden"); }, [hidden]);
   useEffect(() => {
     const toggle = () => setMore((o) => !o);
     window.addEventListener("renyxera:open-more-menu", toggle);

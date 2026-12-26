@@ -6,6 +6,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { lookById } from "@/lib/looks/looks";
+import { loadLookCss } from "@/lib/looks/load-look-css";
 
 const BODY = `
 <div class="ambient-gradient" style="min-height:100vh;padding:12px;box-sizing:border-box">
@@ -23,12 +24,15 @@ export function LookPreview({ id, className = "" }: { id: string; className?: st
   const [doc, setDoc] = useState<string | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    let alive = true;
+    void loadLookCss().then(() => { if (!alive) return;
     const links = [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => `<link rel="stylesheet" href="${(l as HTMLLinkElement).href}">`).join("");
     const look = lookById(id);
     const page = document.documentElement.classList.contains("dark");
     const dark = look.modes === "dark" ? true : look.modes === "light" ? false : page;
     const attr = id === "classic" ? "" : ` data-look="${id}"`;
     setDoc(`<!doctype html><html class="${document.documentElement.className.replace(/\bdark\b|\blight\b/g, "")} ${dark ? "dark" : "light"}"${attr}><head><meta charset="utf-8">${links}<style>html:root:root:root,html:root:root:root body{overflow:hidden!important}html,body{margin:0;height:100%;overflow:hidden;background:var(--background)}</style></head><body>${BODY}</body></html>`);
+    }); return () => { alive = false; };
   }, [id]);
   return (
     <div ref={wrap} aria-hidden className={`pointer-events-none relative overflow-hidden rounded-2xl ${className}`}>

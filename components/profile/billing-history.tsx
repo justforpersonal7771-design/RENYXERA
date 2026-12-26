@@ -23,9 +23,10 @@ export function useBillingHistory() {
   const [error, setError] = useState<string | null>(null);
   const load = useCallback(async () => {
     try {
-      const r = await fetch("/api/billing/history", { cache: "no-store" });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error || "Couldn't load your payments.");
+      let r = await fetch("/api/billing/history", { cache: "no-store" });
+      if (r.status >= 500) { await new Promise((ok) => setTimeout(ok, 1200)); r = await fetch("/api/billing/history", { cache: "no-store" }); } // one retry: a busy server sometimes answers with an HTML error page
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || "Couldn't load your payments right now.");
       setData(j); setError(null);
     } catch (e) { setError((e as Error).message); }
   }, []);
@@ -43,7 +44,7 @@ export function BillingHistoryCard() {
     setBusy(orderId);
     try {
       const r = await fetch("/api/billing/recheck", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderId }) });
-      const j = await r.json();
+      const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || "Couldn't check right now.");
       useToastStore.getState().show(j.result === "paid" ? "Found your payment: your plan is active." : "No completed payment found for that attempt. You haven't been charged.", j.result === "paid" ? "success" : "info");
       await reload();
@@ -70,7 +71,7 @@ export function BillingHistoryCard() {
           <h3 className="text-base font-extrabold text-[var(--text-primary)]">Payments &amp; receipts</h3>
           {paid.length > 0 && <p className="text-xs text-[var(--text-muted)]">{paid.length} paid · {formatPrice(total)} in total</p>}
         </div>
-        {error && <p className="mt-3 text-sm text-rose-500">{error}</p>}
+        {error && <p className="mt-3 text-sm text-rose-500">{error} <button type="button" onClick={() => void reload()} className="ml-1 min-h-11 cursor-pointer font-bold underline">Try again</button></p>}
         {!data && !error && <p className="mt-3 flex items-center gap-2 text-sm text-[var(--text-muted)]"><Loader2 className="h-4 w-4 animate-spin" /> Loading…</p>}
         {data && data.payments.length === 0 && <p className="mt-3 text-sm text-[var(--text-secondary)]">No payments yet. When you buy a plan, its receipt appears here.</p>}
         <ul className="mt-3 divide-y divide-[var(--border-subtle)]">

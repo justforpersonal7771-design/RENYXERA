@@ -409,7 +409,7 @@ export default function ReviewPage() {
           {/* Navigator + notes. Desktop: side panel, grid gets most of the height and
               keeps the current question in view. Phones: a bottom sheet from the header. */}
           {(() => {
-            const renderGrid = (layoutKey: string) => (
+            const renderGrid = (_layoutKey: string) => (
                 <div className="grid grid-cols-5 gap-2 p-1">
                   {draftQuestions.map((qRef, idx) => {
                     const resInfo = checkCorrectness(qRef.questionId);
@@ -419,9 +419,9 @@ export default function ReviewPage() {
                       colorClass = "bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-dashed border-amber-500/50";
                     } else if (resInfo.isAttempted) {
                       if (resInfo.isCorrect) {
-                        colorClass = "bg-gradient-to-br from-emerald-400 to-green-600 text-white border-transparent shadow-md shadow-emerald-500/25";
+                        colorClass = "bg-[#0f6b4a] text-white border-[#0f6b4a]";
                       } else {
-                        colorClass = "bg-gradient-to-br from-rose-400 to-red-600 text-white border-transparent shadow-md shadow-rose-500/25";
+                        colorClass = "bg-[#c0213f] text-white border-[#c0213f]";
                       }
                     }
 
@@ -437,16 +437,9 @@ export default function ReviewPage() {
                         whileHover={{ y: -2 }}
                         whileTap={{ scale: 0.93 }}
                         aria-current={isCurrent ? "step" : undefined}
-                        className={`relative aspect-square w-full rounded-xl flex items-center justify-center font-num font-bold text-sm transition-colors border focus:outline-none cursor-pointer ${colorClass}`}
+                        className={`relative aspect-square w-full rounded-none flex items-center justify-center font-num font-bold text-sm transition-colors border focus:outline-none cursor-pointer ${colorClass} ${isCurrent ? "outline outline-[3px] -outline-offset-[3px] outline-[var(--text-primary)] ring-2 ring-inset ring-[var(--surface)]" : ""}`}
                       >
-                        {isCurrent && (
-                          <motion.span
-                            layoutId={layoutKey}
-                            aria-hidden="true"
-                            className="absolute inset-0 rounded-xl ring-[3px] ring-inset ring-[#0f6b4a] dark:ring-[#0f6b4a] shadow-[0_0_14px_rgba(14,26,20,0.5)]"
-                            transition={{ type: "spring", stiffness: 500, damping: 34 }}
-                          />
-                        )}
+                        
                         {idx + 1}
                       </motion.button>
                     );

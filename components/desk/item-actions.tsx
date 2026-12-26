@@ -31,16 +31,17 @@ export function ItemActions({ questionId, subject, topic, title, source = "test"
     document.addEventListener("mousedown", away); document.addEventListener("keydown", esc);
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", esc); };
   }, [open]);
+  const [leftEdge, setLeftEdge] = useState(false); // the button is too close to a screen edge for the menu to open the usual way
   const text = (title ?? q?.questionTextRaw ?? "").replace(/\s+/g, " ").replace(/\[IMAGE_[^\]]*\]/g, "[figure]").trim();
   const item = "flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]";
   return (
     <div ref={ref} className="relative inline-block" onClick={(e) => e.stopPropagation()}>
-      <button type="button" onClick={() => { if (!open) { const r = ref.current?.getBoundingClientRect(); setUp(!!r && window.innerHeight - r.bottom < 300 && r.top > 300); } setOpen((v) => !v); }} aria-haspopup="menu" aria-expanded={open} aria-label="More actions for this question" title="Teach me, note, revise…"
+      <button type="button" onClick={() => { if (!open) { const r = ref.current?.getBoundingClientRect(); setUp(!!r && window.innerHeight - r.bottom < 300 && r.top > 300); if (r) { const room = 224 + 8; setLeftEdge(align === "right" ? r.right < room : window.innerWidth - r.left < room); } } setOpen((v) => !v); }} aria-haspopup="menu" aria-expanded={open} aria-label="More actions for this question" title="Teach me, note, revise…"
         className={`inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-sm font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] ${label ? "px-3" : "w-9"}`}>
         <MoreHorizontal className="h-4 w-4" />{label && "More"}
       </button>
       {open && (
-        <div role="menu" aria-label="Actions" className={`absolute z-50 w-56 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1 shadow-xl ${up ? "bottom-full mb-1.5" : "top-full mt-1.5"} ${align === "right" ? "right-0" : "left-0"}`}>
+        <div role="menu" aria-label="Actions" className={`absolute z-50 w-56 rounded-none border-2 border-[var(--text-primary)] bg-[var(--surface)] p-1 shadow-[4px_4px_0_var(--text-primary)] ${up ? "bottom-full mb-1.5" : "top-full mt-1.5"} ${(align === "right") !== leftEdge ? "right-0" : "left-0"}`}>
           {!hideTeach && <Link role="menuitem" href={tutorHref(questionId)} className={item} onClick={() => setOpen(false)}><GraduationCap className="h-4 w-4" /> Teach me this</Link>}
           <button role="menuitem" type="button" className={item} onClick={() => { setOpen(false); setNote(true); }}><NotebookPen className="h-4 w-4" /> Add a note</button>
           <button role="menuitem" type="button" className={item} onClick={() => { setOpen(false); const made = addToRevision({ kind: "question", refId: questionId, source, title: text.slice(0, 110), subject: sub, topic: top }); useToastStore.getState().show(made ? "Added to your revision queue" : "Already in your revision queue", "success"); }}>
