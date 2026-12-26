@@ -1,20 +1,24 @@
 "use client";
 
 /**
- * The admin console (docs/roadmap/R31-ADMIN-REBUILD-PLAN.md, phase 1). A rail of sections, only those the role may open.
+ * The admin console (docs/roadmap/R31-ADMIN-REBUILD-PLAN.md, phases 1 and 2). A rail of sections, only those the role may open.
  * The server checks every request again; anyone who is not staff sees "Page not found".
  */
 import { useEffect, useState } from "react";
-import { Filter, Home, Link2, ScrollText, ShieldCheck, Users, type LucideIcon } from "lucide-react";
+import { Filter, Home, Link2, Inbox, ScrollText, ShieldCheck, UserSearch, Users, type LucideIcon } from "lucide-react";
 import { ROLES, isRole, needsSecondFactor } from "@/lib/admin/roles";
 import { LABEL, Note, type Me } from "@/components/admin/ui";
 import { Insights, LinkBuilder } from "@/components/admin/insights";
 import { Staff } from "@/components/admin/staff";
+import { Learners } from "@/components/admin/learners";
+import { Approvals } from "@/components/admin/approvals";
 import { Audit, Security } from "@/components/admin/records";
 
-type Id = "home" | "funnel" | "links" | "staff" | "audit" | "security";
+type Id = "home" | "learners" | "approvals" | "funnel" | "links" | "staff" | "audit" | "security";
 const SECTIONS: { id: Id; label: string; icon: LucideIcon; needs: string | null }[] = [
   { id: "home", label: "Home", icon: Home, needs: "insights.view" },
+  { id: "learners", label: "Learners", icon: UserSearch, needs: "learners.view" },
+  { id: "approvals", label: "Approvals", icon: Inbox, needs: "approvals.view" },
   { id: "funnel", label: "Funnel", icon: Filter, needs: "funnel.view" },
   { id: "links", label: "Links", icon: Link2, needs: "links.use" },
   { id: "staff", label: "Staff and roles", icon: Users, needs: "staff.view" },
@@ -59,6 +63,8 @@ export default function AdminPage() {
       <div className="min-w-0 space-y-4">
         {me.legacy && current !== "staff" && current !== "audit" && <Note>Roles are not switched on yet: run <b>supabase/migrations/0075_admin_roles.sql</b> in the Supabase SQL editor.</Note>}
         {(current === "home" || current === "funnel") && <Insights key={current} view={current} />}
+        {current === "learners" && <Learners me={me} goSecurity={() => go("security")} />}
+        {current === "approvals" && <Approvals me={me} goSecurity={() => go("security")} />}
         {current === "links" && <LinkBuilder />}
         {current === "staff" && <Staff me={me} goSecurity={() => go("security")} />}
         {current === "audit" && <Audit legacy={me.legacy} />}

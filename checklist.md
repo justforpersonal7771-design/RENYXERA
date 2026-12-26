@@ -909,6 +909,10 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Roles and hierarchy rules with a test (`npm run check:admin-roles`)
 - [x] `/admin` rebuilt: Home, Funnel, Links, Staff and roles, Audit log, Security
 - [x] Two-factor setup and confirm, tested on the test account and removed
-- [ ] Owner: run `supabase/migrations/0075_admin_roles.sql`
+- [x] Owner: run `supabase/migrations/0075_admin_roles.sql`
 - [ ] Owner: open /admin, Security, set up two-factor on your account
-- [ ] Admin phase 2: learners, support notes, plan grants, approvals inbox (migration needed)
+- [x] Owner ran 0075 (26 Dec; checked read-only)
+- [x] Admin phase 2 built: learner search and profile, support notes, plan give/extend/revoke, AI credits, paper move, block, approvals inbox
+- [ ] Owner: run `supabase/migrations/0076_admin_learners.sql` (support notes)
+- [ ] Owner: try one real action on /admin → Learners after two-factor (real writes not exercised by me)
+- [ ] Admin phase 3: report queue, corrections, Forge review, Study status

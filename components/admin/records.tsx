@@ -4,18 +4,22 @@
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { ROLES, isRole } from "@/lib/admin/roles";
-import { istDateStr, istParts } from "@/lib/time/ist";
+import { istDateStr } from "@/lib/time/ist";
+import { actionLine, when } from "@/components/admin/format";
 import { BTN_MAIN, CodeForm, LABEL, Note, Panel } from "@/components/admin/ui";
 
-type Entry = { id: number; at: string; actor: string | null; actor_role: string; action: string; target: string | null; detail: { role?: string; from?: string; to?: string | null }; reason: string | null };
+type Entry = { id: number; at: string; actor: string | null; actor_role: string; action: string; target: string | null; detail: Record<string, unknown> & { role?: string; from?: string; to?: string | null; action?: string }; reason: string | null };
 
 const roleName = (r?: string | null) => (r && isRole(r) ? ROLES[r].name : r ?? "");
 const say = (e: Entry) =>
   e.action === "staff.add" ? `added ${e.target} as ${roleName(e.detail.role)}`
   : e.action === "staff.remove" ? `removed ${e.target} (was ${roleName(e.detail.from)})`
   : e.action === "staff.role" ? `changed ${e.target} from ${roleName(e.detail.from)} to ${roleName(e.detail.to)}`
+  : e.action === "learner.note" ? `wrote a support note on ${e.target}`
+  : e.action === "approval.request" ? `asked to: ${actionLine(String(e.detail.action), e.detail)} · ${e.target}`
+  : e.action === "approval.approve" || e.action === "approval.reject" ? `${e.action === "approval.reject" ? "rejected" : "approved"}: ${actionLine(String(e.detail.action), {})} · ${e.target}`
+  : e.action.startsWith("learner.") ? `${actionLine(e.action, e.detail)} · ${e.target}`
   : `${e.action} ${e.target ?? ""}`;
-const when = (at: string) => { const d = new Date(at); const p = istParts(d); return `${istDateStr(d)} ${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")} IST`; };
 
 export function Audit({ legacy }: { legacy: boolean }) {
   const [rows, setRows] = useState<Entry[] | null>(null);

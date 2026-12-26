@@ -25,7 +25,15 @@ export type Permission =
   | "staff.view"         // see the staff list
   | "staff.manage"       // add, change, remove staff (only below your own level)
   | "audit.view"         // read the audit log
-  | "audit.view_own";    // read your own entries
+  | "audit.view_own"     // read your own entries
+  | "learners.view"      // search learners and open a profile (Viewer: usernames only)
+  | "learners.email"     // see learner email addresses and names
+  | "learners.note"      // write support notes
+  | "learners.credits"   // add AI credits, move the paper lock (Admin: a daily cap)
+  | "learners.plan"      // grant, extend or revoke a plan (Admin: asks the Owner)
+  | "learners.ban"       // block or unblock sign-in (Admin: asks the Owner)
+  | "approvals.view"     // see requests (Admin: their own)
+  | "approvals.decide";  // approve or reject
 
 const GRANTS: Record<Permission, Role[]> = {
   "insights.view": ["owner", "admin", "viewer"],
@@ -36,6 +44,14 @@ const GRANTS: Record<Permission, Role[]> = {
   "staff.manage": ["owner", "admin"],
   "audit.view": ["owner", "admin"],
   "audit.view_own": ["owner", "admin", "editor", "checker", "support", "marketer"],
+  "learners.view": ["owner", "admin", "support", "viewer"],
+  "learners.email": ["owner", "admin"],
+  "learners.note": ["owner", "admin", "support"],
+  "learners.credits": ["owner", "admin"],
+  "learners.plan": ["owner", "admin"],
+  "learners.ban": ["owner", "admin"],
+  "approvals.view": ["owner", "admin"],
+  "approvals.decide": ["owner"],
 };
 
 export const can = (role: Role, p: Permission) => GRANTS[p].includes(role);
