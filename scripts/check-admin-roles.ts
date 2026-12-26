@@ -1,7 +1,8 @@
 /** node --experimental-strip-types scripts/check-admin-roles.ts : the hierarchy rules of the admin console. */
 import assert from "node:assert/strict";
-import { ROLE_IDS, ROLES, assignableRoles, can, canManage, canSeeEmail, needsSecondFactor, permissionsOf } from "../lib/admin/roles.ts";
+import { ROLE_IDS, ROLES, assignableRoles, can, canDecide, canManage, canSeeEmail, needsSecondFactor, permissionsOf } from "../lib/admin/roles.ts";
 import { CREDIT_DAILY_CAP, needsApproval, planAfter } from "../lib/admin/learners.ts";
+import { checkKey, keyText, reportTarget } from "../lib/admin/content.ts";
 
 const who = (role: (typeof ROLE_IDS)[number], id: string = role) => ({ id, role });
 
@@ -35,7 +36,28 @@ for (const p of permissionsOf("viewer")) assert.ok(p.endsWith(".view"), `viewer 
 assert.deepEqual(permissionsOf("support").filter((p) => p.startsWith("learners.")), ["learners.view", "learners.note"]);
 for (const r of ["editor", "checker", "marketer"] as const) assert.equal(can(r, "learners.view"), false);
 assert.deepEqual(ROLE_IDS.filter((r) => can(r, "learners.email")), ["owner", "admin"]);
-assert.deepEqual(ROLE_IDS.filter((r) => can(r, "approvals.decide")), ["owner"]);
+assert.deepEqual(ROLE_IDS.filter((r) => canDecide(r, "learner.plan")), ["owner"]);
+assert.deepEqual(ROLE_IDS.filter((r) => canDecide(r, "content.key")), ["owner", "admin"]);
+
+// reports and content: helpers stay in their lane
+assert.deepEqual(permissionsOf("support").filter((p) => p.startsWith("content.") || p.startsWith("reports.")), ["reports.view", "reports.triage"]);
+assert.equal(can("marketer", "content.view") || can("marketer", "reports.view"), false);
+assert.equal(can("checker", "content.publish"), false);
+
+// answer keys
+const opts = ["A", "B", "C", "D"];
+assert.deepEqual(checkKey("MCQ", opts, { options: ["B"] }), { key: { options: ["B"], ranges: [] } });
+assert.deepEqual(checkKey("MSQ", opts, { options: ["C", "A", "C"] }), { key: { options: ["A", "C"], ranges: [] } });
+assert.deepEqual(checkKey("NAT", [], { ranges: [[2, 2.5]] }), { key: { options: [], ranges: [[2, 2.5]] } });
+for (const bad of [checkKey("MCQ", opts, { options: ["A", "B"] }), checkKey("MCQ", opts, {}), checkKey("MSQ", opts, { options: ["E"] }), checkKey("NAT", [], { ranges: [[3, 2]] }), checkKey("NAT", [], { ranges: [] }), checkKey("NAT", [], { ranges: [[NaN, 1]] })]) assert.ok("error" in bad);
+assert.equal(keyText({ options: [], ranges: [[1, 1], [4, 5]] }), "1 or 4 to 5");
+assert.equal(keyText({ options: ["A", "C"], ranges: [] }), "A, C");
+
+// where a report points
+assert.deepEqual(reportTarget("GATE_CS_2021_FN_Q27"), { kind: "pyq" });
+assert.deepEqual(reportTarget("FORGE_CS_000007"), { kind: "forge" });
+assert.deepEqual(reportTarget("study:virtual-memory.page-tables"), { kind: "study", slug: "virtual-memory", topic: "page-tables" });
+assert.deepEqual(reportTarget("ai-123"), { kind: "other" });
 
 // what goes to the Owner first
 for (const k of ["plan", "ban"] as const) assert.equal(needsApproval("admin", k, 0), true);

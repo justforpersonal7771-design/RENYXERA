@@ -32,8 +32,13 @@ export type Permission =
   | "learners.credits"   // add AI credits, move the paper lock (Admin: a daily cap)
   | "learners.plan"      // grant, extend or revoke a plan (Admin: asks the Owner)
   | "learners.ban"       // block or unblock sign-in (Admin: asks the Owner)
-  | "approvals.view"     // see requests (Admin: their own)
-  | "approvals.decide";  // approve or reject
+  | "approvals.view"     // see requests (your own; Owner: all)
+  | "approvals.decide"   // approve or reject (see canDecide)
+  | "reports.view"       // the report queue
+  | "reports.triage"     // accept, reject and close reports
+  | "content.view"       // look up questions with their answer keys
+  | "content.key"        // change an answer key (Editor, Content checker: asks an Admin)
+  | "content.publish";   // retire or restore a Forge question
 
 const GRANTS: Record<Permission, Role[]> = {
   "insights.view": ["owner", "admin", "viewer"],
@@ -50,12 +55,20 @@ const GRANTS: Record<Permission, Role[]> = {
   "learners.credits": ["owner", "admin"],
   "learners.plan": ["owner", "admin"],
   "learners.ban": ["owner", "admin"],
-  "approvals.view": ["owner", "admin"],
-  "approvals.decide": ["owner"],
+  "approvals.view": ["owner", "admin", "editor", "checker"],
+  "approvals.decide": ["owner", "admin"],
+  "reports.view": ["owner", "admin", "editor", "checker", "support", "viewer"],
+  "reports.triage": ["owner", "admin", "editor", "checker", "support"],
+  "content.view": ["owner", "admin", "editor", "checker", "viewer"],
+  "content.key": ["owner", "admin", "editor", "checker"],
+  "content.publish": ["owner", "admin", "editor"],
 };
 
 export const can = (role: Role, p: Permission) => GRANTS[p].includes(role);
 export const permissionsOf = (role: Role) => (Object.keys(GRANTS) as Permission[]).filter((p) => can(role, p));
+
+/** Learner actions are approved by the Owner only; content changes by the Owner or an Admin. */
+export const canDecide = (role: Role, action: string) => can(role, "approvals.decide") && (role === "owner" || action.startsWith("content."));
 
 /** Owner gives any role; an Admin gives only levels below Admin; nobody else gives any. */
 export const assignableRoles = (actor: Role): Role[] =>

@@ -8,7 +8,7 @@ import { istDateStr } from "@/lib/time/ist";
 import { actionLine, when } from "@/components/admin/format";
 import { BTN_MAIN, CodeForm, LABEL, Note, Panel } from "@/components/admin/ui";
 
-type Entry = { id: number; at: string; actor: string | null; actor_role: string; action: string; target: string | null; detail: Record<string, unknown> & { role?: string; from?: string; to?: string | null; action?: string }; reason: string | null };
+type Entry = { id: number; at: string; actor: string | null; actor_role: string; action: string; target: string | null; detail: Record<string, unknown> & { role?: string; from?: string; to?: string | null; action?: string; question?: string }; reason: string | null };
 
 const roleName = (r?: string | null) => (r && isRole(r) ? ROLES[r].name : r ?? "");
 const say = (e: Entry) =>
@@ -16,8 +16,11 @@ const say = (e: Entry) =>
   : e.action === "staff.remove" ? `removed ${e.target} (was ${roleName(e.detail.from)})`
   : e.action === "staff.role" ? `changed ${e.target} from ${roleName(e.detail.from)} to ${roleName(e.detail.to)}`
   : e.action === "learner.note" ? `wrote a support note on ${e.target}`
-  : e.action === "approval.request" ? `asked to: ${actionLine(String(e.detail.action), e.detail)} · ${e.target}`
-  : e.action === "approval.approve" || e.action === "approval.reject" ? `${e.action === "approval.reject" ? "rejected" : "approved"}: ${actionLine(String(e.detail.action), {})} · ${e.target}`
+  : e.action === "approval.request" ? `asked to: ${actionLine(String(e.detail.action), e.detail)} · ${e.target ?? e.detail.question}`
+  : e.action === "approval.approve" || e.action === "approval.reject" ? `${e.action === "approval.reject" ? "rejected" : "approved"}: ${actionLine(String(e.detail.action), {})} · ${e.target ?? e.detail.question}`
+  : e.action === "question.key" ? `changed the answer key of ${e.detail.question} from ${e.detail.from} to ${e.detail.to}`
+  : e.action === "question.status" ? `${e.detail.to === "retired" ? "retired" : "approved"} ${e.detail.question}`
+  : e.action.startsWith("report.") ? `marked the reports on ${e.detail.question} as ${e.action === "report.open" ? "open again" : e.action === "report.accepted" ? "to be fixed" : e.action.slice(7)}`
   : e.action.startsWith("learner.") ? `${actionLine(e.action, e.detail)} · ${e.target}`
   : `${e.action} ${e.target ?? ""}`;
 

@@ -20,6 +20,8 @@ export interface AnswerKey {
 }
 
 const IDB_KEY = "answer_keys_v1";
+const SEEN_KEY = "answer_keys_checked_at";
+const CHECK_EVERY = 6 * 60 * 60_000;
 const CHUNK = 100;
 
 const keys = new Map<string, AnswerKey>();
@@ -84,7 +86,26 @@ export function hydrateAnswerKeys(force = false): Promise<void> {
       // Corrupt cache: ignore — answers are simply re-fetched when needed.
     }
   })();
+  void hydrated.then(refreshCorrected);
   return hydrated;
+}
+
+/** A key we hold may have been corrected since it was fetched. Asks which ones, at most every 6 hours, and fetches those again. */
+async function refreshCorrected() {
+  if (!keys.size) return;
+  try {
+    const since = (await IDBManager.getMetadata(SEEN_KEY))?.value;
+    if (typeof since === "string" && Date.now() - Date.parse(since) < CHECK_EVERY) return;
+    const res = await fetch(`/api/answers/changes${typeof since === "string" ? `?since=${encodeURIComponent(since)}` : ""}`);
+    if (!res.ok) return;
+    const { ids, at } = (await res.json()) as { ids: string[]; at: string };
+    const stale = ids.filter((id) => keys.has(id));
+    stale.forEach((id) => keys.delete(id));
+    // Remember the check only once the new keys are in; otherwise try again next time.
+    if (!stale.length || (await ensureAnswers(stale))) await IDBManager.setMetadata(SEEN_KEY, at);
+  } catch {
+    // Offline: the old keys stay until the next check.
+  }
 }
 
 /** True when the question's answer is known locally (or it needs no server key). */

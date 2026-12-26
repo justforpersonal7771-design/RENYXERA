@@ -65,6 +65,11 @@ async function upsert(table, rows, onConflict) {
 
 await upsert("questions", questions, "id");
 await upsert("question_options", options, "question_id,option_id");
-await upsert("question_answers", answers, "question_id");
+// Keys corrected in the admin console win over the file, so a re-seed cannot undo them.
+const { data: fixed, error: fixedErr } = await db.from("admin_audit_log").select("detail").eq("action", "question.key");
+if (fixedErr && !/admin_audit_log/.test(fixedErr.message)) throw new Error(`admin_audit_log: ${fixedErr.message}`);
+const keep = new Set((fixed ?? []).map((r) => r.detail.question));
+if (keep.size) console.log(`kept ${keep.size} keys corrected in the admin console`);
+await upsert("question_answers", answers.filter((a) => !keep.has(a.question_id)), "question_id");
 await db.from("branches").update({ question_count: questions.length }).eq("code", BRANCH);
 console.log(`NAT questions with an "A OR B" answer (all ranges in nat_ranges): ${multiRange}`);

@@ -913,6 +913,8 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Owner: open /admin, Security, set up two-factor on your account
 - [x] Owner ran 0075 (26 Dec; checked read-only)
 - [x] Admin phase 2 built: learner search and profile, support notes, plan give/extend/revoke, AI credits, paper move, block, approvals inbox
-- [ ] Owner: run `supabase/migrations/0076_admin_learners.sql` (support notes)
+- [x] Owner: run `supabase/migrations/0076_admin_learners.sql` (support notes), confirmed 26 Dec
 - [ ] Owner: try one real action on /admin → Learners after two-factor (real writes not exercised by me)
-- [ ] Admin phase 3: report queue, corrections, Forge review, Study status
+- [x] Admin phase 3: report queue, answer key corrections, Forge retire/restore, Study status
+- [ ] Owner: try one key fix or report action on /admin after two-factor
+- [ ] Admin phase 4: insights and analytics (rollups, nightly job, needs a migration)

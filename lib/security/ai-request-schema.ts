@@ -62,12 +62,12 @@ const aiContextSchema = z.object({
 // These two lists must stay in sync with EXPLAIN_MODES / PERSONALITIES in
 // app/(dashboard)/ai-tutor/page.tsx — that UI is the canonical source of the values a
 // real client ever sends.
-const MODES = [
+export const MODES = [
   "Detailed", "Simple", "Exam Oriented", "Mathematical", "Visual",
   "Algorithmic", "Pseudo Code", "Step-by-Step", "Beginner", "Advanced",
 ] as const;
 
-const PERSONALITIES = [
+export const PERSONALITIES = [
   "Mentor", "Teacher", "Examiner", "Interviewer", "Motivator",
   "Fast Solver", "Concept Builder", "Revision Coach",
 ] as const;

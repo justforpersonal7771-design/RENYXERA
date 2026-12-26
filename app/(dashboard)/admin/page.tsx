@@ -1,22 +1,26 @@
 "use client";
 
 /**
- * The admin console (docs/roadmap/R31-ADMIN-REBUILD-PLAN.md, phases 1 and 2). A rail of sections, only those the role may open.
+ * The admin console (docs/roadmap/R31-ADMIN-REBUILD-PLAN.md, phases 1 to 3). A rail of sections, only those the role may open.
  * The server checks every request again; anyone who is not staff sees "Page not found".
  */
 import { useEffect, useState } from "react";
-import { Filter, Home, Link2, Inbox, ScrollText, ShieldCheck, UserSearch, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, Filter, Flag, Home, Link2, Inbox, ScrollText, ShieldCheck, UserSearch, Users, type LucideIcon } from "lucide-react";
 import { ROLES, isRole, needsSecondFactor } from "@/lib/admin/roles";
 import { LABEL, Note, type Me } from "@/components/admin/ui";
 import { Insights, LinkBuilder } from "@/components/admin/insights";
 import { Staff } from "@/components/admin/staff";
 import { Learners } from "@/components/admin/learners";
 import { Approvals } from "@/components/admin/approvals";
+import { Reports } from "@/components/admin/reports";
+import { Content } from "@/components/admin/content";
 import { Audit, Security } from "@/components/admin/records";
 
-type Id = "home" | "learners" | "approvals" | "funnel" | "links" | "staff" | "audit" | "security";
+type Id = "home" | "reports" | "content" | "learners" | "approvals" | "funnel" | "links" | "staff" | "audit" | "security";
 const SECTIONS: { id: Id; label: string; icon: LucideIcon; needs: string | null }[] = [
   { id: "home", label: "Home", icon: Home, needs: "insights.view" },
+  { id: "reports", label: "Reports", icon: Flag, needs: "reports.view" },
+  { id: "content", label: "Content", icon: BookOpen, needs: "content.view" },
   { id: "learners", label: "Learners", icon: UserSearch, needs: "learners.view" },
   { id: "approvals", label: "Approvals", icon: Inbox, needs: "approvals.view" },
   { id: "funnel", label: "Funnel", icon: Filter, needs: "funnel.view" },
@@ -29,6 +33,7 @@ const SECTIONS: { id: Id; label: string; icon: LucideIcon; needs: string | null 
 export default function AdminPage() {
   const [me, setMe] = useState<Me | null | undefined>(undefined);
   const [picked, setPicked] = useState<Id | null>(null);
+  const [question, setQuestion] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/admin/me", { cache: "no-store" }).then(async (r) => setMe(r.ok ? await r.json() : null)).catch(() => setMe(null));
@@ -41,7 +46,7 @@ export default function AdminPage() {
 
   const open = SECTIONS.filter((s) => !s.needs || me.permissions.includes(s.needs));
   const current = open.find((s) => s.id === picked)?.id ?? open[0].id;
-  const go = (id: Id) => { setPicked(id); window.history.replaceState(null, "", `#${id}`); };
+  const go = (id: Id) => { setQuestion(null); setPicked(id); window.history.replaceState(null, "", `#${id}`); };
   const role = isRole(me.role) ? me.role : "viewer";
 
   return (
@@ -63,6 +68,8 @@ export default function AdminPage() {
       <div className="min-w-0 space-y-4">
         {me.legacy && current !== "staff" && current !== "audit" && <Note>Roles are not switched on yet: run <b>supabase/migrations/0075_admin_roles.sql</b> in the Supabase SQL editor.</Note>}
         {(current === "home" || current === "funnel") && <Insights key={current} view={current} />}
+        {current === "reports" && <Reports me={me} goSecurity={() => go("security")} openQuestion={(id) => { go("content"); setQuestion(id); }} />}
+        {current === "content" && <Content me={me} goSecurity={() => go("security")} id={question} open={setQuestion} />}
         {current === "learners" && <Learners me={me} goSecurity={() => go("security")} />}
         {current === "approvals" && <Approvals me={me} goSecurity={() => go("security")} />}
         {current === "links" && <LinkBuilder />}
