@@ -19,6 +19,7 @@ import { openUpgrade } from "@/store/use-upgrade-modal-store";
 import { hasJoinedChannel, useTelegramState } from "@/components/growth/use-telegram-state";
 import { isIosSafariBrowser, runInstall, useInstallEvent } from "@/lib/growth/install";
 import { SocialDot } from "@/components/friends/social-dot";
+import { useStaffRole } from "@/components/admin/use-staff";
 
 const ITEMS = [
   { id: "personal", label: "Personal info", icon: IdCard, tint: "from-[#0f6b4a] to-[#067f58]" },
@@ -65,6 +66,7 @@ export function AccountButton() {
   const pathname = usePathname();
 
   const btnRef = useRef<HTMLAnchorElement>(null);
+  const staff = useStaffRole();
   const [open, setOpen] = useState(false);
   const { tier } = useEntitlements();
   const pro = tier === "pro", plus = tier === "plus";
@@ -215,6 +217,11 @@ export function AccountButton() {
                 <span className="relative flex-1 text-sm font-semibold text-[var(--text-primary)]">Citadel Clash</span><SocialDot className="relative" />
                 <ChevronRight className="relative w-4 h-4 text-[var(--text-muted)] opacity-0 -translate-x-2 transition duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
               </Link>
+              {staff && <Link href="/admin" role="menuitem" onClick={() => setOpen(false)} className="group relative flex items-center gap-3 rounded-none px-2.5 py-2 outline-none hover:bg-[var(--surface-secondary)] focus-visible:bg-[var(--surface-secondary)]">
+                <span className="relative w-8 h-8 border border-[var(--text-primary)] bg-[var(--surface)] text-[var(--text-primary)] flex items-center justify-center"><ShieldCheck className="w-4 h-4" /></span>
+                <span className="relative flex-1 text-sm font-semibold text-[var(--text-primary)]">Admin</span>
+                <ChevronRight className="relative w-4 h-4 text-[var(--text-muted)] opacity-0 -translate-x-2 transition duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
+              </Link>}
               {(installEv || iosInstall) && <button type="button" role="menuitem" onClick={install} className="group relative mt-1 flex w-full cursor-pointer items-center gap-3 rounded-none px-2.5 py-2 text-left hover:bg-[var(--surface-secondary)] focus-visible:bg-[var(--surface-secondary)] outline-none">
                 <span className="relative w-8 h-8 border border-[var(--text-primary)] bg-[var(--surface)] text-[var(--text-primary)] flex items-center justify-center"><Download className="w-4 h-4" /></span>
                 <span className="relative flex-1 text-sm font-semibold text-[var(--text-primary)]">Install app</span>

@@ -1159,3 +1159,4 @@ Each screenshot treated as a bug. Date 26 Dec 2026.
 - **L-232 Required setup** now also applies to accounts missing status or a confirmed paper (13 of 30 accounts on 26 Dec, 6 never onboarded). A confirmed paper is not asked again.
 - **L-233 Admin plan v2:** owner's answers, seven roles, approval layer for critical actions, more features. Not built.
 - **Seen, not fixed:** `/api/answers` returns 429 on several page loads for the test account.
+- **L-234 Admin phase 1 built:** seven roles, hierarchy rules, two-factor, `/admin` rebuilt, Staff and roles, append-only audit log, Admin entry in the phone menu and profile menu. Needs `0075_admin_roles.sql` (owner). Until then the staff list is read only and the old numbers still work. Helpers without content rights (Support, Marketer, Viewer) do not get free study access.

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { openLeaderboard } from "@/components/layout/leaderboard-panel";
-import { CalendarDays, ListTodo, Target, Trophy, Wrench, X, type LucideIcon } from "lucide-react";
+import { CalendarDays, ListTodo, ShieldCheck, Target, Trophy, Wrench, X, type LucideIcon } from "lucide-react";
+import { useStaffRole } from "@/components/admin/use-staff";
 import { SocialDot } from "@/components/friends/social-dot";
 import { TOOLS_HOME } from "@/lib/seo/tools";
 import { MentorGlyph } from "@/components/brand/mentor-logo";
@@ -24,6 +25,7 @@ const LAYERS = ["#4af5bf", "#067f58", "var(--background)"];
 export function MobileMenu({ open, onClose, rest }: { open: boolean; onClose: () => void; rest: MenuTile[] }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  const staff = useStaffRole();
   if (!mounted) return null;
   const ws = (what: string) => () => { onClose(); window.setTimeout(() => window.dispatchEvent(new CustomEvent("renyxera:ws", { detail: what })), 380); };
   const wsTiles = [
@@ -33,6 +35,7 @@ export function MobileMenu({ open, onClose, rest }: { open: boolean; onClose: ()
     { k: "focus", label: "Focus target", hint: "Study only part of the syllabus", icon: Target, tint: "rose", onClick: ws("focus") },
     { k: "board", label: "Leaderboard", hint: "Ranks for mocks and practice", icon: Trophy, tint: "rose", onClick: () => { onClose(); window.setTimeout(openLeaderboard, 380); } },
     { k: "tools", label: "Tools", hint: "Calculators, planners and downloads", icon: Wrench, tint: "butter", href: TOOLS_HOME },
+    ...(staff ? [{ k: "admin", label: "Admin", hint: "Numbers, staff and records", icon: ShieldCheck, tint: "mint", href: "/admin" }] : []),
   ];
   let n = 0;
   const tileMotion = () => ({ initial: { opacity: 0, y: 26 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] as const, delay: 0.42 + 0.045 * n++ } });

@@ -2,7 +2,11 @@
 
 [← Docs index](../README.md) · builds on [R10 Admin spec](R10-ADMIN-SPEC.md) · [Progress and pending](../PROGRESS-AND-PENDING-2026-12-24.md)
 
-Status: **plan only. Nothing here is built. v2 includes the owner's answers (section 11). Waiting for the go-ahead to start phase 1.** The admin grant SQL has been run by the owner.
+Status: **phase 1 is built (26 Dec 2026). Phases 2 to 8 are not.** The owner runs `supabase/migrations/0075_admin_roles.sql` to switch roles on. Differences from this plan in phase 1:
+- What each role may do is kept in code (`lib/admin/roles.ts`, tested by `scripts/check-admin-roles.ts`), not in database tables; who holds a role is in the database. This keeps rights under code review.
+- The approvals table is created by 0075, but the inbox arrives in phase 2 with the first action that needs approval (none of the phase 1 actions do).
+- The admin command palette is not built yet.
+- Admins see learner emails (assumed from "continue"; say if not).
 
 Today's admin is "admin-lite": one page (`app/(dashboard)/admin/page.tsx`, 149 lines), one API (`/api/admin/overview`), a yes/no gate (`public.admin_users`, checked in `lib/server/admin.ts`). There are no roles, no audit trail, no way to act on anything. R10 already specifies the modules. This plan keeps R10's modules and adds what R10 lacks: the design language, the role model with a permission matrix, how admins reach it (More menu), and a build order that gives something usable after every phase.
 

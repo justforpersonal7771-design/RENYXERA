@@ -904,3 +904,11 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Owner: say "start admin phase 1", and confirm whether Admin may see learner emails
 - [ ] Find why /api/answers hits its limit on page load
 - [ ] Check the critical dependency alerts on GitHub
+
+### 26 Dec 2026 (late): admin phase 1
+- [x] Roles and hierarchy rules with a test (`npm run check:admin-roles`)
+- [x] `/admin` rebuilt: Home, Funnel, Links, Staff and roles, Audit log, Security
+- [x] Two-factor setup and confirm, tested on the test account and removed
+- [ ] Owner: run `supabase/migrations/0075_admin_roles.sql`
+- [ ] Owner: open /admin, Security, set up two-factor on your account
+- [ ] Admin phase 2: learners, support notes, plan grants, approvals inbox (migration needed)

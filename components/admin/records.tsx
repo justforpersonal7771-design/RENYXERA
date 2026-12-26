@@ -1,0 +1,95 @@
+"use client";
+
+/** Audit log and the signed-in staff member's two-factor setup. */
+import { useCallback, useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { ROLES, isRole } from "@/lib/admin/roles";
+import { istDateStr, istParts } from "@/lib/time/ist";
+import { BTN_MAIN, CodeForm, LABEL, Note, Panel } from "@/components/admin/ui";
+
+type Entry = { id: number; at: string; actor: string | null; actor_role: string; action: string; target: string | null; detail: { role?: string; from?: string; to?: string | null }; reason: string | null };
+
+const roleName = (r?: string | null) => (r && isRole(r) ? ROLES[r].name : r ?? "");
+const say = (e: Entry) =>
+  e.action === "staff.add" ? `added ${e.target} as ${roleName(e.detail.role)}`
+  : e.action === "staff.remove" ? `removed ${e.target} (was ${roleName(e.detail.from)})`
+  : e.action === "staff.role" ? `changed ${e.target} from ${roleName(e.detail.from)} to ${roleName(e.detail.to)}`
+  : `${e.action} ${e.target ?? ""}`;
+const when = (at: string) => { const d = new Date(at); const p = istParts(d); return `${istDateStr(d)} ${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")} IST`; };
+
+export function Audit({ legacy }: { legacy: boolean }) {
+  const [rows, setRows] = useState<Entry[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { fetch("/api/admin/audit", { cache: "no-store" }).then(async (r) => (r.ok ? setRows((await r.json()).entries) : setFailed(true))).catch(() => setFailed(true)); }, []);
+  return (
+    <div className="space-y-4">
+      {legacy && <Note>The log starts once <b>0075_admin_roles.sql</b> has been run.</Note>}
+      <Panel title="Audit log · newest first">
+        {failed ? <p className="text-[13px] text-[var(--text-secondary)]">Could not load the log.</p>
+          : !rows ? <p className="text-[13px] text-[var(--text-secondary)]">Loading.</p>
+          : !rows.length ? <p className="text-[13px] text-[var(--text-secondary)]">Nothing has been changed from this console yet.</p>
+          : <ul className="divide-y divide-[var(--border)]">
+              {rows.map((e) => (
+                <li key={e.id} className="py-2 first:pt-0">
+                  <p className="text-[13px] text-[var(--text-primary)]"><b>{e.actor}</b> ({roleName(e.actor_role)}) {say(e)}</p>
+                  <p className="text-[12px] tabular-nums text-[var(--text-secondary)]">{when(e.at)}{e.reason ? ` · ${e.reason}` : ""}</p>
+                </li>
+              ))}
+            </ul>}
+      </Panel>
+    </div>
+  );
+}
+
+export function Security({ required }: { required: boolean }) {
+  const [factorId, setFactorId] = useState<string | null | undefined>(undefined); // undefined: still looking
+  const [setup, setSetup] = useState<{ id: string; qr: string; secret: string } | null>(null);
+  const [confirmed, setConfirmed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const look = useCallback(async () => {
+    const { data, error: err } = await createClient().auth.mfa.listFactors();
+    if (err) setError("Could not read your two-factor setting.");
+    setFactorId(data?.totp?.[0]?.id ?? null);
+  }, []);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the factor list once
+  useEffect(() => { void look(); }, [look]);
+
+  const start = async () => {
+    setError(null);
+    const mfa = createClient().auth.mfa;
+    // A setup left half done would block a new one, so clear it first.
+    const all = (await mfa.listFactors()).data?.all ?? [];
+    for (const f of all) if (f.status !== "verified") await mfa.unenroll({ factorId: f.id });
+    const { data, error: err } = await mfa.enroll({ factorType: "totp", friendlyName: `Admin ${istDateStr()}` });
+    if (err || !data) { setError("Could not start the setup. Check that TOTP is enabled in Supabase."); return; }
+    setSetup({ id: data.id, qr: data.totp.qr_code, secret: data.totp.secret });
+  };
+
+  return (
+    <div className="space-y-4">
+      {required && factorId === null && !setup && <Note>Your role needs two-factor before it can change anything.</Note>}
+      {error && <p role="alert" className="text-[13px] font-semibold text-rose-700 dark:text-rose-300">{error}</p>}
+      <Panel title="Two-factor (authenticator app)">
+        {factorId === undefined ? <p className="text-[13px] text-[var(--text-secondary)]">Loading.</p>
+          : factorId ? (
+            <div className="space-y-3">
+              <p className="text-[13px] text-[var(--text-primary)]">Two-factor is <b>on</b> for this account.</p>
+              {confirmed ? <p className="text-[13px] font-semibold text-[var(--text-primary)]">Confirmed. Changes are open for 10 minutes.</p> : <CodeForm factorId={factorId} onDone={() => setConfirmed(true)} />}
+              <p className="text-[12px] text-[var(--text-secondary)]">Lost the phone? Remove the factor for your user in the Supabase dashboard, then set it up again here.</p>
+            </div>
+          ) : setup ? (
+            <div className="flex flex-wrap items-start gap-5">
+              {/* eslint-disable-next-line @next/next/no-img-element -- an inline SVG data URI from Supabase */}
+              <img src={setup.qr} alt="QR code for your authenticator app" width={180} height={180} className="border-2 border-[var(--text-primary)] bg-white p-2" />
+              <div className="min-w-0 flex-1 basis-60 space-y-3">
+                <p className="text-[13px] text-[var(--text-primary)]">1. Scan this with Google Authenticator, Microsoft Authenticator or any TOTP app. 2. Type the 6 digits it shows.</p>
+                <p><span className={LABEL}>Or type this key</span><code className="mt-1 block break-all font-mono text-[13px] text-[var(--text-primary)]">{setup.secret}</code></p>
+                <CodeForm factorId={setup.id} onDone={() => { setSetup(null); setConfirmed(true); void look(); }} />
+              </div>
+            </div>
+          ) : <button type="button" data-no-wipe onClick={() => void start()} className={BTN_MAIN}>Set up two-factor</button>}
+      </Panel>
+    </div>
+  );
+}
