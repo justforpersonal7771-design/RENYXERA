@@ -193,7 +193,7 @@ export function Round({ spec, onClose }: { spec: RoundSpec; onClose: (r: RoundRe
   const correctIds = verdict && !verdict.unchecked ? q?.options.filter((o) => o.is_correct).map((o) => o.option_id) ?? [] : [];
 
   return (
-    <motion.div role="dialog" aria-modal="true" aria-label={spec.title} className="g-round fixed inset-0 z-[90] flex flex-col"
+    <motion.div role="dialog" aria-modal="true" aria-label={spec.title} data-live={phase === "done" ? undefined : ""} className="g-round fixed inset-0 z-[90] flex flex-col"
       initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0.15 : 0.28, ease: [0.22, 1, 0.36, 1] }}>
       {/* top bar */}
       <header className="flex shrink-0 items-center gap-2 px-3 pb-2 pt-3 sm:gap-4 sm:px-6 sm:pt-4">

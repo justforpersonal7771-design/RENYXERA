@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getEntitlement } from "@/lib/billing/server";
 import { battleCtx, isCtx, FREE_ACTIVE_BATTLES, gradedAttempt, nameOf } from "@/lib/server/battles";
 import { isSwitchedOff } from "@/lib/server/switches";
+import { signal } from "@/lib/server/duel-signal";
 
 export const runtime = "nodejs";
 
@@ -14,7 +15,8 @@ export const runtime = "nodejs";
 const createSchema = z.union([
   z.object({ attempt_id: z.string().uuid() }),
   // Challenge first: the questions of a test the owner is about to take (any topic, subject or paper from the builder).
-  z.object({ question_ids: z.array(z.string().min(3).max(60)).min(3).max(200), title: z.string().max(80).optional() }),
+  // `live` + `invite` make the duel table and send the challenge in one request, so the friend sees it sooner.
+  z.object({ question_ids: z.array(z.string().min(3).max(60)).min(3).max(200), title: z.string().max(80).optional(), live: z.boolean().optional(), invite: z.string().uuid().optional() }),
 ]);
 
 export async function POST(req: NextRequest) {
@@ -33,9 +35,27 @@ export async function POST(req: NextRequest) {
       if ((count ?? 0) >= FREE_ACTIVE_BATTLES) return NextResponse.json({ error: `Free accounts can have ${FREE_ACTIVE_BATTLES} active challenges at a time. They expire after 7 days. Rank and Topper have no limit.`, reason: "limit" }, { status: 403 });
     }
     const title0 = String(data0.title ?? "New challenge").replace(/[^\p{L}\p{N} .,'&-]/gu, "").trim().slice(0, 80) || "New challenge";
-    const { data: made, error: e0 } = await db.from("battles").insert({ owner_id: userId, owner_name: await nameOf(db, userId!), title: title0, question_ids: [...new Set(data0.question_ids)].slice(0, 200) }).select("id").single();
+    const me = userId!;
+    const friendId = data0.invite && data0.invite !== me ? data0.invite : null;
+    const [ownerName, friendship] = await Promise.all([
+      nameOf(db, me),
+      friendId ? db.from("friendships").select("status").match(me < friendId ? { user_a: me, user_b: friendId } : { user_a: friendId, user_b: me }).maybeSingle() : null,
+    ]);
+    if (friendId && friendship?.data?.status !== "accepted") return NextResponse.json({ error: "You can only challenge your friends." }, { status: 403 });
+    const ids = [...new Set(data0.question_ids)].slice(0, 200);
+    // For a live duel the host is at the table from the start, so a quick Accept cannot arrive before them.
+    const row = { owner_id: me, owner_name: ownerName, title: title0, question_ids: ids, ...(data0.live ? { mode: "live", owner_ready_at: new Date().toISOString() } : {}) };
+    const { data: made, error: e0 } = await db.from("battles").insert(row).select("id").single();
     if (e0 || !made) return NextResponse.json({ error: "Couldn't create the challenge right now." }, { status: 503 });
-    return NextResponse.json({ id: made.id, path: `/challenge/${made.id}` });
+    let sent = false;
+    if (friendId) {
+      const invite = { battle_id: made.id, user_id: friendId, invited_by: me };
+      let { error } = await db.from("battle_invites").insert({ ...invite, play_now: true });
+      if (error) ({ error } = await db.from("battle_invites").insert(invite));
+      sent = !error;
+      if (sent) await signal([{ topic: `duel-user:${friendId}`, event: "challenge", payload: { id: made.id, from: ownerName, title: title0, questions: ids.length, live: !!data0.live } }]);
+    }
+    return NextResponse.json({ id: made.id, path: `/challenge/${made.id}`, sent });
   }
   const attempt = await gradedAttempt(db, userId!, data0.attempt_id);
   if (!attempt || attempt.question_ids.length < 3) return NextResponse.json({ error: "Finish and save a test first, then challenge a friend.", reason: "attempt" }, { status: 409 });

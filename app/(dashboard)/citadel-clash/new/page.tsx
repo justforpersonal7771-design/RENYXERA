@@ -119,7 +119,7 @@ function Setup() {
 
   const post = async (url: string, body: object) => {
     const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-    return { ok: r.ok, j: (await r.json().catch(() => ({}))) as { id?: string; error?: string } };
+    return { ok: r.ok, j: (await r.json().catch(() => ({}))) as { id?: string; error?: string; sent?: boolean } };
   };
 
   const create = async (opponent: string | null = to) => {
@@ -131,11 +131,13 @@ function Setup() {
       if (mode !== "beat") {
         ids = shuffle(pool).slice(0, n).map((q) => q.question_id);
       }
-      const made = await post("/api/battles", mode === "beat" ? { attempt_id: pastId } : { question_ids: ids, title });
+      const together = mode === "live"; // a live duel is made and sent in one request
+      const made = await post("/api/battles", mode === "beat" ? { attempt_id: pastId } : { question_ids: ids, title, ...(together ? { live: true, ...(opponent ? { invite: opponent } : {}) } : {}) });
       if (!made.ok || !made.j.id) { setErr(made.j.error ?? "Couldn't start the battle. Try again."); return; }
       const id = made.j.id;
-      if (mode === "live") await post(`/api/battles/${id}/lobby`, { action: "mode", live: true });
-      if (opponent) {
+      if (together) {
+        if (opponent && !made.j.sent) useToastStore.getState().show("The table is ready, but the invite did not go. Copy the link instead.", "error");
+      } else if (opponent) {
         const at = mode === "later" && when === "set" ? new Date(`${date}T${time}:00+05:30`) : null;
         const sent = await post(`/api/battles/${id}/invite`, { userIds: [opponent], ...(at && !Number.isNaN(at.getTime()) ? { scheduledAt: at.toISOString() } : { playNow: true }) });
         if (!sent.ok) useToastStore.getState().show(sent.j.error ?? "The battle is ready, but the invite did not go. Copy the link instead.", "error");

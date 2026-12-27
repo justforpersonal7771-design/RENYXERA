@@ -24,6 +24,18 @@ export function isLive(c: Incoming, now = Date.now()): boolean {
   return c.playNow && !!c.at && now - Date.parse(c.at) < 3 * 60_000;
 }
 
+/** Resolves once the question bank is on this device (or after 15 s, so Accept never hangs). */
+function bankLoaded(): Promise<void> {
+  const store = useDataStore.getState();
+  if (store.isInitialized) return Promise.resolve();
+  void store.initializeData();
+  return new Promise((resolve) => {
+    const timer = setTimeout(done, 15_000);
+    const stop = useDataStore.subscribe((s) => { if (s.isInitialized) done(); });
+    function done() { clearTimeout(timer); stop(); resolve(); }
+  });
+}
+
 /** Challenges that arrived while the student was in a test (do not disturb). They are shown the moment the test ends. */
 const held = new Set<string>();
 
@@ -51,7 +63,9 @@ export function ChallengePromptHost() {
       // Asked again after "no answer": show it again.
       setDismissed((d) => d.filter((x) => x !== id));
       setPushed((list) => [{ id, from: String(p.from ?? "A friend").slice(0, 40), title: String(p.title ?? "Battle").slice(0, 80), questions: Number(p.questions) || 0, at: new Date().toISOString(), playNow: true, scheduledAt: null }, ...list.filter((c) => c.id !== id)]);
-      if (!useDataStore.getState().isInitialized) void useDataStore.getState().initializeData();
+      // Get the question bank and the match screen ready while they decide.
+      void bankLoaded();
+      router.prefetch(`/citadel-clash/match/${id}`);
     }
     if (m.event === "gone" && typeof p.id === "string") {
       if (pushed.some((c) => c.id === p.id)) useToastStore.getState().show("They left the table. You can still play it from Matches.", "info");
@@ -60,7 +74,7 @@ export function ChallengePromptHost() {
     void refreshIncoming();
   });
 
-  const inRound = typeof document !== "undefined" && !!document.querySelector(".g-round");
+  const inRound = typeof document !== "undefined" && !!document.querySelector(".g-round[data-live]") // a finished round's result screen does not block a rematch;
   const quiet = inRound || path.startsWith("/exam") || path.startsWith("/challenge/");
   const list = useMemo(() => [...pushed, ...polled.filter((c) => !pushed.some((x) => x.id === c.id))], [pushed, polled]);
   useEffect(() => { if (quiet) for (const c of list) if (isLive(c)) held.add(c.id); }, [quiet, list]);
@@ -79,8 +93,9 @@ export function ChallengePromptHost() {
   const act = (id: string, action: "accept" | "decline") => fetch(`/api/battles/${id}/lobby`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action }) });
   const accept = async (c: Incoming) => {
     setBusy(true);
-    const sentAt = Date.now();
     try {
+      await bankLoaded(); // the start time is only set once this player can actually start
+      const sentAt = Date.now();
       const r = await act(c.id, "accept");
       const j = (await r.json().catch(() => ({}))) as { liveStartAt?: string | null; serverNow?: string; error?: string; reason?: string };
       if (r.ok && j.liveStartAt && j.serverNow) {
