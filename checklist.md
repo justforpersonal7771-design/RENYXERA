@@ -902,7 +902,7 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Admin grant SQL run by the owner
 - [x] Admin plan v2 (answers, helper roles, approvals, features)
 - [ ] Owner: say "start admin phase 1", and confirm whether Admin may see learner emails
-- [ ] Find why /api/answers hits its limit on page load
+- [x] Find why /api/answers hits its limit: daily cap used up by automated checks, not by normal use (L-247)
 - [ ] Check the critical dependency alerts on GitHub
 
 ### 26 Dec 2026 (late): admin phase 1
@@ -926,6 +926,6 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Admin phases 5 to 8: money, growth, operations, access review, CSV, Ctrl+K, daily summary
 - [x] Study materials can be given or revoked by hand; Topper and Rank were already there
 - [x] Admin section list regrouped for phones and desktop
-- [ ] Owner: run `0079_admin_operations.sql`
+- [x] Owner: run `0079_admin_operations.sql` (checked 27 Dec: tables, anon refused, jobs logging)
 - [ ] Owner: try one hand-given study pack and one announcement on the live site
 - [ ] Later: refunds, community moderation, view as learner, data-request tracker
