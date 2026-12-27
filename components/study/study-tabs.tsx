@@ -84,7 +84,8 @@ export function StudyTabs({ current, home = "/study" }: { current: StudyTab; hom
   );
   return (
     <div className="relative">
-      <div ref={strip} className="no-scrollbar flex snap-x items-center gap-1 overflow-x-auto overscroll-x-contain w-fit max-w-full rounded-2xl p-0.5 [mask-image:linear-gradient(to_right,#000_calc(100%-3.5rem),transparent)] sm:[mask-image:none]" role="tablist" aria-label="Open chapters">
+      <div className="flex w-fit max-w-full items-center gap-1">
+      <div ref={strip} className="rx-fade-x no-scrollbar flex min-w-0 snap-x items-center gap-1 overflow-x-auto overscroll-x-contain rounded-2xl p-0.5" role="tablist" aria-label="Open chapters">
         <Reorder.Group axis="x" values={list} onReorder={(v) => reorder(pair ? v.flatMap((t) => (t.href === pair[0] ? [t, byHref(pair[1])] : [t])) : v)} className="flex items-center gap-1">
           {list.map((t, idx) => {
             const isPair = pair && t.href === pair[0];
@@ -136,7 +137,8 @@ export function StudyTabs({ current, home = "/study" }: { current: StudyTab; hom
             );
           })}
         </Reorder.Group>
-        <Link href={NEW_TAB} aria-label="New tab" className="sticky right-0 z-10 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[var(--surface)]/80 text-[var(--text-primary)] shadow-[0_1px_2px_rgb(15_23_42/.08)] transition-transform duration-150 hover:bg-[var(--surface)] active:scale-95"><Plus className="h-4 w-4" /></Link>
+      </div>
+        <Link href={NEW_TAB} aria-label="New tab" className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[var(--surface)]/80 text-[var(--text-primary)] shadow-[0_1px_2px_rgb(15_23_42/.08)] transition-transform duration-150 hover:bg-[var(--surface)] active:scale-95"><Plus className="h-4 w-4" /></Link>
       </div>
       {menu && mt && (
         <div role="menu" aria-label={`Options for ${mt.title}`} style={{ left: menu.x, top: menu.y }} className="fixed z-[450] w-60 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1 shadow-xl" onMouseLeave={() => setMenu(null)}>

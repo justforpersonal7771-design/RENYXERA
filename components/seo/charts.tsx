@@ -48,12 +48,12 @@ export function TrendColumns({ data, height = 180, unit = "marks" }: { data: { l
     <div className="relative">
       <div className="relative flex items-end gap-1.5 sm:gap-3" style={{ height }}>
         <div className="pointer-events-none absolute inset-x-0 border-t border-dashed border-amber-500/70 z-10" style={{ bottom: `${(avg / max) * 100}%` }}>
-          <span className="absolute right-0 -top-5 text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-[var(--surface)]/80 px-1 rounded">avg {avg.toFixed(1)}</span>
+          <span className="absolute left-0 -top-5 text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-[var(--surface)]/80 px-1 rounded">avg {avg.toFixed(1)}</span>
         </div>
         {data.map((d, i) => (
           <div key={d.label} className="group relative flex-1 h-full flex flex-col justify-end items-center min-w-0">
             <span className="mb-1 text-[10px] sm:text-xs font-num font-bold text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">{d.value}</span>
-            <div className={`chart-grow w-full max-w-[44px] rounded-t-lg ${d.value === peak ? "bg-gradient-to-t from-[#0f6b4a] to-[#067f58] shadow-[0_0_24px_-4px_rgba(14,26,20,0.6)]" : "bg-gradient-to-t from-[#0f6b4a] to-[#067f58] opacity-85 group-hover:opacity-100"}`}
+            <div className={`chart-grow w-full max-w-[44px] ${d.value === peak ? "bg-gradient-to-t from-[#0f6b4a] to-[#067f58] shadow-[0_0_24px_-4px_rgba(14,26,20,0.6)]" : "bg-gradient-to-t from-[#0f6b4a] to-[#067f58] opacity-85 group-hover:opacity-100"}`}
               style={{ height: `${Math.max(2, (d.value / max) * 100)}%`, animationDelay: `${i * 45}ms` }} title={`${d.label}: ${d.value} ${unit}`} />
           </div>
         ))}

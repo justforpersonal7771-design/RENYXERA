@@ -23,7 +23,7 @@ export default function Gate2027Changes() {
         <h1 className="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">What changed in GATE 2027, and the dates that matter</h1>
         <p className="mt-2 max-w-4xl text-[var(--text-secondary)] leading-relaxed">
           Everything below comes from the official GATE 2027 website and applies to every paper unless a branch is named. We checked it on {when} and list only what the site states.
-          anything it doesn&apos;t say is listed separately instead of guessed. Dates can change, so confirm on the official site before you act.
+          Anything it doesn&apos;t say is listed separately instead of guessed. Dates can change, so confirm on the official site before you act.
         </p>
         <a href={OFFICIAL_SITE} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-[var(--border)] text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-secondary)]">
           <ExternalLink className="w-4 h-4" /> Official site: gate2027.iitm.ac.in

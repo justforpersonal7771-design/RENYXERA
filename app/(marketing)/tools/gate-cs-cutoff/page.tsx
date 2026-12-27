@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 const MARK_POINTS = [90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30];
 type Y = { year: number; qualifying_marks: { general: number; obc_ncl_ews: number; sc_st_pwd: number }; organising_institute?: string; appeared?: number | null };
 const TIERS = [
-  { max: 100, label: "IISc / old IITs", cls: "bg-emerald-500" },
-  { max: 1000, label: "IITs / top PSUs", cls: "bg-sky-500" },
+  { max: 100, label: "IISc / old IITs", cls: "bg-emerald-700" },
+  { max: 1000, label: "IITs / top PSUs", cls: "bg-sky-700" },
   { max: 5000, label: "NITs / newer IITs", cls: "bg-[#0f6b4a]" },
-  { max: Infinity, label: "Other institutes", cls: "bg-slate-400" },
+  { max: Infinity, label: "Other institutes", cls: "bg-slate-600" },
 ];
 
 export default function CutoffPage() {
@@ -87,7 +87,7 @@ export default function CutoffPage() {
       <section aria-labelledby="mvr" className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
           <div><h2 id="mvr" className="font-extrabold text-[var(--text-primary)]">Marks vs rank</h2><p className="text-xs text-[var(--text-muted)]">Bar length = how far up the ranks those marks take you · colour = typical institute tier</p></div>
-          <ul className="flex flex-wrap gap-3 text-[11px] text-[var(--text-muted)]">{TIERS.map((t) => <li key={t.label} className="inline-flex items-center gap-1.5"><i className={`w-2.5 h-2.5 rounded-sm inline-block ${t.cls}`} />{t.label}</li>)}</ul>
+          <ul className="flex flex-wrap gap-3 text-[11px] text-[var(--text-muted)]">{TIERS.map((t) => <li key={t.label} className="inline-flex items-center gap-1.5"><i className={`w-2.5 h-2.5 inline-block ${t.cls}`} />{t.label}</li>)}</ul>
         </div>
         <ol className="space-y-2">
           {MARK_POINTS.map((m) => {
@@ -98,7 +98,7 @@ export default function CutoffPage() {
             return (
               <li key={m} className="grid grid-cols-[2.5rem_minmax(0,1fr)_6.5rem] sm:grid-cols-[2.5rem_minmax(0,1fr)_9rem_5rem] items-center gap-3 text-sm">
                 <span className="font-num font-extrabold text-[var(--text-primary)]">{m}</span>
-                <span className="h-6 rounded-lg bg-[var(--surface-secondary)] overflow-hidden"><span className={`chart-grow-x flex items-center h-full rounded-lg ${t.cls} px-2 text-[10px] font-bold text-white whitespace-nowrap`} style={{ width: `${w}%` }}>AIR ~{fmt(rank)}</span></span>
+                <span className="h-6 rounded-none bg-[var(--surface-secondary)] overflow-hidden"><span className={`chart-grow-x flex items-center h-full rounded-none ${t.cls} px-2 text-[10px] font-bold text-white whitespace-nowrap`} style={{ width: `${w}%` }}>AIR ~{fmt(rank)}</span></span>
                 <span className="font-num text-right text-[11px] sm:text-xs text-[var(--text-secondary)]">{fmt(band.best)} – {fmt(band.worst)}</span>
                 <span className="hidden sm:block font-num text-right text-xs text-[var(--text-muted)]">score {gateScore(m)}</span>
               </li>

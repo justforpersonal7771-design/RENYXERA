@@ -57,7 +57,7 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 
 ### B. Rate every screen (me)
 - [x] First pass (18 Dec) and 18 screens measured one at a time (23 Dec): `docs/reports/SCREEN-REPORT-2026-12-23.md`, findings F-1 to F-12.
-- [ ] Rate the screens not yet seen, on layout, type, colour, motion, states, light and dark, desktop and phone. (27 Dec: capture of about 85 screens in 4 views running; admin and exam hall to follow.)
+- [ ] Rate the screens not yet seen, on layout, type, colour, motion, states, light and dark, desktop and phone. (27 Dec: third pass done, see `docs/design/RATING-2026-12.md`. Left: live Clash lobby and match, AI answer and paid states, onboarding steps 2 to 5, admin, motion.)
 - [ ] Mentor leaf outline is unverified. (Mobile Admin checked 27 Dec.)
 
 ### C. Performance (me, one item needs you)
@@ -331,6 +331,8 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 ---
 
 - 27 Dec: screen rating second pass (`docs/design/RATING-2026-12.md`) and the bugs it found (L-249 to L-252). Still to rate: admin, onboarding, AI answers, motion. Fixed the same day (L-253 to L-259): Citadel Clash keeps everything in the game, diagnostics page hidden, receipt, legal pages, About, Home on phones, notes toolbar, Review headline. Then L-260 to L-263: public page headings, browse chips, tab fade, downloads tools bar. Still open: Home desktop spacing, syllabus hub empty area, AI answers, admin, onboarding, motion.
+
+- 27 Dec (later): every screen captured in four views re-scored 5/5 after L-264 to L-271, including invisible chart bars.
 
 ## 13. Done 21 to 24 Dec
 

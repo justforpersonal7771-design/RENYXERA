@@ -830,7 +830,7 @@ Order is fixed. Do not start a phase before the one above it is signed off.
   - [ ] A5 Planner: day empty state + phone numbers done (L-140); To-do panel and Focus target dark mode still to do
   - [x] A6 Test Centre: Mocks, History looked fine, no edits (L-141); exam hall and results via smoke
   - [x] A7 Tools dark-mode brown pill fixed (L-141)
-- [ ] **Phase B, rate everything** (first pass written 18 Dec, see RATING-2026-12.md; unseen screens still to rate): score every screen and shared component 1 to 5 on layout, type, colour, motion, states (empty, loading, error), light and dark, desktop and phone. Output `docs/design/RATING-2026-12.md`; anything under 4 gets a fix list. 27 Dec: about 85 screens rated in 4 views, exam hall included; admin, onboarding, AI answers and motion still to rate.
+- [ ] **Phase B, rate everything** (first pass written 18 Dec, see RATING-2026-12.md; unseen screens still to rate): score every screen and shared component 1 to 5 on layout, type, colour, motion, states (empty, loading, error), light and dark, desktop and phone. Output `docs/design/RATING-2026-12.md`; anything under 4 gets a fix list. 27 Dec: third pass done; screens captured in 4 views with no known fault are 5/5. Still to rate: live Clash lobby and match, AI answer and paid states, onboarding steps 2 to 5, admin, motion.
 - [x] Fix the clear bugs that rating found (L-249 to L-252).
 - [x] Home: blank band on phones trimmed (L-258)
 - [ ] Home: empty band above the headline on desktop
@@ -942,3 +942,11 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Owner: run `0079_admin_operations.sql` (checked 27 Dec: tables, anon refused, jobs logging)
 - [ ] Owner: try one hand-given study pack and one announcement on the live site
 - [ ] Later: refunds, community moderation, view as learner, data-request tracker
+
+
+### 27 Dec 2026: fix until 5/5
+- [x] Four-view sweep of app, interview, tools, Clash and public screens
+- [x] Fix what it found (L-264 to L-271)
+- [x] Third rating pass written
+- [ ] Owner: live duel with a friend (both press "I'm ready") so lobby and match can be rated
+- [ ] Owner: judge motion by hand

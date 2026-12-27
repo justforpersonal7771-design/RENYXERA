@@ -42,11 +42,11 @@ export function CompareAndFaq() {
         <p className="mt-1 text-sm text-[var(--text-secondary)]">Free PYQ sites, PDFs and coaching each do part of the job. Here&apos;s how they compare on what decides your rank.</p>
         <p className="mt-3 text-[11px] font-semibold text-[var(--text-muted)] sm:hidden">Swipe the table sideways to compare →</p>
         <div className="mt-3 sm:mt-5 overflow-x-auto [-webkit-overflow-scrolling:touch]">
-          <table className="w-full min-w-[640px] border-separate border-spacing-0 text-sm">
+          <table className="w-full min-w-[560px] border-separate sm:min-w-[640px] border-spacing-0 text-sm">
             <thead>
               <tr>
-                <th className="py-3 pr-3 text-left text-xs font-black tracking-normal text-[var(--text-muted)]">What you need</th>
-                {COLS.map((c, i) => <th key={c} className={`px-3 py-3 text-center text-xs font-bold ${i === 0 ? "rounded-t-2xl bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf]" : "text-[var(--text-secondary)]"}`}>{c}</th>)}
+                <th className="py-3 pr-3 text-left text-xs font-black tracking-normal text-[var(--text-muted)] max-sm:w-[190px]">What you need</th>
+                {COLS.map((c, i) => <th key={c} className={`px-3 py-3 text-center text-xs font-bold ${i === 0 ? "bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf]" : "text-[var(--text-secondary)]"}`}>{c}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -57,7 +57,7 @@ export function CompareAndFaq() {
                     <p className="text-[11px] text-[var(--text-muted)]">{r.note}</p>
                   </td>
                   {r.marks.map((m, i) => (
-                    <td key={i} className={`border-t border-[var(--border-subtle)] px-3 py-3 ${i === 0 ? `bg-[#0f6b4a]/10 ${ri === ROWS.length - 1 ? "rounded-b-2xl" : ""}` : ""}`}>
+                    <td key={i} className={`border-t border-[var(--border-subtle)] px-3 py-3 ${i === 0 ? `bg-[#0f6b4a]/10 ` : ""}`}>
                       <span className="flex justify-center"><Icon m={m} /></span>
                     </td>
                   ))}

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Today (redesign v4). One screen answering "what do I do next?": greeting and countdown, the one next step on a black card,
+ * Today (redesign v4). One screen answering "what do I do next?": date and countdown, the one next step on a black card,
  * readiness against the goal, four numbers, today's plan, and what needs attention. Every figure is the student's own; nothing is invented.
  * The next step is chosen from real state: a paused test, a brand-new account, mistakes waiting, the weakest topic, else a practice session.
  */
@@ -9,14 +9,13 @@ import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
 import { ArrowRight, CalendarClock, Check, Flame } from "lucide-react";
 import { istHour, istDateStr } from "@/lib/time/ist";
-import { useDisplayName, useTargetYear } from "@/store/use-auth-store";
+import { useTargetYear } from "@/store/use-auth-store";
 import { useDaysToGate } from "@/lib/goals/use-days-to-gate";
 import { useRevisionDue, useDeskLoad } from "@/lib/desk/revision";
 import { readinessOf } from "@/components/dashboard/dashboard-hero";
 import type { TopicAnalytics } from "@/types/analytics.types";
 
 const noop = () => () => {};
-const greeting = () => { const h = istHour(); return h < 5 ? "Still up" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; };
 const pct = (c: number, a: number) => (a > 0 ? Math.round((c / a) * 100) : 0);
 const dateLabel = () => new Date().toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long" });
 
@@ -26,10 +25,8 @@ type Props = {
 };
 
 export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, weakest, hasActiveSession, onResume, loading, last7 }: Props) {
-  const { first } = useDisplayName();
   const year = useTargetYear();
   const days = useDaysToGate();
-  const greet = useSyncExternalStore(noop, greeting, () => "Welcome");
   const date = useSyncExternalStore(noop, dateLabel, () => "");
   useDeskLoad();
   const rev = useRevisionDue();
@@ -63,7 +60,7 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
     <div className="today-root space-y-3">
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
-          <h1 className="today-greet font-display text-[28px] font-medium leading-tight tracking-[-0.03em] sm:text-[32px]">{greet}{first ? <>, <em>{first}</em></> : ""}</h1>
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)]">Today</h2>
           <p className="mt-0.5 text-sm text-[var(--text-muted)]">{date} · IST</p>
         </div>
         <div className="flex min-h-[34px] flex-wrap gap-2">

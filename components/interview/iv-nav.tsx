@@ -10,7 +10,7 @@ import { Suspense, type ReactNode } from "react";
  * so the reader keeps the width. Phones: a segmented strip. Design notes: docs/design/INTERVIEW-STUDIO-V3.md.
  */
 function Shell({ children }: { children: ReactNode }) {
-  return <div className="iv-studio mb-6 w-full p-2 sm:p-3"><div className="min-w-0">{children}</div></div>;
+  return <div className="iv-studio mb-6 w-full px-4 py-2 sm:p-3"><div className="min-w-0">{children}</div></div>;
 }
 
 export function IvShell({ children }: { children: ReactNode }) { return <Suspense fallback={<div className="w-full">{children}</div>}><Shell>{children}</Shell></Suspense>; }

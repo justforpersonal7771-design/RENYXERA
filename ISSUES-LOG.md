@@ -1189,3 +1189,11 @@ Each screenshot treated as a bug. Date 26 Dec 2026.
 - **L-261 (27 Dec) Browse topic chips were rounded pills.** Now square.
 - **L-262 (27 Dec) Sideways tab rows gave no hint that they scroll.** The edge with more to see now fades (interview tabs, Tools bar).
 - **L-263 (27 Dec) Downloads (free account): the Tools bar was trapped inside the blurred preview** and could not be used. Moved outside; the preview is a little clearer.
+- **L-264 (27 Dec) AI Desk on phones threw a page error.** The background icons were added before React had finished with the card. They now wait until the card has settled.
+- **L-265 (27 Dec) Chart bars and many progress bars were invisible.** A style rule removed gradient fills from every plain box. Empty boxes (bars and shapes) now keep their fill. Seen on the cut-off and syllabus pages.
+- **L-266 (27 Dec) Sign-in pages stopped short of the bottom on phones.** They now use the full screen height.
+- **L-267 (27 Dec) Compare table hid the RENYXERA column on phones.** Narrower first column.
+- **L-268 (27 Dec) Interview screens: text sat 8px from the phone edge, and one Playbook label was too faint.** 16px gap; darker label.
+- **L-269 (27 Dec) Study tabs were cut hard at the left and the + button was faded.** Both edges fade; + sits outside the scrolling strip.
+- **L-270 (27 Dec) Analytics showed a second large greeting; the locked preview was too faint; the cut-off chart labels were hard to read.** All fixed.
+- **L-271 (27 Dec) Four-view polish:** Home headline size, Home counts on phones, muted labels, top spacing on Mocks, History and Revision, streak chip, Browse headline, syllabus branch tiles.

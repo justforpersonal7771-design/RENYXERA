@@ -221,7 +221,9 @@ html:not([data-look]) :is(.folder-wrap, .folder-scroll) { border-radius: 2px !im
 html:not([data-look]) :is(.folder-tab-stitch, .folder-kids)::before, html:not([data-look]) :is(.folder-tab-stitch, .folder-kids)::after { border-style: solid !important; }
 /* tool tiles and gradient heroes: flat paper with the tint as a top rule, no gradient or watermark wash */
 html:not([data-look]) .tool-pastel { background: transparent !important; border: 0 !important; box-shadow: none !important; }
-html:not([data-look]) main :is([class*="bg-gradient-to"], [class*="from-"][class*="to-"]):is(div, section, article, a):not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):not([class*="w-1"]):not([role="progressbar"]) { background-image: none !important; }
+html:not([data-look]) main :is([class*="bg-gradient-to"], [class*="from-"][class*="to-"]):is(div, section, article, a):not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):not([class*="w-1"]):not([role="progressbar"]):not(:empty) { background-image: none !important; }
+/* Empty elements are bars and shapes, so they keep their fill (the line above used to blank every chart bar); blurred glow blobs still go. */
+html:not([data-look]) main [class*="blur-3xl"]:empty, html:not([data-look]) main [class*="blur-2xl"]:empty { background-image: none !important; }
 /* A link styled as a gradient button loses its gradient above; give it a solid fill so its white text stays visible. */
 html:not([data-look]) main a[class*="bg-gradient-to-"][class*="text-white"] { background-color: #0f6b4a !important; }
 html:not([data-look]) main [class*="backdrop-blur"] { backdrop-filter: none !important; }
@@ -245,7 +247,7 @@ html:not([data-look]) :is(#exam-root, .fixed).calc-root .calc-key.calc-key.calc-
 html:not([data-look]) :is(#exam-root, .fixed).calc-root > div:first-child button { height: 28px !important; min-height: 0 !important; }
 
 /* Large gradient heroes (Mocks, Challenge, Forge...) become flat paper panels with an ink top rule; decorative glow blobs are removed */
-html:not([data-look]) main :is(header, section, article, aside, div):is([class*="bg-gradient-to-"]):is([class*="from-indigo"], [class*="from-violet"], [class*="from-fuchsia"], [class*="from-purple"], [class*="from-blue"], [class*="from-sky"], [class*="from-cyan"], [class*="from-pink"], [class*="from-rose"], [class*="from-emerald"], [class*="from-teal"], [class*="from-amber"], [class*="from-orange"], [class*="from-slate"], [class*="from-gray"], [class*="from-zinc"], [class*="from-neutral"], [class*="from-green"]):not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):not([class*="h-4"]):not([class*="h-5"]):not([class*="h-6"]):not([class*="h-7"]):not([class*="h-8"]):not([class*="h-9"]):not([class*="size-"]):not([class*="rounded-full"]):not([role="progressbar"]) { background: var(--surface) !important; background-image: none !important; color: var(--text-primary) !important; border: 1px solid var(--border) !important; border-top: 4px solid var(--rx-ink) !important; border-radius: 2px !important; box-shadow: none !important; }
+html:not([data-look]) main :is(header, section, article, aside, div):is([class*="bg-gradient-to-"]):is([class*="from-indigo"], [class*="from-violet"], [class*="from-fuchsia"], [class*="from-purple"], [class*="from-blue"], [class*="from-sky"], [class*="from-cyan"], [class*="from-pink"], [class*="from-rose"], [class*="from-emerald"], [class*="from-teal"], [class*="from-amber"], [class*="from-orange"], [class*="from-slate"], [class*="from-gray"], [class*="from-zinc"], [class*="from-neutral"], [class*="from-green"]):not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):not([class*="h-4"]):not([class*="h-5"]):not([class*="h-6"]):not([class*="h-7"]):not([class*="h-8"]):not([class*="h-9"]):not([class*="size-"]):not([class*="rounded-full"]):not([role="progressbar"]):not(:empty) { background: var(--surface) !important; background-image: none !important; color: var(--text-primary) !important; border: 1px solid var(--border) !important; border-top: 4px solid var(--rx-ink) !important; border-radius: 2px !important; box-shadow: none !important; }
 html:not([data-look]) main :is(header, section, article, aside, div):is([class*="bg-gradient-to-"]):is([class*="from-indigo"], [class*="from-violet"], [class*="from-fuchsia"], [class*="from-purple"], [class*="from-blue"], [class*="from-sky"], [class*="from-cyan"], [class*="from-pink"], [class*="from-rose"], [class*="from-emerald"], [class*="from-teal"], [class*="from-amber"], [class*="from-orange"], [class*="from-slate"], [class*="from-gray"], [class*="from-zinc"], [class*="from-neutral"], [class*="from-green"]) :is(.text-white, [class*="text-white/"]) { color: var(--text-primary) !important; }
 html:not([data-look]) main :is(header, section, article, aside, div):is([class*="bg-gradient-to-"]):is([class*="from-indigo"], [class*="from-violet"], [class*="from-fuchsia"], [class*="from-purple"], [class*="from-blue"], [class*="from-sky"], [class*="from-cyan"], [class*="from-pink"], [class*="from-rose"], [class*="from-emerald"], [class*="from-teal"], [class*="from-amber"], [class*="from-orange"], [class*="from-slate"], [class*="from-gray"], [class*="from-zinc"], [class*="from-neutral"], [class*="from-green"]) :is([class*="text-white/"]) { color: var(--text-secondary) !important; }
 html:not([data-look]) main :is([class*="blur-3xl"], [class*="blur-2xl"])[aria-hidden="true"] { display: none !important; }
@@ -274,8 +276,8 @@ html:not([data-look]) .topbar-island .main-dock a.citadel-nav:hover { color: var
 }
 
 /* ---------- Premium pass (12 Dec 2026): Today, Classic only ---------- */
-html:not([data-look]) .today-greet { font-weight: 800; font-size: clamp(34px, 5.2vw, 76px); line-height: .92; letter-spacing: -.045em; }
-html:not([data-look]) .today-greet em { font-style: normal; color: var(--rx-acc); }
+
+
 html:not([data-look]) .today-root > header { padding: 4px 0 18px; border-bottom: 1px solid var(--rx-ink); margin-bottom: 4px; align-items: flex-end; }
 html:not([data-look]) .today-count { height: auto; padding: 8px 14px; font-size: 11px; }
 html:not([data-look]) .today-count__n { font-family: var(--font-display), sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: var(--rx-acc); }
@@ -710,7 +712,7 @@ html.dark .iv-studio .ed-cell[data-now] { background: var(--e-acc); }
 .ivb-list[data-tone="good"] li::before { background: var(--e-acc); }
 .ivb-list[data-tone="bad"] li::before { background: #b3263e; }
 .ivb-say { margin: 0; padding: 14px 16px; border: 2px solid var(--e-ink); box-shadow: 4px 4px 0 var(--e-ink); font-size: 15px; line-height: 1.55; background: color-mix(in srgb, var(--e-acc) 7%, transparent); }
-.ivb-say .ed-mono, .ivb-tip .ed-mono { display: block; margin-bottom: 4px; opacity: .6; }
+.ivb-say .ed-mono, .ivb-tip .ed-mono { display: block; margin-bottom: 4px; opacity: .82; }
 .ivb-plan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ivb-plan > li { padding: 22px 24px; border-bottom: 2px solid var(--e-ink); border-right: 2px solid var(--e-ink); }
 .ivb-plan > li:nth-child(3n) { border-right: 0; }
