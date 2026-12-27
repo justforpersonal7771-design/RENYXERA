@@ -23,6 +23,9 @@ async function poll() {
   } catch { /* offline: keep the last list */ }
 }
 
+/** Read the list again now (a realtime signal arrived). */
+export const refreshIncoming = () => poll();
+
 /** Challenges waiting for me, shared by the navbar badge, the dashboard banner and the live prompt (one poll every 20 s for all of them). Empty when signed out. */
 export function useIncomingChallenges(signedIn: boolean): Incoming[] {
   const [list, setList] = useState<Incoming[]>(current);

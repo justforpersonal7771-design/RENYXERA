@@ -948,5 +948,7 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Four-view sweep of app, interview, tools, Clash and public screens
 - [x] Fix what it found (L-264 to L-271)
 - [x] Third rating pass written
-- [ ] Owner: live duel with a friend (both press "I'm ready") so lobby and match can be rated
+- [x] Citadel Clash keeps its own style (L-272 to L-274)
+- [x] Live duel rebuilt: pick a table, tap Play, friend taps Accept, both start together (L-275)
+- [ ] Owner: play one real duel between two accounts, then rate table and match
 - [ ] Owner: judge motion by hand

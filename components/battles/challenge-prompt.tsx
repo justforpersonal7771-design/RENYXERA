@@ -1,16 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { russo } from "@/lib/game/display-font";
+import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Swords, X } from "lucide-react";
+import { X } from "lucide-react";
 import { VsScreen } from "@/components/battles/vs-screen";
-import { useIncomingChallenges, type Incoming } from "@/lib/battles/pending";
+import { refreshIncoming, useIncomingChallenges, type Incoming } from "@/lib/battles/pending";
+import { useDuelChannel, userTopic } from "@/lib/battles/duel-channel";
 import { useAuthStore } from "@/store/use-auth-store";
+import { useDataStore } from "@/store/use-data-store";
+import { useToastStore } from "@/store/use-toast-store";
 
 const KEY = "renyxera.challengePromptSeen";
+const ANSWER_SECONDS = 30;
 const seen = (): string[] => { try { return JSON.parse(sessionStorage.getItem(KEY) ?? "[]") as string[]; } catch { return []; } };
 const mark = (id: string) => { try { sessionStorage.setItem(KEY, JSON.stringify([...seen(), id].slice(-30))); } catch { /* private mode */ } };
+const DISPLAY = russo.style;
 
 /** A challenge is "live" while it is fresh: sent as play-now in the last 3 minutes, or its scheduled time arrived in the last 30 minutes. */
 export function isLive(c: Incoming, now = Date.now()): boolean {
@@ -18,51 +24,105 @@ export function isLive(c: Incoming, now = Date.now()): boolean {
   return c.playNow && !!c.at && now - Date.parse(c.at) < 3 * 60_000;
 }
 
-/** Challenges that arrived while the student was in a test (do not disturb). They are shown the moment the test ends, however long it took. */
+/** Challenges that arrived while the student was in a test (do not disturb). They are shown the moment the test ends. */
 const held = new Set<string>();
 
 /**
- * The live moment: while the student is on the site and a friend challenges them to play now (or a scheduled time arrives), a prompt slides in
- * with Play now or Later. Play now shows the VS screen and countdown, then opens the battle. "Later" leaves it in Battles.
- * Do not disturb: during a test nothing is shown; challenges that arrive meanwhile are held and the prompt appears once the test is over.
+ * The invite: it arrives over realtime the moment a friend sends it, with Accept and a countdown ring. Accept fixes the start on the
+ * server and both players see the versus screen together. During a test or a round nothing is shown.
  */
 export function ChallengePromptHost() {
   const user = useAuthStore((s) => s.user);
-  const list = useIncomingChallenges(!!user);
+  const myName = useAuthStore((s) => (s.profile as { display_name?: string | null } | null)?.display_name) || "You";
+  const polled = useIncomingChallenges(!!user);
   const path = usePathname() ?? "";
   const router = useRouter();
+  const [pushed, setPushed] = useState<Incoming[]>([]);
   const [dismissed, setDismissed] = useState<string[]>(() => seen());
-  const [go, setGo] = useState<Incoming | null>(null);
+  const [vs, setVs] = useState<{ from: string; title: string; startAt: number } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [left, setLeft] = useState(ANSWER_SECONDS);
 
-  const quiet = path.startsWith("/exam") || path.startsWith("/challenge/");
+  const drop = (id: string) => { mark(id); setDismissed((d) => [...d, id]); setPushed((p) => p.filter((c) => c.id !== id)); };
+  useDuelChannel(user ? userTopic(user.id) : null, (m) => {
+    const p = m.payload;
+    if (m.event === "challenge" && typeof p.id === "string" && /^[0-9a-f-]{36}$/i.test(p.id)) {
+      const id = p.id;
+      // Asked again after "no answer": show it again.
+      setDismissed((d) => d.filter((x) => x !== id));
+      setPushed((list) => [{ id, from: String(p.from ?? "A friend").slice(0, 40), title: String(p.title ?? "Battle").slice(0, 80), questions: Number(p.questions) || 0, at: new Date().toISOString(), playNow: true, scheduledAt: null }, ...list.filter((c) => c.id !== id)]);
+      if (!useDataStore.getState().isInitialized) void useDataStore.getState().initializeData();
+    }
+    if (m.event === "gone" && typeof p.id === "string") {
+      if (pushed.some((c) => c.id === p.id)) useToastStore.getState().show("They left the table. You can still play it from Matches.", "info");
+      drop(p.id);
+    }
+    void refreshIncoming();
+  });
+
+  const inRound = typeof document !== "undefined" && !!document.querySelector(".g-round");
+  const quiet = inRound || path.startsWith("/exam") || path.startsWith("/challenge/");
+  const list = useMemo(() => [...pushed, ...polled.filter((c) => !pushed.some((x) => x.id === c.id))], [pushed, polled]);
   useEffect(() => { if (quiet) for (const c of list) if (isLive(c)) held.add(c.id); }, [quiet, list]);
-  const next = useMemo(() => (quiet ? undefined : list.find((c) => (isLive(c) || held.has(c.id)) && !dismissed.includes(c.id))), [list, dismissed, quiet]);
-  const later = useCallback((id: string) => { mark(id); setDismissed((d) => [...d, id]); }, []);
-  const name = "You";
+  const next = useMemo(() => (quiet || vs ? undefined : list.find((c) => (isLive(c) || held.has(c.id)) && !dismissed.includes(c.id) && !path.includes(c.id))), [list, dismissed, quiet, vs, path]);
+
+  const nextId = next?.id;
+  useEffect(() => {
+    if (!nextId) return;
+    const end = Date.now() + ANSWER_SECONDS * 1000;
+    const tick = () => { const s = Math.max(0, Math.ceil((end - Date.now()) / 1000)); setLeft(s); if (s === 0) { mark(nextId); setDismissed((d) => [...d, nextId]); } };
+    tick();
+    const t = setInterval(tick, 500);
+    return () => clearInterval(t);
+  }, [nextId]);
+
+  const act = (id: string, action: "accept" | "decline") => fetch(`/api/battles/${id}/lobby`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action }) });
+  const accept = async (c: Incoming) => {
+    setBusy(true);
+    const sentAt = Date.now();
+    try {
+      const r = await act(c.id, "accept");
+      const j = (await r.json().catch(() => ({}))) as { liveStartAt?: string | null; serverNow?: string; error?: string; reason?: string };
+      if (r.ok && j.liveStartAt && j.serverNow) {
+        const offset = Date.parse(j.serverNow) - (sentAt + Date.now()) / 2;
+        setVs({ from: c.from, title: c.title, startAt: Date.parse(j.liveStartAt) - offset });
+      } else if (j.reason === "gone" || j.reason === "expired") {
+        useToastStore.getState().show(j.error ?? "That challenge is over.", "info"); drop(c.id); return;
+      }
+      drop(c.id); router.push(`/citadel-clash/match/${c.id}`);
+    } catch { useToastStore.getState().show("You look offline. Try again.", "error"); }
+    finally { setBusy(false); }
+  };
+  const decline = (c: Incoming) => { drop(c.id); if (c.playNow) void act(c.id, "decline").catch(() => {}); };
 
   return (
     <>
       <AnimatePresence>
-        {next && !go && (
+        {next && (
           <div key={next.id} className="pointer-events-none fixed inset-x-0 top-[4.75rem] z-[550] flex justify-center px-3">
-            <motion.div key={next.id} role="alertdialog" aria-label="Challenge" initial={{ opacity: 0, y: -24, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -16 }}
-              transition={{ type: "spring", stiffness: 380, damping: 28 }}
-              className="pointer-events-auto flex w-full max-w-[34rem] items-center gap-3 rounded-[1.75rem] border border-[var(--border)] bg-[var(--surface)] p-2.5 pl-3 shadow-[0_22px_50px_-16px_rgba(40,20,120,.55)]">
-              <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#f43f5e,#fb923c)] text-base font-black text-white">
-                {next.from.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?"}
-                <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full border-2 border-[var(--surface)] bg-amber-400 text-[#1b1530]"><Swords className="h-3 w-3" aria-hidden /></span>
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-display text-[15px] font-extrabold leading-tight text-[var(--text-primary)]">{next.from} challenged you</span>
-                <span className="block truncate text-xs text-[var(--text-secondary)]">{held.has(next.id) ? "Arrived while you were in a test" : `${next.title} · ${next.questions} questions`}</span>
-              </span>
-              <button type="button" className="btn-main shrink-0 !px-4 !py-2 text-sm" onClick={() => { later(next.id); setGo(next); }}>Play now</button>
-              <button type="button" aria-label="Later" title="Later" onClick={() => later(next.id)} className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full text-[var(--text-muted)] hover:bg-[var(--surface-secondary)] hover:text-[var(--text-primary)]"><X className="h-4 w-4" /></button>
+            <motion.div role="alertdialog" aria-label="Challenge" initial={{ opacity: 0, y: -40, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -24, scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 420, damping: 26 }}
+              className="pointer-events-auto w-full max-w-[26rem] rounded-2xl border-4 border-[#8c5732] bg-[linear-gradient(180deg,#f8e8c4,#ecd29c)] p-3 text-[#2a1808] shadow-[0_26px_60px_-18px_#000]">
+              <div className="flex items-center gap-3">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full p-1" style={{ background: `conic-gradient(#b4561f ${(left / ANSWER_SECONDS) * 360}deg, rgba(42,24,8,.18) 0)` }}>
+                  <span className="grid h-full w-full place-items-center rounded-full bg-[#3d2313] text-base text-[#fdf3dc]" style={DISPLAY}>{next.from.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?"}</span>
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-base leading-tight" style={DISPLAY}>{next.from} challenges you</span>
+                  <span className="block truncate text-xs font-bold text-[#5c3b1e]">{held.has(next.id) ? "Arrived while you were in a test" : `${next.questions} questions · ${next.title}`}</span>
+                </span>
+                <span className="text-sm font-black tabular-nums" aria-label={`${left} seconds to answer`}>{left}s</span>
+              </div>
+              <div className="mt-3 grid grid-cols-[1fr_1.6fr] gap-2">
+                <button type="button" onClick={() => decline(next)} className="flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-xl border-2 border-[#8c5732] text-sm font-extrabold active:translate-y-0.5"><X className="h-4 w-4" aria-hidden /> Not now</button>
+                <button type="button" disabled={busy} onClick={() => void accept(next)} style={DISPLAY}
+                  className="min-h-11 cursor-pointer rounded-xl border-2 border-[#1d5c33] bg-[linear-gradient(180deg,#4fbf6b,#2b8a47)] text-base text-white shadow-[0_4px_0_#1d5c33] active:translate-y-1 active:shadow-none disabled:opacity-60">{busy ? "Joining…" : "Accept"}</button>
+              </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
-      {go && <VsScreen me={name} opponent={go.from} title={go.title} onDone={() => { const id = go.id; setGo(null); router.push(`/citadel-clash/match/${id}`); }} />}
+      {vs && <VsScreen me={myName} opponent={vs.from} title={vs.title} startAt={vs.startAt} onDone={() => setVs(null)} />}
     </>
   );
 }

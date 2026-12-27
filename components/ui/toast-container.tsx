@@ -20,13 +20,14 @@ export function ToastContainer() {
   const { toasts, dismiss } = useToastStore();
 
   return (
-    <div className="fixed bottom-20 lg:bottom-5 right-5 z-[200] flex flex-col gap-2 pointer-events-none max-w-[360px]">
+    <div data-toast-host className="fixed bottom-20 lg:bottom-5 right-5 z-[200] flex flex-col gap-2 pointer-events-none max-w-[360px]">
       <AnimatePresence>
         {toasts.map((toast) => {
           const Icon = ICONS[toast.type];
           return (
             <motion.div
               key={toast.id}
+              data-toast={toast.type}
               layout
               initial={{ opacity: 0, y: 16, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -39,6 +40,7 @@ export function ToastContainer() {
                 {toast.message}
               </span>
               <button
+                aria-label="Close this notice"
                 onClick={() => dismiss(toast.id)}
                 className="shrink-0 ml-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >

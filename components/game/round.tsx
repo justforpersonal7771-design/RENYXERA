@@ -14,6 +14,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, Loader2, Shield, SkipForward, Timer, X } from "lucide-react";
 import { AstNodeRenderer } from "@/components/exam/ast-node-renderer";
 import { confirmDialog } from "@/components/ui/confirm-dialog";
+import { BattleResultBoard, DuelStrip, RematchButton } from "@/components/battles/battle-live";
 import { ensureAnswers } from "@/lib/repository/answer-keys";
 import { isResponseCorrect, marksFor } from "@/lib/grading";
 import { byIds, poolFor, saveRound, type RoundAnswer } from "@/lib/game/train";
@@ -217,6 +218,7 @@ export function Round({ spec, onClose }: { spec: RoundSpec; onClose: (r: RoundRe
           </span>
         )}
       </header>
+      {spec.kind === "set" && phase !== "ready" && phase !== "done" && <DuelStrip battleId={spec.battleId} myAnswered={phase === "saving" ? questions.length : i} myTotal={questions.length} />}
 
       <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pb-36 sm:px-6 lg:px-10">
         {phase === "ready" && (
@@ -303,8 +305,10 @@ export function Round({ spec, onClose }: { spec: RoundSpec; onClose: (r: RoundRe
                     {result.stored ? "Saved to your account and graded by the server." : result.marks !== null ? "Graded. Sign in on this device to save it to your account." : "Saved on this device. It is graded when you are back online."}
                     {rush ? " Your building's level updates from it." : spec.kind === "set" && !spec.owner ? " The challenger sees your result in their inbox." : spec.kind === "set" ? " Your friend gets the same questions; you will see who won in your inbox." : ""}
                   </p>
-                  <div className="mt-7 flex justify-center gap-3">
-                    <button type="button" onClick={() => onClose(result)} className="g-play !min-h-[56px] !px-10 !text-xl">Back to the citadel</button>
+                  {spec.kind === "set" && <div className="text-left"><BattleResultBoard battleId={spec.battleId} /></div>}
+                  <div className="mt-7 flex flex-wrap justify-center gap-3">
+                    {spec.kind === "set" && <RematchButton battleId={spec.battleId} />}
+                    <button type="button" onClick={() => onClose(result)} className={spec.kind === "set" ? "g-btn-quiet !min-h-[56px]" : "g-play !min-h-[56px] !px-10 !text-xl"}>Back to the citadel</button>
                   </div>
                 </>
               )}

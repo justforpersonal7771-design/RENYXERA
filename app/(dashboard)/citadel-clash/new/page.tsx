@@ -34,7 +34,19 @@ const MODES = [
   { id: "later", label: "Play later", icon: CalendarClock, line: "Send it now or for a set time in the next 7 days." },
   { id: "beat", label: "Beat my score", icon: History, line: "Dare a friend to beat marks you already scored." },
 ] as const;
-const LENGTHS = [5, 10, 15, 20];
+/** The tables: pick one, then tap a friend to play. */
+const ARENAS = [
+  { n: 5, name: "Quick table", line: "A fast face-off" },
+  { n: 10, name: "Classic table", line: "The usual duel" },
+  { n: 15, name: "Long table", line: "For a steady head" },
+  { n: 20, name: "Grand table", line: "The full contest" },
+];
+
+function shuffle<T>(list: T[]): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
+}
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
   return (
@@ -110,27 +122,25 @@ function Setup() {
     return { ok: r.ok, j: (await r.json().catch(() => ({}))) as { id?: string; error?: string } };
   };
 
-  const create = async () => {
+  const create = async (opponent: string | null = to) => {
     if (!user) { openAuth("signup"); return; }
     setBusy(true); setErr(null); sfx("lock");
     try {
       let ids: string[] = [];
       const title = mode === "beat" ? "" : `${subjects.length === 1 ? subjects[0] : subjects.length ? `${subjects.length} subjects` : "Mixed"} battle`.replace(/[^\p{L}\p{N} .,'&-]/gu, "").slice(0, 80);
       if (mode !== "beat") {
-        const shuffled = [...pool];
-        for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
-        ids = shuffled.slice(0, n).map((q) => q.question_id);
+        ids = shuffle(pool).slice(0, n).map((q) => q.question_id);
       }
       const made = await post("/api/battles", mode === "beat" ? { attempt_id: pastId } : { question_ids: ids, title });
       if (!made.ok || !made.j.id) { setErr(made.j.error ?? "Couldn't start the battle. Try again."); return; }
       const id = made.j.id;
       if (mode === "live") await post(`/api/battles/${id}/lobby`, { action: "mode", live: true });
-      if (to) {
+      if (opponent) {
         const at = mode === "later" && when === "set" ? new Date(`${date}T${time}:00+05:30`) : null;
-        const sent = await post(`/api/battles/${id}/invite`, { userIds: [to], ...(at && !Number.isNaN(at.getTime()) ? { scheduledAt: at.toISOString() } : { playNow: true }) });
+        const sent = await post(`/api/battles/${id}/invite`, { userIds: [opponent], ...(at && !Number.isNaN(at.getTime()) ? { scheduledAt: at.toISOString() } : { playNow: true }) });
         if (!sent.ok) useToastStore.getState().show(sent.j.error ?? "The battle is ready, but the invite did not go. Copy the link instead.", "error");
       }
-      setMade({ id, ids, title, sentTo: friend?.name ?? null });
+      setMade({ id, ids, title, sentTo: (Array.isArray(friends) ? friends.find((f) => f.id === opponent)?.name : null) ?? null });
     } catch { setErr("Couldn't reach the server. Check your connection."); }
     finally { setBusy(false); }
   };
@@ -142,9 +152,9 @@ function Setup() {
     return (
       <>
         <div className="mx-auto max-w-2xl space-y-4 text-center">
-          <h1 className="g-title text-3xl sm:text-5xl">{mode === "live" ? "Battle lobby" : "Challenge ready"}</h1>
-          <p className="g-text-2">{made.sentTo ? `Sent to ${made.sentTo}. ` : "Send the link to a friend. "}{mode === "live" ? "The countdown starts when you are both ready." : mode === "later" ? "You can play your turn now or later from Matches." : "They play the same questions and try to beat your marks."}</p>
-          {mode === "live" && <div className="rounded-[22px] bg-[var(--g-surface)] p-4"><LiveLobby battleId={made.id} isOwner canPlay={bankReady} onStart={play} /></div>}
+          <h1 className="g-title text-3xl sm:text-5xl">{mode === "live" ? "At the table" : "Challenge ready"}</h1>
+          <p className="g-text-2">{made.sentTo ? `Sent to ${made.sentTo}. ` : "Send the link to a friend. "}{mode === "live" ? "Stay here: the match starts when they accept." : mode === "later" ? "You can play your turn now or later from Matches." : "They play the same questions and try to beat your marks."}</p>
+          {mode === "live" && <LiveLobby battleId={made.id} isOwner canPlay={bankReady} onStart={play} opponent={made.sentTo} />}
           <div className="flex flex-wrap justify-center gap-3">
             {mode === "later" && <button type="button" onClick={play} className="g-play !min-h-[56px] !px-8 !text-xl">Play my turn</button>}
             <button type="button" onClick={() => void copy(made.id)} className="g-btn-quiet"><Link2 className="h-4 w-4" aria-hidden /> Copy the link</button>
@@ -157,7 +167,7 @@ function Setup() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4 pb-8">
+    <div className="w-full space-y-4 pb-8">
       <header className="text-center">
         <h1 className="g-title text-3xl sm:text-5xl">Set up your battle</h1>
         <p className="mt-2 g-text-2">{MODES.find((m) => m.id === mode)!.line}</p>
@@ -176,8 +186,12 @@ function Setup() {
               <div className="flex flex-wrap gap-2">{allTopics.map((t) => <Chip key={t} on={chosenTopics.includes(t)} onClick={() => toggle(chosenTopics, setTopics, t)}>{t}</Chip>)}</div>
             </Panel>
           )}
-          <Panel title="Length" note={bankReady ? `${pool.length} questions available` : undefined}>
-            <div className="flex flex-wrap gap-2">{LENGTHS.map((l) => <Chip key={l} on={count === l} onClick={() => setCount(l)}>{l} questions</Chip>)}</div>
+          <Panel title="Pick a table" note={bankReady ? `${pool.length} questions available · win 30 Arena points` : "Win 30 Arena points"}>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">{ARENAS.map((a) => (
+              <button key={a.n} type="button" aria-pressed={count === a.n} onClick={() => { sfx("select"); setCount(a.n); }} className="duel-arena">
+                <b className="g-num">{a.n}</b><span className="duel-arena-name">{a.name}</span><span className="duel-note">{a.line}</span>
+              </button>
+            ))}</div>
           </Panel>
         </>
       ) : (
@@ -198,6 +212,14 @@ function Setup() {
       <Panel title="Opponent" note="Or skip this and share the link">
         {!user ? <p className="text-sm g-text-2">Sign in to challenge friends.</p> : friends === null ? <p className="text-sm g-text-2" role="status">Loading friends…</p> : friends === "error" ? <p className="text-sm g-text-2" role="alert">Couldn&apos;t load your friends. You can still share the link.</p> : friends.length === 0 ? (
           <p className="text-sm g-text-2">No friends yet. <Link href="/citadel-clash/social" className="font-bold underline">Add friends</Link>, or share the link after you create the battle.</p>
+        ) : mode === "live" ? (
+          <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{[...friends].sort((a, b) => Number(b.presence === "online") - Number(a.presence === "online")).map((f) => (
+            <li key={f.id} className="duel-friend">
+              <span className={`duel-dot ${f.presence === "online" ? "is-on" : ""}`} aria-hidden />
+              <span className="min-w-0 flex-1"><span className="block truncate text-sm font-extrabold">{f.name}</span><span className="duel-note block">{f.presence === "online" ? "Online" : "Offline"}</span></span>
+              <button type="button" className="duel-play" disabled={busy || n < 3} onClick={() => { setTo(f.id); void create(f.id); }}>Play</button>
+            </li>
+          ))}</ul>
         ) : <div className="flex flex-wrap gap-2">{friends.map((f) => <Chip key={f.id} on={to === f.id} onClick={() => setTo(to === f.id ? null : f.id)}>{f.name}{f.presence === "online" ? " · online" : ""}</Chip>)}</div>}
         {mode === "later" && to && (
           <div className="mt-4">
@@ -209,7 +231,7 @@ function Setup() {
 
       {err && <p role="alert" className="rounded-xl bg-[#8e2f1f] px-4 py-3 text-sm font-bold text-[#fbe7df]">{err}</p>}
       <div className="flex justify-center">
-        <button type="button" onClick={() => void create()} disabled={busy || (!!user && blocked)} className="g-play !min-h-[60px] !px-10 !text-xl disabled:opacity-50">
+        <button type="button" onClick={() => void create(mode === "live" ? null : to)} disabled={busy || (!!user && blocked)} className="g-play !min-h-[60px] !px-10 !text-xl disabled:opacity-50">
           {busy ? <Loader2 className="h-6 w-6 animate-spin motion-reduce:animate-none" aria-label="Creating" /> : <><Swords className="h-6 w-6" aria-hidden /> {!user ? "Sign in to battle" : mode === "beat" ? "Send the challenge" : mode === "live" ? "Open the lobby" : "Create the challenge"}</>}
         </button>
       </div>

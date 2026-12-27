@@ -139,16 +139,16 @@ export function FriendsPanel() {
 function Row({ p, dot, children }: { p: Person; dot: boolean; children: React.ReactNode }) {
   const d = DOT[p.presence];
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2.5">
+    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2.5">
       <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--tint-peri-bg,#e8e6ff)] text-xs font-extrabold text-[var(--text-primary)]" aria-hidden>
         {initials(p.name)}
         {dot ? <span className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--surface)] ${d.cls}`} /> : null}
       </span>
-      <span className="min-w-0 flex-1">
+      <span className="min-w-[9rem] flex-1">
         <span className="block truncate text-sm font-bold text-[var(--text-primary)]">{p.name}</span>
         <span className="block truncate text-xs text-[var(--text-muted)]">{dot ? d.label : p.username ? `@${p.username}` : ""}</span>
       </span>
-      <span className="flex shrink-0 gap-1.5">{children}</span>
+      <span className="ml-auto flex shrink-0 gap-1.5">{children}</span>
     </div>
   );
 }

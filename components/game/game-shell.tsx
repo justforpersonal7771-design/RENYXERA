@@ -60,7 +60,7 @@ function SoundToggle() {
   const on = useGameSettings((s) => s.sound);
   const set = useGameSettings((s) => s.set);
   return (
-    <button type="button" onClick={() => { set({ sound: !on }); if (!on) setTimeout(() => sfx("focus"), 30); }} className="g-orb g-hud-orb shrink-0" style={{ ["--c" as string]: "#6b3f22" }} aria-pressed={on} aria-label={on ? "Sound on. Turn it off" : "Sound off. Turn it on"}>
+    <button type="button" onClick={() => { set({ sound: !on }); if (!on) setTimeout(() => sfx("focus"), 30); }} className="g-orb g-hud-orb shrink-0 max-sm:!hidden" style={{ ["--c" as string]: "#6b3f22" }} aria-pressed={on} aria-label={on ? "Sound on. Turn it off" : "Sound off. Turn it on"}>
       <span className="g-orb-face !h-10 !w-10 !rounded-2xl">{on ? <Volume2 className="h-5 w-5" aria-hidden /> : <VolumeX className="h-5 w-5 opacity-80" aria-hidden />}</span>
     </button>
   );
@@ -92,20 +92,20 @@ function Hud() {
   const inLobby = path === "/citadel-clash";
   const [settings, setSettings] = useState(false);
   return (
-    <header className="relative z-30 flex shrink-0 items-center gap-2.5 px-3 pt-3 sm:gap-3 sm:px-6 sm:pt-4">
+    <header className="relative z-30 flex shrink-0 items-center gap-1.5 px-3 pt-3 sm:gap-3 sm:px-6 sm:pt-4">
       {!inLobby && (
         <Link href="/citadel-clash" aria-label="Back to the lobby" className="g-orb g-hud-orb shrink-0" style={{ ["--c" as string]: "#6b3f22" }}>
           <span className="g-orb-face !h-10 !w-10 !rounded-2xl"><ChevronLeft className="h-6 w-6" aria-hidden /></span>
         </Link>
       )}
       {user ? (
-        <Link href="/citadel-clash/me" className="g-hud min-w-0 !pr-4" aria-label="Your player card">
+        <Link href="/citadel-clash/me" className="g-hud shrink-0 sm:min-w-0 sm:shrink !pr-1.5 sm:!pr-4" aria-label="Your player card">
           <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full p-[2px]" style={{ background: p.ring ?? "var(--g-signal)" }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- data: URI avatar */}
             <img src={p.avatar} alt="" width={64} height={64} className="h-full w-full rounded-full bg-[var(--g-surface-2)]" />
           </span>
           <span className="hidden min-w-0 truncate text-sm sm:inline">{p.name}</span>
-          <span className="g-hex grid h-7 min-w-[3.25rem] place-items-center bg-[var(--g-felt-deep)] px-2 font-[family-name:var(--font-chakra)] text-sm text-[var(--g-brass-hi)]" aria-label={`Rating ${data?.me.rating ?? ""}`}>{data?.me.rating ?? "…"}</span>
+          <span className="g-hex grid h-7 shrink-0 sm:min-w-[3.25rem] place-items-center bg-[var(--g-felt-deep)] px-2 font-[family-name:var(--font-chakra)] text-sm text-[var(--g-brass-hi)]" aria-label={`Rating ${data?.me.rating ?? ""}`}>{data?.me.rating ?? "…"}</span>
         </Link>
       ) : (
         <span className="font-brand text-lg text-[var(--g-text)]">RENYXERA</span>

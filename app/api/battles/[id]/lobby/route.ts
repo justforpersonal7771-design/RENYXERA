@@ -1,26 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { battleCtx, isCtx, nameOf, UUID_RE, type Db } from "@/lib/server/battles";
+import { signal } from "@/lib/server/duel-signal";
 
 export const runtime = "nodejs";
 
 /**
- * Live battle lobby (R29 step 4, migration 0050).
- *   GET                              mode, countdown target (server clock), players and who is ready. Owner and invited or joined friends only.
- *   POST { action: "ready" }         I'm ready; when the owner and one friend are ready the start moment is fixed COUNTDOWN_S ahead
- *   POST { action: "unready" }       take it back (not possible once the countdown has fixed the start)
- *   POST { action: "mode", live }    owner only: switch between live and "play when you like"; not after the start
- * Clients poll GET every 2 s and compute the countdown from `serverNow`, so a wrong phone clock cannot start anyone early.
+ * Live duel table (migration 0050 columns, no new ones). There is no ready button: sending the challenge means the host is ready,
+ * and accepting it starts the match.
+ *   GET                              state, server clock, players, whether the host is at the table
+ *   POST { action: "wait" }          host is at the table (repeated every few seconds as a heartbeat)
+ *   POST { action: "leave" }         host got up: the challenge can no longer be accepted
+ *   POST { action: "accept" }        friend accepts: the start moment is fixed COUNTDOWN_S ahead for both
+ *   POST { action: "decline" }       friend says no
+ *   POST { action: "mode", live }    host only, before the start: live duel or "play when you like"
  */
-const COUNTDOWN_S = 6;
+const COUNTDOWN_S = 5;
+const HOST_FRESH_MS = 14_000;
 const body = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("ready") }),
-  z.object({ action: z.literal("unready") }),
+  z.object({ action: z.literal("wait") }),
+  z.object({ action: z.literal("leave") }),
+  z.object({ action: z.literal("accept") }),
+  z.object({ action: z.literal("decline") }),
   z.object({ action: z.literal("mode"), live: z.boolean() }),
 ]);
 
-type B = { id: string; owner_id: string; owner_name: string; mode: string; live_start_at: string | null; owner_ready_at: string | null; owner_score: number | null; expires_at: string };
-const COLS = "id, owner_id, owner_name, mode, live_start_at, owner_ready_at, owner_score, expires_at";
+type B = { id: string; owner_id: string; owner_name: string; title: string; mode: string; live_start_at: string | null; owner_ready_at: string | null; owner_score: number | null; expires_at: string };
+const COLS = "id, owner_id, owner_name, title, mode, live_start_at, owner_ready_at, owner_score, expires_at";
 
 async function access(db: Db, id: string, userId: string) {
   if (!UUID_RE.test(id)) return null;
@@ -34,18 +40,33 @@ async function access(db: Db, id: string, userId: string) {
   return inv || ent ? (b as B) : null;
 }
 
+const hostAtTable = (b: B) => !!b.owner_ready_at && Date.now() - Date.parse(b.owner_ready_at) < HOST_FRESH_MS;
+
+async function state(db: Db, b: B, me: string) {
+  const [{ data: ents }, { data: invs }] = await Promise.all([
+    db.from("battle_entries").select("user_id, display_name").eq("battle_id", b.id),
+    db.from("battle_invites").select("user_id").eq("battle_id", b.id),
+  ]);
+  return {
+    mode: b.mode, title: b.title, liveStartAt: b.live_start_at, serverNow: new Date().toISOString(), expired: b.expires_at <= new Date().toISOString(),
+    ownerFinished: b.owner_score !== null, hostAtTable: hostAtTable(b),
+    invited: b.owner_id === me ? (invs ?? []).map((i) => i.user_id as string) : [],
+    players: [
+      { id: b.owner_id, name: b.owner_name, owner: true, you: b.owner_id === me },
+      ...(ents ?? []).map((e) => ({ id: e.user_id as string, name: e.display_name as string, owner: false, you: e.user_id === me })),
+    ],
+  };
+}
+
+const json = (v: unknown, status = 200) => NextResponse.json(v, { status, headers: { "Cache-Control": "private, no-store" } });
+
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const c = await battleCtx(req, { bucket: "lobby-read", limit: 120, needUser: true });
   if (!isCtx(c)) return c;
   const { id } = await params;
   const b = await access(c.db, id, c.userId!);
-  if (!b) return NextResponse.json({ error: "Not found." }, { status: 404 });
-  const { data: ents } = await c.db.from("battle_entries").select("user_id, display_name, ready_at, status").eq("battle_id", id);
-  const players = [
-    { id: b.owner_id, name: b.owner_name, ready: !!b.owner_ready_at, owner: true, you: b.owner_id === c.userId },
-    ...(ents ?? []).map((e) => ({ id: e.user_id as string, name: e.display_name as string, ready: !!e.ready_at, owner: false, you: e.user_id === c.userId })),
-  ];
-  return NextResponse.json({ mode: b.mode, liveStartAt: b.live_start_at, serverNow: new Date().toISOString(), expired: b.expires_at <= new Date().toISOString(), ownerFinished: b.owner_score !== null, players }, { headers: { "Cache-Control": "private, no-store" } });
+  if (!b) return json({ error: "Not found." }, 404);
+  return json(await state(c.db, b, c.userId!));
 }
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -55,46 +76,49 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const me = userId!;
   const { id } = await params;
   const a = body.safeParse(await req.json().catch(() => null));
-  if (!a.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  if (!a.success) return json({ error: "Invalid request." }, 400);
   const b = await access(db, id, me);
-  if (!b) return NextResponse.json({ error: "Not found." }, { status: 404 });
-  const now = Date.now(), nowIso = new Date(now).toISOString();
-  if (b.expires_at <= nowIso) return NextResponse.json({ error: "This battle has expired.", reason: "expired" }, { status: 410 });
-  const started = !!b.live_start_at && Date.parse(b.live_start_at) <= now + 500;
+  if (!b) return json({ error: "Not found." }, 404);
+  if (b.expires_at <= new Date().toISOString()) return json({ error: "This battle has expired.", reason: "expired" }, 410);
   const isOwner = b.owner_id === me;
+  const action = a.data.action;
+  const invitees = async () => ((await db.from("battle_invites").select("user_id").eq("battle_id", id)).data ?? []).map((i) => i.user_id as string);
 
-  if (a.data.action === "mode") {
-    if (!isOwner) return NextResponse.json({ error: "Only the person who made the challenge can change this." }, { status: 403 });
-    if (started || b.owner_score !== null) return NextResponse.json({ error: "This battle has already started." }, { status: 409 });
-    await db.from("battles").update({ mode: a.data.live ? "live" : "async", live_start_at: null, owner_ready_at: null }).eq("id", id);
-    await db.from("battle_entries").update({ ready_at: null }).eq("battle_id", id);
-    return NextResponse.json({ ok: true, mode: a.data.live ? "live" : "async" });
-  }
-  if (b.mode !== "live") return NextResponse.json({ error: "This battle isn't live." }, { status: 409 });
-
-  if (a.data.action === "unready") {
-    if (b.live_start_at) return NextResponse.json({ error: "The countdown has started." }, { status: 409 });
-    if (isOwner) await db.from("battles").update({ owner_ready_at: null }).eq("id", id);
-    else await db.from("battle_entries").update({ ready_at: null }).eq("battle_id", id).eq("user_id", me);
-    return NextResponse.json({ ok: true });
-  }
-
-  // ready
-  if (isOwner) await db.from("battles").update({ owner_ready_at: nowIso }).eq("id", id);
-  else {
+  if (action === "accept") {
+    if (isOwner) return json({ error: "This is your own challenge." }, 409);
+    if (b.mode !== "live") return json({ error: "This one isn't a live duel.", reason: "async" }, 409);
+    if (!b.live_start_at && !hostAtTable(b)) return json({ error: `${b.owner_name} has left the table.`, reason: "gone" }, 409);
+    const name = await nameOf(db, me);
     const { data: ex } = await db.from("battle_entries").select("user_id").eq("battle_id", id).eq("user_id", me).maybeSingle();
-    if (!ex) await db.from("battle_entries").insert({ battle_id: id, user_id: me, display_name: await nameOf(db, me), status: "opened", ready_at: nowIso });
-    else await db.from("battle_entries").update({ ready_at: nowIso }).eq("battle_id", id).eq("user_id", me);
+    if (!ex) await db.from("battle_entries").insert({ battle_id: id, user_id: me, display_name: name, status: "opened", ready_at: new Date().toISOString() });
+    else await db.from("battle_entries").update({ ready_at: new Date().toISOString() }).eq("battle_id", id).eq("user_id", me);
+    // Set only if nobody else did first, so every player counts down to the same moment.
+    if (!b.live_start_at) await db.from("battles").update({ live_start_at: new Date(Date.now() + COUNTDOWN_S * 1000).toISOString() }).eq("id", id).is("live_start_at", null);
+    const fresh = (await db.from("battles").select(COLS).eq("id", id).maybeSingle()).data as B;
+    await signal([{ topic: `duel:${id}`, event: "start", payload: { by: name } }]);
+    return json(await state(db, fresh, me));
   }
-  if (!b.live_start_at) {
-    const [{ data: bb }, { count }] = await Promise.all([
-      db.from("battles").select("owner_ready_at").eq("id", id).maybeSingle(),
-      db.from("battle_entries").select("user_id", { count: "exact", head: true }).eq("battle_id", id).not("ready_at", "is", null),
-    ]);
-    if (bb?.owner_ready_at && (count ?? 0) >= 1) {
-      // Set only if nobody else did first, so every player sees the same moment.
-      await db.from("battles").update({ live_start_at: new Date(now + COUNTDOWN_S * 1000).toISOString() }).eq("id", id).is("live_start_at", null);
-    }
+
+  if (action === "decline") {
+    if (isOwner) return json({ error: "This is your own challenge." }, 409);
+    await db.from("battle_invites").delete().eq("battle_id", id).eq("user_id", me);
+    await signal([{ topic: `duel:${id}`, event: "declined", payload: { by: await nameOf(db, me) } }]);
+    return json({ ok: true });
   }
-  return NextResponse.json({ ok: true });
+
+  if (!isOwner) return json({ error: "Only the person who made the challenge can do this." }, 403);
+  if (action === "wait") {
+    if (b.live_start_at) return json(await state(db, b, me));
+    const now = new Date().toISOString();
+    await db.from("battles").update({ owner_ready_at: now }).eq("id", id);
+    if (!hostAtTable(b)) await signal([{ topic: `duel:${id}`, event: "host" }]);
+    return json(await state(db, { ...b, owner_ready_at: now }, me));
+  }
+  if (b.live_start_at || b.owner_score !== null) return json({ error: "This battle has already started." }, 409);
+  const live = action === "mode" ? a.data.live : b.mode === "live";
+  await db.from("battles").update(action === "mode" ? { mode: live ? "live" : "async", owner_ready_at: null } : { owner_ready_at: null }).eq("id", id);
+  if (action === "leave" || !live) {
+    await signal([{ topic: `duel:${id}`, event: "host" }, ...(await invitees()).map((u) => ({ topic: `duel-user:${u}`, event: "gone", payload: { id } }))]);
+  }
+  return json({ ok: true });
 }

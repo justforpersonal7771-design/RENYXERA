@@ -70,7 +70,7 @@ export function ConfirmHost() {
     <AnimatePresence>
       {open && (
         <motion.div
-          key="confirm"
+          key="confirm" data-confirm={open.tone ?? "default"}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -78,7 +78,7 @@ export function ConfirmHost() {
           onMouseDown={(e) => { if (e.target === e.currentTarget) close(false); }}
         >
           <motion.div
-            role="alertdialog"
+            role="alertdialog" data-confirm-box
             aria-modal="true"
             aria-labelledby="confirm-title"
             initial={{ opacity: 0, y: 20, scale: 0.94 }}
@@ -97,13 +97,13 @@ export function ConfirmHost() {
             {open.message && <p className="mt-1.5 text-sm text-[var(--text-secondary)] leading-relaxed">{open.message}</p>}
             <div className="mt-6 flex gap-2.5">
               <button
-                onClick={() => close(false)}
+                data-confirm-no onClick={() => close(false)}
                 className="flex-1 h-11 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition cursor-pointer"
               >
                 {open.cancelLabel ?? "Cancel"}
               </button>
               <motion.button
-                ref={confirmRef}
+                ref={confirmRef} data-confirm-yes
                 whileTap={{ scale: 0.97 }}
                 onClick={() => close(true)}
                 className={`group relative overflow-hidden flex-1 h-11 rounded-xl bg-gradient-to-r ${tone.btn} text-white text-sm font-semibold shadow-lg cursor-pointer`}

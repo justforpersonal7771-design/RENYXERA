@@ -342,3 +342,4 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 - Look: one green family in dark mode, plans window and page restructured, avatars as stickers, plan names Start, Rank, Topper, em-dash rewrite across app, server, AI prompts and lessons.
 - Reels: 18 rendered, real logo on a paper tile, scripts beside each, one folder.
 - Last checks: tsc clean, production build OK, `e2e-smoke.mjs` all passed.
+- 27 Dec (evening): Clash keeps its own look everywhere (L-272 to L-274). Live duel rebuilt in the pool-game shape (L-275). Still to check: a real duel between two accounts.

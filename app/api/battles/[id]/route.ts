@@ -3,6 +3,7 @@ import { z } from "zod";
 import { battleCtx, isCtx, gradedAttempt, nameOf, UUID_RE } from "@/lib/server/battles";
 import { notifyBattle, battleText } from "@/lib/telegram/notify";
 import { settleBattle } from "@/lib/server/arena";
+import { signal } from "@/lib/server/duel-signal";
 
 export const runtime = "nodejs";
 
@@ -38,6 +39,9 @@ const actionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("finish"), attempt_id: z.string().uuid() }),
 ]);
 
+/** Tells the other player's screen to read the scores again, right now. */
+const nudge = (id: string) => signal([{ topic: `duel:${id}`, event: "progress" }]);
+
 /** POST: a signed-in friend moves through opened -> started -> (progress) -> submitted. Status only moves forward. */
 export async function POST(req: NextRequest, { params }: Ctx) {
   const { id } = await params;
@@ -59,11 +63,13 @@ export async function POST(req: NextRequest, { params }: Ctx) {
       if (!own || !own.question_ids.every((q) => ownIds.has(q))) return NextResponse.json({ error: "That test doesn't match this challenge.", reason: "mismatch" }, { status: 409 });
       await db.from("battles").update({ owner_score: own.server_score, max_score: own.server_max, owner_attempt_id: own.id, owner_submitted_at: new Date().toISOString() }).eq("id", id);
       await settleBattle(db, id); // friends who already played now get their points
+      await nudge(id);
       return NextResponse.json({ ok: true, status: "owner", score: own.server_score, maxScore: own.server_max });
     }
     // Live match: the challenger's progress is kept on the battle row (migration 0060; a missing column is ignored).
     if (body.data.action === "start") await db.from("battles").update({ owner_total: body.data.total, owner_answered: 0, owner_seen_at: new Date().toISOString() }).eq("id", id).then(() => null, () => null);
     if (body.data.action === "progress") await db.from("battles").update({ owner_answered: body.data.answered, owner_seen_at: new Date().toISOString() }).eq("id", id).then(() => null, () => null);
+    if (body.data.action === "start" || body.data.action === "progress") await nudge(id);
     if (body.data.action === "finish" || body.data.action === "start" || body.data.action === "progress") return NextResponse.json({ ok: true, status: "owner" });
     return NextResponse.json({ error: "This is your own battle. Send the link to a friend.", reason: "own" }, { status: 409 });
   }
@@ -84,6 +90,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
     if (!entry) await db.from("battle_entries").insert({ battle_id: id, user_id: userId, display_name: await nameOf(db, userId!), ...row });
     else await db.from("battle_entries").update(row).eq("battle_id", id).eq("user_id", userId!);
     if (entry?.status !== "started") void notifyBattle(db, b.owner_id, id, battleText.started(await nameOf(db, userId!), b.title));
+    await nudge(id);
     return NextResponse.json({ ok: true, status: "started" });
   }
 
@@ -92,6 +99,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
   if (a.action === "progress") {
     if (entry.status !== "started") return NextResponse.json({ ok: true, status: entry.status });
     await db.from("battle_entries").update({ answered: Math.max(entry.answered ?? 0, a.answered), last_seen_at: nowIso }).eq("battle_id", id).eq("user_id", userId!);
+    await nudge(id);
     return NextResponse.json({ ok: true });
   }
 
@@ -112,6 +120,7 @@ export async function POST(req: NextRequest, { params }: Ctx) {
     status: "submitted", attempt_id: attempt.id, score: attempt.server_score, max_score: attempt.server_max, answered: ids.length, submitted_at: nowIso, last_seen_at: nowIso,
   }).eq("battle_id", id).eq("user_id", userId!);
   await settleBattle(db, id); // no-op until the owner has a score
+  await nudge(id);
   const ownerDone = b.owner_score !== null && b.max_score !== null;
   const mineP = attempt.server_score / attempt.server_max, theirsP = ownerDone ? Number(b.owner_score) / Number(b.max_score) : -1;
   void notifyBattle(db, b.owner_id, id, battleText.finished(await nameOf(db, userId!), b.title, attempt.server_score, attempt.server_max, Number(b.owner_score), mineP > theirsP ? "They won." : mineP === theirsP ? "A tie." : "You won."));

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { battleCtx, isCtx, UUID_RE, type Db } from "@/lib/server/battles";
+import { signal } from "@/lib/server/duel-signal";
 
 export const runtime = "nodejs";
 
@@ -15,8 +16,8 @@ const body = z.object({ userIds: z.array(z.string().regex(UUID_RE)).min(1).max(M
 
 async function ownBattle(db: Db, id: string, userId: string) {
   if (!UUID_RE.test(id)) return null;
-  const { data } = await db.from("battles").select("id, owner_id, expires_at").eq("id", id).maybeSingle();
-  return data && data.owner_id === userId ? (data as { id: string; owner_id: string; expires_at: string }) : null;
+  const { data } = await db.from("battles").select("id, owner_id, owner_name, title, question_ids, mode, expires_at").eq("id", id).maybeSingle();
+  return data && data.owner_id === userId ? (data as { id: string; owner_id: string; owner_name: string; title: string; question_ids: string[]; mode: string; expires_at: string }) : null;
 }
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -58,5 +59,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   let { error } = await db.from("battle_invites").upsert(allowed.map((u) => ({ battle_id: id, user_id: u, invited_by: me, ...timing })), { onConflict: "battle_id,user_id", ignoreDuplicates: true });
   if (error) ({ error } = await db.from("battle_invites").upsert(plain, { onConflict: "battle_id,user_id", ignoreDuplicates: true }));
   if (error) return NextResponse.json({ error: "Couldn't send the challenge right now." }, { status: 503 });
+  if (timing.play_now) {
+    // The host is at the table from this moment, so a quick Accept cannot arrive before them.
+    const live = battle.mode === "live";
+    if (live) await db.from("battles").update({ owner_ready_at: new Date().toISOString() }).eq("id", id).is("live_start_at", null);
+    await signal(allowed.map((u) => ({ topic: `duel-user:${u}`, event: "challenge", payload: { id, from: battle.owner_name, title: battle.title, questions: battle.question_ids.length, live } })));
+  }
   return NextResponse.json({ ok: true, sent: allowed.length });
 }
