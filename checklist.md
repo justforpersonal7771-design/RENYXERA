@@ -846,9 +846,13 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] **Phase C, performance** (baseline written 21 Dec, docs/design/PERF-2026-12.md; AI Desk layout shift fixed, Analytics shift and Home LCP open): per screen, first load, route change, list scroll, bundle size, images; targets from the rating doc; fix worst first.
 - [x] Phase C: second-visit timings on a slow phone (docs/design/PERF-2026-12.md)
 - [x] Phase C: AI Tutor tiles no longer jump when mistakes arrive from the cloud (L-278)
-- [ ] (me) Analytics: top panel drops on a second visit (layout shift 0.13)
+- [x] (me) Analytics: top panel no longer drops on a second visit (L-279)
+- [x] (me) New device: past tests now show on Analytics; far fewer answer keys requested (L-280)
+- [x] Dependency alerts cleared: npm audit reports 0 (L-281)
+- [ ] (me) Analytics: say "answers not loaded yet" instead of 0 when the daily answer limit is reached
+- [ ] (me) Phone bottom bar blends into dark cards behind it; add an edge
 - [ ] (me) Mistakes (0.09) and Study first visit (0.10): smaller jumps from late data
-- [ ] (me) AI Tutor: tiles show "not tried" beside "6 missed" on the test account; check whether that is test data or a bug
+- [x] (me) AI Tutor: "not tried" beside "6 missed" was wording; now "none answered"
 - [ ] (owner) Splash: shorten to about 2 s and show once per device? (yes or no)
 - [ ] **Phase D, sign-off**: exam edge cases (timer expiry, network drop, second tab), full smoke, owner walkthrough, tag a stable release.
 - [ ] **Phase E, content**: GATE 2027 paper-wise dates (needs the official schedule from you), em-dash copy rewrite (about 120 user-facing hits), wordmark pick then OG images, promo poster, footer word and splash; videos; study materials; anything left.

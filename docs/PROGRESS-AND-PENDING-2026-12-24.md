@@ -345,3 +345,4 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 - 27 Dec (evening): Clash keeps its own look everywhere (L-272 to L-274). Live duel rebuilt in the pool-game shape (L-275). Still to check: a real duel between two accounts.
 - 27 Dec (night): two-account duel passed on the live site (build bcf62d98). Invite about 0.8 to 1.1 s, rounds start within about 0.5 to 1 s. Seen once and not repeated: the rematch host's versus screen 8 s after accept. Test account `duel_tester_b` added for future duel tests.
 - 27 Dec (late): second-visit timings recorded; AI Tutor jump fixed (L-278); 0067 bank corrections run by the owner and three rows read back. Open: Analytics second-visit shift 0.13; splash decision.
+- 27 Dec (later): 19 dependency alerts cleared (L-281); Analytics second-visit jump fixed (L-279); new-device Analytics showed no history, fixed (L-280). Open: limit-reached message on Analytics; phone bottom bar edge; splash decision.

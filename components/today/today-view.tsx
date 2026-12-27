@@ -22,9 +22,11 @@ const dateLabel = () => new Date().toLocaleDateString("en-IN", { timeZone: "Asia
 type Props = {
   solved: number; accuracy: number; streak: number; studyMs: number; pendingMistakes: number; weakest: TopicAnalytics | null;
   hasActiveSession: boolean; onResume: () => void; loading: boolean; last7: number[];
+  /** Any submitted test at all. "0 solved" alone can mean the answers are not unlocked yet, not that this is a new student. */
+  hasHistory: boolean;
 };
 
-export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, weakest, hasActiveSession, onResume, loading, last7 }: Props) {
+export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, weakest, hasActiveSession, onResume, loading, last7, hasHistory }: Props) {
   const year = useTargetYear();
   const days = useDaysToGate();
   const date = useSyncExternalStore(noop, dateLabel, () => "");
@@ -32,7 +34,7 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
   const rev = useRevisionDue();
   const readiness = readinessOf(solved, accuracy);
   const gap = Math.max(0, 70 - readiness);
-  const fresh = !loading && solved === 0 && !hasActiveSession;
+  const fresh = !loading && !hasHistory && solved === 0 && !hasActiveSession;
   const hours = Math.round((studyMs / 3_600_000) * 10) / 10;
 
   const next = useMemo(() => {
@@ -63,7 +65,8 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
           <h2 className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)]">Today</h2>
           <p className="mt-0.5 text-sm text-[var(--text-muted)]">{date} · IST</p>
         </div>
-        <div className="flex min-h-[34px] flex-wrap gap-2">
+        {/* Own row on phones, at the chips' full height: the streak arrives late and must not push the screen down when it does. */}
+        <div className="flex min-h-12 w-full flex-wrap gap-2 sm:w-auto">
           {days !== null && <span className="today-chip today-count"><CalendarClock className="h-3.5 w-3.5" aria-hidden /><span className="font-num today-count__n">{days}</span> days to GATE {year}</span>}
           {streak > 0 && <span className="today-chip"><Flame className="h-3.5 w-3.5" aria-hidden /><span><span className="font-num">{streak}</span>-day streak</span></span>}
         </div>

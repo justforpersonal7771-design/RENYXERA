@@ -297,7 +297,9 @@ async function gradeNow(
 
 /**
  * One-time catch-up for history saved before answers were withheld (or submitted
- * offline): unlocks keys for every question in past tests, mistakes and bookmarks.
+ * offline, or done on another device): unlocks keys for the answered questions of past tests, plus mistakes and bookmarks.
+ * Skipped and never-opened questions need no key for any figure, and asking for them used most of the daily limit;
+ * review screens fetch their own key when one is opened.
  * Returns true if any new key was applied (callers then refresh analytics).
  */
 export async function syncHistoryAnswers(): Promise<boolean> {
@@ -305,9 +307,9 @@ export async function syncHistoryAnswers(): Promise<boolean> {
     await hydrateAnswerKeys();
     const ids = new Set<string>();
     for (const rec of await IDBManager.getAllExamSessions()) {
-      const s = rec.sessionData as { status?: string; responses?: Record<string, { questionId?: string }> } | null;
+      const s = rec.sessionData as { status?: string; responses?: Record<string, { questionId?: string; status?: string }> } | null;
       if (s?.status !== "SUBMITTED") continue;
-      for (const r of Object.values(s.responses ?? {})) if (r?.questionId) ids.add(r.questionId);
+      for (const r of Object.values(s.responses ?? {})) if (r?.questionId && (r.status === "ANSWERED" || r.status === "MARKED_AND_ANSWERED")) ids.add(r.questionId);
     }
     for (const m of await IDBManager.getAllMistakes()) ids.add(m.questionId);
     for (const b of await IDBManager.getAllBookmarks()) ids.add(b.questionId);

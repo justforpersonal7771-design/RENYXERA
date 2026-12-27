@@ -17,6 +17,9 @@ interface AnalyticsState {
   invalidate: () => void;
 }
 
+/** Set when the data changes while figures are being computed, so they are computed once more. */
+let stale = false;
+
 export const useAnalyticsStore = create<AnalyticsState>((set, get) => ({
   dashboardMetrics: null,
   snapshots: [],
@@ -52,6 +55,7 @@ export const useAnalyticsStore = create<AnalyticsState>((set, get) => ({
 
       // 5. Update store
       set({ dashboardMetrics, snapshots, loading: false });
+      if (stale) { stale = false; await get().refreshAnalytics(); }
     } catch (err: any) {
       set({ error: err.message || "Failed to load analytics", loading: false });
     }
@@ -68,6 +72,7 @@ export const useAnalyticsStore = create<AnalyticsState>((set, get) => ({
   // browser tab regains focus) left Analytics on its spinner forever. Recompute in place instead:
   // the old figures stay on screen until the fresh ones replace them.
   invalidate: () => {
+    if (get().loading) { stale = true; return; }
     if (!get().dashboardMetrics) return;
     void get().refreshAnalytics();
   }

@@ -116,6 +116,9 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
         await useStudyStore.getState().loadStudyData?.();
         const { useAnalyticsStore } = await import("@/store/use-analytics-store");
         useAnalyticsStore.getState().invalidate();
+        // Tests done on another device arrive with the pull, after the first catch-up ran: unlock their answers now.
+        const { syncHistoryAnswers } = await import("@/lib/repository/answer-keys");
+        if (await syncHistoryAnswers()) useAnalyticsStore.getState().invalidate();
       } catch { /* non-fatal */ }
     };
     window.addEventListener("renyxera:synced", onSynced);
