@@ -1,6 +1,6 @@
-# RENYXERA: progress and pending work, 24 Dec 2026 (updated later the same day)
+# RENYXERA: progress and pending work, updated 27 Dec 2026
 
-Built from `checklist.md` (about 340 ticked, 319 open), `docs/open-work/` (open items, owner tasks, decisions), the roadmap files R09 to R29, the study, forge and growth docs, and this week's work. Open items are grouped by area, and each group says who must act: **(you)**, **(me)** or **(both)**. Detail for any line is in `checklist.md` and `ISSUES-LOG.md` (last entry L-195).
+First built on 24 Dec from `checklist.md`, `docs/open-work/`, the roadmap files R09 to R29 and the study, forge and growth docs. Updated on 27 Dec from `ISSUES-LOG.md` (last entry L-248): only items with a record there were changed, and older lines were not re-verified. Open items are grouped by area, and each group says who must act: **(you)**, **(me)** or **(both)**. Detail for any line is in `checklist.md` and `ISSUES-LOG.md`.
 
 Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits for revenue.
 
@@ -14,27 +14,27 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 | Reels | 18 rendered in `reels/ALL-REELS/`, waiting for you to post (section 8) |
 | Study books | 14 deep-pass docs written; OS, COA, Databases, P&DS books live; Networks next; paused 3 Dec for reels (section 5) |
 | Forge | CS 329 of 800 live; other branches on hold (section 6) |
-| Admin console | ⏸ on hold until the non-negotiables are done; admin-lite exists; admin account chosen, SQL template ready for you to run (section 7) |
+| Admin console | Built and live (26 to 27 Dec): seven roles, two-factor, staff, learners, content, insights, money, growth, operations. Your live tries are still open (section 7) |
 | Mobile, Android and stores | The installed web app is the phone app today; install prompt, iPhone card, web push, Play Store and Microsoft Store are open (section 4b) |
 | Looks (Design Studio) | Six per-screen looks planned, none signed off (section 4c) |
-| Security, privacy | Headers and RLS done; 2FA, CSP enforce, DPDP records open (section 9) |
+| Security, privacy | Headers, RLS and admin two-factor done; CSP enforce, DPDP records and dependency alerts open (section 9) |
 
 ## Status by group (counted from the boxes below)
 
 | Section | Group | Done | Open |
 |---|---|---|---|
 | 1 | Release track | 5 | 25 |
-| 2 | Owner-only actions | 0 | 19 |
+| 2 | Owner-only actions | 2 | 22 |
 | 3 | Revenue and trust: the non-negotiable set | 0 | 11 |
 | 4 | Product features | 1 | 11 |
-| 4b | Mobile, Android and stores | 2 | 23 |
+| 4b | Mobile, Android and stores | 4 | 21 |
 | 4c | Design Studio looks and design system | 0 | 5 |
 | 4d | Community, trust and business ideas awaiting your pick | 0 | 3 |
 | 5 | Study materials and books | 1 | 8 |
 | 6 | Forge and the question bank | 1 | 6 |
-| 7 | Admin console | 2 | 4 |
+| 7 | Admin console | 4 | 2 |
 | 8 | Marketing and growth | 0 | 8 |
-| 9 | Security and privacy | 1 | 4 |
+| 9 | Security and privacy | 2 | 4 |
 | 10 | Performance toolkit | 1 | 1 |
 | 11 | Bugs and tech debt | 0 | 3 |
 | 12 | Later: waiting on revenue or a trigger | 0 | 0 |
@@ -47,9 +47,9 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 
 ### A. Finish the redesign (me)
 - [x] A1 Interview, A2 Review, A3 Study reading and Profile phone layout, A4 AI desk body, A6 Test Centre, A7 Tools.
-- [ ] A4 left: Mentor chat check.
+- [ ] A4 left: Mentor chat check (layout redone 24 and 26 Dec, L-197 and L-228; your walkthrough still needed).
 - [ ] A5 Planner: To-do panel and Focus target in dark mode.
-- [ ] Remaining rounded or pastel pieces: custom dropdown, Downloads lock panel, History tooltip, Mentor New chat, Interview older sections, Mocks, Admin, exam hall.
+- [ ] Remaining rounded or pastel pieces: custom dropdown, Mentor New chat, Interview older sections, Mocks. (Done since: History tooltip, Downloads lock panel, Admin, exam hall.)
 - [ ] Look at the referral share card and the result card in the browser.
 - [ ] Sweep for pale fills in dark mode and any purple; check the dark Home footer.
 - [ ] Avatar foil mats with a real Rank or Topper account; plans window on mobile.
@@ -57,8 +57,8 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 
 ### B. Rate every screen (me)
 - [x] First pass (18 Dec) and 18 screens measured one at a time (23 Dec): `docs/reports/SCREEN-REPORT-2026-12-23.md`, findings F-1 to F-12.
-- [ ] Rate the screens not yet seen, on layout, type, colour, motion, states, light and dark, desktop and phone.
-- [ ] Mentor leaf outline and mobile Admin are unverified.
+- [ ] Rate the screens not yet seen, on layout, type, colour, motion, states, light and dark, desktop and phone. (27 Dec: capture of about 85 screens in 4 views running; admin and exam hall to follow.)
+- [ ] Mentor leaf outline is unverified. (Mobile Admin checked 27 Dec.)
 
 ### C. Performance (me, one item needs you)
 - [x] Pop-ups load lazily (L-189), Analytics charts split (L-190), layout shifts fixed (L-172, L-191), returning users get first paint in about 2 s (Home 2.3 s, Study 2.1 s).
@@ -92,10 +92,15 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 ### Database
 - [ ] Run `supabase/migrations/0067_bank_corrections.sql` once (text fixes, plus 2021_AN_Q17 key C to A).
 - [ ] Confirm whether `0054_season_awards.sql` and `0055_mentor_topups.sql` were run; they are still unticked in `OWNER-TASKS.md` (E11, E12). Run 0054 before 0055.
-- [ ] Admin account: run `docs/open-work/ADMIN-GRANT.sql` with the email filled in (section 7).
+- [x] Admin account granted (`ADMIN-GRANT.sql`, 26 Dec).
+- [x] Admin migrations `0075` to `0079` run (26 and 27 Dec).
+- [ ] Give one study pack to the test account (Admin, Money, Give access), then publish and take down one announcement (Admin, Growth).
+- [ ] Try one learner action and one key fix or report action on `/admin`.
+- [ ] Cloudflare 1102 log lookup: Workers, gate, Logs, Ray ID `a6f7d362dbd987d8` (25 Dec 12:24 UTC).
+- [ ] Send me a screenshot of the GitHub Dependabot alert list.
 
 ### Accounts and setup
-- [ ] 2FA on GitHub, Cloudflare, Supabase, Google, Razorpay, Meta, Telegram (steps from me).
+- [ ] 2FA on GitHub, Cloudflare, Supabase, Google, Razorpay, Meta, Telegram (steps from me). The app's own admin two-factor is set up.
 - [ ] Instagram: professional account, Meta app, tester, token, secrets `IG_USER_ID` and `IG_ACCESS_TOKEN`, then `social-check` (`docs/growth/instagram/01-SETUP.md`).
 - [ ] Telegram: Premium boosts, six branch folders, BotFather menu and commands, pinned welcome post, link preview refresh.
 - [ ] Microsoft Partner Center individual account and app name (R17).
@@ -171,7 +176,7 @@ The phone app today is the installed web app (PWA): one codebase, zero cost. iPh
 
 ### Phase 0: make the installed app excellent (me, ₹0)
 - [x] Manifest and icons fixed (31 Oct): name, separate maskable icon, shortcuts, screenshots.
-- [ ] Install prompt (card after second visit done 24 Dec, L-199; still open: an "Install app" item in the account menu, and a small card after the second visit or the first finished test, never on the first screen.
+- [x] Install prompt: card on Home after the second visit (L-199) and an "Install app" item in the menu (L-202).
 - [x] iPhone guidance card: a short, dismissible "Share, then Add to Home Screen" for iPhone Safari users after the second visit.
 - [ ] Offline in the exam: a started test must survive airplane mode and resume (reload resume is checked; an airplane-mode run is not); paid downloads read offline.
 - [ ] Safe areas and keyboard: notch and gesture-bar insets on the tab bar and exam footer; the keyboard must not cover the NAT answer box or Submit.
@@ -220,7 +225,7 @@ The phone app today is the installed web app (PWA): one codebase, zero cost. iPh
 
 ## 4d. Community, trust and business ideas awaiting your pick (`docs/open-work/FEATURE-IDEAS.md`, `docs/roadmap/FEATURES.md`)
 
-- [ ] Report-a-mistake on any question or lesson with a visible "fixed" note; reviewer badges for trusted toppers; community Question of the week to Forge.
+- [ ] Report-a-mistake: reporting for questions and study topics and the admin queue are done (L-221, L-236). Open: a visible "fixed" note, reviewer badges for trusted toppers, community Question of the week to Forge.
 - [ ] Commute mode (audio recall cards, one-handed swipe quiz); referral squads; college and coaching mode (class heatmap, possible paid tier); bundle suggestions at the right moments.
 - [ ] Pick numbers from the 56 ideas, or say "none yet".
 
@@ -252,14 +257,14 @@ The phone app today is the installed web app (PWA): one codebase, zero cost. iPh
 
 ---
 
-## 7. Admin console (⏸ until the non-negotiables are done)
+## 7. Admin console (built 26 to 27 Dec)
 
-- [x] Admin-lite exists (Overview, Funnel, Links); one admin registered; server-side check via `admin_users`.
-- [x] You named the account (kept out of the repo on purpose).
-- [ ] (you) Open `docs/open-work/ADMIN-GRANT.sql`, paste the account email where it says PUT_THE_ADMIN_EMAIL_HERE, run it in the Supabase SQL editor, do not commit the edited file, then tell me "admin done".
-- [ ] (me) Admin checks once an admin login exists: screens, mobile, permissions.
-- [ ] (me) Full spec R10 (`docs/roadmap/R10-ADMIN-SPEC.md`), stays at `/admin`, after your go.
-- [ ] Admin has no page heading and some rounded pieces (Phase A list).
+- [x] Rebuilt at `/admin` to the plan in `docs/roadmap/R31-ADMIN-REBUILD-PLAN.md`: seven roles, two-factor, staff, audit log (L-234).
+- [x] Learners, plans, AI credits, approvals (L-235); reports, key corrections, Forge items (L-236); live insights (L-238, L-239).
+- [x] Money, growth, operations, study packs given by hand, "Needs you", search, CSV export (L-243, L-244).
+- [x] Phone section list regrouped (L-245); loading and error screens redesigned (L-240).
+- [ ] (you) Live tries: see section 2.
+- [ ] Later: refunds, community moderation, view as learner, data-request tracker, sign-up switch.
 
 ---
 
@@ -287,10 +292,11 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 ## 9. Security and privacy
 
 - [x] Dependencies, headers (CSP report-only), sanitising, RLS probe, GitHub protections.
+- [x] Admin two-factor, append-only audit log, test traffic kept out of analytics (L-234, L-239).
 - [ ] 2FA (you), key-rotation runbook, optional TOTP for paid students (R16 B1, B2, B4).
 - [ ] Enforce the CSP, shared rate limits, Turnstile on waitlist, report and contact, webhook replay protection, Sentry alerts (R16 C1 to C4, E1 to E4).
 - [ ] DPDP retention and consent records; privacy policy update for Forge, study, shares, channels (D3, D4).
-- [ ] GitHub reports 46 dependency alerts on the default branch (4 critical, 28 high): review and update dependencies in a safe batch.
+- [ ] Dependency alerts: GitHub now reports 19 (17 high, 2 moderate), down from 46. My audit finds 0 in production dependencies and 4 moderate plus 1 high in build tools (L-248). Compare once you send the list.
 
 ---
 
@@ -315,7 +321,16 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 
 ---
 
-## 13. Done this week (21 to 24 Dec)
+## 14. Done 24 to 27 Dec
+
+- Look: Mentor and Tutor landing redesigned, twelve phone bugs fixed, Home "Inside the app" showcase, scrollbar and scroll-snap fixes (L-197 to L-230).
+- Accounts: guests get 30 minutes, unfinished setups are asked to complete (L-231, L-232).
+- Admin console rebuilt in eight phases (L-233 to L-246).
+- Test traffic removed from analytics; dependency alerts cut; `/api/answers` refusals traced to automated checks (L-239, L-242, L-247).
+
+---
+
+## 13. Done 21 to 24 Dec
 
 - Speed: lazy pop-ups, charts split, layout shifts fixed, per-screen report with ratings.
 - Headings and taps: study chapters and Fresh mock headings; 44 px tap areas on footer, sample-test link, header icons, syllabus rows.
