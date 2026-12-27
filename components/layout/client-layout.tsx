@@ -40,7 +40,6 @@ import { AnnouncementBar } from "@/components/system/announcement-bar";
 // Pop-up hosts draw nothing until something opens them, so their code loads after first paint, not before it.
 const UpgradeModalHost = dynamic(() => import("@/components/billing/upgrade-modal").then((m) => m.UpgradeModalHost), { ssr: false });
 const StudyShopHost = dynamic(() => import("@/components/study/study-shop-modal").then((m) => m.StudyShopHost), { ssr: false });
-const ChallengePromptHost = dynamic(() => import("@/components/battles/challenge-prompt").then((m) => m.ChallengePromptHost), { ssr: false });
 const PostPurchaseTour = dynamic(() => import("@/components/billing/post-purchase-tour").then((m) => m.PostPurchaseTour), { ssr: false });
 const DeviceLimitDialog = dynamic(() => import("@/components/system/device-limit-dialog").then((m) => m.DeviceLimitDialog), { ssr: false });
 const BranchModalHost = dynamic(() => import("@/components/branch/branch-modal").then((m) => m.BranchModalHost), { ssr: false });
@@ -313,7 +312,6 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       <DeskSync />
       <UpgradeModalHost />
       <StudyShopHost />
-      {!focus && <ChallengePromptHost />}
       {!focus && <PostPurchaseTour />}
       {!focus && !bare && !pathname?.startsWith("/exam/results") && <BottomTabBar />}
       <CommandPalette isOpen={isPaletteOpen} onClose={() => setIsPaletteOpen(false)} />

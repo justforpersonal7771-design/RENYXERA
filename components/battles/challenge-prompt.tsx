@@ -64,7 +64,7 @@ export function ChallengePromptHost() {
       setDismissed((d) => d.filter((x) => x !== id));
       setPushed((list) => [{ id, from: String(p.from ?? "A friend").slice(0, 40), title: String(p.title ?? "Battle").slice(0, 80), questions: Number(p.questions) || 0, at: new Date().toISOString(), playNow: true, scheduledAt: null }, ...list.filter((c) => c.id !== id)]);
       // Get the question bank and the match screen ready while they decide.
-      void bankLoaded();
+      setTimeout(() => void bankLoaded(), 400); // after the popup has painted: parsing the bank is heavy on a phone
       router.prefetch(`/citadel-clash/match/${id}`);
     }
     if (m.event === "gone" && typeof p.id === "string") {

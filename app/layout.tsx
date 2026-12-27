@@ -17,6 +17,7 @@ import { SAME_AS } from "@/lib/social";
 import { TooltipLayer } from "@/components/ui/tooltip-layer";
 import { VersionWatch } from "@/components/system/version-watch";
 import { PresencePing } from "@/components/friends/presence-ping";
+import { ChallengePromptRoot } from "@/components/battles/challenge-prompt-root";
 
 // One family per job, all SIL OFL (served via next/font, self-hosted at build):
 //  - Manrope   — body & UI text: calm, open, very legible at small sizes
@@ -161,6 +162,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           <VersionWatch />
           <PresencePing />
           <CardSpotlight />
+          <ChallengePromptRoot />
           {children}
         </ThemeProvider>
       </body>
