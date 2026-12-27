@@ -99,7 +99,7 @@ html:not([data-look]) main :is(button, a):is([class*="bg-indigo-600"], [class*="
 html:not([data-look]) main :is(button, a):is([class*="bg-indigo-600"], [class*="bg-violet-600"], [class*="from-indigo-6"], .grad-brand):is([role="tab"], [role="radio"], [aria-pressed="true"], [aria-checked="true"]):not(:where(.game-world, .game-world *)) { background: var(--rx-acc) !important; background-image: none !important; color: var(--rx-acc-ink) !important; }
 
 /* a highlight pill (the active tab) takes the accent's ink; globals.css forces the lilac ink for the old pale pill */
-html:not([data-look]) :has(> .nav-active-pill):not(:where(.game-world, .game-world *)) { color: var(--rx-acc-ink) !important; }
+html:not([data-look]) :where(a, button, .pill-host):has(> .nav-active-pill):not(:where(.game-world, .game-world *)) { color: var(--rx-acc-ink) !important; }
 
 /* hero bands that used the blue/violet gradient (profile header and similar): paper sheet with an ink rule; the blurred glow blobs go */
 html:not([data-look]) .grad-brand:not(button):not(a):not(span):not(:where(.game-world, .game-world *)) { background: var(--surface) !important; background-image: none !important; border: 1px solid var(--border) !important; border-top: 4px solid var(--rx-ink) !important; border-radius: 2px !important; box-shadow: none !important; }
@@ -183,12 +183,13 @@ html:not([data-look]) :is(.iv-studio, .iv-tokens) .ivs-seg > [aria-current]:not(
 html:not([data-look]) :is(.iv-studio, .iv-tokens) .ivs-seg > [data-on="true"]:not(:where(.game-world, .game-world *)) { background: var(--tint-mint) !important; color: var(--tint-mint-ink) !important; border-radius: 3px 3px 0 0; }
 
 /* ---------- phones: the page itself scrolls, so the browser address bar can hide as you scroll ---------- */
+/* The chat/interview/study flag sits on <html> (lib/layout/bare.ts). Never write html:has(...) or a bare :has() here: it restyles the whole page on every change (L-284). */
 @media (max-width: 1023px) {
-  html:not([data-look]):not(:has(.results-fit)):not(:has(#app-scroll[data-bare="ai"])):not(:where(.game-world, .game-world *)),
-html:not([data-look]):not(:has(.results-fit)):not(:has(#app-scroll[data-bare="ai"])) body:not(:where(.game-world, .game-world *)) { height: auto !important; min-height: 100dvh; overflow: visible !important; }
-  html:not([data-look]):not(:has(.results-fit)):not(:has(#app-scroll[data-bare="ai"])) .ambient-gradient:not(:where(.game-world, .game-world *)) { height: auto !important; min-height: 100dvh; overflow: visible !important; width: 100% !important; }
-  html:not([data-look]):not(:has(.results-fit)):not(:has(#app-scroll[data-bare="ai"])) .ambient-gradient > main:not(:where(.game-world, .game-world *)) { height: auto !important; overflow: visible !important; }
-  html:not([data-look]):not(:has(.results-fit)):not(:has(#app-scroll[data-bare="ai"])) #app-scroll:not(:where(.game-world, .game-world *)) { position: static !important; overflow: visible !important; padding-top: 72px !important; }
+  html:not([data-look]):not([data-page-bare="ai"]):not(#_.x):not(:where(.game-world, .game-world *)),
+html:not([data-look]):not([data-page-bare="ai"]):not(#_.x) body:not(:where(.game-world, .game-world *)) { height: auto !important; min-height: 100dvh; overflow: visible !important; }
+  html:not([data-look]):not([data-page-bare="ai"]):not(#_.x) .ambient-gradient:not(:where(.game-world, .game-world *)) { height: auto !important; min-height: 100dvh; overflow: visible !important; width: 100% !important; }
+  html:not([data-look]):not([data-page-bare="ai"]):not(#_.x) .ambient-gradient > main:not(:where(.game-world, .game-world *)) { height: auto !important; overflow: visible !important; }
+  html:not([data-look]):not([data-page-bare="ai"]):not(#_.x) #app-scroll:not(:where(.game-world, .game-world *)) { position: static !important; overflow: visible !important; padding-top: 72px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) { .today-hall__main:not(:where(.game-world, .game-world *)) { transition: none; } }
@@ -511,7 +512,7 @@ html.dark .bare-back:hover:not(:where(.game-world, .game-world *)) { background:
 #app-scroll[data-bare="study"] .study-lesson :is(.lesson-h, .lesson-topic-head h1, .lesson-topic-head h2):not(:where(.game-world, .game-world *)) { font-family: var(--font-display), sans-serif; font-weight: 800; letter-spacing: -.02em; font-size: 1em; }
 #app-scroll[data-bare="study"] .study-lesson [data-tint]:not(:where(.game-world, .game-world *)) { transform: none !important; }
 .sq-hover:not(:where(.game-world, .game-world *)) { transition: background-color .2s; }
-html:has(#app-scroll[data-bare]) :is(.icon-watermarks, [data-watermarks]):not(:where(.game-world, .game-world *)) { display: none; }
+html[data-page-bare]:not(#_) :is(.icon-watermarks, [data-watermarks]):not(:where(.game-world, .game-world *)) { display: none; }
 
 /* Mentor thinking state (components/mentor/mentor-thinking.tsx) */
 .mt-think-word:not(:where(.game-world, .game-world *)) { animation: mt-up .45s cubic-bezier(.23, 1, .32, 1) both; }
@@ -678,7 +679,7 @@ html.dark .nb-tab[aria-selected="true"] span:not(:where(.game-world, .game-world
 /* Interview in bare mode: same full-bleed paper as Study, content starts under the bar */
 #app-scroll[data-bare="iv"]:not(:where(.game-world, .game-world *)) { background: var(--surface); }
 #app-scroll[data-bare="iv"] .iv-studio:not(:where(.game-world, .game-world *)) { border: 0 !important; box-shadow: none !important; margin-bottom: 0; padding-top: 14px; min-height: 100%; }
-@media (max-width: 1023px) { html:not([data-look]):has(#app-scroll[data-bare="iv"]) #app-scroll:not(:where(.game-world, .game-world *)) { padding-top: 52px !important; } }
+@media (max-width: 1023px) { html:not([data-look])[data-page-bare="iv"]:not(#_) #app-scroll:not(:where(.game-world, .game-world *)) { padding-top: 52px !important; } }
 
 
 /* ===== Interview Studio, poster layer (16 Dec 2026): hub pages use the Study poster pieces (.ed*), lessons keep the notebook ===== */

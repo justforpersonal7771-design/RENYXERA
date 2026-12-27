@@ -347,3 +347,4 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 - 27 Dec (late): second-visit timings recorded; AI Tutor jump fixed (L-278); 0067 bank corrections run by the owner and three rows read back. Open: Analytics second-visit shift 0.13; splash decision.
 - 27 Dec (later): 19 dependency alerts cleared (L-281); Analytics second-visit jump fixed (L-279); new-device Analytics showed no history, fixed (L-280). Open: limit-reached message on Analytics; phone bottom bar edge; splash decision.
 - 28 Dec: phone chapter bar fixed (L-282); limit message and bottom bar edge (L-283). Chapter load speed unchanged. Open: repo visibility question (check environment secrets first).
+- 28 Dec: chapter style work roughly halved (L-284). Font picker made (`docs/design/font-lab.html`); waiting for the owner's choices.

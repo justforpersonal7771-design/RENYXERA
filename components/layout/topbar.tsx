@@ -342,11 +342,11 @@ export function Topbar() {
             <button type="button" onClick={openPalette} className="nav-text-btn" aria-label="Search and commands (Ctrl+K)" title="Search and commands (Ctrl+K)"><Search className="h-4 w-4" aria-hidden /></button>
             <MentorNavButton />
             <FocusNavButton active={isFocusTargetActive} open={isGoalSliderOpen} percent={targetPercent} onOpen={openGoalPanel} onWarm={() => { loadGoalPanel().catch(() => {}); }} />
-            <div className="relative" ref={calendarRef}>
+            <div className="pill-host relative" ref={calendarRef}>
               <button type="button" onClick={() => setIsCalendarOpen((p) => !p)} aria-label="Study Planner Quick Access" title="Study Planner" aria-expanded={isCalendarOpen} className={`nav-act ${isCalendarOpen ? "is-on" : ""}`}><CalendarIcon className="h-4 w-4" aria-hidden /></button>
               <AnimatePresence>{isCalendarOpen && <CalendarQuickPanel onClose={() => setIsCalendarOpen(false)} />}</AnimatePresence>
             </div>
-            <div className="relative" ref={todoRef}>
+            <div className="pill-host relative" ref={todoRef}>
               <button type="button" onClick={() => setIsTodoOpen((p) => !p)} aria-label="To-Do List Quick Access" title="To-Do List" aria-expanded={isTodoOpen} className={`nav-act ${isTodoOpen ? "is-on" : ""}`}><ListTodo className="h-4 w-4" aria-hidden /></button>
               <AnimatePresence>{isTodoOpen && <TodoQuickPanel />}</AnimatePresence>
             </div>
@@ -361,7 +361,7 @@ export function Topbar() {
             ref={clusterRef}
             onMouseOver={onClusterOver}
             onMouseLeave={() => setActPill(null)}
-            className="tools-cluster relative flex lg:hidden min-w-0 items-center gap-0.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1 shadow-[0_2px_8px_-4px_rgba(12,34,75,0.15)]"
+            className="pill-host tools-cluster relative flex lg:hidden min-w-0 items-center gap-0.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1 shadow-[0_2px_8px_-4px_rgba(12,34,75,0.15)]"
           >
              <AnimatePresence>
                 {actPill && (
@@ -385,7 +385,7 @@ export function Topbar() {
              >
                 <Search className="w-4 h-4" />
              </button>
-             <div className="relative" ref={calendarRef}>
+             <div className="pill-host relative" ref={calendarRef}>
                 <button
                    onClick={() => setIsCalendarOpen(prev => !prev)}
                    className={`nav-act relative z-10 p-2 rounded-lg transition-colors cursor-pointer max-lg:hidden ${
@@ -408,7 +408,7 @@ export function Topbar() {
                 </AnimatePresence>
              </div>
 
-             <div className="relative" ref={todoRef}>
+             <div className="pill-host relative" ref={todoRef}>
                 <button
                    onClick={() => setIsTodoOpen(prev => !prev)}
                    className={`nav-act relative z-10 p-2 rounded-lg transition-colors cursor-pointer max-lg:hidden ${

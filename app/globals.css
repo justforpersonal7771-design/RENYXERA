@@ -2495,7 +2495,7 @@ a:hover > .hub-chip { background: var(--hub-ink); border-color: transparent; col
 
 /* White text on a pale highlight is unreadable (owner, 23 Nov 2026): whatever sits on a highlight pill takes the pill's ink, wherever a
    component still asks for text-white (the Downloads tabs were the visible case). Dark pills are not affected: they are not .nav-active-pill. */
-:has(> .nav-active-pill) { color: var(--tint-lilac-ink) !important; }
+:where(a, button, .pill-host):has(> .nav-active-pill) { color: var(--tint-lilac-ink) !important; }
 
 /* Citadel Clash: the game section has its own look wherever its entry appears (top bar, phone bar): a crimson and gold plate with a slow glint. */
 .citadel-nav { position: relative; overflow: hidden; color: #fff7ea !important; background: linear-gradient(135deg, #5c0f2a 0%, #a31d34 52%, #d4821a 130%) !important; border: 1px solid rgba(255, 214, 140, .65); box-shadow: 0 8px 20px -10px rgba(163, 29, 52, .85), inset 0 1px 0 rgba(255, 255, 255, .28); font-weight: 800; letter-spacing: .01em; transition: transform 160ms cubic-bezier(.23, 1, .32, 1), box-shadow 160ms; }

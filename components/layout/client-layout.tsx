@@ -4,7 +4,7 @@ import { bookTintFor } from "@/lib/study/catalog";
 import "@/lib/time/install-ist";
 
 import { SmoothScroll } from "@/components/system/smooth-scroll";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Topbar } from "./topbar";
@@ -83,6 +83,10 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   // Focus mode (study pages only): the navbar, tab bar, banners and pop-ups are not drawn; the lesson tools stay.
   const focus = useFocusStore((s) => s.on) && !!pathname?.startsWith("/study");
   const bare = bareKind(pathname);
+  useLayoutEffect(() => {
+    if (bare) document.documentElement.setAttribute("data-page-bare", bare);
+    else document.documentElement.removeAttribute("data-page-bare");
+  }, [bare]);
   const loadRepository = useDataStore((state) => state.loadRepository);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
 

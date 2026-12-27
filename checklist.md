@@ -853,8 +853,11 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] (me) Phone bottom bar has an edge (L-283)
 - [x] (me) Phone chapter bar now follows the reader (L-282)
 - [x] (me) Mistakes jump re-measured at 0.03, within the limit; no change
-- [ ] (me) Study chapter first load is still about 9 to 14 s on a slow phone: today's changes made no measurable difference; next try is splitting the lesson page
+- [ ] (me) Study chapter total load on a slow phone: measure again after L-284; if still slow, split the lesson page
 - [ ] (owner) Private repo: send the Settings, Environments, production screenshot before switching
+- [x] (me) L-284 chapter style work roughly halved: page-wide :has() rules rewritten, matches live on 28 checks, pushed
+- [x] (me) Font picker page made: docs/design/font-lab.html (7 roles, 22 to 30 options each, all loaded fonts listed)
+- [ ] (owner) Pick fonts in the picker and send the copied choices
 - [ ] (me) Mistakes (0.09) and Study first visit (0.10): smaller jumps from late data
 - [x] (me) AI Tutor: "not tried" beside "6 missed" was wording; now "none answered"
 - [ ] (owner) Splash: shorten to about 2 s and show once per device? (yes or no)

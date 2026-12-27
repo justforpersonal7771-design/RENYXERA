@@ -90,7 +90,7 @@ export function AvatarPicker({ value, onChange, className = "" }: { value: Avata
                     initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}
                     whileHover={{ y: -4, rotate: -2, scale: 1.04 }} whileTap={{ scale: 0.95 }}
                     className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none">
-                    <span className={`relative w-full aspect-square rounded-none overflow-hidden border-2 bg-[var(--surface-secondary)] transition ${selected ? "border-[#0f6b4a] shadow-lg" : p.tier === "pro" ? "border-amber-400/40 group-hover:border-amber-400" : p.tier === "plus" ? "border-slate-400/40 group-hover:border-slate-400" : "border-transparent group-hover:border-[var(--border)]"} group-focus-visible:ring-2 group-focus-visible:ring-[#0f6b4a]`}>
+                    <span className={`pill-host relative w-full aspect-square rounded-none overflow-hidden border-2 bg-[var(--surface-secondary)] transition ${selected ? "border-[#0f6b4a] shadow-lg" : p.tier === "pro" ? "border-amber-400/40 group-hover:border-amber-400" : p.tier === "plus" ? "border-slate-400/40 group-hover:border-slate-400" : "border-transparent group-hover:border-[var(--border)]"} group-focus-visible:ring-2 group-focus-visible:ring-[#0f6b4a]`}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- data: URI */}
                       <img src={p.dataUri} alt="" aria-hidden="true" className={`w-full h-full ${locked ? "opacity-80" : ""}`} width={96} height={96} />
                       {locked && (

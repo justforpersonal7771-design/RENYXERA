@@ -1,4 +1,5 @@
 import "@/lib/time/install-ist";
+import { BARE_BOOTSTRAP } from "@/lib/layout/bare";
 import type {Metadata} from 'next';
 import { Caveat, Manrope, Sora, Fraunces, JetBrains_Mono, Playball, Cinzel, Bruno_Ace_SC, Jersey_15, Plus_Jakarta_Sans, Urbanist, DM_Sans, Inter, Bowlby_One, Lilita_One, Rubik, Work_Sans, Orbitron, Rajdhani, Audiowide, Exo_2, Share_Tech_Mono, Space_Mono, Playfair_Display, Lora, Silkscreen, DotGothic16, VT323, Chakra_Petch, Space_Grotesk, Archivo_Black, Outfit, Bricolage_Grotesque } from 'next/font/google';
 import './globals.css'; // Global styles
@@ -132,6 +133,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <script dangerouslySetInnerHTML={{ __html: LOOK_BOOTSTRAP }} />
+        <script dangerouslySetInnerHTML={{ __html: BARE_BOOTSTRAP }} />
         <script dangerouslySetInnerHTML={{ __html: STALE_GUARD }} />
         <script dangerouslySetInnerHTML={{ __html: DARK_STYLE_BOOTSTRAP }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORG_JSON_LD }} />
