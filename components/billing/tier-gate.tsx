@@ -26,7 +26,7 @@ export function TierGate({ tier, feature, perk, children, className = "" }: { ti
   return (
     <div className="relative overflow-hidden rounded-none max-h-[420px]">
       {/* Show only a short preview of what is locked, not the whole section (it can be several screens long). */}
-      <div aria-hidden="true" inert className={`max-h-[420px] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] select-none pointer-events-none blur-[6px] opacity-45 saturate-50 ${className}`}>{children}</div>
+      <div aria-hidden="true" inert className={`max-h-[420px] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] select-none pointer-events-none blur-[3px] opacity-70 saturate-50 ${className}`}>{children}</div>
       <div className={`absolute inset-0 flex items-start justify-center p-4 pt-8 bg-gradient-to-b from-transparent`}>
         <div className={`sticky top-4 w-full max-w-sm rounded-none border-2 border-[var(--text-primary)] border-t-[6px] border-t-[#0f6b4a] dark:border-t-[#4af5bf] bg-[var(--surface)] shadow-[4px_4px_0_var(--text-primary)] p-5 text-center`}>
                     <p className="font-mono text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#0f6b4a] dark:text-[#4af5bf]">{gold ? "Topper · Gold" : "Rank · Silver"}</p>

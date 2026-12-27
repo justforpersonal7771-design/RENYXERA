@@ -836,7 +836,10 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [ ] Home: empty band above the headline on desktop
 - [x] About headline in the app fonts; bottom card readable (L-257)
 - [x] Interview notes toolbar no longer clipped on phones (L-259)
-- [ ] Sideways tab rows: show that they scroll (Study new chapters, Interview)
+- [x] Sideways tab rows fade where there is more (L-262)
+- [x] Public page headings, Browse chips, Downloads tools bar (L-260, L-261, L-263)
+- [ ] Syllabus hub empty area; Fresh mock label; Study new chapters tab strip
+- [ ] Rate and fix: AI answers, admin, onboarding, motion
 - [x] Review section: shorter headline (L-259)
 - [x] Citadel Clash: all battle setup and play inside the game (L-253)
 - [x] Diagnostics page hidden, receipt empty state, legal pages (L-254 to L-256)

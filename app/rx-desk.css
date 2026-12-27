@@ -627,7 +627,7 @@ html.dark .rx-sw[aria-checked="true"]::after, html.dark input[type="checkbox"][r
 /* ── Notebook index tabs in the top bar (Study chapters and Interview places). Hand-lettered titles in the app's own handwriting face (--font-hand, the same as the lesson headings). ── */
 .bare-bar { align-items: flex-end; padding-bottom: 0; }
 .bare-bar > :is(a, button, .bare-back, .brand-chip, .bare-days) { align-self: center; margin-bottom: 0; }
-.bare-bar [role="tablist"], .nb-tabs { display: flex; align-items: flex-end; gap: 4px; height: 100%; padding: 0 !important; overflow-x: auto; mask-image: none !important; width: auto !important; border-radius: 0 !important; }
+.bare-bar [role="tablist"], .nb-tabs { display: flex; align-items: flex-end; gap: 4px; height: 100%; padding: 0 !important; overflow-x: auto; width: auto !important; border-radius: 0 !important; }
 .bare-bar [role="tablist"] > ul, .bare-bar [role="tablist"] ul { align-items: flex-end !important; }
 .bare-bar .stab, .nb-tab { position: relative; display: flex; align-items: center; gap: 6px; height: 36px; margin-top: 8px; padding: 0 12px; border: 2px solid var(--text-primary); border-bottom: 0; border-radius: 0 !important; background: var(--surface-secondary) !important; box-shadow: none !important; color: var(--text-secondary); white-space: nowrap; transition: transform .16s cubic-bezier(.23, 1, .32, 1), background-color .16s; }
 .bare-bar .stab::before, .bare-bar .stab > span[aria-hidden]:first-child { display: none; }
@@ -1214,3 +1214,16 @@ html:not([data-look]) .grad-brand .hero-meter.hero-meter.hero-meter.hero-meter p
 
 /* Forest gradient cards keep white type on their own headings and lines (globals.css forces ink onto them). */
 html:not([data-look]) .grad-brand:not(button):not(a):not(span):not(#_) > :is(h1, h2, h3, p) { color: #fff !important; }
+
+/* Sideways rows fade at the edge that has more to see. Driven by the scroll position itself,
+   so a row that fits shows no fade and browsers without scroll timelines are unchanged. */
+@property --fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes rx-edge-fade { 0% { --fade-l: 0px; --fade-r: 36px; } 8%, 92% { --fade-l: 24px; --fade-r: 36px; } 100% { --fade-l: 24px; --fade-r: 0px; } }
+@supports (animation-timeline: scroll()) {
+  .ivp-parts, .nb-tabs, .bare-bar [role="tablist"], .sub-dock {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+    animation: rx-edge-fade linear both; animation-timeline: scroll(self inline);
+  }
+}

@@ -330,7 +330,7 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 
 ---
 
-- 27 Dec: screen rating second pass (`docs/design/RATING-2026-12.md`) and the bugs it found (L-249 to L-252). Still to rate: admin, onboarding, AI answers, motion. Fixed the same day (L-253 to L-259): Citadel Clash keeps everything in the game, diagnostics page hidden, receipt, legal pages, About, Home on phones, notes toolbar, Review headline. Still open: Home desktop spacing, sparse public pages, browse chips, sideways tab hints, downloads locked screen.
+- 27 Dec: screen rating second pass (`docs/design/RATING-2026-12.md`) and the bugs it found (L-249 to L-252). Still to rate: admin, onboarding, AI answers, motion. Fixed the same day (L-253 to L-259): Citadel Clash keeps everything in the game, diagnostics page hidden, receipt, legal pages, About, Home on phones, notes toolbar, Review headline. Then L-260 to L-263: public page headings, browse chips, tab fade, downloads tools bar. Still open: Home desktop spacing, syllabus hub empty area, AI answers, admin, onboarding, motion.
 
 ## 13. Done 21 to 24 Dec
 

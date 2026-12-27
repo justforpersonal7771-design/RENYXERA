@@ -132,6 +132,7 @@ export default function DownloadsPage() {
   const expiresIn = keyInfo?.expiresAt ? Math.max(0, Math.ceil((keyInfo.expiresAt - serverNow()) / 86_400_000)) : null;
 
   return (
+    <>
     <TierGate tier="pro" feature="Offline downloads" perk="Save whole papers to this device and practise without internet. On the train, in the library, anywhere.">
     <div className="w-full flex flex-col gap-5 pb-24">
       {/* Header */}
@@ -236,8 +237,9 @@ export default function DownloadsPage() {
       {visible.length === 0 && (
         <p className="text-center text-sm text-[var(--text-muted)] py-10">No {tab === "paper" ? "papers" : "subjects"} available yet.</p>
       )}
-      <ToolsDock />
     </div>
     </TierGate>
+    <ToolsDock />
+    </>
   );
 }

@@ -1185,3 +1185,7 @@ Each screenshot treated as a bug. Date 26 Dec 2026.
 - **L-257 (27 Dec) About page:** headline now in the app fonts; the text on the bottom green card was dark on green (global rule), now white.
 - **L-258 (27 Dec) Home on phones** had a blank band around the headline. The poster is shorter there, so Today's blocks show on the first screen.
 - **L-259 (27 Dec) Interview notes toolbar was clipped on phones; Review headline was very tall on desktop.** Toolbar wraps; headline is smaller and on one line.
+- **L-260 (27 Dec) Public pages (PYQ, syllabus, updates) had text touching a card edge and a rule on the small label.** The page wrapper was drawn as a card with no padding. The pages now sit on the paper.
+- **L-261 (27 Dec) Browse topic chips were rounded pills.** Now square.
+- **L-262 (27 Dec) Sideways tab rows gave no hint that they scroll.** The edge with more to see now fades (interview tabs, Tools bar).
+- **L-263 (27 Dec) Downloads (free account): the Tools bar was trapped inside the blurred preview** and could not be used. Moved outside; the preview is a little clearer.
