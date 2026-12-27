@@ -24,9 +24,12 @@ type Props = {
   hasActiveSession: boolean; onResume: () => void; loading: boolean; last7: number[];
   /** Any submitted test at all. "0 solved" alone can mean the answers are not unlocked yet, not that this is a new student. */
   hasHistory: boolean;
+  /** Answered questions whose answers have not reached this device: the figures leave them out. */
+  locked: number;
 };
 
-export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, weakest, hasActiveSession, onResume, loading, last7, hasHistory }: Props) {
+export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, weakest, hasActiveSession, onResume, loading, last7, hasHistory, locked }: Props) {
+  const unknown = locked > 0 && solved === 0; // nothing can be counted yet, so show a dash rather than a zero
   const year = useTargetYear();
   const days = useDaysToGate();
   const date = useSyncExternalStore(noop, dateLabel, () => "");
@@ -52,9 +55,9 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
   ];
   const metrics = [
     { l: "Due reviews", v: rev.loaded ? String(rev.due) : "–", hot: rev.due > 0 },
-    { l: "Solved", v: String(solved) },
+    { l: "Solved", v: unknown ? "–" : String(solved) },
     { l: "Study hours", v: String(hours) },
-    { l: "Accuracy", v: `${Math.round(accuracy)}%` },
+    { l: "Accuracy", v: unknown ? "–" : `${Math.round(accuracy)}%` },
   ];
   const max = Math.max(1, ...last7);
 
@@ -88,7 +91,7 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
         <section aria-label="Readiness" className="today-sheet flex flex-col justify-between p-5 sm:p-6">
           <div>
             <p className="text-sm font-semibold text-[var(--text-muted)]">Readiness, out of 100</p>
-            <p className="mt-1 flex items-baseline gap-2"><span className="font-num text-[56px] font-medium leading-none">{loading ? "–" : readiness}</span>{!loading && <span className="text-sm font-semibold text-[var(--text-secondary)]">{gap > 0 ? `${gap} to the goal of 70` : "above the goal of 70"}</span>}</p>
+            <p className="mt-1 flex items-baseline gap-2"><span className="font-num text-[56px] font-medium leading-none">{loading || unknown ? "–" : readiness}</span>{!loading && <span className="text-sm font-semibold text-[var(--text-secondary)]">{locked > 0 ? `${locked} answers still to load` : gap > 0 ? `${gap} to the goal of 70` : "above the goal of 70"}</span>}</p>
           </div>
           <div className="mt-6">
             <div className="flex gap-[3px]" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={readiness} aria-label={`Readiness ${readiness} out of 100, goal 70`}>

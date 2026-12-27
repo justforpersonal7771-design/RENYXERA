@@ -148,7 +148,7 @@ export function DashboardSections() {
     <div className="w-full space-y-3">
       <ChallengeBanner />
       <TodayView
-        solved={solvedCount} hasHistory={(dashboardMetrics?.recentSessions?.length ?? 0) > 0} accuracy={accuracyValue} streak={streakDays} studyMs={overview?.totalTimeSpentMs ?? 0} pendingMistakes={pendingMistakesCount}
+        solved={solvedCount} hasHistory={(dashboardMetrics?.recentSessions?.length ?? 0) > 0} locked={overview?.lockedAnswers ?? 0} accuracy={accuracyValue} streak={streakDays} studyMs={overview?.totalTimeSpentMs ?? 0} pendingMistakes={pendingMistakesCount}
         weakest={weakest} hasActiveSession={!!activeSession && activeSession.status !== "SUBMITTED"} onResume={handleResume} loading={isLoading} last7={last7}
       />
 

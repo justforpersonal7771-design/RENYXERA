@@ -878,37 +878,30 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref, href
   useEffect(() => {
     const root = pane.current;
     if (!root) return;
-    const scroller: HTMLElement = getComputedStyle(root).overflowY === "auto" ? root : (document.getElementById("app-scroll") ?? document.documentElement);
-    let raf = 0, rebuildTimer: ReturnType<typeof setTimeout> | null = null;
-    // Positions of every section and topic are measured once (and again when the content changes size or a topic is drawn), not on every scroll
-    // step: reading layout on each scroll event forced the browser to re-layout the whole long chapter and made scrolling stutter.
-    let els: HTMLElement[] = [], tops: number[] = [], topicTops: number[] = [], topicFirst: number[] = [];
-    const rebuild = () => {
-      const sb = scroller.getBoundingClientRect(), st = scroller.scrollTop;
-      els = [...root.querySelectorAll<HTMLElement>("[data-sec]")];
-      tops = els.map((e) => e.getBoundingClientRect().top - sb.top + st);
-      const topics = [...root.querySelectorAll<HTMLElement>("[data-topic]")];
-      topicTops = topics.map((e) => e.getBoundingClientRect().top - sb.top + st);
-      topicFirst = topics.map((tp) => { const f = tp.querySelector<HTMLElement>("[data-sec]"); return f ? els.indexOf(f) : -1; });
-    };
-    const later = () => { if (rebuildTimer) clearTimeout(rebuildTimer); rebuildTimer = setTimeout(() => { rebuild(); pick(); }, 160); };
+    // On wide screens the chapter scrolls in its own column; on phones the whole page scrolls. Measure against whichever is the case, at the time of asking.
+    const ownColumn = () => getComputedStyle(root).overflowY === "auto";
+    let raf = 0, pickTimer: ReturnType<typeof setTimeout> | null = null;
+    // Only topic boxes are measured, plus the sections of the one topic being read. Measuring every section forced the browser to lay out the topics it
+    // had skipped (content-visibility), and doing that again each time a lab or a formula loaded froze long chapters on a phone.
     const pick = () => {
-      if (!els.length) rebuild();
-      if (!els.length) return;
-      const line = scroller.scrollTop + scroller.clientHeight * 0.33;
-      let lo = 0, hi = els.length - 1, ci = 0;
-      while (lo <= hi) { const m = (lo + hi) >> 1; if (tops[m] <= line) { ci = m; lo = m + 1; } else hi = m - 1; }
+      const line = ownColumn() ? root.getBoundingClientRect().top + root.clientHeight * 0.33 : window.innerHeight * 0.33;
+      const passed = (e: HTMLElement) => e.getBoundingClientRect().top <= line;
+      // the last one (in page order) whose top has passed the line, else the first
+      const lastPassed = (list: HTMLElement[]) => { let lo = 0, hi = list.length - 1, at = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (passed(list[m])) { at = m; lo = m + 1; } else hi = m - 1; } return list[at]; };
+      let cur: HTMLElement | undefined = lastPassed([...root.querySelectorAll<HTMLElement>("[data-topic], [data-sec]:not([data-topic] [data-sec])")]);
       // a topic whose heading has passed the line is the current one, even while its first section is still below it (the heading is sticky)
-      for (let k = 0; k < topicTops.length; k++) { if (topicTops[k] > line) break; if (topicFirst[k] > ci) ci = topicFirst[k]; }
-      const cur = els[ci]; if (cur) setCurrent((c) => (c === cur.id ? c : cur.id));
+      if (cur?.hasAttribute("data-topic")) cur = lastPassed([...cur.querySelectorAll<HTMLElement>("[data-sec]")]);
+      if (cur) { const id = cur.id; setCurrent((c) => (c === id ? c : id)); }
     };
+    const later = () => { if (pickTimer) clearTimeout(pickTimer); pickTimer = setTimeout(pick, 160); };
     const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(pick); };
-    scroller.addEventListener("scroll", on, { passive: true });
+    // scroll events do not bubble, so listen in the capture phase to hear the column and the page alike
+    document.addEventListener("scroll", on, { capture: true, passive: true });
     const ro = new ResizeObserver(later); ro.observe(root);
     const mo = new MutationObserver(later); mo.observe(root, { childList: true, subtree: true });
     window.addEventListener("resize", later);
-    rebuild(); pick();
-    return () => { scroller.removeEventListener("scroll", on); window.removeEventListener("resize", later); ro.disconnect(); mo.disconnect(); if (rebuildTimer) clearTimeout(rebuildTimer); cancelAnimationFrame(raf); };
+    later();
+    return () => { document.removeEventListener("scroll", on, { capture: true }); window.removeEventListener("resize", later); ro.disconnect(); mo.disconnect(); if (pickTimer) clearTimeout(pickTimer); cancelAnimationFrame(raf); };
   }, [chapter]);
 
   const go = (id: string) => {

@@ -849,8 +849,12 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] (me) Analytics: top panel no longer drops on a second visit (L-279)
 - [x] (me) New device: past tests now show on Analytics; far fewer answer keys requested (L-280)
 - [x] Dependency alerts cleared: npm audit reports 0 (L-281)
-- [ ] (me) Analytics: say "answers not loaded yet" instead of 0 when the daily answer limit is reached
-- [ ] (me) Phone bottom bar blends into dark cards behind it; add an edge
+- [x] (me) Analytics says answers are still to load instead of showing 0 (L-283)
+- [x] (me) Phone bottom bar has an edge (L-283)
+- [x] (me) Phone chapter bar now follows the reader (L-282)
+- [x] (me) Mistakes jump re-measured at 0.03, within the limit; no change
+- [ ] (me) Study chapter first load is still about 9 to 14 s on a slow phone: today's changes made no measurable difference; next try is splitting the lesson page
+- [ ] (owner) Private repo: send the Settings, Environments, production screenshot before switching
 - [ ] (me) Mistakes (0.09) and Study first visit (0.10): smaller jumps from late data
 - [x] (me) AI Tutor: "not tried" beside "6 missed" was wording; now "none answered"
 - [ ] (owner) Splash: shorten to about 2 s and show once per device? (yes or no)

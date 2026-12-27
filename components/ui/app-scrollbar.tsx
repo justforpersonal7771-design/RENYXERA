@@ -18,12 +18,14 @@ export function AppScrollbar() {
     const classic = () => !document.documentElement.hasAttribute("data-look") && wide.matches && !document.documentElement.hasAttribute("data-in-exam");
     const layout = () => {
       raf = 0;
+      // phones and other looks never show this bar: leave before anything that makes the browser lay the page out
+      if (!classic()) { document.documentElement.classList.remove("app-sb-on"); t.style.display = "none"; return; }
       sc = document.getElementById("app-scroll");
       // the study reader scrolls in its own lesson column while the page itself is fixed: the thumb follows that column then
       const inner = document.querySelector<HTMLElement>("[data-study-scroll]");
       if (sc && inner && sc.scrollHeight - sc.clientHeight < 4 && inner.scrollHeight - inner.clientHeight >= 4) sc = inner;
       const root = document.documentElement;
-      if (!sc || !classic()) { root.classList.remove("app-sb-on"); t.style.display = "none"; return; }
+      if (!sc) { root.classList.remove("app-sb-on"); t.style.display = "none"; return; }
       root.classList.add("app-sb-on");
       const r = sc.getBoundingClientRect();
       const over = sc.scrollHeight - sc.clientHeight;

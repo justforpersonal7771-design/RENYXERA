@@ -131,7 +131,7 @@ html:not([data-look]) .topbar-island .main-dock:not(:where(.game-world, .game-wo
 html:not([data-look]) .topbar-island nav a:not(:where(.game-world, .game-world *)) { border-radius: 2px; text-transform: uppercase; letter-spacing: .05em; font-size: 11.5px; }
 
 /* ---------- phone tab bar: flat bar, forest pill on the active tab ---------- */
-html:not([data-look]) .bottom-dock__bar:not(:where(.game-world, .game-world *)) { border-radius: 0 !important; background: var(--rx-hall) !important; border: 2px solid var(--rx-hall) !important; box-shadow: none !important; backdrop-filter: none !important; }
+html:not([data-look]) .bottom-dock__bar:not(:where(.game-world, .game-world *)) { border-radius: 0 !important; background: var(--rx-hall) !important; border: 2px solid color-mix(in srgb, var(--rx-hall-ink) 30%, var(--rx-hall)) !important; box-shadow: none !important; backdrop-filter: none !important; }
 html:not([data-look]) .dock-item:not(:where(.game-world, .game-world *)) { color: color-mix(in srgb, var(--rx-hall-ink) 62%, var(--rx-hall)); }
 html:not([data-look]) .dock-item[data-active]:not(:where(.game-world, .game-world *)) { color: var(--rx-acc-ink); }
 html:not([data-look]) .dock-pill:not(:where(.game-world, .game-world *)) { border-radius: 0 !important; background: var(--rx-acc) !important; box-shadow: none !important; }

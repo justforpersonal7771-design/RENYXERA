@@ -48,6 +48,8 @@ export interface StudyMetrics {
   lastActiveDate: string | null;
   totalQuestionsSolved: number;
   overallAccuracy: number;
+  /** Answered questions left out of the figures because their answers are not on this device yet. */
+  lockedAnswers?: number;
   totalTimeSpentMs: number;
   avgTimePerQuestionMs: number;
 }

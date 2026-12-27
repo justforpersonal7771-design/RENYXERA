@@ -23,6 +23,7 @@ export class AnalyticsEngine {
     const difficulties: Record<string, DifficultyAnalytics> = {};
 
     const completedSessions = sessions.filter(s => s.status === "SUBMITTED");
+    let lockedAnswers = 0;
     const sessionSummaries: Record<string, { attempted: number; correct: number; totalScore: number; maxScore: number }> = {};
 
     completedSessions.forEach(session => {
@@ -56,7 +57,7 @@ export class AnalyticsEngine {
         const isAttempted = qContext.status === "ANSWERED" || qContext.status === "MARKED_AND_ANSWERED";
         
         // Answer key still locked (submitted offline): leave it out until it unlocks.
-        if (isAttempted && !hasAnswer(question.question_id, question)) return;
+        if (isAttempted && !hasAnswer(question.question_id, question)) { lockedAnswers++; return; }
 
         if (isAttempted) {
           totalQuestionsAttempted++;
@@ -109,6 +110,7 @@ export class AnalyticsEngine {
       lastActiveDate,
       totalQuestionsSolved: totalQuestionsAttempted,
       overallAccuracy,
+      lockedAnswers,
       totalTimeSpentMs,
       avgTimePerQuestionMs,
     };
