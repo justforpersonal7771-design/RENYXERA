@@ -63,7 +63,7 @@ export function IvBar() {
       <BareBack href="/" label="Home" />
       <nav role="tablist" aria-label="Interview Studio" className="nb-tabs no-scrollbar min-w-0 flex-1">
         {PLACES.map((r) => (
-          <Link key={r.id} href={r.href} role="tab" aria-selected={r.id === cur.id} aria-current={r.id === cur.id ? "page" : undefined} className="nb-tab"><r.icon className="h-4 w-4 shrink-0" aria-hidden /><span>{r.label}</span></Link>
+          <Link key={r.id} href={r.href} role="tab" aria-selected={r.id === cur.id} aria-current={r.id === cur.id ? "page" : undefined} aria-label={r.label} className="nb-tab"><r.icon className="h-4 w-4 shrink-0" aria-hidden /><span>{r.label}</span></Link>
         ))}
       </nav>
       {date && days != null && days >= 0 ? <Link href="/interview#date" className="bare-days" aria-label={`${days} days to your interview`}><b>{days}</b><span>days</span></Link> : <Link href="/interview#date" className="bare-days"><span>Set date</span></Link>}

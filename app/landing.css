@@ -199,7 +199,7 @@ a.ld-btn.on-ink { color: var(--rx-acc-ink) !important; }
 
 .sc-bits { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
 .sc-bits button { position: relative; aspect-ratio: 1 / 1.15; border: 2px solid var(--rx-ink); background: var(--rx-paper); color: var(--rx-ink); font-family: var(--font-mono), monospace; font-size: clamp(18px, 3vw, 28px); font-weight: 700; cursor: pointer; transition: transform .14s var(--ld-ease), background .15s, color .15s; }
-.sc-bits button i { position: absolute; bottom: 3px; left: 0; right: 0; font-style: normal; font-size: 9px; font-weight: 600; opacity: .55; }
+.sc-bits button i { position: absolute; bottom: 3px; left: 0; right: 0; font-style: normal; font-size: 9px; font-weight: 600; opacity: .75; }
 .sc-bits button.on { background: var(--rx-ink); color: #3fcf95; }
 .sc-bits button:active { transform: scale(.94); }
 @media (hover: hover) and (pointer: fine) { .sc-bits button:hover { transform: translateY(-3px); box-shadow: 0 3px 0 var(--rx-acc); } }
@@ -284,3 +284,8 @@ a.sc-go, .ld a.sc-go { display: inline-flex; align-items: center; color: var(--r
   .sc-bits button { aspect-ratio: 1 / 1.6; font-size: 18px; padding: 0 0 12px; }
   .sc-bits button i { font-size: 8px; }
 }
+
+/* Dark mode turns the ink tokens light, so the demo needs darker accents to stay readable. */
+html.dark .sc-bits button.on { color: #0b563c; }
+html.dark .sc-bits button.on i { opacity: 1; }
+html.dark .sc-read b.neg { color: #ff8095; }

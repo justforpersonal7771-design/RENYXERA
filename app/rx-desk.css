@@ -16,7 +16,7 @@ html:not([data-look]) {
   --surface-elevated: var(--rx-paper);
   --text-primary: var(--rx-ink);
   --text-secondary: color-mix(in srgb, var(--rx-ink) 82%, var(--rx-bg));
-  --text-muted: color-mix(in srgb, var(--rx-ink) 60%, var(--rx-bg));
+  --text-muted: color-mix(in srgb, var(--rx-ink) 63%, var(--rx-bg));
   --border: color-mix(in srgb, var(--rx-ink) 16%, var(--rx-bg));
   --border-subtle: color-mix(in srgb, var(--rx-ink) 8%, var(--rx-bg));
   --border-strong: color-mix(in srgb, var(--rx-ink) 45%, var(--rx-bg));
@@ -222,6 +222,8 @@ html:not([data-look]) :is(.folder-tab-stitch, .folder-kids)::before, html:not([d
 /* tool tiles and gradient heroes: flat paper with the tint as a top rule, no gradient or watermark wash */
 html:not([data-look]) .tool-pastel { background: var(--surface) !important; background-image: none !important; border: 1px solid var(--border) !important; border-top: 4px solid var(--tint-ink, var(--rx-ink)) !important; border-radius: 2px !important; box-shadow: none !important; }
 html:not([data-look]) main :is([class*="bg-gradient-to"], [class*="from-"][class*="to-"]):is(div, section, article, a):not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):not([class*="w-1"]):not([role="progressbar"]) { background-image: none !important; }
+/* A link styled as a gradient button loses its gradient above; give it a solid fill so its white text stays visible. */
+html:not([data-look]) main a[class*="bg-gradient-to-"][class*="text-white"] { background-color: #0f6b4a !important; }
 html:not([data-look]) main [class*="backdrop-blur"] { backdrop-filter: none !important; }
 /* inputs: square hairline fields */
 html:not([data-look]) main :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [class*="bg-transparent"], [class*="border-0"], [class*="border-none"]), select, textarea):not([class*="bg-transparent"]):not([class*="border-0"]) { border-radius: 2px !important; border: 1px solid color-mix(in srgb, var(--rx-ink) 45%, transparent) !important; background: var(--surface) !important; box-shadow: none !important; }
@@ -668,6 +670,7 @@ html:not([data-look]) .iv-studio .ed .ed-dark h2 { font-size: clamp(30px, 3.8vw,
 .ivp-chip span { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; }
 .ivp-chip[aria-current="page"] { background: var(--e-ink); color: var(--e-bg); }
 .ivp-chip[aria-current="page"] b { color: var(--e-bright); opacity: 1; }
+html.dark .ivp-chip[aria-current="page"] b { color: inherit; } /* the chip is light in dark mode, so the bright mint vanishes on it */
 .ivp-chip[data-done] b { color: var(--e-acc); opacity: 1; }
 .ivp-chip:hover:not([aria-current]) { background: color-mix(in srgb, var(--e-ink) 8%, transparent); }
 .ivp-parthead { padding: 28px 24px 22px; }
@@ -678,7 +681,7 @@ html:not([data-look]) .iv-studio .ed .ed-dark h2 { font-size: clamp(30px, 3.8vw,
 .ivp-sub > summary:hover { background: color-mix(in srgb, var(--e-ink) 6%, transparent); }
 .ivp-sub-n { font-size: 13px; font-weight: 800; color: var(--e-acc); }
 .ivp-sub-t { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
-.ivp-sub-m { display: block; margin-top: 2px; font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
+.ivp-sub-m { display: block; margin-top: 2px; font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
 .ivp-chev { transition: transform .3s var(--e-ease); flex: none; }
 .ivp-sub[open] .ivp-chev { transform: rotate(180deg); }
 .ivp-pager { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--e-ink); }
@@ -1189,3 +1192,6 @@ html:not([data-look])[data-in-exam] :is([class*="rounded-md"], [class*="rounded-
 }
 @media (pointer: coarse) { .act-btn { height: 40px; min-width: 40px; } }
 @media (prefers-reduced-motion: reduce) { .act-btn { transition: none; } }
+
+/* The hero is forest, but the card rules above force ink onto bold text inside it. */
+html:not([data-look]) .grad-brand .hero-meter.hero-meter.hero-meter.hero-meter p { color: #f0eee3 !important; }

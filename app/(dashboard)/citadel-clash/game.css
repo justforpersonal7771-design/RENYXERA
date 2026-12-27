@@ -366,3 +366,6 @@
 .cz-scene.is-still .cz-ripples ellipse, .cz-scene.is-still .cz-glow, .cz-scene.is-still .cz-flies circle { animation: none; }
 @media (prefers-reduced-motion: reduce) { .cz-ripples ellipse, .cz-glow, .cz-flies circle { animation: none; } }
 } /* end @layer components */
+
+/* Shared study-app cards set their own dark "muted" text; inside the game's dark board that text disappears. */
+.game-world :is(.card-pastel, .card-well, .card-glass, .page-shell, .folder-panel, .folder-wrap) { --text-muted: var(--g-muted); }

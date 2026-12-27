@@ -12,7 +12,8 @@
 @keyframes ed-up { from { transform: translateY(105%); } to { transform: none; } }
 .ed-sub { margin: 16px 0 0; max-width: 60ch; font-size: 16px; line-height: 1.55; opacity: .68; }
 .ed-eyebrow { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--e-ink); font-family: var(--font-mono), monospace; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
-.ed-eyebrow > span:last-child, .ed-eyebrow a { opacity: .6; }
+.ed-eyebrow > span:last-child, .ed-eyebrow a { opacity: .64; }
+.ed-eyebrow > span:last-child a { opacity: 1; } /* the span is already faded; fading the link again made it unreadable */
 .ed-eyebrow a:hover { opacity: 1; color: var(--e-acc); }
 /* hub: a dark block beside a stack of cells */
 .ed-hub { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); border-bottom: 1px solid var(--e-ink); }
@@ -117,7 +118,7 @@ html.dark .ed-dark .ed-btn { background: #3fcf95; color: #07120d; }
 /* toolbar (search, staged choices) */
 .ed-tools { display: grid; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--e-ink); }
 .ed-trow { display: flex; align-items: center; flex-wrap: wrap; gap: 0; }
-.ed-trow > .lb { width: 92px; flex: none; font: 500 11px var(--font-mono), monospace; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.ed-trow > .lb { width: 92px; flex: none; font: 500 11px var(--font-mono), monospace; letter-spacing: .1em; text-transform: uppercase; opacity: .64; }
 .ed-search { flex: 1; min-width: 240px; height: 52px; padding: 0 18px; border: 1px solid var(--e-ink); background: var(--rx-paper, transparent); color: inherit; font: 600 15px var(--font-sans), sans-serif; outline: none; transition: box-shadow .3s; }
 .ed-search:focus { box-shadow: inset 0 -4px 0 var(--e-acc); }
 .ed-count { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--e-ink); font: 500 12px var(--font-mono), monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
@@ -150,7 +151,7 @@ html.dark .ed-dark .ed-btn { background: #3fcf95; color: #07120d; }
 @media (max-width: 1023px) { .ed-ask { border-left: 0 !important; border-top: 1px solid var(--e-ink); } }
 /* tab bar (Review): square tabs, a green bar under the open one */
 .ed-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--e-ink); }
-.ed-tabs a { position: relative; display: inline-flex; align-items: center; gap: 10px; flex: none; padding: 20px 30px; border-right: 1px solid var(--e-ink); font: 800 13px var(--font-sans), sans-serif; letter-spacing: .1em; text-transform: uppercase; opacity: .6; transition: opacity .3s, background-color .3s; }
+.ed-tabs a { position: relative; display: inline-flex; align-items: center; gap: 10px; flex: none; padding: 20px 30px; border-right: 1px solid var(--e-ink); font: 800 13px var(--font-sans), sans-serif; letter-spacing: .1em; text-transform: uppercase; opacity: .64; transition: opacity .3s, background-color .3s; }
 .ed-tabs a b { font: 500 11px var(--font-mono), monospace; color: var(--e-acc); }
 .ed-tabs a:hover, .ed-tabs a.on { opacity: 1; background: var(--rx-paper, transparent); }
 .ed-tabs a.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 4px; background: var(--e-acc); }
@@ -161,3 +162,9 @@ html.dark .ed-dark .ed-btn { background: #3fcf95; color: #07120d; }
 .rs-score .ed-counts > div { min-width: 0; padding-inline: clamp(8px, 1vw, 16px); }
 .rs-score .ed-counts b { font-size: clamp(24px, 2.4vw, 38px); }
 @media (max-width: 480px) { .rs-score .ed-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 60% ink on paper is just under the 4.5:1 text contrast target. */
+.ed .ed-mono.opacity-60 { opacity: .64; }
+
+/* Forest on a faded tab is too weak to read; the count takes the tab text colour until the tab is active. */
+.ed-tabs a:not(.on):not(:hover) b { color: inherit; }

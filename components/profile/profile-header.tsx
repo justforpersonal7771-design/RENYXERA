@@ -111,15 +111,15 @@ export function ProfileHeader({
         </motion.div>
 
         {/* Profile completeness */}
-        <div className="hidden md:flex items-center gap-2.5 shrink-0" title="Fill in your details to personalise your plan">
+        <div className="hero-meter hidden md:flex items-center gap-2.5 shrink-0" title="Fill in your details to personalise your plan">
           <svg width="56" height="56" viewBox="0 0 56 56" className="-rotate-90" aria-hidden="true">
             <circle cx="28" cy="28" r={R} fill="none" stroke="rgba(240,238,227,.28)" strokeWidth="5" />
             <motion.circle cx="28" cy="28" r={R} fill="none" stroke="#4af5bf" strokeWidth="5" strokeLinecap="round" strokeDasharray={C}
               initial={{ strokeDashoffset: C }} animate={{ strokeDashoffset: C * (1 - completeness / 100) }} transition={{ duration: 1, ease: "easeOut" }} />
           </svg>
           <div className="leading-tight">
-            <p className="text-lg font-extrabold font-num">{completeness}%</p>
-            <p className="text-xs font-bold tracking-normal text-[var(--text-secondary)]">Profile complete</p>
+            <p className="text-lg font-extrabold font-num text-[#f0eee3]">{completeness}%</p>
+            <p className="text-xs font-bold tracking-normal text-[#f0eee3]">Profile complete</p>
           </div>
         </div>
 

@@ -340,7 +340,7 @@ export default function AnalyticsDashboardPage() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     onClick={() => setSubjectFilter(null)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0f6b4a]/10 text-[#0f6b4a] dark:text-[#4af5bf] text-[11px] font-semibold cursor-pointer hover:bg-[#0f6b4a]/20"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0f6b4a]/10 text-[#0b563c] dark:text-[#4af5bf] text-[11px] font-semibold cursor-pointer hover:bg-[#0f6b4a]/20"
                   >
                     {subjectFilter} <X className="w-3 h-3" />
                   </motion.button>

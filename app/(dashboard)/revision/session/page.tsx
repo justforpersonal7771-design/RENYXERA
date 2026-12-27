@@ -86,7 +86,7 @@ function Session() {
     const topics = [...new Set(missed.map((x) => x.item.topic).filter(Boolean) as string[])].slice(0, 4);
     const firstMissed = missed.find((x) => x.item.kind === "question");
     return (
-      <div className="w-full space-y-4 pb-8">
+      <div className="w-full space-y-4 px-3 pb-8 sm:px-6">
         <section className="card-pastel p-6 sm:p-8" data-tint="mint" aria-label="Session finished">
           <p className="text-sm font-bold text-[var(--text-secondary)]">Session finished</p>
           <h1 className="mt-1 font-display text-4xl font-extrabold text-[var(--text-primary)]">{recalled}% recalled</h1>
@@ -114,10 +114,10 @@ function Session() {
   const card = "rounded-3xl border border-[var(--border)] bg-[var(--surface)]";
   return (
     <MathJaxContext config={mathJax}>
-      <div className="w-full space-y-3 pb-8">
+      <div className="w-full space-y-3 px-3 pb-8 sm:px-6">
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/revision" className="btn-soft !h-10 !px-3 text-sm" aria-label="Leave the session"><ArrowLeft className="h-4 w-4" /> Revision</Link>
-          <div className="min-w-[8rem] flex-1"><div className="h-2 overflow-hidden rounded-full bg-[var(--surface-secondary)]" role="progressbar" aria-valuenow={idx} aria-valuemin={0} aria-valuemax={queue.length} aria-label="Session progress"><div className="h-full rounded-full bg-[var(--tint-rose-ink)] transition-[width] duration-300" style={{ width: `${pct}%` }} /></div></div>
+          <div className="min-w-[4rem] flex-1"><div className="h-2 overflow-hidden rounded-full bg-[var(--surface-secondary)]" role="progressbar" aria-valuenow={idx} aria-valuemin={0} aria-valuemax={queue.length} aria-label="Session progress"><div className="h-full rounded-full bg-[var(--tint-rose-ink)] transition-[width] duration-300" style={{ width: `${pct}%` }} /></div></div>
           <span className="font-num text-sm font-bold text-[var(--text-primary)]">{idx + 1} / {queue.length}</span>
           <span className="hidden text-xs text-[var(--text-secondary)] sm:inline">about {estimateMinutes(queue.length - idx)} min left</span>
           {q && <><ReportIssueButton questionId={q.question_id} compact /><ItemActions questionId={q.question_id} subject={q.subject} topic={q.topic} source="test" /></>}

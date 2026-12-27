@@ -144,7 +144,7 @@ export default function TodayPage() {
               <li key={i} className="border-b border-[color-mix(in_srgb,var(--e-ink)_22%,transparent)]">
                 <Link href={s.href} className="ivs-row flex items-center gap-4 px-1 py-4">
                   <span className="ivs-stamp" data-done={s.done}>{s.done ? <Check className="h-3.5 w-3.5" aria-label="Done" /> : i + 1}</span>
-                  <span className={`min-w-0 flex-1 text-[16px] ${s.done ? "line-through opacity-50" : "font-bold"}`}>{s.label}</span>
+                  <span className={`min-w-0 flex-1 text-[16px] ${s.done ? "line-through opacity-70" : "font-bold"}`}>{s.label}</span>
                   {s.meta && <span className="font-num shrink-0 text-xs opacity-60">{s.meta}</span>}
                   <ArrowRight className="h-4 w-4 shrink-0 opacity-60" aria-hidden />
                 </Link>

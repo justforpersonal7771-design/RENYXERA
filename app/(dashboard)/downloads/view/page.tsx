@@ -104,18 +104,20 @@ function Viewer() {
   const mark = `${user?.email ?? "RENYXERA"} · ${user?.id.slice(0, 8) ?? ""} · ${openedAt.current.toLocaleDateString()} · RENYXERA`;
   const bg = useMemo(() => watermarkUrl(mark, resolvedTheme === "dark"), [mark, resolvedTheme]);
 
-  if (!user || state === "loading" || (state === "ready" && !repoReady)) {
+  // A link with no pack id has nothing to load: say so instead of spinning for ever.
+  const view: LoadState = packId ? state : "missing";
+  if (!user || view === "loading" || (view === "ready" && !repoReady)) {
     return <div className="flex h-full items-center justify-center py-24"><Loader2 className="w-6 h-6 animate-spin text-[#0f6b4a]" /></div>;
   }
-  if (state !== "ready" || !pack) {
+  if (view !== "ready" || !pack) {
     const msg = {
       missing: ["This pack isn't on this device", "It may have been removed, or downloaded under another account."],
       locked: ["Connect once to unlock your downloads", "Your offline key couldn't be loaded on this device."],
       expired: ["Offline access expired", "For your security, connect to the internet once every 14 days to keep using downloads."],
-    }[state as "missing" | "locked" | "expired"];
+    }[view as "missing" | "locked" | "expired"];
     return (
       <div className="max-w-md mx-auto text-center py-24">
-        {state === "expired" ? <WifiOff className="w-10 h-10 mx-auto text-amber-500 mb-3" /> : <Lock className="w-10 h-10 mx-auto text-[#0f6b4a] mb-3" />}
+        {view === "expired" ? <WifiOff className="w-10 h-10 mx-auto text-amber-500 mb-3" /> : <Lock className="w-10 h-10 mx-auto text-[#0f6b4a] mb-3" />}
         <h1 className="text-lg font-bold text-[var(--text-primary)]">{msg[0]}</h1>
         <p className="text-sm text-[var(--text-secondary)] mt-1">{msg[1]}</p>
         <Link href="/downloads" className="inline-flex mt-5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] text-white text-sm font-semibold">Back to Downloads</Link>

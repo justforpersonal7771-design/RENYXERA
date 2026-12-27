@@ -330,6 +330,8 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 
 ---
 
+- 27 Dec: screen rating second pass (`docs/design/RATING-2026-12.md`) and the bugs it found (L-249 to L-252). Still to rate: admin, onboarding, AI answers, motion. Open from the rating: diagnostics page, receipt empty state, legal pages, Home spacing, About headline, phone clipping, Review headline.
+
 ## 13. Done 21 to 24 Dec
 
 - Speed: lazy pop-ups, charts split, layout shifts fixed, per-screen report with ratings.

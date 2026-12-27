@@ -122,7 +122,7 @@ export function RecentExams({ recentSessions }: RecentExamsProps) {
                     <button
                       onClick={() => handlePracticeAgain(session)}
                       disabled={!testConfig || relaunchingId === session.id}
-                      className="flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0f6b4a]/10 hover:bg-[#0f6b4a]/10 dark:bg-[#0f6b4a]/20 dark:hover:bg-[#0f6b4a]/30 text-[#0f6b4a] dark:text-[#4af5bf] border border-[#0f6b4a]/50 dark:border-[#0f6b4a]/40 text-xs font-bold tracking-normal rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center justify-center gap-1.5 px-4 py-2 bg-[#0f6b4a]/10 hover:bg-[#0f6b4a]/10 dark:bg-[#0f6b4a]/20 dark:hover:bg-[#0f6b4a]/30 text-[#0b563c] dark:text-[#4af5bf] border border-[#0f6b4a]/50 dark:border-[#0f6b4a]/40 text-xs font-bold tracking-normal rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {relaunchingId === session.id
                         ? <Loader2 className="w-3.5 h-3.5 animate-spin" />

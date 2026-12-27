@@ -381,7 +381,7 @@ export default function MistakesPage() {
                         <div className="flex justify-between items-center gap-2">
                           <span className="font-extrabold text-[var(--text-primary)] text-xs truncate">{m.subject}</span>
                           <span className={`text-[9px] px-1.5 py-0.5 rounded font-black shrink-0 ${repeatCount > 2
-                              ? "bg-red-500/15 text-red-500"
+                              ? "bg-red-500/15 text-red-700 dark:text-red-300"
                               : "bg-[var(--surface-secondary)] text-[var(--text-muted)]"
                             }`}>
                             {repeatCount} Err
