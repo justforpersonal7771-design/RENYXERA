@@ -90,7 +90,7 @@ Marks: 🔒 waits on a decision, ⏸ on hold by you, 🟡 costs money so waits f
 ## 2. Owner-only actions (you)
 
 ### Database
-- [ ] Run `supabase/migrations/0067_bank_corrections.sql` once (text fixes, plus 2021_AN_Q17 key C to A).
+- [x] Run `supabase/migrations/0067_bank_corrections.sql` once (text fixes, plus 2021_AN_Q17 key C to A).
 - [ ] Confirm whether `0054_season_awards.sql` and `0055_mentor_topups.sql` were run; they are still unticked in `OWNER-TASKS.md` (E11, E12). Run 0054 before 0055.
 - [x] Admin account granted (`ADMIN-GRANT.sql`, 26 Dec).
 - [x] Admin migrations `0075` to `0079` run (26 and 27 Dec).
@@ -344,3 +344,4 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 - Last checks: tsc clean, production build OK, `e2e-smoke.mjs` all passed.
 - 27 Dec (evening): Clash keeps its own look everywhere (L-272 to L-274). Live duel rebuilt in the pool-game shape (L-275). Still to check: a real duel between two accounts.
 - 27 Dec (night): two-account duel passed on the live site (build bcf62d98). Invite about 0.8 to 1.1 s, rounds start within about 0.5 to 1 s. Seen once and not repeated: the rematch host's versus screen 8 s after accept. Test account `duel_tester_b` added for future duel tests.
+- 27 Dec (late): second-visit timings recorded; AI Tutor jump fixed (L-278); 0067 bank corrections run by the owner and three rows read back. Open: Analytics second-visit shift 0.13; splash decision.

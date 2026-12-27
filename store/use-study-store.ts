@@ -7,6 +7,8 @@ interface StudyState {
   mistakes: MistakeEntry[];
   bookmarks: BookmarkEntry[];
   loading: boolean;
+  /** True once the first read from this device has finished, so a screen can tell "none" from "not read yet". */
+  loaded: boolean;
   loadStudyData: () => Promise<void>;
   
   // Bookmarks
@@ -25,12 +27,17 @@ export const useStudyStore = create<StudyState>((set, get) => ({
   mistakes: [],
   bookmarks: [],
   loading: false,
+  loaded: false,
 
   loadStudyData: async () => {
     set({ loading: true });
-    const mistakes = await IDBManager.getAllMistakes();
-    const bookmarks = await IDBManager.getAllBookmarks();
-    set({ mistakes, bookmarks, loading: false });
+    try {
+      const mistakes = await IDBManager.getAllMistakes();
+      const bookmarks = await IDBManager.getAllBookmarks();
+      set({ mistakes, bookmarks });
+    } finally {
+      set({ loading: false, loaded: true });
+    }
   },
 
   addBookmark: async (questionId, notes, subject, topic, selectedOptions, natValue, extraFields) => {

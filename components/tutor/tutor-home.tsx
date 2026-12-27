@@ -49,7 +49,7 @@ const HARD: Record<string, number> = { Easy: 1, Medium: 2, Hard: 3 };
 
 export function TutorHome() {
   const router = useRouter();
-  const { mistakes, bookmarks, loadStudyData } = useStudyStore();
+  const { mistakes, bookmarks, loadStudyData, loaded } = useStudyStore();
   const { isInitialized, totalQuestions } = useDataStore();
   const { dashboardMetrics, loadAnalytics } = useAnalyticsStore();
   const { tier, loading } = useEntitlements(); const locked = !loading && tier === "free";
@@ -69,6 +69,12 @@ export function TutorHome() {
   const all = useMemo(() => (isInitialized ? QuestionRepository.getAllQuestions() : []), [isInitialized, totalQuestions]);
 
   const miss = useMemo(() => new Map(mistakes.filter((m) => !m.mastered).map((m) => [m.questionId, m.occurrences ?? 1])), [mistakes]);
+  // The board is ordered by the mistakes known when it was drawn (or when a filter last changed). Mistakes that arrive later, from the cloud pull on a new
+  // device, update the labels but never move the rows under the reader's finger.
+  const orderKey = [loaded, src, subject, topic, diff, type, marks, year, dq, sort].join("|");
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- a snapshot, re-read only when the key above changes
+  const rank = useMemo(() => new Map(useStudyStore.getState().mistakes.filter((m) => !m.mastered).map((m) => [m.questionId, m.occurrences ?? 1])), [orderKey]);
+  const ready = isInitialized && loaded;
   const marked = useMemo(() => new Set(bookmarks.map((b) => b.questionId)), [bookmarks]);
   const noted = useMemo(() => { const s = new Set<string>(); notes.forEach((n) => { if (n.refId && n.source !== "study") s.add(n.refId); }); mistakes.forEach((m) => { if (m.notes?.trim()) s.add(m.questionId); }); bookmarks.forEach((b) => { if (b.notes?.trim()) s.add(b.questionId); }); return s; }, [notes, mistakes, bookmarks]);
   const taught = useMemo(() => new Set((rows ?? []).map((r) => r.questionId)), [rows]);
@@ -87,16 +93,16 @@ export function TutorHome() {
   }, [bySrc, dq, subject, topic, diff, type, marks, year]);
   const sorted = useMemo(() => {
     const by: Record<typeof sort, (a: RenderableQuestion, b: RenderableQuestion) => number> = {
-      missed: (a, b) => (miss.get(b.question_id) ?? 0) - (miss.get(a.question_id) ?? 0), new: (a, b) => String(b.year).localeCompare(String(a.year)), hard: (a, b) => (HARD[norm(String(b.difficulty))] ?? 0) - (HARD[norm(String(a.difficulty))] ?? 0),
+      missed: (a, b) => (rank.get(b.question_id) ?? 0) - (rank.get(a.question_id) ?? 0), new: (a, b) => String(b.year).localeCompare(String(a.year)), hard: (a, b) => (HARD[norm(String(b.difficulty))] ?? 0) - (HARD[norm(String(a.difficulty))] ?? 0),
       weak: (a, b) => (acc.get(a.topic) ?? 2) - (acc.get(b.topic) ?? 2), no: (a, b) => a.question_no - b.question_no };
     return [...filtered].sort(by[sort]);
-  }, [filtered, sort, miss, acc]);
+  }, [filtered, sort, rank, acc]);
   const tiles = useMemo(() => {
-    const m = new Map<string, { subject: string; topic: string; n: number; wrong: number }>();
-    filtered.forEach((x) => { const k = `${x.subject}|${x.topic}`; const e = m.get(k) ?? { subject: x.subject, topic: x.topic, n: 0, wrong: 0 }; e.n += 1; if (miss.has(x.question_id)) e.wrong += 1; m.set(k, e); });
+    const m = new Map<string, { subject: string; topic: string; n: number; wrong: number; first: number }>();
+    filtered.forEach((x) => { const k = `${x.subject}|${x.topic}`; const e = m.get(k) ?? { subject: x.subject, topic: x.topic, n: 0, wrong: 0, first: 0 }; e.n += 1; if (miss.has(x.question_id)) e.wrong += 1; if (rank.has(x.question_id)) e.first += 1; m.set(k, e); });
     // order never depends on the analytics that load later (acc only tints), so tiles do not jump when they arrive
-    return [...m.values()].sort((a, b) => b.wrong - a.wrong || b.n - a.n || a.topic.localeCompare(b.topic));
-  }, [filtered, miss]);
+    return [...m.values()].sort((a, b) => b.first - a.first || b.n - a.n || a.topic.localeCompare(b.topic));
+  }, [filtered, miss, rank]);
   const grouped = useMemo(() => {
     if (group === "none") return [{ h: "", items: sorted }];
     const m = new Map<string, RenderableQuestion[]>(); sorted.forEach((x) => { const k = group === "subject" ? x.subject : group === "topic" ? x.topic : group === "year" ? String(x.year) : group === "difficulty" ? norm(String(x.difficulty)) : `${x.marks} ${x.marks === 1 ? "mark" : "marks"}`; (m.get(k) ?? m.set(k, []).get(k)!).push(x); });
@@ -201,11 +207,11 @@ export function TutorHome() {
               <div className="rx-fade-x max-lg:overflow-x-auto max-lg:[&>*]:flex-nowrap max-lg:[&_button]:whitespace-nowrap">{reasons}</div>
               <div className={`${filters ? "block" : "hidden"} lg:block`}>{filterFields}</div>
               {view === "list" && <div className={`${filters ? "flex" : "max-lg:hidden lg:flex"} flex-wrap items-center gap-2 text-xs`}><DeskSelect label="Group by" prefix="Group: " value={group} options={GROUPS.map((g) => ({ id: g.id, label: g.label }))} onChange={(v) => setGroup(v as typeof group)} className="w-48" /><DeskSelect label="Sort by" prefix="Sort: " value={sort} options={SORTS.map((s) => ({ id: s.id, label: s.label }))} onChange={(v) => setSort(v as typeof sort)} className="w-52" /></div>}
-              <p className="text-xs text-[var(--text-secondary)]" aria-live="polite">{!isInitialized ? "Loading the question bank…" : `${filtered.length} ${filtered.length === 1 ? "question" : "questions"}${active ? " match" : ""}`}</p>
+              <p className="text-xs text-[var(--text-secondary)]" aria-live="polite">{!ready ? "Loading the question bank…" : `${filtered.length} ${filtered.length === 1 ? "question" : "questions"}${active ? " match" : ""}`}</p>
             </div>
 
             <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
-              {filtered.length === 0 ? <p className="p-6 text-center text-sm text-[var(--text-secondary)]">{isInitialized ? (src === "wrong" && !active ? "No mistakes yet. Take a short test and the questions you miss show up here." : "No question matches. Clear a filter or try another word.") : "Loading…"}</p>
+              {!ready || filtered.length === 0 ? <p className="p-6 text-center text-sm text-[var(--text-secondary)]">{ready ? (src === "wrong" && !active ? "No mistakes yet. Take a short test and the questions you miss show up here." : "No question matches. Clear a filter or try another word.") : "Loading…"}</p>
                 : view === "topics" ? (
                   <ul className="grid gap-2 p-3 sm:grid-cols-2 2xl:grid-cols-3" aria-label="Topics">
                     {tiles.slice(0, 60).map((t) => { const a = acc.get(t.topic); const tint = a == null ? "sky" : a < 0.5 ? "rose" : a < 0.75 ? "butter" : "mint"; return (

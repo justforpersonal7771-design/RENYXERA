@@ -40,7 +40,7 @@ Rule: a chapter is Done only when every gate G1 to G11 in that file is ticked, w
 - [~] **(me)** Data Structures chapters D0 to D16: D0 to D5, D7 to D10, D13, D15 and D16 written and verified (29 Nov): 13 chapters; D6, D11, D12, D14 are not in the book spec. Central tracker for every subject: [docs/study-materials/TRACK.md](docs/study-materials/TRACK.md)
 - [x] **(me)** Gemini and ChatGPT reviews merged and verified (28 Nov): Databases, COA, Discrete Maths, Compiler Design, Digital Logic, Linear Algebra, Probability. Confirmed bank defects: 2021_FN_Q27 (`-> p` should be `-> q`), 2025_AN_Q40 (`bac` should be `bAc`), 2026_AN_Q41 (α should be a), 2026_FN_Q21, 2025_AN_Q43, 2022_FN_Q45 (U33), 2022_FN_Q51 (5·2^n), 2021_AN_Q17 key letter; reviewer errors found (ChatGPT COA 2023_FN_Q64; Gemini difficulty tallies in COA, Discrete, Probability). Reviews going forward: Gemini only
 - [x] **(me)** Bank entries corrected in the two JSON files (29 Nov); figures checked against the app's pictures for 5 of 7 subjects (all seven subjects done 29 Nov; run migration 0068)
-- [ ] **(you)** Run `supabase/migrations/0067_bank_corrections.sql` once in the Supabase SQL editor (text fixes plus the 2021_AN_Q17 key C to A)
+- [x] **(you)** Run `supabase/migrations/0067_bank_corrections.sql` once in the Supabase SQL editor (text fixes plus the 2021_AN_Q17 key C to A)
 - [x] **(me)** Programming in C split into 4 parts (Section 1 of P&DS), Data Structures is Section 2; rail number badges fixed for D-chapters; far rail jumps no longer smooth-scroll
 - [ ] **(you)** Check the live Chapter 10 on your phone (text pages), then say go for the next chapter
 
@@ -844,6 +844,12 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Citadel Clash: all battle setup and play inside the game (L-253)
 - [x] Diagnostics page hidden, receipt empty state, legal pages (L-254 to L-256)
 - [ ] **Phase C, performance** (baseline written 21 Dec, docs/design/PERF-2026-12.md; AI Desk layout shift fixed, Analytics shift and Home LCP open): per screen, first load, route change, list scroll, bundle size, images; targets from the rating doc; fix worst first.
+- [x] Phase C: second-visit timings on a slow phone (docs/design/PERF-2026-12.md)
+- [x] Phase C: AI Tutor tiles no longer jump when mistakes arrive from the cloud (L-278)
+- [ ] (me) Analytics: top panel drops on a second visit (layout shift 0.13)
+- [ ] (me) Mistakes (0.09) and Study first visit (0.10): smaller jumps from late data
+- [ ] (me) AI Tutor: tiles show "not tried" beside "6 missed" on the test account; check whether that is test data or a bug
+- [ ] (owner) Splash: shorten to about 2 s and show once per device? (yes or no)
 - [ ] **Phase D, sign-off**: exam edge cases (timer expiry, network drop, second tab), full smoke, owner walkthrough, tag a stable release.
 - [ ] **Phase E, content**: GATE 2027 paper-wise dates (needs the official schedule from you), em-dash copy rewrite (about 120 user-facing hits), wordmark pick then OG images, promo poster, footer word and splash; videos; study materials; anything left.
 - [x] Owner answers 21 Dec: official GATE 2027 schedule given (code already matches, see L-147); keep "Continue as guest instead" on login; keep the current wordmark (no change to OG, promo, footer, splash); unslop scope is THIS app only (every component); Study scroll problem was on MOBILE; will supply sourced company questions; will run a JD mock on an account with AI tries.
