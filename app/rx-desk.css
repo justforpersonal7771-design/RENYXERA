@@ -220,7 +220,7 @@ html:not([data-look]) .folder-tab { border-radius: 0 !important; box-shadow: non
 html:not([data-look]) :is(.folder-wrap, .folder-scroll) { border-radius: 2px !important; box-shadow: none !important; }
 html:not([data-look]) :is(.folder-tab-stitch, .folder-kids)::before, html:not([data-look]) :is(.folder-tab-stitch, .folder-kids)::after { border-style: solid !important; }
 /* tool tiles and gradient heroes: flat paper with the tint as a top rule, no gradient or watermark wash */
-html:not([data-look]) .tool-pastel { background: var(--surface) !important; background-image: none !important; border: 1px solid var(--border) !important; border-top: 4px solid var(--tint-ink, var(--rx-ink)) !important; border-radius: 2px !important; box-shadow: none !important; }
+html:not([data-look]) .tool-pastel { background: transparent !important; border: 0 !important; box-shadow: none !important; }
 html:not([data-look]) main :is([class*="bg-gradient-to"], [class*="from-"][class*="to-"]):is(div, section, article, a):not([class*="h-1"]):not([class*="h-2"]):not([class*="h-3"]):not([class*="w-1"]):not([role="progressbar"]) { background-image: none !important; }
 /* A link styled as a gradient button loses its gradient above; give it a solid fill so its white text stays visible. */
 html:not([data-look]) main a[class*="bg-gradient-to-"][class*="text-white"] { background-color: #0f6b4a !important; }

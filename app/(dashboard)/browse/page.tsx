@@ -64,7 +64,7 @@ export default function BrowseTopicsPage() {
       {!isInitialized ? <div className="skeleton-shimmer h-64 rounded-3xl" /> : shown.length === 0 ? <p className="text-sm text-[var(--text-secondary)]">No topic matches “{q}”.</p> : (
         <>
           <p className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">{count} topic{count === 1 ? "" : "s"}
-            {inFocus && <span className="rounded-full bg-amber-500/10 px-2.5 py-1 font-semibold text-amber-800 dark:text-amber-200">Focus Target {targetPercent}%: ★ priority topics · dimmed ones are outside it</span>}</p>
+            {inFocus && <span className="bg-amber-500/10 px-2.5 py-1 font-semibold text-amber-800 dark:text-amber-200">Focus Target {targetPercent}%: ★ priority topics · dimmed ones are outside it</span>}</p>
           {/* Bento of pastel subject cards: share of the paper, then topics as tappable chips sized by question count. */}
           <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {shown.map((s, i) => {
@@ -80,16 +80,16 @@ export default function BrowseTopicsPage() {
                     </div>
                     <Link href={`/setup?subject=${encodeURIComponent(s.subject)}`} className="pill-soft shrink-0 !h-8 !px-3 !text-xs">Subject test</Link>
                   </div>
-                  <div className="mt-3 h-1.5 rounded-full bg-[color-mix(in_srgb,var(--tint-ink)_14%,transparent)]"><div className="h-full rounded-full bg-[var(--tint-ink)]" style={{ width: `${Math.max(4, share * 3)}%` }} /></div>
+                  <div className="mt-3 h-1.5 bg-[color-mix(in_srgb,var(--tint-ink)_14%,transparent)]"><div className="h-full bg-[var(--tint-ink)]" style={{ width: `${Math.max(4, share * 3)}%` }} /></div>
                   <p className="mt-1.5 text-[11px] font-semibold text-[var(--text-muted)]">{s.total} questions · {s.topics.length} topics{s.other.length ? ` · ${s.other.reduce((a, [, n]) => a + n, 0)} from other branches' papers (${s.other.map(([c]) => c).join(", ")})` : ""}</p>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {s.topics.map(([topic, n]) => (
                       <li key={topic} className="max-w-full">
                         <Link href={`/setup?subject=${encodeURIComponent(s.subject)}&topic=${encodeURIComponent(topic)}`} title={`${n} questions: practise this topic${inFocus && !inFocus.has(topic) ? " (outside your Focus Target)" : ""}`}
-                          className="card-inset group relative inline-flex max-w-full items-center gap-2 overflow-hidden !rounded-full py-1.5 pl-3 pr-1.5 text-[12.5px] font-medium text-[var(--text-primary)] transition hover:-translate-y-px">
+                          className="card-inset group relative inline-flex max-w-full items-center gap-2 overflow-hidden !rounded-none py-1.5 pl-3 pr-1.5 text-[12.5px] font-medium text-[var(--text-primary)] transition hover:-translate-y-px">
                           <span aria-hidden className="absolute inset-y-0 left-0 bg-[color-mix(in_srgb,var(--tint-ink)_12%,transparent)]" style={{ width: `${(n / max) * 100}%` }} />
                           <span className={`relative min-w-0 truncate ${inFocus && !inFocus.has(topic) ? "opacity-50" : ""}`}>{inFocus?.has(topic) ? "★ " : ""}{topic}</span>
-                          <span className="relative shrink-0 rounded-full bg-[var(--tint-ink)] px-1.5 font-num text-[10px] font-bold text-[var(--surface)]">{n}</span>
+                          <span className="relative shrink-0 bg-[var(--tint-ink)] px-1.5 font-num text-[10px] font-bold text-[var(--surface)]">{n}</span>
                         </Link>
                       </li>
                     ))}
