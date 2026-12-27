@@ -170,7 +170,7 @@ export default function MocksPage() {
 
   return (
     <div className="w-full space-y-5 pb-10">
-      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4 max-lg:pt-3">
         <div>
           <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)]">(02) All-India Mock</p>
           <h1 className="font-display text-3xl font-extrabold text-[var(--text-primary)] sm:text-4xl">Mocks</h1>

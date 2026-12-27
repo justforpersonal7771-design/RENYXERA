@@ -606,7 +606,7 @@ export default function ProfilePage() {
       <div className="flex-1 min-h-0 flex flex-col lg:flex-row gap-4">
         <motion.nav aria-label="Profile sections" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, delay: 0.05 }}
           className="shrink-0 lg:w-60 card-glass rounded-3xl p-2 lg:self-start">
-          <div ref={navRow} className="no-scrollbar flex gap-1 overflow-x-auto lg:max-h-[calc(100dvh-14rem)] lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:pr-1">
+          <div ref={navRow} className="rx-fade-x no-scrollbar flex gap-1 overflow-x-auto lg:max-h-[calc(100dvh-14rem)] lg:flex-col lg:overflow-y-auto lg:overflow-x-hidden lg:pr-1">
             {SECTIONS.filter((s) => !("hidden" in s && s.hidden)).map((sct, i) => {
               const active = sct.id === tab;
               return (

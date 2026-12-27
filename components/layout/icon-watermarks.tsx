@@ -12,8 +12,16 @@ const CARD = ".card-pastel[data-tint]:not([data-wm-icon]), .card-well[data-tint]
 /** React puts a `__reactFiber$...` key on every node it has hydrated. Adding a child to a card that React has not hydrated yet breaks hydration (error 418), so wait. */
 const hydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber"));
 
+/** React can claim a card before its children (a lazy child can take a while), so a card is only touched once it and its children have stayed hydrated for a moment. */
+const seen = new WeakMap<Element, number>();
+const settled = (el: Element) => {
+  if (!hydrated(el) || ![...el.children].every(hydrated)) return false;
+  const first = seen.get(el) ?? (seen.set(el, performance.now()), performance.now());
+  return performance.now() - first >= 1000;
+};
+
 function mark(card: Element) {
-  if (!hydrated(card)) return;
+  if (!settled(card)) return;
   card.setAttribute("data-wm-icon", "1");
   if (card.querySelector(".tile-mark")) return;
   const src = card.querySelector<SVGElement>("svg.lucide, svg[class*='lucide-']");

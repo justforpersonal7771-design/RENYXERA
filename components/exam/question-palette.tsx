@@ -87,15 +87,15 @@ export function QuestionPalette() {
         {currentQData ? (
           <div className="space-y-3">
             <div>
-              <span className="text-xs font-black tracking-normal text-[var(--text-muted)] block mb-0.5">Current section</span>
+              <span className="text-xs font-black tracking-normal text-[var(--text-secondary)] block mb-0.5">Current section</span>
               <SmartTruncate className="text-xs font-bold text-[var(--text-primary)]" text={currentQData.section || "N/A"} />
             </div>
             <div className="max-sm:hidden">
-              <span className="text-xs font-black tracking-normal text-[var(--text-muted)] block mb-0.5">Current subject</span>
+              <span className="text-xs font-black tracking-normal text-[var(--text-secondary)] block mb-0.5">Current subject</span>
               <SmartTruncate className="text-xs font-bold text-[var(--text-primary)]" text={currentQData.subject || "N/A"} />
             </div>
             <div className="max-sm:hidden">
-              <span className="text-xs font-black tracking-normal text-[var(--text-muted)] block mb-0.5">Current topic</span>
+              <span className="text-xs font-black tracking-normal text-[var(--text-secondary)] block mb-0.5">Current topic</span>
               <SmartTruncate className="text-xs font-bold text-[var(--text-primary)]" text={currentQData.topic || "N/A"} />
             </div>
           </div>

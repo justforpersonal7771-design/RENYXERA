@@ -68,7 +68,7 @@ export function TodayView({ solved, accuracy, streak, studyMs, pendingMistakes, 
         </div>
         <div className="flex min-h-[34px] flex-wrap gap-2">
           {days !== null && <span className="today-chip today-count"><CalendarClock className="h-3.5 w-3.5" aria-hidden /><span className="font-num today-count__n">{days}</span> days to GATE {year}</span>}
-          {streak > 0 && <span className="today-chip"><Flame className="h-3.5 w-3.5" aria-hidden /><span className="font-num">{streak}</span>-day streak</span>}
+          {streak > 0 && <span className="today-chip"><Flame className="h-3.5 w-3.5" aria-hidden /><span><span className="font-num">{streak}</span>-day streak</span></span>}
         </div>
       </header>
 

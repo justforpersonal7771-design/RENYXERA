@@ -113,7 +113,7 @@ html.dark .ed-dark .ed-btn { background: #3fcf95; color: #07120d; }
 @media (max-width: 1023px) { .rs-grid { grid-template-columns: 1fr; } .rs-score { min-height: 0; } .rs-mid, .rs-pal { border-left: 0; border-top: 1px solid var(--e-ink); padding: 20px 4px; } }
 /* ruled row: a list item that fills with ink on hover (study path, review lists, mentor history) */
 .ed-row { display: flex; align-items: center; gap: 18px; padding: 16px 10px; border-bottom: 1px solid color-mix(in srgb, var(--e-ink) 22%, transparent); color: inherit; transition: padding .4s var(--e-ease), background-color .3s, color .3s; text-align: left; width: 100%; background: transparent; cursor: pointer; }
-.ed-row-n { flex: none; width: 34px; font-weight: 800; opacity: .55; font-size: 13px; }
+.ed-row-n { flex: none; width: 34px; font-weight: 800; opacity: .72; font-size: 13px; }
 @media (hover: hover) and (pointer: fine) { .ed-row:hover { background: var(--e-ink); color: var(--e-bright); padding-left: 22px; } .ed-row:hover .ed-row-n { opacity: 1; } html.dark .ed-row:hover { background: var(--e-acc); color: #07120d; } }
 /* toolbar (search, staged choices) */
 .ed-tools { display: grid; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--e-ink); }
@@ -168,3 +168,11 @@ html.dark .ed-dark .ed-btn { background: #3fcf95; color: #07120d; }
 
 /* Forest on a faded tab is too weak to read; the count takes the tab text colour until the tab is active. */
 .ed-tabs a:not(.on):not(:hover) b { color: inherit; }
+
+/* Phones: number boxes form an even grid (three in a row, four as two by two). */
+@media (max-width: 520px) {
+  .ed-counts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .ed-counts > div { min-width: 0; padding: 12px 10px; }
+  .ed-counts b { font-size: 30px; }
+  .ed-counts:has(> div:nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

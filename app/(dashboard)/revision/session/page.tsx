@@ -114,7 +114,7 @@ function Session() {
   const card = "rounded-3xl border border-[var(--border)] bg-[var(--surface)]";
   return (
     <MathJaxContext config={mathJax}>
-      <div className="w-full space-y-3 px-3 pb-8 sm:px-6">
+      <div className="w-full space-y-3 px-3 pb-8 pt-3 sm:px-6">
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/revision" className="btn-soft !h-10 !px-3 text-sm" aria-label="Leave the session"><ArrowLeft className="h-4 w-4" /> Revision</Link>
           <div className="min-w-[4rem] flex-1"><div className="h-2 overflow-hidden rounded-full bg-[var(--surface-secondary)]" role="progressbar" aria-valuenow={idx} aria-valuemin={0} aria-valuemax={queue.length} aria-label="Session progress"><div className="h-full rounded-full bg-[var(--tint-rose-ink)] transition-[width] duration-300" style={{ width: `${pct}%` }} /></div></div>

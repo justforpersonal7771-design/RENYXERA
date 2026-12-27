@@ -13,7 +13,7 @@
 /* hero */
 .ld-hero { height: calc(var(--H) - 56px - var(--O, 0px)); padding: 12px var(--px) 22px; display: grid; grid-template-rows: 1fr auto; position: relative; overflow: hidden; }
 .ld-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--rx-ink); opacity: 0.62; }
-.ld-h1 { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: min(11.4vw, calc(var(--H) * 0.158)); line-height: 0.88; letter-spacing: -0.045em; align-self: center; margin: 0; will-change: transform; }
+.ld-h1 { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: min(11.4vw, calc(var(--H) * 0.19)); line-height: 0.88; letter-spacing: -0.045em; align-self: center; margin: 0; will-change: transform; }
 .ld-h1 .ln { display: block; overflow: hidden; padding-bottom: 0.06em; }
 .ld-h1 .ln > span { display: block; transform: translateY(105%); animation: ld-up 1.1s var(--ld-ease) forwards; }
 .ld-h1 .ln:nth-child(2) > span { animation-delay: 0.12s; }
@@ -291,4 +291,4 @@ html.dark .sc-bits button.on i { opacity: 1; }
 html.dark .sc-read b.neg { color: #ff8095; }
 
 /* Phones: a shorter poster, so no blank band around the headline and the next section peeks in. */
-@media (max-width: 600px) and (orientation: portrait) { .ld-hero { height: auto; min-height: calc((var(--H) - 56px - var(--O, 0px)) * 0.82); } }
+@media (max-width: 600px) and (orientation: portrait) { .ld-hero { height: auto; min-height: calc((var(--H) - 56px - var(--O, 0px)) * 0.74); } }

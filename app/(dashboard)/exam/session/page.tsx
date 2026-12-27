@@ -415,7 +415,7 @@ export default function ExamSessionPage() {
                  </button>
                  {currentQuestion && (
                     <span className="text-[var(--text-primary)] bg-[var(--surface-secondary)] px-1.5 sm:px-2 py-1 rounded-md border border-[var(--border)] font-num text-[12px] sm:text-[13px] font-bold shrink-0 whitespace-nowrap">
-                      {currentQuestionIndex + 1}<span className="text-[var(--text-muted)]">/{totalQuestions}</span>
+                      {currentQuestionIndex + 1}<span className="text-[var(--text-secondary)]">/{totalQuestions}</span>
                     </span>
                  )}
                  {currentQuestion && (

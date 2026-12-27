@@ -652,7 +652,7 @@ export default function ExamSetupPage() {
           className="shrink-0 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-[var(--border)] pb-2.5"
         >
           <div className="flex flex-wrap items-center gap-3 max-sm:w-full">
-            <div className="p-2.5 bg-[#0f6b4a]/10 dark:bg-[#0f6b4a]/40 text-[#0f6b4a] dark:text-[#4af5bf] rounded-xl">
+            <div className="p-2.5 bg-[#0f6b4a]/10 dark:bg-[#0f6b4a]/40 text-[#0f6b4a] dark:text-[#4af5bf] rounded-xl max-sm:hidden">
                <Settings className="w-5 h-5" />
             </div>
             <div>

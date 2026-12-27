@@ -40,7 +40,7 @@ export default function HistoryPage() {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+      <header className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border)] pb-4 max-lg:pt-3">
         <div>
           <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)]">(03) Your record</p>
           <h1 className="font-display text-3xl font-extrabold text-[var(--text-primary)]">History</h1>

@@ -30,12 +30,13 @@ export function BranchHub({ kicker, title, lead, hrefFor }: { kicker: string; ti
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {live.map((b) => (
           <li key={b.code}>
-            <Link href={hrefFor(b.code)} className={`group flex h-full items-center justify-between gap-3 rounded-2xl border p-4 transition hover:-translate-y-0.5 ${b.code === mine ? "border-[#0f6b4a]/50 bg-[#0f6b4a]/5" : "border-[var(--border)] bg-[var(--surface)]"}`}>
-              <span className="min-w-0">
+            <Link href={hrefFor(b.code)} className={`group flex h-full items-center justify-between gap-3 border p-4 transition lg:min-h-[180px] lg:flex-col lg:items-stretch lg:p-6 hover:-translate-y-0.5 ${b.code === mine ? "border-[#0f6b4a]/50 bg-[#0f6b4a]/5" : "border-[var(--border)] bg-[var(--surface)]"}`}>
+              <span aria-hidden className="hidden font-display text-6xl font-extrabold leading-none tracking-[-0.04em] text-[var(--text-primary)] lg:block">{b.paper}</span>
+              <span className="min-w-0 lg:mt-auto">
                 <span className="block text-xs font-black tracking-normal text-[var(--text-muted)]">GATE {b.paper}{b.code === mine ? " · your branch" : ""}</span>
                 <span className="block font-extrabold text-[var(--text-primary)]">{b.name}</span>
               </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-[#0f6b4a] transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 shrink-0 lg:self-end text-[#0f6b4a] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </li>
         ))}

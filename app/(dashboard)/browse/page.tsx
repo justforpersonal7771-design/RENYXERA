@@ -11,6 +11,7 @@ import { useDataStore } from "@/store/use-data-store";
 import { QuestionRepository } from "@/lib/repository/question-repository";
 import { useGoalSliderStore, GOAL_SLIDER_DEFAULT_PERCENT } from "@/store/use-goal-slider-store";
 import { computeGoalSliderResult, filterOfficialQuestions } from "@/lib/analytics/goal-slider-engine";
+import { EdHead } from "@/components/ui/editorial";
 
 /** Topic browser: every subject and topic in your paper with how many questions there are, searchable. Tap a topic to practise it. */
 const TINTS = ["peri", "mint", "peach", "lilac", "sky", "rose", "butter"] as const;
@@ -53,8 +54,7 @@ export default function BrowseTopicsPage() {
   return (
     <div className="w-full min-w-0 space-y-6 overflow-x-hidden">
       <header>
-        <h1 className="text-xl font-black tracking-tight text-[var(--text-primary)]">Browse topics</h1>
-        <p className="text-xs font-semibold text-[var(--text-secondary)]">Every subject and topic in your paper, with the number of questions. Tap a topic to practise it.</p>
+        <EdHead compact meta={["Browse topics", "Tap a topic to practise it"]} line1="Pick a topic." line2={<em>Practise it.</em>} />
         <div className="mt-3"><OtherBranchToggle /></div>
       </header>
       <label className="relative block max-w-xl">
