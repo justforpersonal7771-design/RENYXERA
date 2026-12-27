@@ -950,5 +950,6 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Third rating pass written
 - [x] Citadel Clash keeps its own style (L-272 to L-274)
 - [x] Live duel rebuilt: pick a table, tap Play, friend taps Accept, both start together (L-275)
-- [ ] Owner: play one real duel between two accounts, then rate table and match
+- [x] Real two-account duel on the live site: invite, accept, synced start, progress, messages, result, rematch, Not now (L-276, L-277)
+- [ ] Owner: try a duel on two real devices and judge how it feels
 - [ ] Owner: judge motion by hand

@@ -343,3 +343,4 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 - Reels: 18 rendered, real logo on a paper tile, scripts beside each, one folder.
 - Last checks: tsc clean, production build OK, `e2e-smoke.mjs` all passed.
 - 27 Dec (evening): Clash keeps its own look everywhere (L-272 to L-274). Live duel rebuilt in the pool-game shape (L-275). Still to check: a real duel between two accounts.
+- 27 Dec (night): two-account duel passed on the live site (build bcf62d98). Invite about 0.8 to 1.1 s, rounds start within about 0.5 to 1 s. Seen once and not repeated: the rematch host's versus screen 8 s after accept. Test account `duel_tester_b` added for future duel tests.
