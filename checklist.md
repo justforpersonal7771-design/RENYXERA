@@ -830,7 +830,7 @@ Order is fixed. Do not start a phase before the one above it is signed off.
   - [ ] A5 Planner: day empty state + phone numbers done (L-140); To-do panel and Focus target dark mode still to do
   - [x] A6 Test Centre: Mocks, History looked fine, no edits (L-141); exam hall and results via smoke
   - [x] A7 Tools dark-mode brown pill fixed (L-141)
-- [ ] **Phase B, rate everything** (first pass written 18 Dec, see RATING-2026-12.md; unseen screens still to rate): score every screen and shared component 1 to 5 on layout, type, colour, motion, states (empty, loading, error), light and dark, desktop and phone. Output `docs/design/RATING-2026-12.md`; anything under 4 gets a fix list.
+- [ ] **Phase B, rate everything** (first pass written 18 Dec, see RATING-2026-12.md; unseen screens still to rate): score every screen and shared component 1 to 5 on layout, type, colour, motion, states (empty, loading, error), light and dark, desktop and phone. Output `docs/design/RATING-2026-12.md`; anything under 4 gets a fix list. 27 Dec: full capture of about 85 screens in 4 views running; admin and exam hall to follow.
 - [ ] **Phase C, performance** (baseline written 21 Dec, docs/design/PERF-2026-12.md; AI Desk layout shift fixed, Analytics shift and Home LCP open): per screen, first load, route change, list scroll, bundle size, images; targets from the rating doc; fix worst first.
 - [ ] **Phase D, sign-off**: exam edge cases (timer expiry, network drop, second tab), full smoke, owner walkthrough, tag a stable release.
 - [ ] **Phase E, content**: GATE 2027 paper-wise dates (needs the official schedule from you), em-dash copy rewrite (about 120 user-facing hits), wordmark pick then OG images, promo poster, footer word and splash; videos; study materials; anything left.
@@ -890,9 +890,10 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Review grid: correct cells green, info card redesigned
 - [x] Study report button, Mentor logo everywhere, square study dock
 - [x] Admin rebuild plan written
-- [ ] Owner: approve the admin plan (R31) and answer its 8 questions
+- [x] Owner: approve the admin plan (R31) and answer its 8 questions (answered 26 Dec; phases 1 to 8 built)
 - [ ] Owner: try the snap with a real mouse and trackpad on the live site
-- [ ] Owner: Cloudflare 1102 log lookup, run ADMIN-GRANT.sql
+- [x] Owner: run ADMIN-GRANT.sql (done 26 Dec)
+- [ ] Owner: Cloudflare 1102 log lookup (Ray ID a6f7d362dbd987d8, 25 Dec 12:24 UTC)
 
 ### 26 Dec 2026 (night)
 - [x] Mentor error screen recovers by itself; Tutor black row; history toggle effect; Mentor/Tutor layout
@@ -901,16 +902,16 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Guest 30-minute limit; required setup for incomplete accounts
 - [x] Admin grant SQL run by the owner
 - [x] Admin plan v2 (answers, helper roles, approvals, features)
-- [ ] Owner: say "start admin phase 1", and confirm whether Admin may see learner emails
+- [x] Owner: say "start admin phase 1", and confirm whether Admin may see learner emails (started and built 26 Dec; email visibility set by role)
 - [x] Find why /api/answers hits its limit: daily cap used up by automated checks, not by normal use (L-247)
-- [ ] Check the critical dependency alerts on GitHub
+- [x] Check the critical dependency alerts on GitHub (27 Dec: none critical; GitHub shows 17 high, 2 moderate)
 
 ### 26 Dec 2026 (late): admin phase 1
 - [x] Roles and hierarchy rules with a test (`npm run check:admin-roles`)
 - [x] `/admin` rebuilt: Home, Funnel, Links, Staff and roles, Audit log, Security
 - [x] Two-factor setup and confirm, tested on the test account and removed
 - [x] Owner: run `supabase/migrations/0075_admin_roles.sql`
-- [ ] Owner: open /admin, Security, set up two-factor on your account
+- [x] Owner: open /admin, Security, set up two-factor on your account (owner confirmed 26 Dec)
 - [x] Owner ran 0075 (26 Dec; checked read-only)
 - [x] Admin phase 2 built: learner search and profile, support notes, plan give/extend/revoke, AI credits, paper move, block, approvals inbox
 - [x] Owner: run `supabase/migrations/0076_admin_learners.sql` (support notes), confirmed 26 Dec
@@ -922,7 +923,7 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] Owner set up two-factor on the owner account (26 Dec)
 - [x] Loading, not-found and error screens redesigned; staff picker from accounts; dependency fixes
 - [x] Owner ran `0078_hide_test_activity.sql` (26 Dec); test events moved to `events_test`
-- [ ] Dependency findings that need major upgrades (tar, terser via OpenNext)
+- [ ] Dependency findings left: tar (install script only) and terser (Cloudflare build tool); production has 0 (L-248). Compare with GitHub's 19 once the owner sends the list
 - [x] Admin phases 5 to 8: money, growth, operations, access review, CSV, Ctrl+K, daily summary
 - [x] Study materials can be given or revoked by hand; Topper and Rank were already there
 - [x] Admin section list regrouped for phones and desktop
