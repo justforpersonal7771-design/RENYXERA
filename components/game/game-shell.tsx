@@ -27,7 +27,7 @@ const DOCK = [
   { href: "/citadel-clash/arena", label: "Leagues", icon: Trophy },
 ] as const;
 
-const isOn = (path: string, href: string) => (href === "/citadel-clash" ? path === "/citadel-clash" : path.startsWith(href));
+const isOn = (path: string, href: string) => (href === "/citadel-clash" ? path === "/citadel-clash" : path.startsWith(href) || (href === "/citadel-clash/play" && /^\/citadel-clash\/(new|match)/.test(path)));
 
 /** Leave the game: the doors close first (the shell listens for this event), then the study app takes over. */
 export function useStudyExit() {

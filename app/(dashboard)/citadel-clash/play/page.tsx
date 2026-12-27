@@ -8,9 +8,9 @@ import Link from "next/link";
 import { CalendarClock, Coins, History, Lock, Radio, Timer, Trophy } from "lucide-react";
 
 const MODES = [
-  { id: "live", icon: Radio, title: "Live duel", line: "Start together on the same questions. Shared countdown, each other's progress on screen.", href: "/test-centre/build?challenge=1", cta: "Pick questions", c1: "#c4412d", c2: "#6e1f14" },
-  { id: "later", icon: CalendarClock, title: "Play later", line: "Send it now or for a set time within 7 days. Your friend plays when free.", href: "/test-centre/build?challenge=1", cta: "Pick questions", c1: "#d9772b", c2: "#7a3a10" },
-  { id: "beat", icon: History, title: "Beat my score", line: "Pick a test you already finished and dare friends to beat your marks.", href: "/test-centre/history", cta: "Choose a test", c1: "#2a2420", c2: "#0f0c0a" },
+  { id: "live", icon: Radio, title: "Live duel", line: "Start together on the same questions. Shared countdown, each other's progress on screen.", href: "/citadel-clash/new?mode=live", cta: "Pick questions", c1: "#c4412d", c2: "#6e1f14" },
+  { id: "later", icon: CalendarClock, title: "Play later", line: "Send it now or for a set time within 7 days. Your friend plays when free.", href: "/citadel-clash/new?mode=later", cta: "Pick questions", c1: "#d9772b", c2: "#7a3a10" },
+  { id: "beat", icon: History, title: "Beat my score", line: "Pick a test you already finished and dare friends to beat your marks.", href: "/citadel-clash/new?mode=beat", cta: "Choose a test", c1: "#2a2420", c2: "#0f0c0a" },
 ] as const;
 
 const LOCKED = [
@@ -61,7 +61,7 @@ export default function PlayPage() {
         </ul>
       </section>
 
-      <p className="text-center text-sm g-muted">Draw pays 15 points and 10 coins; finishing always pays 8 and 5. Picking questions opens the test builder, then the battle shows in Matches.</p>
+      <p className="text-center text-sm g-muted">Draw pays 15 points and 10 coins; finishing always pays 8 and 5. You pick subjects, topics and your opponent right here in the game.</p>
     </div>
   );
 }

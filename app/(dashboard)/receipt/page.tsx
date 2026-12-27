@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Printer } from "lucide-react";
 import { fmtDate, useBillingHistory } from "@/components/profile/billing-history";
 import { formatPrice } from "@/lib/billing/plans";
-import { Loading } from "@/components/ui/states";
+import { Loading, PageState, STATE_MAIN, STATE_SOFT } from "@/components/ui/states";
 
 // Optional seller details for the receipt header (set in the deploy environment; nothing is invented).
 const SELLER = process.env.NEXT_PUBLIC_SELLER_NAME || "RENYXERA";
@@ -21,6 +21,17 @@ function ReceiptInner() {
   const { data, error } = useBillingHistory();
   const p = data?.payments.find((x) => x.id === id && x.status === "paid");
 
+  // No order to show: say why and offer the two ways out, instead of a bare line on an empty page.
+  if (error || (data && !p)) {
+    return (
+      <PageState mark="₹" kicker="Payment receipt" title="No receipt" accent="here." places={false}
+        line={error ? "We could not load your payments. Check your connection and try again." : "There is no paid order with this number on your account. Open your payments and choose Receipt next to an order."} detail={error || undefined}>
+        <Link href="/profile#billing" className={STATE_MAIN}>Your payments</Link>
+        <Link href="/plans" className={STATE_SOFT}>See plans</Link>
+      </PageState>
+    );
+  }
+
   return (
     <div className="mx-auto w-full max-w-2xl space-y-4 pb-10">
       <style>{`@media print { header, nav, [aria-label="Main"], .no-print { display: none !important; } body, main, main * { background: #fff !important; color: #111 !important; } main > div { position: static !important; overflow: visible !important; } }`}</style>
@@ -28,9 +39,7 @@ function ReceiptInner() {
         <Link href="/profile#billing" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f6b4a] dark:text-[#4af5bf]"><ArrowLeft className="h-4 w-4" /> Back to payments</Link>
         {p && <button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-2 rounded-xl bg-gradient-to-r from-[#0f6b4a] to-[#067f58] px-4 text-sm font-bold text-white cursor-pointer"><Printer className="h-4 w-4" /> Print / Save as PDF</button>}
       </div>
-      {!data && !error && <Loading label="Loading receipt" />}
-      {error && <p className="text-sm text-rose-500">{error}</p>}
-      {data && !p && <p className="text-sm text-[var(--text-secondary)]">We couldn&apos;t find a paid order with that number on your account.</p>}
+      {!data && <Loading label="Loading receipt" />}
       {p && (
         <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
           <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-5">

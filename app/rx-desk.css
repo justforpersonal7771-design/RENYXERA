@@ -1195,3 +1195,22 @@ html:not([data-look])[data-in-exam] :is([class*="rounded-md"], [class*="rounded-
 
 /* The hero is forest, but the card rules above force ink onto bold text inside it. */
 html:not([data-look]) .grad-brand .hero-meter.hero-meter.hero-meter.hero-meter p { color: #f0eee3 !important; }
+
+/* The notebook tools take their own line on phones; on one line "Copy as Markdown" ran off the screen. */
+@media (max-width: 900px) {
+  .ivp-parts:has(.ivp-tools) { flex-wrap: wrap; }
+  .ivp-parts .ivp-tools { width: 100%; margin: 0; border-top: 1px solid var(--e-ink); }
+  .ivp-parts .ivp-tools > label { flex: 1 1 200px; min-width: 0; }
+  .ivp-parts .ivp-tools > label input { min-width: 0; width: 100%; }
+}
+
+/* Review: a one-line headline on wide screens, so the list starts near the top. */
+@media (min-width: 1024px) {
+  .rv-hero .ed-title { font-size: clamp(36px, 3.6vw, 60px); }
+  .rv-hero .ed-title .ln, .rv-hero .ed-title .ln > span { display: inline-block; vertical-align: bottom; }
+  .rv-hero .ed-title .ln + .ln { margin-left: .18em; }
+  .rv-hero .ed-head { padding-bottom: 12px; }
+}
+
+/* Forest gradient cards keep white type on their own headings and lines (globals.css forces ink onto them). */
+html:not([data-look]) .grad-brand:not(button):not(a):not(span):not(#_) > :is(h1, h2, h3, p) { color: #fff !important; }

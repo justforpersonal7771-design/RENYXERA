@@ -369,3 +369,11 @@
 
 /* Shared study-app cards set their own dark "muted" text; inside the game's dark board that text disappears. */
 .game-world :is(.card-pastel, .card-well, .card-glass, .page-shell, .folder-panel, .folder-wrap) { --text-muted: var(--g-muted); }
+
+/* Choice chips and the live lobby keep the game's rounded brass look, not the study app's square ink buttons. */
+html:not([data-look]) .game-world.game-world.game-world.game-world.game-world button[aria-pressed] { border-radius: 14px !important; text-align: left; }
+html:not([data-look]) :is(.game-world, #_#_) [aria-label="Live lobby"] :is(.btn-main, .btn-soft) { border-radius: 14px !important; box-shadow: none !important; }
+html:not([data-look]) :is(.game-world, #_#_) [aria-label="Live lobby"] .btn-main { background: var(--g-brass) !important; border-color: transparent !important; color: var(--g-ink) !important; }
+html:not([data-look]) :is(.game-world, #_#_) [aria-label="Live lobby"] .btn-main * { color: var(--g-ink) !important; }
+html:not([data-look]) :is(.game-world, #_#_) [aria-label="Live lobby"] .btn-soft { background: var(--g-surface-3) !important; border: 1px solid var(--g-line-strong) !important; color: var(--g-text) !important; }
+html:not([data-look]) :is(.game-world, #_#_) [aria-label="Live lobby"] li { border-radius: 14px !important; }

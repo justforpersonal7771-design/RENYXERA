@@ -62,7 +62,7 @@ export function ChallengePromptHost() {
           </div>
         )}
       </AnimatePresence>
-      {go && <VsScreen me={name} opponent={go.from} title={go.title} onDone={() => { const id = go.id; setGo(null); router.push(`/challenge/${id}`); }} />}
+      {go && <VsScreen me={name} opponent={go.from} title={go.title} onDone={() => { const id = go.id; setGo(null); router.push(`/citadel-clash/match/${id}`); }} />}
     </>
   );
 }

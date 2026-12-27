@@ -289,3 +289,6 @@ a.sc-go, .ld a.sc-go { display: inline-flex; align-items: center; color: var(--r
 html.dark .sc-bits button.on { color: #0b563c; }
 html.dark .sc-bits button.on i { opacity: 1; }
 html.dark .sc-read b.neg { color: #ff8095; }
+
+/* Phones: a shorter poster, so no blank band around the headline and the next section peeks in. */
+@media (max-width: 600px) and (orientation: portrait) { .ld-hero { height: auto; min-height: calc((var(--H) - 56px - var(--O, 0px)) * 0.82); } }

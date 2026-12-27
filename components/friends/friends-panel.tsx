@@ -112,7 +112,7 @@ export function FriendsPanel() {
           {data.friends.map((p) => (
             <li key={p.id}>
               <Row p={p} dot>
-                <Link href={`/test-centre/build?challenge=1&to=${p.id}&name=${encodeURIComponent(p.name)}`} className="btn-main !px-3 !py-1.5 text-xs" aria-label={`Challenge ${p.name}`}><Swords className="h-3.5 w-3.5" /> Challenge</Link>
+                <Link href={`/citadel-clash/new?mode=live&to=${p.id}`} className="btn-main !px-3 !py-1.5 text-xs" aria-label={`Challenge ${p.name}`}><Swords className="h-3.5 w-3.5" /> Challenge</Link>
                 <button type="button" className="btn-soft !px-3 !py-1.5 text-xs" disabled={busy === `r${p.id}`} onClick={async () => { if (await confirmDialog({ title: `Remove ${p.name}?`, message: "They leave your friends list. Battles you already played stay in your history.", confirmLabel: "Remove", tone: "danger" })) void act(`r${p.id}`, { action: "remove", userId: p.id }); }}>Remove</button>
               </Row>
             </li>

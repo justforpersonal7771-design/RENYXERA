@@ -14,7 +14,7 @@ export function ReviewHead({ on, summary, mistakes, notes, tools }: { on: "fix" 
       <div className="ivp-parts" style={{ position: "static" }}>
         <Link href="/interview/progress" aria-current={on === "fix" ? "page" : undefined} className="ivp-chip"><span>Fix list</span>{mistakes != null ? <b>{mistakes}</b> : null}</Link>
         <Link href="/interview/notes" aria-current={on === "notes" ? "page" : undefined} className="ivp-chip"><span>Notebook</span>{notes != null ? <b>{notes}</b> : null}</Link>
-        {tools && <div className="ml-auto flex flex-wrap items-center gap-2 px-3 py-1.5">{tools}</div>}
+        {tools && <div className="ivp-tools ml-auto flex flex-wrap items-center gap-2 px-3 py-1.5">{tools}</div>}
       </div>
     </section>
   );

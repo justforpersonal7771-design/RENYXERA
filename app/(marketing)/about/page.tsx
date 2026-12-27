@@ -78,7 +78,7 @@ export default function AboutPage() {
         </span>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-[var(--text-primary)] leading-tight lg:whitespace-nowrap">
           A new era of intelligent{" "}
-          <span className="font-serif italic font-normal tracking-normal pr-1 bg-gradient-to-r from-[#067f58] via-[#0f6b4a] to-[#4af5bf] bg-clip-text text-transparent">
+          <span className="text-[#0f6b4a] dark:text-[#4af5bf]">
             GATE preparation
           </span>
         </h1>

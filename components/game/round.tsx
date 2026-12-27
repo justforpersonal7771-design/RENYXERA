@@ -22,7 +22,7 @@ import type { RenderableQuestion } from "@/types/question.types";
 
 export type RoundSpec =
   | { kind: "rush"; title: string; subjects: string[] }
-  | { kind: "set"; title: string; questionIds: string[]; battleId: string; owner?: boolean };
+  | { kind: "set"; title: string; questionIds: string[]; battleId: string; owner?: boolean; /** a live duel: the countdown already happened, so start at once */ auto?: boolean };
 
 export type RoundResult = { answered: number; correct: number; wrong: number; skipped: number; marks: number | null; max: number | null; stored: boolean; checked: number };
 
@@ -94,6 +94,14 @@ export function Round({ spec, onClose }: { spec: RoundSpec; onClose: (r: RoundRe
     setPhase("play"); qStart.current = Date.now();
     if (spec.kind === "set") ping({ action: "start", total: questions.length });
   };
+
+  const auto = spec.kind === "set" && !!spec.auto;
+  useEffect(() => {
+    if (!auto || phase !== "ready" || !questions.length) return;
+    const t = setTimeout(begin, 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- begins once, when the questions are there
+  }, [auto, questions.length]);
 
   const record = (skip: boolean) => {
     const a: RoundAnswer = { id: q.question_id, selected: skip || q.question_type === "NAT" ? undefined : sel, nat: skip || q.question_type !== "NAT" ? undefined : nat, seconds: (Date.now() - qStart.current) / 1000 };

@@ -832,13 +832,14 @@ Order is fixed. Do not start a phase before the one above it is signed off.
   - [x] A7 Tools dark-mode brown pill fixed (L-141)
 - [ ] **Phase B, rate everything** (first pass written 18 Dec, see RATING-2026-12.md; unseen screens still to rate): score every screen and shared component 1 to 5 on layout, type, colour, motion, states (empty, loading, error), light and dark, desktop and phone. Output `docs/design/RATING-2026-12.md`; anything under 4 gets a fix list. 27 Dec: about 85 screens rated in 4 views, exam hall included; admin, onboarding, AI answers and motion still to rate.
 - [x] Fix the clear bugs that rating found (L-249 to L-252).
-- [ ] Hide `/exam/diagnostics` from users (developer page).
-- [ ] Real empty state for `/receipt` with no order.
-- [ ] Legal pages: square cards, one dock on phones.
-- [ ] Home: trim the empty space, desktop and phone.
-- [ ] About headline in the app fonts.
-- [ ] Phone clipping: study tabs, interview notes toolbar.
-- [ ] Review section: shorter headline.
+- [x] Home: blank band on phones trimmed (L-258)
+- [ ] Home: empty band above the headline on desktop
+- [x] About headline in the app fonts; bottom card readable (L-257)
+- [x] Interview notes toolbar no longer clipped on phones (L-259)
+- [ ] Sideways tab rows: show that they scroll (Study new chapters, Interview)
+- [x] Review section: shorter headline (L-259)
+- [x] Citadel Clash: all battle setup and play inside the game (L-253)
+- [x] Diagnostics page hidden, receipt empty state, legal pages (L-254 to L-256)
 - [ ] **Phase C, performance** (baseline written 21 Dec, docs/design/PERF-2026-12.md; AI Desk layout shift fixed, Analytics shift and Home LCP open): per screen, first load, route change, list scroll, bundle size, images; targets from the rating doc; fix worst first.
 - [ ] **Phase D, sign-off**: exam edge cases (timer expiry, network drop, second tab), full smoke, owner walkthrough, tag a stable release.
 - [ ] **Phase E, content**: GATE 2027 paper-wise dates (needs the official schedule from you), em-dash copy rewrite (about 120 user-facing hits), wordmark pick then OG images, promo poster, footer word and splash; videos; study materials; anything left.

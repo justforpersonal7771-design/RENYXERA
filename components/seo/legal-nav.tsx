@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { SubNav } from "@/components/seo/sub-nav";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,14 +10,24 @@ export const LEGAL_PAGES = [
   { href: "/terms", label: "Terms of Service", short: "Terms", icon: Scale },
   { href: "/privacy", label: "Privacy Policy", short: "Privacy", icon: ShieldCheck },
   { href: "/cookies", label: "Cookie Policy", short: "Cookies", icon: Cookie },
-  { href: "/refunds", label: "Refunds", icon: ReceiptText },
-  { href: "/disclaimer", label: "Disclaimer", icon: FileText },
-  { href: "/contact", label: "Contact", icon: Mail },
+  { href: "/refunds", label: "Refunds", short: "Refunds", icon: ReceiptText },
+  { href: "/disclaimer", label: "Disclaimer", short: "Disclaimer", icon: FileText },
+  { href: "/contact", label: "Contact", short: "Contact", icon: Mail },
 ];
 
 /** The adaptive legal pages dock (bottom of the screen). */
 export function LegalNav() {
   return <SubNav items={LEGAL_PAGES} label="Legal" />;
+}
+
+/** The same links as a plain row, for phones and tablets. */
+export function LegalRow() {
+  const path = usePathname();
+  return (
+    <nav aria-label="Legal pages" className="mb-6 flex flex-wrap gap-2 border-b-2 border-[var(--text-primary)] pb-4 lg:hidden">
+      {LEGAL_PAGES.map((p) => <Link key={p.href} href={p.href} aria-current={path === p.href ? "page" : undefined} className="inline-flex min-h-11 items-center border-2 border-[var(--text-primary)] px-3 text-[11px] font-extrabold uppercase tracking-[.06em] text-[var(--text-primary)] aria-[current=page]:bg-[var(--text-primary)] aria-[current=page]:text-[var(--surface)]">{p.short ?? p.label}</Link>)}
+    </nav>
+  );
 }
 
 /** Right rail: "On this page", built from the article's h2 headings, with scroll-spy. */

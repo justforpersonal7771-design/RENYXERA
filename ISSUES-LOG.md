@@ -1178,3 +1178,10 @@ Each screenshot treated as a bug. Date 26 Dec 2026.
 - **L-250 (27 Dec) `/plans` threw a hydration error for people with reduced motion on.** The server drew the rolling price digits, the browser drew plain text. The price is now plain on the first render everywhere.
 - **L-251 (27 Dec) Revision session layout.** The focus screen sat inside the Review layout, so the big headline was above the question and there was no side padding. Moved to `app/(dashboard)/revision/session` (same address) and padded.
 - **L-252 (27 Dec) Two smaller ones.** `/downloads/view` with no pack showed a spinner for ever; it now says the pack is not on this device. Interview tab icons on phones had no name for screen readers.
+- **L-253 (27 Dec, 11:13) Citadel Clash sent players to the Test Centre to pick topics.** Setup, opponent, lobby and taking a received battle now all happen inside the game (`citadel-clash/new`, `citadel-clash/match/[id]`). Friends, Matches and the challenge pop-up link there. The public `/challenge/[id]` page stays for links opened from outside. Lobby buttons and chips also keep the game look (the app's square button rule was winning).
+- **L-254 (27 Dec) Developer page `/exam/diagnostics` was open to every user.** It now answers not found in production.
+- **L-255 (27 Dec) `/receipt` with no order was a bare line.** It now has a proper empty state with two next steps.
+- **L-256 (27 Dec) Legal pages on phones** had rounded cards and two stacked bars. Square card, section links at the top, one bar.
+- **L-257 (27 Dec) About page:** headline now in the app fonts; the text on the bottom green card was dark on green (global rule), now white.
+- **L-258 (27 Dec) Home on phones** had a blank band around the headline. The poster is shorter there, so Today's blocks show on the first screen.
+- **L-259 (27 Dec) Interview notes toolbar was clipped on phones; Review headline was very tall on desktop.** Toolbar wraps; headline is smaller and on one line.

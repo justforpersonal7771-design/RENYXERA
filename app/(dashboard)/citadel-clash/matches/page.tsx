@@ -141,7 +141,7 @@ function BattleCard({ b, onCopy }: { b: Battle; onCopy: () => void }) {
       </ul>
       <div className="mt-4 flex flex-wrap gap-2">
         {b.mine && !b.expired && <button type="button" onClick={onCopy} className="pill-soft"><Link2 className="h-4 w-4" /> Copy the link</button>}
-        {!b.mine && !b.expired && mine?.status !== "submitted" && <Link href={`/challenge/${b.id}`} className="pill-ink">Take the battle</Link>}
+        {!b.mine && !b.expired && mine?.status !== "submitted" && <Link href={`/citadel-clash/match/${b.id}`} className="pill-ink">Take the battle</Link>}
         {!b.mine && mine?.status === "submitted" && mine.attemptId && <Rematch attemptId={mine.attemptId} opponent={b.ownerName} />}
       </div>
       {b.entries.filter((e) => e.status === "submitted" && (b.mine || e.you)).map((e) => <Compare key={e.userId} battleId={b.id} entry={e} owner={b.mine} ownerName={b.ownerName} />)}
