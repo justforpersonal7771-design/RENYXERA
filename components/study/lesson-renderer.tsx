@@ -661,7 +661,7 @@ function BookTopicView({ t, index, topics, href }: { t: Topic; index: number; to
   const recall = single("recall"), links = single("links"), practice = single("practice");
   // four heading levels, each its own shape: h2 a numbered banner with a filled badge, h3 a side-barred title, h4 a small-caps label, h5 an italic run-in
   const HEAD = [
-    { wrap: "mt-12 flex items-start gap-3 border-b-2 pb-2.5", ws: { borderColor: "color-mix(in srgb, var(--st-accent) 45%, transparent)" }, num: "select-none mt-1 shrink-0 rounded-lg px-2.5 py-0.5 text-[1.05rem] font-extrabold tabular-nums text-[var(--surface)]", ns: { background: "var(--st-accent)" }, text: "font-display text-[1.75rem] font-extrabold leading-tight tracking-tight" },
+    { wrap: "mt-12 flex items-start gap-3 border-b-2 pb-2.5", ws: { borderColor: "color-mix(in srgb, var(--st-accent) 45%, transparent)" }, num: "select-none mt-1 shrink-0 rounded-lg px-2.5 py-0.5 text-[1.05rem] font-extrabold tabular-nums text-[var(--surface)]", ns: { background: "var(--st-accent)" }, text: "lesson-topic-title font-display text-[1.75rem] font-extrabold leading-tight tracking-tight" },
     { wrap: "mt-9 flex items-start gap-3 border-l-[5px] pl-3.5", ws: { borderColor: "var(--st-accent)" }, num: "select-none mt-0.5 shrink-0 rounded-md border px-2 py-0.5 text-[0.88rem] font-extrabold tabular-nums", ns: { color: "var(--st-accent)", borderColor: "color-mix(in srgb, var(--st-accent) 55%, transparent)", background: "color-mix(in srgb, var(--st-accent) 10%, transparent)" }, text: "text-[1.35rem] font-bold leading-snug" },
     { wrap: "mt-7 flex items-start gap-2.5 border-b border-dotted border-[var(--border)] pb-1", ws: {}, num: "select-none mt-0.5 shrink-0 rounded px-1.5 py-px text-[0.78rem] font-extrabold tabular-nums", ns: { color: "var(--st-accent)", background: "color-mix(in srgb, var(--st-accent) 12%, transparent)" }, text: "text-[0.95rem] font-extrabold uppercase tracking-[.09em]" },
     { wrap: "mt-5 flex items-start gap-2", ws: {}, num: "select-none mt-1 shrink-0 text-xs font-bold tabular-nums", ns: { color: "var(--st-accent)" }, text: "text-base font-semibold italic text-[var(--text-secondary)]" },
@@ -926,7 +926,7 @@ export function LessonRenderer({ chapter, backHref = "/study", chapterHref, href
         <div className="shrink-0 pb-3">
         {sheet && <button type="button" onClick={() => setSheet(false)} className="float-right grid h-9 w-9 place-items-center rounded-full border border-[var(--border)] lg:hidden" aria-label="Close contents"><ChevronDown className="h-4 w-4" /></button>}
         <p className="text-[11px] font-extrabold uppercase tracking-[.14em] text-[var(--st-accent)]">{chapter.subject}</p>
-        <p className="font-display text-2xl font-extrabold text-[var(--text-primary)]">{chapter.title}</p>
+        <p className="lesson-topic-title font-display text-2xl font-extrabold text-[var(--text-primary)]">{chapter.title}</p>
         {nav ?? <ChapterNav href={href} chapter={chapter} />}
         <div className="mt-3 flex items-center gap-2">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-secondary)]"><div className="h-full rounded-full transition duration-500" style={{ width: `${((topicIdx + 1) / Math.max(1, written)) * 100}%`, background: "var(--st-accent)" }} /></div>

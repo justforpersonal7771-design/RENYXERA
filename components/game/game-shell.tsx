@@ -105,7 +105,7 @@ function Hud() {
             <img src={p.avatar} alt="" width={64} height={64} className="h-full w-full rounded-full bg-[var(--g-surface-2)]" />
           </span>
           <span className="hidden min-w-0 truncate text-sm sm:inline">{p.name}</span>
-          <span className="g-hex grid h-7 shrink-0 sm:min-w-[3.25rem] place-items-center bg-[var(--g-felt-deep)] px-2 font-[family-name:var(--font-chakra)] text-sm text-[var(--g-brass-hi)]" aria-label={`Rating ${data?.me.rating ?? ""}`}>{data?.me.rating ?? "…"}</span>
+          <span className="g-hex grid h-7 shrink-0 sm:min-w-[3.25rem] place-items-center bg-[var(--g-felt-deep)] px-2 font-[family-name:var(--font-game-num)] text-sm text-[var(--g-brass-hi)]" aria-label={`Rating ${data?.me.rating ?? ""}`}>{data?.me.rating ?? "…"}</span>
         </Link>
       ) : (
         <span className="font-brand text-lg text-[var(--g-text)]">RENYXERA</span>

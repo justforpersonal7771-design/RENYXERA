@@ -259,7 +259,7 @@ export function Round({ spec, onClose }: { spec: RoundSpec; onClose: (r: RoundRe
                   <label className="g-parchment block">
                     <span className="text-sm font-bold">Your answer (a number)</span>
                     <input value={nat} onChange={(e) => setNat(e.target.value.replace(/[^0-9.\-]/g, "").slice(0, 16))} inputMode="decimal" autoFocus disabled={phase !== "play"}
-                      className="field-bare mt-2 w-full rounded-xl border-2 border-[#8c5732] bg-white/70 px-3 py-3 font-[family-name:var(--font-chakra)] text-2xl text-[var(--g-ink)] outline-none focus:border-[var(--g-brass-dark)]" aria-label="Numerical answer" />
+                      className="field-bare mt-2 w-full rounded-xl border-2 border-[#8c5732] bg-white/70 px-3 py-3 font-mono text-2xl text-[var(--g-ink)] outline-none focus:border-[var(--g-brass-dark)]" aria-label="Numerical answer" />
                   </label>
                 ) : q.options.map((o, k) => {
                   const on = sel.includes(o.option_id);

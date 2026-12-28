@@ -1,11 +1,12 @@
 "use client";
 
-import { russo } from "@/lib/game/display-font";
+import { slackey, uncial } from "@/lib/game/display-font";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?";
-const DISPLAY = russo.style;
+const DISPLAY = uncial.style;
+const LABEL_FACE = slackey.style;
 
 /**
  * The versus screen, in the citadel's own wood and brass. With `startAt` (this device's clock) both players count down to the same
@@ -37,7 +38,7 @@ export function VsScreen({ me, opponent, title, startAt, onDone }: { me: string;
     <motion.div initial={reduce ? false : { x: dir * 160, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 200, damping: 20 }}
       className="flex w-32 flex-col items-center gap-3 rounded-2xl border-2 border-[#8c5732] bg-[linear-gradient(180deg,#6b3f22,#3d2313)] px-2 py-4 shadow-[inset_0_1px_0_rgba(255,220,170,.3),0_20px_40px_-20px_#000] sm:w-48 sm:py-6">
       <span className="grid h-16 w-16 place-items-center rounded-full border-4 text-xl text-[#fdf3dc] sm:h-24 sm:w-24 sm:text-3xl" style={{ ...DISPLAY, borderColor: ring, background: "#1d120a" }}>{initials(name)}</span>
-      <span className="max-w-full truncate text-base text-[#fdf3dc] sm:text-xl" style={DISPLAY}>{name}</span>
+      <span className="max-w-full truncate text-base text-[#fdf3dc] sm:text-xl" style={LABEL_FACE}>{name}</span>
     </motion.div>
   );
   return (

@@ -509,7 +509,7 @@ html.dark .bare-back:hover:not(:where(.game-world, .game-world *)) { background:
 #app-scroll[data-bare] .page-shell:not(:where(.game-world, .game-world *))::before, #app-scroll[data-bare] .page-shell:not(:where(.game-world, .game-world *))::after { display: none !important; }
 #app-scroll[data-bare="study"] .study-lesson:not(:where(.game-world, .game-world *)) { padding: 12px 16px 0; background: transparent !important; background-image: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
 #app-scroll[data-bare="study"] .study-lesson:not(:where(.game-world, .game-world *))::before, #app-scroll[data-bare="study"] .study-lesson:not(:where(.game-world, .game-world *))::after { display: none !important; }
-#app-scroll[data-bare="study"] .study-lesson :is(.lesson-h, .lesson-topic-head h1, .lesson-topic-head h2):not(:where(.game-world, .game-world *)) { font-family: var(--font-display), sans-serif; font-weight: 800; letter-spacing: -.02em; font-size: 1em; }
+#app-scroll[data-bare="study"] .study-lesson :is(.lesson-h, .lesson-topic-head h1, .lesson-topic-head h2):not(:where(.game-world, .game-world *)) { font-family: var(--font-chapter), var(--font-display), sans-serif; font-weight: 700; letter-spacing: 0; font-size: 1.15em; }
 #app-scroll[data-bare="study"] .study-lesson [data-tint]:not(:where(.game-world, .game-world *)) { transform: none !important; }
 .sq-hover:not(:where(.game-world, .game-world *)) { transition: background-color .2s; }
 html[data-page-bare]:not(#_) :is(.icon-watermarks, [data-watermarks]):not(:where(.game-world, .game-world *)) { display: none; }
@@ -1190,7 +1190,7 @@ html:not([data-look]):not(#lb-id) body :is([role="dialog"], main, body) .lb-sub.
 .mentor-stage.mentor-stage:not(:where(.game-world, .game-world *))::before { background: radial-gradient(55% 45% at 30% 40%, color-mix(in srgb, #0f6b4a 12%, transparent), transparent 70%); }
 .dark .mentor-stage.mentor-stage:not(:where(.game-world, .game-world *))::before { background: radial-gradient(55% 45% at 30% 40%, color-mix(in srgb, #4af5bf 9%, transparent), transparent 70%); }
 .mentor-eyebrow:not(:where(.game-world, .game-world *)) { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 18px; padding-top: 10px; border-top: 2px solid var(--text-primary); font-family: var(--font-mono), monospace; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); }
-.mentor-hello:not(:where(.game-world, .game-world *)) { margin: 0 0 22px; text-align: left; font-family: var(--font-display), sans-serif; font-weight: 800; font-size: clamp(38px, 6.2vw, 78px); line-height: .96; letter-spacing: -.04em; color: var(--text-primary); }
+.mentor-hello:not(:where(.game-world, .game-world *)) { margin: 0 0 22px; text-align: left; font-family: var(--font-mentor), var(--font-display), sans-serif; font-weight: 700; font-size: clamp(34px, 5.6vw, 70px); line-height: .96; letter-spacing: -.04em; color: var(--text-primary); }
 .mentor-hello em:not(:where(.game-world, .game-world *)) { font-style: normal; color: #0f6b4a; }
 .dark .mentor-hello em:not(:where(.game-world, .game-world *)) { color: #4af5bf; }
 .mentor-tiles:not(:where(.game-world, .game-world *)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
@@ -1218,7 +1218,7 @@ html:not([data-look]):not(#lb-id) body :is([role="dialog"], main, body) .lb-sub.
 .mentor-stage > [class*="max-w-3xl"]:not(:where(.game-world, .game-world *)) { max-width: none; margin-inline: 0; }
 @media (max-width: 599px) { .mentor-tile:not(:where(.game-world, .game-world *)) { min-height: 0; padding-bottom: 34px; } }
 /* Tutor desk: same Swiss language as the Mentor landing. Square everywhere, ink lines, no pastel fills, mono labels. */
-.tutor-title:not(:where(.game-world, .game-world *)) { font-family: var(--font-display), sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 52px); line-height: .98; letter-spacing: -.04em; color: var(--text-primary); }
+.tutor-title:not(:where(.game-world, .game-world *)) { font-family: var(--font-mentor), var(--font-display), sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 52px); line-height: .98; letter-spacing: -.04em; color: var(--text-primary); }
 .tutor-desk:not(:where(.game-world, .game-world *)), .tutor-desk *:not(:where(.game-world, .game-world *)) { --card-radius: 0px; }
 .tutor-desk :is(div, section, aside, button, label, input, li, span, ul):not(.rounded-none):not(:where(.game-world, .game-world *)) { border-radius: 0 !important; }
 .tutor-desk > div.flex:not(:where(.game-world, .game-world *)) { border: 2px solid var(--text-primary) !important; background: var(--surface) !important; }
@@ -1298,3 +1298,7 @@ html:not([data-look]) .grad-brand:not(button):not(a):not(span):not(#_) > :is(h1,
 
 /* Phones show the whole Review tip; two dismissible lines were ending in dots. */
 @media (max-width: 640px) { html:not([data-look]) .rv-stage [role="note"].plan-gold p:not(:where(.game-world, .game-world *)), html:not([data-look]) .rv-stage section[aria-label="Study"] p:not(:where(.game-world, .game-world *)) { -webkit-line-clamp: unset; display: block; } }
+/* AI Mentor voice (28 Dec): the name in the slim bar. */
+.bare-title:not(:where(.game-world, .game-world *)) { font-family: var(--font-mentor), var(--font-display), sans-serif; font-weight: 700; letter-spacing: 0; }
+/* Topic headings in the book reader and the chapter name in its sidebar. */
+.study-lesson .lesson-topic-title:not(:where(.game-world, .game-world *)) { font-family: var(--font-chapter), var(--font-display), sans-serif; font-weight: 700; letter-spacing: 0; }

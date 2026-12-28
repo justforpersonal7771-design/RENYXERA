@@ -60,9 +60,9 @@ function House({ x, y, w, h, roof, level, lit, label }: { x: number; y: number; 
       <g transform={`translate(${x + w * 0.9} ${top - 6})`}>
         <line x1="0" y1="0" x2="0" y2="-20" stroke="#4a2f1a" strokeWidth="2" />
         <g className="cz-flag"><path d="M0 -20 h18 l-5 6 l5 6 h-18 z" fill="#f4ecd8" stroke="#4a2f1a" strokeWidth="1" />
-          <text x="8" y="-10" textAnchor="middle" fontSize="10" fontWeight="800" fill="#4a2f1a" fontFamily="var(--font-chakra)">{level}</text></g>
+          <text x="8" y="-10" textAnchor="middle" fontSize="10" fontWeight="800" fill="#4a2f1a" fontFamily="var(--font-game-num)">{level}</text></g>
       </g>
-      {label && <text x={x} y={front + 17} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--cz-label)" fontFamily="var(--font-chakra)" paintOrder="stroke" stroke="var(--cz-label-halo)" strokeWidth="3">{label}</text>}
+      {label && <text x={x} y={front + 17} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--cz-label)" fontFamily="var(--font-game-btn)" paintOrder="stroke" stroke="var(--cz-label-halo)" strokeWidth="3">{label}</text>}
     </g>
   );
 }
@@ -73,7 +73,7 @@ function Plot({ x, y, label }: { x: number; y: number; label: string }) {
     <g>
       <polygon points={`${x - w},${y} ${x},${y + w / 2} ${x + w},${y} ${x},${y - w / 2}`} fill="#d9bf8a" stroke="#6e5230" strokeDasharray="4 3" strokeWidth="1.4" />
       <g stroke="#7a4a26" strokeWidth="2.2"><line x1={x - 14} y1={y} x2={x - 14} y2={y - 26} /><line x1={x + 14} y1={y} x2={x + 14} y2={y - 26} /><line x1={x - 16} y1={y - 22} x2={x + 16} y2={y - 22} /><line x1={x - 14} y1={y - 8} x2={x + 14} y2={y - 22} /></g>
-      <text x={x} y={y + 32} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--cz-label)" fontFamily="var(--font-chakra)" paintOrder="stroke" stroke="var(--cz-label-halo)" strokeWidth="3">{label}</text>
+      <text x={x} y={y + 32} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--cz-label)" fontFamily="var(--font-game-btn)" paintOrder="stroke" stroke="var(--cz-label-halo)" strokeWidth="3">{label}</text>
     </g>
   );
 }
@@ -149,7 +149,7 @@ export function CitadelScene({ buildings, hallLevel, onPick }: { buildings: Buil
       {/* town hall */}
       <g aria-hidden>
         <House x={0} y={8} w={58} h={70 + hallLevel * 8} roof={["#b84a32", "#8f3420"]} level={Math.min(5, hallLevel + 1)} lit={lit} />
-        <text x="0" y="74" textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--cz-label)" fontFamily="var(--font-russo)" paintOrder="stroke" stroke="var(--cz-label-halo)" strokeWidth="3">Town Hall</text>
+        <text x="0" y="74" textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--cz-label)" fontFamily="var(--font-game)" paintOrder="stroke" stroke="var(--cz-label-halo)" strokeWidth="3">Town Hall</text>
       </g>
       {/* fireflies at night */}
       {phase === "night" && !low && <g className="cz-flies" fill="#ffd27a">{[[-300, 40], [-120, 160], [180, 120], [320, -20], [40, -120], [-220, -80]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="2.2" style={{ animationDelay: `${i * 0.7}s` }} />)}</g>}

@@ -71,9 +71,11 @@ export function LookApplier() {
   useEffect(() => {
     if (!hydrated) return;
     const r = document.documentElement.style;
-    if (fonts?.display) r.setProperty("--font-display", `var(${fonts.display})`); else r.removeProperty("--font-display");
-    if (fonts?.body) r.setProperty("--font-sans", `var(${fonts.body})`); else r.removeProperty("--font-sans");
-    if (fonts?.numbers) r.setProperty("--font-num", `var(${fonts.numbers})`); else r.removeProperty("--font-num");
+    // An older saved "Fraunces" pointed at --font-serif, which is now Bitter.
+    const set = (k: string, v?: string) => { if (v) r.setProperty(k, `var(${v === "--font-serif" ? "--font-fraunces" : v})`); else r.removeProperty(k); };
+    for (const k of ["--font-display", "--font-chapter", "--font-mentor"]) set(k, fonts?.display);
+    set("--font-sans", fonts?.body);
+    set("--font-num", fonts?.numbers);
   }, [fonts, hydrated, id]);
   // A Look designed only for dark switches the app to dark while it is on, and gives the student's choice back afterwards.
   const mode = lookById(id).modes;

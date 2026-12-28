@@ -67,21 +67,21 @@ export function ShareCard({ link, text }: { link: string; text: string }) {
       }
       const name = (on.name && f.name.trim()) || "";
       const rest = parts.filter((p) => p !== name).join("   ");
-      g.fillStyle = "#0e1a14"; g.font = "800 26px 'Bricolage Grotesque', Manrope, system-ui, sans-serif";
+      g.fillStyle = "#0e1a14"; g.font = "800 26px 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif";
       g.fillText(fit(name || rest || "Preparing on RENYXERA", 700 - x), x, rest && name ? 487 : 502);
       if (rest && name) { g.fillStyle = "#46544c"; g.font = "600 16px 'JetBrains Mono', ui-monospace, monospace"; g.fillText(fit(rest, 700 - x), x, 514); }
     }
     // Footer band (ink): referral on the left, other papers on the right.
     g.fillStyle = "#04170f"; g.fillRect(0, 556, 1200, 74);
     g.fillStyle = "#0f6b4a"; g.fillRect(0, 556, 1200, 4);
-    g.fillStyle = "#4af5bf"; g.font = "800 20px Manrope, system-ui, sans-serif";
+    g.fillStyle = "#4af5bf"; g.font = "800 20px 'Plus Jakarta Sans', system-ui, sans-serif";
     g.fillText("Join free with my link: bonus AI help for both of us", 60, 592);
     g.fillStyle = "#aabeb2"; g.font = "500 16px 'JetBrains Mono', ui-monospace, monospace";
     g.fillText(fit(link.replace(/^https?:\/\//, ""), 600), 60, 616);
     const others = BRANCH_SLUGS.filter((b) => b.slug !== mySlug).map((b) => b.short);
     g.textAlign = "right";
     g.fillStyle = "#aabeb2"; g.font = "600 14px 'JetBrains Mono', ui-monospace, monospace"; g.fillText("ALSO ON RENYXERA", 1150, 590);
-    g.fillStyle = "#f0eee3"; g.font = "800 19px Manrope, system-ui, sans-serif"; g.fillText(others.join("  ·  "), 1150, 616);
+    g.fillStyle = "#f0eee3"; g.font = "800 19px 'Plus Jakarta Sans', system-ui, sans-serif"; g.fillText(others.join("  ·  "), 1150, 616);
     g.textAlign = "left";
     return new Promise((r) => c.toBlob((b) => r(b), "image/png"));
   };

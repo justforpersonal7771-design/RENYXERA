@@ -854,10 +854,12 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] (me) Phone chapter bar now follows the reader (L-282)
 - [x] (me) Mistakes jump re-measured at 0.03, within the limit; no change
 - [ ] (me) Study chapter total load on a slow phone: measure again after L-284; if still slow, split the lesson page
-- [ ] (owner) Private repo: send the Settings, Environments, production screenshot before switching
+- [x] (owner) Private repo: production environment screenshot received 28 Dec (no secrets, rules or branch limits there)
+- [ ] (me) Before the repo goes private: move the frequent scheduled jobs off GitHub Actions (they would use more than the 2,000 free minutes a month); owner to say yes
 - [x] (me) L-284 chapter style work roughly halved: page-wide :has() rules rewritten, matches live on 28 checks, pushed
 - [x] (me) Font picker page made: docs/design/font-lab.html (7 roles, 22 to 30 options each, all loaded fonts listed)
-- [ ] (owner) Pick fonts in the picker and send the copied choices
+- [x] (me) Picked fonts applied: Plus Jakarta Sans (reading), Bitter (accent), Josefin Slab (chapter titles), Comfortaa (Mentor), Uncial Antiqua / Slackey / Holtwood One SC / Eagle Lake (Citadel Clash)
+- [x] (owner) Fonts picked (28 Dec)
 - [ ] (me) Mistakes (0.09) and Study first visit (0.10): smaller jumps from late data
 - [x] (me) AI Tutor: "not tried" beside "6 missed" was wording; now "none answered"
 - [ ] (owner) Splash: shorten to about 2 s and show once per device? (yes or no)

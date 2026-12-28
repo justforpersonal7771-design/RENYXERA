@@ -75,20 +75,20 @@ export function ArenaStage({ name, avatar, rating, ring, season }: { name: strin
       <g>
         <rect x="262" y="214" width="226" height="196" rx="16" fill={`url(#brass${id})`} />
         <rect x="270" y="222" width="210" height="180" rx="12" fill={`url(#plate${id})`} />
-        <text x="375" y="252" textAnchor="middle" fontFamily="var(--font-chakra)" fontWeight="700" fontSize="20" fill="#5a4630">You</text>
+        <text x="375" y="252" textAnchor="middle" fontFamily="var(--font-game-btn)" fontWeight="700" fontSize="20" fill="#5a4630">You</text>
         <rect x="290" y="266" width="170" height="86" rx="8" fill={`url(#lcd${id})`} />
-        <text x="375" y="331" textAnchor="middle" fontFamily="var(--font-chakra)" fontWeight="700" fontSize="58" fill="#f6f2e8" letterSpacing="2">{rating ?? "----"}</text>
-        <text x="375" y="384" textAnchor="middle" fontFamily="var(--font-chakra)" fontWeight="500" fontSize="17" fill="#5a4630">Arena rating</text>
+        <text x="375" y="331" textAnchor="middle" fontFamily="var(--font-game-num)" fontWeight="700" fontSize="58" fill="#f6f2e8" letterSpacing="2">{rating ?? "----"}</text>
+        <text x="375" y="384" textAnchor="middle" fontFamily="var(--font-game-btn)" fontWeight="500" fontSize="17" fill="#5a4630">Arena rating</text>
       </g>
 
       {/* right face: the rival */}
       <g>
         <rect x="512" y="214" width="226" height="196" rx="16" fill={`url(#brass${id})`} />
         <rect x="520" y="222" width="210" height="180" rx="12" fill={`url(#plate${id})`} />
-        <text x="625" y="252" textAnchor="middle" fontFamily="var(--font-chakra)" fontWeight="700" fontSize="20" fill="#5a4630">Rival</text>
+        <text x="625" y="252" textAnchor="middle" fontFamily="var(--font-game-btn)" fontWeight="700" fontSize="20" fill="#5a4630">Rival</text>
         <rect x="540" y="266" width="170" height="86" rx="8" fill={`url(#lcd${id})`} />
-        <text x="625" y="331" textAnchor="middle" fontFamily="var(--font-chakra)" fontWeight="700" fontSize="58" fill="#c4412d" letterSpacing="2">--:--</text>
-        <text x="625" y="384" textAnchor="middle" fontFamily="var(--font-chakra)" fontWeight="500" fontSize="17" fill="#5a4630">Pick a rival</text>
+        <text x="625" y="331" textAnchor="middle" fontFamily="var(--font-game-num)" fontWeight="700" fontSize="58" fill="#c4412d" letterSpacing="2">--:--</text>
+        <text x="625" y="384" textAnchor="middle" fontFamily="var(--font-game-btn)" fontWeight="500" fontSize="17" fill="#5a4630">Pick a rival</text>
         {/* the flag that falls when time runs out */}
         <path d="M690 228 l0 26 l18 -8 z" fill="#c4412d" />
       </g>
@@ -98,14 +98,14 @@ export function ArenaStage({ name, avatar, rating, ring, season }: { name: strin
         <circle cx="300" cy="487" r="29" fill={ring ? "#d9ab4f" : "#f6f2e8"} />
         <circle cx="300" cy="487" r="26" fill="#0b3a2a" />
         {avatar && <image href={avatar} x="274" y="461" width="52" height="52" clipPath={`url(#av${id})`} />}
-        <text x="340" y="496" fontFamily="var(--font-russo)" fontSize="26" fill="#f6f2e8">{short}</text>
+        <text x="340" y="496" fontFamily="var(--font-game)" fontSize="26" fill="#f6f2e8">{short}</text>
       </g>
 
       {season && (
         <g>
           <rect x="390" y="30" width="220" height="40" rx="8" fill={`url(#brass${id})`} />
           <rect x="394" y="34" width="212" height="32" rx="6" fill="none" stroke="#8f6421" strokeWidth="1.5" />
-          <text x="500" y="57" textAnchor="middle" fontFamily="var(--font-chakra)" fontWeight="700" fontSize="18" fill="#241a10">{season}</text>
+          <text x="500" y="57" textAnchor="middle" fontFamily="var(--font-game-num)" fontWeight="700" fontSize="18" fill="#241a10">{season}</text>
         </g>
       )}
     </svg>

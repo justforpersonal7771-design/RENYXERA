@@ -1245,6 +1245,7 @@ mjx-container[display="true"] {
 button.grad-brand:hover, a.grad-brand:hover { background-color: #4c1d95; filter: brightness(1.12); }
 /* Study lesson reader: long-form reading measure and rhythm. */
 .lesson-h { font-family: var(--font-display, inherit); font-size: 1.35rem; font-weight: 800; color: var(--text-primary); margin-bottom: .6rem; }
+html[data-look] { --font-chapter: var(--font-display); --font-mentor: var(--font-display); }
 .lesson-p { font-size: 1.0625rem; line-height: 1.75; color: var(--text-primary); }
 /* Toolkit deck frame (Swaseekh-style): a big tinted panel holding the pinned stack; overflow clip keeps sticky working. */
 .deck-frame { position: relative; border-radius: 40px; padding: 24px clamp(16px, 9vw, 160px) 8px; overflow: clip;

@@ -18,8 +18,8 @@ export interface Look {
 }
 
 const F = {
-  base: { display: "Sora", body: "Manrope" }, outfit: { display: "Outfit", body: "Outfit" }, arcade: { display: "Archivo Black", body: "Space Grotesk" },
-  clay: { display: "Lilita One", body: "Rubik" }, mono: { display: "JetBrains Mono", body: "JetBrains Mono" }, serif: { display: "Fraunces", body: "Manrope" }, neon: { display: "Orbitron", body: "Space Grotesk" }, pixel: { display: "Silkscreen", body: "DotGothic16" },
+  base: { display: "Sora", body: "Plus Jakarta Sans" }, outfit: { display: "Outfit", body: "Outfit" }, arcade: { display: "Archivo Black", body: "Space Grotesk" },
+  clay: { display: "Lilita One", body: "Rubik" }, mono: { display: "JetBrains Mono", body: "JetBrains Mono" }, serif: { display: "Fraunces", body: "Plus Jakarta Sans" }, neon: { display: "Orbitron", body: "Space Grotesk" }, pixel: { display: "Silkscreen", body: "DotGothic16" },
 };
 
 export const LOOKS: Look[] = [
@@ -59,7 +59,7 @@ export interface FontChoice { id: string; name: string; var: string }
 const f = (id: string, name: string, v: string): FontChoice => ({ id, name, var: v });
 const FC = {
   sora: f("sora", "Sora", "--font-opt-sora"), manrope: f("manrope", "Manrope", "--font-opt-manrope"), outfit: f("outfit", "Outfit", "--font-outfit"), grotesk: f("grotesk", "Space Grotesk", "--font-grotesk"),
-  archivo: f("archivo", "Archivo Black", "--font-archivo"), fraunces: f("fraunces", "Fraunces", "--font-serif"), mono: f("mono", "JetBrains Mono", "--font-mono"),
+  archivo: f("archivo", "Archivo Black", "--font-archivo"), fraunces: f("fraunces", "Fraunces", "--font-fraunces"), mono: f("mono", "JetBrains Mono", "--font-mono"),
   jakarta: f("jakarta", "Plus Jakarta Sans", "--font-jakarta"), urbanist: f("urbanist", "Urbanist", "--font-urbanist"), dmsans: f("dmsans", "DM Sans", "--font-dmsans"), inter: f("inter", "Inter", "--font-inter"),
   bowlby: f("bowlby", "Bowlby One", "--font-bowlby"), lilita: f("lilita", "Lilita One", "--font-lilita"), rubik: f("rubik", "Rubik", "--font-rubik"), worksans: f("worksans", "Work Sans", "--font-worksans"),
   orbitron: f("orbitron", "Orbitron", "--font-orbitron"), rajdhani: f("rajdhani", "Rajdhani", "--font-rajdhani"), audiowide: f("audiowide", "Audiowide", "--font-audiowide"), exo2: f("exo2", "Exo 2", "--font-exo2"),
@@ -70,7 +70,7 @@ const FC = {
 export interface FontSet { headings: FontChoice[]; numbers: FontChoice[]; text: FontChoice[] }
 /** The fonts offered for each Look, picked to suit its design: headings, numbers and text are separate lists because they do different jobs. */
 export const FONT_SETS: Record<string, FontSet> = {
-  classic: { headings: [FC.sora, FC.fraunces, FC.outfit, FC.urbanist, FC.playfair], numbers: [FC.sora, FC.grotesk, FC.dmsans, FC.mono], text: [FC.manrope, FC.inter, FC.dmsans, FC.jakarta, FC.lora] },
+  classic: { headings: [FC.sora, FC.fraunces, FC.outfit, FC.urbanist, FC.playfair], numbers: [FC.sora, FC.grotesk, FC.dmsans, FC.mono], text: [FC.jakarta, FC.manrope, FC.inter, FC.dmsans, FC.lora] },
   glass: { headings: [FC.outfit, FC.jakarta, FC.urbanist, FC.sora, FC.playfair], numbers: [FC.outfit, FC.grotesk, FC.dmsans, FC.urbanist], text: [FC.outfit, FC.jakarta, FC.inter, FC.dmsans, FC.manrope] },
   arcade: { headings: [FC.archivo, FC.bowlby, FC.lilita, FC.rubik, FC.grotesk], numbers: [FC.archivo, FC.grotesk, FC.spacemono, FC.rubik], text: [FC.grotesk, FC.rubik, FC.worksans, FC.dmsans] },
   neon: { headings: [FC.orbitron, FC.audiowide, FC.rajdhani, FC.chakra, FC.grotesk], numbers: [FC.orbitron, FC.sharetech, FC.spacemono, FC.rajdhani], text: [FC.grotesk, FC.exo2, FC.rajdhani, FC.chakra, FC.inter] },

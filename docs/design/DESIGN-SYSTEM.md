@@ -79,3 +79,20 @@ Navbar: floating island; current page = pastel chip + bold blue text; open panel
 | AI Mentor | pastel hero · well holding band cards (colour = priority) · pastel insight cards |
 | Forge / Study / Battles | metal hero · tabs · white question/lesson cards · pastel side cards |
 | Exam engine | official GATE layout kept; chrome (dialogs, palette, timer) uses popover + pills |
+
+## Fonts (owner's picks, 28 Dec 2026; this replaces the older type line above)
+
+| Job | Font | Variable |
+| --- | --- | --- |
+| Headings, big numbers | Sora | `--font-display` |
+| Reading text, menus | Plus Jakarta Sans | `--font-sans` |
+| Code, small labels | JetBrains Mono | `--font-mono` |
+| Study tabs, margin notes | Caveat | `--font-hand` |
+| Accent serif | Bitter | `--font-serif` |
+| Wordmark | Bruno Ace SC | `--font-brand` |
+| Study chapter titles | Josefin Slab | `--font-chapter` |
+| AI Mentor / Tutor headline and name | Comfortaa | `--font-mentor` |
+| Clash titles (game only) | Uncial Antiqua | `--font-game` |
+| Clash buttons and labels | Slackey | `--font-game-btn` |
+| Clash clock, score, rating | Holtwood One SC | `--font-game-num` |
+| Clash short messages | Eagle Lake | `--font-game-text` |

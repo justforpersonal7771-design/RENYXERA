@@ -49,8 +49,10 @@
   --g-danger: #ff9b86;
   --g-focus: var(--g-brass-hi);
   --g-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 12px 24px -12px rgba(0, 0, 0, 0.6);
-  --font-game: var(--font-russo), var(--font-display), sans-serif;
-  --font-game-num: var(--font-chakra), var(--font-sans), sans-serif;
+  --font-game: var(--font-uncial), var(--font-display), serif;
+  --font-game-btn: var(--font-slackey), var(--font-display), sans-serif;
+  --font-game-num: var(--font-holtwood), var(--font-sans), serif;
+  --font-game-text: var(--font-eagle), var(--font-sans), serif;
 }
 
 /* The app's own tokens, remapped so the reused panels (friends, clubs, shop, leaderboard) sit inside the game world
@@ -91,7 +93,7 @@
 /* The reused panels' buttons take the game's one primary style and its quiet style. */
 .game-world .btn-main, .dark .game-world .btn-main {
   background: var(--g-royal); color: var(--g-on-royal); border: 1px solid transparent; box-shadow: none;
-  font-family: var(--font-display), var(--font-sans), sans-serif; font-weight: 800;
+  font-family: var(--font-game-btn); font-weight: 400;
   transition: background-color var(--g-dur-short) var(--g-ease), transform var(--g-dur-micro) var(--g-ease);
 }
 .game-world .btn-main:hover { background: var(--g-royal-hover); transform: none; box-shadow: none; }
@@ -123,9 +125,9 @@
 }
 
 /* ---- type ---- */
-.g-title { font-family: var(--font-display), var(--font-sans), sans-serif; font-weight: 800; color: var(--g-text); letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; }
-.g-num { font-family: var(--font-display), var(--font-sans), sans-serif; font-variant-numeric: tabular-nums; }
-.g-label { font-family: var(--font-sans), sans-serif; font-size: 0.8125rem; font-weight: 600; color: var(--g-muted); }
+.g-title { font-family: var(--font-game); font-weight: 400; color: var(--g-text); letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; }
+.g-num { font-family: var(--font-game-num); font-variant-numeric: tabular-nums; }
+.g-label { font-family: var(--font-game-btn); font-size: 0.8125rem; font-weight: 400; color: var(--g-muted); }
 .g-text-2 { color: var(--g-text-2); }
 .g-muted { color: var(--g-muted); }
 .g-signal { color: var(--g-signal); }
@@ -135,7 +137,7 @@
 .g-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 44px; padding: 0 1.25rem; border-radius: 14px;
-  font-family: var(--font-display), var(--font-sans), sans-serif; font-weight: 800; font-size: 0.95rem;
+  font-family: var(--font-game-btn); font-weight: 400; font-size: 0.95rem;
   background: var(--g-royal); color: var(--g-on-royal);
   border: 1px solid transparent; cursor: pointer;
   transition: background-color var(--g-dur-short) var(--g-ease), transform var(--g-dur-micro) var(--g-ease);
@@ -230,7 +232,7 @@
 .g-play {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   min-height: 64px; padding: 0 2.6rem; border-radius: 18px;
-  font-family: var(--font-game); font-size: 1.7rem; letter-spacing: 0.03em; text-transform: uppercase;
+  font-family: var(--font-game-btn); font-size: 1.7rem; letter-spacing: 0.03em; text-transform: uppercase;
   color: var(--g-ink);
   background: linear-gradient(180deg, var(--g-brass-hi) 0%, var(--g-brass) 48%, #b9852f 100%);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), inset 0 -3px 0 rgba(90, 55, 10, 0.4), 0 6px 0 var(--g-brass-dark), 0 14px 22px -8px rgba(0, 0, 0, 0.6);
@@ -268,13 +270,15 @@
   background-image: repeating-linear-gradient(0deg, transparent 0 23px, rgba(36, 26, 16, 0.08) 23px 24px);
 }
 .g-ticket:nth-child(even) { transform: rotate(0.5deg); }
-.g-ticket-go { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: 10px; background: var(--g-cue); color: var(--g-chalk); font-family: var(--font-game); letter-spacing: 0.03em; box-shadow: 0 3px 0 var(--g-cue-dark); }
+.g-ticket-go { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: 10px; background: var(--g-cue); color: var(--g-chalk); font-family: var(--font-game-btn); letter-spacing: 0.03em; box-shadow: 0 3px 0 var(--g-cue-dark); }
 
 /* clock face digits */
 .g-digits { font-family: var(--font-game-num); font-variant-numeric: tabular-nums; }
 .g-title { font-family: var(--font-game); font-weight: 400; letter-spacing: 0.01em; }
 /* The game font has one weight: never let the browser fake a bold (letters ran together). */
 .game-world { font-synthesis-weight: none; }
+/* Short game messages get the story face. Questions, options and study panels keep the reading font, so maths and code stay clear. */
+.game-world p:not(:where(.g-title, .g-num, .g-digits, .g-label, .font-num, .font-display, .tabular-nums, .g-parchment *, .g-opt *, .ast-content *)) { font-family: var(--font-game-text); }
 
 @keyframes g-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.15; } }
 .g-blink { animation: g-blink 1s steps(1) infinite; }
@@ -375,7 +379,7 @@
 /* The game keeps its own controls (owner, 27 Dec): raised brass and walnut pieces that press down, never the study app's square ink ones.
    app/rx-desk.css leaves everything inside .game-world alone. These sit outside the layer so they also beat the base classes in globals.css. */
 .game-world :is(.btn-main, .g-btn, .btn-soft, .pill-soft, .pill-ink, .g-btn-quiet) {
-  border: 0 !important; border-radius: 14px !important; min-height: 40px; font-family: var(--font-game); font-weight: 400; letter-spacing: .02em; text-transform: none;
+  border: 0 !important; border-radius: 14px !important; min-height: 40px; font-family: var(--font-game-btn); font-weight: 400; letter-spacing: .02em; text-transform: none;
   transition: transform var(--g-dur-micro) var(--g-ease), box-shadow var(--g-dur-micro) var(--g-ease), filter var(--g-dur-short) var(--g-ease);
 }
 .game-world :is(.btn-main, .g-btn) {
@@ -409,13 +413,13 @@ body:has(#game-root) [data-toast] {
 body:has(#game-root) [data-toast] > svg { box-sizing: content-box; width: 18px; height: 18px; margin: 0 !important; padding: 7px; border-radius: 999px; color: #f6f2e8 !important; background: #2e6b3b; box-shadow: 0 3px 0 rgba(0,0,0,.3); }
 body:has(#game-root) [data-toast="error"] > svg { background: #c4412d; }
 body:has(#game-root) [data-toast="info"] > svg { background: #6b3f22; }
-body:has(#game-root) [data-toast] > span { font-family: "Russo One", var(--font-display), sans-serif; font-weight: 400; font-size: 14px !important; color: #241a10 !important; }
+body:has(#game-root) [data-toast] > span { font-family: "Eagle Lake", var(--font-sans), serif; font-weight: 400; font-size: 14px !important; color: #241a10 !important; }
 body:has(#game-root) [data-toast] > button { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; color: #f6f2e8 !important; background: #6b3f22; box-shadow: 0 2px 0 #2b170b; }
 body:has(#game-root) [data-confirm] { background: rgba(4, 14, 10, .78) !important; }
 body:has(#game-root) [data-confirm-box] { border: 0 !important; border-radius: 22px !important; background: #f3ecdc !important; box-shadow: inset 0 0 0 4px #d9ab4f, 0 7px 0 #8f6421, 0 30px 50px -20px rgba(0,0,0,.8) !important; }
-body:has(#game-root) [data-confirm-box] h2 { font-family: "Russo One", var(--font-display), sans-serif; font-weight: 400 !important; letter-spacing: .02em !important; color: #241a10 !important; }
+body:has(#game-root) [data-confirm-box] h2 { font-family: "Uncial Antiqua", var(--font-display), serif; font-weight: 400 !important; letter-spacing: .02em !important; color: #241a10 !important; }
 body:has(#game-root) [data-confirm-box] p { color: #5c4738 !important; }
-body:has(#game-root) [data-confirm-box] :is([data-confirm-no], [data-confirm-yes]:not(#_):not(#__)) { border: 0 !important; border-radius: 14px !important; font-family: "Russo One", var(--font-display), sans-serif; font-weight: 400; text-transform: none; }
+body:has(#game-root) [data-confirm-box] :is([data-confirm-no], [data-confirm-yes]:not(#_):not(#__)) { border: 0 !important; border-radius: 14px !important; font-family: "Slackey", var(--font-display), sans-serif; font-weight: 400; text-transform: none; }
 body:has(#game-root) [data-confirm-box] [data-confirm-no] { background: #6b3f22 !important; color: #f6f2e8 !important; box-shadow: 0 4px 0 #2b170b !important; }
 body:has(#game-root) [data-confirm-box] [data-confirm-yes]:not(#_):not(#__) { background: linear-gradient(180deg, #f3d58c, #d9ab4f 48%, #b9852f) !important; color: #241a10 !important; box-shadow: 0 4px 0 #8f6421 !important; }
 body:has(#game-root) [data-confirm="danger"] [data-confirm-yes]:not(#_):not(#__) { background: #c4412d !important; color: #fff !important; box-shadow: 0 4px 0 #8e2a1b !important; }
@@ -442,7 +446,7 @@ body:has(#game-root) [data-confirm-box] :is([data-confirm-no], [data-confirm-yes
 .game-world label:has(> input[role="switch"]) * { color: var(--g-chalk) !important; }
 .game-world input[role="switch"] { accent-color: var(--g-brass); }
 /* the plan table reads like a scoreboard */
-.game-world table thead th span { display: inline-block; border-radius: 10px !important; background: linear-gradient(180deg, var(--g-brass-hi), var(--g-brass)) !important; color: var(--g-ink) !important; font-family: var(--font-game); font-weight: 400; box-shadow: 0 3px 0 var(--g-brass-dark); }
+.game-world table thead th span { display: inline-block; border-radius: 10px !important; background: linear-gradient(180deg, var(--g-brass-hi), var(--g-brass)) !important; color: var(--g-ink) !important; font-family: var(--font-game-btn); font-weight: 400; box-shadow: 0 3px 0 var(--g-brass-dark); }
 .game-world table tbody tr { border-top: 2px dashed var(--g-line) !important; }
 /* date and time pickers open outside the game; give them its colours while a game is on screen */
 body:has(#game-root) .popover-surface:not([data-confirm-box]) {
@@ -455,21 +459,21 @@ body:has(#game-root) .popover-surface:not([data-confirm-box]) {
 /* ---- Duel table (27 Dec): seats, waiting ring, tables to pick, in-match strip and emotes ---- */
 .duel-table { text-align: center; color: var(--g-text); padding: 1rem; border-radius: 22px; border: 6px solid var(--g-wood); background: radial-gradient(ellipse at center, #1f5c43, #0f3325 80%); box-shadow: inset 0 0 30px rgba(0,0,0,.55), 0 20px 40px -22px #000; }
 .duel-seat { display: flex; min-width: 0; flex: 1; max-width: 12rem; flex-direction: column; align-items: center; gap: .35rem; padding: .75rem .5rem; border-radius: 16px; background: linear-gradient(180deg, var(--g-wood), var(--g-wood-dark)); box-shadow: inset 0 1px 0 rgba(255,220,170,.3); }
-.duel-face { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 999px; border: 4px solid var(--g-brass-hi); background: #1d120a; font-family: var(--font-russo), sans-serif; font-size: 1.25rem; }
+.duel-face { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 999px; border: 4px solid var(--g-brass-hi); background: #1d120a; font-family: var(--font-game-btn); font-size: 1.25rem; }
 .duel-face.is-waiting { border-style: dashed; animation: duel-search 1.1s ease-in-out infinite; }
 @keyframes duel-search { 50% { transform: scale(1.08); opacity: .65; } }
-.duel-vs { align-self: center; font-family: var(--font-russo), sans-serif; font-size: 1.5rem; color: var(--g-brass-hi); }
+.duel-vs { align-self: center; font-family: var(--font-game); font-size: 1.5rem; color: var(--g-brass-hi); }
 .duel-note { font-size: .75rem; font-weight: 700; color: var(--g-muted); }
 .duel-wait { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 1rem; font-size: .875rem; font-weight: 700; text-align: left; }
-.duel-ring { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; background: radial-gradient(closest-side, #0f3325 72%, transparent 74%), conic-gradient(var(--g-brass-hi) calc(var(--p) * 360deg), rgba(255,255,255,.15) 0); font-family: var(--font-russo), sans-serif; }
+.duel-ring { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 999px; background: radial-gradient(closest-side, #0f3325 72%, transparent 74%), conic-gradient(var(--g-brass-hi) calc(var(--p) * 360deg), rgba(255,255,255,.15) 0); font-family: var(--font-game-num); }
 .duel-arena { display: flex; min-height: 8rem; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; border-radius: 18px; border: 5px solid var(--g-wood); background: radial-gradient(ellipse at center, #1f5c43, #0f3325 85%); color: var(--g-text); box-shadow: 0 6px 0 var(--g-wood-dark); transition: transform .15s ease-out, box-shadow .15s ease-out, border-color .15s ease-out; }
 .duel-arena b { font-size: 2.25rem; line-height: 1; }
-.duel-arena-name { font-family: var(--font-russo), sans-serif; font-size: .9rem; }
+.duel-arena-name { font-family: var(--font-game-btn); font-size: .9rem; }
 .duel-arena[aria-pressed="true"] { border-color: var(--g-brass-hi); transform: translateY(-3px); box-shadow: 0 9px 0 var(--g-brass-dark), 0 0 24px -4px var(--g-brass-hi); }
 .duel-friend { display: flex; align-items: center; gap: .6rem; padding: .6rem .75rem; border-radius: 14px; background: linear-gradient(180deg, var(--g-wood), var(--g-wood-dark)); color: var(--g-text); }
 .duel-dot { width: .7rem; height: .7rem; flex: none; border-radius: 999px; background: #7d6a5a; }
 .duel-dot.is-on { background: #5fd17f; box-shadow: 0 0 8px #5fd17f; }
-.duel-play { min-height: 44px; min-width: 5rem; cursor: pointer; border-radius: 12px; border: 2px solid #1d5c33; background: linear-gradient(180deg, #4fbf6b, #2b8a47); color: #fff; font-family: var(--font-russo), sans-serif; box-shadow: 0 4px 0 #1d5c33; }
+.duel-play { min-height: 44px; min-width: 5rem; cursor: pointer; border-radius: 12px; border: 2px solid #1d5c33; background: linear-gradient(180deg, #4fbf6b, #2b8a47); color: #fff; font-family: var(--font-game-btn); box-shadow: 0 4px 0 #1d5c33; }
 .duel-play:active { transform: translateY(3px); box-shadow: 0 1px 0 #1d5c33; }
 .duel-play:disabled { opacity: .55; cursor: default; }
 .duel-strip { position: relative; z-index: 5; display: flex; align-items: center; gap: .6rem; margin: 0 .75rem .5rem; padding: .4rem .6rem; border-radius: 14px; background: linear-gradient(180deg, var(--g-wood), var(--g-wood-dark)); color: var(--g-text); box-shadow: inset 0 1px 0 rgba(255,220,170,.3); }
@@ -485,3 +489,9 @@ body:has(#game-root) .popover-surface:not([data-confirm-box]) {
 .game-world .duel-card :is(p, span) { color: var(--g-text); }
 .game-world .duel-card:not(.border-amber-400) { border-color: var(--g-wood-dark); }
 @media (prefers-reduced-motion: reduce) { .duel-face.is-waiting, .duel-bubble { animation: none; } .duel-arena, .duel-bar > span { transition: none; } }
+/* The 28 Dec faces are wide. Small story text gets a size up; the phone top bar is tightened so every button stays on screen. */
+.game-world p.text-xs:not(:where(.g-title, .g-num, .g-digits, .g-label, .font-num, .font-display, .tabular-nums, .g-parchment *, .g-opt *, .ast-content *)) { font-size: 0.8125rem; line-height: 1.35; }
+@media (max-width: 639px) {
+  .game-world header { gap: 4px; padding-inline: 8px; }
+  .game-world header .g-hex { font-size: 11px; padding-inline: 6px; }
+}

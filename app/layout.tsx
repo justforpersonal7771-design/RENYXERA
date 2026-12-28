@@ -1,7 +1,7 @@
 import "@/lib/time/install-ist";
 import { BARE_BOOTSTRAP } from "@/lib/layout/bare";
 import type {Metadata} from 'next';
-import { Caveat, Manrope, Sora, Fraunces, JetBrains_Mono, Playball, Cinzel, Bruno_Ace_SC, Jersey_15, Plus_Jakarta_Sans, Urbanist, DM_Sans, Inter, Bowlby_One, Lilita_One, Rubik, Work_Sans, Orbitron, Rajdhani, Audiowide, Exo_2, Share_Tech_Mono, Space_Mono, Playfair_Display, Lora, Silkscreen, DotGothic16, VT323, Chakra_Petch, Space_Grotesk, Archivo_Black, Outfit, Bricolage_Grotesque } from 'next/font/google';
+import { Caveat, Manrope, Sora, Fraunces, Bitter, Josefin_Slab, Comfortaa, JetBrains_Mono, Playball, Cinzel, Bruno_Ace_SC, Jersey_15, Plus_Jakarta_Sans, Urbanist, DM_Sans, Inter, Bowlby_One, Lilita_One, Rubik, Work_Sans, Orbitron, Rajdhani, Audiowide, Exo_2, Share_Tech_Mono, Space_Mono, Playfair_Display, Lora, Silkscreen, DotGothic16, VT323, Chakra_Petch, Space_Grotesk, Archivo_Black, Outfit, Bricolage_Grotesque } from 'next/font/google';
 import './globals.css'; // Global styles
 import './rx-desk.css'; // redesign v5: Swiss Poster base in Forest, Notebook reading areas (Classic look)
 import './motion-fx.css'; // slide-up text hover, button fills, scroll reveals, link-card lift
@@ -21,28 +21,33 @@ import { PresencePing } from "@/components/friends/presence-ping";
 import { ChallengePromptRoot } from "@/components/battles/challenge-prompt-root";
 
 // One family per job, all SIL OFL (served via next/font, self-hosted at build):
-//  - Manrope   — body & UI text: calm, open, very legible at small sizes
+//  - Plus Jakarta Sans — body & UI text (owner's pick, 28 Dec 2026)
 //  - Sora      — every h1–h4 (globals.css) and big stat numbers (.font-num)
-//  - Fraunces  — italic accent words only ("font-serif italic")
+//  - Bitter    — accent serif: greetings, countdown line, "font-serif italic"
+//  - Josefin Slab — chapter and topic titles in the Study books (.lesson-h)
+//  - Comfortaa — the AI Mentor / Tutor headline and name
 //  - JetBrains Mono — code only; numbers use Sora's tabular figures instead
 //  - Playball  — script accent for the dashboard headline (.font-script)
 //  - Cinzel    — classical luxe serif for "GATE 2027" (.font-luxe)
 //  - Bruno Ace SC — the RENYXERA wordmark only (.font-brand), so the product name stands apart
-const bodySans = Manrope({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const bodySans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const displaySans = Sora({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
-const accentSerif = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['SOFT', 'opsz'], variable: '--font-serif', display: 'swap', preload: false });
+const accentSerif = Bitter({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-serif', display: 'swap', preload: false });
+const chapterFace = Josefin_Slab({ subsets: ['latin'], variable: '--font-chapter', display: 'swap', preload: false });
+const mentorFace = Comfortaa({ subsets: ['latin'], variable: '--font-mentor', display: 'swap', preload: false });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
 // Notebook look (Study and Interview reading areas, owner 12 Dec 2026): handwriting for lesson headings only.
 const hand = Caveat({ subsets: ['latin'], weight: ['500', '700'], variable: '--font-hand', display: 'swap', preload: false });
 const script = Playball({ subsets: ['latin'], weight: '400', variable: '--font-script', display: 'swap', preload: false });
 const luxe = Cinzel({ subsets: ['latin'], weight: ['600', '700'], variable: '--font-luxe', display: 'swap', preload: false });
-// Look and override fonts (Design Studio): loaded only when a page uses them (preload off). The two -opt- ones are copies of Manrope and Sora under their own
+// Look and override fonts (Design Studio): loaded only when a page uses them (preload off). The two -opt- ones are Manrope and Sora under their own
 // names, so a font override can point at them even while --font-sans and --font-display are being replaced.
 const fPixel = Jersey_15({ subsets: ['latin'], weight: '400', variable: '--font-pixel', display: 'swap', preload: false });
 const fGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk', display: 'swap', preload: false });
 const fArchivo = Archivo_Black({ subsets: ['latin'], weight: '400', variable: '--font-archivo', display: 'swap', preload: false });
 const fOutfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap', preload: false });
 const fManropeOpt = Manrope({ subsets: ['latin'], variable: '--font-opt-manrope', display: 'swap', preload: false });
+const fFraunces = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['SOFT', 'opsz'], variable: '--font-fraunces', display: 'swap', preload: false });
 const fSoraOpt = Sora({ subsets: ['latin'], variable: '--font-opt-sora', display: 'swap', preload: false });
 const fx0 = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap', preload: false });
 const fx1 = Urbanist({ subsets: ['latin'], variable: '--font-urbanist', display: 'swap', preload: false });
@@ -124,12 +129,12 @@ const THEME_BOOTSTRAP = `(function(){try{if(typeof window.__name!=="function"){w
 // "Loading chunk … failed". Any such script/style/chunk failure reloads onto the new
 // version once (at most every 30 s, so a real outage can't loop). See lib/stale-deploy.ts.
 // Puts the chosen Design Studio Look on <html> before the first paint (the store in store/use-look-store.ts keeps the same key).
-const LOOK_BOOTSTRAP = `(function(){try{var s=JSON.parse(localStorage.getItem("renyxera_look_v1")||"null");if(!s)return;var id=(s.trial&&s.trial.endsAt>Date.now())?s.trial.id:s.look;if(id&&id!=="classic"&&id!=="lunar")document.documentElement.setAttribute("data-look",id);var f=s.fonts;if(f){if(f.display)document.documentElement.style.setProperty("--font-display","var("+f.display+")");if(f.body)document.documentElement.style.setProperty("--font-sans","var("+f.body+")");if(f.numbers)document.documentElement.style.setProperty("--font-num","var("+f.numbers+")")}}catch(e){}})();`;
+const LOOK_BOOTSTRAP = `(function(){try{var s=JSON.parse(localStorage.getItem("renyxera_look_v1")||"null");if(!s)return;var id=(s.trial&&s.trial.endsAt>Date.now())?s.trial.id:s.look;if(id&&id!=="classic"&&id!=="lunar")document.documentElement.setAttribute("data-look",id);var f=s.fonts;if(f){var F=function(v){return "var("+(v==="--font-serif"?"--font-fraunces":v)+")"};if(f.display)["--font-display","--font-chapter","--font-mentor"].forEach(function(k){document.documentElement.style.setProperty(k,F(f.display))});if(f.body)document.documentElement.style.setProperty("--font-sans",F(f.body));if(f.numbers)document.documentElement.style.setProperty("--font-num",F(f.numbers))}}catch(e){}})();`;
 const STALE_GUARD = `(function(){function r(){try{var k="renyxera_stale_reload_at",l=+(sessionStorage.getItem(k)||0);if(Date.now()-l<30000)return;sessionStorage.setItem(k,String(Date.now()))}catch(e){}location.reload()}window.addEventListener("error",function(e){var t=e.target;if(!t||t===window)return;var u=(t.src||t.href||"");if((t.tagName==="SCRIPT"||t.tagName==="LINK")&&u.indexOf("/_next/static/")!==-1)r()},true);window.addEventListener("unhandledrejection",function(e){var m=String((e.reason&&(e.reason.name+" "+e.reason.message))||e.reason||"");if(/ChunkLoadError|Loading (CSS )?chunk|dynamically imported module|Importing a module script failed/i.test(m))r()})})();`;
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${bodySans.variable} ${displaySans.variable} ${accentSerif.variable} ${mono.variable} ${script.variable} ${hand.variable} ${luxe.variable} ${brand.variable} ${fTile.variable} ${fPixel.variable} ${fGrotesk.variable} ${fArchivo.variable} ${fOutfit.variable} ${fManropeOpt.variable} ${fSoraOpt.variable} ${fx0.variable} ${fx1.variable} ${fx2.variable} ${fx3.variable} ${fx4.variable} ${fx5.variable} ${fx6.variable} ${fx7.variable} ${fx8.variable} ${fx9.variable} ${fx10.variable} ${fx11.variable} ${fx12.variable} ${fx13.variable} ${fx14.variable} ${fx15.variable} ${fx16.variable} ${fx17.variable} ${fx18.variable} ${fx19.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${bodySans.variable} ${displaySans.variable} ${accentSerif.variable} ${chapterFace.variable} ${mentorFace.variable} ${fFraunces.variable} ${mono.variable} ${script.variable} ${hand.variable} ${luxe.variable} ${brand.variable} ${fTile.variable} ${fPixel.variable} ${fGrotesk.variable} ${fArchivo.variable} ${fOutfit.variable} ${fManropeOpt.variable} ${fSoraOpt.variable} ${fx0.variable} ${fx1.variable} ${fx2.variable} ${fx3.variable} ${fx4.variable} ${fx5.variable} ${fx6.variable} ${fx7.variable} ${fx8.variable} ${fx9.variable} ${fx10.variable} ${fx11.variable} ${fx12.variable} ${fx13.variable} ${fx14.variable} ${fx15.variable} ${fx16.variable} ${fx17.variable} ${fx18.variable} ${fx19.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <script dangerouslySetInnerHTML={{ __html: LOOK_BOOTSTRAP }} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { russo } from "@/lib/game/display-font";
+import { slackey, uncial } from "@/lib/game/display-font";
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -16,7 +16,8 @@ const KEY = "renyxera.challengePromptSeen";
 const ANSWER_SECONDS = 30;
 const seen = (): string[] => { try { return JSON.parse(sessionStorage.getItem(KEY) ?? "[]") as string[]; } catch { return []; } };
 const mark = (id: string) => { try { sessionStorage.setItem(KEY, JSON.stringify([...seen(), id].slice(-30))); } catch { /* private mode */ } };
-const DISPLAY = russo.style;
+const DISPLAY = uncial.style;
+const LABEL_FACE = slackey.style;
 
 /** A challenge is "live" while it is fresh: sent as play-now in the last 3 minutes, or its scheduled time arrived in the last 30 minutes. */
 export function isLive(c: Incoming, now = Date.now()): boolean {
@@ -120,7 +121,7 @@ export function ChallengePromptHost() {
               className="pointer-events-auto w-full max-w-[26rem] rounded-2xl border-4 border-[#8c5732] bg-[linear-gradient(180deg,#f8e8c4,#ecd29c)] p-3 text-[#2a1808] shadow-[0_26px_60px_-18px_#000]">
               <div className="flex items-center gap-3">
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full p-1" style={{ background: `conic-gradient(#b4561f ${(left / ANSWER_SECONDS) * 360}deg, rgba(42,24,8,.18) 0)` }}>
-                  <span className="grid h-full w-full place-items-center rounded-full bg-[#3d2313] text-base text-[#fdf3dc]" style={DISPLAY}>{next.from.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?"}</span>
+                  <span className="grid h-full w-full place-items-center rounded-full bg-[#3d2313] text-base text-[#fdf3dc]" style={LABEL_FACE}>{next.from.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?"}</span>
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-base leading-tight" style={DISPLAY}>{next.from} challenges you</span>
@@ -130,7 +131,7 @@ export function ChallengePromptHost() {
               </div>
               <div className="mt-3 grid grid-cols-[1fr_1.6fr] gap-2">
                 <button type="button" onClick={() => decline(next)} className="flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-xl border-2 border-[#8c5732] text-sm font-extrabold active:translate-y-0.5"><X className="h-4 w-4" aria-hidden /> Not now</button>
-                <button type="button" disabled={busy} onClick={() => void accept(next)} style={DISPLAY}
+                <button type="button" disabled={busy} onClick={() => void accept(next)} style={LABEL_FACE}
                   className="min-h-11 cursor-pointer rounded-xl border-2 border-[#1d5c33] bg-[linear-gradient(180deg,#4fbf6b,#2b8a47)] text-base text-white shadow-[0_4px_0_#1d5c33] active:translate-y-1 active:shadow-none disabled:opacity-60">{busy ? "Joining…" : "Accept"}</button>
               </div>
             </motion.div>
