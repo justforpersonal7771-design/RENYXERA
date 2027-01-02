@@ -3,9 +3,8 @@ name: Telegram dispatch (backup)
 # The primary schedule is Supabase pg_cron, every minute (see docs/done/archive/docs/TELEGRAM_INTEGRATION.md). This runs every 5 minutes
 # as a backup: it sends whatever is due, and sending is idempotent, so running both is safe. Needs the repo secret
 # PREGEN_SECRET (same value as the Cloudflare secret); skips quietly without it.
+# The schedule now runs on Cloudflare (custom-worker.js, 2 Jan 2027). This workflow is only for running the job by hand.
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 jobs:

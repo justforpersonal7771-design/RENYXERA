@@ -7,7 +7,9 @@
   // Cloudflare account connected via `wrangler login` (or an API token), which is an
   // account-level step outside what this session can do.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
+  "main": "custom-worker.js",
+  // Scheduled jobs (custom-worker.js picks what is due). The free plan allows 5 cron triggers per account.
+  "triggers": { "crons": ["*/5 * * * *"] },
   // Worker name — this is the FIRST segment of the workers.dev URL: <name>.<account
   // subdomain>.workers.dev. The account's workers.dev subdomain ("renyxera") is a
   // one-time, permanent registration (confirmed against Cloudflare's API — it rejects

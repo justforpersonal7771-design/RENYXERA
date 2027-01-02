@@ -855,7 +855,8 @@ Order is fixed. Do not start a phase before the one above it is signed off.
 - [x] (me) Mistakes jump re-measured at 0.03, within the limit; no change
 - [ ] (me) Study chapter total load on a slow phone: measure again after L-284; if still slow, split the lesson page
 - [x] (owner) Private repo: production environment screenshot received 28 Dec (no secrets, rules or branch limits there)
-- [ ] (me) Before the repo goes private: move the frequent scheduled jobs off GitHub Actions (they would use more than the 2,000 free minutes a month); owner to say yes
+- [x] (me) 2 Jan 2027: AI pre-generation, payment check and Telegram backup moved to Cloudflare cron (custom-worker.js); social posting now 3 times a day
+- [ ] (owner) Before the repo goes private: decide about the nightly question generation (GitHub, up to 95 minutes a night), then change visibility
 - [x] (me) L-284 chapter style work roughly halved: page-wide :has() rules rewritten, matches live on 28 checks, pushed
 - [x] (me) Font picker page made: docs/design/font-lab.html (7 roles, 22 to 30 options each, all loaded fonts listed)
 - [x] (me) Picked fonts applied: Plus Jakarta Sans (reading), Bitter (accent), Josefin Slab (chapter titles), Comfortaa (Mentor), Uncial Antiqua / Slackey / Holtwood One SC / Eagle Lake (Citadel Clash)

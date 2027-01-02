@@ -1,7 +1,7 @@
 // Publishes due posts from content/calendar.json (status "approved", date+time IST has passed)
 // to Instagram (Reels / single image, official Instagram API with Instagram Login) and the
 // Telegram channel, then marks them "posted" with the returned ids. Run by
-// .github/workflows/social-publish.yml every 30 minutes; safe to run by hand.
+// .github/workflows/social-publish.yml three times a day; safe to run by hand.
 //
 // Env: IG_USER_ID, IG_ACCESS_TOKEN (long-lived, refresh with --refresh), TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL.
 // Flags: --dry (show what would post), --refresh (print a refreshed IG token; store it as the secret).

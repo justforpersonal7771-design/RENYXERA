@@ -5,9 +5,8 @@ name: AI pre-generation
 # The live app does the work (/api/ai/pregen); this just calls it every 30 minutes.
 # Stop: set ai_pregen_control.enabled = false in Supabase, or disable this workflow in the
 # Actions tab. Needs repo secret PREGEN_SECRET (same value as the Cloudflare secret).
+# The schedule now runs on Cloudflare (custom-worker.js, 2 Jan 2027). This workflow is only for running the job by hand.
 on:
-  schedule:
-    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 jobs:

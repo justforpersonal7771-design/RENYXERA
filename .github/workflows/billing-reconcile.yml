@@ -3,9 +3,8 @@ name: Billing reconcile
 # Safety net for payments: every hour, orders that were started but not confirmed are checked with Razorpay
 # and applied if they were actually paid (covers a closed tab or a missed webhook). Idempotent.
 # Needs the repo secret PREGEN_SECRET (same value as the Cloudflare secret); skips quietly without it.
+# The schedule now runs on Cloudflare (custom-worker.js, 2 Jan 2027). This workflow is only for running the job by hand.
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
 
 jobs:

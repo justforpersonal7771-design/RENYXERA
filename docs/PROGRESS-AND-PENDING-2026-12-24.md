@@ -350,3 +350,5 @@ All 18 are in `reels/ALL-REELS/` (01 to 10 new set, 11 voice-over, 12 to 18 earl
 - 28 Dec: chapter style work roughly halved (L-284). Font picker made (`docs/design/font-lab.html`); waiting for the owner's choices.
 
 - 28 Dec: the owner's new fonts are applied across the app and Citadel Clash (table in docs/design/DESIGN-SYSTEM.md). Private repo is blocked on moving the frequent scheduled jobs.
+
+- 2 Jan 2027: scheduled jobs moved off GitHub Actions to one Cloudflare cron trigger (custom-worker.js). Social posting runs 09:05, 13:05, 19:05 IST. Still on GitHub: nightly question generation (the main cost if the repo goes private), backup, keep-alive, Telegram daily and hub posts, CI and deploy.

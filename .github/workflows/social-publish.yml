@@ -1,8 +1,9 @@
 name: social-publish
-# Posts due entries from content/calendar.json to Instagram + the Telegram channel, then commits the
+# Posts due entries from content/calendar.json to Instagram + the Telegram channel, three times a day, then commits the
 # updated statuses back. Free on GitHub Actions. See docs/growth/SOCIAL_AUTOMATION_PLAYBOOK.md.
 on:
-  schedule: [{ cron: "*/30 * * * *" }]
+  # 09:05, 13:05 and 19:05 IST. Set a post's time in content/calendar.json just before one of these.
+  schedule: [{ cron: "35 3,7,13 * * *" }]
   workflow_dispatch: {}
 permissions:
   contents: write
